@@ -1,0 +1,11 @@
+import {writeFile,readFile} from 'node:fs/promises';
+import {createElement} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {Typography as RootTypography} from '@flaut-travel/react-md3e';
+import {Typography as SubpathTypography} from '@flaut-travel/react-md3e/typography';
+const root=renderToStaticMarkup(createElement(RootTypography,{component:'h2',variant:'labelSmall'},'Server semantic heading'));
+const subpath=renderToStaticMarkup(createElement(SubpathTypography,{component:'p',variant:'bodyLarge',emphasized:true,hidden:true},'Hidden server text'));
+const moduleText=await readFile('packages/react-md3e/dist/node/components/typography/typography.component.js','utf8');
+const result={root,subpath,moduleHasClientDirective:/^["']use client["']/m.test(moduleText),moduleHasHooks:/use(State|Effect|LayoutEffect|Context)/.test(moduleText),moduleHasGenerator:/createTheme|createTypography|linaria|wyw/.test(moduleText),node:process.version};
+await writeFile(new URL('server-results.json',import.meta.url),JSON.stringify(result,null,2));
+console.log(JSON.stringify(result));

@@ -1,0 +1,2 @@
+import React from 'react';import{createRoot}from'react-dom/client';import{ExtendedFab}from'@flaut-travel/react-md3e/extended-fab';import'@fontsource/roboto/400.css';import'@fontsource/roboto/500.css';
+createRoot(document.getElementById('root')!).render(<div data-harness-version="no-provider-1" style={{padding:32,display:'flex',gap:32}}><ExtendedFab id="fallback">Compose</ExtendedFab><ExtendedFab id="fallback-large" size="large" startIcon={<svg viewBox="0 0 24 24"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/></svg>}>Create</ExtendedFab></div>);

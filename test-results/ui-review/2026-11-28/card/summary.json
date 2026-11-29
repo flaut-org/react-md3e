@@ -1,0 +1,197 @@
+{
+  "component": "Card",
+  "slug": "card",
+  "overall": "FAIL",
+  "discoverySavedAt": "2026-11-29T00:15:08.899Z",
+  "firstUiCheckAt": "2026-11-29T00:19:08.503Z",
+  "completedAt": "2026-11-29T00:35:41.869Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "os": "macOS arm64",
+      "firefoxAppDataWorkaround": false
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "os": "macOS arm64",
+      "firefoxAppDataWorkaround": true
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "os": "macOS arm64",
+      "firefoxAppDataWorkaround": false
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": "CAR-03: accepted hidden prop remains rendered; other variant/native/ref/event controls passed. raw-results.json, final-controls.json."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": "CAR-03 hidden descendants receive focus; CAR-05 pointer press retains hover elevation. Fresh keyboard controls, dynamic input preservation and completed portal dismissal passed."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": "CARD-001/CARD-002; viewed native hidden and exterior-shadow comparison. Variant/media/theme/focus/boundary images otherwise reviewed. No Figma or baseline parity claim."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "evidence": "CAR-05 pointer pressed endpoint wrong. CAR-06 hover/leave/drag/rapid-retarget geometry and actual normal shadow interpolation passed; native frames viewed. Precise native/video event alignment not claimed."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": "CAR-03 hidden root occupies space. CAR-04/06/11 corrected narrow/dynamic/resize and paired fixed-state trajectories passed."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": "CAR-03 hidden content remains focusable/exposed. Corrected axe runs0 violations in all3 engines; visible native structure and actual child focus paths passed. Physical AT unverified; WebKit UA forced-color adjustment unsupported."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": "CAR-03 actual Tab enters hidden child in all3 engines (Option+Tab for macOS WebKit). CAR-09 ordinary root skip, child order, Shift+Tab and native activation passed."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": "CAR-09 actual emulated tap on passive region and native child; innerWidth=clientWidth=390 after fixture correction; events exactly2 root bubbles/1 child activation, no root ripple. Physical devices unverified. final-controls.json."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": "CAR-04/11: actual32px copy in180px parent at320px viewport; no document overflow in corrected fixture on3 engines. Reflow, width resize, dynamic growth/keyed reorder and native input preservation checked."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": "CAR-03 native-prop semantics violated. CAR-07 portal escapes hidden/transformed/scrolling Card ancestor, content action hits and Escape completion restores opener on3 engines. Owner parts exercised only as integration."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "evidence": "CAR-01 normal light/dark/material/forest/expressive and23px shape override passed; forced-color authored Canvas/CanvasText/no-shadow verified. WebKit reports forced-color-adjust unsupported and leaves native red/green control unchanged, so full UA forced-color behavior remains unverified."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": "CAR-08: inherited RTL, localized32px wrapping content and root alignment reviewed at320px. Root installs no directional keyboard navigation."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "CAR-10: production /surfaces styled Card HTML works with JS disabled/enabled and no page errors; Node public-subpath SSR passes. Streamed Card renders after normal React script reveal; no-JS hidden-boundary control is framework behavior."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": "CAR-10: direct pure built Card imports under react-server; Card/Surface graph has no client directives/hooks/style insertion. Production Next server/streamed content and client-reference manifest inspected; root is absent from client references."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": "Own Chromium156.0.8078.4, Firefox157.0 and WebKit27.2 matrix reproduces CARD-001/CARD-002. Other checked scopes passed with native platform controls. Actual Safari/iOS/Windows/Linux not tested."
+    }
+  ],
+  "findingsCount": 2,
+  "confirmedFindings": [
+    {
+      "id": "CARD-001",
+      "title": "Card remains visible and focusable when the native hidden prop is true",
+      "severity": "medium",
+      "priority": "P2"
+    },
+    {
+      "id": "CARD-002",
+      "title": "Card keeps hover elevation while its primary action is pressed",
+      "severity": "low",
+      "priority": "P3"
+    }
+  ],
+  "methodologyGaps": [
+    "Initial Card press test depended on earlier programmatic/keyboard focus and masked pointer-first pressed-state specificity. Separate fresh entry modalities are necessary.",
+    "Attribute-only native-prop checks cannot detect hidden presentation/focus regressions; compare meaningful bare HTML semantics.",
+    "Inherited larger text may be reset by component typography. Assert actual computed text size, not just parent percentage.",
+    "Diagnostic output/control content can cause document overflow or axe violations. Retain failed attempts and discriminate using an immutable corrected module.",
+    "Popover focus must be checked after dismissal completes; an immediate snapshot can report an in-flight focus target.",
+    "Streaming without hydration differs from running with all JavaScript disabled. Pure siblings under React hidden Suspense replacement distinguish framework reveal from Card behavior.",
+    "Bundled ffmpeg input seeking produced inconsistent Firefox frame extraction. Sequential output seeking is the retained native-frame control; video start is not exactly page creation time."
+  ],
+  "unverified": [
+    "Figma visual parity: no supplied/accessed node; not required by original task.",
+    "Physical touch devices, screen readers and hardware keyboard preferences beyond installed browser controls.",
+    "Real Safari/iOS and OS/browser combinations outside macOS Playwright Chromium/Firefox/WebKit.",
+    "WebKit native forced-color UA adjustment: CSS.supports=false and equivalent native control is not substituted by emulation.",
+    "Exact cross-stream event/native-video timestamp alignment and subframe trajectory; rAF and native evidence are separate.",
+    "Linux visual baseline comparison, CI run and human baseline approval; none executed or approved.",
+    "Fixes and independent post-fix re-verification: audit only, no fixes were made."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/card/images/storybook-variants.png",
+    "test-results/ui-review/2026-11-28/card/images/storybook-forest-dark-actions.png",
+    "test-results/ui-review/2026-11-28/card/images/chromium-hidden-comparison.png",
+    "test-results/ui-review/2026-11-28/card/images/chromium-narrow-enlarged.png",
+    "test-results/ui-review/2026-11-28/card/images/chromium-focused-outlined.png",
+    "test-results/ui-review/2026-11-28/card/images/native-motion-contact.png",
+    "test-results/ui-review/2026-11-28/card/images/chromium-narrow-actual200-v2.png",
+    "test-results/ui-review/2026-11-28/card/images/firefox-narrow-actual200-v2.png",
+    "test-results/ui-review/2026-11-28/card/images/webkit-narrow-actual200-v2.png",
+    "test-results/ui-review/2026-11-28/card/images/rtl-actual200-v2.png",
+    "test-results/ui-review/2026-11-28/card/images/theme-brand-material-scheme-dark.png",
+    "test-results/ui-review/2026-11-28/card/images/theme-brand-forest-scheme-light.png",
+    "test-results/ui-review/2026-11-28/card/images/theme-brand-expressive-scheme-dark-shape-23.png",
+    "test-results/ui-review/2026-11-28/card/images/pressed-state-comparison.png",
+    "test-results/ui-review/2026-11-28/card/images/firefox-hidden-v2.png",
+    "test-results/ui-review/2026-11-28/card/images/webkit-hidden-v2.png",
+    "test-results/ui-review/2026-11-28/card/images/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/card/images/firefox-forced-colors.png",
+    "test-results/ui-review/2026-11-28/card/images/webkit-forced-colors.png",
+    "test-results/ui-review/2026-11-28/card/images/chromium-nested-portal.png",
+    "test-results/ui-review/2026-11-28/card/images/touch-v3.png",
+    "test-results/ui-review/2026-11-28/card/images/next-surfaces-js-false.png",
+    "test-results/ui-review/2026-11-28/card/images/streamed-card-normal.png",
+    "test-results/ui-review/2026-11-28/card/images/native-motion-contact-v2.png",
+    "test-results/ui-review/2026-11-28/card/images/chromium-hidden-v2.png",
+    "test-results/ui-review/2026-11-28/card/images/nested-portal-complete-v3.png",
+    "test-results/ui-review/2026-11-28/card/images/native-motion-contact-v3.png",
+    "test-results/ui-review/2026-11-28/card/images/drag-native-motion-contact.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/card/source-local/"
+  ],
+  "publicSafePrimaryEvidence": [
+    "test-results/ui-review/2026-11-28/card/images/chromium-hidden-v2.png",
+    "test-results/ui-review/2026-11-28/card/images/firefox-hidden-v2.png",
+    "test-results/ui-review/2026-11-28/card/images/webkit-hidden-v2.png",
+    "test-results/ui-review/2026-11-28/card/images/pressed-state-comparison.png",
+    "test-results/ui-review/2026-11-28/card/images/native-motion-contact-v3.png"
+  ],
+  "rawCheckCounts": {
+    "initial": 112,
+    "initialFailures": 24,
+    "discrimination": 42,
+    "discriminationFailures": 21,
+    "finalControls": 15,
+    "finalControlFailures": 3
+  },
+  "sources": {
+    "specs": "https://m3.material.io/components/cards/specs",
+    "guidelines": "https://m3.material.io/components/cards/guidelines",
+    "accessibility": "https://m3.material.io/components/cards/accessibility",
+    "hidden": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+    "filled": "https://github.com/androidx/androidx/blob/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/FilledCardTokens.kt",
+    "elevated": "https://github.com/androidx/androidx/blob/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ElevatedCardTokens.kt",
+    "outlined": "https://github.com/androidx/androidx/blob/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/OutlinedCardTokens.kt",
+    "react": "https://react.dev/reference/react-dom/server/renderToPipeableStream#streaming-more-content-as-it-loads",
+    "wcag": "https://www.w3.org/TR/2024/REC-WCAG22-20241212/"
+  }
+}

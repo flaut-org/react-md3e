@@ -1,0 +1,60 @@
+[
+  {
+    "id": "IB-P01",
+    "component": "IconButton",
+    "title": "Document non-color state feedback for standard IconButton toggles",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "The standard variant correctly has no resting container. With an unchanged consumer-provided glyph, selected only changes its foreground hue; the invisible corner morph provides no resting shape cue. The public docs describe controlled selection/color/shape but do not explain that standard toggles should supply an alternate outlined/filled icon or equivalent visible state indication. This is a consumer-guidance improvement, not an established IconButton runtime defect or a request to rewrite arbitrary children.",
+    "steps": [
+      "Render variant=\"standard\" selected={false} and selected={true} using the same filled SVG child and a stable accessible name.",
+      "Remove hover/focus and wait for state layers to settle; compare light and dark themes.",
+      "Compare the component selection instructions with the official Android example that changes the consumer icon artwork."
+    ],
+    "expected": "Documentation and a standard-toggle example explain how consumers provide a visible state cue beyond color, such as outlined vs filled icons, while retaining a stable aria-label and aria-pressed.",
+    "actual": "With identical paths and transparent resting surfaces/borders, the selected/unselected foreground luminance ratios are1.0012:1 (material light),1.3518:1 (material dark), and1.5134:1 (expressive dark). The generic shape instruction does not make that unchanged standard-icon composition visibly distinct beyond hue. The library already permits consumers to supply appropriate alternate artwork.",
+    "environment": "macOS arm64; HEAD7d51532e4ab8785c9ccca063079a47de7272f435; Chromium156.0.8078.4, Firefox157.0, WebKit27.2; built public root/subpath consumers; light/dark/expressive scopes.",
+    "invariantIds": [
+      "IB-14",
+      "IB-03",
+      "IB-06"
+    ],
+    "sources": [
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+        "note": "SC1.4.1 requires a visible alternative to hue when color conveys information; significant luminance difference can provide an additional distinction."
+      },
+      {
+        "url": "https://developer.android.com/develop/ui/compose/components/icon-button",
+        "note": "Official toggle examples use consumer-supplied outline/filled artwork; updated2026-11-18."
+      },
+      {
+        "url": "https://m3.material.io/components/icon-buttons/specs",
+        "note": "Accessed in real browser2026-11-28; standard container invisible at rest and state colors use onSurfaceVariant/primary."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/icon-button/chromium/standard-guidance-rest-light.png",
+      "test-results/ui-review/2026-11-28/icon-button/chromium/standard-guidance-rest-dark.png",
+      "test-results/ui-review/2026-11-28/icon-button/rest-state-evidence.json",
+      "test-results/ui-review/2026-11-28/icon-button/chromium/investigation.json",
+      "test-results/ui-review/2026-11-28/icon-button/official-md3-browser.txt"
+    ],
+    "rootCause": "Consumer artwork is intentionally outside component ownership. The standard resting surface is transparent, so container corner changes cannot provide a visible selection cue. Current generic toggle documentation does not call out this consumer requirement.",
+    "suggestedSolution": "Add standard-toggle guidance and a stable-name example that switches consumer children between outlined and filled icons, or supplies another visible state indicator. Keep runtime icon ownership with the consumer.",
+    "acceptanceCriteria": [
+      "Document the standard variant resting-container limitation and consumer non-color state feedback responsibility.",
+      "Include an accessible controlled standard-toggle example with stable name and visibly different selected/unselected artwork.",
+      "Keep existing MD3 color roles and consumer children API; no mandatory runtime icon substitution."
+    ],
+    "regressionRecommendations": [
+      "Review the documented standard-toggle example at rest in light/dark and without color differentiation.",
+      "Assert stable accessible name/aria-pressed and inspect the actual rendered icon-path or alternative state indication rather than only color."
+    ],
+    "affectedComponents": [
+      "IconButton"
+    ]
+  }
+]

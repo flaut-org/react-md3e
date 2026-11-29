@@ -1,0 +1,672 @@
+{
+  "startedAt": "2026-11-29T20:29:38.472Z",
+  "exposure": "Parent shared-layout lead received after initial report; see layout-lead-amendment-v4.md.",
+  "browser": "156.0.8078.4",
+  "scenarios": [
+    {
+      "font": "normal",
+      "shortcut": "short",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 320,
+          "clientWidth": 320
+        },
+        "popup": {
+          "x": 20,
+          "y": 109,
+          "width": 216.1875,
+          "height": 148,
+          "top": 109,
+          "right": 236.1875,
+          "bottom": 257,
+          "left": 20
+        },
+        "scrollHeight": 148,
+        "clientHeight": 148,
+        "axName": null,
+        "rows": [
+          {
+            "id": "departure",
+            "rect": {
+              "x": 24,
+              "y": 147,
+              "width": 208.1875,
+              "height": 52,
+              "top": 147,
+              "right": 232.1875,
+              "bottom": 199,
+              "left": 24
+            },
+            "primary": {
+              "x": 72,
+              "y": 155,
+              "width": 109.25,
+              "height": 20,
+              "top": 155,
+              "right": 181.25,
+              "bottom": 175,
+              "left": 72
+            },
+            "secondary": {
+              "x": 72,
+              "y": 175,
+              "width": 109.25,
+              "height": 16,
+              "top": 175,
+              "right": 181.25,
+              "bottom": 191,
+              "left": 72
+            },
+            "leading": {
+              "x": 40,
+              "y": 163,
+              "width": 20,
+              "height": 20,
+              "top": 163,
+              "right": 60,
+              "bottom": 183,
+              "left": 40
+            },
+            "trailing": {
+              "x": 193.25,
+              "y": 163,
+              "width": 22.9375,
+              "height": 20,
+              "top": 163,
+              "right": 216.1875,
+              "bottom": 183,
+              "left": 193.25
+            },
+            "primaryFont": "14px",
+            "secondaryFont": "12px",
+            "contentStyle": {
+              "width": "109.25px",
+              "minWidth": "0px",
+              "flex": "1 1 auto",
+              "overflow": "visible"
+            },
+            "trailingStyle": {
+              "flex": "0 0 auto",
+              "whiteSpace": "normal"
+            },
+            "text": "Departure date"
+          },
+          {
+            "id": "arrival",
+            "rect": {
+              "x": 24,
+              "y": 201,
+              "width": 208.1875,
+              "height": 52,
+              "top": 201,
+              "right": 232.1875,
+              "bottom": 253,
+              "left": 24
+            },
+            "primary": {
+              "x": 72,
+              "y": 209,
+              "width": 109.25,
+              "height": 20,
+              "top": 209,
+              "right": 181.25,
+              "bottom": 229,
+              "left": 72
+            },
+            "secondary": {
+              "x": 72,
+              "y": 229,
+              "width": 109.25,
+              "height": 16,
+              "top": 229,
+              "right": 181.25,
+              "bottom": 245,
+              "left": 72
+            },
+            "leading": {
+              "x": 40,
+              "y": 217,
+              "width": 20,
+              "height": 20,
+              "top": 217,
+              "right": 60,
+              "bottom": 237,
+              "left": 40
+            },
+            "trailing": {
+              "x": 193.25,
+              "y": 217,
+              "width": 22.9375,
+              "height": 20,
+              "top": 217,
+              "right": 216.1875,
+              "bottom": 237,
+              "left": 193.25
+            },
+            "primaryFont": "14px",
+            "secondaryFont": "12px",
+            "contentStyle": {
+              "width": "109.25px",
+              "minWidth": "0px",
+              "flex": "1 1 auto",
+              "overflow": "visible"
+            },
+            "trailingStyle": {
+              "flex": "0 0 auto",
+              "whiteSpace": "normal"
+            },
+            "text": "Arrival time"
+          }
+        ]
+      },
+      "image": "images/layout-normal-short-v4.png",
+      "ax": "- menu \"Sort flights\":\n  - group \"Sort order\":\n    - menuitemradio \"Departure date\" [checked]: Departure date Earliest flights first ⌘N\n    - menuitemradio \"Arrival time\": Arrival time Latest flights first ⌘N",
+      "events": [
+        {
+          "type": "click",
+          "value": "arrival"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "font": "normal",
+      "shortcut": "long",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 320,
+          "clientWidth": 320
+        },
+        "popup": {
+          "x": 20,
+          "y": 109,
+          "width": 280,
+          "height": 200,
+          "top": 109,
+          "right": 300,
+          "bottom": 309,
+          "left": 20
+        },
+        "scrollHeight": 200,
+        "clientHeight": 200,
+        "axName": null,
+        "rows": [
+          {
+            "id": "departure",
+            "rect": {
+              "x": 24,
+              "y": 147,
+              "width": 272,
+              "height": 88,
+              "top": 147,
+              "right": 296,
+              "bottom": 235,
+              "left": 24
+            },
+            "primary": {
+              "x": 72,
+              "y": 155,
+              "width": 91.875,
+              "height": 40,
+              "top": 155,
+              "right": 163.875,
+              "bottom": 195,
+              "left": 72
+            },
+            "secondary": {
+              "x": 72,
+              "y": 195,
+              "width": 91.875,
+              "height": 32,
+              "top": 195,
+              "right": 163.875,
+              "bottom": 227,
+              "left": 72
+            },
+            "leading": {
+              "x": 40,
+              "y": 181,
+              "width": 20,
+              "height": 20,
+              "top": 181,
+              "right": 60,
+              "bottom": 201,
+              "left": 40
+            },
+            "trailing": {
+              "x": 175.875,
+              "y": 181,
+              "width": 104.125,
+              "height": 20,
+              "top": 181,
+              "right": 280,
+              "bottom": 201,
+              "left": 175.875
+            },
+            "primaryFont": "14px",
+            "secondaryFont": "12px",
+            "contentStyle": {
+              "width": "91.875px",
+              "minWidth": "0px",
+              "flex": "1 1 auto",
+              "overflow": "visible"
+            },
+            "trailingStyle": {
+              "flex": "0 0 auto",
+              "whiteSpace": "normal"
+            },
+            "text": "Departure date"
+          },
+          {
+            "id": "arrival",
+            "rect": {
+              "x": 24,
+              "y": 237,
+              "width": 272,
+              "height": 68,
+              "top": 237,
+              "right": 296,
+              "bottom": 305,
+              "left": 24
+            },
+            "primary": {
+              "x": 72,
+              "y": 245,
+              "width": 91.875,
+              "height": 20,
+              "top": 245,
+              "right": 163.875,
+              "bottom": 265,
+              "left": 72
+            },
+            "secondary": {
+              "x": 72,
+              "y": 265,
+              "width": 91.875,
+              "height": 32,
+              "top": 265,
+              "right": 163.875,
+              "bottom": 297,
+              "left": 72
+            },
+            "leading": {
+              "x": 40,
+              "y": 261,
+              "width": 20,
+              "height": 20,
+              "top": 261,
+              "right": 60,
+              "bottom": 281,
+              "left": 40
+            },
+            "trailing": {
+              "x": 175.875,
+              "y": 261,
+              "width": 104.125,
+              "height": 20,
+              "top": 261,
+              "right": 280,
+              "bottom": 281,
+              "left": 175.875
+            },
+            "primaryFont": "14px",
+            "secondaryFont": "12px",
+            "contentStyle": {
+              "width": "91.875px",
+              "minWidth": "0px",
+              "flex": "1 1 auto",
+              "overflow": "visible"
+            },
+            "trailingStyle": {
+              "flex": "0 0 auto",
+              "whiteSpace": "normal"
+            },
+            "text": "Arrival time"
+          }
+        ]
+      },
+      "image": "images/layout-normal-long-v4.png",
+      "ax": "- menu \"Sort flights\":\n  - group \"Sort order\":\n    - menuitemradio \"Departure date\" [checked]: Departure date Earliest flights first Ctrl+Shift+Alt+N\n    - menuitemradio \"Arrival time\": Arrival time Latest flights first Ctrl+Shift+Alt+N",
+      "events": [
+        {
+          "type": "click",
+          "value": "arrival"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "font": "large",
+      "shortcut": "short",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 320,
+          "clientWidth": 320
+        },
+        "popup": {
+          "x": 20,
+          "y": 109,
+          "width": 280,
+          "height": 324,
+          "top": 109,
+          "right": 300,
+          "bottom": 433,
+          "left": 20
+        },
+        "scrollHeight": 324,
+        "clientHeight": 324,
+        "axName": null,
+        "rows": [
+          {
+            "id": "departure",
+            "rect": {
+              "x": 24,
+              "y": 147,
+              "width": 272,
+              "height": 160,
+              "top": 147,
+              "right": 296,
+              "bottom": 307,
+              "left": 24
+            },
+            "primary": {
+              "x": 72,
+              "y": 155,
+              "width": 149.65625,
+              "height": 80,
+              "top": 155,
+              "right": 221.65625,
+              "bottom": 235,
+              "left": 72
+            },
+            "secondary": {
+              "x": 72,
+              "y": 235,
+              "width": 149.65625,
+              "height": 64,
+              "top": 235,
+              "right": 221.65625,
+              "bottom": 299,
+              "left": 72
+            },
+            "leading": {
+              "x": 40,
+              "y": 217,
+              "width": 20,
+              "height": 20,
+              "top": 217,
+              "right": 60,
+              "bottom": 237,
+              "left": 40
+            },
+            "trailing": {
+              "x": 233.65625,
+              "y": 207,
+              "width": 46.34375,
+              "height": 40,
+              "top": 207,
+              "right": 280,
+              "bottom": 247,
+              "left": 233.65625
+            },
+            "primaryFont": "28px",
+            "secondaryFont": "24px",
+            "contentStyle": {
+              "width": "149.656px",
+              "minWidth": "0px",
+              "flex": "1 1 auto",
+              "overflow": "visible"
+            },
+            "trailingStyle": {
+              "flex": "0 0 auto",
+              "whiteSpace": "normal"
+            },
+            "text": "Departure date"
+          },
+          {
+            "id": "arrival",
+            "rect": {
+              "x": 24,
+              "y": 309,
+              "width": 272,
+              "height": 120,
+              "top": 309,
+              "right": 296,
+              "bottom": 429,
+              "left": 24
+            },
+            "primary": {
+              "x": 72,
+              "y": 317,
+              "width": 149.65625,
+              "height": 40,
+              "top": 317,
+              "right": 221.65625,
+              "bottom": 357,
+              "left": 72
+            },
+            "secondary": {
+              "x": 72,
+              "y": 357,
+              "width": 149.65625,
+              "height": 64,
+              "top": 357,
+              "right": 221.65625,
+              "bottom": 421,
+              "left": 72
+            },
+            "leading": {
+              "x": 40,
+              "y": 359,
+              "width": 20,
+              "height": 20,
+              "top": 359,
+              "right": 60,
+              "bottom": 379,
+              "left": 40
+            },
+            "trailing": {
+              "x": 233.65625,
+              "y": 349,
+              "width": 46.34375,
+              "height": 40,
+              "top": 349,
+              "right": 280,
+              "bottom": 389,
+              "left": 233.65625
+            },
+            "primaryFont": "28px",
+            "secondaryFont": "24px",
+            "contentStyle": {
+              "width": "149.656px",
+              "minWidth": "0px",
+              "flex": "1 1 auto",
+              "overflow": "visible"
+            },
+            "trailingStyle": {
+              "flex": "0 0 auto",
+              "whiteSpace": "normal"
+            },
+            "text": "Arrival time"
+          }
+        ]
+      },
+      "image": "images/layout-large-short-v4.png",
+      "ax": "- menu \"Sort flights\":\n  - group \"Sort order\":\n    - menuitemradio \"Departure date\" [checked]: Departure date Earliest flights first ⌘N\n    - menuitemradio \"Arrival time\": Arrival time Latest flights first ⌘N",
+      "events": [
+        {
+          "type": "click",
+          "value": "arrival"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "font": "large",
+      "shortcut": "long",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 320,
+          "clientWidth": 320
+        },
+        "popup": {
+          "x": 20,
+          "y": 109,
+          "width": 280,
+          "height": 442.90625,
+          "top": 109,
+          "right": 300,
+          "bottom": 551.90625,
+          "left": 20
+        },
+        "scrollHeight": 2252,
+        "clientHeight": 443,
+        "axName": null,
+        "rows": [
+          {
+            "id": "departure",
+            "rect": {
+              "x": 24,
+              "y": 147,
+              "width": 272,
+              "height": 1176,
+              "top": 147,
+              "right": 296,
+              "bottom": 1323,
+              "left": 24
+            },
+            "primary": {
+              "x": 72,
+              "y": 155,
+              "width": 0,
+              "height": 520,
+              "top": 155,
+              "right": 72,
+              "bottom": 675,
+              "left": 72
+            },
+            "secondary": {
+              "x": 72,
+              "y": 675,
+              "width": 0,
+              "height": 640,
+              "top": 675,
+              "right": 72,
+              "bottom": 1315,
+              "left": 72
+            },
+            "leading": {
+              "x": 40,
+              "y": 725,
+              "width": 20,
+              "height": 20,
+              "top": 725,
+              "right": 60,
+              "bottom": 745,
+              "left": 40
+            },
+            "trailing": {
+              "x": 84,
+              "y": 715,
+              "width": 206.625,
+              "height": 40,
+              "top": 715,
+              "right": 290.625,
+              "bottom": 755,
+              "left": 84
+            },
+            "primaryFont": "28px",
+            "secondaryFont": "24px",
+            "contentStyle": {
+              "width": "0px",
+              "minWidth": "0px",
+              "flex": "1 1 auto",
+              "overflow": "visible"
+            },
+            "trailingStyle": {
+              "flex": "0 0 auto",
+              "whiteSpace": "normal"
+            },
+            "text": "Departure date"
+          },
+          {
+            "id": "arrival",
+            "rect": {
+              "x": 24,
+              "y": 1325,
+              "width": 272,
+              "height": 1032,
+              "top": 1325,
+              "right": 296,
+              "bottom": 2357,
+              "left": 24
+            },
+            "primary": {
+              "x": 72,
+              "y": 1333,
+              "width": 0,
+              "height": 440,
+              "top": 1333,
+              "right": 72,
+              "bottom": 1773,
+              "left": 72
+            },
+            "secondary": {
+              "x": 72,
+              "y": 1773,
+              "width": 0,
+              "height": 576,
+              "top": 1773,
+              "right": 72,
+              "bottom": 2349,
+              "left": 72
+            },
+            "leading": {
+              "x": 40,
+              "y": 1831,
+              "width": 20,
+              "height": 20,
+              "top": 1831,
+              "right": 60,
+              "bottom": 1851,
+              "left": 40
+            },
+            "trailing": {
+              "x": 84,
+              "y": 1821,
+              "width": 206.625,
+              "height": 40,
+              "top": 1821,
+              "right": 290.625,
+              "bottom": 1861,
+              "left": 84
+            },
+            "primaryFont": "28px",
+            "secondaryFont": "24px",
+            "contentStyle": {
+              "width": "0px",
+              "minWidth": "0px",
+              "flex": "1 1 auto",
+              "overflow": "visible"
+            },
+            "trailingStyle": {
+              "flex": "0 0 auto",
+              "whiteSpace": "normal"
+            },
+            "text": "Arrival time"
+          }
+        ]
+      },
+      "image": "images/layout-large-long-v4.png",
+      "ax": "- menu \"Sort flights\":\n  - group \"Sort order\":\n    - menuitemradio \"Departure date\" [checked]: Departure date Earliest flights first Ctrl+Shift+Alt+N\n    - menuitemradio \"Arrival time\": Arrival time Latest flights first Ctrl+Shift+Alt+N",
+      "events": [
+        {
+          "type": "click",
+          "value": "arrival"
+        }
+      ],
+      "status": "FAIL"
+    }
+  ],
+  "completedAt": "2026-11-29T20:29:44.845Z"
+}

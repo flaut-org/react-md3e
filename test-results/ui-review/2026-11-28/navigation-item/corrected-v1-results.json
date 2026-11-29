@@ -1,0 +1,1455 @@
+{
+  "startedAt": "2026-11-29T21:26:49.054Z",
+  "checks": [
+    {
+      "engine": "chromium",
+      "name": "corrected expanded 2x font fixture",
+      "pass": true,
+      "evidence": {
+        "nav": {
+          "x": 715,
+          "y": 90,
+          "width": 220,
+          "height": 330
+        },
+        "expanded": "true",
+        "marker": "navigation-item-v1",
+        "width": 960,
+        "labels": [
+          {
+            "text": "Home",
+            "box": {
+              "x": 791.453125,
+              "y": 142,
+              "width": 75.546875,
+              "height": 40
+            },
+            "scrollWidth": 76,
+            "clientWidth": 76,
+            "scrollHeight": 40,
+            "clientHeight": 40,
+            "fontSize": "28px",
+            "whiteSpace": "normal"
+          },
+          {
+            "text": "International destinations and saved journeys",
+            "box": {
+              "x": 785.015625,
+              "y": 190,
+              "width": 81.984375,
+              "height": 360
+            },
+            "scrollWidth": 82,
+            "clientWidth": 82,
+            "scrollHeight": 360,
+            "clientHeight": 360,
+            "fontSize": "28px",
+            "whiteSpace": "normal"
+          },
+          {
+            "text": "Мої збережені подорожі",
+            "box": {
+              "x": 772.015625,
+              "y": 550,
+              "width": 94.984375,
+              "height": 200
+            },
+            "scrollWidth": 95,
+            "clientWidth": 95,
+            "scrollHeight": 200,
+            "clientHeight": 200,
+            "fontSize": "28px",
+            "whiteSpace": "normal"
+          }
+        ],
+        "items": [
+          {
+            "id": "home",
+            "box": {
+              "x": 775.453125,
+              "y": 134,
+              "width": 139.546875,
+              "height": 56
+            },
+            "surface": {
+              "x": 775.453125,
+              "y": 134,
+              "width": 139.546875,
+              "height": 56
+            },
+            "badge": null
+          },
+          {
+            "id": "long",
+            "box": {
+              "x": 735,
+              "y": 190,
+              "width": 180,
+              "height": 360
+            },
+            "surface": {
+              "x": 735,
+              "y": 190,
+              "width": 180,
+              "height": 360
+            },
+            "badge": {
+              "x": 751,
+              "y": 354,
+              "width": 26.015625,
+              "height": 32
+            }
+          },
+          {
+            "id": "localized",
+            "box": {
+              "x": 735,
+              "y": 550,
+              "width": 180,
+              "height": 200
+            },
+            "surface": {
+              "x": 735,
+              "y": 550,
+              "width": 180,
+              "height": 200
+            },
+            "badge": {
+              "x": 751,
+              "y": 634,
+              "width": 13.015625,
+              "height": 32
+            }
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "corrected 2x full labels wrap without clipping",
+      "pass": true,
+      "evidence": {
+        "nav": {
+          "x": 715,
+          "y": 90,
+          "width": 220,
+          "height": 330
+        },
+        "expanded": "true",
+        "marker": "navigation-item-v1",
+        "width": 960,
+        "labels": [
+          {
+            "text": "Home",
+            "box": {
+              "x": 791.453125,
+              "y": 142,
+              "width": 75.546875,
+              "height": 40
+            },
+            "scrollWidth": 76,
+            "clientWidth": 76,
+            "scrollHeight": 40,
+            "clientHeight": 40,
+            "fontSize": "28px",
+            "whiteSpace": "normal"
+          },
+          {
+            "text": "International destinations and saved journeys",
+            "box": {
+              "x": 785.015625,
+              "y": 190,
+              "width": 81.984375,
+              "height": 360
+            },
+            "scrollWidth": 82,
+            "clientWidth": 82,
+            "scrollHeight": 360,
+            "clientHeight": 360,
+            "fontSize": "28px",
+            "whiteSpace": "normal"
+          },
+          {
+            "text": "Мої збережені подорожі",
+            "box": {
+              "x": 772.015625,
+              "y": 550,
+              "width": 94.984375,
+              "height": 200
+            },
+            "scrollWidth": 95,
+            "clientWidth": 95,
+            "scrollHeight": 200,
+            "clientHeight": 200,
+            "fontSize": "28px",
+            "whiteSpace": "normal"
+          }
+        ],
+        "items": [
+          {
+            "id": "home",
+            "box": {
+              "x": 775.453125,
+              "y": 134,
+              "width": 139.546875,
+              "height": 56
+            },
+            "surface": {
+              "x": 775.453125,
+              "y": 134,
+              "width": 139.546875,
+              "height": 56
+            },
+            "badge": null
+          },
+          {
+            "id": "long",
+            "box": {
+              "x": 735,
+              "y": 190,
+              "width": 180,
+              "height": 360
+            },
+            "surface": {
+              "x": 735,
+              "y": 190,
+              "width": 180,
+              "height": 360
+            },
+            "badge": {
+              "x": 751,
+              "y": 354,
+              "width": 26.015625,
+              "height": 32
+            }
+          },
+          {
+            "id": "localized",
+            "box": {
+              "x": 735,
+              "y": 550,
+              "width": 180,
+              "height": 200
+            },
+            "surface": {
+              "x": 735,
+              "y": 550,
+              "width": 180,
+              "height": 200
+            },
+            "badge": {
+              "x": 751,
+              "y": 634,
+              "width": 13.015625,
+              "height": 32
+            }
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "official full-row unused area ltr",
+      "pass": false,
+      "evidence": {
+        "nav": {
+          "x": 24,
+          "y": 89,
+          "width": 197.71875,
+          "height": 380
+        },
+        "target": {
+          "x": 44,
+          "y": 301,
+          "width": 116.796875,
+          "height": 56
+        },
+        "point": {
+          "x": 196.71875,
+          "y": 329
+        },
+        "outsideTarget": true,
+        "hit": {
+          "tag": "DIV"
+        },
+        "afterSpace": "home",
+        "afterPill": "account",
+        "events": [
+          {
+            "time": 702,
+            "type": "focus",
+            "id": "account"
+          },
+          {
+            "time": 702.1999999880791,
+            "type": "click",
+            "id": "account",
+            "native": "click"
+          },
+          {
+            "time": 702.1999999880791,
+            "type": "change",
+            "value": "account",
+            "preventedBefore": false
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "official full-row unused area rtl",
+      "pass": false,
+      "evidence": {
+        "nav": {
+          "x": 738.265625,
+          "y": 89,
+          "width": 197.734375,
+          "height": 380
+        },
+        "target": {
+          "x": 799.203125,
+          "y": 301,
+          "width": 116.796875,
+          "height": 56
+        },
+        "point": {
+          "x": 763.265625,
+          "y": 329
+        },
+        "outsideTarget": true,
+        "hit": {
+          "tag": "DIV"
+        },
+        "afterSpace": "home",
+        "afterPill": "account",
+        "events": [
+          {
+            "time": 643.1999999880791,
+            "type": "focus",
+            "id": "account"
+          },
+          {
+            "time": 643.3000000119209,
+            "type": "click",
+            "id": "account",
+            "native": "click"
+          },
+          {
+            "time": 643.3000000119209,
+            "type": "change",
+            "value": "account",
+            "preventedBefore": false
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "disabled function control semantic suppression",
+      "pass": false,
+      "evidence": {
+        "disabled": {
+          "tag": "DIV",
+          "role": null,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "disabled": "",
+          "dataDisabled": "",
+          "color": "rgb(97, 93, 104)"
+        },
+        "ordinaryTabs": [
+          "intrinsic",
+          "function",
+          "nativeFunction",
+          "functionDisabled",
+          "props",
+          "bareButton",
+          "bareDiv",
+          "after"
+        ],
+        "disabledClickEvents": [],
+        "nativeFunctionEvents": [
+          {
+            "time": 647.6000000238419,
+            "type": "focus",
+            "id": "before"
+          },
+          {
+            "time": 652.4000000357628,
+            "type": "focus",
+            "id": "intrinsic"
+          },
+          {
+            "time": 656,
+            "type": "focus",
+            "id": "function"
+          },
+          {
+            "time": 657.8000000119209,
+            "type": "focus",
+            "id": "nativeFunction"
+          },
+          {
+            "time": 659.1999999880791,
+            "type": "focus",
+            "id": "functionDisabled"
+          },
+          {
+            "time": 702.1000000238419,
+            "type": "focus",
+            "id": "props"
+          },
+          {
+            "time": 703.9000000357628,
+            "type": "focus",
+            "id": "bareButton"
+          },
+          {
+            "time": 705.1000000238419,
+            "type": "focus",
+            "id": "bareDiv"
+          },
+          {
+            "time": 706.8000000119209,
+            "type": "focus",
+            "id": "after"
+          },
+          {
+            "time": 711.9000000357628,
+            "type": "focus",
+            "id": "functionDisabled"
+          },
+          {
+            "time": 719.1000000238419,
+            "type": "focus",
+            "id": "nativeFunction"
+          },
+          {
+            "time": 719.8000000119209,
+            "type": "click",
+            "id": "nativeFunction",
+            "native": "click"
+          },
+          {
+            "time": 719.8000000119209,
+            "type": "change",
+            "value": "nativeFunction",
+            "preventedBefore": false
+          }
+        ],
+        "snapshot": "- navigation \"QA destinations\":\n  - button \"Intrinsic div\"\n  - text: Function div\n  - button \"Function button\"\n  - button \"Intrinsic disabled\" [disabled]\n  - text: Function disabled\n  - button \"Forwarded props\""
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "native link Space scrolls without activation",
+      "pass": true,
+      "evidence": {
+        "navSpace": {
+          "scroll": 680,
+          "events": [
+            {
+              "time": 642,
+              "type": "focus",
+              "id": "saved"
+            }
+          ],
+          "current": "home"
+        },
+        "bareSpace": {
+          "scroll": 680
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "corrected expanded 2x font fixture",
+      "pass": true,
+      "evidence": {
+        "nav": {
+          "x": 715,
+          "y": 92,
+          "width": 220,
+          "height": 330
+        },
+        "expanded": "true",
+        "marker": "navigation-item-v1",
+        "width": 960,
+        "labels": [
+          {
+            "text": "Home",
+            "box": {
+              "x": 791.4666748046875,
+              "y": 144,
+              "width": 75.53334045410156,
+              "height": 40
+            },
+            "scrollWidth": 76,
+            "clientWidth": 76,
+            "scrollHeight": 40,
+            "clientHeight": 40,
+            "fontSize": "28px",
+            "whiteSpace": "normal"
+          },
+          {
+            "text": "International destinations and saved journeys",
+            "box": {
+              "x": 785,
+              "y": 192,
+              "width": 82,
+              "height": 360
+            },
+            "scrollWidth": 82,
+            "clientWidth": 82,
+            "scrollHeight": 360,
+            "clientHeight": 360,
+            "fontSize": "28px",
+            "whiteSpace": "normal"
+          },
+          {
+            "text": "Мої збережені подорожі",
+            "box": {
+              "x": 772,
+              "y": 552,
+              "width": 95,
+              "height": 200
+            },
+            "scrollWidth": 95,
+            "clientWidth": 95,
+            "scrollHeight": 200,
+            "clientHeight": 200,
+            "fontSize": "28px",
+            "whiteSpace": "normal"
+          }
+        ],
+        "items": [
+          {
+            "id": "home",
+            "box": {
+              "x": 775.4666748046875,
+              "y": 136,
+              "width": 139.53334045410156,
+              "height": 56
+            },
+            "surface": {
+              "x": 775.4666748046875,
+              "y": 136,
+              "width": 139.53334045410156,
+              "height": 56
+            },
+            "badge": null
+          },
+          {
+            "id": "long",
+            "box": {
+              "x": 735,
+              "y": 192,
+              "width": 180,
+              "height": 360
+            },
+            "surface": {
+              "x": 735,
+              "y": 192,
+              "width": 180,
+              "height": 360
+            },
+            "badge": {
+              "x": 751,
+              "y": 356,
+              "width": 26,
+              "height": 32
+            }
+          },
+          {
+            "id": "localized",
+            "box": {
+              "x": 735,
+              "y": 552,
+              "width": 180,
+              "height": 200
+            },
+            "surface": {
+              "x": 735,
+              "y": 552,
+              "width": 180,
+              "height": 200
+            },
+            "badge": {
+              "x": 751,
+              "y": 636,
+              "width": 13,
+              "height": 32
+            }
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "corrected 2x full labels wrap without clipping",
+      "pass": true,
+      "evidence": {
+        "nav": {
+          "x": 715,
+          "y": 92,
+          "width": 220,
+          "height": 330
+        },
+        "expanded": "true",
+        "marker": "navigation-item-v1",
+        "width": 960,
+        "labels": [
+          {
+            "text": "Home",
+            "box": {
+              "x": 791.4666748046875,
+              "y": 144,
+              "width": 75.53334045410156,
+              "height": 40
+            },
+            "scrollWidth": 76,
+            "clientWidth": 76,
+            "scrollHeight": 40,
+            "clientHeight": 40,
+            "fontSize": "28px",
+            "whiteSpace": "normal"
+          },
+          {
+            "text": "International destinations and saved journeys",
+            "box": {
+              "x": 785,
+              "y": 192,
+              "width": 82,
+              "height": 360
+            },
+            "scrollWidth": 82,
+            "clientWidth": 82,
+            "scrollHeight": 360,
+            "clientHeight": 360,
+            "fontSize": "28px",
+            "whiteSpace": "normal"
+          },
+          {
+            "text": "Мої збережені подорожі",
+            "box": {
+              "x": 772,
+              "y": 552,
+              "width": 95,
+              "height": 200
+            },
+            "scrollWidth": 95,
+            "clientWidth": 95,
+            "scrollHeight": 200,
+            "clientHeight": 200,
+            "fontSize": "28px",
+            "whiteSpace": "normal"
+          }
+        ],
+        "items": [
+          {
+            "id": "home",
+            "box": {
+              "x": 775.4666748046875,
+              "y": 136,
+              "width": 139.53334045410156,
+              "height": 56
+            },
+            "surface": {
+              "x": 775.4666748046875,
+              "y": 136,
+              "width": 139.53334045410156,
+              "height": 56
+            },
+            "badge": null
+          },
+          {
+            "id": "long",
+            "box": {
+              "x": 735,
+              "y": 192,
+              "width": 180,
+              "height": 360
+            },
+            "surface": {
+              "x": 735,
+              "y": 192,
+              "width": 180,
+              "height": 360
+            },
+            "badge": {
+              "x": 751,
+              "y": 356,
+              "width": 26,
+              "height": 32
+            }
+          },
+          {
+            "id": "localized",
+            "box": {
+              "x": 735,
+              "y": 552,
+              "width": 180,
+              "height": 200
+            },
+            "surface": {
+              "x": 735,
+              "y": 552,
+              "width": 180,
+              "height": 200
+            },
+            "badge": {
+              "x": 751,
+              "y": 636,
+              "width": 13,
+              "height": 32
+            }
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "official full-row unused area ltr",
+      "pass": false,
+      "evidence": {
+        "nav": {
+          "x": 24,
+          "y": 91,
+          "width": 197.6999969482422,
+          "height": 380
+        },
+        "target": {
+          "x": 44,
+          "y": 303,
+          "width": 116.7833251953125,
+          "height": 56
+        },
+        "point": {
+          "x": 196.6999969482422,
+          "y": 331
+        },
+        "outsideTarget": true,
+        "hit": {
+          "tag": "DIV"
+        },
+        "afterSpace": "home",
+        "afterPill": "account",
+        "events": [
+          {
+            "time": 799,
+            "type": "focus",
+            "id": "account"
+          },
+          {
+            "time": 800,
+            "type": "click",
+            "id": "account",
+            "native": "click"
+          },
+          {
+            "time": 800,
+            "type": "change",
+            "value": "account",
+            "preventedBefore": false
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "official full-row unused area rtl",
+      "pass": false,
+      "evidence": {
+        "nav": {
+          "x": 738.2999877929688,
+          "y": 91,
+          "width": 197.70001220703125,
+          "height": 380
+        },
+        "target": {
+          "x": 799.2166748046875,
+          "y": 303,
+          "width": 116.7833251953125,
+          "height": 56
+        },
+        "point": {
+          "x": 763.2999877929688,
+          "y": 331
+        },
+        "outsideTarget": true,
+        "hit": {
+          "tag": "DIV"
+        },
+        "afterSpace": "home",
+        "afterPill": "account",
+        "events": [
+          {
+            "time": 777,
+            "type": "focus",
+            "id": "account"
+          },
+          {
+            "time": 778,
+            "type": "click",
+            "id": "account",
+            "native": "click"
+          },
+          {
+            "time": 778,
+            "type": "change",
+            "value": "account",
+            "preventedBefore": false
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "disabled function control semantic suppression",
+      "pass": false,
+      "evidence": {
+        "disabled": {
+          "tag": "DIV",
+          "role": null,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "disabled": "",
+          "dataDisabled": "",
+          "color": "rgb(97, 93, 104)"
+        },
+        "ordinaryTabs": [
+          "intrinsic",
+          "function",
+          "nativeFunction",
+          "functionDisabled",
+          "props",
+          "bareButton",
+          "bareDiv",
+          "after"
+        ],
+        "disabledClickEvents": [],
+        "nativeFunctionEvents": [
+          {
+            "time": 772,
+            "type": "focus",
+            "id": "before"
+          },
+          {
+            "time": 775,
+            "type": "focus",
+            "id": "intrinsic"
+          },
+          {
+            "time": 777,
+            "type": "focus",
+            "id": "function"
+          },
+          {
+            "time": 778,
+            "type": "focus",
+            "id": "nativeFunction"
+          },
+          {
+            "time": 779,
+            "type": "focus",
+            "id": "functionDisabled"
+          },
+          {
+            "time": 781,
+            "type": "focus",
+            "id": "props"
+          },
+          {
+            "time": 781,
+            "type": "focus",
+            "id": "bareButton"
+          },
+          {
+            "time": 782,
+            "type": "focus",
+            "id": "bareDiv"
+          },
+          {
+            "time": 784,
+            "type": "focus",
+            "id": "after"
+          },
+          {
+            "time": 786,
+            "type": "focus",
+            "id": "functionDisabled"
+          },
+          {
+            "time": 800,
+            "type": "focus",
+            "id": "nativeFunction"
+          },
+          {
+            "time": 802,
+            "type": "click",
+            "id": "nativeFunction",
+            "native": "click"
+          },
+          {
+            "time": 802,
+            "type": "change",
+            "value": "nativeFunction",
+            "preventedBefore": false
+          }
+        ],
+        "snapshot": "- navigation \"QA destinations\":\n  - button \"Intrinsic div\"\n  - text: Function div\n  - button \"Function button\"\n  - button \"Intrinsic disabled\" [disabled]\n  - text: Function disabled\n  - button \"Forwarded props\""
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "native link Space scrolls without activation",
+      "pass": true,
+      "evidence": {
+        "navSpace": {
+          "scroll": 688,
+          "events": [
+            {
+              "time": 725,
+              "type": "focus",
+              "id": "saved"
+            }
+          ],
+          "current": "home"
+        },
+        "bareSpace": {
+          "scroll": 688
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "corrected expanded 2x font fixture",
+      "pass": true,
+      "evidence": {
+        "nav": {
+          "x": 715,
+          "y": 90.3125,
+          "width": 220,
+          "height": 330
+        },
+        "expanded": "true",
+        "marker": "navigation-item-v1",
+        "width": 960,
+        "labels": [
+          {
+            "text": "Home",
+            "box": {
+              "x": 791.453125,
+              "y": 142.3125,
+              "width": 75.546875,
+              "height": 40
+            },
+            "scrollWidth": 76,
+            "clientWidth": 76,
+            "scrollHeight": 40,
+            "clientHeight": 40,
+            "fontSize": "28px",
+            "whiteSpace": "normal"
+          },
+          {
+            "text": "International destinations and saved journeys",
+            "box": {
+              "x": 785.015625,
+              "y": 190.3125,
+              "width": 81.984375,
+              "height": 360
+            },
+            "scrollWidth": 82,
+            "clientWidth": 82,
+            "scrollHeight": 360,
+            "clientHeight": 360,
+            "fontSize": "28px",
+            "whiteSpace": "normal"
+          },
+          {
+            "text": "Мої збережені подорожі",
+            "box": {
+              "x": 772.015625,
+              "y": 550.3125,
+              "width": 94.984375,
+              "height": 200
+            },
+            "scrollWidth": 95,
+            "clientWidth": 95,
+            "scrollHeight": 200,
+            "clientHeight": 200,
+            "fontSize": "28px",
+            "whiteSpace": "normal"
+          }
+        ],
+        "items": [
+          {
+            "id": "home",
+            "box": {
+              "x": 775.453125,
+              "y": 134.3125,
+              "width": 139.546875,
+              "height": 56
+            },
+            "surface": {
+              "x": 775.453125,
+              "y": 134.3125,
+              "width": 139.546875,
+              "height": 56
+            },
+            "badge": null
+          },
+          {
+            "id": "long",
+            "box": {
+              "x": 735,
+              "y": 190.3125,
+              "width": 180,
+              "height": 360
+            },
+            "surface": {
+              "x": 735,
+              "y": 190.3125,
+              "width": 180,
+              "height": 360
+            },
+            "badge": {
+              "x": 751,
+              "y": 354.3125,
+              "width": 26.015625,
+              "height": 32
+            }
+          },
+          {
+            "id": "localized",
+            "box": {
+              "x": 735,
+              "y": 550.3125,
+              "width": 180,
+              "height": 200
+            },
+            "surface": {
+              "x": 735,
+              "y": 550.3125,
+              "width": 180,
+              "height": 200
+            },
+            "badge": {
+              "x": 751,
+              "y": 634.3125,
+              "width": 13.015625,
+              "height": 32
+            }
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "corrected 2x full labels wrap without clipping",
+      "pass": true,
+      "evidence": {
+        "nav": {
+          "x": 715,
+          "y": 90.3125,
+          "width": 220,
+          "height": 330
+        },
+        "expanded": "true",
+        "marker": "navigation-item-v1",
+        "width": 960,
+        "labels": [
+          {
+            "text": "Home",
+            "box": {
+              "x": 791.453125,
+              "y": 142.3125,
+              "width": 75.546875,
+              "height": 40
+            },
+            "scrollWidth": 76,
+            "clientWidth": 76,
+            "scrollHeight": 40,
+            "clientHeight": 40,
+            "fontSize": "28px",
+            "whiteSpace": "normal"
+          },
+          {
+            "text": "International destinations and saved journeys",
+            "box": {
+              "x": 785.015625,
+              "y": 190.3125,
+              "width": 81.984375,
+              "height": 360
+            },
+            "scrollWidth": 82,
+            "clientWidth": 82,
+            "scrollHeight": 360,
+            "clientHeight": 360,
+            "fontSize": "28px",
+            "whiteSpace": "normal"
+          },
+          {
+            "text": "Мої збережені подорожі",
+            "box": {
+              "x": 772.015625,
+              "y": 550.3125,
+              "width": 94.984375,
+              "height": 200
+            },
+            "scrollWidth": 95,
+            "clientWidth": 95,
+            "scrollHeight": 200,
+            "clientHeight": 200,
+            "fontSize": "28px",
+            "whiteSpace": "normal"
+          }
+        ],
+        "items": [
+          {
+            "id": "home",
+            "box": {
+              "x": 775.453125,
+              "y": 134.3125,
+              "width": 139.546875,
+              "height": 56
+            },
+            "surface": {
+              "x": 775.453125,
+              "y": 134.3125,
+              "width": 139.546875,
+              "height": 56
+            },
+            "badge": null
+          },
+          {
+            "id": "long",
+            "box": {
+              "x": 735,
+              "y": 190.3125,
+              "width": 180,
+              "height": 360
+            },
+            "surface": {
+              "x": 735,
+              "y": 190.3125,
+              "width": 180,
+              "height": 360
+            },
+            "badge": {
+              "x": 751,
+              "y": 354.3125,
+              "width": 26.015625,
+              "height": 32
+            }
+          },
+          {
+            "id": "localized",
+            "box": {
+              "x": 735,
+              "y": 550.3125,
+              "width": 180,
+              "height": 200
+            },
+            "surface": {
+              "x": 735,
+              "y": 550.3125,
+              "width": 180,
+              "height": 200
+            },
+            "badge": {
+              "x": 751,
+              "y": 634.3125,
+              "width": 13.015625,
+              "height": 32
+            }
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "official full-row unused area ltr",
+      "pass": false,
+      "evidence": {
+        "nav": {
+          "x": 24,
+          "y": 89.3125,
+          "width": 197.71875,
+          "height": 380
+        },
+        "target": {
+          "x": 44,
+          "y": 301.3125,
+          "width": 116.796875,
+          "height": 56
+        },
+        "point": {
+          "x": 196.71875,
+          "y": 329.3125
+        },
+        "outsideTarget": true,
+        "hit": {
+          "tag": "DIV"
+        },
+        "afterSpace": "home",
+        "afterPill": "account",
+        "events": [
+          {
+            "time": 771,
+            "type": "focus",
+            "id": "account"
+          },
+          {
+            "time": 771,
+            "type": "click",
+            "id": "account",
+            "native": "click"
+          },
+          {
+            "time": 771,
+            "type": "change",
+            "value": "account",
+            "preventedBefore": false
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "official full-row unused area rtl",
+      "pass": false,
+      "evidence": {
+        "nav": {
+          "x": 738.28125,
+          "y": 89.3125,
+          "width": 197.71875,
+          "height": 380
+        },
+        "target": {
+          "x": 799.203125,
+          "y": 301.3125,
+          "width": 116.796875,
+          "height": 56
+        },
+        "point": {
+          "x": 763.28125,
+          "y": 329.3125
+        },
+        "outsideTarget": true,
+        "hit": {
+          "tag": "DIV"
+        },
+        "afterSpace": "home",
+        "afterPill": "account",
+        "events": [
+          {
+            "time": 778,
+            "type": "focus",
+            "id": "account"
+          },
+          {
+            "time": 778,
+            "type": "click",
+            "id": "account",
+            "native": "click"
+          },
+          {
+            "time": 778,
+            "type": "change",
+            "value": "account",
+            "preventedBefore": false
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "disabled function control semantic suppression",
+      "pass": false,
+      "evidence": {
+        "disabled": {
+          "tag": "DIV",
+          "role": null,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "disabled": "",
+          "dataDisabled": "",
+          "color": "rgb(97, 93, 104)"
+        },
+        "ordinaryTabs": [
+          "intrinsic",
+          "function",
+          "nativeFunction",
+          "functionDisabled",
+          "props",
+          "bareDiv",
+          "after",
+          "BODY"
+        ],
+        "disabledClickEvents": [],
+        "nativeFunctionEvents": [
+          {
+            "time": 769,
+            "type": "focus",
+            "id": "before"
+          },
+          {
+            "time": 771,
+            "type": "focus",
+            "id": "intrinsic"
+          },
+          {
+            "time": 773,
+            "type": "focus",
+            "id": "function"
+          },
+          {
+            "time": 774,
+            "type": "focus",
+            "id": "nativeFunction"
+          },
+          {
+            "time": 775,
+            "type": "focus",
+            "id": "functionDisabled"
+          },
+          {
+            "time": 776,
+            "type": "focus",
+            "id": "props"
+          },
+          {
+            "time": 778,
+            "type": "focus",
+            "id": "bareDiv"
+          },
+          {
+            "time": 779,
+            "type": "focus",
+            "id": "after"
+          },
+          {
+            "time": 783,
+            "type": "focus",
+            "id": "functionDisabled"
+          },
+          {
+            "time": 790,
+            "type": "focus",
+            "id": "nativeFunction"
+          },
+          {
+            "time": 792,
+            "type": "click",
+            "id": "nativeFunction",
+            "native": "click"
+          },
+          {
+            "time": 792,
+            "type": "change",
+            "value": "nativeFunction",
+            "preventedBefore": false
+          }
+        ],
+        "snapshot": "- navigation \"QA destinations\":\n  - button \"Intrinsic div\"\n  - text: Function div\n  - button \"Function button\"\n  - button \"Intrinsic disabled\" [disabled]\n  - text: Function disabled\n  - button \"Forwarded props\""
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "native link Space scrolls without activation",
+      "pass": true,
+      "evidence": {
+        "navSpace": {
+          "scroll": 680,
+          "events": [
+            {
+              "time": 739,
+              "type": "focus",
+              "id": "saved"
+            }
+          ],
+          "current": "home"
+        },
+        "bareSpace": {
+          "scroll": 680
+        }
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "SSR without JavaScript initial item styles/current",
+      "pass": true,
+      "evidence": {
+        "display": "flex",
+        "items": [
+          {
+            "name": "⌂HomeHome",
+            "current": "page",
+            "height": 64
+          },
+          {
+            "name": "⌕ExploreExplore",
+            "current": null,
+            "height": 64
+          }
+        ]
+      }
+    }
+  ],
+  "observations": [
+    {
+      "engine": "chromium",
+      "name": "forced-colors actual UA substitution control",
+      "media": true,
+      "supports": true,
+      "auto": {
+        "color": "rgb(0, 0, 0)",
+        "background": "rgb(255, 255, 255)"
+      },
+      "none": {
+        "color": "rgb(255, 0, 0)",
+        "background": "rgb(0, 255, 0)"
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "forced-colors actual UA substitution control",
+      "media": true,
+      "supports": true,
+      "auto": {
+        "color": "rgb(0, 0, 0)",
+        "background": "rgb(233, 233, 237)"
+      },
+      "none": {
+        "color": "rgb(255, 0, 0)",
+        "background": "rgb(0, 255, 0)"
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "forced-colors actual UA substitution control",
+      "media": true,
+      "supports": false,
+      "auto": {
+        "color": "rgb(255, 0, 0)",
+        "background": "rgb(0, 255, 0)"
+      },
+      "none": {
+        "color": "rgb(255, 0, 0)",
+        "background": "rgb(0, 255, 0)"
+      }
+    },
+    {
+      "name": "Next source composition responses",
+      "htmlStatus": 200,
+      "serverHome": true,
+      "rscStatus": 200,
+      "rscType": "text/x-component",
+      "clientReferences": true,
+      "streamed": true
+    }
+  ],
+  "errors": [],
+  "completedAt": "2026-11-29T21:27:11.534Z"
+}

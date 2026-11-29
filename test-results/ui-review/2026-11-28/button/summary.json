@@ -1,0 +1,171 @@
+{
+  "component": "Button",
+  "slug": "button",
+  "result": "FAIL",
+  "discoverySavedAt": "2026-11-28T19:27:20Z",
+  "firstUiCheckAt": "2026-11-28T19:28:51.810Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "workaround": "isolated CFFIXED_USER_HOME"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "checklist": {
+    "Functional correctness": {
+      "status": "FAIL",
+      "evidence": "Native/form/controlled/loading behavior passed executed cases; custom non-native component keyboard action fails BTN-F01. Generic action support not universally valid. Native hidden root preservation also fails BTN-F04 (fresh3engine controls)."
+    },
+    "Behavioral correctness": {
+      "status": "FAIL",
+      "evidence": "BTN-F01; rapid press cleanup/unmount passed Chromium; nested-dialog restoration unresolved (parent-specific attribution)."
+    },
+    "Visual correctness": {
+      "status": "FAIL",
+      "evidence": "BTN-F02; native matrix/Storybook/light/dark/RTL/forced-color images actually viewed; full official spec unavailable. Native hidden root preservation also fails BTN-F04 (fresh3engine controls)."
+    },
+    "Motion correctness": {
+      "status": "UNVERIFIED",
+      "evidence": "Pressed bounding stability and normal/reduced samples passed all three engines (42–79 paired frames, maximum gap46ms, no truncation/violations); pressed50/140 native captures viewed. Full selection/loading/interruption trajectory and native video continuity not comprehensively recorded."
+    },
+    "Layout stability": {
+      "status": "FAIL",
+      "evidence": "BTN-F02 enlarged text escapes bounds. Loading endpoint button and neighbor boxes unchanged; pressed paired rectangle constraints passed."
+    },
+    "Accessibility": {
+      "status": "FAIL",
+      "evidence": "BTN-F01 keyboard/role and BTN-F02 perceivability. Axe #controls had zero violations in executed three-engine scans; it did not establish custom-div action semantics. Native hidden root preservation also fails BTN-F04 (fresh3engine controls)."
+    },
+    "Keyboard interaction": {
+      "status": "FAIL",
+      "evidence": "BTN-F01; native buttons and string-div Enter/Space and custom href link Enter worked, native frozen toggle remained false. Native hidden root preservation also fails BTN-F04 (fresh3engine controls)."
+    },
+    "Touch interaction": {
+      "status": "UNVERIFIED",
+      "evidence": "Chromium emulated 390px touch tap fired exactly once; physical devices, touch scrolling/cancellation and other engines not exercised."
+    },
+    "Responsive behavior": {
+      "status": "FAIL",
+      "evidence": "BTN-F02 confirmed all engines; 320px viewport and 200% text; original matrix fixture overflow isolated before attribution."
+    },
+    "Integration": {
+      "status": "FAIL",
+      "evidence": "BTN-F01 custom composition failure; native form + custom routing anchors work; constrained parent BTN-F02; nested Dialog focus restoration remains unverified/assigned to owner. Native hidden root preservation also fails BTN-F04 (fresh3engine controls)."
+    },
+    "Theme compatibility": {
+      "status": "PASS",
+      "evidence": "Executed default light/dark RTL and production forest/static/nested theme states render with expected distinct colors. Scoped only to viewed/tested themes; all arbitrary token overrides not claimed."
+    },
+    "RTL": {
+      "status": "UNVERIFIED",
+      "evidence": "Dark RTL native screenshots viewed all engines; base layout usable. Enlarged localized RTL and every icon/variant ordering combination not exhaustively measured."
+    },
+    "SSR and hydration": {
+      "status": "PASS",
+      "evidence": "Production Next / HTTP200 with JS disabled: native server Continue button height40 and styled RGB72,103,56. Fresh JS consumer hydrated without pageerrors, clickCount1, selected=true, normal form count0 then submit1. Chromium only."
+    },
+    "RSC compatibility": {
+      "status": "PASS",
+      "evidence": "Production RSC page imports built Button, emits native HTML; Button intentional use-client boundary preserved in source/built graph. Scope is executed production route; full streaming/bundler matrix not rerun."
+    },
+    "Browser compatibility": {
+      "status": "FAIL",
+      "evidence": "Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME workaround), WebKit27.2: same two defects. Other OS/browser versions and native iOS unverified."
+    }
+  },
+  "findingsCount": 4,
+  "methodologyGaps": [
+    "Existing polymorphic tests cover component=\"div\" and custom routing anchors, but not a function component producing a non-native element; typeof component is not a DOM semantics oracle.",
+    "Existing Button screenshots/default axe scans do not cover fullWidth localized labels at 200% text or infer the intended action role of a focusable div.",
+    "The shared bounding-rectangle recorder does not sample border-radius; geometry PASS cannot establish pressed-shape interpolation without separate native frames or dedicated style samples.",
+    "The initial diagnostic fixture had a fixed 280px parent inside only256px of padded space; the audit retained it and used a corrected isolated 280px-inside320px control before confirming component overflow.",
+    "Axe zero violations did not detect the missing intended button role on a focusable custom div; real input and public-contract-derived semantics checks are necessary.",
+    "Vite7 does not reliably watch diagnostic files under test-results; use new immutable module names plus an actual React-rendered fixture version marker when changing a consumer. Focused cache-control recheck reproduced both Button defects.",
+    "Native hidden forwarding must be tested against actual presentation, focus and accessibility behavior. An attribute-presence assertion misses authored display rules that override UA hidden styles.",
+    "A web-tool JavaScript shell is not proof an official source is inaccessible. Real-browser route access control corrected this limitation; preserve discovery timing and reconcile new source constraints before affected reruns."
+  ],
+  "unverified": [
+    "Full Figma parity and exhaustive official token/image/animated-reference conformance; exact Button Specs/Guidelines now independently accessed in real Chromium and reconciled.",
+    "Canonical Linux screenshot comparisons and baseline signoff; none updated or approved.",
+    "Physical touch devices, assistive technologies, real iOS/Safari, other OS/browser versions.",
+    "Touch-scroll cancellation, all rapid disable/selection/loading transitions, complete normal-motion native video continuity.",
+    "Earlier nested Dialog restoration observation was not attributed to Button. Dialog owner separately found accepted-close cases settle correctly; Button did not independently rerun that larger matrix.",
+    "Arbitrary theme overrides, every RTL/enlarged-text/variant/icon composition and full package streaming/bundler/performance checks."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/button/chromium-normal.png",
+    "test-results/ui-review/2026-11-28/button/chromium-large-text.png",
+    "test-results/ui-review/2026-11-28/button/chromium-no-preference-press-50.png",
+    "test-results/ui-review/2026-11-28/button/chromium-no-preference-press-140.png",
+    "test-results/ui-review/2026-11-28/button/chromium-reduce-press-50.png",
+    "test-results/ui-review/2026-11-28/button/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/button/chromium-isolated-100.png",
+    "test-results/ui-review/2026-11-28/button/chromium-isolated-200.png",
+    "test-results/ui-review/2026-11-28/button/firefox-isolated-200.png",
+    "test-results/ui-review/2026-11-28/button/webkit-isolated-200.png",
+    "test-results/ui-review/2026-11-28/button/chromium-custom-component.png",
+    "test-results/ui-review/2026-11-28/button/storybook-variants.png",
+    "test-results/ui-review/2026-11-28/button/firefox-no-preference-press-50.png",
+    "test-results/ui-review/2026-11-28/button/firefox-no-preference-press-140.png",
+    "test-results/ui-review/2026-11-28/button/firefox-reduce-press-50.png",
+    "test-results/ui-review/2026-11-28/button/webkit-no-preference-press-50.png",
+    "test-results/ui-review/2026-11-28/button/webkit-no-preference-press-140.png",
+    "test-results/ui-review/2026-11-28/button/webkit-reduce-press-50.png",
+    "test-results/ui-review/2026-11-28/button/chromium-dark-rtl.png",
+    "test-results/ui-review/2026-11-28/button/next-no-javascript.png",
+    "test-results/ui-review/2026-11-28/button/next-hydrated.png",
+    "test-results/ui-review/2026-11-28/button/contact-sheet.png",
+    "test-results/ui-review/2026-11-28/button/chromium-cache-control-v2-200.png",
+    "test-results/ui-review/2026-11-28/button/firefox-cache-control-v2-200.png",
+    "test-results/ui-review/2026-11-28/button/webkit-cache-control-v2-200.png",
+    "test-results/ui-review/2026-11-28/button/chromium-native-hidden-v3.png",
+    "test-results/ui-review/2026-11-28/button/firefox-native-hidden-v3.png",
+    "test-results/ui-review/2026-11-28/button/webkit-native-hidden-v3.png",
+    "test-results/ui-review/2026-11-28/button/official-specs-relevant-crop.png",
+    "test-results/ui-review/2026-11-28/button/official-guidelines-relevant-crop.png",
+    "test-results/ui-review/2026-11-28/button/official-specs-stable-crop.png",
+    "test-results/ui-review/2026-11-28/button/official-guidelines-stable-crop.png",
+    "test-results/ui-review/2026-11-28/button/reconciled-label-100.png",
+    "test-results/ui-review/2026-11-28/button/reconciled-label-200.png"
+  ],
+  "cacheControlRecheck": {
+    "at": "2026-11-28T19:43:12.141Z",
+    "status": "PASS",
+    "scope": "Focused evidence adequacy only; both existing defects reproduced with immutable new module and actual DOM marker in all three engines.",
+    "artifact": "test-results/ui-review/2026-11-28/button/cache-control-results.json"
+  },
+  "nativeHiddenFocusedCheck": {
+    "invariant": "BTN-A16",
+    "status": "FAIL",
+    "finding": "BTN-F04",
+    "discoverySavedAt": "2026-11-28T21:19:09Z",
+    "firstUiCheckAt": "2026-11-28T21:19:58.994Z",
+    "evidence": "test-results/ui-review/2026-11-28/button/hidden-results.json",
+    "scope": "Button default/fullWidth/href roots, native button/anchor controls and visible controls;3engines; no consumer display override."
+  },
+  "officialSourceReconciliation": {
+    "status": "completed",
+    "newInvariant": "BTN-A17 (single-line visible label/container relationship), appended before bounded rerun; original inventory retained.",
+    "findingsBefore": 4,
+    "findingsAfter": 4,
+    "dispositionChanges": 0,
+    "recommendationChanges": [
+      "BTN-F02 solution/acceptance updated to preserve official single-line label guidance rather than recommending unqualified wrapping/truncation."
+    ],
+    "boundedControl": "Fresh button-official-reconcile-v4 fixture; concise3word label;100%/200% measured in Chromium; existing broader3engine evidence unchanged.",
+    "limitations": [
+      "Figma not accessed; no full pixel/token/animated-reference parity claim.",
+      "Some lazy-loaded source image diagrams were blurred/not fully resolved in crops; text and DOM table content were readable.",
+      "No component-specific /styles route;404 client fallback overview recorded honestly."
+    ],
+    "sourceAccessArtifact": "test-results/ui-review/2026-11-28/button/source-access-control.json"
+  }
+}

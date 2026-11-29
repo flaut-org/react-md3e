@@ -1,0 +1,1148 @@
+{
+  "menu-late-callback-container": {
+    "primaryKey": "Menu:MNU-F01",
+    "component": "Menu, FabMenu, Popover, Search, BottomSheet, SideSheet, MenuSubmenu, NavigationDrawer, Dialog, DatePicker, DateRangePicker",
+    "title": "[Portals] Resolve late container callbacks when overlays open",
+    "description": "Direct Menu and FabMenu independent consumers reproduce the same shared MenuPopup lifecycle defect. A stable container callback first resolves a later sibling ref while null and permanently retains the fallback host. The requested host exists before the user opens the popup, yet first opening, reopening and an unrelated parent rerender do not move it. Earlier-sibling controls use their target and theme correctly in Chromium, Firefox and WebKit. Popover independently reproduces the same omitted open-refresh helper dependency in all three engines, but its public timing guarantee is less explicit; its raw low/P3 improvement proposal is retained rather than described as a separately proven stronger promise. Search independently reproduces this same lifecycle mechanism with stable-resolver reopen/rerender controls in all three engines; changing resolver identity refreshes the later host. Independent BottomSheet and SideSheet consumers reproduce the same omitted refresh in their shared Sheet caller, including stable later sibling refs and controlled/uncontrolled repeated opens; SideSheet runs that sibling-ref matrix in all3 engines. The independent MenuSubmenu owner reproduces the same MenuPopup resolver omission with a valid committed late target, all3 engines, first open and reopen; early-host ancestry/theme control passes. NavigationDrawer independently reproduces the same resolver omission in NavigationPanel: a real earlier host is honored, a stable host committed before opening is ignored first/reopen in all three engines, and a host-scoped green surface falls back to the default palette. Targeted Chromium modal DatePicker integration independently adds the same callback failure: an earlier dark host is used, a stable host committed before opening stays unused/light on first open and reopen. This path directly renders Dialog with the unchanged accepted callback; source confirms its omitted resolver open argument. The new DatePicker host comparison is Chromium/modal only; it does not claim a fresh standalone Dialog or other-engine host matrix. DateRangePicker independently adds a Chromium committed-ref first/reopen failure versus static dark-host controls; its static-host callback positive is repeated in all three engines. The added late-host failure matrix is Chromium/modal only, not a claim of all-engine/docked repetition.",
+    "steps": [
+      "In either supplied public-package consumer, render an earlier target and a later sibling target with contrasting CSS theme scope; pass each popup a stable callback returning its target ref.",
+      "Open the popup after all sibling refs attach; compare target.contains(popup), ancestor chain and computed palette.",
+      "Close/reopen the late-host case and rerender its parent without changing callback identity.",
+      "Compare the earlier-host/existing-HTMLElement controls in all three engines."
+    ],
+    "expected": "Once an attached custom host exists before opening, the supported callback resolves to that host and supplies its CSS inheritance. A null-at-mount sibling ref must not permanently lock the popup into a fallback scope.",
+    "actual": "The late target exists but never contains the popup in the observed open/reopen controls, and fallback palette remains. Earlier-sibling controls are correctly contained/themed. Independent consumers and fresh module markers exclude a single fixture or stale-module explanation.",
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/fab-menu/finding-portal-container.png",
+      "test-results/ui-review/2026-11-28/menu/container-controls-contact.png",
+      "test-results/ui-review/2026-11-28/search/images/chromium-minimal-custom-stable.png",
+      "test-results/ui-review/2026-11-28/search/images/chromium-minimal-custom-stable-before.png",
+      "test-results/ui-review/2026-11-28/menu-submenu/artifacts/anomalies-contact.png",
+      "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3/portal-host-comparison.png",
+      "test-results/ui-review/2026-11-28/date-picker/container-early.png",
+      "test-results/ui-review/2026-11-28/date-picker/container-late.png",
+      "test-results/ui-review/2026-11-28/date-range-picker/container-static-comparison.png",
+      "test-results/ui-review/2026-11-28/date-range-picker/container-late-comparison.png"
+    ],
+    "rootCause": "Shared MenuPopup calls usePortalContainer(container) without its optional open refresh dependency. The hook effect depends on container/open; a stable callback plus undefined open never reevaluates the initially null target on Base UI state changes. Popover and Search separately call the same helper without its open refresh argument and reproduce the same later-ref versus changed-identity behavior. Shared Sheet also calls usePortalContainer(container) without open and both public sheet adapters reproduce the same lifecycle failure. NavigationPanel also calls usePortalContainer(container) without open; NavigationDrawer independently establishes its stable-late-host ancestry and color consequences. Dialog also calls usePortalContainer(container) without open; modal DatePicker forwards its accepted container unchanged to that actual tested Dialog path. DateRangePicker forwards the accepted callback through that same tested Dialog/DatePickerPanel route.",
+    "suggestedSolution": "Refresh the callback at an appropriate popup-open/host-attachment lifecycle, preserving stable public callbacks, native portal ownership and CSS-scope inheritance. Keep Base UI details private and avoid copying computed theme rules.",
+    "acceptanceCriteria": [
+      "Later-sibling stable callback targets contain Menu, FabMenu, Search, BottomSheet, SideSheet, MenuSubmenu and NavigationDrawer on first opening after attachment and reopening; preserve the explicitly qualified Popover policy scope.",
+      "Earlier-sibling/existing HTMLElement, intentional null fallback and nested-overlay controls retain correct ancestry and theme.",
+      "Cover controlled/uncontrolled and default-open lifecycle, keepMounted settings, and changed/late targets with explicit scope.",
+      "Verify direct ancestry and computed CSS scope in Chromium, Firefox and WebKit without relying on callback identity changes.",
+      "Modal DatePicker and its Dialog integration honor stable early/late hosts on first open/reopen; run independently scoped Firefox/WebKit and standalone Dialog controls after the common fix rather than treating them as already executed."
+    ],
+    "consolidationRationale": "Both independent owners reproduced the same early-null/late-ref behavior through the exact shared MenuPopup→usePortalContainer call that omits the refresh argument. One shared lifecycle fix should cover both public consumers. Popover calls the same documented usePortalContainer(container) without open and confirms identical stable-null versus changed-identity ancestry/theme behavior. One helper/caller lifecycle task covers it while preserving the owner’s proposal/contract limitation. The independent Search owner confirms the exact shared helper/caller dependency omission with stable/changed callbacks, host ordering and reopen controls in all three engines. This is one common lifecycle task, retaining Popover’s weaker public timing/proposal caveat. Independent sheet owners establish the exact same shared resolver dependency omission in Sheet, with actual stable sibling/later-host ancestry versus early-host controls. Extend the one lifecycle task across these callers rather than duplicate per overlay. MenuSubmenu independently confirms this exact shared MenuPopup caller, with a corrected nonzero committed-host fixture and all3 early/late first/reopen ancestry and theme controls; no separate per-submenu Issue. NavigationDrawer provides an independent corrected earlier-ref/late-committed-host control with actual host-color loss, and its NavigationPanel caller omits the exact same resolver refresh argument. Extend the same architectural lifecycle task without implying every caller shares one wrapper. DatePicker owner independently proves its actual Dialog route with a corrected early-ref/late-committed host comparison. Parent confirms the exact Dialog→usePortalContainer omission, so the shared lifecycle task includes both the public DatePicker consumer and its evidenced Dialog implementation route. Exact new host coverage remains Chromium/modal; no invented raw Dialog finding or direct standalone matrix. DateRangePicker supplies an independently observed actual modal callback route, contrasting committed-late and static hosts. The exact shared resolver omission is source-confirmed. Its static three-engine control and Chromium-only late-host failure are distinguished, without another public-wrapper issue or speculative engine scope.",
+    "additionalAffectedComponents": [
+      "Dialog"
+    ],
+    "additionalSources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/dialog/dialog.component.tsx",
+        "note": "Dialog caller omits the resolver open argument; actual modal DatePicker integration supplies independent early/late host evidence. No standalone Dialog matrix is implied."
+      }
+    ],
+    "environment": {
+      "source": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "host": "macOS arm64; built public-package consumers",
+      "primary": "Independent Menu/FabMenu early/late controls Chromium156, Firefox157, WebKit27.2. Exact additional owner/variant scopes are preserved in linked reports; Popover public timing caveat remains explicit.",
+      "DatePicker": "Additional modal early/late first/reopen controls Chromium only; actual Dialog implementation route, no fresh standalone Dialog matrix.",
+      "DateRangePicker": "Static-host callback positive in all three engines; committed-late modal first/reopen failure Chromium only."
+    }
+  },
+  "calendar-motion-policy-cleanup": {
+    "primaryKey": "Calendar:CAL-F04",
+    "component": "Calendar, RangeCalendar",
+    "title": "[Calendar, RangeCalendar] Discard completed reduced-motion transition state",
+    "description": "Independent Calendar and RangeCalendar audits reproduce one CalendarTransition lifecycle defect. Navigate while media or the reduceAnimations prop suppresses motion, wait beyond the375ms paging duration, then enable motion without any navigation/state change. The already completed slide replays and exposes stale outgoing dates. Calendar's targeted controls reproduce both paths in all three engines; RangeCalendar directly corroborates them in Chromium. Normal-completed and still-reduced controls remain stationary.",
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/calendar/chromium-pref-reduced-completed-to-normal-native-0.png",
+      "test-results/ui-review/2026-11-28/calendar/chromium-pref-reduced-completed-to-normal-native-2.png",
+      "test-results/ui-review/2026-11-28/calendar/firefox-pref-reduced-completed-to-normal-native-2.png",
+      "test-results/ui-review/2026-11-28/range-calendar/reduced-first-control1-65ms.png",
+      "test-results/ui-review/2026-11-28/range-calendar/normal-first-control-65ms.png"
+    ],
+    "rootCause": "Shared CalendarTransition clears previous/active only on incoming animationend. Suppressed CSS animation generates no completion event, leaving old transition state mounted. Removing media/prop suppression starts those retained animations instead of affecting only future transitions.",
+    "consolidationRationale": "Both independent owners directly reproduce the same media/prop behavior and trace it to the exact shared CalendarTransition completion mechanism. One state-lifecycle fix must retain both controls. Medium/P2 follows Calendar's broader three-engine proof; the RangeCalendar owner rated its own rare-path impact low/P3."
+  },
+  "calendar-day-selection-paint": {
+    "primaryKey": "CalendarDay:CD-F01",
+    "component": "CalendarDay, Calendar, RangeCalendar",
+    "title": "[Calendars] Keep date text legible while selected fills change",
+    "description": "Independent CalendarDay and RangeCalendar audits demonstrate the same shared dayStyles selection-paint mismatch. Enabled date text switches immediately between onSurface/onPrimary while its circular fill alone interpolates. Native default-clock frames show almost invisible/faint numerals during selection and deselection; reduced motion updates the paint pair coherently. CalendarDay controls include real Calendar in all three engines, and RangeCalendar supplies separate endpoint integration proof. This is a specific stable-date legibility defect, not a universal ban on fades or a whole-library WCAG verdict.",
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/calendar-day/selection-normal-calendar-native-strip.png",
+      "test-results/ui-review/2026-11-28/calendar-day/selection-reduced-calendar-native-strip.png",
+      "test-results/ui-review/2026-11-28/calendar-day/selection-normal-webkit-native-strip.png",
+      "test-results/ui-review/2026-11-28/range-calendar/color-native-contact.png"
+    ],
+    "expected": "The already-visible enabled date remains recognizable while selection changes. Foreground and actual composited backing fill must remain coherent. Color/state-layer interpolation is permitted; whole-control entrances or deliberately inactive text are separate justified scenarios.",
+    "actual": "Calendar date25 reaches approximately1.0006:1 foreground/background contrast and becomes effectively blank/faint in native frames before settling at6.0786:1. Range endpoint20 starts about1.23:1 over a pale band before its circle fills to the same settled contrast. Rectangles remain stable. CalendarDay provides complete bounded three-engine controls; RangeCalendar's55–60ms recorder gaps limit exact duration claims but retained native video corroborates existence.",
+    "rootCause": "Shared calendar.styles.ts dayStyles changes selected/unselected text immediately while ::before background-color interpolates. The pale foreground reaches its final selected role before a dark backing fill, and the reverse selection has an analogous mismatch.",
+    "suggestedSolution": "Coordinate the selection paint pair, for example by applying text/fill atomically while retaining independent hover/press effects, or by a layered transition proven to preserve recognizable dates. Adding a text-color interpolation alone is insufficient without intermediate inspection.",
+    "acceptanceCriteria": [
+      "Normal select/deselect and range-endpoint replacement preserve legible enabled numerals in CalendarDay, Calendar and RangeCalendar.",
+      "Actually viewed native early/mid/settled frames and real-clock paint/geometry samples confirm coherent text and backing fill; keep reduced-motion controls.",
+      "Preserve valid targets, selected/today semantics, focus, geometry, callback counts and hover/press behavior.",
+      "Check representative light/dark, mouse/touch/keyboard selection and all three engines; retain cadence and native-frame limits explicitly."
+    ],
+    "consolidationRationale": "Both independently audited scopes identify the exact shared dayStyles foreground/background timing mechanism and corroborate visible loss of the same enabled date information. One stylesheet fix covers the public day and calendar consumers. Medium/P2 follows CalendarDay's complete three-engine native proof; RangeCalendar rated its integration manifestation low/P3."
+  },
+  "upstream-webkit-focus-guards": {
+    "primaryKey": "Dialog:DLG-F03",
+    "component": "Dialog, Popover, Tooltip, MenuSubmenu, NavigationDrawer, Menu, ToolbarOverflow, DateRangePicker",
+    "title": "[Accessibility] Investigate unnamed WebKit focus guards in overlays",
+    "category": "investigation",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "investigation",
+    "labels": [
+      "type: maintenance",
+      "area: a11y",
+      "component: dialog",
+      "component: tooltip",
+      "priority: P2",
+      "status: needs verification",
+      "upstream"
+    ],
+    "description": "Independent Dialog and Tooltip audits reproduce the same Base UI1.9.0 WebKit platform branch: visually hidden focus guards expose role=button without accessible names. Settled unfiltered axe and ARIA-tree observations show two guards around a named Dialog and six around the tested rich Tooltip composition. Native keyboard paths still work. Base UI explicitly intends this branch for VoiceOver compatibility; no real VoiceOver testing or user-facing announcement harm has been established. This is one shared AT investigation, not multiple confirmed accessibility defects. Independent MenuSubmenu integration corroboration: WebKit parent menu with child closed has no captured guards or axe violations; opening the child adds four unnamed button entries to the AX snapshot. Two queried outside guards have role=button and no aria-hidden, producing aria-command-name and aria-required-children reports. This is routed to the same intentional Base UI compatibility-guard investigation; actual VoiceOver impact remains unverified. NavigationDrawer independently exposes two unnamed guard buttons around its named modal nav in WebKit; Chromium/Firefox unfiltered scans are clean and tested keyboard containment/restoration works. The owner identifies the same intentional Base UI1.9.0 guard branch; actual VoiceOver speech remains unverified. ToolbarOverflow independently adds matching Menu focus-guard comparisons: its unfiltered WebKit scan exposes six unnamed role-button guards, and bare Menu reproduces. Chromium/Firefox instead report aria-hidden-focus on six hidden tabindex0 sentinel spans; settled keyboard exits work. These automatic findings and intentional compatibility mechanisms do not establish harmful AT speech. Actual assistive-technology behavior remains unverified. DateRangePicker additionally exposes two unnamed WebKit role-button compatibility guards in unfiltered axe/AX; paced native focus wraps pass while physical VoiceOver remains untested. This is matching integration evidence, not another confirmed accessibility defect.",
+    "steps": [
+      "Open the supplied ordinary named Dialog consumer in WebKit27.2, wait for native entry settlement, and capture an unfiltered axe scan/ARIA tree.",
+      "Repeat with the supplied rich Tooltip consumer and its action focus path, then compare Chromium/Firefox controls.",
+      "Inspect unnamed role-button data-base-ui-focus-guard spans and the installed Base UI1.9.0 FocusGuard platform branch.",
+      "Follow up using actual Safari/VoiceOver virtual-cursor, rotor and keyboard navigation, including nested overlays, before changing semantics."
+    ],
+    "expected": "Establish whether the intentional compatibility guards become unintended unnamed commands for actual AT users. Preserve modal containment and nonmodal focus order while resolving any demonstrated exposure. Browser DOM/axe output alone cannot settle the VoiceOver exception.",
+    "actual": "WebKit has unnamed role-button guards and aria-command-name observations in both independent compositions. Chromium/Firefox comparison guards are hidden from the accessibility tree. The exact VoiceOver announcements and impact remain UNVERIFIED; the browser branch is not proof of actual screen-reader detection or execution.",
+    "rootCause": "Established DOM mechanism: Base UI1.9.0 FocusGuard changes role/aria-hidden in its WebKit-specific branch intended for VoiceOver navigation. Whether it causes unintended AT harm is unresolved. The same primitive mechanism is evidenced across the independently tested owners.",
+    "suggestedSolution": "Run and document actual Safari/VoiceOver controls, compare minimal native Base UI, and coordinate any remedy upstream. Do not hide the observations by disabling axe or blindly removing the compatibility guards.",
+    "acceptanceCriteria": [
+      "Document actual VoiceOver announcements, rotor/virtual-cursor navigation, entry/actions/exit and nested boundaries for the evidenced modal and rich-tooltip compositions.",
+      "Resolve whether each guard is necessary navigation infrastructure or unintended unnamed command exposure with a source-supported compatibility decision.",
+      "Any change preserves containment, nonmodal handoff, Escape/restoration and native keyboard behavior across affected owners.",
+      "Retain settled unfiltered axe/tree results and actual AT evidence; explicitly preserve any remaining UNVERIFIED scope."
+    ],
+    "consolidationRationale": "Both independent reviewers identify the same installed Base UI1.9.0 FocusGuard WebKit role/aria-hidden branch and the same unresolved VoiceOver compatibility question. A single upstream/library investigation should adjudicate the shared mechanism with all evidenced compositions. Independent Popover/directBaseUI controls reproduce the exactsame pinned intentional WebKit FocusGuard branch and unnamed guard rule; noactualVoiceOver conclusion is added. MenuSubmenu owner supplied explicit child-closed/open AX and guard controls and routed them without creating a duplicate own finding. Parent reviewed raw final-ax-control.json: four AX button appearances versus two queried outside DOM guards, not a claim of four distinct queried guard elements. Additional corroboration references preserve its report/inventory/evidence without fabricating another source finding or an AT defect. NavigationDrawer supplies its own unfiltered AX/axe and pinned compatibility-guard attribution, with no claim of actual speech harm. The same primitive/platform/AT question belongs in this existing investigation. ToolbarOverflow owner explicitly routes its matching guard branch and bare-Menu comparison without another raw finding. Add the public integration contexts and retain the Chromium/Firefox hidden-sentinel rule distinction; no new confirmed AT defect or upstream harm is inferred. DateRangePicker independently routes its two unfiltered WebKit guards and pinned BaseUI1.9 VoiceOver rationale; actual AT effect remains UNVERIFIED and no raw duplicate finding is created.",
+    "additionalAffectedComponents": [
+      "MenuSubmenu",
+      "Menu",
+      "ToolbarOverflow",
+      "DateRangePicker"
+    ],
+    "additionalAuditReports": [
+      "test-results/ui-review/2026-11-28/menu-submenu/report.md",
+      "test-results/ui-review/2026-11-28/toolbar-overflow/report.md",
+      "test-results/ui-review/2026-11-28/date-range-picker/report.md"
+    ],
+    "additionalInitialInventories": [
+      "test-results/ui-review/2026-11-28/menu-submenu/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/toolbar-overflow/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/date-range-picker/initial-inventory.md"
+    ],
+    "additionalEvidence": [
+      "test-results/ui-review/2026-11-28/menu-submenu/final-ax-control.json",
+      "test-results/ui-review/2026-11-28/menu-submenu/followup-results-v2.json",
+      "test-results/ui-review/2026-11-28/menu-submenu/last-control-results.json",
+      "test-results/ui-review/2026-11-28/toolbar-overflow/main-results.json",
+      "test-results/ui-review/2026-11-28/toolbar-overflow/cross-browser-results.json",
+      "test-results/ui-review/2026-11-28/date-range-picker/followup-v1-results.json",
+      "test-results/ui-review/2026-11-28/date-range-picker/discriminate-v1-results.json"
+    ]
+  },
+  "button-constrained-labels": {
+    "primaryKey": "Button:BTN-F02",
+    "component": "Button, SplitButton, PopoverClose, ButtonGroup, ButtonGroupButton, Toolbar",
+    "title": "[Buttons] Keep constrained action labels readable in compact layouts and enlarged text",
+    "description": "Independent Button and SplitButton audits demonstrate one shared Button content-layout defect. Localized full-width Button labels and a two-word SplitButton primary label overflow their painted action surfaces when supported typography grows. SplitButton's same-label, same-primary-width standalone Button control reproduces the failure in all three engines; no independent SplitButton-only clipping mechanism was established. Official-source browser reconciliation confirms MD3 single-line readable-label guidance. A separate concise three-word German control still loses visible text at200% (label317.67px versus278px surface, x−2.83). The fix must reconcile intrinsic/minimum sizing and accessible responsive composition; unqualified wrapping/truncation is not prescribed. Independent PopoverClose and its ordinary Button comparator corroborate the exact shared centered-nowrap/fullWidth mechanism: a localized label fits at100% but grows to530.7px in a272px control at200%; RTL popup scrolling cannot recover the complete clipped label. ButtonGroup adds a640px row where equal212px selected children expose the same ordinary Button text-overhang/contrast-loss mechanism despite sufficient aggregate natural width. The final matched selected pill/flex-item control, not earlier rectangle-only clipping inference, establishes this scope. Public fullWidth does not promise automatic content-aware allocation; that is one possible mitigation. Independent Toolbar controls additionally reproduce normal-font long-label overlap at a172px row content width: each53.7–56.7px Button contains about89.9–104.1px natural label width. Identical same-width ordinary Buttons in bare flex reproduce; roomy and nonshrinking/local-scroll controls remain readable. This adds a composition trigger and corroboration, not a separately proven Toolbar content-fitting defect.",
+    "steps": [
+      "Button case: in a 320px viewport with a fitting 280px parent, render a fullWidth filled Button labeled Nach verfügbaren Flügen suchen and enlarge root text from100% to200%.",
+      "SplitButton case: open its supplied comparison consumer with a240px fullWidth pair, start icon, Schedule delivery label and190px primary action; compare14px and28px label typography.",
+      "Compare actual label Range rectangles, action surfaces and native screenshots against the default-size and same-width standalone Button controls in Chromium, Firefox and WebKit.",
+      "PopoverClose case: render the supplied localized fullWidth Close and ordinary Button in a320px RTL popup; compare root font100%/200% and both horizontal scroll extremes.",
+      "ButtonGroup case: use the retained640px selected asymmetric-label group and matched selected212px ordinary Button controls; compare actual label paint/colored-surface relationships against the content-aware row."
+    ],
+    "expected": "Constrained action labels and start icons remain fully perceivable when text grows, through a source-consistent sizing/composition policy. Official MD3 guidance keeps labels on one line and fits containers to their content; any accessibility-driven web adaptation must be explicit. Text must not disappear before the scroll origin, paint invisibly outside its filled surface, or under the distinct SplitButton trailing action.",
+    "actual": "Button's enlarged localized label extends from about x−53.28 to365.28 while its surface spans17..295 in a320px viewport. SplitButton's enlarged two-word label is about221.9px wide inside a190px primary surface and paints under/outside the action; the standalone control reproduces. Basic activation still works. These are component readability/containment findings, not a claim of complete formal WCAG conformance testing. PopoverClose adds a compact RTL control where the100% label is265.4px and fits, but at200% its530.7px bounds span approximately-105.4..425.4 against a304px popup; horizontal scroll extremes0/-113 cannot expose the full text. In the ButtonGroup control, a246.9px selected label overhangs its212px painted surface by about17.45px on each side; the matched ordinary Button reproduces. CSS overflow remains visible, so this manifestation is overhang/readability loss rather than an overflow:hidden assertion. A content-aware640px comparison preserves all labels. In the normal-font Toolbar control, same-width ordinary Buttons reproduce the overlap exactly; a nonshrinking local-scroll composition reveals the last action without page scrolling.",
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/button/chromium-cache-control-v2-200.png",
+      "test-results/ui-review/2026-11-28/split-button/chromium-comparison.png",
+      "test-results/ui-review/2026-11-28/split-button/firefox-comparison.png",
+      "test-results/ui-review/2026-11-28/button/reconciled-label-200.png",
+      "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-label-100.png",
+      "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-label-200.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-label-selected-control.png",
+      "test-results/ui-review/2026-11-28/toolbar/chromium-v3-same-width.png"
+    ],
+    "rootCause": "Shared Button styling combines centered inline-flex content, nowrap and fixed visual block size without a fitting/wrapping/overflow policy. SplitButton allocates a constrained primary width but reuses that content presentation. Same-label/same-width standalone controls establish the shared mechanism; this is visible overflow/occlusion rather than an assumed overflow:hidden rule.",
+    "acceptanceCriteria": [
+      "The retained normal/enlarged Button and SplitButton cases preserve complete perceivable action meaning, including the concise three-word Button control.",
+      "No text is inaccessible before the viewport scroll origin, invisible outside its surface, or under the distinct trailing action.",
+      "The reviewed intrinsic/minimum sizing, accessible reflow/scroll or composition policy respects MD3 single-line guidance, or explicitly documents a justified web adaptation.",
+      "Native activation, loading/names, independent trailing action, target/gap and enlarged typography remain coherent.",
+      "Verify representative variants/icons, localized LTR/RTL and all three engines; keep original100% controls.",
+      "The normal-font narrow Toolbar and matched ordinary Button controls preserve perceivable labels through the reviewed sizing/composition policy; nonshrinking local scroll remains usable without page scrolling."
+    ],
+    "consolidationRationale": "SplitButton's independent same-label/same-width standalone Button control reproduces the defect in all three engines and identifies the shared Button stylesheet mechanism. One family content-layout fix must retain both regressions. Independent PopoverClose directly compares ordinary Button and confirms the exact shared centered-nowrap/fullWidth presentation cause. The popup clipping/scroll control establishes content loss rather than mere outer text-rectangle overflow; one Button policy fix covers the composed Close. ButtonGroup independently matches the ordinary Button in width, selected state, pill shape and flex context, showing the same text escaping its colored/hit surface. The group allocation is a trigger/possible mitigation rather than a separately promised automatic-fit behavior; merge observed readability loss without inventing CSS clipping. The independent Toolbar auditor matched label, width, state and flex context in bare ordinary Button controls in all three engines. The exact same shared centered-nowrap presentation reproduces. Add its integration evidence and public composition to this Button-policy task without creating or inventing another raw finding.",
+    "suggestedSolution": "Define one accessible family sizing/composition policy that preserves MD3 single-line readable labels, enlarged typography and independent SplitButton actions. Evaluate intrinsic/minimum sizing and documented responsive consumer composition. Any intentional web adaptation needs justification; blindly clipping, truncating or wrapping text is not a default fix.",
+    "additionalAffectedComponents": [
+      "Toolbar"
+    ],
+    "additionalInvariantIds": [
+      "TB-L1",
+      "TB-V1"
+    ],
+    "additionalAuditReports": [
+      "test-results/ui-review/2026-11-28/toolbar/report.md"
+    ],
+    "additionalInitialInventories": [
+      "test-results/ui-review/2026-11-28/toolbar/initial-inventory.md"
+    ],
+    "additionalEvidence": [
+      "test-results/ui-review/2026-11-28/toolbar/chromium-labels-raw.json",
+      "test-results/ui-review/2026-11-28/toolbar/firefox-labels-raw.json",
+      "test-results/ui-review/2026-11-28/toolbar/webkit-labels-raw.json"
+    ]
+  },
+  "intrinsic-size-motion-fallback": {
+    "primaryKey": "ExtendedFab:EF-F02",
+    "component": "ExtendedFab, FabMenu, FabMenuItem, NavigationRail",
+    "title": "[Motion] Provide intrinsic-size transition fallbacks for unsupported paths",
+    "category": "improvement",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "proposal",
+    "labels": [
+      "type: enhancement",
+      "area: motion",
+      "area: styling",
+      "component: fab",
+      "priority: P2",
+      "status: needs discussion"
+    ],
+    "description": "Independent ExtendedFab and FabMenu audits reproduce the same documented platform-compatibility limitation: Firefox157 and WebKit27.2 do not support interpolate-size:allow-keywords. ExtendedFab collapse snaps between intrinsic and fixed width; FAB menu items jump from zero to intrinsic width while opacity continues. Chromium has genuine intermediate geometry. This is a shared motion-compatibility proposal for an acknowledged limitation, not a guaranteed-browser regression or a claim that normal interactions fail. The independent NavigationRail owner demonstrates a related documented compatibility limitation specifically on WebKit opening: intrinsic width and its changing minimum produce an immediate96→220px step, while collapse and Firefox rail entry do interpolate. One compatibility-strategy task covers the independently evidenced paths, preserving their differing mechanisms and engine boundaries rather than treating CSS.supports as conformance proof.",
+    "steps": [
+      "In normal-motion Firefox157/WebKit27.2, use the supplied ExtendedFab short-label collapse/expansion consumer and record actual intermediate widths/native video.",
+      "Open the FabMenu two-action normal-motion consumer and compare item reveal widths/native frames.",
+      "Confirm CSS.supports('interpolate-size','allow-keywords') is false and compare the same controls with Chromium156.",
+      "In the retained NavigationRail normal-motion WebKit consumer, record standard and modal ENTRY separately from collapse; compare same-bounds numeric width and intrinsic-keyword native controls, plus Chromium/Firefox rail entry."
+    ],
+    "expected": "Decide and document a coherent supported-engine intrinsic-size motion policy. If implementing a common static fallback, preserve meaningful intermediate container/reveal poses, unscaled glyphs, spatial attachment, stable names/focus and immediate reduced-motion behavior.",
+    "actual": "ExtendedFab has zero interior collapse widths despite adequate paired16–28ms rAF sampling and native-frame controls; some expansion animates only gap/padding. FabMenu first-item widths are only0 and about155.12px in Firefox/WebKit, while Chromium records intermediate widths. Documented interactions and endpoints remain usable. Rail: WebKit three short-entry controls contain only96/220px (modal0/220); numeric same-bounds control has30 interior widths and keyword control0. Chromium/Firefox rail entry has genuine strict interior widths; Firefox rail works despite reporting the feature absent. Longer WebKit content jumps to220 before later growth, which does not prove collapsed-to-minimum entry interpolation.",
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/extended-fab/firefox-dense-native-frames.png",
+      "test-results/ui-review/2026-11-28/extended-fab/webkit-dense-native-frames.png",
+      "test-results/ui-review/2026-11-28/fab-menu/control-firefox-2-mouse-normal-native-entry.png",
+      "test-results/ui-review/2026-11-28/fab-menu-item/images/native-firefox-expressive-no-preference-v2.png",
+      "test-results/ui-review/2026-11-28/fab-menu-item/images/native-chromium-expressive-no-preference-v2.png",
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-standard-normal-webkit.png",
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-intrinsic.png"
+    ],
+    "rootCause": "The independently evidenced ExtendedFab and FAB-menu item paths rely on unsupported native intrinsic-size interpolation. No cross-engine fallback strategy currently handles that architectural choice. Other source consumers are not declared affected until independently checked. NavigationRail separately relies on intrinsic keywords plus an animated minimum. Its WebKit keyword/minimum interaction is not fully isolated; Firefox rail already interpolates despite feature detection being false. Treat it as a case-specific fallback/support-policy need, not proof that one feature check identifies every failing path.",
+    "suggestedSolution": "Investigate one build-extracted @supports fallback strategy for intrinsic container/reveal transitions, then apply it to the independently evidenced consumers. Preserve current honest support documentation until verified; do not introduce runtime spring solving, CSS rule generation or scaled text.",
+    "acceptanceCriteria": [
+      "Document the supported-engine motion policy and either implement a coherent common fallback or explicitly retain the limitation with rationale.",
+      "If implemented, native real-clock samples demonstrate useful intermediate ExtendedFab width and FabMenu reveal poses in Firefox/WebKit, in both applicable directions.",
+      "Keep glyph size, spatial attachment, hit/focus/name semantics, intended Chromium overshoot and reduced motion correct.",
+      "Verify representative sizes, LTR/RTL, constrained parents and interruption without counting opacity-only or gap-only changes as complete intrinsic interpolation.",
+      "For NavigationRail, preserve healthy Chromium/Firefox entry, define the WebKit opening fallback/support boundary, and require genuine strict interior ENTRY widths before counting collapse, gap, padding or endpoint overshoot."
+    ],
+    "consolidationRationale": "Both proposals concern one documented unsupported interpolate-size architecture choice and a common compatibility strategy. One architectural improvement avoids duplicate fallback research while retaining independent component scenarios. Medium/P2 reflects the larger ExtendedFab transformation gap; the menu reviewer assessed its own manifestation low/P3. Independent FabMenuItem owner reproduces the same unsupported intrinsic-width transition mechanism with adequate native entry/exit recordings and font-load controls in all3 engines. Its low/P3 raw proposal is retained; no inference repairs unresolved parent positioner motion evidence. NavigationRail independently adds a documented intrinsic-size/minimum-bound WebKit opening limitation and same-bounds numeric/keyword controls. This is merged as one coherent compatibility-strategy proposal, not as a claim of identical source code, a guaranteed one-file remedy or universal Firefox/WebKit failure. Its raw medium/P2 scope and already-working Firefox entry remain explicit."
+  },
+  "fab-held-press-elevation": {
+    "primaryKey": "Fab:FAB-QA-002",
+    "component": "Fab, ExtendedFab",
+    "title": "[Fab, ExtendedFab] Restore resting elevation during a held pointer press",
+    "description": "Independent Fab and ExtendedFab audits reproduced the same shared FabButton state-precedence defect in Chromium, Firefox and WebKit. With the pointer held over an active control, normal FABs retain hover elevation 4 instead of resting elevation 3, and lowered FABs retain hover elevation 2 instead of resting elevation 1. Activation and geometry still work. This is one shared presentation defect with independently evidenced impact in both public components.",
+    "steps": [
+      "Render ordinary and lowered Fab and ExtendedFab controls from the built package with visible standard icons/labels.",
+      "Move the pointer outside each control and record the settled resting box-shadow.",
+      "Hover, then hold the primary mouse button over the control until finite elevation effects settle; the supplied independent controls wait 650ms.",
+      "Verify :active=true and compare held, resting and hovered shadows. Release and move outside to retain the control state."
+    ],
+    "expected": "Held pointer press uses resting elevation 3 for ordinary Fab/ExtendedFab and resting elevation 1 for lowered controls, even while hovered. Intended hover without press remains elevation 4/2; size and corners remain stable.",
+    "actual": "All three engines retain the hover shadow during held :active=true for both components and lowered settings. The independent settled real-clock controls distinguish the held state from transient interpolation and pointer-release behavior.",
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/fab/elevation-contact.png",
+      "test-results/ui-review/2026-11-28/extended-fab/shadow-color-primaryContainer-pressed.png"
+    ],
+    "acceptanceCriteria": [
+      "Ordinary and lowered Fab and ExtendedFab use their resting elevation during held pointer press in Chromium, Firefox and WebKit.",
+      "Hover alone remains elevation 4/2; keyboard focus, combined hover/focus/press and disabled states retain the documented precedence.",
+      "Consumer elevation overrides, static CSS extraction, geometry, corners, ripple and reduced motion remain coherent."
+    ],
+    "consolidationRationale": "Both independent reviewers established the same active/hover specificity mechanism in shared fab-button.styles.ts. One fix can resolve both evidenced public components."
+  },
+  "native-hidden-styling": {
+    "primaryKey": "Surface:SF-F01",
+    "component": "Styled native DOM elements",
+    "title": "[Styling] Preserve ordinary native hidden semantics in styled DOM elements",
+    "description": "Independent component owners reproduce one default-style cascade defect at the supported native DOM elements listed above. Ordinary hidden=true is forwarded, but authored display leaves boxes painted or occupying layout space; equivalent bare native controls disappear. Real focus, pointer and accessibility checks are retained where applicable. The linked evidence index preserves every owner’s exact variants, API scope, controls and original findings. Scope is element-specific: Calendar root, SplitButton wrapper, Avatar inner image and ordinary DialogTitle may pass while their day/action/root/fullScreen elements fail. Typography, Divider and Slider passing controls are not claimed affected. Deliberate caller display overrides, until-found and stateful open/invisible APIs remain distinct.",
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/surface/evidence/chromium-minimal-hidden.png",
+      "test-results/ui-review/2026-11-28/button/chromium-native-hidden-v3.png",
+      "test-results/ui-review/2026-11-28/button/webkit-native-hidden-v3.png",
+      "test-results/ui-review/2026-11-28/app-bar/images/chromium-native-hidden-contract.png",
+      "test-results/ui-review/2026-11-28/shape/images/hidden-native-control.png",
+      "test-results/ui-review/2026-11-28/skeleton/images/cross-browser-defect-contact.png",
+      "test-results/ui-review/2026-11-28/avatar/images/chromium-minimal-hidden.png",
+      "test-results/ui-review/2026-11-28/badge/chromium-native-hidden.png"
+    ],
+    "expected": "Ordinary hidden=true removes a styled native root and its descendants from rendering and ordinary input/accessibility paths, without requiring consumer CSS. Deliberate caller display overrides and hidden-until-found have distinct semantics and require explicit handling.",
+    "rootCause": "Default component-authored display declarations override the user-agent ordinary [hidden] display:none rule. Prop forwarding alone preserves the attribute but defeats its intended state. The independent no-consumer-display controls establish one shared cascade mechanism.",
+    "acceptanceCriteria": [
+      "All independently affected native roots honor ordinary hidden=true with zero rendered rectangles and no focus/pointer/accessibility action paths.",
+      "Visible and hidden=false controls retain intended layout, native semantics and child state through toggling.",
+      "Cover documented variants/tags and native positive/negative controls in Chromium, Firefox and WebKit.",
+      "Keep deliberate consumer display overrides and hidden-until-found outside any blanket rule; document their supported semantics."
+    ],
+    "consolidationRationale": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage.",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "area: styling",
+      "component: button",
+      "component: top-app-bar",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "evidenceIndex": "test-results/ui-review/2026-11-28/catalog/native-hidden-evidence.md",
+    "evidenceFiles": [
+      "test-results/ui-review/2026-11-28/surface/evidence/chromium-minimal-hidden.png",
+      "test-results/ui-review/2026-11-28/button/chromium-native-hidden-v3.png",
+      "test-results/ui-review/2026-11-28/button/webkit-native-hidden-v3.png",
+      "test-results/ui-review/2026-11-28/app-bar/images/chromium-native-hidden-contract.png",
+      "test-results/ui-review/2026-11-28/shape/images/hidden-native-control.png",
+      "test-results/ui-review/2026-11-28/skeleton/images/cross-browser-defect-contact.png",
+      "test-results/ui-review/2026-11-28/avatar/images/chromium-minimal-hidden.png",
+      "test-results/ui-review/2026-11-28/badge/chromium-native-hidden.png",
+      "test-results/ui-review/2026-11-28/catalog/native-hidden-evidence.md"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "HTML Living Standard; ordinary hidden rendering and author stylesheet responsibility. The linked per-owner index contains each accepted public prop contract, exact source revision and native control."
+      }
+    ],
+    "actual": "Each independently evidenced failing element has ordinary hidden=true but a positive rendered box under default component presentation. Interactive affected elements remain user-operable in the scoped checks; bare controls have no rendered box or ordinary input path. Dimensions, branches, native tags and passing comparisons differ by owner and are documented in the linked evidence index; this is not a claim that every root or every visibility API fails.",
+    "regressionRecommendations": [
+      "Use the linked exact owner fixtures, pre-test invariant IDs and bare native controls rather than only asserting that the hidden attribute was forwarded.",
+      "Check actual client rectangles and flow footprint, real sequential/programmatic focus, hit testing and callbacks, and accessible representation where applicable.",
+      "Retain root versus slot, fullScreen versus basic, button/link, image/initials and visible/hidden=false controls; do not generalize a passing wrapper to its descendants.",
+      "Verify supported Chromium, Firefox and WebKit paths and preserve normal visible interactions, child state and actual fixture-version preconditions.",
+      "Preserve until-found semantics and intentional caller overrides through an explicit supported policy; do not silently replace native hidden with a new convenience API.",
+      "Keep the fix in build-extracted component styling and preserve component CSS loading/tree-shaking, RSC boundaries and optional ThemeProvider."
+    ],
+    "suggestedSolution": "Preserve ordinary native hidden semantics in every independently affected styled DOM root/slot through appropriate build-time extracted styles, sharing the default rule where ownership permits. Keep intentional consumer display overrides and hidden-until-found separate. Preserve component CSS tree-shaking and the native Node/RSC boundaries; no runtime style insertion or mandatory client provider is needed.",
+    "additionalAffectedComponents": [
+      "DateField"
+    ],
+    "additionalInvariantIds": [
+      "DF-06",
+      "DF-14"
+    ],
+    "additionalAuditReports": [
+      "test-results/ui-review/2026-11-28/date-field/report.md"
+    ],
+    "additionalInitialInventories": [
+      "test-results/ui-review/2026-11-28/date-field/initial-inventory.md"
+    ],
+    "additionalEvidence": [
+      "test-results/ui-review/2026-11-28/date-field/shared-presentation-controls.json",
+      "test-results/ui-review/2026-11-28/date-field/amendment-verification.json",
+      "test-results/ui-review/2026-11-28/date-field/hidden-tab-control.json"
+    ],
+    "additionalSources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/date-pickers.md",
+        "note": "DateField public TextField/native-input composition and date-entry contract at the audited commit; exact additional presentation controls are Chromium-only."
+      }
+    ],
+    "additionalCorroborations": [
+      {
+        "component": "DateField",
+        "description": "<DateField hidden label=\"Hidden date\" /> (inherited native input attribute; this evidence concerns the actual textbox, not root-widget visibility)",
+        "actual": "hidden=true textbox remains display:block236x56, renders and receives pointer and actual Tab focus; equivalent native hidden input is display:none0x0 and cannot receive focus. Tab from legend-native enters hidden-date.",
+        "evidence": [
+          "test-results/ui-review/2026-11-28/date-field/native-hidden-rendered.png",
+          "test-results/ui-review/2026-11-28/date-field/amended-DF14-hidden-input-visible.png",
+          "test-results/ui-review/2026-11-28/date-field/shared-presentation-controls.json",
+          "test-results/ui-review/2026-11-28/date-field/amendment-verification.json",
+          "test-results/ui-review/2026-11-28/date-field/hidden-tab-control.json"
+        ],
+        "reviewNote": "Chromium-only additional DateField textbox control. Accepted hidden is a native INPUT attribute; the claim is the rendered/focusable textbox, not disappearance of its surrounding wrapper or label. The same TextField display rule is independently evidenced; exact DateField Firefox/WebKit hidden controls were not executed. This is routed composition evidence without another raw finding."
+      }
+    ]
+  },
+  "dialog-oversized-chrome": {
+    "primaryKey": "Dialog:DLG-F02",
+    "component": "Dialog, DialogTitle, BottomSheet",
+    "title": "[Overlays] Keep enlarged titles and footer actions reachable",
+    "description": "Independent Dialog and DialogTitle audits reproduce the same paper-mode chrome-overflow defect in all three engines. Nonshrinking title/actions can exceed the bounded popup, and focus-driven programmatic scroll then hides essential context behind overflow:hidden without a native user scroll route. Dialog proves short320×220 plus supported200% theme typography; DialogTitle adds a92-character breakable translated title that fits normally but exceeds a normal-height320×740 popup at200% root font. Concise/larger-height/body-scroll controls distinguish supported adaptation from an impossible universal-fit requirement. This is one parent-layout defect, not a second Title-only issue or a universal keyboard trap. Independent BottomSheet reproduces the same bounded overflow-hidden surface plus nonshrinking header/actions architecture in a separate style module. Body-only scrolling cannot expose the clipped footer, and focus-driven scrolling instead clips the header. A common fallback policy must be implemented in each affected layout; no single-file fix is assumed.",
+    "actual": "Short-height case: popup172px high, scrollHeight402, scrollTop163; title begins above the popup and Cancel is clipped below it. Real wheel does not recover either; Tab can recover Cancel. Translated-heading case: title936px versus692px popup, scrollTop352; heading beginning stays clipped after native wheel/PageUp. The100% title is264px and fits; a concise200% control also fits. All three engines corroborate the recorded cases. BottomSheet at390×300 with32px body/44px wrapped header has a228px capped panel but footer actiony332–372 outside viewport300 in all3 engines. Native wheel moves only the body; programmatic focus scroll96clips the header.",
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/dialog/enlarged-dialog-comparison.png",
+      "test-results/ui-review/2026-11-28/dialog/enlarged-short-after-real-wheel.png",
+      "test-results/ui-review/2026-11-28/dialog-title/images/chromium-long-control-scale-1.png",
+      "test-results/ui-review/2026-11-28/dialog-title/images/chromium-mode-long-scale-2.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/short-large-text.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/short-after-wheel.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/short-after-keyboard.png"
+    ],
+    "rootCause": "The bounded paper surface combines overflow:hidden with nonshrinking header/actions. When chrome exceeds available height, programmatic focus scrolls that hidden surface but no native user-scroll fallback exposes the lost content. Actual child/popup rectangles and scroll offsets establish the mechanism; the precise autofocus call site was not separately instrumented in the title audit. Sheet has the equivalent independent bounded-panel/nonshrinking handle-header-actions pattern; its body scroll cannot move the clipped footer.",
+    "suggestedSolution": "Provide a usable whole-surface/viewport or equivalent accessible overflow fallback when pinned chrome cannot fit, retaining ordinary pinned title/actions when they do. Preserve a reachable full-content heading and dismissive actions without requiring arbitrary ReactNode content to fit simultaneously.",
+    "acceptanceCriteria": [
+      "The retained short-height/enlarged-theme and translated-title200% cases provide a native pointer/keyboard route to all essential title/action content.",
+      "If scrolling is the fallback, real wheel/keyboard can reach the hidden heading beginning and dismissive action without programmatic test scrolling.",
+      "Preserve passing concise-title, default-token/larger-height, body-scroll and fullscreen controls, stable naming, focus and child state.",
+      "Verify original actual computed typography/geometry and all three engines; do not replace the problem with truncation that has no reachable full-content alternative.",
+      "The retained BottomSheet390×300 enlarged-text case provides ordinary pointer/touch/keyboard access to the full header/close/footer without test-induced auto-scroll hiding the defect."
+    ],
+    "consolidationRationale": "Both independent owners directly observe the same nonshrinking chrome plus bounded overflow:hidden parent layout and inaccessible programmatic scroll. One Dialog fallback fixes both triggers; Title explicitly returned its case as DLG-F02 corroboration. BottomSheet independently confirms the identical architectural overflow policy failure, despite distinct implementation styles. One actionable bounded-overlay chrome fallback task enumerates both layout implementations and all retained regression cases; notification natural-height overflow remains separate."
+  },
+  "selection-indicator-reduced-policy": {
+    "primaryKey": "List:LIST-003",
+    "component": "List, ListItem, Radio, RadioGroup",
+    "title": "[Selection controls] Apply the documented reduced-motion policy to radio-dot pseudos",
+    "severity": "low",
+    "priority": "P3",
+    "description": "Independent List, ListItem, Radio and RadioGroup audits reproduce the same shared SelectionIndicator specificity defect. Under prefers-reduced-motion:reduce, ordinary element transitions stop but the radio ::after dot retains its 150 ms opacity transition. List parent proof is Chromium-scoped; ListItem and Radio independently reproduce actual intermediate selected opacity in Chromium, Firefox and WebKit. This violates the published finite-transition-disable policy; opacity fades are not inherently a WCAG violation.",
+    "environment": {
+      "host": "macOS arm64",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "scope": "List parent Chromium; independent ListItem and Radio consumers all3, actual normal/reduced input and pseudo samples. Native frame completeness differs by owner and is scoped in each report; other consumers are not inferred affected.",
+      "source": "7d51532e4ab8785c9ccca063079a47de7272f435"
+    },
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/list/images/native-motion-reduced-contact.png",
+      "test-results/ui-review/2026-11-28/list-item/images/reverified-reduced-radio-native-contact.png",
+      "test-results/ui-review/2026-11-28/radio/images/native-reduced-contact.png"
+    ],
+    "consolidationRationale": "Both owners independently identify the exact same SelectionIndicator [data-indicator=radio]::after selector outranking the generic reduced pseudo override. One stylesheet-policy fix covers both actual consumer paths. Low/P3 reflects a minor decorative contract mismatch with stable geometry; raw ListItem low/P2 is retained in its original report. The independent Radio owner additionally reproduces the identical shared pseudo specificity mechanism in all three engines (7/13/10 intermediate opacity samples); its leaf control is now included without generalizing untested consumers. Independent RadioGroup tests confirm the same shared finite pseudo fade in both motion schemes/all3 engines with zero-interpolation control; this adds group composition corroboration, not an extra leaf implementation defect.",
+    "labels": [
+      "type: bug",
+      "area: motion",
+      "area: styling",
+      "component: list",
+      "priority: P3",
+      "status: confirmed",
+      "component: radio"
+    ],
+    "expected": "Under the documented disabled-finite-transition reduced-motion policy, the shared SelectionIndicator radio-dot pseudo-element does not retain its normal150ms fade in the independently measured List/ListItem and Radio/RadioGroup contexts. Preserve any explicitly documented and justified component-specific exception; do not invent a global prohibition on reduced-motion opacity fades."
+  },
+  "calendar-week-number-targets": {
+    "primaryKey": "Calendar:CAL-F05",
+    "component": "Calendar, RangeCalendar",
+    "title": "[Calendars] Preserve 48 px effective date targets when displaying week numbers",
+    "description": "Independent Calendar and RangeCalendar audits confirm one shared grid-sizing defect at nominal360px dimensions with no caller overrides. Enabling displayWeekNumber adds an eighth equal track inside336px content and shrinks enabled date targets48→42px. All three engines demonstrate actual point ownership and neighboring-date activation at center±23px;40px pseudo-elements do not provide expanded targets. Calendar additionally supplies an emulated coarse-pointer control. The published local48px promise and actual Material accessibility guidance apply; arbitrary hostile280px parents and the weaker WCAG24px minimum do not establish or excuse this scoped defect.",
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/calendar/chromium-target-normal.png",
+      "test-results/ui-review/2026-11-28/calendar/chromium-target-weeks.png",
+      "test-results/ui-review/2026-11-28/range-calendar/chromium-weeks-false-plus23.png",
+      "test-results/ui-review/2026-11-28/range-calendar/chromium-weeks-true-plus23.png"
+    ],
+    "environment": {
+      "source": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "host": "macOS arm64",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "scenario": "Default nominal360px Calendar/one-panel RangeCalendar, no target/width style override; normal week-number-off controls; real boundary clicks all3; Calendar Chromium emulated coarse touch."
+    },
+    "rootCause": "Both public consumers use the shared Calendar grid styles: seven/eight equal minmax(0,1fr) columns in the same336px content width. Day buttons fill42px tracks in week-number mode;40px circle pseudos do not extend effective pointer regions. Actual hit/activation controls establish the difference from a merely smaller visible indicator.",
+    "consolidationRationale": "Both original independent owners separately reproduce the same nominal option, exact target reduction, boundary activation failure and shared calendar.styles grid mechanism in all3 engines. One week-number layout policy fixes both consumers without overlapping ambiguous targets."
+  },
+  "native-fieldset-disabled-control": {
+    "primaryKey": "Switch:SW-FIND-01",
+    "title": "[Forms] Make interaction honor native disabled fieldsets",
+    "severity": "high",
+    "priority": "P1",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: checkbox",
+      "component: switch",
+      "component: slider",
+      "priority: P1",
+      "status: confirmed",
+      "component: radio"
+    ],
+    "description": "Checkbox, Switch, Slider and Radio accept user changes through their visible controls while their own native inputs are effectively disabled by an ancestor fieldset and omitted from FormData. Independent component owners reproduce pointer changes in Chromium, Firefox and WebKit. Checkbox, Switch and Radio additionally remain Tab stops and respond to Space; Slider native Tab skipping passes and its confirmed bypass is pointer-only. Dynamic fieldset changes and native/first-legend/explicit-disabled controls distinguish the defect. TextField native interactions and Fab activation independently pass and are not included. Search independently corroborates the architectural mismatch in all three engines: its disabled persistent/hidden inputs are omitted from FormData while clicking the surface opens an enabled portaled query and accepts edits. Explicit disabled/readOnly and first-legend controls distinguish this path; standalone SearchBar is not inferred affected. Independent standalone SearchBar native fieldset/first-legend controls also pass in all three engines; the Search bypass belongs to its surface-to-portal activation, not an assumed failure of the standalone bar.",
+    "rootCause": "Each visible interaction path fails to consistently respect the effective disabled state inherited by its native input. Checkbox/Switch proxy presentation follows explicit disabled state; Switch drag also checks input.disabled instead of :disabled. Slider exact internal attribution and a shared implementation repair boundary are not established. Search likewise gates surface activation only on explicit disabled/readOnly; the portaled query escapes the physical disabled ancestor. The common defect is native-effective-disabled state not consistently governing the visible interaction adapter, not a claim that all modules have one identical implementation fix.",
+    "consolidationRationale": "Independent Checkbox, Switch, Slider and Radio owners confirm the same visible-interaction/native-input effective-disabled mismatch in all three engines with native, first-legend, explicit-disabled and dynamic controls. One architectural form-interoperation issue covers these actual consumers, with Slider pointer-only versus Checkbox/Switch/Radio keyboard scope explicit. Raw Checkbox medium/P2 and Switch/Slider/Radio high/P1 remain in source reports; consolidated high/P1 reflects actual setting changes and consumer callbacks while unavailable. TextField and Fab native activation positives are excluded. The independent RadioGroup owner corroborates the same Radio integration with first-legend/native controls in all3; its raw medium/P2 rating is preserved, while consolidated high/P1 follows observed setting/callback impact across consumers. Search adds independent actual editing/native-input/FormData disagreement through the same architectural omission of inherited disabledness; its portal bypass is scoped separately from selection proxies, and its raw mediumP2 rating is retained under the existing highP1 aggregate. One native form-interoperation task should cover these demonstrated paths; untested sibling APIs are excluded.",
+    "steps": [
+      "Render named Checkbox, Switch, Slider and Radio controls inside a disabled fieldset, outside its first legend, with equivalent native checkbox/range controls and callback logs.",
+      "Use actual coordinate clicks on Checkbox/Switch and the Slider track at 80%; compare values and callback/commit counts. Locator actionability may refuse a click because the ancestor fieldset is disabled. Select a different Radio option through its actual pointer/keyboard path.",
+      "Check that each native input matches :disabled and is omitted from FormData. Tab/Space also expose Checkbox/Switch changes; Slider correctly skips native keyboard focus.",
+      "Enable, change a value, disable again and repeat pointer input; verify whether the value changed while disabled remains after reenabling.",
+      "Compare bare native controls, explicit disabled props, and the legitimate first-legend exception.",
+      "Search case: place named/defaultValue Search outside the first legend in disabled fieldset; click the leading/blank surface, then attempt real typing in the portal and compare native :disabled and FormData with bare/explicit-disabled/first-legend controls."
+    ],
+    "expected": "Effectively disabled form controls do not accept value-changing user input or invoke change/commit callbacks. Visible interaction, focus and disabled presentation agree with the native input, with correct first-legend and reenable behavior.",
+    "actual": "All three engines: Checkbox/Switch/Radio change selection and invoke onChange despite :disabled=true and omitted FormData; their visible proxies also accept Tab/Space. Slider track clicks change 30→80 with change(pointerdown) and commit(pointerup); dynamic disabling still permits 60→20. Slider keyboard skipping remains correct. Bare disabled inputs stay unchanged, explicit disabled blocks changes, and first-legend controls remain operable. Search opens a portaled input and accepts edits while the native persistent/hidden inputs remain :disabled and omitted from FormData in all three engines.",
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/checkbox/chromium-fieldset-control.png",
+      "test-results/ui-review/2026-11-28/switch/images/chromium-fieldset-pointer-mutated.png",
+      "test-results/ui-review/2026-11-28/slider/images/fieldset-pointer-proof.png",
+      "test-results/ui-review/2026-11-28/radio/images/fieldset-disabled-pointer.png",
+      "test-results/ui-review/2026-11-28/search/images/chromium-v2-fieldset.png"
+    ],
+    "acceptanceCriteria": [
+      "Outside the first legend, disabled fieldsets prevent pointer/touch changes and change/commit callbacks for all affected controls.",
+      "Checkbox/Switch/Radio are unavailable to sequential focus and Space while disabled; Slider native keyboard skipping remains correct.",
+      "Dynamic ancestor disable/enable, explicit disabled, first-legend exemptions, native FormData and validation retain native behavior.",
+      "Visible disabled presentation and semantics agree with the effective native input without disabling unrelated anchors or all descendants indiscriminately.",
+      "Search cannot expose an enabled portaled user-editing path from an effectively disabled native source. Preserve caller-controlled value ownership and distinguish native interaction suppression from an application assigning values programmatically."
+    ],
+    "regressionRecommendations": [
+      "Use actual coordinate pointer/track input and real Tab/Option-Tab/Space with equivalent native controls; locator actionability, attribute presence or FormData omission alone is insufficient.",
+      "Assert model/ARIA/native values, callback and commit counts, dynamic disabling, reenabling, first-legend positives and nested-fieldset cases across the three engines.",
+      "Retain the passing native TextField and Fab-activation controls as scope counterexamples; test disabled ripple feedback separately.",
+      "Retain standalone SearchBar native fieldset/first-legend positive controls alongside the distinct Search surface-to-portal bypass."
+    ]
+  },
+  "uncontrolled-native-form-reset-state": {
+    "primaryKey": "RadioGroup:RG-F001",
+    "title": "[Forms] Restore native reset defaults in uncontrolled selection controls",
+    "consolidationRationale": "Independent Radio, RadioGroup and Checkbox owners reproduce the same uncontrolled UI/ARIA versus native/submitted reset divergence with actual defaults, user input, settled observations and native controls in all3 engines. One form-adapter architecture issue preserves per-family scenarios without claiming one identical internal function. Raw Checkbox medium/P2 remains; consolidated high/P1 retains Radio/RadioGroup submitted-choice impact. Explicitly documented unsupported reset capability in Switch/Slider is handled in a separate feature proposal, preserving its different contract. Autocomplete independently adds the same accepted uncontrolled native-default restoration contract in all3engines, but both UI/native submitted values retain edits rather than diverging. Its raw medium/P2 and exact output difference are preserved; no one identical controller or upstream bug is inferred.",
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/radio/images/reset-submits-alpha.png",
+      "test-results/ui-review/2026-11-28/radio-group/proof-reset.png",
+      "test-results/ui-review/2026-11-28/checkbox/native-reset-chromium-button.png",
+      "test-results/ui-review/2026-11-28/autocomplete/images/native-reset-comparison.png"
+    ],
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: checkbox",
+      "component: radio",
+      "priority: P1",
+      "status: confirmed"
+    ],
+    "description": "Native form reset is not reflected by uncontrolled selection models in Checkbox, Radio/RadioGroup and Autocomplete. Checkbox and Radio can display/announce one choice while successful inputs submit another; Autocomplete instead retains both its edited display and edited form values instead of defaults. Independent owners reproduce the outcomes in all3engines with native comparators. Controlled state remains consumer-owned. Switch/Slider explicit reset exclusions are a separate feature proposal.",
+    "expected": "For an accepted uncontrolled default, ordinary uncanceled native reset restores visible selection, ARIA state, native checked state and successful FormData coherently to that default without remounting or application state reset code. Controlled reset remains consumer-owned; native reset does not require a fabricated change callback.",
+    "actual": "Radio/RadioGroup default a→select b→reset shows and announces b but native input and submitted value are a after350ms. Checkbox defaults false/true→toggle→reset retain inverted glyph/aria-checked while native checked/defaultChecked and FormData restore defaults after1s. Checkbox reproduces both native reset-button and form.reset() in all3 engines; bare native controls remain coherent. Autocomplete single Paris→Rome staysRome/ROM and multiple Paris+Rome+Berlin retainsBerlin/BER after a real reset button, while adjacent native select/multiselect/input restore defaults in all3 engines.",
+    "rootCause": "Native form reset is not consistently propagated to React-owned uncontrolled selection/query models. Checkbox/Radio input checkedness resets independently of stale presentation; Autocomplete selected/native hidden values remain edited. Exact shared implementation or upstream repair boundary is unverified; coordinate each adapter against the same default-reset contract.",
+    "steps": [
+      "Render uncontrolled named Checkbox boolean defaults, RadioGroup defaultValue=a, and Autocomplete single/multiple default selections in ordinary native forms, with equivalent bare checkbox/radio/select controls. Do not pass controlled values or remount/reset application state.",
+      "Use actual pointer/keyboard input to change every control away from its default; first verify visible/ARIA/native values and FormData agree.",
+      "Activate a real type=reset button; additionally compare form.reset() where supported by the retained owner controls. Do not cancel the reset.",
+      "After the retained owner settling intervals, inspect visible selection, ARIA, native/default state and FormData. Radio/Checkbox show native-default versus edited-UI divergence; Autocomplete retains edited values in both channels. Submit the Radio form with validation satisfied.",
+      "Compare bare controls and preserve controlled consumer-owned reset as a separate policy."
+    ],
+    "suggestedSolution": "Synchronize each affected uncontrolled adapter with its owning native form reset/default semantics. Preserve controlled consumer ownership, actual canceled-reset behavior and native callback policy; do not require an application remount or fabricate a change event to make the UI coherent."
+  },
+  "radio-readonly-checked-reentry": {
+    "primaryKey": "RadioGroup:RG-F002",
+    "title": "[RadioGroup] Restore checked-option entry after focusing an unselected read-only radio",
+    "consolidationRationale": "Both independent owners reproduce the identical checked-b/readOnly-focus/Tab-out/ShiftTab-in sequence in all3 engines. Group owner adds eligible text sentinels to exclude macOS native-button Tab policy; no selection change or fade explains the target. One radio-group roving-entry repair, separate from List pointer-first initialization.",
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/radio/images/readonly-keyboard-reentry-settled.png",
+      "test-results/ui-review/2026-11-28/radio-group/proof-reentry.png"
+    ]
+  },
+  "native-uncontrolled-reset-capability": {
+    "primaryKey": "Switch:SW-FIND-04",
+    "component": "Switch, Slider",
+    "title": "[Forms] Add native reset support for uncontrolled Switch and Slider",
+    "category": "missing feature",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "proposal",
+    "labels": [
+      "type: feature",
+      "area: a11y",
+      "component: switch",
+      "component: slider",
+      "priority: P2",
+      "status: needs discussion"
+    ],
+    "description": "Switch and Slider explicitly document remounting uncontrolled controls to restore their defaults. Add native reset-button/form.reset support as a deliberate new capability. The current limitations are independently verified: Switch native inputs reset while its thumb/ARIA stay edited; Slider remains consistently edited across UI, native values, ARIA and FormData because native defaultValue follows selection. Neither case is reported as a regression against an existing automatic-restoration promise.",
+    "steps": [
+      "Render uncontrolled Switch false/true defaults and scalar/range Slider defaults in ordinary native forms, with equivalent bare checkbox/range controls. Do not add controlled values or application reset/remount handlers.",
+      "Use actual pointer input to edit away from defaults, then activate a native reset button. Compare a fresh form.reset() path.",
+      "Inspect settled visible state, ARIA, native checked/value/default state, FormData and callbacks independently.",
+      "Use the documented remount as the supported current positive control; it restores initial defaults."
+    ],
+    "expected": "Proposed added capability: uncanceled native form reset restores initial uncontrolled Switch/Slider defaults coherently without remounting. Preserve controlled consumer ownership and native reset callback/cancellation semantics; retain the current workaround until accepted support exists.",
+    "actual": "Switch all6 browser/method cases: native false/true defaults and FormData reset, while edited thumb/ARIA remain. Slider all3 engines and both methods: edited80/[35,90] and65/[30,75] remain consistent in UI/ARIA/native values/FormData; bare ranges reset30/[20,80]. Both documented remount paths restore defaults. Native reset does not fabricate selection change/commit callbacks.",
+    "rootCause": "The components explicitly have no complete internal native reset policy. Switch presentation does not resynchronize with reset native checkedness; Slider native value/defaultValue follows the current selected value and reset retains it. Exact shared implementation repair boundary is not established.",
+    "suggestedSolution": "Choose and implement a native uncontrolled-reset policy for both adapters, with proper canceled-reset and controlled-state handling. Update the explicit remount limitation only after support and regressions are verified.",
+    "acceptanceCriteria": [
+      "Record acceptance of the new capability; until then keep documented limitations accurate.",
+      "If accepted, reset-button and form.reset restore both Switch boolean defaults and Slider scalar/range defaults coherently in UI/ARIA/native/FormData.",
+      "Controlled values remain consumer-owned; canceled native reset retains edited state.",
+      "No selection change/commit event is fabricated solely for an ordinary native reset; existing documented remount works."
+    ],
+    "regressionRecommendations": [
+      "Use actual edits, both reset methods and bare native comparators in Chromium/Firefox/WebKit.",
+      "Compare native current/default values, ARIA, Switch thumb and Slider handle/track/value pill, FormData and event counts separately.",
+      "Keep the Slider consistent-edited outcome distinct from the current Checkbox/Radio submitted-value mismatch and from unsupported controlled reset assumptions."
+    ],
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/switch/images/native-reset-chromium-reset-button-after-reset.png",
+      "test-results/ui-review/2026-11-28/slider/images/chromium-native-reset-button.png"
+    ],
+    "consolidationRationale": "Both original owners verify the same intentionally unsupported automatic native-reset capability and the documented remount workaround. One feature-policy task covers this related addition while preserving different current outcomes and excluding it from the Checkbox/Radio bug. Raw Switch confirmed medium/P2 capability absence and Slider low/P3 proposal remain in reports; consolidated proposal/mediumP2 reflects a requested capability, not a reclassified regression."
+  },
+  "field-focused-error-palette": {
+    "primaryKey": "TextField:TF-F08",
+    "title": "[Text fields] Preserve error colors while invalid fields are focused",
+    "consolidationRationale": "Independent TextField and Autocomplete owners reproduce the same extracted TextField focus selector outranking its error state. TextField has both-variant all3engine proof; Autocomplete exactnew color/DOM/vision proof is Chromium-only and emitted shared import establishes the same consumer mechanism. OneTextField selector fix with both public regressions, preserving scopes. DateField public forwarding reproduces the same extracted TextField selector precedence with a real invalid date and settled focus/blur comparison. Add the composition and exact Chromium scope; no separate date-field palette cause or raw finding is fabricated. DateRangeField own DRF002 independently confirms the same TextField selector precedence through reversed-range validation and a fresh pinned-token/resolved-reference control. Its targeted Chromium/light/outlined coverage and raw low/P2 assessment are explicitly retained under the primary medium/P2 shared task.",
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/text-field/chromium-error-idle.png",
+      "test-results/ui-review/2026-11-28/text-field/chromium-error-focused-outlined.png",
+      "test-results/ui-review/2026-11-28/autocomplete/images/error-outlined-focused.png",
+      "test-results/ui-review/2026-11-28/autocomplete/images/error-filled-focused.png",
+      "test-results/ui-review/2026-11-28/date-field/amended-DF08-focused-invalid.png",
+      "test-results/ui-review/2026-11-28/date-field/amended-DF08-blurred-invalid.png",
+      "test-results/ui-review/2026-11-28/date-range-field/focused-invalid-range-v2.png",
+      "test-results/ui-review/2026-11-28/date-range-field/blurred-invalid-range-v2.png"
+    ],
+    "description": "Focused invalid fields replace error label/boundary variables with primary colors while error metadata and helper text remain. The independent TextField audit confirms both variants in Chromium, Firefox and WebKit. Autocomplete independently confirms its same emitted TextField consumer in targeted Chromium filled/outlined controls; its exact new error-color claim is UNVERIFIED in Firefox/WebKit. One shared selector correction is needed. DateField independently corroborates the same TextField focus-selector precedence in targeted Chromium invalid-date controls: settled focused label/outline are primary rgb(101,87,137), blurred error roles rgb(168,54,75), while error metadata and helper remain. Exact DateField presentation checks are Chromium-only, independently from its three-engine reset/core coverage. DateRangeField independently adds a targeted Chromium outlined reversed-range control: focused invalid label/outline remain primary while blurred invalid/helper use the consumer-resolved error role. Its raw low/P2 rating and exact Chromium scope remain in the report; other engines are not claimed newly color-verified.",
+    "environment": {
+      "source": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "host": "macOS arm64",
+      "TextField": "Chromium156.0.8078.4, Firefox157.0, WebKit27.2; filled/outlined focused-invalid controls",
+      "Autocomplete": "Exact additional DOM/color/image controls Chromium156.0.8078.4 only; do not infer executed Firefox/WebKit verification",
+      "DateField": "Additional settled invalid-date palette controls Chromium156.0.8078.4 only; exact Firefox/WebKit DateField color scope remains UNVERIFIED.",
+      "DateRangeField": "Additional exact focused-invalid color control Chromium156.0.8078.4, light outlined reversed range; no new Firefox/WebKit palette claim."
+    },
+    "additionalAffectedComponents": [
+      "DateField"
+    ],
+    "additionalInvariantIds": [
+      "DF-02",
+      "DF-08"
+    ],
+    "additionalAuditReports": [
+      "test-results/ui-review/2026-11-28/date-field/report.md"
+    ],
+    "additionalInitialInventories": [
+      "test-results/ui-review/2026-11-28/date-field/initial-inventory.md"
+    ],
+    "additionalEvidence": [
+      "test-results/ui-review/2026-11-28/date-field/shared-presentation-controls.json"
+    ],
+    "additionalSources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/date-pickers.md",
+        "note": "DateField public TextField/native-input composition and date-entry contract at the audited commit; exact additional presentation controls are Chromium-only."
+      }
+    ]
+  },
+  "button-group-size-metrics": {
+    "primaryKey": "ButtonGroup:BG-QA-004",
+    "component": "ButtonGroup",
+    "title": "[ButtonGroup] Resolve standard spacing and connected inner corners from size",
+    "category": "specification deviation",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "The public five-size ButtonGroup changes child dimensions but its group-level presentation retains small-size defaults: standard gaps remain12px and unselected connected inner corners remain8px. Independent uniform-size comparisons in all three engines differ from the current official gap mapping XS18/S12/M8/L8/XL8 and corner mapping XS4/S8/M8/L16/XL20. Small is a positive control for both, and medium inner corners also match. The documented all-size12px behavior passes as a public contract but conflicts with current Material measurements; no justified all-size platform adaptation is documented. This is one size-aware geometry policy task, not a failure of connected2px gaps, a mixed-size hero case, a WCAG target-size verdict or Figma pixel parity.",
+    "expected": "Under the unmodified unzoomed default theme, resolve standard gap and unselected connected inner radius from the uniform public size, or explicitly document a source-supported web adaptation and scope the support claim. Small12px/8px and connected2px gaps remain positive controls.",
+    "actual": "Chromium, Firefox and WebKit measure standard gaps12px at all five sizes and connected inner corners8px at all five sizes. XS/M/L/XL standard spacing and XS/L/XL connected inner corners differ from the official default size mapping; the public fixed12px documentation itself is implemented.",
+    "rootCause": "Standard root gap:12 and the connected direct-child small-corner fallback8 are not resolved from the group size. Both presentation branches retain small defaults while size is propagated to child button dimensions. Pressed-state specificity, outer shape selection and actual corner interpolation have separate demonstrated causes and separate Issues.",
+    "suggestedSolution": "Resolve the group-level geometry metrics from the same public size used for children, updating documentation and tests together. If retaining an intentional web adaptation, establish it with source/hit-area evidence and clearly scope Material conformance; do not silently change expected measurements to current output.",
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-geometry-light.png"
+    ],
+    "consolidationRationale": "Both raw findings identify missing group-size resolution in fixed small-default group presentation within the same owner/styles: standard gaps and connected inner radii remain small while public sizes change the children. One size-aware group-geometry policy/table should cover both mode-specific metrics. This consolidation retains separate raw public-contract versus current-spec outcomes and positive controls; it does not absorb independent state-specific corner bugs."
+  },
+  "sheet-autofocus-scroll-motion": {
+    "primaryKey": "BottomSheet:BS-F02",
+    "component": "BottomSheet, SideSheet",
+    "title": "[Sheets] Prevent initial focus from scrolling the positioning viewport",
+    "severity": "high",
+    "priority": "P1",
+    "category": "bug",
+    "confidence": "confirmed",
+    "labels": [
+      "type: bug",
+      "priority: P1",
+      "status: confirmed",
+      "area: motion",
+      "area: styling"
+    ],
+    "description": "Independent BottomSheet and SideSheet audits reproduce a common Sheet positioning-viewport defect. Default initial focus programmatically scrolls the overflow:hidden viewport while its panel is translated offscreen. The scroll compensates entry in Chromium and Firefox; WebKit retains the offset and sweeps the visible surface away from its intended edge before settling. Clean native recordings, paired actual rectangles and ancestor offsets agree. Disabling initial focus is a discriminating diagnostic control, not an acceptable modal-focus fix.",
+    "steps": [
+      "Open a default-focus modal BottomSheet at390×700 or end-anchored SideSheet at1280×800 with normal expressive motion.",
+      "Record actual panel/content rectangles, ancestor scrollTop/scrollLeft and focused element through entry; inspect native frames.",
+      "Repeat with initialFocus=false, keeping geometry/theme/content unchanged."
+    ],
+    "expected": "Initial modal focus and finite entry coexist: positioning ancestors do not scroll unexpectedly, actual visible geometry follows the declared edge envelope, and the final focused control remains usable.",
+    "actual": "BottomSheet default entry has zero ordinary intermediate inward poses in all three engines. WebKit viewport scrollTop 420–432 pulls its panel bottom to 261.68px in a 700px viewport before resting at bottom 700px. SideSheet default scrollLeft 360px in all three engines similarly removes ordinary entry poses; WebKit transiently reaches x≈554.74px/right≈914.74px, then settles correctly at x920px. No-focus controls have zero ancestor scrolling and 12/16/13 bottom or12/25/14 side actual intermediate poses (Chromium/Firefox/WebKit). Owner ratings remain high/P1 for BottomSheet and medium/P2 for SideSheet.",
+    "rootCause": "Both public adapters use the shared overflow:hidden Sheet viewport, which remains programmatically scrollable. Focusing translated offscreen content changes that ancestor scroll offset. Controls establish the mechanism; the exact upstream focus call was not debug-instrumented and no unique browser-engine cause is asserted.",
+    "suggestedSolution": "Prevent positioning-viewport scroll during entry or perform focus without scrolling it, while preserving required initial focus, restoration, content scrolling and accessible modal behavior. Test actual geometry rather than a correct CSS transform alone.",
+    "acceptanceCriteria": [
+      "Default-focus normal entry in all3 engines has zero unintended positioning-ancestor scroll and genuine intermediate visible entry geometry.",
+      "Bottom and logical start/end side sheets preserve their declared actual edge relationships; no WebKit excursion or final jump is introduced.",
+      "Initial/final focus, nested overlays, interruption, resize, long content and reduced motion remain usable."
+    ],
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/raster-native-contact.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/raster-focus-control-contact.png",
+      "test-results/ui-review/2026-11-28/side-sheet/native-motion-contact.png",
+      "test-results/ui-review/2026-11-28/side-sheet/native-webkit-focus-115.png"
+    ],
+    "consolidationRationale": "Two independent owners measure the same shared Sheet overflow-hidden positioning viewport being scrolled by default focus while transformed; no-focus controls eliminate scroll and restore real entry poses. One common positioning/focus integration task covers both axes, preserving per-owner severity and differing engine compensation. This is independent of the smaller spring-only inward coverage defect.",
+    "environment": {
+      "os": "macOS 27.2.1 (26B131), arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": "Chromium 156.0.8078.4; Firefox 157.0 (isolated CFFIXED_USER_HOME); WebKit 27.2",
+      "source": "7d51532e4ab8785c9ccca063079a47de7272f435; built public package, isolated Vite consumer",
+      "cases": "BottomSheet 390×700; SideSheet 1280×800; normal expressive entry and reduced-motion controls. SideSheet reversed touch is Chromium emulation at320×568; no physical-device claim."
+    }
+  },
+  "sheet-edge-coverage": {
+    "primaryKey": "SideSheet:SS-F2",
+    "component": "BottomSheet, SideSheet",
+    "title": "[Sheets] Preserve screen-edge coverage during expressive motion",
+    "severity": "medium",
+    "priority": "P2",
+    "category": "visual defect",
+    "confidence": "confirmed",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: motion",
+      "area: visual"
+    ],
+    "description": "With automatic focus disabled and zero ancestor scrolling, the common fixed panel translates inward past its resting endpoint during the expressive spring. Its painted surface has no edge-covering continuation, exposing the scrim in a bottom or side strip. Independent native frames and paired rectangles confirm this separately from focus-scroll corruption. Harmless wholly offscreen outward movement remains permitted.",
+    "steps": [
+      "Open normal expressive BottomSheet or start/end SideSheet with initialFocus=false and record actual visible panel bounds/ancestor scroll.",
+      "Inspect the final portion of entry for a strip at the attached screen edge.",
+      "Repeat the SideSheet partial/reversed emulated touch gesture and reduced-motion control."
+    ],
+    "expected": "While the surface is visible, the panel or evidenced opaque continuation preserves its intended screen-edge coverage within the declared0.5CSSpx tolerance. Preserve allowed expressive character and wholly offscreen outward travel.",
+    "actual": "BottomSheet bottom reaches 693.69/693.68/693.50px in a 700px viewport for Chromium/Firefox/WebKit, exposing 6.3–6.5px. SideSheet expressive inward gap is ≈5.41/5.42/5.20px; the opposite anchor also detaches, and Chromium reversed touch gives ≈3.16px. Reduced-motion geometry controls pass. The original standard 0.514px borderline sample is not the basis. Owner ratings remain low/P3 for BottomSheet and medium/P2 for SideSheet.",
+    "rootCause": "Shared fixed-size Sheet panels use overshooting finite translation without bounded inward geometry or opaque edge-coverage compensation. No-focus controls distinguish it from ancestor-scroll compensation.",
+    "suggestedSolution": "Preserve opaque edge coverage with suitable panel geometry/continuation or a component-specific bounded inward trajectory. Do not globally remove expressive springs or prohibit harmless offscreen outward motion.",
+    "acceptanceCriteria": [
+      "Both logical side edges and the bottom retain actual painted coverage throughout visible normal entry/exit and interrupted/returned gestures within the source-backed envelope.",
+      "Use actual intermediate paired rectangles plus viewed native frames, complete sampling/cadence and ancestor-scroll controls.",
+      "Reduced motion, usable hit targets, content placement and legitimate expressive movement remain correct."
+    ],
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/raster-focus-control-contact.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/native/chromium-0p9.png",
+      "test-results/ui-review/2026-11-28/side-sheet/native-motion-contact.png",
+      "test-results/ui-review/2026-11-28/side-sheet/native-chromium-focus-075.png"
+    ],
+    "consolidationRationale": "Both owners isolate the same shared Sheet fixed-panel spring translation and missing painted edge compensation, on separate axes with zero ancestor scroll. One edge-coverage architecture task covers both; raw severities remain distinct and the side medium/P2 impact sets the aggregate. Focus-scroll has a separate mechanism and Issue.",
+    "environment": {
+      "os": "macOS 27.2.1 (26B131), arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": "Chromium 156.0.8078.4; Firefox 157.0 (isolated CFFIXED_USER_HOME); WebKit 27.2",
+      "source": "7d51532e4ab8785c9ccca063079a47de7272f435; built public package, isolated Vite consumer",
+      "cases": "BottomSheet 390×700; SideSheet 1280×800; normal expressive entry and reduced-motion controls. SideSheet reversed touch is Chromium emulation at320×568; no physical-device claim."
+    }
+  },
+  "circular-indicator-percentage-size": {
+    "primaryKey": "LoadingIndicator:LI-F02",
+    "component": "LoadingIndicator, ProgressIndicator",
+    "title": "[Indicators] Keep percentage circular sizes square in rectangular parents",
+    "category": "visual defect",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: progress",
+      "area: visual",
+      "area: styling"
+    ],
+    "description": "Both public indicators accept a CSS width value as their size and promise proportional circular sizing. Their separate implementations assign the same percentage to inlineSize and blockSize, so it resolves against different parent axes. Independent controls reproduce nonsquare allocation in all three engines. LoadingIndicator paints an oval contained surface with protruding artwork; ProgressIndicator preserves the SVG aspect ratio but shrinks its artwork to the smaller axis. Explicit consumer dimension overrides are outside this case.",
+    "steps": [
+      "Render LoadingIndicator variant=\"contained\" size=\"50%\" inside a200×120px definite parent and circular ProgressIndicator size=\"50%\" inside a300×120px definite parent, with no consumer component dimension or clipping overrides.",
+      "Compare the same percentage inside square parents and equivalent pixel-size controls (100px or150px).",
+      "Inspect actual root and artwork bounds, then change only the fitting parent height."
+    ],
+    "expected": "The public CSS-width size resolves the circular diameter/frame from inline width. A50% width in a200px or300px parent produces a100×100px or150×150px square; the second dimension does not independently follow parent height. Ordinary overflow is allowed, as in the matching150px control, unless the consumer explicitly adds a height/clipping constraint.",
+    "actual": "Chromium/Firefox/WebKit: LoadingIndicator is100×60px instead of100×100px, flattening its contained surface. Circular ProgressIndicator is150×60px instead of150×150px, with preserved-aspect artwork only60px across. Equivalent pixel and square-parent controls are square. Initial Loading criterion and later disclosed Progress amendment precede their respective isolated runs; the latter is independent reproduction after a recorded cross-owner lead.",
+    "environment": {
+      "os": "macOS27.2.1 arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": "Chromium156.0.8078.4; Firefox157.0 with isolated app-data; WebKit27.2",
+      "consumer": "Original HEAD7d51532e4ab8785c9ccca063079a47de7272f435, built public package via isolatedVite6206",
+      "cases": "Loading200×120/200×200 parents and100px; circularProgress300×120/300×300 parents and150px. No deliberate width/height style override."
+    },
+    "rootCause": "The parallel component implementations set inlineSize:size and blockSize:size for a square contract. Percentage block size resolves against parent height, defeating aspect-ratio sizing of the second axis. Progress SVG preserveAspectRatio subsequently fits to the smaller resulting dimension; Loading surface itself becomes elliptical. This is a common sizing-policy defect across two modules, not a claim of one shared implementation function.",
+    "suggestedSolution": "Resolve the second axis from the width-based size/aspect ratio consistently in both modules, while keeping documented explicit style overrides. Preserve static extracted styling and the current pixel/default/CSS-variable behavior.",
+    "acceptanceCriteria": [
+      "Both retained percentage cases allocate square100px/150px frames within the predeclared0.5CSSpx tolerance, with correct contained/active artwork.",
+      "Changing only a fitting parent height preserves the width-defined diameter.",
+      "Pixel,default,em/CSS-variable,square-parent,RTL and deliberate explicit dimension overrides retain their documented behavior.",
+      "Independently verify actual root/paint bounds in Chromium,Firefox,WebKit without replacing the percentage values by a fixed-size workaround."
+    ],
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/loading-indicator/chromium-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/firefox-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/webkit-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/progress-indicator/chromium-targeted.png"
+    ],
+    "consolidationRationale": "Two independent owners reproduce the same accepted CSS-width size being applied to both independently resolving axes. Source confirms the exact repeated inlineSize/blockSize pattern in separate modules. One square-sizing policy task enumerates both implementations and preserves their distinct visible consequences, original category ratings and positive controls; no unevidenced component is listed."
+  },
+  "menu-item-accessory-allocation": {
+    "primaryKey": "MenuItem:MENUITEM-01",
+    "component": "MenuItem, MenuCheckboxItem, MenuRadioItem",
+    "title": "[Menu items] Preserve readable labels when shortcuts and text grow",
+    "category": "visual defect",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: menu",
+      "area: visual",
+      "area: a11y"
+    ],
+    "description": "Independent command and checkbox Menu item owners reproduce a zero-width primary/supporting column at default popup sizing. On a320px CSS viewport, supported200% typography makes a realistic leading glyph and long Ctrl+Shift+Alt+N shortcut exhaust the row. The command becomes a very tall one-character stream. Ordinary-size, short-shortcut and absent-shortcut controls remain readable. Activation and later commands remain reachable, so the confirmed issue is layout/readability degeneration, not a lost callback or a universal arbitrary-content-fit promise. A disclosed bounded MenuRadioItem follow-up independently reproduces the same allocation in Chromium; its core audit covered all3 engines, but that new layout scene is not claimed tested in Firefox/WebKit.",
+    "steps": [
+      "Use the retained MenuItem layout consumer or MenuCheckboxItem final-control consumer at320px CSS width. Leave popup width at its default.",
+      "Render leading glyph, primary New document with supporting Create a fresh document (or Show sidebar / Workspace navigation), and trailing Ctrl+Shift+Alt+N.",
+      "Double supported label/support typography to28/40px and24/32px, inspect actual primary/support/accessory bounds and viewed images.",
+      "Compare ordinary typography, shorter Ctrl+N or⌘B, and the absent-shortcut control."
+    ],
+    "expected": "Keep a usable readable primary/supporting allocation when supported text grows. Accessories can reflow or use a deliberate accessible strategy; a default-width item must not shrink its main text column to0px and degenerate into one character per line.",
+    "actual": "Both public item types default to a280px popup and272px row. At200% text, MenuItem primary/support widths are0px and the realistic row is1096px high; MenuCheckboxItem realistic row is1064px high with the same0px columns. All three engines independently corroborate the shared allocation failure; checkbox longer-label case reaches3504px. Normal-font controls leave≈91.875px text width; short shortcuts at enlarged text leave114.75px (command) or151.844px (checkbox). Callbacks and scrolling to later commands still work. The radio follow-up at320×560 in Chromium has the same0px columns and1176px row; fresh void-callback control agrees, with normal/short109.25px, normal/long91.875px and large/short149.656px columns.",
+    "environment": {
+      "os": "macOS arm64",
+      "browsers": "Chromium156.0.8078.4; Firefox157.0; WebKit27.2",
+      "source": "Original7d51532e4ab8785c9ccca063079a47de7272f435, built publicpackage viaVite6206",
+      "viewport": "320×800 command /320×480 checkbox; default280px popup; normal and200% supported theme/root text",
+      "limits": "Actual text enlargement; no physical browser zoom or whole-application WCAG certification claimed."
+    },
+    "rootCause": "Shared MenuItemContent uses ListItemContent allocation: primary/support may shrink to0 through minInlineSize0, while leading/trailing accessories have flexShrink0. Enlarged long shortcut width exhausts the default row budget. All three independently audited public consumers traverse this exact shared presentation, unlike the separate group-caption word-breaking issue.",
+    "suggestedSolution": "Define a usable primary/support allocation and a responsive accessible treatment for optional shortcut/accessory overflow in the shared presentation. Preserve the complete command name/description, normal wrapping, target size, selection and callbacks without relying on caller CSS or reducing the requested font size.",
+    "acceptanceCriteria": [
+      "Both retained realistic default-width320px/200% cases preserve a readable, nonzero primary/supporting column without character-per-line degeneration.",
+      "Normal text, short/no shortcut, RTL and plain/checkbox variants retain labels, focus, target size and activation.",
+      "Checkbox selection, cancellation and default stay-open policy remain intact; command dismissal keeps its existing contract.",
+      "Check actual child rectangles and view native rendered results in Chromium,Firefox,WebKit; a contained popup root alone is insufficient.",
+      "Retain the radio four-control scene and extend its new boundary to other engines during independent fix verification; preserve the recorded Chromium-only evidence scope."
+    ],
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/menu-item/images/chromium-320-text200-default.png",
+      "test-results/ui-review/2026-11-28/menu-item/images/firefox-320-text200-default.png",
+      "test-results/ui-review/2026-11-28/menu-item/images/webkit-320-text200-default.png",
+      "test-results/ui-review/2026-11-28/menu-item/images/chromium-normal-default.png",
+      "test-results/ui-review/2026-11-28/menu-item/images/chromium-320-text200-shortcut-short.png",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/layout-finding-contact-v2.png",
+      "test-results/ui-review/2026-11-28/menu-radio-item/images/layout-controls-contact-v5.png"
+    ],
+    "consolidationRationale": "Two independent owners reproduce the same exact shared MenuItemContent→ListItemContent flex allocation with actual default-width and ordinary/short-shortcut countercontrols. One shared presentation fix covers the demonstrated command and checkbox cases while preserving their distinct behavior. Do not infer untested ListItem or other menu variants as affected; group-caption reflow and label/name interpretation have different mechanisms. The third owner confirms the exact same shared renderer after recording post-discovery lead exposure, a pre-check amendment and four positive/negative Chromium controls. It adds radio context, not a separate issue or an inferred all-engine claim."
+  },
+  "firefox-menu-focus-modality": {
+    "primaryKey": "MenuRadioItem:MRI-F01",
+    "component": "Menu, SplitButton, MenuRadioItem",
+    "title": "[Menu] Keep keyboard focus distinguishable after pointer use in Firefox",
+    "category": "accessibility",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: menu",
+      "area: a11y"
+    ],
+    "description": "Independent MenuRadioItem controls establish insufficient authored keyboard-focus contrast after pointer interaction in Firefox. Actual focus/navigation still works, but the strong ring disappears and only a faint8% row layer remains. A prior independent SplitButton+Menu audit reproduced the same shared row-style/modality symptom and retained it as an investigation pending contrast/source checks. The new radio measurement supplies the confirmed normative case; the older raw low-priority investigation and its exact scope remain preserved.",
+    "steps": [
+      "In Firefox157, open the retained persistent radio menu and select Beta with the mouse.",
+      "Press Home to focus unchecked Alpha, wait for actual focus/rendering to settle, then use ArrowDown.",
+      "Inspect actual focused row, :focus-visible, data-focus-visible, outline/border and composited state-layer colors.",
+      "Compare fresh keyboard-first Firefox and Chromium/WebKit; the SplitButton retained consumer supplies a separate pointer-open→ArrowDown/End corroboration."
+    ],
+    "expected": "Keyboard navigation leaves a distinguishable focus cue meeting the applicable3:1 authored-state contrast requirement, or an unmodified UA indicator. No particular ring shape is mandated; pointer hover need not acquire a keyboard-only ring.",
+    "actual": "Radio Firefox: Alpha is activeElement and highlighted but :focus-visible=false, no data-focus-visible attribute, outline:none/border:none. Its sole8% layer composites to rgb(232.32,225.64,234.64) against rgb(248,241,250), calculated CSS-layer contrast1.150336:1. Keyboard-first Firefox and mixed-input Chromium/WebKit show a solid3px ring; latter ratio5.7634:1. The older SplitButton+Menu record independently shows the absent3px ring/8% highlight after pointer-open→Arrow/End, without its own quantitative contrast measurement. No physical AT or full-palette certification is claimed.",
+    "rootCause": "The exact shared menu-item presentation draws the stronger ring through :focus-visible or [data-focus-visible]. In the reproduced Firefox mixed-input path the predicate remains false and the fallback attribute is absent, leaving only the8% highlight. MenuItemControl supplies this presentation to the independently evidenced radio and command contexts. The exact upstream input-modality heuristic cause is not established; a unique Firefox or Base UI defect is not asserted.",
+    "suggestedSolution": "Provide a reliable keyboard-navigation focus cue after pointer use in Firefox, preserving pointer appearance, disabled/selected semantics and focus mechanics. Keep Base UI details private. Choose an appropriate modality/focus-visible path or an equivalent sufficiently contrasting authored indicator; do not suppress accessibility checks.",
+    "acceptanceCriteria": [
+      "The retained Firefox pointer→Home/ArrowDown radio journey gives the actual focused target a sufficient authored contrast cue or an unmodified UA cue.",
+      "Independently verify the older SplitButton+Menu pointer-open→Arrow/End case rather than assuming one screenshot proves all consumers.",
+      "Keyboard-first, Chromium/WebKit, checked ARIA/cues, selection/cancellation/dismissal and representative light/dark/vibrant/forced-color scopes remain coherent.",
+      "Assert actual focused state plus painted indicator/style/color evidence; outline-width and toBeFocused alone are insufficient."
+    ],
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/menu-radio-item/images/focus-comparison-v4.png",
+      "test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-focus-control-keyboard.png",
+      "test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-focus-control-pointer-then-Home.png",
+      "test-results/ui-review/2026-11-28/split-button/firefox-pointer-arrow.png",
+      "test-results/ui-review/2026-11-28/split-button/firefox-keyboard-end.png"
+    ],
+    "consolidationRationale": "The original SplitButton observer delegated this reproducible Menu pointer-to-keyboard symptom pending indicator adequacy/ownership. Independent radio proof now measures the only8% cue against a predeclared normative3:1 criterion, and source confirms the exact shared MenuItemControl/presentation and missing effective ring condition. One Menu focus-indication task covers the evidenced paths, using the new confirmed medium/P2 primary while retaining the original raw low investigation and source/AT limits. No unevidenced FabMenuItem or catalog-wide affected claim is added."
+  },
+  "inherited-direction-stale": {
+    "primaryKey": "Tabs:TABS-001",
+    "component": "Tabs, TabList, SideSheet, ChipSet",
+    "title": "[Direction] Refresh inherited interaction direction after HTML dir changes",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: tabs",
+      "area: a11y",
+      "area: styling"
+    ],
+    "description": "The shared inherited-direction hook caches its nearest dir value at mount. Independent Tabs and SideSheet audits reproduce stale interaction/placement after a mounted ancestor changes direction. Tabs visually mirrors through CSS, while arrow navigation uses the old direction; SideSheet keeps the previous logical edge and explicit panel direction on the next opening. Static inherited and reactive explicit-dir controls pass. Independent TabList integration controls corroborate the root-owned keyboard behavior without a separate row implementation defect. Independent ChipSet controls add the same mount-only hook failure in all three engines and both ancestor-direction changes: visual/native order reverses while the next-arrow wraps Alpha to Delta instead of skipping disabled Beta to Gamma. Fresh static inherited and live explicit-dir controls work.",
+    "steps": [
+      "Mount inherited-direction Tabs and a closed default-end SideSheet under ltr, without an explicit component dir. Include fresh static and live explicit-dir controls.",
+      "Change the mounted ancestor or document HTMLdir to rtl. In Tabs, focus Alpha and press ArrowLeft; in SideSheet, open the sheet and inspect physical edge/panel direction.",
+      "Repeat rtl→ltr using ArrowRight for Tabs and compare focused/selected values, actual native inherited direction and sheet bounds."
+    ],
+    "expected": "Interaction direction follows the current inherited HTML direction: Tabs logical-next navigation agrees with the mirrored row and explicit/static controls; SideSheet next opening uses the current logical edge and panel direction. Explicit component dir remains an override. ChipSet directional focus follows the current visual direction while skipping disabled chips and without selecting them.",
+    "actual": "Tabs all3 engines and both changes: inherited group focuses/selects Gamma while the fresh static/live explicit group reaches Beta; CSS direction is already correct. SideSheet all3: native descendant becomesrtl but the cached panel staysltr at the old right edge x920. Static initial RTL and explicit-dir controls pass. TabList independent all3 integration repeats index2 versus expected index1. Raw Tabsmedium/P2 and SideSheetlow/P3 ratings remain in owner reports. ChipSet independently reproduces Alpha→Delta instead of Gamma after either live change, including disabled-neighbor controls, in all three engines.",
+    "rootCause": "Tabs feeds its Base UI DirectionProvider through useInheritedDirection; shared Sheet direction uses the same mount-only hook. A layout effect with empty dependencies retains the initial closest dir. Explicit props.dir remains reactive. This is one shared hook-lifecycle defect, not a CSS breakpoint or theme generation problem. ChipSet supplies its Base UI DirectionProvider through the same hook and independently reproduces the cached-versus-CSS mismatch.",
+    "suggestedSolution": "Keep interaction direction synchronized with supported inherited HTMLdir changes while preserving explicit precedence and caller state. Preserve RSC-compatible theme scopes and avoid a mandatory client theme provider or runtime style generation. Choose an appropriate interaction-direction lifecycle for always-mounted Tabs and opening sheets. Preserve ChipSet focus-only arrows and disabled-skip behavior when refreshing its effective direction.",
+    "acceptanceCriteria": [
+      "Both live inherited direction changes update Tabs focus/automatic activation without remounting or losing selection.",
+      "SideSheet next opening reflects current inherited placement and panel direction; static inheritance and explicit overrides remain correct.",
+      "Retain all3 native/static/explicit countercontrols and actual focus/value/visual-direction/rectangle assertions.",
+      "Audit other shared-hook consumers with bounded native controls before adding unverified affected claims.",
+      "ChipSet live ancestor changes in both directions move to the correct next enabled chip; fresh/static, explicit-dir and vertical controls stay correct, without selection callbacks."
+    ],
+    "additionalAffectedComponents": [
+      "TabList"
+    ],
+    "additionalAuditReports": [
+      "test-results/ui-review/2026-11-28/tab-list/report.md"
+    ],
+    "additionalInitialInventories": [
+      "test-results/ui-review/2026-11-28/tab-list/initial-inventory.md"
+    ],
+    "additionalEvidence": [
+      "test-results/ui-review/2026-11-28/tab-list/raw/controls-v2-results.json"
+    ],
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/tabs/images/chromium-live-ltr-to-rtl-settled.png",
+      "test-results/ui-review/2026-11-28/tabs/images/webkit-live-rtl-to-ltr-settled.png",
+      "test-results/ui-review/2026-11-28/side-sheet/chromium-dynamic-rtl-control.png",
+      "test-results/ui-review/2026-11-28/chip-set/artifacts/chromium-live-inherited-rtl.png"
+    ],
+    "consolidationRationale": "Two independent component owners identify the exact shared mount-only useInheritedDirection hook and independently reproduce stale inherited state with static/explicit controls in all3 engines. Tabs keyboard impact sets medium/P2; SideSheet original low/P3 remains explicit. TabList supplied an additional independent root-composition direction control, referenced without fabricating another raw finding. One shared hook fix covers the evidenced paths; no speculative catalog-wide affected list. ChipSet independently establishes the exact shared useInheritedDirection→DirectionProvider lifecycle defect after a dated pre-check amendment and both-direction all-engine native/static/explicit controls. This extends the one evidenced shared-hook task; it does not make source-only claims about other callers."
+  },
+  "tabs-custom-panel-id": {
+    "primaryKey": "TabPanel:TP-F01",
+    "additionalAffectedComponents": [
+      "TabList"
+    ],
+    "additionalAuditReports": [
+      "test-results/ui-review/2026-11-28/tab/report.md",
+      "test-results/ui-review/2026-11-28/tab-list/report.md"
+    ],
+    "additionalInitialInventories": [
+      "test-results/ui-review/2026-11-28/tab/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/tab-list/initial-inventory.md"
+    ],
+    "additionalEvidence": [
+      "test-results/ui-review/2026-11-28/tab-list/raw/ids-v4-results.json",
+      "test-results/ui-review/2026-11-28/tab/chromium-interop-investigation.json",
+      "test-results/ui-review/2026-11-28/tab/firefox-interop-investigation.json",
+      "test-results/ui-review/2026-11-28/tab/webkit-interop-investigation.json"
+    ],
+    "consolidationRationale": "Dedicated TabPanel owner independently confirms the single upstream1.9.0 Panel ID-registration/native-prop override defect, with genuine omitted/custom/undefined and direct primitive controls in all3 engines. Earlier Tab and TabList owners supplied separately recorded association controls and explicitly routed ownership instead of duplicate findings. Their reports/inventories/raw evidence are additional corroboration only. No shared cause is inferred with Collapsible’s separate adapter-generated trigger/render ID mismatch."
+  },
+  "custom-component-button-semantics": {
+    "primaryKey": "Button:BTN-F01",
+    "component": "Button, NavigationItem",
+    "title": "[Button, NavigationItem] Preserve button semantics for custom non-native components",
+    "category": "accessibility",
+    "severity": "high",
+    "priority": "P1",
+    "confidence": "confirmed",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: button",
+      "priority: P1",
+      "status: confirmed"
+    ],
+    "description": "The accepted polymorphic component API treats every non-string component as a native button, even when a compatible ref/DOM-prop-forwarding component renders a div. Independent Button and NavigationItem consumers reproduce missing button role and zero Enter/Space activation in Chromium, Firefox and WebKit, while the equivalent intrinsic div and native forwarding button controls work. NavigationItem also independently confirms that its explicitly disabled forwarding div stays in the Tab order without aria-disabled or disabled presentation; its disabled pointer callback is correctly blocked. Do not generalize that additional disabled measurement to every Button variant.",
+    "expected": "Supported forwarding and intrinsic render targets with the same non-native DOM semantics expose button role, meaningful keyboard activation and correct disabled state. Native buttons and router/anchor compositions retain their own semantics.",
+    "actual": "Both independent component owners observe focusable forwarding divs without button role or Enter/Space callbacks, versus working intrinsic div controls; Base UI reports a nativeButton mismatch. NavigationItem additionally observes disabled forwarding div tabindex0/aria-disabled absent/normal foreground versus intrinsic disabled tabindex-1/aria-disabled true. All three engines reproduce the reported controls.",
+    "rootCause": "Button and NavigationItem each contain the same inline nativeButton={!component || component === 'button' || typeof component !== 'string'} predicate in their own modules. A function or forwardRef object is not proof of its rendered DOM tag, so Base UI incorrectly skips its non-native adapter. This is a duplicated inference policy, not a shared helper. Collapsible has a separate omitted-nativeButton problem that also breaks intrinsic div and remains a separate Issue.",
+    "suggestedSolution": "Use an explicit supported native/non-native render contract or another reliable adaptation for compatible custom components; preserve native button, anchor/router, ref/DOM-prop and disabled behavior. Apply the same resolved policy to both independently evidenced modules without exposing unrelated primitive internals.",
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/button/chromium-cache-control-v2-200.png",
+      "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-polymorphic.png",
+      "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-poly-disabled-control.png"
+    ],
+    "additionalSources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/button/button.component.tsx",
+        "note": "Button inline nativeButton predicate, independently matched to NavigationItem at the audited commit."
+      }
+    ],
+    "consolidationRationale": "Two independent reviewers reproduce the same intrinsic-versus-forwarding non-native role/keyboard mismatch in all three engines. Original source contains an identical component-identity predicate in each of Button and NavigationItem, so one native/non-native adaptation-policy task covers both modules. Extra NavigationItem disabled evidence is scoped explicitly; the separate Collapsible intrinsic-div failure has a different omission mechanism and is not merged."
+  },
+  "expanded-rail-full-row-target": {
+    "primaryKey": "NavigationRail:RAIL-F01",
+    "component": "NavigationRail, NavigationItem",
+    "title": "[NavigationRail] Restore full-row hit targets for expanded content indicators",
+    "description": "Official MD3 rail sources separate a full-width destination target from its content-hugging indicator. The documented local web adaptation instead makes the actual NavigationItem target fit its content. Independent Rail and Item auditors verify points inside spare row space hit a non-item DIV and do not select, while the same pill and fullWidth/native controls activate. Rail owner covers default220px modal touch and360px pointer controls; Item independently adds short-label LTR/RTL pointer and emulated-touch controls in all three engines. This is a confirmed MD3 conformance gap with an explicit local adaptation, not an undocumented regression or a claimed WCAG48px target violation.",
+    "rootCause": "NavigationRail parent styles apply fit-content inline size and20px margins to the interactive NavigationItem, coupling its target to the content pill. Both independent owners measure the same actual hit anatomy; NavigationItem participates but the Rail width policy owns the deviation.",
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/target-proof-v1/pointer.png",
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/target-proof-v1/touch.png"
+    ],
+    "consolidationRationale": "Both independent preUI inventories identify the full-row target versus content-sized indicator distinction and documented adaptation. Separate real input controls reproduce the same Rail fit-content target policy, including points independently proven outside the short pill yet inside row bounds, with LTR/RTL and touch evidence. One parent target/indicator separation task covers both public components."
+  },
+  "TextField:TF-F01": {
+    "primaryKey": "TextField:TF-F01",
+    "additionalAffectedComponents": [
+      "DateField"
+    ],
+    "additionalInvariantIds": [
+      "DF-08",
+      "DF-13"
+    ],
+    "additionalAuditReports": [
+      "test-results/ui-review/2026-11-28/date-field/report.md"
+    ],
+    "additionalInitialInventories": [
+      "test-results/ui-review/2026-11-28/date-field/initial-inventory.md"
+    ],
+    "additionalEvidence": [
+      "test-results/ui-review/2026-11-28/date-field/narrow-settled-discrimination.json",
+      "test-results/ui-review/2026-11-28/date-field/amendment-verification.json"
+    ],
+    "additionalSources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/date-pickers.md",
+        "note": "DateField public TextField/native-input composition and date-entry contract at the audited commit; exact additional presentation controls are Chromium-only."
+      }
+    ],
+    "description": "Both filled and outlined empty fields overprint the resting label onto a normal text prefix such as https://. A 55.86px prefix extends to x391.86 while the label begins at x372, creating 19.86px horizontal intersection on the same 24px line. Actual glyph collision is visible in independently inspected screenshots in all three engines. RTL and 200% root typography amplify the problem. The current public API accepts arbitrary leading content, including text; this is not an unsupported prop or an exact-Figma comparison. A focused freshness control on 2026-11-28T19:45Z used a new immutable HTML/module pair, SHA256 hashes and evaluated runtime+DOM marker TF-CACHE-20261128-01. All nine engine/scenario contexts verified actual prefix=https://, variants filled/outlined, empty values, label=Website address and expected viewport/root-font/direction. Same-line intersection is approximately 19.85px at normal typography and 75.70px at 200% RTL. A simultaneous 24px icon control has zero horizontal intersection. DateField independently adds a settled Chromium composition with its accepted64px text startAdornment,220px RTL parent and enlarged typography. The empty resting label intersects the prefix by28×48px after650ms; the focused floating label is vertically disjoint. This is the same fixed icon-sized leading-offset mechanism, not a transient motion or merely intentional truncation claim. Exact DateField additional presentation is Chromium-only.",
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/text-field/chromium-fresh-desktop-outlined-rest.png",
+      "test-results/ui-review/2026-11-28/text-field/chromium-fresh-desktop-filled-rest.png",
+      "test-results/ui-review/2026-11-28/text-field/firefox-fresh-desktop-outlined-rest.png",
+      "test-results/ui-review/2026-11-28/text-field/webkit-fresh-desktop-outlined-rest.png",
+      "test-results/ui-review/2026-11-28/text-field/chromium-fresh-mobile-320-rtl-large.png",
+      "test-results/ui-review/2026-11-28/text-field/chromium-wide-start-rest.png",
+      "test-results/ui-review/2026-11-28/text-field/firefox-wide-start-rest.png",
+      "test-results/ui-review/2026-11-28/text-field/webkit-wide-start-rest.png",
+      "test-results/ui-review/2026-11-28/text-field/chromium-wide-start-filled-focus.png",
+      "test-results/ui-review/2026-11-28/text-field/boundary-v2-rtl-large.png",
+      "test-results/ui-review/2026-11-28/date-field/narrow-resting-settled.png",
+      "test-results/ui-review/2026-11-28/date-field/narrow-focused-settled.png"
+    ],
+    "consolidationRationale": "DateField independently verifies the same supported arbitrary leading-content versus fixed TextField icon-offset mechanism, after a dated DF13 amendment and settled resting/focused discrimination. Its accepted public InputProps composition and raw/image evidence extend the original TextField task without inventing a separate raw finding; exact DateField additional control is Chromium-only."
+  },
+  "date-entry-cancelled-reset": {
+    "primaryKey": "DateField:DateField-F01",
+    "title": "[Date inputs] Honor cancellation of native form resets",
+    "additionalSources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/date-entry/date-entry.component.tsx",
+        "note": "Shared DateEntry reset listener synchronously calls model reset without receiving/checking the cancelable event."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/date-field/date-field.component.tsx",
+        "note": "DateField onReset restores the uncontrolled default."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/date-pickers.md",
+        "note": "Public native reset/default and no-synthetic-change contract."
+      }
+    ],
+    "component": "DateField, DateRangeField, DatePicker, DateRangePicker",
+    "description": "An uncontrolled DateField resets its raw display and canonical ISO value even when the trusted native reset event is canceled. A bare text input in the same form retains its edit. Capture-phase cancellation, native form cancellation, and React onReset cancellation reproduce; the clean capture/React control reproduces in Chromium, Firefox and WebKit. Ordinary uncanceled reset passes. No onChange is emitted by the unwanted reset. Independent DateRangeField single-input and multi-input consumers reproduce the same DateEntry cancellation failure, including valid and invalid drafts. Three engines confirm the defect; final event references, native same-form inputs, ordinary reset and controlled ownership are retained. Capture/native/React controls are documented per owner rather than an invented complete Cartesian matrix. DatePicker independently confirms the same accepted uncontrolled name/defaultValue form path: all three engines reproduce prevented reset restoring the default. React/native bubble/capture phases are measured in Chromium, with native cancellation controls in Firefox/WebKit; ordinary reset and callback silence remain correct. DateRangePicker independently confirms valid-edit loss in Chromium/WebKit and cancelled-reset loss of edited raw text in Firefox. The Firefox unfocused-fill composition/selection caveat is retained; no valid-ISO Firefox edit is invented. Its ordinary reset, bare same-form input and controlled-ownership controls discriminate the same event-ignorant DateEntry listener.",
+    "actual": "The trusted canceled reset finishes with defaultPrevented:true. The bare input stays03/10/2024, but DateField becomes02/29/2024 and its hidden submitted ISO value becomes2024-02-29. No DateField onChange explains this data loss. DateRangeField single/multi layouts restore February29–March10 defaults instead of retaining March1–12 edits; native comparators retain edits and no synthetic range-change callback reports the reset. DatePicker edited03/10/2024 silently returns to02/28/2024/default ISO while its bare same-form input retains03/10; the final trusted reset is prevented. DateRangePicker valid April5–10 edits return to February10–15 defaults in Chromium/WebKit; Firefox also loses edited raw text, with its driver-sensitive replacement caveat separately recorded.",
+    "rootCause": "Shared DateEntry registers a native reset listener without receiving or checking the cancelable event, then synchronously updates raw editing/error state and invokes the consumer onReset. The independently evidenced DateField and DateRangeField adapters consequently restore uncontrolled defaults even when the reset is canceled. This differs from Search’s later trusted-event microtask race and from normal-reset stale-model defects.",
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/date-field/reset-discrimination-before.png",
+      "test-results/ui-review/2026-11-28/date-field/reset-discrimination-after.png",
+      "test-results/ui-review/2026-11-28/date-range-field/cancel-reset-comparison.png",
+      "test-results/ui-review/2026-11-28/date-picker/cancelled-reset-after.png",
+      "test-results/ui-review/2026-11-28/date-range-picker/cancelled-reset.png"
+    ],
+    "consolidationRationale": "Independent single-date and single/multi range consumers reproduce ignored native reset cancellation with same-form native controls and final trusted/defaultPrevented references. Both paths traverse the exact DateEntry listener that does not inspect the event. One shared native reset lifecycle task covers them; preserve normal reset, controlled ownership and per-engine executed cancellation scope. Do not merge the distinct Search late-microtask or ordinary native reset/model divergence tasks. DatePicker adds its independently exercised public picker-state/DateEntry form path with same-form native comparator and exact phase/engine scope. The exact event-ignorant shared reset listener is source-correlated; no additional per-picker reset Issue. The fourth independent owner adds DateRangePicker’s own public form adapter, valid-edit Chromium/WebKit proof and explicitly qualified Firefox raw-edit proof. Same shared DateEntry native listener ignores cancellation; one lifecycle fix/task, preserving exact engine and controlled/default scopes.",
+    "environment": {
+      "source": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "host": "macOS arm64, Node26.13.1, Playwright1.64.1",
+      "DateField": "Capture/React valid-edit controls in Chromium156.0.8078.4, Firefox157.0, WebKit27.2; native cancellation controls retained per report.",
+      "DateRangeField": "Single/multi valid/invalid draft cancellation controls and three-engine confirmation; exact cases in owner report.",
+      "DatePicker": "React/native bubble/capture Chromium; native cancellation Firefox/WebKit.",
+      "DateRangePicker": "Valid-edit proof Chromium/WebKit; Firefox edited-raw loss with unfocused-fill caveat, not newly asserted valid-ISO edit."
+    }
+  },
+  "date-entry-unmasked-input": {
+    "primaryKey": "DateField:DateField-P01",
+    "title": "[Date inputs] Offer optional unmasked and delimiter-tolerant entry",
+    "additionalSources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/date-pickers.md",
+        "note": "Explicit intentional native section-mask adaptation; optional post-entry behavior is a proposal, not a regression."
+      }
+    ],
+    "component": "DateField, DateRangeField, DateRangePicker",
+    "description": "The documented native section mask is intentional, but accessible official MD3 guidance explicitly recommends formatting only on Enter/blur rather than inserting punctuation during typing, and accepting varied punctuation. The current API offers only section masking and strict locale/format separators. An optional free-text entry path would let applications meet that guidance without removing the existing section workflow. Screen-reader harm was not measured in this audit. Independent DateRangeField typing and public API review show the same mandatory section-mask/no-opt-out policy for both endpoints. One optional entry-mode design should preserve start/end distinction, invalid draft ownership and ISO range serialization; no measured assistive-technology harm is asserted. DateRangePicker independently confirms the same mandatory masked entry path and absence of an alternative public input mode. Its raw record uses missing-feature categorization; the consolidated primary improvement category describes the same optional capability, with no separate ticket or claimed physical screen-reader defect.",
+    "consolidationRationale": "Both independent field owners identify the same documented mandatory DateEntry section-mask policy versus the accessible official post-entry formatting recommendation. One optional input-mode/tolerant-delimiter design task covers single-date and range fields while retaining their different endpoint and form contracts. This is a proposal, not a declaration that the existing documented workflow regressed. DateRangePicker’s independently exercised entry/API path extends that same optional DateEntry mode design. Retain its raw missing-feature category and the primary improvement classification transparently; do not treat taxonomy as another actionable problem."
+  },
+  "field-label-placeholder-focus-overlap": {
+    "primaryKey": "DateRangeField:DRF-004",
+    "title": "[TextField, DateRangeField] Investigate label and entry-hint overlap during focus motion",
+    "additionalAffectedComponents": [
+      "TextField"
+    ],
+    "rootCause": "Unknown. An equivalent public TextField placeholder consumer repeats the native-frame effect, suggesting shared label/hint visibility choreography; this is not a bare-HTML comparison and does not establish intendedness or a permitted overlap duration."
+  },
+  "date-picker-calendar-fit": {
+    "primaryKey": "DatePicker:DPK-F02",
+    "title": "[Date pickers] Preserve full-size calendar targets in compact presentations",
+    "additionalSources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/internal/hooks/use-picker-media.hook.ts",
+        "note": "modalCalendar/modalGutters capability checks use height only; compare available inline width including presentation gutters."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/date-picker-panel/date-picker-panel.component.tsx",
+        "note": "Shared picker-panel calendar fit decision; independent source inspection for common mechanism, not a correctness oracle."
+      }
+    ],
+    "component": "DatePicker, DateRangePicker",
+    "description": "At320×700 CSS px the responsive modal keeps calendar mode in a272px-wide panel. Day columns shrink to about35.42px and unique hit widths measured33–38.5px, with overlapping40px selected/today circles. All three installed engines reproduce the272px calendar and35.43px day width. Width359/360/376 controls also compress the calendar. This is an MD3/local documented-fit deviation; no WCAG24px minimum failure is claimed. Independent DateRangePicker compact controls add the same shared fit-policy failure in Chromium: a320px fullscreen surface has a296px month grid and42.28px day cells with42–43px unique hit widths, while360/390px controls retain48px cells. No range-circle overlap is claimed, and this exact added RangePicker width/hit/touch matrix was Chromium-only.",
+    "actual": "Settled320×700 calendar272×416; day width35.42/35.43px, with reduced unique hit domains. Touch selection still works, but target density and geometry violate the declared contract. The320×640 fullscreen example also visually compresses its calendar. The range fullscreen variant differs: at320px its grid is296px and days42.28px;360/390px controls keep48px targets. Actual touch selection works but does not establish the documented target minimum.",
+    "rootCause": "Both public pickers use DatePickerPanel and usePickerMedia. Modal calendar/gutter capability checks use height only, so available inline width and presentation gutters do not reject a calendar that cannot retain a complete360px month. The single-picker guttered calendar and fullscreen range grid compress to different observed widths; this is one shared presentation-fit policy defect, distinct from optional week-number column allocation.",
+    "environment": {
+      "source": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "host": "macOS arm64; built public package; real CSS viewport gates",
+      "DatePicker": "320×700 default modal compression confirmed Chromium156, Firefox157, WebKit27.2; additional359/360/376 and320×640 controls Chromium.",
+      "DateRangePicker": "Exact320/360/390 width and same-owner effective-hit controls Chromium156; actual320px emulated touch; other engines’ range width claims remain UNVERIFIED."
+    },
+    "evidenceImages": [
+      "test-results/ui-review/2026-11-28/date-picker/compact-320-targets.png",
+      "test-results/ui-review/2026-11-28/date-picker/cross-compact-contact.png",
+      "test-results/ui-review/2026-11-28/date-range-picker/narrow-320-effective-targets.png",
+      "test-results/ui-review/2026-11-28/date-range-picker/touch-320-narrow-target.png"
+    ],
+    "consolidationRationale": "Independent single/range picker owners measure unrequested settled day-target compression using actual viewport, same-owner hit domains and real input, with roomy/width/short-input fallback controls. Source confirms the exact shared DatePickerPanel→usePickerMedia height-only modal fit decision. One available-size/presentation policy task covers both while preserving their different geometry, target/circle observations and exact engine scopes. Optional standalone week-number allocation has a distinct independent trigger/fix and stays separate.",
+    "acceptanceCriteria": [
+      "At320×700 and320×640 required controls remain reachable and a visible calendar never shrinks its48px day targets.",
+      "At widths around360px and modal gutter boundaries, presentation changes preserve the documented full calendar or input fallback.",
+      "Real touch selection, mode switching and open-overlay resize remain operable in Chromium, Firefox and WebKit.",
+      "Range fullscreen320px switches to a usable input fallback when a full month cannot fit;360/390px positive calendar controls keep48px days. Account for actual visible panel count and fullscreen versus guttered presentation."
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "version": "button-segment-controls-v2",
+  "before": {
+    "segment": {
+      "hidden": true,
+      "display": "flex",
+      "rect": {
+        "x": 120.171875,
+        "y": 491.6875,
+        "width": 96.171875,
+        "height": 48,
+        "top": 491.6875,
+        "right": 216.34375,
+        "bottom": 539.6875,
+        "left": 120.171875
+      },
+      "checked": "false",
+      "button": "BUTTON",
+      "tabIndex": -1
+    },
+    "bare": {
+      "hidden": true,
+      "display": "none",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    }
+  },
+  "after": {
+    "segment": {
+      "hidden": true,
+      "display": "flex",
+      "rect": {
+        "x": 120.171875,
+        "y": 491.6875,
+        "width": 96.171875,
+        "height": 48,
+        "top": 491.6875,
+        "right": 216.34375,
+        "bottom": 539.6875,
+        "left": 120.171875
+      },
+      "checked": "true",
+      "button": "BUTTON",
+      "tabIndex": 0
+    },
+    "bare": {
+      "hidden": true,
+      "display": "none",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    }
+  },
+  "active": "hidden-b",
+  "events": [
+    {
+      "type": "hidden-click"
+    },
+    {
+      "type": "change",
+      "value": "b",
+      "at": 579.1999999880791
+    }
+  ]
+}

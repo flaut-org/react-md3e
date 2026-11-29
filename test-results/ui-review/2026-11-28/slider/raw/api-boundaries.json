@@ -1,0 +1,89 @@
+{
+  "cases": [
+    {
+      "id": "clamp-high",
+      "htmlLength": 1701,
+      "values": [
+        "100"
+      ],
+      "error": null
+    },
+    {
+      "id": "sorted-range",
+      "htmlLength": 2727,
+      "values": [
+        "20",
+        "80"
+      ],
+      "error": null
+    },
+    {
+      "id": "fractional-grid",
+      "htmlLength": 1710,
+      "values": [
+        "0.2"
+      ],
+      "error": null
+    },
+    {
+      "id": "invalid-bounds",
+      "error": {
+        "name": "RangeError",
+        "message": "Slider requires finite min < max and a finite span."
+      }
+    },
+    {
+      "id": "invalid-step",
+      "error": {
+        "name": "RangeError",
+        "message": "Slider step and shiftStep must be finite positive numbers."
+      }
+    },
+    {
+      "id": "invalid-range-separation",
+      "error": {
+        "name": "RangeError",
+        "message": "Slider minStepsBetweenValues must fit within the value range."
+      }
+    },
+    {
+      "id": "1001-marks",
+      "htmlLength": 172125,
+      "values": [
+        "0"
+      ],
+      "error": null
+    },
+    {
+      "id": "too-many-marks",
+      "error": {
+        "name": "RangeError",
+        "message": "Slider marks would exceed 1001 positions; supply a sparse marks array."
+      }
+    }
+  ],
+  "boundaries": [
+    {
+      "file": "packages/react-md3e/dist/components/slider/slider.component.js",
+      "starts": "\"use client\";\nimport { jsx, jsxs } from \"react/jsx-runtime\";\nimport { useId, useMemo } from \"react\";\nimport { Slider as Slider$1 } from \"@base-ui/react/slider\";\nimport { DirectionP",
+      "hasUseClient": true,
+      "runtimeStyleInsertion": false
+    },
+    {
+      "file": "packages/react-md3e/dist/node/index.js",
+      "starts": "import { Button } from \"./components/button/button.component.js\";\nimport { Fab } from \"./components/fab/fab.component.js\";\nimport { ExtendedFab } from \"./components/extended-fab/ex",
+      "hasUseClient": false,
+      "runtimeStyleInsertion": false
+    },
+    {
+      "file": "packages/react-md3e/dist/components/slider/index.js",
+      "error": "Error: ENOENT: no such file or directory, open 'packages/react-md3e/dist/components/slider/index.js'"
+    },
+    {
+      "file": "packages/react-md3e/dist/theme/theme-provider/theme-provider.component.js",
+      "starts": "import { jsx } from \"react/jsx-runtime\";\nimport { themeScope } from \"./theme-provider.styles.js\";\nfunction ThemeProvider({\n  theme,\n  colorScheme = \"system\",\n  className,\n  style,\n",
+      "hasUseClient": false,
+      "runtimeStyleInsertion": false
+    }
+  ]
+}

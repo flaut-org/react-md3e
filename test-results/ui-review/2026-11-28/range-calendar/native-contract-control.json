@@ -1,0 +1,3630 @@
+{
+  "component": "RangeCalendar",
+  "startedAt": "2026-11-28T22:44:03.459Z",
+  "sourceContractSavedAt": "2026-11-28T22:43:59.269Z",
+  "exposureSavedAt": "2026-11-28T22:39:22.922Z",
+  "firstComponentUiAt": "2026-11-28T22:44:03.598Z",
+  "scope": "Only exposed ordinary hidden root/day-slot and nominal360px week-number effective-target controls; no broad reruns.",
+  "invariants": [
+    "RC-NATIVE01",
+    "RC-NATIVE03",
+    "RC-G03"
+  ],
+  "notApplicable": [
+    {
+      "id": "RC-NATIVE02",
+      "reason": "Public RangeCalendar root is a fixed native div. No polymorphic action-root prop; arbitrary function-div case would require unsupported casts."
+    }
+  ],
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "results": [
+    {
+      "engine": "chromium",
+      "name": "visible-controls",
+      "fresh": {
+        "version": "range-native-closure-v1",
+        "config": {},
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "observed": {
+        "root": {
+          "tag": "DIV",
+          "id": "closure-range",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 16,
+            "y": 74.390625,
+            "width": 360,
+            "height": 416,
+            "top": 74.390625,
+            "right": 376,
+            "bottom": 490.390625,
+            "left": 16
+          },
+          "tabIndex": -1,
+          "role": "group",
+          "date": null,
+          "before": {
+            "width": "auto",
+            "height": "auto",
+            "pointerEvents": "auto"
+          },
+          "after": {
+            "width": "auto",
+            "height": "auto",
+            "pointerEvents": "auto"
+          }
+        },
+        "bare": {
+          "tag": "DIV",
+          "id": "bare-root",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "block",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 16,
+            "y": 583.265625,
+            "width": 1248,
+            "height": 21,
+            "top": 583.265625,
+            "right": 1264,
+            "bottom": 604.265625,
+            "left": 16
+          },
+          "tabIndex": -1,
+          "role": "group",
+          "date": null,
+          "before": {
+            "width": "auto",
+            "height": "auto",
+            "pointerEvents": "auto"
+          },
+          "after": {
+            "width": "auto",
+            "height": "auto",
+            "pointerEvents": "auto"
+          }
+        },
+        "day": {
+          "tag": "BUTTON",
+          "id": "",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 172,
+            "y": 286.390625,
+            "width": 48,
+            "height": 48,
+            "top": 286.390625,
+            "right": 220,
+            "bottom": 334.390625,
+            "left": 172
+          },
+          "tabIndex": 0,
+          "role": null,
+          "date": "2024-02-14",
+          "before": {
+            "width": "40px",
+            "height": "40px",
+            "pointerEvents": "auto"
+          },
+          "after": {
+            "width": "40px",
+            "height": "40px",
+            "pointerEvents": "auto"
+          }
+        },
+        "bareDay": {
+          "tag": "BUTTON",
+          "id": "bare-slot-day",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "inline-block",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 16,
+            "y": 625.265625,
+            "width": 116.03125,
+            "height": 21,
+            "top": 625.265625,
+            "right": 132.03125,
+            "bottom": 646.265625,
+            "left": 16
+          },
+          "tabIndex": 0,
+          "role": null,
+          "date": null,
+          "before": {
+            "width": "auto",
+            "height": "auto",
+            "pointerEvents": "auto"
+          },
+          "after": {
+            "width": "auto",
+            "height": "auto",
+            "pointerEvents": "auto"
+          }
+        },
+        "activation": [
+          {
+            "type": "slotClick",
+            "data": "2024-02-14",
+            "time": 171.60000002384186
+          },
+          {
+            "type": "change",
+            "data": {
+              "value": [
+                "2024-02-14",
+                null
+              ],
+              "state": "partial",
+              "view": "day"
+            },
+            "time": 171.70000004768372
+          }
+        ],
+        "keyboard": [
+          {
+            "id": "",
+            "date": null,
+            "label": "Previous month"
+          },
+          {
+            "id": "",
+            "date": null,
+            "label": "Next month"
+          },
+          {
+            "id": "",
+            "date": "2024-02-14",
+            "label": "Wednesday, February 14, 2024"
+          },
+          {
+            "id": "after-range",
+            "date": null,
+            "label": null
+          },
+          {
+            "id": "before-bare",
+            "date": null,
+            "label": null
+          }
+        ]
+      },
+      "status": "PASS",
+      "checks": {
+        "libraryVisible": true,
+        "bareVisible": true,
+        "visibleDay": true,
+        "pointerSelectsControlDate": true,
+        "keyboardEntersControlDate": true
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "hidden-root",
+      "invariantId": "RC-NATIVE01",
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "rootHidden": true
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "library": {
+        "tag": "DIV",
+        "id": "closure-range",
+        "hidden": true,
+        "hiddenAttribute": "",
+        "display": "flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 74.390625,
+          "width": 360,
+          "height": 416,
+          "top": 74.390625,
+          "right": 376,
+          "bottom": 490.390625,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "bare": {
+        "tag": "DIV",
+        "id": "bare-root",
+        "hidden": true,
+        "hiddenAttribute": "",
+        "display": "none",
+        "visibility": "visible",
+        "clientRects": 0,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-14",
+        "insideRange": true
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-14",
+          "time": 92.5
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-14",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 92.5
+        }
+      ],
+      "keyboard": [
+        {
+          "id": "",
+          "date": null,
+          "label": "Previous month"
+        },
+        {
+          "id": "",
+          "date": null,
+          "label": "Next month"
+        },
+        {
+          "id": "",
+          "date": "2024-02-14",
+          "label": "Wednesday, February 14, 2024"
+        },
+        {
+          "id": "after-range",
+          "date": null,
+          "label": null
+        },
+        {
+          "id": "before-bare",
+          "date": null,
+          "label": null
+        }
+      ],
+      "bareKeyboard": [
+        {
+          "id": "after-bare",
+          "date": null,
+          "label": null
+        },
+        {
+          "id": "bare-slot-day",
+          "date": null,
+          "label": null
+        }
+      ],
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/chromium-hidden-root-closure.png"
+      ]
+    },
+    {
+      "engine": "chromium",
+      "name": "hidden-day-slot",
+      "invariantId": "RC-NATIVE03",
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "hideDay": true
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "library": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": true,
+        "hiddenAttribute": "",
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 172,
+          "y": 286.390625,
+          "width": 48,
+          "height": 48,
+          "top": 286.390625,
+          "right": 220,
+          "bottom": 334.390625,
+          "left": 172
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "bare": {
+        "tag": "BUTTON",
+        "id": "bare-slot-day",
+        "hidden": true,
+        "hiddenAttribute": "",
+        "display": "none",
+        "visibility": "visible",
+        "clientRects": 0,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-14",
+        "insideRange": true
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-14",
+          "time": 90.10000002384186
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-14",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 90.10000002384186
+        }
+      ],
+      "keyboard": [
+        {
+          "id": "",
+          "date": null,
+          "label": "Previous month"
+        },
+        {
+          "id": "",
+          "date": null,
+          "label": "Next month"
+        },
+        {
+          "id": "",
+          "date": "2024-02-14",
+          "label": "Wednesday, February 14, 2024"
+        },
+        {
+          "id": "after-range",
+          "date": null,
+          "label": null
+        },
+        {
+          "id": "before-bare",
+          "date": null,
+          "label": null
+        }
+      ],
+      "bareKeyboard": [
+        {
+          "id": "bare-root-day",
+          "date": null,
+          "label": null
+        },
+        {
+          "id": "after-bare",
+          "date": null,
+          "label": null
+        }
+      ],
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/chromium-hidden-day-slot-closure.png"
+      ]
+    },
+    {
+      "engine": "chromium",
+      "name": "nominal-week-number-target",
+      "invariantId": "RC-G03",
+      "weekNumbers": false,
+      "offset": -23,
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "weekNumbers": false
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "panel": {
+        "tag": "DIV",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "block",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 74.390625,
+          "width": 360,
+          "height": 416,
+          "top": 74.390625,
+          "right": 376,
+          "bottom": 490.390625,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "button": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 172,
+          "y": 286.390625,
+          "width": 48,
+          "height": 48,
+          "top": 286.390625,
+          "right": 220,
+          "bottom": 334.390625,
+          "left": 172
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "point": {
+        "x": 173,
+        "y": 310.390625
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-14"
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-14",
+          "time": 90.09999996423721
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-14",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 90.09999996423721
+        }
+      ],
+      "chosen": "2024-02-14",
+      "expected": "2024-02-14",
+      "targetAdequate": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "engine": "chromium",
+      "name": "nominal-week-number-target",
+      "invariantId": "RC-G03",
+      "weekNumbers": false,
+      "offset": 0,
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "weekNumbers": false
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "panel": {
+        "tag": "DIV",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "block",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 74.390625,
+          "width": 360,
+          "height": 416,
+          "top": 74.390625,
+          "right": 376,
+          "bottom": 490.390625,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "button": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 172,
+          "y": 286.390625,
+          "width": 48,
+          "height": 48,
+          "top": 286.390625,
+          "right": 220,
+          "bottom": 334.390625,
+          "left": 172
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "point": {
+        "x": 196,
+        "y": 310.390625
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-14"
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-14",
+          "time": 88.80000001192093
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-14",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 88.80000001192093
+        }
+      ],
+      "chosen": "2024-02-14",
+      "expected": "2024-02-14",
+      "targetAdequate": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "engine": "chromium",
+      "name": "nominal-week-number-target",
+      "invariantId": "RC-G03",
+      "weekNumbers": false,
+      "offset": 23,
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "weekNumbers": false
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "panel": {
+        "tag": "DIV",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "block",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 74.390625,
+          "width": 360,
+          "height": 416,
+          "top": 74.390625,
+          "right": 376,
+          "bottom": 490.390625,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "button": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 172,
+          "y": 286.390625,
+          "width": 48,
+          "height": 48,
+          "top": 286.390625,
+          "right": 220,
+          "bottom": 334.390625,
+          "left": 172
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "point": {
+        "x": 219,
+        "y": 310.390625
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-14"
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-14",
+          "time": 106.80000001192093
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-14",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 106.80000001192093
+        }
+      ],
+      "chosen": "2024-02-14",
+      "expected": "2024-02-14",
+      "targetAdequate": true,
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/chromium-weeks-false-plus23.png"
+      ]
+    },
+    {
+      "engine": "chromium",
+      "name": "nominal-week-number-target",
+      "invariantId": "RC-G03",
+      "weekNumbers": true,
+      "offset": -23,
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "weekNumbers": true
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "panel": {
+        "tag": "DIV",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "block",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 74.390625,
+          "width": 360,
+          "height": 416,
+          "top": 74.390625,
+          "right": 376,
+          "bottom": 490.390625,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "button": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 196,
+          "y": 286.390625,
+          "width": 42,
+          "height": 48,
+          "top": 286.390625,
+          "right": 238,
+          "bottom": 334.390625,
+          "left": 196
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "point": {
+        "x": 194,
+        "y": 310.390625
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-13"
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-13",
+          "time": 97.10000002384186
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-13",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 97.10000002384186
+        }
+      ],
+      "chosen": "2024-02-13",
+      "expected": "2024-02-14",
+      "targetAdequate": false,
+      "status": "FAIL",
+      "evidence": []
+    },
+    {
+      "engine": "chromium",
+      "name": "nominal-week-number-target",
+      "invariantId": "RC-G03",
+      "weekNumbers": true,
+      "offset": 0,
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "weekNumbers": true
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "panel": {
+        "tag": "DIV",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "block",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 74.390625,
+          "width": 360,
+          "height": 416,
+          "top": 74.390625,
+          "right": 376,
+          "bottom": 490.390625,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "button": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 196,
+          "y": 286.390625,
+          "width": 42,
+          "height": 48,
+          "top": 286.390625,
+          "right": 238,
+          "bottom": 334.390625,
+          "left": 196
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "point": {
+        "x": 217,
+        "y": 310.390625
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-14"
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-14",
+          "time": 96.5
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-14",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 96.60000002384186
+        }
+      ],
+      "chosen": "2024-02-14",
+      "expected": "2024-02-14",
+      "targetAdequate": false,
+      "status": "FAIL",
+      "evidence": []
+    },
+    {
+      "engine": "chromium",
+      "name": "nominal-week-number-target",
+      "invariantId": "RC-G03",
+      "weekNumbers": true,
+      "offset": 23,
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "weekNumbers": true
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "panel": {
+        "tag": "DIV",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "block",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 74.390625,
+          "width": 360,
+          "height": 416,
+          "top": 74.390625,
+          "right": 376,
+          "bottom": 490.390625,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "button": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 196,
+          "y": 286.390625,
+          "width": 42,
+          "height": 48,
+          "top": 286.390625,
+          "right": 238,
+          "bottom": 334.390625,
+          "left": 196
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "point": {
+        "x": 240,
+        "y": 310.390625
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-15"
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-15",
+          "time": 89.5
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-15",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 89.5
+        }
+      ],
+      "chosen": "2024-02-15",
+      "expected": "2024-02-14",
+      "targetAdequate": false,
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/chromium-weeks-true-plus23.png"
+      ]
+    },
+    {
+      "engine": "firefox",
+      "name": "visible-controls",
+      "fresh": {
+        "version": "range-native-closure-v1",
+        "config": {},
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "observed": {
+        "root": {
+          "tag": "DIV",
+          "id": "closure-range",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 16,
+            "y": 75.39999389648438,
+            "width": 360,
+            "height": 416,
+            "top": 75.39999389648438,
+            "right": 376,
+            "bottom": 491.3999938964844,
+            "left": 16
+          },
+          "tabIndex": -1,
+          "role": "group",
+          "date": null,
+          "before": {
+            "width": "auto",
+            "height": "auto",
+            "pointerEvents": "auto"
+          },
+          "after": {
+            "width": "auto",
+            "height": "auto",
+            "pointerEvents": "auto"
+          }
+        },
+        "bare": {
+          "tag": "DIV",
+          "id": "bare-root",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "block",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 16,
+            "y": 587.2666625976562,
+            "width": 1248,
+            "height": 22,
+            "top": 587.2666625976562,
+            "right": 1264,
+            "bottom": 609.2666625976562,
+            "left": 16
+          },
+          "tabIndex": -1,
+          "role": "group",
+          "date": null,
+          "before": {
+            "width": "auto",
+            "height": "auto",
+            "pointerEvents": "auto"
+          },
+          "after": {
+            "width": "auto",
+            "height": "auto",
+            "pointerEvents": "auto"
+          }
+        },
+        "day": {
+          "tag": "BUTTON",
+          "id": "",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 172,
+            "y": 287.3999938964844,
+            "width": 48,
+            "height": 48,
+            "top": 287.3999938964844,
+            "right": 220,
+            "bottom": 335.3999938964844,
+            "left": 172
+          },
+          "tabIndex": 0,
+          "role": null,
+          "date": "2024-02-14",
+          "before": {
+            "width": "40px",
+            "height": "40px",
+            "pointerEvents": "auto"
+          },
+          "after": {
+            "width": "40px",
+            "height": "40px",
+            "pointerEvents": "auto"
+          }
+        },
+        "bareDay": {
+          "tag": "BUTTON",
+          "id": "bare-slot-day",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "inline-block",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 16,
+            "y": 631.2666625976562,
+            "width": 113.76666259765625,
+            "height": 22,
+            "top": 631.2666625976562,
+            "right": 129.76666259765625,
+            "bottom": 653.2666625976562,
+            "left": 16
+          },
+          "tabIndex": 0,
+          "role": null,
+          "date": null,
+          "before": {
+            "width": "auto",
+            "height": "auto",
+            "pointerEvents": "auto"
+          },
+          "after": {
+            "width": "auto",
+            "height": "auto",
+            "pointerEvents": "auto"
+          }
+        },
+        "activation": [
+          {
+            "type": "slotClick",
+            "data": "2024-02-14",
+            "time": 419
+          },
+          {
+            "type": "change",
+            "data": {
+              "value": [
+                "2024-02-14",
+                null
+              ],
+              "state": "partial",
+              "view": "day"
+            },
+            "time": 419
+          }
+        ],
+        "keyboard": [
+          {
+            "id": "",
+            "date": null,
+            "label": "Previous month"
+          },
+          {
+            "id": "",
+            "date": null,
+            "label": "Next month"
+          },
+          {
+            "id": "",
+            "date": "2024-02-14",
+            "label": "Wednesday, February 14, 2024"
+          },
+          {
+            "id": "after-range",
+            "date": null,
+            "label": null
+          },
+          {
+            "id": "before-bare",
+            "date": null,
+            "label": null
+          }
+        ]
+      },
+      "status": "PASS",
+      "checks": {
+        "libraryVisible": true,
+        "bareVisible": true,
+        "visibleDay": true,
+        "pointerSelectsControlDate": true,
+        "keyboardEntersControlDate": true
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "hidden-root",
+      "invariantId": "RC-NATIVE01",
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "rootHidden": true
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "library": {
+        "tag": "DIV",
+        "id": "closure-range",
+        "hidden": true,
+        "hiddenAttribute": "",
+        "display": "flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 75.39999389648438,
+          "width": 360,
+          "height": 416,
+          "top": 75.39999389648438,
+          "right": 376,
+          "bottom": 491.3999938964844,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "bare": {
+        "tag": "DIV",
+        "id": "bare-root",
+        "hidden": true,
+        "hiddenAttribute": "",
+        "display": "none",
+        "visibility": "visible",
+        "clientRects": 0,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-14",
+        "insideRange": true
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-14",
+          "time": 255
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-14",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 255
+        }
+      ],
+      "keyboard": [
+        {
+          "id": "",
+          "date": null,
+          "label": "Previous month"
+        },
+        {
+          "id": "",
+          "date": null,
+          "label": "Next month"
+        },
+        {
+          "id": "",
+          "date": "2024-02-14",
+          "label": "Wednesday, February 14, 2024"
+        },
+        {
+          "id": "after-range",
+          "date": null,
+          "label": null
+        },
+        {
+          "id": "before-bare",
+          "date": null,
+          "label": null
+        }
+      ],
+      "bareKeyboard": [
+        {
+          "id": "after-bare",
+          "date": null,
+          "label": null
+        },
+        {
+          "id": "bare-slot-day",
+          "date": null,
+          "label": null
+        }
+      ],
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/firefox-hidden-root-closure.png"
+      ]
+    },
+    {
+      "engine": "firefox",
+      "name": "hidden-day-slot",
+      "invariantId": "RC-NATIVE03",
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "hideDay": true
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "library": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": true,
+        "hiddenAttribute": "",
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 172,
+          "y": 287.3999938964844,
+          "width": 48,
+          "height": 48,
+          "top": 287.3999938964844,
+          "right": 220,
+          "bottom": 335.3999938964844,
+          "left": 172
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "bare": {
+        "tag": "BUTTON",
+        "id": "bare-slot-day",
+        "hidden": true,
+        "hiddenAttribute": "",
+        "display": "none",
+        "visibility": "visible",
+        "clientRects": 0,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-14",
+        "insideRange": true
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-14",
+          "time": 257
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-14",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 257
+        }
+      ],
+      "keyboard": [
+        {
+          "id": "",
+          "date": null,
+          "label": "Previous month"
+        },
+        {
+          "id": "",
+          "date": null,
+          "label": "Next month"
+        },
+        {
+          "id": "",
+          "date": "2024-02-14",
+          "label": "Wednesday, February 14, 2024"
+        },
+        {
+          "id": "after-range",
+          "date": null,
+          "label": null
+        },
+        {
+          "id": "before-bare",
+          "date": null,
+          "label": null
+        }
+      ],
+      "bareKeyboard": [
+        {
+          "id": "bare-root-day",
+          "date": null,
+          "label": null
+        },
+        {
+          "id": "after-bare",
+          "date": null,
+          "label": null
+        }
+      ],
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/firefox-hidden-day-slot-closure.png"
+      ]
+    },
+    {
+      "engine": "firefox",
+      "name": "nominal-week-number-target",
+      "invariantId": "RC-G03",
+      "weekNumbers": false,
+      "offset": -23,
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "weekNumbers": false
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "panel": {
+        "tag": "DIV",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "block",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 75.39999389648438,
+          "width": 360,
+          "height": 416,
+          "top": 75.39999389648438,
+          "right": 376,
+          "bottom": 491.3999938964844,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "button": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 172,
+          "y": 287.3999938964844,
+          "width": 48,
+          "height": 48,
+          "top": 287.3999938964844,
+          "right": 220,
+          "bottom": 335.3999938964844,
+          "left": 172
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "point": {
+        "x": 173,
+        "y": 311.3999938964844
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-14"
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-14",
+          "time": 288
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-14",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 289
+        }
+      ],
+      "chosen": "2024-02-14",
+      "expected": "2024-02-14",
+      "targetAdequate": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "engine": "firefox",
+      "name": "nominal-week-number-target",
+      "invariantId": "RC-G03",
+      "weekNumbers": false,
+      "offset": 0,
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "weekNumbers": false
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "panel": {
+        "tag": "DIV",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "block",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 75.39999389648438,
+          "width": 360,
+          "height": 416,
+          "top": 75.39999389648438,
+          "right": 376,
+          "bottom": 491.3999938964844,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "button": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 172,
+          "y": 287.3999938964844,
+          "width": 48,
+          "height": 48,
+          "top": 287.3999938964844,
+          "right": 220,
+          "bottom": 335.3999938964844,
+          "left": 172
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "point": {
+        "x": 196,
+        "y": 311.3999938964844
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-14"
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-14",
+          "time": 253
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-14",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 253
+        }
+      ],
+      "chosen": "2024-02-14",
+      "expected": "2024-02-14",
+      "targetAdequate": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "engine": "firefox",
+      "name": "nominal-week-number-target",
+      "invariantId": "RC-G03",
+      "weekNumbers": false,
+      "offset": 23,
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "weekNumbers": false
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "panel": {
+        "tag": "DIV",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "block",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 75.39999389648438,
+          "width": 360,
+          "height": 416,
+          "top": 75.39999389648438,
+          "right": 376,
+          "bottom": 491.3999938964844,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "button": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 172,
+          "y": 287.3999938964844,
+          "width": 48,
+          "height": 48,
+          "top": 287.3999938964844,
+          "right": 220,
+          "bottom": 335.3999938964844,
+          "left": 172
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "point": {
+        "x": 219,
+        "y": 311.3999938964844
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-14"
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-14",
+          "time": 263
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-14",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 263
+        }
+      ],
+      "chosen": "2024-02-14",
+      "expected": "2024-02-14",
+      "targetAdequate": true,
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/firefox-weeks-false-plus23.png"
+      ]
+    },
+    {
+      "engine": "firefox",
+      "name": "nominal-week-number-target",
+      "invariantId": "RC-G03",
+      "weekNumbers": true,
+      "offset": -23,
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "weekNumbers": true
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "panel": {
+        "tag": "DIV",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "block",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 75.39999389648438,
+          "width": 360,
+          "height": 416,
+          "top": 75.39999389648438,
+          "right": 376,
+          "bottom": 491.3999938964844,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "button": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 196,
+          "y": 287.3999938964844,
+          "width": 42,
+          "height": 48,
+          "top": 287.3999938964844,
+          "right": 238,
+          "bottom": 335.3999938964844,
+          "left": 196
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "point": {
+        "x": 194,
+        "y": 311.3999938964844
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-13"
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-13",
+          "time": 250
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-13",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 250
+        }
+      ],
+      "chosen": "2024-02-13",
+      "expected": "2024-02-14",
+      "targetAdequate": false,
+      "status": "FAIL",
+      "evidence": []
+    },
+    {
+      "engine": "firefox",
+      "name": "nominal-week-number-target",
+      "invariantId": "RC-G03",
+      "weekNumbers": true,
+      "offset": 0,
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "weekNumbers": true
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "panel": {
+        "tag": "DIV",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "block",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 75.39999389648438,
+          "width": 360,
+          "height": 416,
+          "top": 75.39999389648438,
+          "right": 376,
+          "bottom": 491.3999938964844,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "button": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 196,
+          "y": 287.3999938964844,
+          "width": 42,
+          "height": 48,
+          "top": 287.3999938964844,
+          "right": 238,
+          "bottom": 335.3999938964844,
+          "left": 196
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "point": {
+        "x": 217,
+        "y": 311.3999938964844
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-14"
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-14",
+          "time": 265
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-14",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 265
+        }
+      ],
+      "chosen": "2024-02-14",
+      "expected": "2024-02-14",
+      "targetAdequate": false,
+      "status": "FAIL",
+      "evidence": []
+    },
+    {
+      "engine": "firefox",
+      "name": "nominal-week-number-target",
+      "invariantId": "RC-G03",
+      "weekNumbers": true,
+      "offset": 23,
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "weekNumbers": true
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "panel": {
+        "tag": "DIV",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "block",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 75.39999389648438,
+          "width": 360,
+          "height": 416,
+          "top": 75.39999389648438,
+          "right": 376,
+          "bottom": 491.3999938964844,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "button": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 196,
+          "y": 287.3999938964844,
+          "width": 42,
+          "height": 48,
+          "top": 287.3999938964844,
+          "right": 238,
+          "bottom": 335.3999938964844,
+          "left": 196
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "point": {
+        "x": 240,
+        "y": 311.3999938964844
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-15"
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-15",
+          "time": 253
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-15",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 253
+        }
+      ],
+      "chosen": "2024-02-15",
+      "expected": "2024-02-14",
+      "targetAdequate": false,
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/firefox-weeks-true-plus23.png"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "name": "visible-controls",
+      "fresh": {
+        "version": "range-native-closure-v1",
+        "config": {},
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "observed": {
+        "root": {
+          "tag": "DIV",
+          "id": "closure-range",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 16,
+            "y": 73.703125,
+            "width": 360,
+            "height": 416,
+            "top": 73.703125,
+            "right": 376,
+            "bottom": 489.703125,
+            "left": 16
+          },
+          "tabIndex": -1,
+          "role": "group",
+          "date": null,
+          "before": {
+            "width": "auto",
+            "height": "auto",
+            "pointerEvents": "auto"
+          },
+          "after": {
+            "width": "auto",
+            "height": "auto",
+            "pointerEvents": "auto"
+          }
+        },
+        "bare": {
+          "tag": "DIV",
+          "id": "bare-root",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "block",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 16,
+            "y": 581.203125,
+            "width": 1248,
+            "height": 20.3125,
+            "top": 581.203125,
+            "right": 1264,
+            "bottom": 601.515625,
+            "left": 16
+          },
+          "tabIndex": -1,
+          "role": "group",
+          "date": null,
+          "before": {
+            "width": "auto",
+            "height": "auto",
+            "pointerEvents": "auto"
+          },
+          "after": {
+            "width": "auto",
+            "height": "auto",
+            "pointerEvents": "auto"
+          }
+        },
+        "day": {
+          "tag": "BUTTON",
+          "id": "",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 172,
+            "y": 285.703125,
+            "width": 48,
+            "height": 48,
+            "top": 285.703125,
+            "right": 220,
+            "bottom": 333.703125,
+            "left": 172
+          },
+          "tabIndex": 0,
+          "role": null,
+          "date": "2024-02-14",
+          "before": {
+            "width": "40px",
+            "height": "40px",
+            "pointerEvents": "auto"
+          },
+          "after": {
+            "width": "40px",
+            "height": "40px",
+            "pointerEvents": "auto"
+          }
+        },
+        "bareDay": {
+          "tag": "BUTTON",
+          "id": "bare-slot-day",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "inline-block",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 16,
+            "y": 624.140625,
+            "width": 102.09375,
+            "height": 18,
+            "top": 624.140625,
+            "right": 118.09375,
+            "bottom": 642.140625,
+            "left": 16
+          },
+          "tabIndex": 0,
+          "role": null,
+          "date": null,
+          "before": {
+            "width": "auto",
+            "height": "auto",
+            "pointerEvents": "auto"
+          },
+          "after": {
+            "width": "auto",
+            "height": "auto",
+            "pointerEvents": "auto"
+          }
+        },
+        "activation": [
+          {
+            "type": "slotClick",
+            "data": "2024-02-14",
+            "time": 392
+          },
+          {
+            "type": "change",
+            "data": {
+              "value": [
+                "2024-02-14",
+                null
+              ],
+              "state": "partial",
+              "view": "day"
+            },
+            "time": 392
+          }
+        ],
+        "keyboard": [
+          {
+            "id": "",
+            "date": null,
+            "label": "Previous month"
+          },
+          {
+            "id": "",
+            "date": null,
+            "label": "Next month"
+          },
+          {
+            "id": "",
+            "date": "2024-02-14",
+            "label": "Wednesday, February 14, 2024"
+          },
+          {
+            "id": "",
+            "date": null,
+            "label": null
+          },
+          {
+            "id": "",
+            "date": null,
+            "label": "Previous month"
+          }
+        ]
+      },
+      "status": "PASS",
+      "checks": {
+        "libraryVisible": true,
+        "bareVisible": true,
+        "visibleDay": true,
+        "pointerSelectsControlDate": true,
+        "keyboardEntersControlDate": true
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "hidden-root",
+      "invariantId": "RC-NATIVE01",
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "rootHidden": true
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "library": {
+        "tag": "DIV",
+        "id": "closure-range",
+        "hidden": true,
+        "hiddenAttribute": "",
+        "display": "flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 73.703125,
+          "width": 360,
+          "height": 416,
+          "top": 73.703125,
+          "right": 376,
+          "bottom": 489.703125,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "bare": {
+        "tag": "DIV",
+        "id": "bare-root",
+        "hidden": true,
+        "hiddenAttribute": "",
+        "display": "none",
+        "visibility": "visible",
+        "clientRects": 0,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-14",
+        "insideRange": true
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-14",
+          "time": 218
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-14",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 218
+        }
+      ],
+      "keyboard": [
+        {
+          "id": "",
+          "date": null,
+          "label": "Previous month"
+        },
+        {
+          "id": "",
+          "date": null,
+          "label": "Next month"
+        },
+        {
+          "id": "",
+          "date": "2024-02-14",
+          "label": "Wednesday, February 14, 2024"
+        },
+        {
+          "id": "",
+          "date": null,
+          "label": null
+        },
+        {
+          "id": "",
+          "date": null,
+          "label": "Previous month"
+        }
+      ],
+      "bareKeyboard": [
+        {
+          "id": "",
+          "date": null,
+          "label": null
+        },
+        {
+          "id": "",
+          "date": null,
+          "label": "Previous month"
+        }
+      ],
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/webkit-hidden-root-closure.png"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "name": "hidden-day-slot",
+      "invariantId": "RC-NATIVE03",
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "hideDay": true
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "library": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": true,
+        "hiddenAttribute": "",
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 172,
+          "y": 285.703125,
+          "width": 48,
+          "height": 48,
+          "top": 285.703125,
+          "right": 220,
+          "bottom": 333.703125,
+          "left": 172
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "bare": {
+        "tag": "BUTTON",
+        "id": "bare-slot-day",
+        "hidden": true,
+        "hiddenAttribute": "",
+        "display": "none",
+        "visibility": "visible",
+        "clientRects": 0,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-14",
+        "insideRange": true
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-14",
+          "time": 218
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-14",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 218
+        }
+      ],
+      "keyboard": [
+        {
+          "id": "",
+          "date": null,
+          "label": "Previous month"
+        },
+        {
+          "id": "",
+          "date": null,
+          "label": "Next month"
+        },
+        {
+          "id": "",
+          "date": "2024-02-14",
+          "label": "Wednesday, February 14, 2024"
+        },
+        {
+          "id": "",
+          "date": null,
+          "label": null
+        },
+        {
+          "id": "",
+          "date": null,
+          "label": "Previous month"
+        }
+      ],
+      "bareKeyboard": [
+        {
+          "id": "",
+          "date": null,
+          "label": null
+        },
+        {
+          "id": "",
+          "date": null,
+          "label": "Previous month"
+        }
+      ],
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/webkit-hidden-day-slot-closure.png"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "name": "nominal-week-number-target",
+      "invariantId": "RC-G03",
+      "weekNumbers": false,
+      "offset": -23,
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "weekNumbers": false
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "panel": {
+        "tag": "DIV",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "block",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 73.703125,
+          "width": 360,
+          "height": 416,
+          "top": 73.703125,
+          "right": 376,
+          "bottom": 489.703125,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "button": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 172,
+          "y": 285.703125,
+          "width": 48,
+          "height": 48,
+          "top": 285.703125,
+          "right": 220,
+          "bottom": 333.703125,
+          "left": 172
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "point": {
+        "x": 173,
+        "y": 309.703125
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-14"
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-14",
+          "time": 222
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-14",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 222
+        }
+      ],
+      "chosen": "2024-02-14",
+      "expected": "2024-02-14",
+      "targetAdequate": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "engine": "webkit",
+      "name": "nominal-week-number-target",
+      "invariantId": "RC-G03",
+      "weekNumbers": false,
+      "offset": 0,
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "weekNumbers": false
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "panel": {
+        "tag": "DIV",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "block",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 73.703125,
+          "width": 360,
+          "height": 416,
+          "top": 73.703125,
+          "right": 376,
+          "bottom": 489.703125,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "button": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 172,
+          "y": 285.703125,
+          "width": 48,
+          "height": 48,
+          "top": 285.703125,
+          "right": 220,
+          "bottom": 333.703125,
+          "left": 172
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "point": {
+        "x": 196,
+        "y": 309.703125
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-14"
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-14",
+          "time": 235
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-14",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 235
+        }
+      ],
+      "chosen": "2024-02-14",
+      "expected": "2024-02-14",
+      "targetAdequate": true,
+      "status": "PASS",
+      "evidence": []
+    },
+    {
+      "engine": "webkit",
+      "name": "nominal-week-number-target",
+      "invariantId": "RC-G03",
+      "weekNumbers": false,
+      "offset": 23,
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "weekNumbers": false
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "panel": {
+        "tag": "DIV",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "block",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 73.703125,
+          "width": 360,
+          "height": 416,
+          "top": 73.703125,
+          "right": 376,
+          "bottom": 489.703125,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "button": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 172,
+          "y": 285.703125,
+          "width": 48,
+          "height": 48,
+          "top": 285.703125,
+          "right": 220,
+          "bottom": 333.703125,
+          "left": 172
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "point": {
+        "x": 219,
+        "y": 309.703125
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-14"
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-14",
+          "time": 213
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-14",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 213
+        }
+      ],
+      "chosen": "2024-02-14",
+      "expected": "2024-02-14",
+      "targetAdequate": true,
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/webkit-weeks-false-plus23.png"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "name": "nominal-week-number-target",
+      "invariantId": "RC-G03",
+      "weekNumbers": true,
+      "offset": -23,
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "weekNumbers": true
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "panel": {
+        "tag": "DIV",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "block",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 73.703125,
+          "width": 360,
+          "height": 416,
+          "top": 73.703125,
+          "right": 376,
+          "bottom": 489.703125,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "button": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 196,
+          "y": 285.703125,
+          "width": 42,
+          "height": 48,
+          "top": 285.703125,
+          "right": 238,
+          "bottom": 333.703125,
+          "left": 196
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "point": {
+        "x": 194,
+        "y": 309.703125
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-13"
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-13",
+          "time": 224
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-13",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 224
+        }
+      ],
+      "chosen": "2024-02-13",
+      "expected": "2024-02-14",
+      "targetAdequate": false,
+      "status": "FAIL",
+      "evidence": []
+    },
+    {
+      "engine": "webkit",
+      "name": "nominal-week-number-target",
+      "invariantId": "RC-G03",
+      "weekNumbers": true,
+      "offset": 0,
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "weekNumbers": true
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "panel": {
+        "tag": "DIV",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "block",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 73.703125,
+          "width": 360,
+          "height": 416,
+          "top": 73.703125,
+          "right": 376,
+          "bottom": 489.703125,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "button": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 196,
+          "y": 285.703125,
+          "width": 42,
+          "height": 48,
+          "top": 285.703125,
+          "right": 238,
+          "bottom": 333.703125,
+          "left": 196
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "point": {
+        "x": 217,
+        "y": 309.703125
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-14"
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-14",
+          "time": 221
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-14",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 221
+        }
+      ],
+      "chosen": "2024-02-14",
+      "expected": "2024-02-14",
+      "targetAdequate": false,
+      "status": "FAIL",
+      "evidence": []
+    },
+    {
+      "engine": "webkit",
+      "name": "nominal-week-number-target",
+      "invariantId": "RC-G03",
+      "weekNumbers": true,
+      "offset": 23,
+      "marker": {
+        "version": "range-native-closure-v1",
+        "config": {
+          "weekNumbers": true
+        },
+        "innerWidth": 1280,
+        "clientWidth": 1280
+      },
+      "panel": {
+        "tag": "DIV",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "block",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 16,
+          "y": 73.703125,
+          "width": 360,
+          "height": 416,
+          "top": 73.703125,
+          "right": 376,
+          "bottom": 489.703125,
+          "left": 16
+        },
+        "tabIndex": -1,
+        "role": "group",
+        "date": null,
+        "before": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "auto",
+          "height": "auto",
+          "pointerEvents": "auto"
+        }
+      },
+      "button": {
+        "tag": "BUTTON",
+        "id": "",
+        "hidden": false,
+        "hiddenAttribute": null,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "clientRects": 1,
+        "rect": {
+          "x": 196,
+          "y": 285.703125,
+          "width": 42,
+          "height": 48,
+          "top": 285.703125,
+          "right": 238,
+          "bottom": 333.703125,
+          "left": 196
+        },
+        "tabIndex": 0,
+        "role": null,
+        "date": "2024-02-14",
+        "before": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        },
+        "after": {
+          "width": "40px",
+          "height": "40px",
+          "pointerEvents": "auto"
+        }
+      },
+      "point": {
+        "x": 240,
+        "y": 309.703125
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "id": "",
+        "date": "2024-02-15"
+      },
+      "activation": [
+        {
+          "type": "slotClick",
+          "data": "2024-02-15",
+          "time": 229
+        },
+        {
+          "type": "change",
+          "data": {
+            "value": [
+              "2024-02-15",
+              null
+            ],
+            "state": "partial",
+            "view": "day"
+          },
+          "time": 229
+        }
+      ],
+      "chosen": "2024-02-15",
+      "expected": "2024-02-14",
+      "targetAdequate": false,
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/webkit-weeks-true-plus23.png"
+      ]
+    }
+  ],
+  "messages": [],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/range-calendar/chromium-hidden-root-closure.png",
+    "test-results/ui-review/2026-11-28/range-calendar/chromium-hidden-day-slot-closure.png",
+    "test-results/ui-review/2026-11-28/range-calendar/chromium-weeks-false-plus23.png",
+    "test-results/ui-review/2026-11-28/range-calendar/chromium-weeks-true-plus23.png",
+    "test-results/ui-review/2026-11-28/range-calendar/firefox-hidden-root-closure.png",
+    "test-results/ui-review/2026-11-28/range-calendar/firefox-hidden-day-slot-closure.png",
+    "test-results/ui-review/2026-11-28/range-calendar/firefox-weeks-true-plus23.png",
+    "test-results/ui-review/2026-11-28/range-calendar/webkit-hidden-root-closure.png",
+    "test-results/ui-review/2026-11-28/range-calendar/webkit-hidden-day-slot-closure.png",
+    "test-results/ui-review/2026-11-28/range-calendar/webkit-weeks-true-plus23.png"
+  ],
+  "completedAt": "2026-11-28T22:44:13.033Z",
+  "contractOrderingValid": true,
+  "sourceImagesViewed": [
+    "test-results/ui-review/2026-11-28/range-calendar/official-accessibility-touch-target-crop.png",
+    "test-results/ui-review/2026-11-28/range-calendar/official-accessibility-target-crop-ready.png",
+    "test-results/ui-review/2026-11-28/range-calendar/official-accessibility-contrast-crop-ready.png"
+  ],
+  "initialInventoryUnchanged": true,
+  "outcomes": {
+    "root": {
+      "id": "RC-NATIVE01",
+      "status": "FAIL",
+      "engines": [
+        {
+          "engine": "chromium",
+          "libraryDisplay": "flex",
+          "bareDisplay": "none",
+          "changeCount": 1,
+          "keyboardReachedDay": true
+        },
+        {
+          "engine": "firefox",
+          "libraryDisplay": "flex",
+          "bareDisplay": "none",
+          "changeCount": 1,
+          "keyboardReachedDay": true
+        },
+        {
+          "engine": "webkit",
+          "libraryDisplay": "flex",
+          "bareDisplay": "none",
+          "changeCount": 1,
+          "keyboardReachedDay": true
+        }
+      ]
+    },
+    "daySlot": {
+      "id": "RC-NATIVE03",
+      "status": "FAIL",
+      "engines": [
+        {
+          "engine": "chromium",
+          "libraryDisplay": "inline-flex",
+          "bareDisplay": "none",
+          "changeCount": 1,
+          "keyboardReachedDay": true
+        },
+        {
+          "engine": "firefox",
+          "libraryDisplay": "inline-flex",
+          "bareDisplay": "none",
+          "changeCount": 1,
+          "keyboardReachedDay": true
+        },
+        {
+          "engine": "webkit",
+          "libraryDisplay": "inline-flex",
+          "bareDisplay": "none",
+          "changeCount": 1,
+          "keyboardReachedDay": true
+        }
+      ]
+    },
+    "weekNumber": {
+      "id": "RC-G03",
+      "status": "FAIL",
+      "engines": [
+        {
+          "engine": "chromium",
+          "panelWidth": 360,
+          "dateWidth": 42,
+          "pseudoWidth": "40px",
+          "chosenAtPlus23": "2024-02-15"
+        },
+        {
+          "engine": "firefox",
+          "panelWidth": 360,
+          "dateWidth": 42,
+          "pseudoWidth": "40px",
+          "chosenAtPlus23": "2024-02-15"
+        },
+        {
+          "engine": "webkit",
+          "panelWidth": 360,
+          "dateWidth": 42,
+          "pseudoWidth": "40px",
+          "chosenAtPlus23": "2024-02-15"
+        }
+      ]
+    },
+    "functionActionRoot": {
+      "id": "RC-NATIVE02",
+      "status": "NOT APPLICABLE",
+      "reason": "No public polymorphic action-root API; no unsupported casts used."
+    }
+  },
+  "limits": [
+    "Focused controls only, default light/LTR/en-US, native pointer and fresh keyboard; physical touch was not added in this closure.",
+    "Hidden accessibility-tree exposure was not separately scanned; direct visible/hit/focus/onChange outcomes establish the confirmed ordinary native contract failures.",
+    "No deliberate caller display override, hidden=until-found, or stateful overlay visibility contract was tested.",
+    "Center activation remains correct in week-number mode; the material/library48px target and offset-edge activation fail. This is not a claim that42px violates WCAG minimum target24px."
+  ]
+}

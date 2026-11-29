@@ -1,0 +1,149 @@
+[
+  {
+    "id": "MCI-F01",
+    "component": "MenuCheckboxItem",
+    "title": "Long shortcuts collapse menu checkbox labels to zero width at enlarged text sizes",
+    "category": "visual defect",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "A supported primary label/supportingText/leading/trailing composition loses its text column when the shortcut consumes the inline budget. At a default 280px popup and 320px viewport, 200% label/support typography makes the realistic Show sidebar / Workspace navigation item 1064px tall with both text boxes exactly 0px wide. The label renders as a vertical character stream; the leading icon and shortcut are centered hundreds of pixels below the visible portion. The same mechanism reproduces in Chromium, Firefox and WebKit with a longer label. This is a shared MenuItemContent allocation issue; consolidate with independently evidenced MenuItem findings.",
+    "steps": [
+      "Open final-control.html?mode=layout&defaultWidth=1&plain=1&scale=2&longShortcut=1 through the supplied diagnostic Vite service at a 320×480 CSS viewport.",
+      "Activate Workspace settings. The first MenuCheckboxItem has leading ★, primary Show sidebar, supportingText Workspace navigation and trailing Ctrl+Shift+Alt+N.",
+      "Inspect the first item or compare the retained normal-font and short-shortcut controls."
+    ],
+    "expected": "Keep a positive, readable primary/support column. Wrap, constrain, or reflow the optional shortcut as needed; enlarged labels may grow without collapsing to a zero-width character stream.",
+    "actual": "With no inline popup sizing override, popup width=280px, row width=272px, primary/support width=0px, row height=1064px. At 14px label typography the same long shortcut leaves 91.875px and row height=68px. At 28px with short ⌘B, the column remains151.84375px and row height=160px. Initial longer-label reproduction: row3504px in all three engines; activation still works, so this is readability/layout degradation, not a callback failure.",
+    "environment": {
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4",
+          "os": "macOS 27 / arm64"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0",
+          "os": "macOS 27 / arm64"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2",
+          "os": "macOS 27 / arm64"
+        }
+      ],
+      "viewport": "320×480 CSS px",
+      "scheme": "light standard",
+      "text": "label14/20→28/40px; support12/16→24/32px via supported theme variables",
+      "packageHead": "7d51532e4ab8785c9ccca063079a47de7272f435"
+    },
+    "invariantIds": [
+      "MCI-06",
+      "MCI-07"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/menus/guidelines",
+        "note": "Exact official page rendered HTTP200; labels/supporting content and density are supported."
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+        "note": "User rationale for preserving readable content when text is doubled; this audit is not a full WCAG certification."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/menu.md",
+        "note": "Public contract permits wrapping/growing primary/support text and leading/trailing content, constrained to viewport."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/layout-finding-contact-v2.png",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/final-controls-results.json",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/browser-results.json",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/harness-v3.tsx"
+    ],
+    "rootCause": "Shared ListItemContent trailing slot uses flexShrink:0, while the primary/support column may shrink to0. At enlarged text, row272 minus32px padding,20px leading,24px gaps and206.625px shortcut leaves a negative text budget. MenuItemContent inherits this allocation.",
+    "suggestedSolution": "Give the primary/support column a usable allocation and define how optional trailing text wraps/reflows or yields space when its intrinsic width exceeds the available budget. Preserve complete accessible names and coarse-pointer targets.",
+    "acceptanceCriteria": [
+      "The retained default-width enlarged-text reproduction has positive readable primary/support width and no character-per-line degeneration.",
+      "A short shortcut, absent shortcut, ordinary typography and RTL remain usable.",
+      "Selection, cancellation, focus and default stay-open behavior remain unchanged."
+    ],
+    "regressionRecommendations": [
+      "Add a local requirement ID for enlarged menu-item composition and exercise actual text rectangles at default popup sizing.",
+      "Cover the shared presentation through checkbox and command integration without snapshot-only assertions.",
+      "Use a long keyboard shortcut, leading glyph, supporting text,200% typography and a320px viewport; retain positive normal/short-shortcut controls."
+    ],
+    "affectedComponents": [
+      "MenuCheckboxItem"
+    ]
+  },
+  {
+    "id": "MCI-P01",
+    "component": "MenuCheckboxItem",
+    "title": "Preserve label contrast during vibrant checkbox selection color changes",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "Normal-motion light-vibrant toggles briefly show the new foreground against the previous background. Viewed native frames show pale text on a pale unchecked background while checking, and dark text on a still-dark selected background while unchecking. Both endpoints are readable. A contrast-preserving transition would make repeated setting changes easier to follow. This is a proposal, not a declaration that every animated intermediate frame violates a verified Material motion requirement. Keyboard-only disableRipple=true controls also reproduce the mismatch with0 ripple inks; actual state-layer/backing compositing does not rescue it.",
+    "steps": [
+      "Open final-control.html?mode=compact&scheme=light&variant=vibrant with normal motion.",
+      "Toggle Sidebar on and off, keeping the popup open.",
+      "Inspect native video around the recorded first40ms frames or the color contact sheet; compare reduced motion."
+    ],
+    "expected": "Choose and document a temporal readability contract for a settled menu during checkbox selection effects; keep the label legible while foreground/background roles change.",
+    "actual": "Computed base-color contrast reaches approximately1.49:1 in the first normal-motion changed-state samples. Checking remains below4.5 for4 sampled frames and unchecking for3; observed first-to-last low sample span≈47ms/30ms, not a continuous-duration claim. Native frames confirm the visual mismatch. Reduced-motion samples immediately use matched colors around6.07:1. Ratios composite CSS item/background colors and exclude the ripple/state overlay, so they are diagnostics rather than exact screenshot pixel contrast. Keyboard-only/no-ripple controls yield modeled state-layer-composited minima≈1.44 normal versus≥5.06 reduced.",
+    "environment": {
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4",
+          "os": "macOS 27 / arm64"
+        }
+      ],
+      "scheme": "light vibrant",
+      "motion": "normal versus reduced",
+      "viewport": "1000×900 CSS px"
+    },
+    "invariantIds": [
+      "MCI-05",
+      "MCI-09"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/menus/specs",
+        "note": "Official selected/unselected foreground and container roles; exact transient contrast path is not specified in the accessible text."
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "note": "Readability rationale and endpoint reference; exact allowance for this brief selection transition remains an open criterion."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/vibrant-color-contact-v2.png",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/vibrant-color-no-preference.webm",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/color-investigation-results.json",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/color-investigation-analysis.json",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/color-investigation-contract.json",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/paint-control-contact.png",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/paint-control-results.json",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/paint-control-analysis.json",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/paint-control-contract.json"
+    ],
+    "rootCause": "Menu item background-color transitions while label/icon/support role colors change immediately through CSS variables. The normal/reduced control separates the finite background effect from the settled color roles.",
+    "suggestedSolution": "Consider switching matched role pairs together, or otherwise designing the effect so label readability remains stable during selection. Establish the intended intermediate-state contract before changing tests.",
+    "acceptanceCriteria": [
+      "A documented intermediate readability rule guides the chosen color effect.",
+      "Native normal-motion check/uncheck frames no longer show the observed foreground/background mismatch.",
+      "Endpoint colors, reduced-motion behavior, focus visibility and checked cue remain correct."
+    ],
+    "regressionRecommendations": [
+      "Record foreground/background colors and inspect native selection frames in light vibrant, both directions.",
+      "Retain a reduced-motion control and avoid using background transition completion alone as proof of text readability."
+    ],
+    "affectedComponents": [
+      "MenuCheckboxItem"
+    ]
+  }
+]

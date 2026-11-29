@@ -1,0 +1,30 @@
+{
+  "at": "2026-11-29T17:40:29.688Z",
+  "postObservation": true,
+  "initialInventoryPreserved": true,
+  "changes": [
+    {
+      "ids": [
+        "SRCH-03",
+        "SRCH-04",
+        "SRCH-06"
+      ],
+      "reason": "Initial diagnostic query list included arbitrary consumer result-filter input; restrict shared query comparison to input[data-md3-search-input] and root hidden[name=query]. ActiveElement outerHTML includes descendants when BODY focused; inspect actual active tag/identity instead."
+    },
+    {
+      "ids": [
+        "SRCH-09",
+        "SRCH-10"
+      ],
+      "reason": "Fixture omitted html lang; correct own HTML. Parent Dialog defaults to alertdialog, so initial dialog-only parent existence check was invalid; use component marker/alertdialog. Styles targeted missing results-content ID; add the fixture ID for planned long-content layout cases. Preserve raw failures."
+    }
+  ],
+  "plannedReruns": [
+    "shared query/clear/reset",
+    "pointer Back focused identity",
+    "axe",
+    "nested parent",
+    "real tabs settled + simple child control",
+    "custom container before/after ref attachment"
+  ]
+}

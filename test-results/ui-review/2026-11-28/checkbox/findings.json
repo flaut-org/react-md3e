@@ -1,0 +1,223 @@
+[
+  {
+    "id": "CB-FIND-01",
+    "component": "Checkbox",
+    "title": "Checkbox hidden prop leaves a visible, focusable and operable control",
+    "category": "API inconsistency",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The public native span props accept hidden, but library display styling overrides its normal presentation. The hidden Checkbox renders a48×48px target, appears in the accessibility snapshot and sequential Tab order, and changes state through real mouse and Space. A bare hidden span and native input disappear under the same consumer CSS.",
+    "steps": [
+      "Render <Checkbox hidden aria-label=\"Hidden custom checkbox\" /> in ThemeProvider without a display override.",
+      "Render an equivalent hidden span/native checkbox as controls.",
+      "Observe the target, Tab to it, and activate with pointer or Space."
+    ],
+    "expected": "The accepted hidden prop removes the default visual target and sequential keyboard access like the equivalent hidden span. Native checked/form value policy remains independent.",
+    "actual": "All three engines retain display:flex,48×48px geometry, an accessible checkbox and a Tab stop; pointer togglesfalse→true and Space togglestrue→false.",
+    "environment": "macOS arm64; Playwright1.64.1; Node26.13.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; built public package HEAD7d51532e4ab8785c9ccca063079a47de7272f435",
+    "invariantIds": [
+      "CB-N01",
+      "CB-I01"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Living standard2026-11-27: hidden rendering and author CSS responsibility; directly consulted."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/checkbox/checkbox.types.ts",
+        "note": "Public native span props include hidden."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/checkbox/chromium-hidden-prop.png",
+      "test-results/ui-review/2026-11-28/checkbox/investigation-v1-results.json",
+      "test-results/ui-review/2026-11-28/checkbox/audit-v3-results.json",
+      "test-results/ui-review/2026-11-28/checkbox/last-evidence.json"
+    ],
+    "rootCause": "selectionControl sets display:inline-flex without preserving hidden; the root renders that class on the native span and overrides the UA hidden rule.",
+    "suggestedSolution": "Preserve the native hidden presentation in the extracted control styles while retaining deliberate consumer overrides and native form behavior.",
+    "acceptanceCriteria": [
+      "hidden=true produces no visual/hit target and no sequential Tab stop in Chromium, Firefox and WebKit.",
+      "Equivalent bare hidden span and Checkbox have consistent default visibility.",
+      "Changing hidden tofalse restores normal48px target, naming, state and input behavior."
+    ],
+    "regressionRecommendations": [
+      "Add a native hidden-prop regression with real Tab/Space and pointer hit testing, not only attribute presence.",
+      "Compare bare HTML controls; do not infer native semantics from attribute forwarding alone."
+    ],
+    "affectedComponents": [
+      "Checkbox"
+    ]
+  },
+  {
+    "id": "CB-FIND-02",
+    "component": "Checkbox",
+    "title": "Checkbox remains editable inside a disabled native fieldset",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The visible checkbox controller remains enabled while its own native form input is disabled by a surrounding fieldset. Real pointer and Space mutate both checked state and the consumer callback; the control stays in Tab order and exposes no aria-disabled. This can change application state while a form section is intended to be locked. The first-legend exception and an explicitly disabled Checkbox were independently verified.",
+    "steps": [
+      "Render a native form containing <fieldset disabled> with a normal Checkbox and a native input[type=checkbox] outside the first legend.",
+      "Place equivalent Checkbox/native controls in the first legend as an enabled positive control, and include one Checkbox with explicit disabled.",
+      "Use onscreen pointer input, Tab and Space on the ordinary descendant Checkbox.",
+      "Compare input.matches(\":disabled\"), callback log and FormData before and after enabling the fieldset."
+    ],
+    "expected": "For this form control, effective native disabled ancestry should freeze user changes/callbacks and expose unavailable state, with the legitimate first-legend exemption. Native and visible semantics should agree.",
+    "actual": "All three engines: hidden native input matches:disabled and is omitted from FormData, but visible root has tabindex0, no aria-disabled and accepts pointer/Space changes. Native counterpart remains unchanged. Once the fieldset is enabled, the edited custom value appears in FormData. First-legend controls remain enabled; explicit disabled blocks changes.",
+    "environment": "macOS arm64; Playwright1.64.1; Node26.13.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; built public package HEAD7d51532e4ab8785c9ccca063079a47de7272f435",
+    "invariantIds": [
+      "CB-N01",
+      "CB-I01",
+      "CB-F01"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/form-elements.html#the-fieldset-element",
+        "note": "Native disabled inheritance and first-legend exception; accessed2026-11-28."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/checkbox.md",
+        "note": "Public Checkbox native form/disabled contract; interoperability invariant is derived from that purpose, not a claim that a bare span is natively disabled."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/checkbox/chromium-fieldset-control.png",
+      "test-results/ui-review/2026-11-28/checkbox/fieldset-control-results.json",
+      "test-results/ui-review/2026-11-28/checkbox/fieldset-v1.tsx",
+      "test-results/ui-review/2026-11-28/checkbox/fieldset-check-v1.mts"
+    ],
+    "rootCause": "Visible Checkbox state/interaction follows the explicit disabled prop without synchronizing with the effective native disabled state of its hidden input. Exact controller repair point requires implementation work.",
+    "suggestedSolution": "Synchronize effective disabled behavior with native form ancestry, honoring first-legend exemptions and dynamic fieldset changes; keep visible ARIA, focusability, callback suppression and input state coherent.",
+    "acceptanceCriteria": [
+      "Outside the exempt first legend, disabled fieldsets prevent pointer/Space changes and callbacks and remove Checkbox from sequential Tab order.",
+      "aria-disabled and disabled appearance agree with the effective native input state.",
+      "First-legend exemption, explicit disabled and dynamically re-enabled fieldsets retain correct behavior and FormData."
+    ],
+    "regressionRecommendations": [
+      "Use actual pointer and keyboard input with paired native checkbox controls.",
+      "Check first-legend exception, nested fieldsets, dynamic disabled changes, callback counts and successful FormData values.",
+      "Do not use offscreen coordinates or treat appearance alone as evidence of disabled interaction."
+    ],
+    "affectedComponents": [
+      "Checkbox"
+    ]
+  },
+  {
+    "id": "CB-FIND-04",
+    "component": "Checkbox",
+    "title": "Checkbox error states bypass the forced-colors system palette",
+    "category": "accessibility",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "In Chromium and Firefox supported forced-colors emulation, ordinary/disabled Checkboxes use resolved system colors, but unchecked/checked/mixed error states keep authored error/onError colors with forced-color-adjust:none. Native auto/none button and checkbox controls demonstrate that the UA is actually forcing colors. This contradicts the public system-color adaptation contract. WebKit exposes the media query but does not support forced-color-adjust or UA color forcing in this installed build; its observation proves only authored media/cascade behavior. No physical Windows palette or contrast-failure claim is made.",
+    "steps": [
+      "Render ordinary and error Checkboxes in unchecked, checked and mixed states.",
+      "Enable forced-colors mode/emulation.",
+      "Resolve CanvasText, Highlight and HighlightText in the same browser, then compare actual error indicator colors."
+    ],
+    "expected": "Error state presentation uses the user system palette consistently with other Checkbox states while aria-invalid and associated error descriptions preserve error meaning.",
+    "actual": "Chromium/Firefox: media active=true, CSS.supports forced-color-adjust auto/none=true. Native auto controls force authored colors/accent into the UA palette, while none retains authored values. Error Checkbox retains rgb(168,54,75) with adjust:none despite ordinary selected controls using actual Highlight. WebKit media=true/support=false; native auto/none controls both retain authored colors, so native forced-color conformance there is UNVERIFIED.",
+    "environment": "macOS arm64; Playwright1.64.1; Node26.13.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; built public package HEAD7d51532e4ab8785c9ccca063079a47de7272f435; forcedColors:active emulation, not a physical Windows high-contrast session; actual UA forced-color emulation demonstrated only in Chromium/Firefox; WebKit authored media-query observation only",
+    "invariantIds": [
+      "CB-V01"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/checkbox.md",
+        "note": "Explicit public forced-colors system-color contract."
+      },
+      {
+        "url": "https://www.w3.org/TR/css-color-adjust-1/#forced-colors-mode",
+        "note": "CSS Color Adjustment CR snapshot2025-12-16; palette adaptation and opt-out behavior."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/checkbox/chromium-forced-colors.png",
+      "test-results/ui-review/2026-11-28/checkbox/firefox-forced-colors.png",
+      "test-results/ui-review/2026-11-28/checkbox/forced-colors-results.json",
+      "test-results/ui-review/2026-11-28/checkbox/forced-support-results.json",
+      "test-results/ui-review/2026-11-28/checkbox/chromium-forced-native-controls.png",
+      "test-results/ui-review/2026-11-28/checkbox/firefox-forced-native-controls.png",
+      "test-results/ui-review/2026-11-28/checkbox/webkit-forced-native-controls.png"
+    ],
+    "rootCause": "The error attribute selector has higher specificity than the general forced-colors variable overrides, while forced-color-adjust:none opts the indicator out of UA correction.",
+    "suggestedSolution": "Ensure system-color overrides cover error-state selectors at adequate specificity; retain aria-invalid/error descriptions rather than depending on authored red in forced-colors mode.",
+    "acceptanceCriteria": [
+      "In supported Chromium/Firefox forced-colors emulation, unchecked/selected/mixed error controls resolve to appropriate actual system colors; use CSS support/native controls to scope other engines.",
+      "Disabled+error combinations remain coherent with GrayText/Canvas behavior.",
+      "Error semantics remain exposed through aria-invalid and descriptions, and normal-mode error colors remain correct."
+    ],
+    "regressionRecommendations": [
+      "Assert resolved system colors for all states, rather than only checking forced-color-adjust:none.",
+      "Use color probes in the current browser so platform palette differences are legitimate.",
+      "Add a physical Windows high-contrast review when available.",
+      "Gate UA-forcing claims on CSS.supports and native auto/none positive controls; a media query alone does not prove implementation support."
+    ],
+    "affectedComponents": [
+      "Checkbox"
+    ]
+  },
+  {
+    "id": "CB-FIND-05",
+    "component": "Checkbox",
+    "title": "Native form reset leaves uncontrolled Checkbox visuals and ARIA out of sync with submitted state",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "After real user clicks invert explicit uncontrolled defaultChecked=false/true controls, both native reset-button activation and HTMLFormElement.reset() restore the hidden input checked values and successful FormData to defaults, but Checkbox retains the pre-reset checkmark and aria-checked state. The mismatch persists after one second in all three installed browsers. Equivalent bare checkbox controls reset coherently. This can submit a choice opposite to the state shown and announced to the user.",
+    "steps": [
+      "Render an ordinary native form with uncontrolled Checkbox defaultChecked={false} and Checkbox defaultChecked={true}, named with value=\"yes\". Do not supply checked, remount keys or a state-reset handler.",
+      "Render equivalent bare input[type=checkbox] controls with the same defaults.",
+      "Click all controls once so every control differs from its default; verify native checked, ARIA/visual state and FormData agree before reset.",
+      "Activate a real type=reset button, or invoke that existing form HTMLFormElement.reset().",
+      "After one second compare visible indicators, aria-checked, input.checked/defaultChecked and FormData with the bare controls."
+    ],
+    "expected": "Native uncontrolled reset returns visible Checkbox state and aria-checked to the same initial defaultChecked values as its native input and submitted FormData. Controlled reset remains consumer-owned. Native reset is not required to emit a change callback.",
+    "actual": "All six browser/method cases fail. defaultChecked=false remains visibly/ARIA checked while its native checked=false and its name is omitted; defaultChecked=true remains visibly/ARIA unchecked while native checked=true and FormData includes its name. Bare controls agree with their default checked values. Both methods emit the native form reset event; no new Checkbox or bare change callbacks are observed, which is not treated as a defect.",
+    "environment": "macOS arm64; Playwright1.64.1; Node26.13.1; Chromium156.0.8078.4, Firefox157.0 with isolated CFFIXED_USER_HOME, WebKit27.2; built public package consumer; original HEAD7d51532e4ab8785c9ccca063079a47de7272f435; CSS viewport1000×800.",
+    "invariantIds": [
+      "CB-F01",
+      "CB-F01-R1"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/checkbox.md",
+        "note": "Accepted defaultChecked uncontrolled API and native form value contract. The documented controlled application reset policy does not explain a visible/native divergence within an uncontrolled control."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/input.html#the-input-element",
+        "note": "Input reset algorithm restores checkedness from its default checked content attribute; primary source accessed2026-11-29."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/checkbox/native-form-reset-control.json",
+      "test-results/ui-review/2026-11-28/checkbox/native-reset-chromium-button.png",
+      "test-results/ui-review/2026-11-28/checkbox/native-reset-firefox-button.png",
+      "test-results/ui-review/2026-11-28/checkbox/native-reset-webkit-button.png",
+      "test-results/ui-review/2026-11-28/checkbox/native-form-reset-v1.tsx",
+      "test-results/ui-review/2026-11-28/checkbox/native-form-reset-control.mts",
+      "test-results/ui-review/2026-11-28/checkbox/native-form-reset-discovery.json"
+    ],
+    "rootCause": "Observed mechanism: native reset changes the existing hidden input back to its default, while the Checkbox uncontrolled presentation/ARIA state retains the pre-reset value. The exact internal listener/state synchronization cause was not inspected in this bounded closure.",
+    "suggestedSolution": "Synchronize uncontrolled Checkbox state with its owning native form reset/defaultChecked semantics, while preserving consumer ownership for controlled checked and without inventing native change-event behavior.",
+    "acceptanceCriteria": [
+      "Real reset-button activation and HTMLFormElement.reset() restore coherent indicator, aria-checked, native checked/defaultChecked and FormData for explicit defaultChecked=false/true controls in Chromium, Firefox and WebKit.",
+      "Equivalent bare checkbox controls and Checkbox agree after reset without remounting or application reset code.",
+      "Controlled reset policy and independent indeterminate ownership remain explicit; reset event/callback behavior follows the documented/native contract."
+    ],
+    "regressionRecommendations": [
+      "Assert settled visible/ARIA/native/FormData relationships before user change, after actual user toggles and after both native reset methods; do not merely capture a reset snapshot.",
+      "Retain equivalent bare native controls and verify that a native reset really happened.",
+      "Cover canceled native reset and external form association in follow-up regressions if supported; these extensions were not executed in this bounded closure."
+    ],
+    "affectedComponents": [
+      "Checkbox"
+    ]
+  }
+]

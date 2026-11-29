@@ -1,0 +1,161 @@
+[
+  {
+    "id": "SK-F01",
+    "component": "Skeleton",
+    "title": "Skeleton paints plain-text children and fails to reserve their intrinsic height",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The decorative placeholder hides element children but leaves direct Text-node children visibly painted. A multiline direct-text child also keeps the default one-em height instead of reserving the intrinsic content height. This violates the documented promise that optional children remain hidden while supplying intrinsic size, and can expose incomplete content and cause a loading-to-content layout jump.",
+    "steps": [
+      "Render <Skeleton animation={false}>Hidden placeholder text</Skeleton> through a built package import without custom Skeleton styling.",
+      "Render the same text inside an explicit span child as the control.",
+      "At a 180px parent width, compare multiline direct text in a rectangular Skeleton without an explicit height against an equal-text bare block and wrapped-text Skeleton.",
+      "Observe the captures and actual rectangles in Chromium, Firefox and WebKit; the owned harness-v2.html reproduces these side by side."
+    ],
+    "expected": "All optional children, including text nodes, remain visually concealed; without an explicit height, the placeholder preserves intrinsic multiline content height under the same font/width conditions.",
+    "actual": "Direct text is legible on the decorative surface. The 180px multiline rectangular direct-text Skeleton is 16px high, while its bare/wrapped controls are 95px high in all three engines. Wrapped text remains hidden.",
+    "environment": {
+      "os": "macOS arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "viewport": "1000x1000 / 1000x1100 CSS px; corroborated at320x900 RTL/dark/200% text",
+      "consumer": "Built public @flaut-travel/react-md3e root/subpath imports through diagnostic Vite6206; built Storybook6106; production Next3100"
+    },
+    "invariantIds": [
+      "SK-02"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/skeleton.md",
+        "note": "Accessed local file at audited HEAD; explicit contract: children hidden while supplying intrinsic size; component decorative."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/skeleton/skeleton.types.ts",
+        "note": "Accessed local public type at audited HEAD; inherited native children permit React text nodes."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/skeleton/images/cross-browser-defect-contact.png",
+      "test-results/ui-review/2026-11-28/skeleton/images/chromium-defect-controls.png",
+      "test-results/ui-review/2026-11-28/skeleton/images/firefox-defect-controls.png",
+      "test-results/ui-review/2026-11-28/skeleton/images/webkit-defect-controls.png",
+      "test-results/ui-review/2026-11-28/skeleton/raw/investigation-v2.json",
+      "test-results/ui-review/2026-11-28/skeleton/harness-v2.tsx",
+      "test-results/ui-review/2026-11-28/skeleton/initial-inventory.md"
+    ],
+    "rootCause": "skeleton.styles.ts applies visibility:hidden only through & > * and switches blockSize:auto only through :has(> *). Both selectors require element children and omit direct text nodes.",
+    "suggestedSolution": "Handle the full supported ReactNode child set, including text nodes, so hidden sizing content is consistently concealed and participates in intrinsic block sizing. Preserve the decorative inert/aria-hidden contract.",
+    "acceptanceCriteria": [
+      "Direct string and number children do not paint readable glyphs in text/rectangular/rounded/circular variants.",
+      "Without an explicit height, multiline direct-text children reserve the same block height as an equivalent content reference at the same font and parent width.",
+      "Explicit width/height continue to win, element children remain hidden, and descendants cannot gain focus or activate.",
+      "Reproduce the retained comparison in Chromium/Firefox/WebKit and recheck normal/reduced motion, RTL and larger text."
+    ],
+    "regressionRecommendations": [
+      "Add direct string/number and fragment cases rather than testing only a button descendant.",
+      "Assert actual intrinsic multiline block geometry against a meaningful equal-content control and inspect glyph absence in a browser capture.",
+      "Register the new requirement IDs and independently reverify against initial SK-02 after a fix; do not use current screenshots as an oracle."
+    ],
+    "affectedComponents": [
+      "Skeleton"
+    ]
+  },
+  {
+    "id": "SK-F02",
+    "component": "Skeleton",
+    "title": "Skeleton default display overrides the native hidden attribute",
+    "category": "API inconsistency",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Skeleton accepts ordinary native span attributes, but hidden=true leaves its surface visible and occupying layout space. A bare hidden span with equal dimensions has no rendered box. Consumers using the native attribute to stop showing loading placeholders retain stale decoration and a 40px flow gap.",
+    "steps": [
+      "Render <Skeleton hidden variant=\"rounded\" width={160} height={40} animation={false} /> without a custom display style or class.",
+      "Add a bare <span hidden style={{width:160,height:40}}> control and a visible following marker.",
+      "Inspect actual bounding/client rectangles and the visible image in Chromium, Firefox and WebKit."
+    ],
+    "expected": "Ordinary hidden=true prevents the native span from rendering or occupying flow space, matching the bare native control unless the consumer deliberately overrides display.",
+    "actual": "Skeleton has hidden=true, display:block and a visible 160x40px box in all three engines; the equal-sized bare span is display:none with zero client rectangles.",
+    "environment": {
+      "os": "macOS arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "viewport": "1000x1000 / 1000x1100 CSS px; corroborated at320x900 RTL/dark/200% text",
+      "consumer": "Built public @flaut-travel/react-md3e root/subpath imports through diagnostic Vite6206; built Storybook6106; production Next3100"
+    },
+    "invariantIds": [
+      "SK-07"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/skeleton.md",
+        "note": "Accessed local equivalent at audited HEAD; native span attributes supported."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/skeleton/skeleton.types.ts",
+        "note": "Public props inherit native span attributes including hidden."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Actually accessed2026-11-28, Living Standard updated2026-11-27; hidden-state rendering and author-CSS display override caveat. Default component CSS supplies the override here, not deliberate consumer CSS."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/skeleton/images/cross-browser-defect-contact.png",
+      "test-results/ui-review/2026-11-28/skeleton/images/chromium-defect-controls.png",
+      "test-results/ui-review/2026-11-28/skeleton/images/firefox-defect-controls.png",
+      "test-results/ui-review/2026-11-28/skeleton/images/webkit-defect-controls.png",
+      "test-results/ui-review/2026-11-28/skeleton/raw/investigation-v2.json",
+      "test-results/ui-review/2026-11-28/skeleton/harness-v2.tsx",
+      "test-results/ui-review/2026-11-28/skeleton/initial-inventory.md"
+    ],
+    "rootCause": "The Skeleton root author stylesheet sets display:block without protecting the native hidden state, overriding the user agent hidden display rule.",
+    "suggestedSolution": "Preserve native hidden semantics in the component default display rules, while keeping any deliberate consumer CSS override behavior consistent with the web platform. Coordinate a shared cascade fix only for independently verified affected owners.",
+    "acceptanceCriteria": [
+      "With hidden=true and no explicit consumer display override, Skeleton has no rendered client rectangle or visible placeholder in all three engines.",
+      "A following marker occupies the same position as it does beside an equivalent bare hidden span.",
+      "hidden=false remains visible with correct explicit and intrinsic sizing; aria-hidden/inert behavior stays decorative.",
+      "Reverify no-JS production rendering and browser hydration with hidden states."
+    ],
+    "regressionRecommendations": [
+      "Compare actual hidden/visible geometry and paint with an equal-size bare HTML span; do not assert only attribute forwarding.",
+      "Exercise native hidden true/false without consumer display styles in browser and server-rendered output.",
+      "Consolidate with a catalog-wide native-hidden cascade issue only when each additional component has independent reproduction evidence."
+    ],
+    "affectedComponents": [
+      "Skeleton"
+    ]
+  }
+]

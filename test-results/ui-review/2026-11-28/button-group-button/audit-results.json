@@ -1,0 +1,1683 @@
+{
+  "startedAt": "2026-11-29T18:33:13.585Z",
+  "firstUiCheckAt": "2026-11-29T18:33:13.708Z",
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "os": "darwin",
+      "arch": "arm64"
+    }
+  ],
+  "checks": [
+    {
+      "engine": "chromium",
+      "id": "BGB-01",
+      "scenario": "built Storybook selected child",
+      "status": "PASS",
+      "actual": "Light\nDark"
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-02",
+      "scenario": "ref forwards native button",
+      "status": "PASS",
+      "actual": {
+        "action": "BUTTON"
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-01",
+      "scenario": "one action per mouse Enter Space",
+      "status": "PASS",
+      "actual": [
+        {
+          "type": "action",
+          "extra": {
+            "detail": 1
+          },
+          "time": 693
+        },
+        {
+          "type": "action",
+          "extra": {
+            "detail": 0
+          },
+          "time": 694.8999999761581
+        },
+        {
+          "type": "action",
+          "extra": {
+            "detail": 0
+          },
+          "time": 696.5
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-01",
+      "scenario": "disabled action suppressed",
+      "status": "PASS",
+      "actual": {
+        "count": 0,
+        "disabled": true
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-01",
+      "scenario": "loading disables and exposes busy",
+      "status": "PASS",
+      "actual": {
+        "count": 0,
+        "busy": "true",
+        "text": "Save changes\n•"
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-05",
+      "scenario": "loading width remains stable",
+      "status": "PASS",
+      "actual": {
+        "beforeLoad": {
+          "x": 284.859375,
+          "y": 188.03125,
+          "width": 128.4375,
+          "height": 40
+        },
+        "duringLoad": {
+          "x": 284.859375,
+          "y": 188.03125,
+          "width": 128.4375,
+          "height": 40
+        }
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-02",
+      "scenario": "default type does not submit",
+      "status": "PASS",
+      "actual": {
+        "type": "button",
+        "events": [
+          {
+            "type": "action",
+            "extra": {
+              "detail": 1
+            },
+            "time": 693
+          },
+          {
+            "type": "action",
+            "extra": {
+              "detail": 0
+            },
+            "time": 694.8999999761581
+          },
+          {
+            "type": "action",
+            "extra": {
+              "detail": 0
+            },
+            "time": 696.5
+          },
+          {
+            "type": "product-default",
+            "extra": {},
+            "time": 874.6000000238419
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-02",
+      "scenario": "native submitter name/value in action mode",
+      "status": "FAIL",
+      "actual": [
+        {
+          "type": "product-submit",
+          "extra": {
+            "submitter": "product-submit",
+            "value": "",
+            "data": [
+              [
+                "text",
+                "initial"
+              ],
+              [
+                "choice",
+                ""
+              ]
+            ]
+          },
+          "time": 908.3999999761581
+        },
+        {
+          "type": "bare-submit",
+          "extra": {
+            "submitter": "bare-submit",
+            "value": "submit",
+            "data": [
+              [
+                "text",
+                "initial"
+              ],
+              [
+                "choice",
+                "submit"
+              ]
+            ]
+          },
+          "time": 940.8000000119209
+        },
+        {
+          "type": "toggle-submit",
+          "extra": {
+            "value": "",
+            "data": [
+              [
+                "choice",
+                ""
+              ]
+            ]
+          },
+          "time": 976
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-02",
+      "scenario": "native submitter name/value in toggle mode",
+      "status": "FAIL",
+      "actual": [
+        {
+          "type": "product-submit",
+          "extra": {
+            "submitter": "product-submit",
+            "value": "",
+            "data": [
+              [
+                "text",
+                "initial"
+              ],
+              [
+                "choice",
+                ""
+              ]
+            ]
+          },
+          "time": 908.3999999761581
+        },
+        {
+          "type": "bare-submit",
+          "extra": {
+            "submitter": "bare-submit",
+            "value": "submit",
+            "data": [
+              [
+                "text",
+                "initial"
+              ],
+              [
+                "choice",
+                "submit"
+              ]
+            ]
+          },
+          "time": 940.8000000119209
+        },
+        {
+          "type": "toggle-submit",
+          "extra": {
+            "value": "",
+            "data": [
+              [
+                "choice",
+                ""
+              ]
+            ]
+          },
+          "time": 976
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-02",
+      "scenario": "product normal native reset",
+      "status": "PASS",
+      "actual": {
+        "value": "initial",
+        "events": [
+          {
+            "type": "product-reset-click",
+            "extra": {},
+            "time": 1007.3999999761581
+          },
+          {
+            "type": "product-reset-event",
+            "extra": {
+              "before": false
+            },
+            "time": 1007.5
+          },
+          {
+            "type": "product-reset-final",
+            "extra": {
+              "prevented": false
+            },
+            "time": 1007.5
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-02",
+      "scenario": "product cancelled native reset",
+      "status": "PASS",
+      "actual": {
+        "value": "retained",
+        "events": [
+          {
+            "type": "product-reset-click",
+            "extra": {},
+            "time": 1007.3999999761581
+          },
+          {
+            "type": "product-reset-event",
+            "extra": {
+              "before": false
+            },
+            "time": 1007.5
+          },
+          {
+            "type": "product-reset-final",
+            "extra": {
+              "prevented": false
+            },
+            "time": 1007.5
+          },
+          {
+            "type": "product-reset-click",
+            "extra": {},
+            "time": 1074.5
+          },
+          {
+            "type": "product-reset-event",
+            "extra": {
+              "before": false
+            },
+            "time": 1074.6000000238419
+          },
+          {
+            "type": "product-reset-final",
+            "extra": {
+              "prevented": true
+            },
+            "time": 1074.6000000238419
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-02",
+      "scenario": "bare normal native reset",
+      "status": "PASS",
+      "actual": {
+        "value": "initial",
+        "events": [
+          {
+            "type": "bare-reset-click",
+            "extra": {},
+            "time": 1106.8999999761581
+          },
+          {
+            "type": "bare-reset-event",
+            "extra": {
+              "before": false
+            },
+            "time": 1106.8999999761581
+          },
+          {
+            "type": "bare-reset-final",
+            "extra": {
+              "prevented": false
+            },
+            "time": 1106.8999999761581
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-02",
+      "scenario": "bare cancelled native reset",
+      "status": "PASS",
+      "actual": {
+        "value": "retained",
+        "events": [
+          {
+            "type": "bare-reset-click",
+            "extra": {},
+            "time": 1106.8999999761581
+          },
+          {
+            "type": "bare-reset-event",
+            "extra": {
+              "before": false
+            },
+            "time": 1106.8999999761581
+          },
+          {
+            "type": "bare-reset-final",
+            "extra": {
+              "prevented": false
+            },
+            "time": 1106.8999999761581
+          },
+          {
+            "type": "bare-reset-click",
+            "extra": {},
+            "time": 1172.800000011921
+          },
+          {
+            "type": "bare-reset-event",
+            "extra": {
+              "before": false
+            },
+            "time": 1172.800000011921
+          },
+          {
+            "type": "bare-reset-final",
+            "extra": {
+              "prevented": true
+            },
+            "time": 1172.800000011921
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-02",
+      "scenario": "fieldset disabled and first legend exception",
+      "status": "PASS",
+      "actual": {
+        "events": [
+          {
+            "type": "legend-product",
+            "extra": {},
+            "time": 1183.6000000238419
+          },
+          {
+            "type": "legend-bare",
+            "extra": {},
+            "time": 1185.800000011921
+          }
+        ],
+        "disabled": true
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-03",
+      "scenario": "accepted hidden prop matches bare hidden",
+      "status": "FAIL",
+      "actual": {
+        "hidden-product": {
+          "hidden": true,
+          "display": "flex",
+          "rect": {
+            "x": 24,
+            "y": 640.375,
+            "width": 130.53125,
+            "height": 40
+          },
+          "rendered": true,
+          "tabIndex": 0
+        },
+        "hidden-bare": {
+          "hidden": true,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "rendered": false,
+          "tabIndex": 0
+        }
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-02",
+      "scenario": "child preventDefault cancels group selection",
+      "status": "FAIL",
+      "actual": {
+        "one": "false",
+        "two": "true"
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-08",
+      "scenario": "fresh keyboard entry arrows and exit",
+      "status": "PASS",
+      "actual": {
+        "firstTab": "choice-one",
+        "focusStart": "choice-one",
+        "arrowFocus": "choice-two",
+        "exitFocus": "choice-exit",
+        "reverseFocus": "choice-two"
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-04",
+      "scenario": "axe diagnostic scope",
+      "status": "PASS",
+      "actual": []
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-03",
+      "scenario": "RTL localized enlarged scroll parent usable",
+      "status": "PASS",
+      "actual": {
+        "viewport": {
+          "innerWidth": 320,
+          "clientWidth": 320
+        },
+        "button": {
+          "x": -516.3125,
+          "y": 641.125,
+          "width": 821.3125,
+          "height": 40
+        },
+        "fontSize": "28px",
+        "lineHeight": "40px",
+        "scrollWidth": 841,
+        "clientWidth": 280,
+        "overflow": "auto",
+        "text": "Зберегти налаштування подорожі / Save travel settings"
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-09",
+      "scenario": "nested Dialog Popover action and resize",
+      "status": "PASS",
+      "actual": {
+        "rect": {
+          "x": 504,
+          "y": 538,
+          "width": 122.296875,
+          "height": 40
+        },
+        "hit": true,
+        "focused": "nested-action"
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-08",
+      "scenario": "fresh pointer-first selection then Tab exit",
+      "status": "PASS",
+      "actual": {
+        "focus": "choice-exit",
+        "selected": "true"
+      }
+    },
+    {
+      "engine": "chromium",
+      "id": "BGB-04",
+      "scenario": "forced-color capability metadata",
+      "status": "PASS",
+      "actual": {
+        "match": true,
+        "supports": true,
+        "color": "rgb(0, 0, 0)",
+        "background": "rgb(255, 255, 255)",
+        "border": "rgb(0, 0, 0)",
+        "native": "rgb(0, 0, 0)"
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-01",
+      "scenario": "built Storybook selected child",
+      "status": "PASS",
+      "actual": "Light\nDark"
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-02",
+      "scenario": "ref forwards native button",
+      "status": "PASS",
+      "actual": {
+        "action": "BUTTON"
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-01",
+      "scenario": "one action per mouse Enter Space",
+      "status": "PASS",
+      "actual": [
+        {
+          "type": "action",
+          "extra": {
+            "detail": 1
+          },
+          "time": 789
+        },
+        {
+          "type": "action",
+          "extra": {
+            "detail": 0
+          },
+          "time": 791
+        },
+        {
+          "type": "action",
+          "extra": {
+            "detail": 0
+          },
+          "time": 794
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-01",
+      "scenario": "disabled action suppressed",
+      "status": "PASS",
+      "actual": {
+        "count": 0,
+        "disabled": true
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-01",
+      "scenario": "loading disables and exposes busy",
+      "status": "PASS",
+      "actual": {
+        "count": 0,
+        "busy": "true",
+        "text": "Save changes\n•"
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-05",
+      "scenario": "loading width remains stable",
+      "status": "PASS",
+      "actual": {
+        "beforeLoad": {
+          "x": 284.8500061035156,
+          "y": 191.03334045410156,
+          "width": 128.43331909179688,
+          "height": 40
+        },
+        "duringLoad": {
+          "x": 284.8500061035156,
+          "y": 191.03334045410156,
+          "width": 128.43331909179688,
+          "height": 40
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-02",
+      "scenario": "default type does not submit",
+      "status": "PASS",
+      "actual": {
+        "type": "button",
+        "events": [
+          {
+            "type": "action",
+            "extra": {
+              "detail": 1
+            },
+            "time": 789
+          },
+          {
+            "type": "action",
+            "extra": {
+              "detail": 0
+            },
+            "time": 791
+          },
+          {
+            "type": "action",
+            "extra": {
+              "detail": 0
+            },
+            "time": 794
+          },
+          {
+            "type": "product-default",
+            "extra": {},
+            "time": 947
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-02",
+      "scenario": "native submitter name/value in action mode",
+      "status": "FAIL",
+      "actual": [
+        {
+          "type": "product-submit",
+          "extra": {
+            "submitter": "product-submit",
+            "value": "",
+            "data": [
+              [
+                "text",
+                "initial"
+              ],
+              [
+                "choice",
+                ""
+              ]
+            ]
+          },
+          "time": 981
+        },
+        {
+          "type": "bare-submit",
+          "extra": {
+            "submitter": "bare-submit",
+            "value": "submit",
+            "data": [
+              [
+                "text",
+                "initial"
+              ],
+              [
+                "choice",
+                "submit"
+              ]
+            ]
+          },
+          "time": 1004
+        },
+        {
+          "type": "toggle-submit",
+          "extra": {
+            "value": "",
+            "data": [
+              [
+                "choice",
+                ""
+              ]
+            ]
+          },
+          "time": 1030
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-02",
+      "scenario": "native submitter name/value in toggle mode",
+      "status": "FAIL",
+      "actual": [
+        {
+          "type": "product-submit",
+          "extra": {
+            "submitter": "product-submit",
+            "value": "",
+            "data": [
+              [
+                "text",
+                "initial"
+              ],
+              [
+                "choice",
+                ""
+              ]
+            ]
+          },
+          "time": 981
+        },
+        {
+          "type": "bare-submit",
+          "extra": {
+            "submitter": "bare-submit",
+            "value": "submit",
+            "data": [
+              [
+                "text",
+                "initial"
+              ],
+              [
+                "choice",
+                "submit"
+              ]
+            ]
+          },
+          "time": 1004
+        },
+        {
+          "type": "toggle-submit",
+          "extra": {
+            "value": "",
+            "data": [
+              [
+                "choice",
+                ""
+              ]
+            ]
+          },
+          "time": 1030
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-02",
+      "scenario": "product normal native reset",
+      "status": "PASS",
+      "actual": {
+        "value": "initial",
+        "events": [
+          {
+            "type": "product-reset-click",
+            "extra": {},
+            "time": 1063
+          },
+          {
+            "type": "product-reset-event",
+            "extra": {
+              "before": false
+            },
+            "time": 1063
+          },
+          {
+            "type": "product-reset-final",
+            "extra": {
+              "prevented": false
+            },
+            "time": 1063
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-02",
+      "scenario": "product cancelled native reset",
+      "status": "PASS",
+      "actual": {
+        "value": "retained",
+        "events": [
+          {
+            "type": "product-reset-click",
+            "extra": {},
+            "time": 1063
+          },
+          {
+            "type": "product-reset-event",
+            "extra": {
+              "before": false
+            },
+            "time": 1063
+          },
+          {
+            "type": "product-reset-final",
+            "extra": {
+              "prevented": false
+            },
+            "time": 1063
+          },
+          {
+            "type": "product-reset-click",
+            "extra": {},
+            "time": 1128
+          },
+          {
+            "type": "product-reset-event",
+            "extra": {
+              "before": false
+            },
+            "time": 1128
+          },
+          {
+            "type": "product-reset-final",
+            "extra": {
+              "prevented": true
+            },
+            "time": 1128
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-02",
+      "scenario": "bare normal native reset",
+      "status": "PASS",
+      "actual": {
+        "value": "initial",
+        "events": [
+          {
+            "type": "bare-reset-click",
+            "extra": {},
+            "time": 1178
+          },
+          {
+            "type": "bare-reset-event",
+            "extra": {
+              "before": false
+            },
+            "time": 1178
+          },
+          {
+            "type": "bare-reset-final",
+            "extra": {
+              "prevented": false
+            },
+            "time": 1178
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-02",
+      "scenario": "bare cancelled native reset",
+      "status": "PASS",
+      "actual": {
+        "value": "retained",
+        "events": [
+          {
+            "type": "bare-reset-click",
+            "extra": {},
+            "time": 1178
+          },
+          {
+            "type": "bare-reset-event",
+            "extra": {
+              "before": false
+            },
+            "time": 1178
+          },
+          {
+            "type": "bare-reset-final",
+            "extra": {
+              "prevented": false
+            },
+            "time": 1178
+          },
+          {
+            "type": "bare-reset-click",
+            "extra": {},
+            "time": 1235
+          },
+          {
+            "type": "bare-reset-event",
+            "extra": {
+              "before": false
+            },
+            "time": 1235
+          },
+          {
+            "type": "bare-reset-final",
+            "extra": {
+              "prevented": true
+            },
+            "time": 1235
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-02",
+      "scenario": "fieldset disabled and first legend exception",
+      "status": "PASS",
+      "actual": {
+        "events": [
+          {
+            "type": "legend-product",
+            "extra": {},
+            "time": 1263
+          },
+          {
+            "type": "legend-bare",
+            "extra": {},
+            "time": 1274
+          }
+        ],
+        "disabled": true
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-03",
+      "scenario": "accepted hidden prop matches bare hidden",
+      "status": "FAIL",
+      "actual": {
+        "hidden-product": {
+          "hidden": true,
+          "display": "flex",
+          "rect": {
+            "x": 24,
+            "y": 647.36669921875,
+            "width": 130.53334045410156,
+            "height": 40
+          },
+          "rendered": true,
+          "tabIndex": 0
+        },
+        "hidden-bare": {
+          "hidden": true,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "rendered": false,
+          "tabIndex": 0
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-02",
+      "scenario": "child preventDefault cancels group selection",
+      "status": "FAIL",
+      "actual": {
+        "one": "false",
+        "two": "true"
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-08",
+      "scenario": "fresh keyboard entry arrows and exit",
+      "status": "PASS",
+      "actual": {
+        "firstTab": "choice-one",
+        "focusStart": "choice-one",
+        "arrowFocus": "choice-two",
+        "exitFocus": "choice-exit",
+        "reverseFocus": "choice-two"
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-04",
+      "scenario": "axe diagnostic scope",
+      "status": "PASS",
+      "actual": []
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-03",
+      "scenario": "RTL localized enlarged scroll parent usable",
+      "status": "PASS",
+      "actual": {
+        "viewport": {
+          "innerWidth": 320,
+          "clientWidth": 320
+        },
+        "button": {
+          "x": -245.68333435058594,
+          "y": 639.0999755859375,
+          "width": 821.3499755859375,
+          "height": 40
+        },
+        "fontSize": "28px",
+        "lineHeight": "40px",
+        "scrollWidth": 841,
+        "clientWidth": 280,
+        "overflow": "auto",
+        "text": "Зберегти налаштування подорожі / Save travel settings"
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-09",
+      "scenario": "nested Dialog Popover action and resize",
+      "status": "PASS",
+      "actual": {
+        "rect": {
+          "x": 224,
+          "y": 388.98333740234375,
+          "width": 122.30000305175781,
+          "height": 40
+        },
+        "hit": true,
+        "focused": "nested-action"
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-08",
+      "scenario": "fresh pointer-first selection then Tab exit",
+      "status": "PASS",
+      "actual": {
+        "focus": "choice-exit",
+        "selected": "true"
+      }
+    },
+    {
+      "engine": "firefox",
+      "id": "BGB-04",
+      "scenario": "forced-color capability metadata",
+      "status": "PASS",
+      "actual": {
+        "match": true,
+        "supports": true,
+        "color": "rgb(0, 0, 0)",
+        "background": "rgb(233, 233, 237)",
+        "border": "rgb(0, 0, 0)",
+        "native": "rgb(0, 0, 0)"
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-01",
+      "scenario": "built Storybook selected child",
+      "status": "PASS",
+      "actual": "Light\nDark"
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-02",
+      "scenario": "ref forwards native button",
+      "status": "PASS",
+      "actual": {
+        "action": "BUTTON"
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-01",
+      "scenario": "one action per mouse Enter Space",
+      "status": "PASS",
+      "actual": [
+        {
+          "type": "action",
+          "extra": {
+            "detail": 1
+          },
+          "time": 893
+        },
+        {
+          "type": "action",
+          "extra": {
+            "detail": 0
+          },
+          "time": 897
+        },
+        {
+          "type": "action",
+          "extra": {
+            "detail": 0
+          },
+          "time": 899
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-01",
+      "scenario": "disabled action suppressed",
+      "status": "PASS",
+      "actual": {
+        "count": 0,
+        "disabled": true
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-01",
+      "scenario": "loading disables and exposes busy",
+      "status": "PASS",
+      "actual": {
+        "count": 0,
+        "busy": "true",
+        "text": "Save changes\n•"
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-05",
+      "scenario": "loading width remains stable",
+      "status": "PASS",
+      "actual": {
+        "beforeLoad": {
+          "x": 284.875,
+          "y": 186.03125,
+          "width": 128.4375,
+          "height": 40
+        },
+        "duringLoad": {
+          "x": 284.875,
+          "y": 186.03125,
+          "width": 128.4375,
+          "height": 40
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-02",
+      "scenario": "default type does not submit",
+      "status": "PASS",
+      "actual": {
+        "type": "button",
+        "events": [
+          {
+            "type": "action",
+            "extra": {
+              "detail": 1
+            },
+            "time": 893
+          },
+          {
+            "type": "action",
+            "extra": {
+              "detail": 0
+            },
+            "time": 897
+          },
+          {
+            "type": "action",
+            "extra": {
+              "detail": 0
+            },
+            "time": 899
+          },
+          {
+            "type": "product-default",
+            "extra": {},
+            "time": 1041
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-02",
+      "scenario": "native submitter name/value in action mode",
+      "status": "FAIL",
+      "actual": [
+        {
+          "type": "product-submit",
+          "extra": {
+            "submitter": "product-submit",
+            "value": "",
+            "data": [
+              [
+                "text",
+                "initial"
+              ],
+              [
+                "choice",
+                ""
+              ]
+            ]
+          },
+          "time": 1078
+        },
+        {
+          "type": "bare-submit",
+          "extra": {
+            "submitter": "bare-submit",
+            "value": "submit",
+            "data": [
+              [
+                "text",
+                "initial"
+              ],
+              [
+                "choice",
+                "submit"
+              ]
+            ]
+          },
+          "time": 1108
+        },
+        {
+          "type": "toggle-submit",
+          "extra": {
+            "value": "",
+            "data": [
+              [
+                "choice",
+                ""
+              ]
+            ]
+          },
+          "time": 1145
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-02",
+      "scenario": "native submitter name/value in toggle mode",
+      "status": "FAIL",
+      "actual": [
+        {
+          "type": "product-submit",
+          "extra": {
+            "submitter": "product-submit",
+            "value": "",
+            "data": [
+              [
+                "text",
+                "initial"
+              ],
+              [
+                "choice",
+                ""
+              ]
+            ]
+          },
+          "time": 1078
+        },
+        {
+          "type": "bare-submit",
+          "extra": {
+            "submitter": "bare-submit",
+            "value": "submit",
+            "data": [
+              [
+                "text",
+                "initial"
+              ],
+              [
+                "choice",
+                "submit"
+              ]
+            ]
+          },
+          "time": 1108
+        },
+        {
+          "type": "toggle-submit",
+          "extra": {
+            "value": "",
+            "data": [
+              [
+                "choice",
+                ""
+              ]
+            ]
+          },
+          "time": 1145
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-02",
+      "scenario": "product normal native reset",
+      "status": "PASS",
+      "actual": {
+        "value": "initial",
+        "events": [
+          {
+            "type": "product-reset-click",
+            "extra": {},
+            "time": 1193
+          },
+          {
+            "type": "product-reset-event",
+            "extra": {
+              "before": false
+            },
+            "time": 1193
+          },
+          {
+            "type": "product-reset-final",
+            "extra": {
+              "prevented": false
+            },
+            "time": 1193
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-02",
+      "scenario": "product cancelled native reset",
+      "status": "PASS",
+      "actual": {
+        "value": "retained",
+        "events": [
+          {
+            "type": "product-reset-click",
+            "extra": {},
+            "time": 1193
+          },
+          {
+            "type": "product-reset-event",
+            "extra": {
+              "before": false
+            },
+            "time": 1193
+          },
+          {
+            "type": "product-reset-final",
+            "extra": {
+              "prevented": false
+            },
+            "time": 1193
+          },
+          {
+            "type": "product-reset-click",
+            "extra": {},
+            "time": 1260
+          },
+          {
+            "type": "product-reset-event",
+            "extra": {
+              "before": false
+            },
+            "time": 1260
+          },
+          {
+            "type": "product-reset-final",
+            "extra": {
+              "prevented": true
+            },
+            "time": 1260
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-02",
+      "scenario": "bare normal native reset",
+      "status": "PASS",
+      "actual": {
+        "value": "initial",
+        "events": [
+          {
+            "type": "bare-reset-click",
+            "extra": {},
+            "time": 1291
+          },
+          {
+            "type": "bare-reset-event",
+            "extra": {
+              "before": false
+            },
+            "time": 1291
+          },
+          {
+            "type": "bare-reset-final",
+            "extra": {
+              "prevented": false
+            },
+            "time": 1291
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-02",
+      "scenario": "bare cancelled native reset",
+      "status": "PASS",
+      "actual": {
+        "value": "retained",
+        "events": [
+          {
+            "type": "bare-reset-click",
+            "extra": {},
+            "time": 1291
+          },
+          {
+            "type": "bare-reset-event",
+            "extra": {
+              "before": false
+            },
+            "time": 1291
+          },
+          {
+            "type": "bare-reset-final",
+            "extra": {
+              "prevented": false
+            },
+            "time": 1291
+          },
+          {
+            "type": "bare-reset-click",
+            "extra": {},
+            "time": 1358
+          },
+          {
+            "type": "bare-reset-event",
+            "extra": {
+              "before": false
+            },
+            "time": 1358
+          },
+          {
+            "type": "bare-reset-final",
+            "extra": {
+              "prevented": true
+            },
+            "time": 1358
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-02",
+      "scenario": "fieldset disabled and first legend exception",
+      "status": "PASS",
+      "actual": {
+        "events": [
+          {
+            "type": "legend-product",
+            "extra": {},
+            "time": 1373
+          },
+          {
+            "type": "legend-bare",
+            "extra": {},
+            "time": 1380
+          }
+        ],
+        "disabled": true
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-03",
+      "scenario": "accepted hidden prop matches bare hidden",
+      "status": "FAIL",
+      "actual": {
+        "hidden-product": {
+          "hidden": true,
+          "display": "flex",
+          "rect": {
+            "x": 24,
+            "y": 636.375,
+            "width": 130.546875,
+            "height": 40
+          },
+          "rendered": true,
+          "tabIndex": 0
+        },
+        "hidden-bare": {
+          "hidden": true,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "rendered": false,
+          "tabIndex": 0
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-02",
+      "scenario": "child preventDefault cancels group selection",
+      "status": "FAIL",
+      "actual": {
+        "one": "false",
+        "two": "true"
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-08",
+      "scenario": "fresh keyboard entry arrows and exit",
+      "status": "PASS",
+      "actual": {
+        "firstTab": "choice-one",
+        "focusStart": "choice-one",
+        "arrowFocus": "choice-two",
+        "exitFocus": "choice-exit",
+        "reverseFocus": "choice-two"
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-04",
+      "scenario": "axe diagnostic scope",
+      "status": "PASS",
+      "actual": []
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-03",
+      "scenario": "RTL localized enlarged scroll parent usable",
+      "status": "PASS",
+      "actual": {
+        "viewport": {
+          "innerWidth": 320,
+          "clientWidth": 320
+        },
+        "button": {
+          "x": -516.3125,
+          "y": 643.375,
+          "width": 821.3125,
+          "height": 40
+        },
+        "fontSize": "28px",
+        "lineHeight": "40px",
+        "scrollWidth": 841,
+        "clientWidth": 280,
+        "overflow": "auto",
+        "text": "Зберегти налаштування подорожі / Save travel settings"
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-09",
+      "scenario": "nested Dialog Popover action and resize",
+      "status": "PASS",
+      "actual": {
+        "rect": {
+          "x": 504,
+          "y": 538,
+          "width": 122.296875,
+          "height": 40
+        },
+        "hit": true,
+        "focused": "nested-action"
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-08",
+      "scenario": "fresh pointer-first selection then Tab exit",
+      "status": "PASS",
+      "actual": {
+        "focus": "choice-exit",
+        "selected": "true"
+      }
+    },
+    {
+      "engine": "webkit",
+      "id": "BGB-04",
+      "scenario": "forced-color capability metadata",
+      "status": "PASS",
+      "actual": {
+        "match": true,
+        "supports": false,
+        "color": "rgba(0, 0, 0, 0.847)",
+        "background": "rgb(192, 192, 192)",
+        "border": "rgba(0, 0, 0, 0.847)",
+        "native": "rgba(0, 0, 0, 0.847)"
+      }
+    },
+    {
+      "engine": "chromium-touch",
+      "id": "BGB-01",
+      "scenario": "emulated touch one action and viewport",
+      "status": "PASS",
+      "actual": {
+        "events": [
+          {
+            "type": "action",
+            "extra": {
+              "detail": 1
+            },
+            "time": 698.3999999761581
+          }
+        ],
+        "innerWidth": 390,
+        "clientWidth": 390
+      }
+    }
+  ],
+  "errors": [],
+  "images": [
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/storybook.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/light-loading.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-hidden.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/keyboard-focus.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/dark-rtl-enlarged.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/nested-overlay.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/forced-colors.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/touch.png"
+  ],
+  "finishedAt": "2026-11-29T18:33:30.589Z"
+}

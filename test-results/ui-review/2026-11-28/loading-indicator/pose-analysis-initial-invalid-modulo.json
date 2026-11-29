@@ -1,0 +1,53 @@
+{
+  "analyzedAt": "2026-11-29T19:29:35.598Z",
+  "results": [
+    {
+      "name": "chromium",
+      "method": "Original raw poses retained. Analysis restricted to paired geometry recording interval: supplemental sampler continued while shared recorder serialized/wrote after stop.",
+      "rawCount": 605,
+      "pairedCount": 583,
+      "spanMs": 9698.699999988079,
+      "maxPoseGapMs": 18.100000023841858,
+      "minForwardDelta": 1.291989832488298,
+      "maxForwardDelta": 13.36117093615826,
+      "unwrappedDegrees": 3046.0754337728513,
+      "distinctClips": 583,
+      "maxInnerReferenceErrorDegrees": 360.00017305480594,
+      "rmsInnerReferenceErrorDegrees": 259.10255220773087,
+      "angularReferenceTolerance": 0.5,
+      "exceptions": "Unpaired sampler tail excluded from synchronized comparison, not deleted."
+    },
+    {
+      "name": "firefox",
+      "method": "Original raw poses retained. Analysis restricted to paired geometry recording interval: supplemental sampler continued while shared recorder serialized/wrote after stop.",
+      "rawCount": 1288,
+      "pairedCount": 1168,
+      "spanMs": 9700,
+      "maxPoseGapMs": 13,
+      "minForwardDelta": 0.4853728033808693,
+      "maxForwardDelta": 7.402722793195153,
+      "unwrappedDegrees": 3042.5785346582106,
+      "distinctClips": 1168,
+      "maxInnerReferenceErrorDegrees": 360.0003031329884,
+      "rmsInnerReferenceErrorDegrees": 259.9499328669227,
+      "angularReferenceTolerance": 0.5,
+      "exceptions": "Unpaired sampler tail excluded from synchronized comparison, not deleted."
+    },
+    {
+      "name": "webkit",
+      "method": "Original raw poses retained. Analysis restricted to paired geometry recording interval: supplemental sampler continued while shared recorder serialized/wrote after stop.",
+      "rawCount": 606,
+      "pairedCount": 582,
+      "spanMs": 9684,
+      "maxPoseGapMs": 33,
+      "minForwardDelta": 0.6910152833445409,
+      "maxForwardDelta": 19.35746711949764,
+      "unwrappedDegrees": 3043.605899485918,
+      "distinctClips": 523,
+      "maxInnerReferenceErrorDegrees": 360.00026303158324,
+      "rmsInnerReferenceErrorDegrees": 259.75180636890104,
+      "angularReferenceTolerance": 0.5,
+      "exceptions": "Unpaired sampler tail excluded from synchronized comparison, not deleted."
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "CARD-001",
+    "component": "Card",
+    "title": "Card remains visible and focusable when the native hidden prop is true",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "deduplicationKey": "shared-native-hidden-styling",
+    "description": "Card accepts ordinary native root props, but its default Surface display:block styling overrides the browser hidden presentation. A hidden Card remains visible, takes layout space, exposes its descendant button to role lookup and sequential keyboard focus, and is hit-testable. A bare native hidden div under the same theme is absent from rendering.",
+    "steps": [
+      "Open the fresh public-package harness at /test-results/ui-review/2026-11-28/card/harness-v3.html in Chromium, Firefox or WebKit.",
+      "Inspect the native hidden comparison: Card and bare div both have hidden=true and equivalent content.",
+      "Focus the After native controls text input, then press Tab (Option+Tab for this macOS WebKit preference).",
+      "Observe focus entering Hidden card button; compare the absent bare-div button."
+    ],
+    "expected": "Default <Card hidden> does not render, consume layout space or expose/focus/hit its descendants, matching ordinary HTML hidden behavior. hidden=false restores the card.",
+    "actual": "All3 engines render display:block for Card with hidden=true. Chromium example1026x64px; bare div0x0/display:none. Its button is returned by getByRole, receives actual sequential focus, and passes center-point hit testing. Toggling hidden=false restores both controls normally.",
+    "environment": "macOS arm64; Node26.13.1/asdf; Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; built public package at7d51532e4ab8785c9ccca063079a47de7272f435",
+    "invariantIds": [
+      "CAR-03"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "HTML Living Standard, updated2026-11-27; ordinary hidden state removes content from rendering. Browsed2026-11-29."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/card.md",
+        "note": "Native props are accepted/forwarded; root is a passive container."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/card/images/chromium-hidden-v2.png",
+      "test-results/ui-review/2026-11-28/card/images/firefox-hidden-v2.png",
+      "test-results/ui-review/2026-11-28/card/images/webkit-hidden-v2.png",
+      "test-results/ui-review/2026-11-28/card/raw-results.json",
+      "test-results/ui-review/2026-11-28/card/discrimination-results.json",
+      "test-results/ui-review/2026-11-28/card/final-controls.json"
+    ],
+    "rootCause": "Card composes Surface. packages/react-md3e/src/components/surface/surface.styles.ts rootStyles display:block overrides the UA hidden presentation; no default hidden-preserving rule is present. Card forwards hidden correctly, so attribute presence alone does not protect semantics.",
+    "suggestedSolution": "Preserve ordinary native hidden presentation in the shared Surface styling without requiring consumer CSS. Consolidate with the shared native-hidden-styling issue rather than duplicating the same owner mechanism.",
+    "acceptanceCriteria": [
+      "Default Card hidden=true has no rendered boxes and its descendants are absent from ordinary role lookup, hit testing and sequential focus in all3 engines.",
+      "Equivalent native hidden controls and hidden=false controls are included.",
+      "Existing consumer style/class/ref/native attribute behavior and variant appearance remain intact."
+    ],
+    "regressionRecommendations": [
+      "Add a Card regression for rendered visibility and real Tab traversal rather than only checking the hidden attribute.",
+      "Cover Card and its shared Surface owner together; test default CSS without consumer display overrides."
+    ],
+    "affectedComponents": [
+      "Card",
+      "Surface"
+    ]
+  },
+  {
+    "id": "CARD-002",
+    "component": "Card",
+    "title": "Card keeps hover elevation while its primary action is pressed",
+    "category": "visual defect",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "On a fresh pointer-first interaction, a hovered primary action remains at hover elevation while held down. All3 Card variants reproduce in all3 engines under normal and reduced motion. Keyboard-first focus/Space follows the resting elevation, isolating overlapping pointer CSS states.",
+    "steps": [
+      "Open fresh harness-v3.html without initializing keyboard focus.",
+      "Hover the filled, elevated or outlined primary CardActionArea.",
+      "Hold the primary mouse button for at least250ms.",
+      "Inspect the root shadow while the child matches :hover and :active, with :focus-visible=false."
+    ],
+    "expected": "Per Card public contract and pinned Material tokens, pressed filled/outlined cards return to level0 and pressed elevated cards to level1. Hover elevation is only level1/level2 while the action is hovered without press.",
+    "actual": "Held pointer press retains level1 for filled/outlined and level2 for elevated. Actual probes confirm :active=true, :hover=true and :focus-visible=false. Genuine keyboard-first Tab/Space gives the expected level0/level1. Pointer activation and geometry still work.",
+    "environment": "macOS arm64; Node26.13.1/asdf; Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; built public package at7d51532e4ab8785c9ccca063079a47de7272f435",
+    "invariantIds": [
+      "CAR-05"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/cards/specs",
+        "note": "Official Card states accessed in real Chromium, HTTP200,2026-11-29."
+      },
+      {
+        "url": "https://github.com/androidx/androidx/blob/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/FilledCardTokens.kt",
+        "note": "Pinned v0_210: pressed elevation0, hover1."
+      },
+      {
+        "url": "https://github.com/androidx/androidx/blob/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ElevatedCardTokens.kt",
+        "note": "Pinned v0_210: pressed elevation1, hover2."
+      },
+      {
+        "url": "https://github.com/androidx/androidx/blob/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/OutlinedCardTokens.kt",
+        "note": "Pinned v0_192: pressed elevation0, hover1."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/card.md",
+        "note": "Press retains resting elevation; this is an explicit web contract."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/card/images/pressed-state-comparison.png",
+      "test-results/ui-review/2026-11-28/card/discrimination-results.json",
+      "test-results/ui-review/2026-11-28/card/raw-results.json"
+    ],
+    "rootCause": "packages/react-md3e/src/components/card/card.styles.ts: the hover :has selector includes :hover:not(:focus-visible) and has specificity(0,6,0), while the :active selector has(0,5,0). Elevated selectors add one attribute to both. Thus the matching hover rule wins over the later pressed rule. This is Card-owned CSS, distinct from FabButton styling.",
+    "suggestedSolution": "Make active pointer state take precedence over hover for each Card variant, while retaining keyboard focus styling, disabled exclusions and dragged-state precedence.",
+    "acceptanceCriteria": [
+      "Fresh pointer-first held presses use level0/1 for filled-or-outlined/elevated in Chromium, Firefox and WebKit.",
+      "Hover level1/2 still works after release; keyboard-first focus/Space, disabled and controlled dragged appearance remain correct.",
+      "Normal/reduced motion preserve root geometry and sibling relationships."
+    ],
+    "regressionRecommendations": [
+      "Use a fresh page/context with pointer-first hover then mouse.down(), assert :active/:hover/:focus-visible preconditions and root shadow before release.",
+      "Keep a separate genuine keyboard-first Tab/Space control; prior programmatic focus can mask the pointer regression.",
+      "Cover all3 variants and normal/reduced motion without weakening state expectations."
+    ],
+    "affectedComponents": [
+      "Card"
+    ]
+  }
+]

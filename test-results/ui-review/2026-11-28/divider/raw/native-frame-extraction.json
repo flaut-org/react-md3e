@@ -1,0 +1,128 @@
+[
+  {
+    "key": "chromium-no-preference",
+    "seek": 1.1406000000238419,
+    "command": [
+      "/Users/abriginets/Library/Caches/ms-playwright/ffmpeg-1013/ffmpeg-mac",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-ss",
+      "1.1406000000238419",
+      "-i",
+      "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/divider/video/v2/chromium-no-preference/page@d69a5b28d87b22b45661d65378087c00.webm",
+      "-vf",
+      "fps=20,scale=360:-1,tile=4x4",
+      "-frames:v",
+      "1",
+      "test-results/ui-review/2026-11-28/divider/images/v2/chromium-no-preference-native-motion-sheet.png"
+    ],
+    "exit": 234,
+    "stderr": "[AVFilterGraph @ 0x7bc100caf0] No option name near '20'\n[AVFilterGraph @ 0x7bc100caf0] Error parsing a filter description around: ,scale=360:-1,tile=4x4\n[AVFilterGraph @ 0x7bc100caf0] Error parsing filterchain 'fps=20,scale=360:-1,tile=4x4' around: ,scale=360:-1,tile=4x4\n[vost#0:0/png @ 0x7bc0cd0000] Error initializing a simple filtergraph\nError opening output file test-results/ui-review/2026-11-28/divider/images/v2/chromium-no-preference-native-motion-sheet.png.\nError opening output files: Invalid argument\n"
+  },
+  {
+    "key": "chromium-reduce",
+    "seek": 0.7725999999642372,
+    "command": [
+      "/Users/abriginets/Library/Caches/ms-playwright/ffmpeg-1013/ffmpeg-mac",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-ss",
+      "0.7725999999642372",
+      "-i",
+      "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/divider/video/v2/chromium-reduce/page@17e62f0081796585863599ab8edaed03.webm",
+      "-vf",
+      "fps=20,scale=360:-1,tile=4x4",
+      "-frames:v",
+      "1",
+      "test-results/ui-review/2026-11-28/divider/images/v2/chromium-reduce-native-motion-sheet.png"
+    ],
+    "exit": 234,
+    "stderr": "[AVFilterGraph @ 0x782ec40000] No option name near '20'\n[AVFilterGraph @ 0x782ec40000] Error parsing a filter description around: ,scale=360:-1,tile=4x4\n[AVFilterGraph @ 0x782ec40000] Error parsing filterchain 'fps=20,scale=360:-1,tile=4x4' around: ,scale=360:-1,tile=4x4\n[vost#0:0/png @ 0x782f0d8000] Error initializing a simple filtergraph\nError opening output file test-results/ui-review/2026-11-28/divider/images/v2/chromium-reduce-native-motion-sheet.png.\nError opening output files: Invalid argument\n"
+  },
+  {
+    "key": "firefox-no-preference",
+    "seek": 1.37,
+    "command": [
+      "/Users/abriginets/Library/Caches/ms-playwright/ffmpeg-1013/ffmpeg-mac",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-ss",
+      "1.37",
+      "-i",
+      "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/divider/video/v2/firefox-no-preference/page@cec4164ae186b80c57c1ac0b9aec2566.webm",
+      "-vf",
+      "fps=20,scale=360:-1,tile=4x4",
+      "-frames:v",
+      "1",
+      "test-results/ui-review/2026-11-28/divider/images/v2/firefox-no-preference-native-motion-sheet.png"
+    ],
+    "exit": 234,
+    "stderr": "[AVFilterGraph @ 0x7afec40000] No option name near '20'\n[AVFilterGraph @ 0x7afec40000] Error parsing a filter description around: ,scale=360:-1,tile=4x4\n[AVFilterGraph @ 0x7afec40000] Error parsing filterchain 'fps=20,scale=360:-1,tile=4x4' around: ,scale=360:-1,tile=4x4\n[vost#0:0/png @ 0x7aff070000] Error initializing a simple filtergraph\nError opening output file test-results/ui-review/2026-11-28/divider/images/v2/firefox-no-preference-native-motion-sheet.png.\nError opening output files: Invalid argument\n"
+  },
+  {
+    "key": "firefox-reduce",
+    "seek": 0.8059999999999999,
+    "command": [
+      "/Users/abriginets/Library/Caches/ms-playwright/ffmpeg-1013/ffmpeg-mac",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-ss",
+      "0.8059999999999999",
+      "-i",
+      "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/divider/video/v2/firefox-reduce/page@c99ddbc908e47da84983f908e1aea4a0.webm",
+      "-vf",
+      "fps=20,scale=360:-1,tile=4x4",
+      "-frames:v",
+      "1",
+      "test-results/ui-review/2026-11-28/divider/images/v2/firefox-reduce-native-motion-sheet.png"
+    ],
+    "exit": 234,
+    "stderr": "[AVFilterGraph @ 0x7ad700ca80] No option name near '20'\n[AVFilterGraph @ 0x7ad700ca80] Error parsing a filter description around: ,scale=360:-1,tile=4x4\n[AVFilterGraph @ 0x7ad700ca80] Error parsing filterchain 'fps=20,scale=360:-1,tile=4x4' around: ,scale=360:-1,tile=4x4\n[vost#0:0/png @ 0x7ad6ca8000] Error initializing a simple filtergraph\nError opening output file test-results/ui-review/2026-11-28/divider/images/v2/firefox-reduce-native-motion-sheet.png.\nError opening output files: Invalid argument\n"
+  },
+  {
+    "key": "webkit-no-preference",
+    "seek": 1.3940000000000001,
+    "command": [
+      "/Users/abriginets/Library/Caches/ms-playwright/ffmpeg-1013/ffmpeg-mac",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-ss",
+      "1.3940000000000001",
+      "-i",
+      "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/divider/video/v2/webkit-no-preference/page@5f8cc420083862509b8887821b15543d.webm",
+      "-vf",
+      "fps=20,scale=360:-1,tile=4x4",
+      "-frames:v",
+      "1",
+      "test-results/ui-review/2026-11-28/divider/images/v2/webkit-no-preference-native-motion-sheet.png"
+    ],
+    "exit": 234,
+    "stderr": "[AVFilterGraph @ 0x7a45038000] No option name near '20'\n[AVFilterGraph @ 0x7a45038000] Error parsing a filter description around: ,scale=360:-1,tile=4x4\n[AVFilterGraph @ 0x7a45038000] Error parsing filterchain 'fps=20,scale=360:-1,tile=4x4' around: ,scale=360:-1,tile=4x4\n[vost#0:0/png @ 0x7a44cf8000] Error initializing a simple filtergraph\nError opening output file test-results/ui-review/2026-11-28/divider/images/v2/webkit-no-preference-native-motion-sheet.png.\nError opening output files: Invalid argument\n"
+  },
+  {
+    "key": "webkit-reduce",
+    "seek": 0.8989999999999999,
+    "command": [
+      "/Users/abriginets/Library/Caches/ms-playwright/ffmpeg-1013/ffmpeg-mac",
+      "-hide_banner",
+      "-loglevel",
+      "error",
+      "-ss",
+      "0.8989999999999999",
+      "-i",
+      "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/divider/video/v2/webkit-reduce/page@1d83492f936f6369f12d01da95ca7e28.webm",
+      "-vf",
+      "fps=20,scale=360:-1,tile=4x4",
+      "-frames:v",
+      "1",
+      "test-results/ui-review/2026-11-28/divider/images/v2/webkit-reduce-native-motion-sheet.png"
+    ],
+    "exit": 234,
+    "stderr": "[AVFilterGraph @ 0x76fcc40000] No option name near '20'\n[AVFilterGraph @ 0x76fcc40000] Error parsing a filter description around: ,scale=360:-1,tile=4x4\n[AVFilterGraph @ 0x76fcc40000] Error parsing filterchain 'fps=20,scale=360:-1,tile=4x4' around: ,scale=360:-1,tile=4x4\n[vost#0:0/png @ 0x76fcd14000] Error initializing a simple filtergraph\nError opening output file test-results/ui-review/2026-11-28/divider/images/v2/webkit-reduce-native-motion-sheet.png.\nError opening output files: Invalid argument\n"
+  }
+]

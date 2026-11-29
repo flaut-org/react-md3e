@@ -1,0 +1,202 @@
+{
+  "firstUiCheckAt": "2026-11-28T19:29:49.789Z",
+  "environments": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "reducedMotion": "no-preference",
+      "motion": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "TF03-control-width",
+            "samples": 40
+          },
+          {
+            "rule": "TF03-control-height",
+            "samples": 40
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.099999964237213,
+        "truncated": false,
+        "samplingAdequate": true,
+        "labelDistinctY": 23,
+        "labelDistinctHeights": 20
+      },
+      "axe": []
+    },
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "reducedMotion": "reduce",
+      "motion": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "TF03-control-width",
+            "samples": 34
+          },
+          {
+            "rule": "TF03-control-height",
+            "samples": 34
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.30000001192093,
+        "truncated": false,
+        "samplingAdequate": true,
+        "labelDistinctY": 2,
+        "labelDistinctHeights": 2
+      }
+    },
+    {
+      "name": "compact",
+      "overflow": {
+        "scrollWidth": 980,
+        "clientWidth": 980
+      }
+    },
+    {
+      "name": "rtl-large",
+      "overflow": {
+        "scrollWidth": 980,
+        "clientWidth": 980
+      }
+    },
+    {
+      "name": "narrow",
+      "overflow": {
+        "scrollWidth": 980,
+        "clientWidth": 980
+      }
+    },
+    {
+      "name": "dark",
+      "overflow": {
+        "scrollWidth": 980,
+        "clientWidth": 980
+      }
+    },
+    {
+      "name": "large",
+      "overflow": {
+        "scrollWidth": 980,
+        "clientWidth": 980
+      }
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "reducedMotion": "no-preference",
+      "motion": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "TF03-control-width",
+            "samples": 65
+          },
+          {
+            "rule": "TF03-control-height",
+            "samples": 65
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true,
+        "labelDistinctY": 35,
+        "labelDistinctHeights": 35
+      },
+      "axe": []
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "reducedMotion": "reduce",
+      "motion": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "TF03-control-width",
+            "samples": 65
+          },
+          {
+            "rule": "TF03-control-height",
+            "samples": 65
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 13,
+        "truncated": false,
+        "samplingAdequate": true,
+        "labelDistinctY": 2,
+        "labelDistinctHeights": 2
+      }
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "reducedMotion": "no-preference",
+      "motion": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "TF03-control-width",
+            "samples": 36
+          },
+          {
+            "rule": "TF03-control-height",
+            "samples": 36
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 19,
+        "truncated": false,
+        "samplingAdequate": true,
+        "labelDistinctY": 22,
+        "labelDistinctHeights": 20
+      },
+      "axe": []
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "reducedMotion": "reduce",
+      "motion": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "TF03-control-width",
+            "samples": 34
+          },
+          {
+            "rule": "TF03-control-height",
+            "samples": 34
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 19,
+        "truncated": false,
+        "samplingAdequate": true,
+        "labelDistinctY": 2,
+        "labelDistinctHeights": 2
+      }
+    }
+  ],
+  "failures": [],
+  "screenshots": [
+    "focus-intermediate-0.png",
+    "focus-intermediate-1.png",
+    "chromium-normal.png",
+    "storybook-playground.png",
+    "boundary-compact.png",
+    "boundary-rtl-large.png",
+    "boundary-narrow.png",
+    "boundary-dark.png",
+    "boundary-large.png",
+    "forced-colors.png",
+    "firefox-normal.png",
+    "webkit-normal.png"
+  ]
+}

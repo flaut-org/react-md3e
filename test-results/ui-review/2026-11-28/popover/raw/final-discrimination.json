@@ -1,0 +1,1068 @@
+[
+  {
+    "engine": "chromium",
+    "name": "dialog-settlement-control",
+    "keyboard": false,
+    "mid": {
+      "id": "options-trigger",
+      "tag": "BUTTON",
+      "name": null
+    },
+    "at450": {
+      "rect": {
+        "x": 365.6075439453125,
+        "y": 334.64990234375,
+        "width": 268.784912109375,
+        "height": 146.72174072265625,
+        "top": 334.64990234375,
+        "right": 634.3924560546875,
+        "bottom": 481.37164306640625,
+        "left": 365.6075439453125
+      },
+      "animations": [
+        {
+          "time": 450.060999960169,
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 500,
+            "easing": "linear(0 0%, 0.0012 0.5%, 0.0054 1.1%, 0.0112 1.6%, 0.0205 2.2%, 0.046 3.4%, 0.0644 4.1%, 0.0851 4.8%, 0.1248 6%, 0.1762 7.4%, 0.2394 9%, 0.3995 12.9%, 0.4754 14.8%, 0.551 16.8%, 0.6176 18.7%, 0.6874 20.9%, 0.7492 23.1%, 0.8027 25.3%, 0.8502 27.6%, 0.8717 28.8%, 0.8928 30.1%, 0.9115 31.4%, 0.928 32.7%, 0.9571 35.5%, 0.9792 38.4%, 0.9953 41.5%, 1.0066 45%, 1.0131 49%, 1.0152 53.7%, 1.0029 79.4%, 0.9999 99.9%, 1 100%)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1,
+            "activeDuration": 500,
+            "currentIteration": 0,
+            "endTime": 500,
+            "localTime": 450.060999960169,
+            "progress": 1.0013469951231169
+          }
+        }
+      ],
+      "opacity": "0",
+      "ending": true
+    },
+    "at700": {
+      "visible": false,
+      "focus": {
+        "id": "outer-opener",
+        "tag": "BUTTON",
+        "name": null
+      },
+      "events": [
+        {
+          "kind": "focusin",
+          "at": 663.8999999761581,
+          "target": "outer-opener"
+        },
+        {
+          "kind": "parentOpen",
+          "at": 710.3000000119209
+        },
+        {
+          "kind": "focusout",
+          "at": 752.8000000119209,
+          "target": "outer-opener"
+        },
+        {
+          "kind": "focusin",
+          "at": 752.8999999761581,
+          "target": "Parent note"
+        },
+        {
+          "kind": "focusout",
+          "at": 1329.5,
+          "target": "Parent note"
+        },
+        {
+          "kind": "focusin",
+          "at": 1329.699999988079,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "triggerClick",
+          "at": 1330.1000000238419
+        },
+        {
+          "kind": "change",
+          "at": 1330.3999999761581,
+          "next": true,
+          "nativeEvent": true,
+          "eventType": "click",
+          "cancelable": true,
+          "defaultPrevented": false
+        },
+        {
+          "kind": "focusout",
+          "at": 1346.3999999761581,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "focusin",
+          "at": 1346.699999988079,
+          "target": "Native note"
+        },
+        {
+          "kind": "close",
+          "at": 1807.800000011921,
+          "reason": "escapeKeyDown",
+          "nativeEvent": true,
+          "eventType": "keydown",
+          "cancelable": true
+        },
+        {
+          "kind": "change",
+          "at": 1807.8999999761581,
+          "next": false,
+          "nativeEvent": true,
+          "eventType": "keydown",
+          "cancelable": true,
+          "defaultPrevented": false
+        },
+        {
+          "kind": "focusout",
+          "at": 1819.800000011921,
+          "target": "Native note"
+        },
+        {
+          "kind": "focusin",
+          "at": 1821.6000000238419,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "parentClose",
+          "at": 2277.899999976158,
+          "reason": "escapeKeyDown"
+        },
+        {
+          "kind": "focusout",
+          "at": 2789.600000023842,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "focusin",
+          "at": 2790.5,
+          "target": "outer-opener"
+        }
+      ]
+    }
+  },
+  {
+    "engine": "chromium",
+    "name": "dialog-settlement-control",
+    "keyboard": true,
+    "mid": {
+      "id": "options-trigger",
+      "tag": "BUTTON",
+      "name": null
+    },
+    "at450": {
+      "rect": {
+        "x": 365.6020812988281,
+        "y": 334.63909912109375,
+        "width": 268.7958679199219,
+        "height": 146.72772216796875,
+        "top": 334.63909912109375,
+        "right": 634.39794921875,
+        "bottom": 481.3668212890625,
+        "left": 365.6020812988281
+      },
+      "animations": [
+        {
+          "time": 483.40600000085664,
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 500,
+            "easing": "linear(0 0%, 0.0012 0.5%, 0.0054 1.1%, 0.0112 1.6%, 0.0205 2.2%, 0.046 3.4%, 0.0644 4.1%, 0.0851 4.8%, 0.1248 6%, 0.1762 7.4%, 0.2394 9%, 0.3995 12.9%, 0.4754 14.8%, 0.551 16.8%, 0.6176 18.7%, 0.6874 20.9%, 0.7492 23.1%, 0.8027 25.3%, 0.8502 27.6%, 0.8717 28.8%, 0.8928 30.1%, 0.9115 31.4%, 0.928 32.7%, 0.9571 35.5%, 0.9792 38.4%, 0.9953 41.5%, 1.0066 45%, 1.0131 49%, 1.0152 53.7%, 1.0029 79.4%, 0.9999 99.9%, 1 100%)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1,
+            "activeDuration": 500,
+            "currentIteration": 0,
+            "endTime": 500,
+            "localTime": 483.40600000085664,
+            "progress": 1.000371043902414
+          }
+        }
+      ],
+      "opacity": "0",
+      "ending": true
+    },
+    "at700": {
+      "visible": false,
+      "focus": {
+        "id": "outer-opener",
+        "tag": "BUTTON",
+        "name": null
+      },
+      "events": [
+        {
+          "kind": "focusin",
+          "at": 635.8999999761581,
+          "target": "outer-opener"
+        },
+        {
+          "kind": "parentOpen",
+          "at": 637.1000000238419
+        },
+        {
+          "kind": "focusout",
+          "at": 650,
+          "target": "outer-opener"
+        },
+        {
+          "kind": "focusin",
+          "at": 650.8000000119209,
+          "target": "Parent note"
+        },
+        {
+          "kind": "focusout",
+          "at": 1247.699999988079,
+          "target": "Parent note"
+        },
+        {
+          "kind": "focusin",
+          "at": 1247.800000011921,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "triggerClick",
+          "at": 1248.1000000238419
+        },
+        {
+          "kind": "change",
+          "at": 1248.3999999761581,
+          "next": true,
+          "nativeEvent": true,
+          "eventType": "click",
+          "cancelable": true,
+          "defaultPrevented": false
+        },
+        {
+          "kind": "focusout",
+          "at": 1294.5,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "focusin",
+          "at": 1294.800000011921,
+          "target": "Native note"
+        },
+        {
+          "kind": "close",
+          "at": 1751.800000011921,
+          "reason": "escapeKeyDown",
+          "nativeEvent": true,
+          "eventType": "keydown",
+          "cancelable": true
+        },
+        {
+          "kind": "change",
+          "at": 1751.800000011921,
+          "next": false,
+          "nativeEvent": true,
+          "eventType": "keydown",
+          "cancelable": true,
+          "defaultPrevented": false
+        },
+        {
+          "kind": "focusout",
+          "at": 1756.6000000238419,
+          "target": "Native note"
+        },
+        {
+          "kind": "focusin",
+          "at": 1757.699999988079,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "parentClose",
+          "at": 2216.699999988079,
+          "reason": "escapeKeyDown"
+        },
+        {
+          "kind": "focusout",
+          "at": 2723,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "focusin",
+          "at": 2724.199999988079,
+          "target": "outer-opener"
+        }
+      ]
+    }
+  },
+  {
+    "engine": "firefox",
+    "name": "dialog-settlement-control",
+    "keyboard": false,
+    "mid": {
+      "id": "options-trigger",
+      "tag": "BUTTON",
+      "name": null
+    },
+    "at450": {
+      "rect": {
+        "x": 365.6000061035156,
+        "y": 334.6333312988281,
+        "width": 268.79998779296875,
+        "height": 146.75,
+        "top": 334.6333312988281,
+        "right": 634.3999938964844,
+        "bottom": 481.3833312988281,
+        "left": 365.6000061035156
+      },
+      "animations": [
+        {
+          "time": 484.96,
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 500,
+            "easing": "linear(0 0%, 0.0012 0.5%, 0.0054 1.1%, 0.0112 1.6%, 0.0205 2.2%, 0.046 3.4%, 0.0644 4.1%, 0.0851 4.8%, 0.1248 6%, 0.1762 7.4%, 0.2394 9%, 0.3995 12.9%, 0.4754 14.8%, 0.551 16.8%, 0.6176 18.7%, 0.6874 20.9%, 0.7492 23.1%, 0.8027 25.3%, 0.8502 27.6%, 0.8717 28.8%, 0.8928 30.1%, 0.9115 31.4%, 0.928 32.7%, 0.9571 35.5%, 0.9792 38.4%, 0.9953 41.5%, 1.0066 45%, 1.0131 49%, 1.0152 53.7%, 1.0029 79.4%, 0.9999 99.9%, 1 100%)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1,
+            "activeDuration": 500,
+            "currentIteration": 0,
+            "endTime": 500,
+            "localTime": 484.96,
+            "progress": 1.000325083732605,
+            "startTime": 0
+          }
+        }
+      ],
+      "opacity": "0",
+      "ending": true
+    },
+    "at700": {
+      "visible": false,
+      "focus": {
+        "id": "outer-opener",
+        "tag": "BUTTON",
+        "name": null
+      },
+      "events": [
+        {
+          "kind": "focusin",
+          "at": 871,
+          "target": "outer-opener"
+        },
+        {
+          "kind": "parentOpen",
+          "at": 898
+        },
+        {
+          "kind": "focusout",
+          "at": 917,
+          "target": "outer-opener"
+        },
+        {
+          "kind": "focusin",
+          "at": 918,
+          "target": "Parent note"
+        },
+        {
+          "kind": "focusout",
+          "at": 1503,
+          "target": "Parent note"
+        },
+        {
+          "kind": "focusin",
+          "at": 1503,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "triggerClick",
+          "at": 1504
+        },
+        {
+          "kind": "change",
+          "at": 1504,
+          "next": true,
+          "nativeEvent": true,
+          "eventType": "click",
+          "cancelable": true,
+          "defaultPrevented": false
+        },
+        {
+          "kind": "focusout",
+          "at": 1526,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "focusin",
+          "at": 1527,
+          "target": "Native note"
+        },
+        {
+          "kind": "close",
+          "at": 1990,
+          "reason": "escapeKeyDown",
+          "nativeEvent": true,
+          "eventType": "keydown",
+          "cancelable": true
+        },
+        {
+          "kind": "change",
+          "at": 1990,
+          "next": false,
+          "nativeEvent": true,
+          "eventType": "keydown",
+          "cancelable": true,
+          "defaultPrevented": false
+        },
+        {
+          "kind": "focusin",
+          "at": 2007,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "parentClose",
+          "at": 2474,
+          "reason": "escapeKeyDown"
+        },
+        {
+          "kind": "focusin",
+          "at": 2987,
+          "target": "outer-opener"
+        }
+      ]
+    }
+  },
+  {
+    "engine": "firefox",
+    "name": "dialog-settlement-control",
+    "keyboard": true,
+    "mid": {
+      "id": "options-trigger",
+      "tag": "BUTTON",
+      "name": null
+    },
+    "at450": {
+      "rect": {
+        "x": 365.6000061035156,
+        "y": 334.6333312988281,
+        "width": 268.79998779296875,
+        "height": 146.75,
+        "top": 334.6333312988281,
+        "right": 634.3999938964844,
+        "bottom": 481.3833312988281,
+        "left": 365.6000061035156
+      },
+      "animations": [
+        {
+          "time": 488.82,
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 500,
+            "easing": "linear(0 0%, 0.0012 0.5%, 0.0054 1.1%, 0.0112 1.6%, 0.0205 2.2%, 0.046 3.4%, 0.0644 4.1%, 0.0851 4.8%, 0.1248 6%, 0.1762 7.4%, 0.2394 9%, 0.3995 12.9%, 0.4754 14.8%, 0.551 16.8%, 0.6176 18.7%, 0.6874 20.9%, 0.7492 23.1%, 0.8027 25.3%, 0.8502 27.6%, 0.8717 28.8%, 0.8928 30.1%, 0.9115 31.4%, 0.928 32.7%, 0.9571 35.5%, 0.9792 38.4%, 0.9953 41.5%, 1.0066 45%, 1.0131 49%, 1.0152 53.7%, 1.0029 79.4%, 0.9999 99.9%, 1 100%)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1,
+            "activeDuration": 500,
+            "currentIteration": 0,
+            "endTime": 500,
+            "localTime": 488.82,
+            "progress": 1.0002124309539795,
+            "startTime": 0
+          }
+        }
+      ],
+      "opacity": "0",
+      "ending": true
+    },
+    "at700": {
+      "visible": false,
+      "focus": {
+        "id": "outer-opener",
+        "tag": "BUTTON",
+        "name": null
+      },
+      "events": [
+        {
+          "kind": "focusin",
+          "at": 771,
+          "target": "outer-opener"
+        },
+        {
+          "kind": "parentOpen",
+          "at": 773
+        },
+        {
+          "kind": "focusout",
+          "at": 789,
+          "target": "outer-opener"
+        },
+        {
+          "kind": "focusin",
+          "at": 791,
+          "target": "Parent note"
+        },
+        {
+          "kind": "focusout",
+          "at": 1368,
+          "target": "Parent note"
+        },
+        {
+          "kind": "focusin",
+          "at": 1369,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "triggerClick",
+          "at": 1370
+        },
+        {
+          "kind": "change",
+          "at": 1370,
+          "next": true,
+          "nativeEvent": true,
+          "eventType": "click",
+          "cancelable": true,
+          "defaultPrevented": false
+        },
+        {
+          "kind": "focusout",
+          "at": 1392,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "focusin",
+          "at": 1393,
+          "target": "Native note"
+        },
+        {
+          "kind": "close",
+          "at": 1855,
+          "reason": "escapeKeyDown",
+          "nativeEvent": true,
+          "eventType": "keydown",
+          "cancelable": true
+        },
+        {
+          "kind": "change",
+          "at": 1855,
+          "next": false,
+          "nativeEvent": true,
+          "eventType": "keydown",
+          "cancelable": true,
+          "defaultPrevented": false
+        },
+        {
+          "kind": "focusin",
+          "at": 1873,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "parentClose",
+          "at": 2339,
+          "reason": "escapeKeyDown"
+        },
+        {
+          "kind": "focusin",
+          "at": 2857,
+          "target": "outer-opener"
+        }
+      ]
+    }
+  },
+  {
+    "engine": "webkit",
+    "name": "dialog-settlement-control",
+    "keyboard": false,
+    "mid": {
+      "id": "options-trigger",
+      "tag": "BUTTON",
+      "name": null
+    },
+    "at450": {
+      "rect": {
+        "x": 365.6021423339844,
+        "y": 332.7223815917969,
+        "width": 268.7956848144531,
+        "height": 150.56759643554688,
+        "top": 332.7223815917969,
+        "right": 634.3978271484375,
+        "bottom": 483.28997802734375,
+        "left": 365.6021423339844
+      },
+      "animations": [
+        {
+          "time": 463,
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 500,
+            "easing": "linear(0.00 0%, 0.00 0.5%, 0.01 1.1%, 0.01 1.6%, 0.02 2.2%, 0.05 3.4%, 0.06 4.1%, 0.09 4.8%, 0.12 6%, 0.18 7.4%, 0.24 9%, 0.40 12.9%, 0.48 14.8%, 0.55 16.8%, 0.62 18.7%, 0.69 20.9%, 0.75 23.1%, 0.80 25.3%, 0.85 27.6%, 0.87 28.8%, 0.89 30.1%, 0.91 31.4%, 0.93 32.7%, 0.96 35.5%, 0.98 38.4%, 1.00 41.5%, 1.01 45%, 1.01 49%, 1.02 53.7%, 1.00 79.4%, 1.00 99.9%, 1.00 100%)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1,
+            "activeDuration": 500,
+            "currentIteration": 0,
+            "endTime": 500,
+            "localTime": 463,
+            "progress": 1.0009682926829269
+          }
+        }
+      ],
+      "opacity": "0",
+      "ending": true
+    },
+    "at700": {
+      "visible": false,
+      "focus": {
+        "id": "",
+        "tag": "BODY",
+        "name": null
+      },
+      "events": [
+        {
+          "kind": "focusin",
+          "at": 839,
+          "target": "outer-opener"
+        },
+        {
+          "kind": "focusout",
+          "at": 881,
+          "target": "outer-opener"
+        },
+        {
+          "kind": "parentOpen",
+          "at": 881
+        },
+        {
+          "kind": "focusin",
+          "at": 898,
+          "target": "Parent note"
+        },
+        {
+          "kind": "focusout",
+          "at": 1483,
+          "target": "Parent note"
+        },
+        {
+          "kind": "focusin",
+          "at": 1483,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "triggerClick",
+          "at": 1485
+        },
+        {
+          "kind": "change",
+          "at": 1485,
+          "next": true,
+          "nativeEvent": true,
+          "eventType": "click",
+          "cancelable": true,
+          "defaultPrevented": false
+        },
+        {
+          "kind": "focusout",
+          "at": 1504,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "focusin",
+          "at": 1504,
+          "target": "Native note"
+        },
+        {
+          "kind": "close",
+          "at": 1964,
+          "reason": "escapeKeyDown",
+          "nativeEvent": true,
+          "eventType": "keydown",
+          "cancelable": true
+        },
+        {
+          "kind": "change",
+          "at": 1964,
+          "next": false,
+          "nativeEvent": true,
+          "eventType": "keydown",
+          "cancelable": true,
+          "defaultPrevented": false
+        },
+        {
+          "kind": "focusout",
+          "at": 1974,
+          "target": "Native note"
+        },
+        {
+          "kind": "focusin",
+          "at": 1980,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "parentClose",
+          "at": 2445,
+          "reason": "escapeKeyDown"
+        }
+      ]
+    }
+  },
+  {
+    "engine": "webkit",
+    "name": "dialog-settlement-control",
+    "keyboard": true,
+    "mid": {
+      "id": "options-trigger",
+      "tag": "BUTTON",
+      "name": null
+    },
+    "at450": {
+      "rect": {
+        "x": 365.601806640625,
+        "y": 332.72174072265625,
+        "width": 268.79638671875,
+        "height": 150.56796264648438,
+        "top": 332.72174072265625,
+        "right": 634.398193359375,
+        "bottom": 483.2897033691406,
+        "left": 365.601806640625
+      },
+      "animations": [
+        {
+          "time": 465,
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 500,
+            "easing": "linear(0.00 0%, 0.00 0.5%, 0.01 1.1%, 0.01 1.6%, 0.02 2.2%, 0.05 3.4%, 0.06 4.1%, 0.09 4.8%, 0.12 6%, 0.18 7.4%, 0.24 9%, 0.40 12.9%, 0.48 14.8%, 0.55 16.8%, 0.62 18.7%, 0.69 20.9%, 0.75 23.1%, 0.80 25.3%, 0.85 27.6%, 0.87 28.8%, 0.89 30.1%, 0.91 31.4%, 0.93 32.7%, 0.96 35.5%, 0.98 38.4%, 1.00 41.5%, 1.01 45%, 1.01 49%, 1.02 53.7%, 1.00 79.4%, 1.00 99.9%, 1.00 100%)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1,
+            "activeDuration": 500,
+            "currentIteration": 0,
+            "endTime": 500,
+            "localTime": 465,
+            "progress": 1.000909756097561
+          }
+        }
+      ],
+      "opacity": "0",
+      "ending": true
+    },
+    "at700": {
+      "visible": false,
+      "focus": {
+        "id": "outer-opener",
+        "tag": "BUTTON",
+        "name": null
+      },
+      "events": [
+        {
+          "kind": "focusin",
+          "at": 833,
+          "target": "outer-opener"
+        },
+        {
+          "kind": "parentOpen",
+          "at": 836
+        },
+        {
+          "kind": "focusout",
+          "at": 852,
+          "target": "outer-opener"
+        },
+        {
+          "kind": "focusin",
+          "at": 852,
+          "target": "Parent note"
+        },
+        {
+          "kind": "focusout",
+          "at": 1437,
+          "target": "Parent note"
+        },
+        {
+          "kind": "focusin",
+          "at": 1437,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "triggerClick",
+          "at": 1438
+        },
+        {
+          "kind": "change",
+          "at": 1438,
+          "next": true,
+          "nativeEvent": true,
+          "eventType": "click",
+          "cancelable": true,
+          "defaultPrevented": false
+        },
+        {
+          "kind": "focusout",
+          "at": 1458,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "focusin",
+          "at": 1458,
+          "target": "Native note"
+        },
+        {
+          "kind": "close",
+          "at": 1917,
+          "reason": "escapeKeyDown",
+          "nativeEvent": true,
+          "eventType": "keydown",
+          "cancelable": true
+        },
+        {
+          "kind": "change",
+          "at": 1917,
+          "next": false,
+          "nativeEvent": true,
+          "eventType": "keydown",
+          "cancelable": true,
+          "defaultPrevented": false
+        },
+        {
+          "kind": "focusout",
+          "at": 1923,
+          "target": "Native note"
+        },
+        {
+          "kind": "focusin",
+          "at": 1928,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "parentClose",
+          "at": 2391,
+          "reason": "escapeKeyDown"
+        },
+        {
+          "kind": "focusin",
+          "at": 2912,
+          "target": "outer-opener"
+        }
+      ]
+    }
+  },
+  {
+    "engine": "webkit",
+    "name": "public-grow",
+    "errors": [
+      {
+        "message": "ResizeObserver loop completed with undelivered notifications.",
+        "at": 1795913239076
+      }
+    ],
+    "measures": [
+      {
+        "rect": {
+          "x": 334,
+          "y": 152,
+          "width": 320,
+          "height": 640,
+          "top": 152,
+          "right": 654,
+          "bottom": 792,
+          "left": 334
+        },
+        "scrollHeight": 2232,
+        "clientHeight": 640,
+        "focus": "PreferencesNative noteIncrement0Grow contentLong localized preference 1: transportation and accessibility requirements without truncated instructions.Long localized preference 2: transportation and accessibility requirements without truncated instructions.Long localized preference 3: transportation and accessibility requirements without truncated instructions.Long localized preference 4: transportation and accessibility requirements without truncated instructions.Long localized preference 5: transportation and accessibility requirements without truncated instructions.Long localized preference 6: transportation and accessibility requirements without truncated instructions.Long localized preference 7: transportation and accessibility requirements without truncated instructions.Long localized preference 8: transportation and accessibility requirements without truncated instructions.Long localized preference 9: transportation and accessibility requirements without truncated instructions.Long localized preference 10: transportation and accessibility requirements without truncated instructions.Long localized preference 11: transportation and accessibility requirements without truncated instructions.Long localized preference 12: transportation and accessibility requirements without truncated instructions.Long localized preference 13: transportation and accessibility requirements without truncated instructions.Long localized preference 14: transportation and accessibility requirements without truncated instructions.Long localized preference 15: transportation and accessibility requirements without truncated instructions.Long localized preference 16: transportation and accessibility requirements without truncated instructions.Long localized preference 17: transportation and accessibility requirements without truncated instructions.Long localized preference 18: transportation and accessibility requirements without truncated instructions.Done",
+        "children": 18
+      },
+      {
+        "rect": {
+          "x": 176,
+          "y": 295,
+          "width": 320,
+          "height": 168,
+          "top": 295,
+          "right": 496,
+          "bottom": 463,
+          "left": 176
+        },
+        "scrollHeight": 168,
+        "clientHeight": 168,
+        "focus": "PreferencesNative noteIncrement0Grow contentDone",
+        "children": 0
+      },
+      {
+        "rect": {
+          "x": 334,
+          "y": 152,
+          "width": 320,
+          "height": 640,
+          "top": 152,
+          "right": 654,
+          "bottom": 792,
+          "left": 334
+        },
+        "scrollHeight": 2232,
+        "clientHeight": 640,
+        "focus": "PreferencesNative noteIncrement0Grow contentLong localized preference 1: transportation and accessibility requirements without truncated instructions.Long localized preference 2: transportation and accessibility requirements without truncated instructions.Long localized preference 3: transportation and accessibility requirements without truncated instructions.Long localized preference 4: transportation and accessibility requirements without truncated instructions.Long localized preference 5: transportation and accessibility requirements without truncated instructions.Long localized preference 6: transportation and accessibility requirements without truncated instructions.Long localized preference 7: transportation and accessibility requirements without truncated instructions.Long localized preference 8: transportation and accessibility requirements without truncated instructions.Long localized preference 9: transportation and accessibility requirements without truncated instructions.Long localized preference 10: transportation and accessibility requirements without truncated instructions.Long localized preference 11: transportation and accessibility requirements without truncated instructions.Long localized preference 12: transportation and accessibility requirements without truncated instructions.Long localized preference 13: transportation and accessibility requirements without truncated instructions.Long localized preference 14: transportation and accessibility requirements without truncated instructions.Long localized preference 15: transportation and accessibility requirements without truncated instructions.Long localized preference 16: transportation and accessibility requirements without truncated instructions.Long localized preference 17: transportation and accessibility requirements without truncated instructions.Long localized preference 18: transportation and accessibility requirements without truncated instructions.Done",
+        "children": 18
+      },
+      {
+        "rect": {
+          "x": 176,
+          "y": 295,
+          "width": 320,
+          "height": 168,
+          "top": 295,
+          "right": 496,
+          "bottom": 463,
+          "left": 176
+        },
+        "scrollHeight": 168,
+        "clientHeight": 168,
+        "focus": "PreferencesNative noteIncrement0Grow contentDone",
+        "children": 0
+      },
+      {
+        "rect": {
+          "x": 334,
+          "y": 152,
+          "width": 320,
+          "height": 640,
+          "top": 152,
+          "right": 654,
+          "bottom": 792,
+          "left": 334
+        },
+        "scrollHeight": 2232,
+        "clientHeight": 640,
+        "focus": "PreferencesNative noteIncrement0Grow contentLong localized preference 1: transportation and accessibility requirements without truncated instructions.Long localized preference 2: transportation and accessibility requirements without truncated instructions.Long localized preference 3: transportation and accessibility requirements without truncated instructions.Long localized preference 4: transportation and accessibility requirements without truncated instructions.Long localized preference 5: transportation and accessibility requirements without truncated instructions.Long localized preference 6: transportation and accessibility requirements without truncated instructions.Long localized preference 7: transportation and accessibility requirements without truncated instructions.Long localized preference 8: transportation and accessibility requirements without truncated instructions.Long localized preference 9: transportation and accessibility requirements without truncated instructions.Long localized preference 10: transportation and accessibility requirements without truncated instructions.Long localized preference 11: transportation and accessibility requirements without truncated instructions.Long localized preference 12: transportation and accessibility requirements without truncated instructions.Long localized preference 13: transportation and accessibility requirements without truncated instructions.Long localized preference 14: transportation and accessibility requirements without truncated instructions.Long localized preference 15: transportation and accessibility requirements without truncated instructions.Long localized preference 16: transportation and accessibility requirements without truncated instructions.Long localized preference 17: transportation and accessibility requirements without truncated instructions.Long localized preference 18: transportation and accessibility requirements without truncated instructions.Done",
+        "children": 18
+      },
+      {
+        "rect": {
+          "x": 176,
+          "y": 295,
+          "width": 320,
+          "height": 168,
+          "top": 295,
+          "right": 496,
+          "bottom": 463,
+          "left": 176
+        },
+        "scrollHeight": 168,
+        "clientHeight": 168,
+        "focus": "PreferencesNative noteIncrement0Grow contentDone",
+        "children": 0
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "name": "bare-native-grow",
+    "errors": [],
+    "measures": [
+      {
+        "rect": {
+          "x": 176,
+          "y": 295,
+          "width": 320,
+          "height": 497,
+          "top": 295,
+          "right": 496,
+          "bottom": 792,
+          "left": 176
+        },
+        "scrollHeight": 1736,
+        "clientHeight": 497,
+        "focus": "html,body{margin:0;font-family:Roboto,Arial,sans-serif} body{min-height:1200px}main{padding:16px}button,input{font:inherit}button{min-height:32px}#sentinel{height:16px;background:#999;width:120px}#custom-box{position:relative;transform:translateZ(0);width:340px;height:280px;overflow:auto;border:2px solid #888;margin:16px}#custom-host{position:relative} .qa-row{display:flex;gap:8px;flex-wrap:wrap}Popover independent QAOutside actionCode openCode closeResolve new callbackToggle optionsBare controlNative autoNative none\nNative growLong localized preference 1: transportation and accessibility requirements without truncated instructions.Long localized preference 2: transportation and accessibility requirements without truncated instructions.Long localized preference 3: transportation and accessibility requirements without truncated instructions.Long localized preference 4: transportation and accessibility requirements without truncated instructions.Long localized preference 5: transportation and accessibility requirements without truncated instructions.Long localized preference 6: transportation and accessibility requirements without truncated instructions.Long localized preference 7: transportation and accessibility requirements without truncated instructions.Long localized preference 8: transportation and accessibility requirements without truncated instructions.Long localized preference 9: transportation and accessibility requirements without truncated instructions.Long localized preference 10: transportation and accessibility requirements without truncated instructions.Long localized preference 11: transportation and accessibility requirements without truncated instructions.Long localized preference 12: transportation and accessibility requirements without truncated instructions.Long localized preference 13: transportation and accessibility requirements without truncated instructions.Long localized preference 14: transportation and accessibility requirements without truncated instructions.Long localized preference 15: transportation and accessibility requirements without truncated instructions.Long localized preference 16: transportation and accessibility requirements without truncated instructions.Long localized preference 17: transportation and accessibility requirements without truncated instructions.Long localized preference 18: transportation and accessibility requirements without truncated instructions.",
+        "children": 18
+      },
+      {
+        "rect": {
+          "x": 176,
+          "y": 295,
+          "width": 320,
+          "height": 64,
+          "top": 295,
+          "right": 496,
+          "bottom": 359,
+          "left": 176
+        },
+        "scrollHeight": 64,
+        "clientHeight": 64,
+        "focus": "html,body{margin:0;font-family:Roboto,Arial,sans-serif} body{min-height:1200px}main{padding:16px}button,input{font:inherit}button{min-height:32px}#sentinel{height:16px;background:#999;width:120px}#custom-box{position:relative;transform:translateZ(0);width:340px;height:280px;overflow:auto;border:2px solid #888;margin:16px}#custom-host{position:relative} .qa-row{display:flex;gap:8px;flex-wrap:wrap}Popover independent QAOutside actionCode openCode closeResolve new callbackToggle optionsBare controlNative autoNative none\nNative grow",
+        "children": 0
+      },
+      {
+        "rect": {
+          "x": 176,
+          "y": 295,
+          "width": 320,
+          "height": 497,
+          "top": 295,
+          "right": 496,
+          "bottom": 792,
+          "left": 176
+        },
+        "scrollHeight": 1736,
+        "clientHeight": 497,
+        "focus": "html,body{margin:0;font-family:Roboto,Arial,sans-serif} body{min-height:1200px}main{padding:16px}button,input{font:inherit}button{min-height:32px}#sentinel{height:16px;background:#999;width:120px}#custom-box{position:relative;transform:translateZ(0);width:340px;height:280px;overflow:auto;border:2px solid #888;margin:16px}#custom-host{position:relative} .qa-row{display:flex;gap:8px;flex-wrap:wrap}Popover independent QAOutside actionCode openCode closeResolve new callbackToggle optionsBare controlNative autoNative none\nNative growLong localized preference 1: transportation and accessibility requirements without truncated instructions.Long localized preference 2: transportation and accessibility requirements without truncated instructions.Long localized preference 3: transportation and accessibility requirements without truncated instructions.Long localized preference 4: transportation and accessibility requirements without truncated instructions.Long localized preference 5: transportation and accessibility requirements without truncated instructions.Long localized preference 6: transportation and accessibility requirements without truncated instructions.Long localized preference 7: transportation and accessibility requirements without truncated instructions.Long localized preference 8: transportation and accessibility requirements without truncated instructions.Long localized preference 9: transportation and accessibility requirements without truncated instructions.Long localized preference 10: transportation and accessibility requirements without truncated instructions.Long localized preference 11: transportation and accessibility requirements without truncated instructions.Long localized preference 12: transportation and accessibility requirements without truncated instructions.Long localized preference 13: transportation and accessibility requirements without truncated instructions.Long localized preference 14: transportation and accessibility requirements without truncated instructions.Long localized preference 15: transportation and accessibility requirements without truncated instructions.Long localized preference 16: transportation and accessibility requirements without truncated instructions.Long localized preference 17: transportation and accessibility requirements without truncated instructions.Long localized preference 18: transportation and accessibility requirements without truncated instructions.",
+        "children": 18
+      },
+      {
+        "rect": {
+          "x": 176,
+          "y": 295,
+          "width": 320,
+          "height": 64,
+          "top": 295,
+          "right": 496,
+          "bottom": 359,
+          "left": 176
+        },
+        "scrollHeight": 64,
+        "clientHeight": 64,
+        "focus": "html,body{margin:0;font-family:Roboto,Arial,sans-serif} body{min-height:1200px}main{padding:16px}button,input{font:inherit}button{min-height:32px}#sentinel{height:16px;background:#999;width:120px}#custom-box{position:relative;transform:translateZ(0);width:340px;height:280px;overflow:auto;border:2px solid #888;margin:16px}#custom-host{position:relative} .qa-row{display:flex;gap:8px;flex-wrap:wrap}Popover independent QAOutside actionCode openCode closeResolve new callbackToggle optionsBare controlNative autoNative none\nNative grow",
+        "children": 0
+      },
+      {
+        "rect": {
+          "x": 176,
+          "y": 295,
+          "width": 320,
+          "height": 497,
+          "top": 295,
+          "right": 496,
+          "bottom": 792,
+          "left": 176
+        },
+        "scrollHeight": 1736,
+        "clientHeight": 497,
+        "focus": "html,body{margin:0;font-family:Roboto,Arial,sans-serif} body{min-height:1200px}main{padding:16px}button,input{font:inherit}button{min-height:32px}#sentinel{height:16px;background:#999;width:120px}#custom-box{position:relative;transform:translateZ(0);width:340px;height:280px;overflow:auto;border:2px solid #888;margin:16px}#custom-host{position:relative} .qa-row{display:flex;gap:8px;flex-wrap:wrap}Popover independent QAOutside actionCode openCode closeResolve new callbackToggle optionsBare controlNative autoNative none\nNative growLong localized preference 1: transportation and accessibility requirements without truncated instructions.Long localized preference 2: transportation and accessibility requirements without truncated instructions.Long localized preference 3: transportation and accessibility requirements without truncated instructions.Long localized preference 4: transportation and accessibility requirements without truncated instructions.Long localized preference 5: transportation and accessibility requirements without truncated instructions.Long localized preference 6: transportation and accessibility requirements without truncated instructions.Long localized preference 7: transportation and accessibility requirements without truncated instructions.Long localized preference 8: transportation and accessibility requirements without truncated instructions.Long localized preference 9: transportation and accessibility requirements without truncated instructions.Long localized preference 10: transportation and accessibility requirements without truncated instructions.Long localized preference 11: transportation and accessibility requirements without truncated instructions.Long localized preference 12: transportation and accessibility requirements without truncated instructions.Long localized preference 13: transportation and accessibility requirements without truncated instructions.Long localized preference 14: transportation and accessibility requirements without truncated instructions.Long localized preference 15: transportation and accessibility requirements without truncated instructions.Long localized preference 16: transportation and accessibility requirements without truncated instructions.Long localized preference 17: transportation and accessibility requirements without truncated instructions.Long localized preference 18: transportation and accessibility requirements without truncated instructions.",
+        "children": 18
+      },
+      {
+        "rect": {
+          "x": 176,
+          "y": 295,
+          "width": 320,
+          "height": 64,
+          "top": 295,
+          "right": 496,
+          "bottom": 359,
+          "left": 176
+        },
+        "scrollHeight": 64,
+        "clientHeight": 64,
+        "focus": "html,body{margin:0;font-family:Roboto,Arial,sans-serif} body{min-height:1200px}main{padding:16px}button,input{font:inherit}button{min-height:32px}#sentinel{height:16px;background:#999;width:120px}#custom-box{position:relative;transform:translateZ(0);width:340px;height:280px;overflow:auto;border:2px solid #888;margin:16px}#custom-host{position:relative} .qa-row{display:flex;gap:8px;flex-wrap:wrap}Popover independent QAOutside actionCode openCode closeResolve new callbackToggle optionsBare controlNative autoNative none\nNative grow",
+        "children": 0
+      }
+    ]
+  }
+]

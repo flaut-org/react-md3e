@@ -1,0 +1,265 @@
+{
+  "finished": "2026-11-29T18:56:18.013Z",
+  "controls": [
+    {
+      "engine": "chromium",
+      "axe": 1,
+      "hidden": true
+    },
+    {
+      "engine": "chromium",
+      "mobile": {
+        "version": "button-segment-controls-v2",
+        "viewport": {
+          "innerWidth": 320,
+          "clientWidth": 320,
+          "scrollWidth": 320,
+          "visualWidth": 320,
+          "version": "button-segment-controls-v2"
+        },
+        "selected": "true"
+      }
+    },
+    {
+      "engine": "firefox",
+      "axe": 1,
+      "hidden": true
+    },
+    {
+      "engine": "webkit",
+      "axe": 1,
+      "hidden": true
+    },
+    {
+      "webkitFocus": [
+        {
+          "entry": "mouse",
+          "before": "BODY",
+          "afterPopover": {
+            "id": "open-popover",
+            "tag": "BUTTON"
+          },
+          "afterDialog": {
+            "id": "",
+            "tag": "BODY"
+          },
+          "log": [
+            {
+              "type": "in",
+              "id": "open-popover",
+              "at": 639
+            },
+            {
+              "type": "out",
+              "id": "open-popover",
+              "at": 1518
+            },
+            {
+              "type": "in",
+              "id": "nested-a",
+              "at": 1518
+            },
+            {
+              "type": "out",
+              "id": "nested-a",
+              "at": 2382
+            },
+            {
+              "type": "in",
+              "id": "nested-b",
+              "at": 2383
+            },
+            {
+              "type": "in",
+              "id": "open-popover",
+              "at": 2404
+            }
+          ]
+        },
+        {
+          "entry": "focused-keyboard",
+          "before": "BODY",
+          "afterPopover": {
+            "id": "open-popover",
+            "tag": "BUTTON"
+          },
+          "afterDialog": {
+            "id": "open-dialog",
+            "tag": "BUTTON"
+          },
+          "log": [
+            {
+              "type": "in",
+              "id": "open-dialog",
+              "at": 635
+            },
+            {
+              "type": "out",
+              "id": "open-dialog",
+              "at": 651
+            },
+            {
+              "type": "in",
+              "id": "open-popover",
+              "at": 651
+            },
+            {
+              "type": "out",
+              "id": "open-popover",
+              "at": 1516
+            },
+            {
+              "type": "in",
+              "id": "nested-a",
+              "at": 1516
+            },
+            {
+              "type": "out",
+              "id": "nested-a",
+              "at": 2385
+            },
+            {
+              "type": "in",
+              "id": "nested-b",
+              "at": 2387
+            },
+            {
+              "type": "in",
+              "id": "open-popover",
+              "at": 2412
+            },
+            {
+              "type": "in",
+              "id": "open-dialog",
+              "at": 3437
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "mobile": {
+        "version": "button-segment-controls-v2",
+        "viewport": {
+          "innerWidth": 320,
+          "clientWidth": 320,
+          "scrollWidth": 320,
+          "visualWidth": 320,
+          "version": "button-segment-controls-v2"
+        },
+        "selected": "true"
+      }
+    }
+  ],
+  "motions": [
+    {
+      "engine": "chromium",
+      "reduced": "no-preference",
+      "id": "pair",
+      "gap": 54,
+      "adequate": false,
+      "violations": 0,
+      "intermediate": true
+    },
+    {
+      "engine": "chromium",
+      "reduced": "no-preference",
+      "id": "icontext",
+      "gap": 17.5,
+      "adequate": true,
+      "violations": 0,
+      "intermediate": true
+    },
+    {
+      "engine": "chromium",
+      "reduced": "no-preference",
+      "id": "onlyicons",
+      "gap": 17.599999964237213,
+      "adequate": true,
+      "violations": 0,
+      "intermediate": true
+    },
+    {
+      "engine": "chromium",
+      "reduced": "no-preference",
+      "id": "standardpair",
+      "gap": 17.599999964237213,
+      "adequate": true,
+      "violations": 0,
+      "intermediate": true
+    },
+    {
+      "engine": "chromium",
+      "reduced": "reduce",
+      "id": "pair",
+      "gap": 18.19999998807907,
+      "adequate": true,
+      "violations": 0,
+      "intermediate": false
+    },
+    {
+      "engine": "chromium",
+      "reduced": "reduce",
+      "id": "icontext",
+      "gap": 17.600000023841858,
+      "adequate": true,
+      "violations": 0,
+      "intermediate": false
+    },
+    {
+      "engine": "chromium",
+      "reduced": "reduce",
+      "id": "onlyicons",
+      "gap": 17.5,
+      "adequate": true,
+      "violations": 0,
+      "intermediate": false
+    },
+    {
+      "engine": "chromium",
+      "reduced": "reduce",
+      "id": "standardpair",
+      "gap": 17.5,
+      "adequate": true,
+      "violations": 0,
+      "intermediate": false
+    },
+    {
+      "engine": "firefox",
+      "reduced": "no-preference",
+      "id": "pair",
+      "gap": 10,
+      "adequate": true,
+      "violations": 0,
+      "intermediate": true
+    },
+    {
+      "engine": "firefox",
+      "reduced": "reduce",
+      "id": "pair",
+      "gap": 11,
+      "adequate": true,
+      "violations": 0,
+      "intermediate": false
+    },
+    {
+      "engine": "webkit",
+      "reduced": "no-preference",
+      "id": "pair",
+      "gap": 22,
+      "adequate": true,
+      "violations": 0,
+      "intermediate": true
+    },
+    {
+      "engine": "webkit",
+      "reduced": "reduce",
+      "id": "pair",
+      "gap": 18,
+      "adequate": true,
+      "violations": 0,
+      "intermediate": false
+    }
+  ]
+}

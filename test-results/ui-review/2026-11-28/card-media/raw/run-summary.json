@@ -1,0 +1,3240 @@
+[
+  {
+    "browser": "chromium",
+    "version": "156.0.8078.4",
+    "checks": [
+      {
+        "id": "CM-01",
+        "description": "Built Storybook has three loaded media",
+        "status": "PASS",
+        "actual": [
+          {
+            "tag": "IMG",
+            "alt": "Mountain lake",
+            "width": 368,
+            "loaded": true
+          },
+          {
+            "tag": "IMG",
+            "alt": "Mountain lake",
+            "width": 368,
+            "loaded": true
+          },
+          {
+            "tag": "IMG",
+            "alt": "Mountain lake",
+            "width": 366,
+            "loaded": true
+          }
+        ]
+      },
+      {
+        "id": "CM-01",
+        "description": "Natural width and ratio / content flush",
+        "status": "PASS",
+        "actual": {
+          "x": 20,
+          "y": 190.15625,
+          "width": 320,
+          "height": 160,
+          "right": 340,
+          "bottom": 350.15625,
+          "rendered": 1,
+          "display": "block",
+          "objectFit": "cover",
+          "objectPosition": "50% 50%",
+          "aspectRatio": "auto",
+          "animations": 0,
+          "alt": "Three color panels and a round center marker",
+          "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+          "complete": true,
+          "naturalWidth": 400,
+          "naturalHeight": 200,
+          "tag": "IMG",
+          "hidden": false
+        }
+      },
+      {
+        "id": "CM-01",
+        "description": "Portrait natural proportion",
+        "status": "PASS",
+        "actual": {
+          "x": 360,
+          "y": 190.15625,
+          "width": 160,
+          "height": 320,
+          "right": 520,
+          "bottom": 510.15625,
+          "rendered": 1,
+          "display": "block",
+          "objectFit": "cover",
+          "objectPosition": "50% 50%",
+          "aspectRatio": "auto",
+          "animations": 0,
+          "alt": "Portrait with a round marker",
+          "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgMjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiMyMzU3YjMiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIyMDAiIHI9IjcwIiBmaWxsPSIjZmZlNjgxIi8+PHRleHQgeD0iMTAwIiB5PSIyMDUiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UE9SVFJBSVQ8L3RleHQ+PC9zdmc+Cg==",
+          "complete": true,
+          "naturalWidth": 200,
+          "naturalHeight": 400,
+          "tag": "IMG",
+          "hidden": false
+        }
+      },
+      {
+        "id": "CM-02",
+        "description": "Square and explicit cover sizes",
+        "status": "PASS",
+        "actual": {
+          "square": {
+            "x": 540,
+            "y": 190.15625,
+            "width": 160,
+            "height": 160,
+            "right": 700,
+            "bottom": 350.15625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "1 / 1",
+            "animations": 0,
+            "alt": "Center crop",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          },
+          "left": {
+            "x": 720,
+            "y": 190.15625,
+            "width": 160,
+            "height": 120,
+            "right": 880,
+            "bottom": 310.15625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "0% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Left crop",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          },
+          "center": {
+            "x": 900,
+            "y": 190.15625,
+            "width": 160,
+            "height": 120,
+            "right": 1060,
+            "bottom": 310.15625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Center crop",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          }
+        }
+      },
+      {
+        "id": "CM-03",
+        "description": "Predeclared explicit-dimension proportional reserve",
+        "status": "FAIL",
+        "actual": {
+          "library": {
+            "x": 20,
+            "y": 653.15625,
+            "width": 320,
+            "height": 200,
+            "right": 340,
+            "bottom": 853.15625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto 400 / 200",
+            "animations": 0,
+            "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          },
+          "nativeEquivalent": {
+            "x": 360,
+            "y": 653.15625,
+            "width": 320,
+            "height": 200,
+            "right": 680,
+            "bottom": 853.15625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto 400 / 200",
+            "animations": 0,
+            "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          }
+        }
+      },
+      {
+        "id": "CM-08",
+        "description": "Ordinary hidden suppresses rendered image",
+        "status": "FAIL",
+        "actual": {
+          "library": {
+            "x": 28,
+            "y": 988.15625,
+            "width": 244,
+            "height": 122,
+            "right": 272,
+            "bottom": 1110.15625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Hidden library image",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": true
+          },
+          "bare": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "rendered": 0,
+            "display": "none",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto 240 / 120",
+            "animations": 0,
+            "alt": "Hidden bare image",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": true
+          },
+          "styled": {
+            "x": 588,
+            "y": 988.15625,
+            "width": 244,
+            "height": 122,
+            "right": 832,
+            "bottom": 1110.15625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Hidden styled control",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": true
+          }
+        }
+      },
+      {
+        "id": "CM-04",
+        "description": "Native ref/props forwarded",
+        "status": "PASS",
+        "actual": {
+          "outer": "<img id=\"natural\" data-caller=\"preserved\" title=\"Native image title\" decoding=\"async\" alt=\"Three color panels and a round center marker\" class=\"c12jtcmf caller-marker\" data-md3-card-media=\"\" src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=\">",
+          "ref": {
+            "natural": {
+              "tag": "IMG",
+              "id": "natural",
+              "constructor": "HTMLImageElement"
+            },
+            "reserved": {
+              "tag": "IMG",
+              "id": "reserved",
+              "constructor": "HTMLImageElement"
+            }
+          }
+        }
+      },
+      {
+        "id": "CM-06",
+        "description": "Informative/decorative accessible names",
+        "status": "PASS",
+        "actual": {
+          "informative": 1,
+          "decorativeRole": null,
+          "action": "- button \"Open destination\"",
+          "hidden": "- paragraph: CardMedia hidden=true\n- img \"Hidden library image\"\n- paragraph: Following content\n- paragraph: Bare img hidden=true\n- paragraph: Following content\n- paragraph: Bare img with matching display CSS\n- img \"Hidden styled control\"\n- paragraph: Author display control"
+        }
+      },
+      {
+        "id": "CM-05",
+        "description": "Passive image skipped and caller tabIndex honored",
+        "status": "PASS",
+        "actual": [
+          "after-passive",
+          "opt-in",
+          "after-opt-in"
+        ]
+      },
+      {
+        "id": "CM-05",
+        "description": "Supplied click and primary-area event counts",
+        "status": "PASS",
+        "actual": [
+          {
+            "type": "click",
+            "id": "opt-in",
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "time": 509.30000001192093
+          },
+          {
+            "type": "click",
+            "id": "opt-in",
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "time": 539.6000000238419
+          },
+          {
+            "type": "action",
+            "id": "decorative-action",
+            "time": 574.6999999880791
+          }
+        ]
+      },
+      {
+        "id": "CM-08",
+        "description": "Hidden false restores image",
+        "status": "PASS",
+        "actual": {
+          "hidden-library": {
+            "x": 28,
+            "y": 988.15625,
+            "width": 244,
+            "height": 122,
+            "right": 272,
+            "bottom": 1110.15625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Hidden library image",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          },
+          "hidden-native": {
+            "x": 308,
+            "y": 988.15625,
+            "width": 240,
+            "height": 120,
+            "right": 548,
+            "bottom": 1108.15625,
+            "rendered": 1,
+            "display": "inline",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto 240 / 120",
+            "animations": 0,
+            "alt": "Hidden bare image",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          }
+        }
+      },
+      {
+        "id": "CM-03",
+        "description": "Reserved layout remains stable and source succeeds",
+        "status": "PASS",
+        "actual": {
+          "beforeLoad": {
+            "reserved": {
+              "x": 20,
+              "y": 653.15625,
+              "width": 320,
+              "height": 200,
+              "right": 340,
+              "bottom": 853.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "",
+              "complete": false,
+              "naturalWidth": 0,
+              "naturalHeight": 0,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "native-reserved": {
+              "x": 360,
+              "y": 653.15625,
+              "width": 320,
+              "height": 200,
+              "right": 680,
+              "bottom": 853.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "",
+              "complete": false,
+              "naturalWidth": 0,
+              "naturalHeight": 0,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "reserved-content": {
+              "x": 20,
+              "y": 853.15625,
+              "width": 320,
+              "height": 56,
+              "right": 340,
+              "bottom": 909.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "tag": "DIV",
+              "hidden": false
+            }
+          },
+          "afterLoad": {
+            "reserved": {
+              "x": 20,
+              "y": 653.15625,
+              "width": 320,
+              "height": 200,
+              "right": 340,
+              "bottom": 853.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913394014",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "native-reserved": {
+              "x": 360,
+              "y": 653.15625,
+              "width": 320,
+              "height": 200,
+              "right": 680,
+              "bottom": 853.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913394014",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "reserved-content": {
+              "x": 20,
+              "y": 853.15625,
+              "width": 320,
+              "height": 56,
+              "right": 340,
+              "bottom": 909.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "tag": "DIV",
+              "hidden": false
+            }
+          },
+          "events": [
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "time": 204.19999998807907
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "time": 204.19999998807907
+            },
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913394014",
+              "time": 1187.199999988079
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913394014",
+              "time": 1187.199999988079
+            }
+          ]
+        }
+      },
+      {
+        "id": "CM-03",
+        "description": "Native errors exposed and equivalent peer callback",
+        "status": "PASS",
+        "actual": {
+          "rects": {
+            "reserved": {
+              "x": 20,
+              "y": 653.15625,
+              "width": 320,
+              "height": 200,
+              "right": 340,
+              "bottom": 853.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913394731",
+              "complete": true,
+              "naturalWidth": 0,
+              "naturalHeight": 0,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "native-reserved": {
+              "x": 360,
+              "y": 653.15625,
+              "width": 320,
+              "height": 200,
+              "right": 680,
+              "bottom": 853.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913394731",
+              "complete": true,
+              "naturalWidth": 0,
+              "naturalHeight": 0,
+              "tag": "IMG",
+              "hidden": false
+            }
+          },
+          "names": "- text: CardMedia width400 height200\n- img \"بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.\"\n- text: Reserved source state. Bare img, equivalent presentation\n- img \"بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.\"\n- paragraph: Native reserved state.\n- text: srcSet / sizes\n- img \"Responsive candidate\"",
+          "events": [
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "time": 204.19999998807907
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "time": 204.19999998807907
+            },
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913394014",
+              "time": 1187.199999988079
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913394014",
+              "time": 1187.199999988079
+            },
+            {
+              "type": "error",
+              "id": "reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913394731",
+              "time": 1912.300000011921
+            },
+            {
+              "type": "error",
+              "id": "native-reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913394731",
+              "time": 1912.3999999761581
+            }
+          ]
+        }
+      },
+      {
+        "id": "CM-03",
+        "description": "Source recovery and responsive candidate",
+        "status": "PASS",
+        "actual": {
+          "rects": {
+            "reserved": {
+              "x": 20,
+              "y": 653.15625,
+              "width": 320,
+              "height": 200,
+              "right": 340,
+              "bottom": 853.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913395548",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "native-reserved": {
+              "x": 360,
+              "y": 653.15625,
+              "width": 320,
+              "height": 200,
+              "right": 680,
+              "bottom": 853.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913395548",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "srcset": {
+              "x": 700,
+              "y": 653.15625,
+              "width": 160,
+              "height": 80,
+              "right": 860,
+              "bottom": 733.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "alt": "Responsive candidate",
+              "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "complete": true,
+              "naturalWidth": 160,
+              "naturalHeight": 80,
+              "tag": "IMG",
+              "hidden": false
+            }
+          },
+          "events": [
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "time": 204.19999998807907
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "time": 204.19999998807907
+            },
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913394014",
+              "time": 1187.199999988079
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913394014",
+              "time": 1187.199999988079
+            },
+            {
+              "type": "error",
+              "id": "reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913394731",
+              "time": 1912.300000011921
+            },
+            {
+              "type": "error",
+              "id": "native-reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913394731",
+              "time": 1912.3999999761581
+            },
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913395548",
+              "time": 2720.399999976158
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913395548",
+              "time": 2720.5
+            }
+          ]
+        }
+      },
+      {
+        "id": "CM-07",
+        "description": "Paired coupled resize no-preference",
+        "status": "PASS",
+        "actual": {
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "CM-07-left",
+                "samples": 63
+              },
+              {
+                "rule": "CM-07-right",
+                "samples": 63
+              },
+              {
+                "rule": "CM-07-contained",
+                "samples": 63
+              },
+              {
+                "rule": "CM-07-content-gap",
+                "samples": 63
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 18.5,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "assertion": "PASS",
+          "widths": [
+            260,
+            255.5625,
+            251.109375,
+            246.6875,
+            242.234375,
+            237.8125,
+            233.328125,
+            228.875,
+            224.453125,
+            220.015625,
+            215.5625,
+            211.109375,
+            206.65625,
+            202.234375,
+            197.78125,
+            193.359375,
+            188.90625,
+            184.453125,
+            180
+          ]
+        }
+      },
+      {
+        "id": "CM-07",
+        "description": "Paired coupled resize reduce",
+        "status": "PASS",
+        "actual": {
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "CM-07-left",
+                "samples": 43
+              },
+              {
+                "rule": "CM-07-right",
+                "samples": 43
+              },
+              {
+                "rule": "CM-07-contained",
+                "samples": 43
+              },
+              {
+                "rule": "CM-07-content-gap",
+                "samples": 43
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 18.69999998807907,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "assertion": "PASS",
+          "widths": [
+            180,
+            260
+          ]
+        }
+      },
+      {
+        "id": "CM-07",
+        "description": "Compact viewport media containment",
+        "status": "PASS",
+        "actual": {
+          "viewport": {
+            "innerWidth": 390,
+            "clientWidth": 390,
+            "scrollWidth": 390,
+            "version": "card-media-v1"
+          },
+          "rects": {
+            "natural-card": {
+              "x": 50,
+              "y": -1721.84375,
+              "width": 320,
+              "height": 216,
+              "right": 370,
+              "bottom": -1505.84375,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "tag": "DIV",
+              "hidden": false
+            },
+            "natural": {
+              "x": 50,
+              "y": -1721.84375,
+              "width": 320,
+              "height": 160,
+              "right": 370,
+              "bottom": -1561.84375,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "alt": "Three color panels and a round center marker",
+              "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "natural-content": {
+              "x": 50,
+              "y": -1561.84375,
+              "width": 320,
+              "height": 56,
+              "right": 370,
+              "bottom": -1505.84375,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "tag": "DIV",
+              "hidden": false
+            },
+            "clip-card": {
+              "x": 190,
+              "y": 1046.15625,
+              "width": 180,
+              "height": 170,
+              "right": 370,
+              "bottom": 1216.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "tag": "DIV",
+              "hidden": false
+            },
+            "clip-media": {
+              "x": 190,
+              "y": 1046.15625,
+              "width": 180,
+              "height": 90,
+              "right": 370,
+              "bottom": 1136.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "alt": "Clipped-ancestor image",
+              "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "dark-media": {
+              "x": 210,
+              "y": 1496.15625,
+              "width": 160,
+              "height": 80,
+              "right": 370,
+              "bottom": 1576.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند الغروب",
+              "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            }
+          }
+        }
+      },
+      {
+        "id": "CM-06",
+        "description": "Automated accessibility (fixture main)",
+        "status": "FAIL",
+        "actual": [
+          {
+            "id": "scrollable-region-focusable",
+            "impact": "serious",
+            "nodes": [
+              [
+                ".scroll-parent"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CM-07",
+        "description": "Media in dialog content width",
+        "status": "PASS",
+        "actual": {
+          "dialog-card": {
+            "x": 97.875,
+            "y": 264.5,
+            "width": 240,
+            "height": 176,
+            "right": 337.875,
+            "bottom": 440.5,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "tag": "DIV",
+            "hidden": false
+          },
+          "dialog-media": {
+            "x": 97.875,
+            "y": 264.5,
+            "width": 240,
+            "height": 120,
+            "right": 337.875,
+            "bottom": 384.5,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Image inside dialog",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          }
+        }
+      },
+      {
+        "id": "CM-07",
+        "description": "Media in nested popover content width",
+        "status": "PASS",
+        "actual": {
+          "popover-card": {
+            "x": 158,
+            "y": 24,
+            "width": 160,
+            "height": 400,
+            "right": 318,
+            "bottom": 424,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "tag": "DIV",
+            "hidden": false
+          },
+          "popover-media": {
+            "x": 158,
+            "y": 24,
+            "width": 160,
+            "height": 320,
+            "right": 318,
+            "bottom": 344,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Image inside nested popover",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgMjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiMyMzU3YjMiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIyMDAiIHI9IjcwIiBmaWxsPSIjZmZlNjgxIi8+PHRleHQgeD0iMTAwIiB5PSIyMDUiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UE9SVFJBSVQ8L3RleHQ+PC9zdmc+Cg==",
+            "complete": true,
+            "naturalWidth": 200,
+            "naturalHeight": 400,
+            "tag": "IMG",
+            "hidden": false
+          }
+        }
+      }
+    ],
+    "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/card-media/raw/chromium-video/page@3abced91b958d1d5ddd77d384938874b.webm"
+  },
+  {
+    "browser": "firefox",
+    "version": "157.0",
+    "checks": [
+      {
+        "id": "CM-01",
+        "description": "Built Storybook has three loaded media",
+        "status": "PASS",
+        "actual": [
+          {
+            "tag": "IMG",
+            "alt": "Mountain lake",
+            "width": 368,
+            "loaded": true
+          },
+          {
+            "tag": "IMG",
+            "alt": "Mountain lake",
+            "width": 368,
+            "loaded": true
+          },
+          {
+            "tag": "IMG",
+            "alt": "Mountain lake",
+            "width": 366,
+            "loaded": true
+          }
+        ]
+      },
+      {
+        "id": "CM-01",
+        "description": "Natural width and ratio / content flush",
+        "status": "PASS",
+        "actual": {
+          "x": 20,
+          "y": 192.1666717529297,
+          "width": 320,
+          "height": 160,
+          "right": 340,
+          "bottom": 352.1666717529297,
+          "rendered": 1,
+          "display": "block",
+          "objectFit": "cover",
+          "objectPosition": "50% 50%",
+          "aspectRatio": "auto",
+          "animations": 0,
+          "alt": "Three color panels and a round center marker",
+          "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+          "complete": true,
+          "naturalWidth": 400,
+          "naturalHeight": 200,
+          "tag": "IMG",
+          "hidden": false
+        }
+      },
+      {
+        "id": "CM-01",
+        "description": "Portrait natural proportion",
+        "status": "PASS",
+        "actual": {
+          "x": 360,
+          "y": 192.1666717529297,
+          "width": 160,
+          "height": 320,
+          "right": 520,
+          "bottom": 512.1666717529297,
+          "rendered": 1,
+          "display": "block",
+          "objectFit": "cover",
+          "objectPosition": "50% 50%",
+          "aspectRatio": "auto",
+          "animations": 0,
+          "alt": "Portrait with a round marker",
+          "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgMjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiMyMzU3YjMiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIyMDAiIHI9IjcwIiBmaWxsPSIjZmZlNjgxIi8+PHRleHQgeD0iMTAwIiB5PSIyMDUiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UE9SVFJBSVQ8L3RleHQ+PC9zdmc+Cg==",
+          "complete": true,
+          "naturalWidth": 200,
+          "naturalHeight": 400,
+          "tag": "IMG",
+          "hidden": false
+        }
+      },
+      {
+        "id": "CM-02",
+        "description": "Square and explicit cover sizes",
+        "status": "PASS",
+        "actual": {
+          "square": {
+            "x": 540,
+            "y": 192.1666717529297,
+            "width": 160,
+            "height": 160,
+            "right": 700,
+            "bottom": 352.1666717529297,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "1 / 1",
+            "animations": 0,
+            "alt": "Center crop",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          },
+          "left": {
+            "x": 720,
+            "y": 192.1666717529297,
+            "width": 160,
+            "height": 120,
+            "right": 880,
+            "bottom": 312.1666717529297,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "0% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Left crop",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          },
+          "center": {
+            "x": 900,
+            "y": 192.1666717529297,
+            "width": 160,
+            "height": 120,
+            "right": 1060,
+            "bottom": 312.1666717529297,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Center crop",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          }
+        }
+      },
+      {
+        "id": "CM-03",
+        "description": "Predeclared explicit-dimension proportional reserve",
+        "status": "FAIL",
+        "actual": {
+          "library": {
+            "x": 20,
+            "y": 656.1666870117188,
+            "width": 320,
+            "height": 200,
+            "right": 340,
+            "bottom": 856.1666870117188,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto 400 / 200",
+            "animations": 0,
+            "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          },
+          "nativeEquivalent": {
+            "x": 360,
+            "y": 656.1666870117188,
+            "width": 320,
+            "height": 200,
+            "right": 680,
+            "bottom": 856.1666870117188,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto 400 / 200",
+            "animations": 0,
+            "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          }
+        }
+      },
+      {
+        "id": "CM-08",
+        "description": "Ordinary hidden suppresses rendered image",
+        "status": "FAIL",
+        "actual": {
+          "library": {
+            "x": 28,
+            "y": 1056.1666259765625,
+            "width": 244,
+            "height": 122,
+            "right": 272,
+            "bottom": 1178.1666259765625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Hidden library image",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": true
+          },
+          "bare": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "rendered": 0,
+            "display": "none",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto 240 / 120",
+            "animations": 0,
+            "alt": "Hidden bare image",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": true
+          },
+          "styled": {
+            "x": 588,
+            "y": 1056.1666259765625,
+            "width": 244,
+            "height": 122,
+            "right": 832,
+            "bottom": 1178.1666259765625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Hidden styled control",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": true
+          }
+        }
+      },
+      {
+        "id": "CM-04",
+        "description": "Native ref/props forwarded",
+        "status": "PASS",
+        "actual": {
+          "outer": "<img id=\"natural\" data-caller=\"preserved\" title=\"Native image title\" decoding=\"async\" alt=\"Three color panels and a round center marker\" class=\"c12jtcmf caller-marker\" data-md3-card-media=\"\" src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=\">",
+          "ref": {
+            "natural": {
+              "tag": "IMG",
+              "id": "natural",
+              "constructor": "HTMLImageElement"
+            },
+            "reserved": {
+              "tag": "IMG",
+              "id": "reserved",
+              "constructor": "HTMLImageElement"
+            }
+          }
+        }
+      },
+      {
+        "id": "CM-06",
+        "description": "Informative/decorative accessible names",
+        "status": "PASS",
+        "actual": {
+          "informative": 1,
+          "decorativeRole": null,
+          "action": "- button \"Open destination\"",
+          "hidden": "- paragraph: CardMedia hidden=true\n- img \"Hidden library image\"\n- paragraph: Following content\n- paragraph: Bare img hidden=true\n- paragraph: Following content\n- paragraph: Bare img with matching display CSS\n- img \"Hidden styled control\"\n- paragraph: Author display control"
+        }
+      },
+      {
+        "id": "CM-05",
+        "description": "Passive image skipped and caller tabIndex honored",
+        "status": "PASS",
+        "actual": [
+          "after-passive",
+          "opt-in",
+          "after-opt-in"
+        ]
+      },
+      {
+        "id": "CM-05",
+        "description": "Supplied click and primary-area event counts",
+        "status": "PASS",
+        "actual": [
+          {
+            "type": "click",
+            "id": "opt-in",
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "time": 514
+          },
+          {
+            "type": "click",
+            "id": "opt-in",
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "time": 538
+          },
+          {
+            "type": "action",
+            "id": "decorative-action",
+            "time": 565
+          }
+        ]
+      },
+      {
+        "id": "CM-08",
+        "description": "Hidden false restores image",
+        "status": "PASS",
+        "actual": {
+          "hidden-library": {
+            "x": 28,
+            "y": 1056.1666259765625,
+            "width": 244,
+            "height": 122,
+            "right": 272,
+            "bottom": 1178.1666259765625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Hidden library image",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          },
+          "hidden-native": {
+            "x": 308,
+            "y": 1056.1666259765625,
+            "width": 240,
+            "height": 120,
+            "right": 548,
+            "bottom": 1176.1666259765625,
+            "rendered": 1,
+            "display": "inline",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto 240 / 120",
+            "animations": 0,
+            "alt": "Hidden bare image",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          }
+        }
+      },
+      {
+        "id": "CM-03",
+        "description": "Reserved layout remains stable and source succeeds",
+        "status": "PASS",
+        "actual": {
+          "beforeLoad": {
+            "reserved": {
+              "x": 20,
+              "y": 656.1666870117188,
+              "width": 320,
+              "height": 200,
+              "right": 340,
+              "bottom": 856.1666870117188,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "complete": false,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "native-reserved": {
+              "x": 360,
+              "y": 656.1666870117188,
+              "width": 320,
+              "height": 200,
+              "right": 680,
+              "bottom": 856.1666870117188,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "complete": false,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "reserved-content": {
+              "x": 20,
+              "y": 856.1666870117188,
+              "width": 320,
+              "height": 56,
+              "right": 340,
+              "bottom": 912.1666870117188,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "tag": "DIV",
+              "hidden": false
+            }
+          },
+          "afterLoad": {
+            "reserved": {
+              "x": 20,
+              "y": 656.1666870117188,
+              "width": 320,
+              "height": 200,
+              "right": 340,
+              "bottom": 856.1666870117188,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913401127",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "native-reserved": {
+              "x": 360,
+              "y": 656.1666870117188,
+              "width": 320,
+              "height": 200,
+              "right": 680,
+              "bottom": 856.1666870117188,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913401127",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "reserved-content": {
+              "x": 20,
+              "y": 856.1666870117188,
+              "width": 320,
+              "height": 56,
+              "right": 340,
+              "bottom": 912.1666870117188,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "tag": "DIV",
+              "hidden": false
+            }
+          },
+          "events": [
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "time": 296
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "time": 296
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913401127",
+              "time": 1154
+            },
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913401127",
+              "time": 1154
+            }
+          ]
+        }
+      },
+      {
+        "id": "CM-03",
+        "description": "Native errors exposed and equivalent peer callback",
+        "status": "PASS",
+        "actual": {
+          "rects": {
+            "reserved": {
+              "x": 20,
+              "y": 656.1666870117188,
+              "width": 320,
+              "height": 200,
+              "right": 340,
+              "bottom": 856.1666870117188,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913401861",
+              "complete": true,
+              "naturalWidth": 0,
+              "naturalHeight": 0,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "native-reserved": {
+              "x": 360,
+              "y": 656.1666870117188,
+              "width": 320,
+              "height": 200,
+              "right": 680,
+              "bottom": 856.1666870117188,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913401861",
+              "complete": true,
+              "naturalWidth": 0,
+              "naturalHeight": 0,
+              "tag": "IMG",
+              "hidden": false
+            }
+          },
+          "names": "- text: CardMedia width400 height200\n- img \"بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.\"\n- text: Reserved source state. Bare img, equivalent presentation\n- img \"بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.\"\n- paragraph: Native reserved state.\n- text: srcSet / sizes\n- img \"Responsive candidate\"",
+          "events": [
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "time": 296
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "time": 296
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913401127",
+              "time": 1154
+            },
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913401127",
+              "time": 1154
+            },
+            {
+              "type": "error",
+              "id": "reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913401861",
+              "time": 1887
+            },
+            {
+              "type": "error",
+              "id": "native-reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913401861",
+              "time": 1887
+            }
+          ]
+        }
+      },
+      {
+        "id": "CM-03",
+        "description": "Source recovery and responsive candidate",
+        "status": "PASS",
+        "actual": {
+          "rects": {
+            "reserved": {
+              "x": 20,
+              "y": 656.1666870117188,
+              "width": 320,
+              "height": 200,
+              "right": 340,
+              "bottom": 856.1666870117188,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913402638",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "native-reserved": {
+              "x": 360,
+              "y": 656.1666870117188,
+              "width": 320,
+              "height": 200,
+              "right": 680,
+              "bottom": 856.1666870117188,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913402638",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "srcset": {
+              "x": 700,
+              "y": 656.1666870117188,
+              "width": 160,
+              "height": 320,
+              "right": 860,
+              "bottom": 976.1666870117188,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "alt": "Responsive candidate",
+              "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgMjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiMyMzU3YjMiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIyMDAiIHI9IjcwIiBmaWxsPSIjZmZlNjgxIi8+PHRleHQgeD0iMTAwIiB5PSIyMDUiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UE9SVFJBSVQ8L3RleHQ+PC9zdmc+Cg==",
+              "complete": true,
+              "naturalWidth": 160,
+              "naturalHeight": 320,
+              "tag": "IMG",
+              "hidden": false
+            }
+          },
+          "events": [
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "time": 296
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "time": 296
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913401127",
+              "time": 1154
+            },
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913401127",
+              "time": 1154
+            },
+            {
+              "type": "error",
+              "id": "reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913401861",
+              "time": 1887
+            },
+            {
+              "type": "error",
+              "id": "native-reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913401861",
+              "time": 1887
+            },
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913402638",
+              "time": 2666
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913402638",
+              "time": 2666
+            }
+          ]
+        }
+      },
+      {
+        "id": "CM-07",
+        "description": "Paired coupled resize no-preference",
+        "status": "PASS",
+        "actual": {
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "CM-07-left",
+                "samples": 116
+              },
+              {
+                "rule": "CM-07-right",
+                "samples": 116
+              },
+              {
+                "rule": "CM-07-contained",
+                "samples": 116
+              },
+              {
+                "rule": "CM-07-content-gap",
+                "samples": 116
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 11,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "assertion": "PASS",
+          "widths": [
+            260,
+            258.1000061035156,
+            255.46665954589844,
+            253.3333282470703,
+            251.10000610351562,
+            249,
+            246.61666870117188,
+            244.43333435058594,
+            242.1999969482422,
+            239.98333740234375,
+            237.76666259765625,
+            235.5500030517578,
+            233.31666564941406,
+            231.10000610351562,
+            228.88333129882812,
+            226.64999389648438,
+            224.43333435058594,
+            222.21665954589844,
+            219.98333740234375,
+            217.76666259765625,
+            215.6999969482422,
+            213.46665954589844,
+            211.39999389648438,
+            208.8000030517578,
+            206.98333740234375,
+            204.36666870117188,
+            202.46665954589844,
+            199.9166717529297,
+            197.78334045410156,
+            195.53334045410156,
+            193.31666564941406,
+            191.10000610351562,
+            189.21665954589844,
+            186.60000610351562,
+            184.4499969482422,
+            182.21665954589844,
+            180
+          ]
+        }
+      },
+      {
+        "id": "CM-07",
+        "description": "Paired coupled resize reduce",
+        "status": "PASS",
+        "actual": {
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "CM-07-left",
+                "samples": 79
+              },
+              {
+                "rule": "CM-07-right",
+                "samples": 79
+              },
+              {
+                "rule": "CM-07-contained",
+                "samples": 79
+              },
+              {
+                "rule": "CM-07-content-gap",
+                "samples": 79
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 11,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "assertion": "PASS",
+          "widths": [
+            180,
+            260
+          ]
+        }
+      },
+      {
+        "id": "CM-07",
+        "description": "Compact viewport media containment",
+        "status": "PASS",
+        "actual": {
+          "viewport": {
+            "innerWidth": 390,
+            "clientWidth": 390,
+            "scrollWidth": 390,
+            "version": "card-media-v1"
+          },
+          "rects": {
+            "natural-card": {
+              "x": 50,
+              "y": -1966.8333740234375,
+              "width": 320,
+              "height": 216,
+              "right": 370,
+              "bottom": -1750.8333740234375,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "tag": "DIV",
+              "hidden": false
+            },
+            "natural": {
+              "x": 50,
+              "y": -1966.8333740234375,
+              "width": 320,
+              "height": 160,
+              "right": 370,
+              "bottom": -1806.8333740234375,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "alt": "Three color panels and a round center marker",
+              "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "natural-content": {
+              "x": 50,
+              "y": -1806.8333740234375,
+              "width": 320,
+              "height": 56,
+              "right": 370,
+              "bottom": -1750.8333740234375,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "tag": "DIV",
+              "hidden": false
+            },
+            "clip-card": {
+              "x": 190,
+              "y": 1070.1666259765625,
+              "width": 180,
+              "height": 170,
+              "right": 370,
+              "bottom": 1240.1666259765625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "tag": "DIV",
+              "hidden": false
+            },
+            "clip-media": {
+              "x": 190,
+              "y": 1070.1666259765625,
+              "width": 180,
+              "height": 90,
+              "right": 370,
+              "bottom": 1160.1666259765625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "alt": "Clipped-ancestor image",
+              "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "dark-media": {
+              "x": 210,
+              "y": 1520.1666259765625,
+              "width": 160,
+              "height": 80,
+              "right": 370,
+              "bottom": 1600.1666259765625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند الغروب",
+              "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            }
+          }
+        }
+      },
+      {
+        "id": "CM-06",
+        "description": "Automated accessibility (fixture main)",
+        "status": "FAIL",
+        "actual": [
+          {
+            "id": "scrollable-region-focusable",
+            "impact": "serious",
+            "nodes": [
+              [
+                ".scroll-parent"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CM-07",
+        "description": "Media in dialog content width",
+        "status": "PASS",
+        "actual": {
+          "dialog-card": {
+            "x": 102,
+            "y": 242,
+            "width": 240,
+            "height": 176,
+            "right": 342,
+            "bottom": 418,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "tag": "DIV",
+            "hidden": false
+          },
+          "dialog-media": {
+            "x": 102,
+            "y": 242,
+            "width": 240,
+            "height": 120,
+            "right": 342,
+            "bottom": 362,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Image inside dialog",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          }
+        }
+      },
+      {
+        "id": "CM-07",
+        "description": "Media in nested popover content width",
+        "status": "PASS",
+        "actual": {
+          "popover-card": {
+            "x": 162,
+            "y": 24,
+            "width": 160,
+            "height": 400,
+            "right": 322,
+            "bottom": 424,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "tag": "DIV",
+            "hidden": false
+          },
+          "popover-media": {
+            "x": 162,
+            "y": 24,
+            "width": 160,
+            "height": 320,
+            "right": 322,
+            "bottom": 344,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Image inside nested popover",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgMjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiMyMzU3YjMiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIyMDAiIHI9IjcwIiBmaWxsPSIjZmZlNjgxIi8+PHRleHQgeD0iMTAwIiB5PSIyMDUiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UE9SVFJBSVQ8L3RleHQ+PC9zdmc+Cg==",
+            "complete": true,
+            "naturalWidth": 200,
+            "naturalHeight": 400,
+            "tag": "IMG",
+            "hidden": false
+          }
+        }
+      }
+    ],
+    "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/card-media/raw/firefox-video/page@c03d140eccbfd6b41dbae165714e3d97.webm"
+  },
+  {
+    "browser": "webkit",
+    "version": "27.2",
+    "checks": [
+      {
+        "id": "CM-01",
+        "description": "Built Storybook has three loaded media",
+        "status": "PASS",
+        "actual": [
+          {
+            "tag": "IMG",
+            "alt": "Mountain lake",
+            "width": 368,
+            "loaded": true
+          },
+          {
+            "tag": "IMG",
+            "alt": "Mountain lake",
+            "width": 368,
+            "loaded": true
+          },
+          {
+            "tag": "IMG",
+            "alt": "Mountain lake",
+            "width": 366,
+            "loaded": true
+          }
+        ]
+      },
+      {
+        "id": "CM-01",
+        "description": "Natural width and ratio / content flush",
+        "status": "PASS",
+        "actual": {
+          "x": 20,
+          "y": 188.15625,
+          "width": 320,
+          "height": 160,
+          "right": 340,
+          "bottom": 348.15625,
+          "rendered": 1,
+          "display": "block",
+          "objectFit": "cover",
+          "objectPosition": "50% 50%",
+          "aspectRatio": "auto",
+          "animations": 0,
+          "alt": "Three color panels and a round center marker",
+          "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+          "complete": true,
+          "naturalWidth": 400,
+          "naturalHeight": 200,
+          "tag": "IMG",
+          "hidden": false
+        }
+      },
+      {
+        "id": "CM-01",
+        "description": "Portrait natural proportion",
+        "status": "PASS",
+        "actual": {
+          "x": 360,
+          "y": 188.15625,
+          "width": 160,
+          "height": 320,
+          "right": 520,
+          "bottom": 508.15625,
+          "rendered": 1,
+          "display": "block",
+          "objectFit": "cover",
+          "objectPosition": "50% 50%",
+          "aspectRatio": "auto",
+          "animations": 0,
+          "alt": "Portrait with a round marker",
+          "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgMjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiMyMzU3YjMiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIyMDAiIHI9IjcwIiBmaWxsPSIjZmZlNjgxIi8+PHRleHQgeD0iMTAwIiB5PSIyMDUiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UE9SVFJBSVQ8L3RleHQ+PC9zdmc+Cg==",
+          "complete": true,
+          "naturalWidth": 200,
+          "naturalHeight": 400,
+          "tag": "IMG",
+          "hidden": false
+        }
+      },
+      {
+        "id": "CM-02",
+        "description": "Square and explicit cover sizes",
+        "status": "PASS",
+        "actual": {
+          "square": {
+            "x": 540,
+            "y": 188.15625,
+            "width": 160,
+            "height": 160,
+            "right": 700,
+            "bottom": 348.15625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "1 / 1",
+            "animations": 0,
+            "alt": "Center crop",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          },
+          "left": {
+            "x": 720,
+            "y": 188.15625,
+            "width": 160,
+            "height": 120,
+            "right": 880,
+            "bottom": 308.15625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "0% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Left crop",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          },
+          "center": {
+            "x": 900,
+            "y": 188.15625,
+            "width": 160,
+            "height": 120,
+            "right": 1060,
+            "bottom": 308.15625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Center crop",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          }
+        }
+      },
+      {
+        "id": "CM-03",
+        "description": "Predeclared explicit-dimension proportional reserve",
+        "status": "FAIL",
+        "actual": {
+          "library": {
+            "x": 20,
+            "y": 651.15625,
+            "width": 320,
+            "height": 200,
+            "right": 340,
+            "bottom": 851.15625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto 400 / 200",
+            "animations": 0,
+            "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          },
+          "nativeEquivalent": {
+            "x": 360,
+            "y": 651.15625,
+            "width": 320,
+            "height": 200,
+            "right": 680,
+            "bottom": 851.15625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto 400 / 200",
+            "animations": 0,
+            "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          }
+        }
+      },
+      {
+        "id": "CM-08",
+        "description": "Ordinary hidden suppresses rendered image",
+        "status": "FAIL",
+        "actual": {
+          "library": {
+            "x": 28,
+            "y": 1050.15625,
+            "width": 244,
+            "height": 122,
+            "right": 272,
+            "bottom": 1172.15625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Hidden library image",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": true
+          },
+          "bare": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "rendered": 0,
+            "display": "none",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto 240 / 120",
+            "animations": 0,
+            "alt": "Hidden bare image",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": true
+          },
+          "styled": {
+            "x": 588,
+            "y": 1050.15625,
+            "width": 244,
+            "height": 122,
+            "right": 832,
+            "bottom": 1172.15625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Hidden styled control",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": true
+          }
+        }
+      },
+      {
+        "id": "CM-04",
+        "description": "Native ref/props forwarded",
+        "status": "PASS",
+        "actual": {
+          "outer": "<img id=\"natural\" data-caller=\"preserved\" title=\"Native image title\" decoding=\"async\" alt=\"Three color panels and a round center marker\" class=\"c12jtcmf caller-marker\" data-md3-card-media=\"\" src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=\">",
+          "ref": {
+            "natural": {
+              "tag": "IMG",
+              "id": "natural",
+              "constructor": "HTMLImageElement"
+            },
+            "reserved": {
+              "tag": "IMG",
+              "id": "reserved",
+              "constructor": "HTMLImageElement"
+            }
+          }
+        }
+      },
+      {
+        "id": "CM-06",
+        "description": "Informative/decorative accessible names",
+        "status": "PASS",
+        "actual": {
+          "informative": 1,
+          "decorativeRole": null,
+          "action": "- button \"Open destination\"",
+          "hidden": "- paragraph: CardMedia hidden=true\n- img \"Hidden library image\"\n- paragraph: Following content\n- paragraph: Bare img hidden=true\n- paragraph: Following content\n- paragraph: Bare img with matching display CSS\n- img \"Hidden styled control\"\n- paragraph: Author display control"
+        }
+      },
+      {
+        "id": "CM-05",
+        "description": "Passive image skipped and caller tabIndex honored",
+        "status": "PASS",
+        "actual": [
+          "after-passive",
+          "opt-in",
+          "after-opt-in"
+        ]
+      },
+      {
+        "id": "CM-05",
+        "description": "Supplied click and primary-area event counts",
+        "status": "PASS",
+        "actual": [
+          {
+            "type": "click",
+            "id": "opt-in",
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "time": 544
+          },
+          {
+            "type": "click",
+            "id": "opt-in",
+            "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "time": 572
+          },
+          {
+            "type": "action",
+            "id": "decorative-action",
+            "time": 601
+          }
+        ]
+      },
+      {
+        "id": "CM-08",
+        "description": "Hidden false restores image",
+        "status": "PASS",
+        "actual": {
+          "hidden-library": {
+            "x": 28,
+            "y": 1050.15625,
+            "width": 244,
+            "height": 122,
+            "right": 272,
+            "bottom": 1172.15625,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Hidden library image",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          },
+          "hidden-native": {
+            "x": 308,
+            "y": 1050.15625,
+            "width": 240,
+            "height": 120,
+            "right": 548,
+            "bottom": 1170.15625,
+            "rendered": 1,
+            "display": "inline",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto 240 / 120",
+            "animations": 0,
+            "alt": "Hidden bare image",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          }
+        }
+      },
+      {
+        "id": "CM-03",
+        "description": "Reserved layout remains stable and source succeeds",
+        "status": "PASS",
+        "actual": {
+          "beforeLoad": {
+            "reserved": {
+              "x": 20,
+              "y": 651.15625,
+              "width": 320,
+              "height": 200,
+              "right": 340,
+              "bottom": 851.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913408085",
+              "complete": false,
+              "naturalWidth": 0,
+              "naturalHeight": 0,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "native-reserved": {
+              "x": 360,
+              "y": 651.15625,
+              "width": 320,
+              "height": 200,
+              "right": 680,
+              "bottom": 851.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913408085",
+              "complete": false,
+              "naturalWidth": 0,
+              "naturalHeight": 0,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "reserved-content": {
+              "x": 20,
+              "y": 851.15625,
+              "width": 320,
+              "height": 56,
+              "right": 340,
+              "bottom": 907.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "tag": "DIV",
+              "hidden": false
+            }
+          },
+          "afterLoad": {
+            "reserved": {
+              "x": 20,
+              "y": 651.15625,
+              "width": 320,
+              "height": 200,
+              "right": 340,
+              "bottom": 851.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913408085",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "native-reserved": {
+              "x": 360,
+              "y": 651.15625,
+              "width": 320,
+              "height": 200,
+              "right": 680,
+              "bottom": 851.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913408085",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "reserved-content": {
+              "x": 20,
+              "y": 851.15625,
+              "width": 320,
+              "height": 56,
+              "right": 340,
+              "bottom": 907.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "tag": "DIV",
+              "hidden": false
+            }
+          },
+          "events": [
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "time": 314
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "time": 314
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913408085",
+              "time": 1210
+            },
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913408085",
+              "time": 1210
+            }
+          ]
+        }
+      },
+      {
+        "id": "CM-03",
+        "description": "Native errors exposed and equivalent peer callback",
+        "status": "PASS",
+        "actual": {
+          "rects": {
+            "reserved": {
+              "x": 20,
+              "y": 651.15625,
+              "width": 320,
+              "height": 200,
+              "right": 340,
+              "bottom": 851.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913408815",
+              "complete": true,
+              "naturalWidth": 0,
+              "naturalHeight": 0,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "native-reserved": {
+              "x": 360,
+              "y": 651.15625,
+              "width": 320,
+              "height": 200,
+              "right": 680,
+              "bottom": 851.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913408815",
+              "complete": true,
+              "naturalWidth": 0,
+              "naturalHeight": 0,
+              "tag": "IMG",
+              "hidden": false
+            }
+          },
+          "names": "- text: CardMedia width400 height200\n- img \"بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.\"\n- text: Reserved source state. Bare img, equivalent presentation\n- img \"بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.\"\n- paragraph: Native reserved state.\n- text: srcSet / sizes\n- img \"Responsive candidate\"",
+          "events": [
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "time": 314
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "time": 314
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913408085",
+              "time": 1210
+            },
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913408085",
+              "time": 1210
+            },
+            {
+              "type": "error",
+              "id": "native-reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913408815",
+              "time": 1947
+            },
+            {
+              "type": "error",
+              "id": "reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913408815",
+              "time": 1947
+            }
+          ]
+        }
+      },
+      {
+        "id": "CM-03",
+        "description": "Source recovery and responsive candidate",
+        "status": "PASS",
+        "actual": {
+          "rects": {
+            "reserved": {
+              "x": 20,
+              "y": 651.15625,
+              "width": 320,
+              "height": 200,
+              "right": 340,
+              "bottom": 851.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913409608",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "native-reserved": {
+              "x": 360,
+              "y": 651.15625,
+              "width": 320,
+              "height": 200,
+              "right": 680,
+              "bottom": 851.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto 400 / 200",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "currentSrc": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913409608",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "srcset": {
+              "x": 700,
+              "y": 651.15625,
+              "width": 160,
+              "height": 320,
+              "right": 860,
+              "bottom": 971.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "alt": "Responsive candidate",
+              "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgMjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiMyMzU3YjMiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIyMDAiIHI9IjcwIiBmaWxsPSIjZmZlNjgxIi8+PHRleHQgeD0iMTAwIiB5PSIyMDUiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UE9SVFJBSVQ8L3RleHQ+PC9zdmc+Cg==",
+              "complete": true,
+              "naturalWidth": 160,
+              "naturalHeight": 320,
+              "tag": "IMG",
+              "hidden": false
+            }
+          },
+          "events": [
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "time": 314
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "time": 314
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913408085",
+              "time": 1210
+            },
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=good&seq=1795913408085",
+              "time": 1210
+            },
+            {
+              "type": "error",
+              "id": "native-reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913408815",
+              "time": 1947
+            },
+            {
+              "type": "error",
+              "id": "reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913408815",
+              "time": 1947
+            },
+            {
+              "type": "load",
+              "id": "native-reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913409608",
+              "time": 2732
+            },
+            {
+              "type": "load",
+              "id": "reserved",
+              "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913409608",
+              "time": 2732
+            }
+          ]
+        }
+      },
+      {
+        "id": "CM-07",
+        "description": "Paired coupled resize no-preference",
+        "status": "PASS",
+        "actual": {
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "CM-07-left",
+                "samples": 64
+              },
+              {
+                "rule": "CM-07-right",
+                "samples": 64
+              },
+              {
+                "rule": "CM-07-contained",
+                "samples": 64
+              },
+              {
+                "rule": "CM-07-content-gap",
+                "samples": 64
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 26,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "assertion": "PASS",
+          "widths": [
+            260,
+            255.71875,
+            249.859375,
+            246.921875,
+            242.390625,
+            236.53125,
+            233.59375,
+            229.0625,
+            222.921875,
+            220.265625,
+            215.71875,
+            209.59375,
+            206.921875,
+            202.390625,
+            195.71875,
+            193.859375,
+            188.796875,
+            184.53125,
+            180.265625,
+            180
+          ]
+        }
+      },
+      {
+        "id": "CM-07",
+        "description": "Paired coupled resize reduce",
+        "status": "PASS",
+        "actual": {
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "CM-07-left",
+                "samples": 42
+              },
+              {
+                "rule": "CM-07-right",
+                "samples": 42
+              },
+              {
+                "rule": "CM-07-contained",
+                "samples": 42
+              },
+              {
+                "rule": "CM-07-content-gap",
+                "samples": 42
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 28,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "assertion": "PASS",
+          "widths": [
+            180,
+            260
+          ]
+        }
+      },
+      {
+        "id": "CM-07",
+        "description": "Compact viewport media containment",
+        "status": "PASS",
+        "actual": {
+          "viewport": {
+            "innerWidth": 390,
+            "clientWidth": 390,
+            "scrollWidth": 390,
+            "version": "card-media-v1"
+          },
+          "rects": {
+            "natural-card": {
+              "x": 50,
+              "y": -795.84375,
+              "width": 320,
+              "height": 216,
+              "right": 370,
+              "bottom": -579.84375,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "tag": "DIV",
+              "hidden": false
+            },
+            "natural": {
+              "x": 50,
+              "y": -795.84375,
+              "width": 320,
+              "height": 160,
+              "right": 370,
+              "bottom": -635.84375,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "alt": "Three color panels and a round center marker",
+              "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "natural-content": {
+              "x": 50,
+              "y": -635.84375,
+              "width": 320,
+              "height": 56,
+              "right": 370,
+              "bottom": -579.84375,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "tag": "DIV",
+              "hidden": false
+            },
+            "clip-card": {
+              "x": 190,
+              "y": 2212.15625,
+              "width": 180,
+              "height": 170,
+              "right": 370,
+              "bottom": 2382.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "fill",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "tag": "DIV",
+              "hidden": false
+            },
+            "clip-media": {
+              "x": 190,
+              "y": 2212.15625,
+              "width": 180,
+              "height": 90,
+              "right": 370,
+              "bottom": 2302.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "alt": "Clipped-ancestor image",
+              "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            },
+            "dark-media": {
+              "x": 210,
+              "y": 2662.15625,
+              "width": 160,
+              "height": 80,
+              "right": 370,
+              "bottom": 2742.15625,
+              "rendered": 1,
+              "display": "block",
+              "objectFit": "cover",
+              "objectPosition": "50% 50%",
+              "aspectRatio": "auto",
+              "animations": 0,
+              "alt": "بحيرة جبلية عند الغروب",
+              "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+              "complete": true,
+              "naturalWidth": 400,
+              "naturalHeight": 200,
+              "tag": "IMG",
+              "hidden": false
+            }
+          }
+        }
+      },
+      {
+        "id": "CM-06",
+        "description": "Automated accessibility (fixture main)",
+        "status": "FAIL",
+        "actual": [
+          {
+            "id": "scrollable-region-focusable",
+            "impact": "serious",
+            "nodes": [
+              [
+                ".scroll-parent"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "CM-07",
+        "description": "Media in dialog content width",
+        "status": "PASS",
+        "actual": {
+          "dialog-card": {
+            "x": 83.71875,
+            "y": 265.5,
+            "width": 240,
+            "height": 176,
+            "right": 323.71875,
+            "bottom": 441.5,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "tag": "DIV",
+            "hidden": false
+          },
+          "dialog-media": {
+            "x": 83.71875,
+            "y": 265.5,
+            "width": 240,
+            "height": 120,
+            "right": 323.71875,
+            "bottom": 385.5,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Image inside dialog",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+            "complete": true,
+            "naturalWidth": 400,
+            "naturalHeight": 200,
+            "tag": "IMG",
+            "hidden": false
+          }
+        }
+      },
+      {
+        "id": "CM-07",
+        "description": "Media in nested popover content width",
+        "status": "PASS",
+        "actual": {
+          "popover-card": {
+            "x": 152,
+            "y": 24,
+            "width": 160,
+            "height": 400,
+            "right": 312,
+            "bottom": 424,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "fill",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "tag": "DIV",
+            "hidden": false
+          },
+          "popover-media": {
+            "x": 152,
+            "y": 24,
+            "width": 160,
+            "height": 320,
+            "right": 312,
+            "bottom": 344,
+            "rendered": 1,
+            "display": "block",
+            "objectFit": "cover",
+            "objectPosition": "50% 50%",
+            "aspectRatio": "auto",
+            "animations": 0,
+            "alt": "Image inside nested popover",
+            "currentSrc": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgMjAwIDQwMCI+PHJlY3Qgd2lkdGg9IjIwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiMyMzU3YjMiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIyMDAiIHI9IjcwIiBmaWxsPSIjZmZlNjgxIi8+PHRleHQgeD0iMTAwIiB5PSIyMDUiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UE9SVFJBSVQ8L3RleHQ+PC9zdmc+Cg==",
+            "complete": true,
+            "naturalWidth": 200,
+            "naturalHeight": 400,
+            "tag": "IMG",
+            "hidden": false
+          }
+        }
+      }
+    ],
+    "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/card-media/raw/webkit-video/page@5ebdd7f66c288a2903c0bce542f9d794.webm"
+  }
+]

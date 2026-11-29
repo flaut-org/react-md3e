@@ -1,0 +1,215 @@
+{
+  "typeDiagnostics": [
+    {
+      "code": 2882,
+      "message": "Cannot find module or type declarations for side-effect import of '@fontsource/roboto/400.css'."
+    },
+    {
+      "code": 2882,
+      "message": "Cannot find module or type declarations for side-effect import of '@fontsource/roboto/500.css'."
+    }
+  ],
+  "outcomes": [
+    {
+      "engine": "chromium",
+      "outcomes": [
+        {
+          "id": "visible",
+          "invariantId": "SB-NC4",
+          "status": "CONTROL",
+          "reason": "Native visible/disabled control; custom root API rejected separately"
+        },
+        {
+          "id": "root-hidden",
+          "invariantId": "SB-NC1",
+          "status": "PASS",
+          "reason": "Accepted native hidden suppresses rendering"
+        },
+        {
+          "id": "primary-hidden",
+          "invariantId": "SB-NC2",
+          "status": "FAIL",
+          "reason": "Accepted native hidden remains rendered under default component styles"
+        },
+        {
+          "id": "trailing-hidden",
+          "invariantId": "SB-NC3",
+          "status": "FAIL",
+          "reason": "Accepted native hidden remains rendered under default component styles"
+        },
+        {
+          "id": "disabled",
+          "invariantId": "SB-NC4",
+          "status": "CONTROL",
+          "reason": "Native visible/disabled control; custom root API rejected separately"
+        }
+      ],
+      "events": [
+        {
+          "type": "primary",
+          "id": "visible",
+          "time": 473
+        },
+        {
+          "type": "primary",
+          "id": "visible",
+          "time": 782.3999999761581
+        },
+        {
+          "type": "primary",
+          "id": "primary-hidden",
+          "time": 1090.1000000238419
+        },
+        {
+          "type": "primary",
+          "id": "primary-hidden",
+          "time": 1397.8999999761581
+        },
+        {
+          "type": "primary",
+          "id": "trailing-hidden",
+          "time": 1704.699999988079
+        },
+        {
+          "type": "primary",
+          "id": "trailing-hidden",
+          "time": 2012.800000011921
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "outcomes": [
+        {
+          "id": "visible",
+          "invariantId": "SB-NC4",
+          "status": "CONTROL",
+          "reason": "Native visible/disabled control; custom root API rejected separately"
+        },
+        {
+          "id": "root-hidden",
+          "invariantId": "SB-NC1",
+          "status": "PASS",
+          "reason": "Accepted native hidden suppresses rendering"
+        },
+        {
+          "id": "primary-hidden",
+          "invariantId": "SB-NC2",
+          "status": "FAIL",
+          "reason": "Accepted native hidden remains rendered under default component styles"
+        },
+        {
+          "id": "trailing-hidden",
+          "invariantId": "SB-NC3",
+          "status": "FAIL",
+          "reason": "Accepted native hidden remains rendered under default component styles"
+        },
+        {
+          "id": "disabled",
+          "invariantId": "SB-NC4",
+          "status": "CONTROL",
+          "reason": "Native visible/disabled control; custom root API rejected separately"
+        }
+      ],
+      "events": [
+        {
+          "type": "primary",
+          "id": "visible",
+          "time": 719
+        },
+        {
+          "type": "primary",
+          "id": "visible",
+          "time": 1028
+        },
+        {
+          "type": "primary",
+          "id": "primary-hidden",
+          "time": 1337
+        },
+        {
+          "type": "primary",
+          "id": "primary-hidden",
+          "time": 1643
+        },
+        {
+          "type": "primary",
+          "id": "trailing-hidden",
+          "time": 1950
+        },
+        {
+          "type": "primary",
+          "id": "trailing-hidden",
+          "time": 2259
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "outcomes": [
+        {
+          "id": "visible",
+          "invariantId": "SB-NC4",
+          "status": "CONTROL",
+          "reason": "Native visible/disabled control; custom root API rejected separately"
+        },
+        {
+          "id": "root-hidden",
+          "invariantId": "SB-NC1",
+          "status": "PASS",
+          "reason": "Accepted native hidden suppresses rendering"
+        },
+        {
+          "id": "primary-hidden",
+          "invariantId": "SB-NC2",
+          "status": "FAIL",
+          "reason": "Accepted native hidden remains rendered under default component styles"
+        },
+        {
+          "id": "trailing-hidden",
+          "invariantId": "SB-NC3",
+          "status": "FAIL",
+          "reason": "Accepted native hidden remains rendered under default component styles"
+        },
+        {
+          "id": "disabled",
+          "invariantId": "SB-NC4",
+          "status": "CONTROL",
+          "reason": "Native visible/disabled control; custom root API rejected separately"
+        }
+      ],
+      "events": [
+        {
+          "type": "primary",
+          "id": "visible",
+          "time": 654
+        },
+        {
+          "type": "primary",
+          "id": "visible",
+          "time": 963
+        },
+        {
+          "type": "primary",
+          "id": "primary-hidden",
+          "time": 1284
+        },
+        {
+          "type": "primary",
+          "id": "primary-hidden",
+          "time": 1598
+        },
+        {
+          "type": "primary",
+          "id": "trailing-hidden",
+          "time": 1916
+        },
+        {
+          "type": "primary",
+          "id": "trailing-hidden",
+          "time": 2225
+        }
+      ]
+    }
+  ]
+}

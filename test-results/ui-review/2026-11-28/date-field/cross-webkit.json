@@ -1,0 +1,93 @@
+{
+  "gate": {
+    "marker": "date-field-harness-v1",
+    "innerWidth": 1000,
+    "clientWidth": 1000,
+    "mode": "date-field-harness-v1",
+    "temporal": "object",
+    "font": "16px"
+  },
+  "reset": {
+    "inputs": {
+      "reset": {
+        "value": "02/29/2024",
+        "defaultValue": "02/29/2024",
+        "disabled": false,
+        "matchesDisabled": false,
+        "readOnly": false,
+        "valid": true,
+        "message": "",
+        "invalid": null,
+        "selection": [
+          10,
+          10
+        ],
+        "form": "dates"
+      },
+      "bare": {
+        "value": "03/10/2024",
+        "defaultValue": "02/29/2024",
+        "disabled": false,
+        "matchesDisabled": false,
+        "readOnly": false,
+        "valid": true,
+        "message": "",
+        "invalid": null,
+        "selection": [
+          10,
+          10
+        ],
+        "form": "dates"
+      }
+    },
+    "forms": {
+      "dates": {
+        "entry": "",
+        "reset": "2024-02-29",
+        "filled": "2024-02-29",
+        "bounded": "",
+        "restricted": "",
+        "required": "",
+        "readonly": "2024-02-29",
+        "reject": "2024-02-29",
+        "echo": "2024-02-29",
+        "uk": "2024-02-29",
+        "iso": "",
+        "arabic": "2024-02-29",
+        "past": "",
+        "future": "",
+        "bare": "03/10/2024"
+      },
+      "associated": {
+        "externalNative": "2024-02-29",
+        "external": "2024-02-29"
+      },
+      "fieldset-form": {
+        "legend": "2024-02-29",
+        "legendNative": "02/29/2024"
+      }
+    },
+    "events": [
+      {
+        "type": "resetCapture",
+        "defaultPrevented": true,
+        "trusted": true
+      },
+      {
+        "type": "nativeReset",
+        "defaultPrevented": true,
+        "trusted": true
+      },
+      {
+        "type": "resetFinal",
+        "defaultPrevented": true
+      },
+      {
+        "type": "reactReset",
+        "defaultPrevented": true,
+        "trusted": true
+      }
+    ],
+    "focus": ""
+  }
+}

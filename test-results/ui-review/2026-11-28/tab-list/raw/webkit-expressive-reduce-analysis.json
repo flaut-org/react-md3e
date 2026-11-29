@@ -1,0 +1,135 @@
+{
+  "engine": "webkit",
+  "scheme": "expressive",
+  "reducedMotion": "reduce",
+  "analysis": {
+    "violations": [],
+    "coverage": [
+      {
+        "rule": "TL-09-row-x",
+        "samples": 90
+      },
+      {
+        "rule": "TL-09-row-y",
+        "samples": 90
+      },
+      {
+        "rule": "TL-09-row-width",
+        "samples": 90
+      },
+      {
+        "rule": "TL-09-row-height",
+        "samples": 90
+      },
+      {
+        "rule": "TL-09-indicator-containment",
+        "samples": 90
+      },
+      {
+        "rule": "TL-09-bottom",
+        "samples": 90
+      },
+      {
+        "rule": "TL-09-positive-width",
+        "samples": 90
+      },
+      {
+        "rule": "TL-09-no-panel-overlap",
+        "samples": 88
+      }
+    ],
+    "insufficient": [],
+    "maxFrameGapMs": 23,
+    "truncated": false,
+    "samplingAdequate": true
+  },
+  "spatialAssertion": "PASS",
+  "intermediatePoseCount": 0,
+  "poses": [],
+  "final": {
+    "id": "main-list",
+    "rect": {
+      "x": 16,
+      "y": 107,
+      "width": 720,
+      "height": 48,
+      "right": 736,
+      "bottom": 155
+    },
+    "hidden": false,
+    "display": "flex",
+    "direction": "ltr",
+    "scrollLeft": 0,
+    "scrollWidth": 720,
+    "clientWidth": 720,
+    "paddingInlineStart": "0px",
+    "role": "tablist",
+    "name": "main destinations",
+    "ref": true,
+    "active": "main-tab-2",
+    "windowScroll": {
+      "x": 0,
+      "y": 0
+    },
+    "tabs": [
+      {
+        "id": "main-tab-0",
+        "name": "Flights",
+        "selected": "false",
+        "tabIndex": -1,
+        "disabled": "false",
+        "rect": {
+          "x": 16,
+          "y": 107,
+          "width": 240,
+          "height": 48,
+          "right": 256,
+          "bottom": 155
+        },
+        "color": "rgb(97, 93, 104)"
+      },
+      {
+        "id": "main-tab-1",
+        "name": "Hotels",
+        "selected": "false",
+        "tabIndex": -1,
+        "disabled": "false",
+        "rect": {
+          "x": 256,
+          "y": 107,
+          "width": 240,
+          "height": 48,
+          "right": 496,
+          "bottom": 155
+        },
+        "color": "rgb(97, 93, 104)"
+      },
+      {
+        "id": "main-tab-2",
+        "name": "Car hire",
+        "selected": "true",
+        "tabIndex": 0,
+        "disabled": "false",
+        "rect": {
+          "x": 496,
+          "y": 107,
+          "width": 240,
+          "height": 48,
+          "right": 736,
+          "bottom": 155
+        },
+        "color": "rgb(101, 87, 137)"
+      }
+    ],
+    "indicator": {
+      "x": 593,
+      "y": 152,
+      "width": 46,
+      "height": 3,
+      "right": 639,
+      "bottom": 155
+    }
+  },
+  "videoPath": "test-results/ui-review/2026-11-28/tab-list/videos/webkit-expressive-reduce.webm",
+  "nativeVideoStart": 2544
+}

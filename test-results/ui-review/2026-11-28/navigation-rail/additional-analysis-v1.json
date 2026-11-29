@@ -1,0 +1,125 @@
+{
+  "at": "2026-11-29T21:17:23.876Z",
+  "note": "Apply predeclared stableicon0.5px contract to existing actualrect records. Source logical icon start36, viewport800; no tolerance or exception amendment.",
+  "rows": [
+    {
+      "tag": "chromium-standard-expressive-ltr-no-preference",
+      "expectedIconX": 36,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "RAIL06-icon-stable",
+            "samples": 130
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 45.5,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "tag": "chromium-standard-standard-rtl-reduce",
+      "expectedIconX": 740,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "RAIL06-icon-stable",
+            "samples": 131
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 47.09999996423721,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "tag": "chromium-standard-standard-rtl-no-preference",
+      "expectedIconX": 740,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "RAIL06-icon-stable",
+            "samples": 131
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 48.30000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "tag": "firefox-standard-expressive-ltr-no-preference",
+      "expectedIconX": 36,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "RAIL06-icon-stable",
+            "samples": 264
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 13,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "tag": "firefox-standard-standard-rtl-reduce",
+      "expectedIconX": 740,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "RAIL06-icon-stable",
+            "samples": 262
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 12,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "tag": "webkit-standard-expressive-ltr-no-preference",
+      "expectedIconX": 36,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "RAIL06-icon-stable",
+            "samples": 140
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 32,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "tag": "webkit-standard-standard-rtl-reduce",
+      "expectedIconX": 740,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "RAIL06-icon-stable",
+            "samples": 139
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 23,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    }
+  ]
+}

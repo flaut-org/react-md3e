@@ -1,0 +1,2468 @@
+{
+  "startedAt": "2026-11-29T18:28:56.480Z",
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "checks": [
+    {
+      "browser": "chromium",
+      "name": "Storybook connected selection",
+      "actual": "true",
+      "expected": "true",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Initial controlled contract",
+      "actual": [
+        "true",
+        "false",
+        "false"
+      ],
+      "expected": [
+        "true",
+        "false",
+        "false"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Native div ref",
+      "actual": "DIV",
+      "expected": "DIV",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Single accepts one",
+      "actual": [
+        "b"
+      ],
+      "expected": [
+        "b"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Mandatory single retains selected",
+      "actual": [
+        "b"
+      ],
+      "expected": [
+        "b"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Mandatory single no-op callback count",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Optional single becomes empty",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Optional callback null",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Multiple independent toggles to empty",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Multiple payload arrays",
+      "actual": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b"
+        ],
+        []
+      ],
+      "expected": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b"
+        ],
+        []
+      ],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Controlled unchanged authority",
+      "actual": [
+        "a"
+      ],
+      "expected": [
+        "a"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Controlled accepted authority",
+      "actual": [
+        "b"
+      ],
+      "expected": [
+        "b"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Cancel false pointer and keyboard",
+      "actual": {
+        "selected": [
+          "a"
+        ],
+        "attempts": 2
+      },
+      "expected": {
+        "selected": [
+          "a"
+        ],
+        "attempts": 2
+      },
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Cancel prevent pointer and keyboard",
+      "actual": {
+        "selected": [
+          "a"
+        ],
+        "attempts": 2
+      },
+      "expected": {
+        "selected": [
+          "a"
+        ],
+        "attempts": 2
+      },
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Disabled group inhibits activation",
+      "actual": {
+        "disabled": [
+          true,
+          true,
+          true
+        ],
+        "changes": 0
+      },
+      "expected": {
+        "disabled": [
+          true,
+          true,
+          true
+        ],
+        "changes": 0
+      },
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Keyboard-first entry",
+      "actual": "subject-a",
+      "expected": "subject-a",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Arrows skip disabled",
+      "actual": "subject-c",
+      "expected": "subject-c",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Tab exits composite",
+      "actual": "after",
+      "expected": "after",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "ShiftTab reentry",
+      "actual": "subject-c",
+      "expected": "subject-c",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "ShiftTab exits composite",
+      "actual": "before",
+      "expected": "before",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Fresh selected-b entry first item",
+      "actual": "subject-a",
+      "expected": "subject-a",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Pointer-first Tab exit",
+      "actual": "after",
+      "expected": "after",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Pointer-first ShiftTab reentry",
+      "actual": "subject-b",
+      "expected": "subject-b",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "ltr visual arrows",
+      "actual": "subject-b",
+      "expected": "subject-b",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "ltr arrows no selection",
+      "actual": [
+        "a"
+      ],
+      "expected": [
+        "a"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "ltr EnterSpace selection once",
+      "actual": {
+        "selected": [
+          "b"
+        ],
+        "changes": 1
+      },
+      "expected": {
+        "selected": [
+          "b"
+        ],
+        "changes": 1
+      },
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "rtl visual arrows",
+      "actual": "subject-b",
+      "expected": "subject-b",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "rtl arrows no selection",
+      "actual": [
+        "a"
+      ],
+      "expected": [
+        "a"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "rtl EnterSpace selection once",
+      "actual": {
+        "selected": [
+          "b"
+        ],
+        "changes": 1
+      },
+      "expected": {
+        "selected": [
+          "b"
+        ],
+        "changes": 1
+      },
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Vertical keyboard direction",
+      "actual": "subject-b",
+      "expected": "subject-b",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "None mode arrow navigation",
+      "actual": "subject-a",
+      "expected": "subject-b",
+      "pass": false
+    },
+    {
+      "browser": "chromium",
+      "name": "None mode pointer-first Tab exit",
+      "actual": "subject-c",
+      "expected": "after",
+      "pass": false
+    },
+    {
+      "browser": "chromium",
+      "name": "None mode has ordinary button semantics",
+      "actual": [
+        null,
+        null,
+        null
+      ],
+      "expected": [
+        null,
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "connected-extraSmall public gap",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "connected-extraSmall official inner corners",
+      "actual": 8,
+      "expected": 4,
+      "pass": false
+    },
+    {
+      "browser": "chromium",
+      "name": "connected-small public gap",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "connected-small official inner corners",
+      "actual": 8,
+      "expected": 8,
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "connected-medium public gap",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "connected-medium official inner corners",
+      "actual": 8,
+      "expected": 8,
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "connected-large public gap",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "connected-large official inner corners",
+      "actual": 8,
+      "expected": 16,
+      "pass": false
+    },
+    {
+      "browser": "chromium",
+      "name": "connected-extraLarge public gap",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "connected-extraLarge official inner corners",
+      "actual": 8,
+      "expected": 20,
+      "pass": false
+    },
+    {
+      "browser": "chromium",
+      "name": "standard-extraSmall public gap",
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "standard-extraSmall official spacing",
+      "actual": 12,
+      "expected": 18,
+      "pass": false
+    },
+    {
+      "browser": "chromium",
+      "name": "standard-small public gap",
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "standard-small official spacing",
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "standard-medium public gap",
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "standard-medium official spacing",
+      "actual": 12,
+      "expected": 8,
+      "pass": false
+    },
+    {
+      "browser": "chromium",
+      "name": "standard-large public gap",
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "standard-large official spacing",
+      "actual": 12,
+      "expected": 8,
+      "pass": false
+    },
+    {
+      "browser": "chromium",
+      "name": "standard-extraLarge public gap",
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "standard-extraLarge official spacing",
+      "actual": 12,
+      "expected": 8,
+      "pass": false
+    },
+    {
+      "browser": "chromium",
+      "name": "Native hidden div semantics",
+      "actual": {
+        "group": {
+          "hidden": true,
+          "display": "inline-flex",
+          "rects": 1
+        },
+        "bare": {
+          "hidden": true,
+          "display": "none",
+          "rects": 0
+        }
+      },
+      "expected": "both unrendered",
+      "pass": false
+    },
+    {
+      "browser": "chromium",
+      "name": "Native inert semantics",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Native fieldset disable and first legend",
+      "actual": {
+        "changes": 0,
+        "legend": 1,
+        "bare": 1
+      },
+      "expected": {
+        "changes": 0,
+        "legend": 1,
+        "bare": 1
+      },
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Ordinary grouped button does not submit",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Explicit grouped native submit",
+      "actual": [
+        "submit",
+        "bare-submit"
+      ],
+      "expected": [
+        "submit",
+        "bare-submit"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Grouped native reset",
+      "actual": "initial",
+      "expected": "initial",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Cancelled grouped native reset",
+      "actual": "cancelled",
+      "expected": "cancelled",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Cancelled bare reset control",
+      "actual": "cancelled",
+      "expected": "cancelled",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Selection no native form field",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Nested overlay group selection",
+      "actual": "true",
+      "expected": "true",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Independent constrained group state",
+      "actual": "true",
+      "expected": "true",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Nested dismissal focus restore",
+      "actual": "open-popover",
+      "expected": "open-dialog",
+      "pass": false
+    },
+    {
+      "browser": "chromium",
+      "name": "Axe main group",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Enlarged theme actually doubles font",
+      "actual": "28px",
+      "expected": "28px",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Compact fullWidth fits parent",
+      "actual": {
+        "width": 272,
+        "parentWidth": 272,
+        "right": 296,
+        "parentRight": 296,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      "expected": "root width equals parent",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "name": "Forced-colors platform control",
+      "actual": {
+        "media": true,
+        "supported": true,
+        "group": "rgba(5, 0, 73, 0.8)",
+        "auto": "rgb(255, 255, 255)",
+        "none": "rgb(85, 26, 139)"
+      },
+      "expected": "native auto substituted and none preserved to establish platform support",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Initial controlled contract",
+      "actual": [
+        "true",
+        "false",
+        "false"
+      ],
+      "expected": [
+        "true",
+        "false",
+        "false"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Native div ref",
+      "actual": "DIV",
+      "expected": "DIV",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Single accepts one",
+      "actual": [
+        "b"
+      ],
+      "expected": [
+        "b"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Mandatory single retains selected",
+      "actual": [
+        "b"
+      ],
+      "expected": [
+        "b"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Mandatory single no-op callback count",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Optional single becomes empty",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Optional callback null",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Multiple independent toggles to empty",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Multiple payload arrays",
+      "actual": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b"
+        ],
+        []
+      ],
+      "expected": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b"
+        ],
+        []
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Controlled unchanged authority",
+      "actual": [
+        "a"
+      ],
+      "expected": [
+        "a"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Controlled accepted authority",
+      "actual": [
+        "b"
+      ],
+      "expected": [
+        "b"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Cancel false pointer and keyboard",
+      "actual": {
+        "selected": [
+          "a"
+        ],
+        "attempts": 2
+      },
+      "expected": {
+        "selected": [
+          "a"
+        ],
+        "attempts": 2
+      },
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Cancel prevent pointer and keyboard",
+      "actual": {
+        "selected": [
+          "a"
+        ],
+        "attempts": 2
+      },
+      "expected": {
+        "selected": [
+          "a"
+        ],
+        "attempts": 2
+      },
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Disabled group inhibits activation",
+      "actual": {
+        "disabled": [
+          true,
+          true,
+          true
+        ],
+        "changes": 0
+      },
+      "expected": {
+        "disabled": [
+          true,
+          true,
+          true
+        ],
+        "changes": 0
+      },
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Keyboard-first entry",
+      "actual": "subject-a",
+      "expected": "subject-a",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Arrows skip disabled",
+      "actual": "subject-c",
+      "expected": "subject-c",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Tab exits composite",
+      "actual": "after",
+      "expected": "after",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "ShiftTab reentry",
+      "actual": "subject-c",
+      "expected": "subject-c",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "ShiftTab exits composite",
+      "actual": "before",
+      "expected": "before",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Fresh selected-b entry first item",
+      "actual": "subject-a",
+      "expected": "subject-a",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Pointer-first Tab exit",
+      "actual": "after",
+      "expected": "after",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Pointer-first ShiftTab reentry",
+      "actual": "subject-b",
+      "expected": "subject-b",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "ltr visual arrows",
+      "actual": "subject-b",
+      "expected": "subject-b",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "ltr arrows no selection",
+      "actual": [
+        "a"
+      ],
+      "expected": [
+        "a"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "ltr EnterSpace selection once",
+      "actual": {
+        "selected": [
+          "b"
+        ],
+        "changes": 1
+      },
+      "expected": {
+        "selected": [
+          "b"
+        ],
+        "changes": 1
+      },
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "rtl visual arrows",
+      "actual": "subject-b",
+      "expected": "subject-b",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "rtl arrows no selection",
+      "actual": [
+        "a"
+      ],
+      "expected": [
+        "a"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "rtl EnterSpace selection once",
+      "actual": {
+        "selected": [
+          "b"
+        ],
+        "changes": 1
+      },
+      "expected": {
+        "selected": [
+          "b"
+        ],
+        "changes": 1
+      },
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Vertical keyboard direction",
+      "actual": "subject-b",
+      "expected": "subject-b",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "None mode arrow navigation",
+      "actual": "subject-a",
+      "expected": "subject-b",
+      "pass": false
+    },
+    {
+      "browser": "firefox",
+      "name": "None mode pointer-first Tab exit",
+      "actual": "subject-c",
+      "expected": "after",
+      "pass": false
+    },
+    {
+      "browser": "firefox",
+      "name": "None mode has ordinary button semantics",
+      "actual": [
+        null,
+        null,
+        null
+      ],
+      "expected": [
+        null,
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "connected-extraSmall public gap",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "connected-extraSmall official inner corners",
+      "actual": 8,
+      "expected": 4,
+      "pass": false
+    },
+    {
+      "browser": "firefox",
+      "name": "connected-small public gap",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "connected-small official inner corners",
+      "actual": 8,
+      "expected": 8,
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "connected-medium public gap",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "connected-medium official inner corners",
+      "actual": 8,
+      "expected": 8,
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "connected-large public gap",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "connected-large official inner corners",
+      "actual": 8,
+      "expected": 16,
+      "pass": false
+    },
+    {
+      "browser": "firefox",
+      "name": "connected-extraLarge public gap",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "connected-extraLarge official inner corners",
+      "actual": 8,
+      "expected": 20,
+      "pass": false
+    },
+    {
+      "browser": "firefox",
+      "name": "standard-extraSmall public gap",
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "standard-extraSmall official spacing",
+      "actual": 12,
+      "expected": 18,
+      "pass": false
+    },
+    {
+      "browser": "firefox",
+      "name": "standard-small public gap",
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "standard-small official spacing",
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "standard-medium public gap",
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "standard-medium official spacing",
+      "actual": 12,
+      "expected": 8,
+      "pass": false
+    },
+    {
+      "browser": "firefox",
+      "name": "standard-large public gap",
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "standard-large official spacing",
+      "actual": 12,
+      "expected": 8,
+      "pass": false
+    },
+    {
+      "browser": "firefox",
+      "name": "standard-extraLarge public gap",
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "standard-extraLarge official spacing",
+      "actual": 12,
+      "expected": 8,
+      "pass": false
+    },
+    {
+      "browser": "firefox",
+      "name": "Native hidden div semantics",
+      "actual": {
+        "group": {
+          "hidden": true,
+          "display": "inline-flex",
+          "rects": 1
+        },
+        "bare": {
+          "hidden": true,
+          "display": "none",
+          "rects": 0
+        }
+      },
+      "expected": "both unrendered",
+      "pass": false
+    },
+    {
+      "browser": "firefox",
+      "name": "Native inert semantics",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Native fieldset disable and first legend",
+      "actual": {
+        "changes": 0,
+        "legend": 1,
+        "bare": 1
+      },
+      "expected": {
+        "changes": 0,
+        "legend": 1,
+        "bare": 1
+      },
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Ordinary grouped button does not submit",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Explicit grouped native submit",
+      "actual": [
+        "submit",
+        "bare-submit"
+      ],
+      "expected": [
+        "submit",
+        "bare-submit"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Grouped native reset",
+      "actual": "initial",
+      "expected": "initial",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Cancelled grouped native reset",
+      "actual": "cancelled",
+      "expected": "cancelled",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Cancelled bare reset control",
+      "actual": "cancelled",
+      "expected": "cancelled",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Selection no native form field",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Nested overlay group selection",
+      "actual": "true",
+      "expected": "true",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Independent constrained group state",
+      "actual": "true",
+      "expected": "true",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Nested dismissal focus restore",
+      "actual": "open-popover",
+      "expected": "open-dialog",
+      "pass": false
+    },
+    {
+      "browser": "firefox",
+      "name": "Axe main group",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Enlarged theme actually doubles font",
+      "actual": "28px",
+      "expected": "28px",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Compact fullWidth fits parent",
+      "actual": {
+        "width": 272,
+        "parentWidth": 272,
+        "right": 296,
+        "parentRight": 296,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      "expected": "root width equals parent",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "name": "Forced-colors platform control",
+      "actual": {
+        "media": true,
+        "supported": true,
+        "group": "rgb(51, 153, 255)",
+        "auto": "rgb(233, 233, 237)",
+        "none": "rgb(85, 26, 139)"
+      },
+      "expected": "native auto substituted and none preserved to establish platform support",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Initial controlled contract",
+      "actual": [
+        "true",
+        "false",
+        "false"
+      ],
+      "expected": [
+        "true",
+        "false",
+        "false"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Native div ref",
+      "actual": "DIV",
+      "expected": "DIV",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Single accepts one",
+      "actual": [
+        "b"
+      ],
+      "expected": [
+        "b"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Mandatory single retains selected",
+      "actual": [
+        "b"
+      ],
+      "expected": [
+        "b"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Mandatory single no-op callback count",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Optional single becomes empty",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Optional callback null",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Multiple independent toggles to empty",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Multiple payload arrays",
+      "actual": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b"
+        ],
+        []
+      ],
+      "expected": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b"
+        ],
+        []
+      ],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Controlled unchanged authority",
+      "actual": [
+        "a"
+      ],
+      "expected": [
+        "a"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Controlled accepted authority",
+      "actual": [
+        "b"
+      ],
+      "expected": [
+        "b"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Cancel false pointer and keyboard",
+      "actual": {
+        "selected": [
+          "a"
+        ],
+        "attempts": 2
+      },
+      "expected": {
+        "selected": [
+          "a"
+        ],
+        "attempts": 2
+      },
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Cancel prevent pointer and keyboard",
+      "actual": {
+        "selected": [
+          "a"
+        ],
+        "attempts": 2
+      },
+      "expected": {
+        "selected": [
+          "a"
+        ],
+        "attempts": 2
+      },
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Disabled group inhibits activation",
+      "actual": {
+        "disabled": [
+          true,
+          true,
+          true
+        ],
+        "changes": 0
+      },
+      "expected": {
+        "disabled": [
+          true,
+          true,
+          true
+        ],
+        "changes": 0
+      },
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Keyboard-first entry",
+      "actual": "subject-a",
+      "expected": "subject-a",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Arrows skip disabled",
+      "actual": "subject-c",
+      "expected": "subject-c",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Tab exits composite",
+      "actual": "after",
+      "expected": "after",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "ShiftTab reentry",
+      "actual": "subject-c",
+      "expected": "subject-c",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "ShiftTab exits composite",
+      "actual": "before",
+      "expected": "before",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Fresh selected-b entry first item",
+      "actual": "subject-a",
+      "expected": "subject-a",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Pointer-first Tab exit",
+      "actual": "after",
+      "expected": "after",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Pointer-first ShiftTab reentry",
+      "actual": "subject-b",
+      "expected": "subject-b",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "ltr visual arrows",
+      "actual": "subject-b",
+      "expected": "subject-b",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "ltr arrows no selection",
+      "actual": [
+        "a"
+      ],
+      "expected": [
+        "a"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "ltr EnterSpace selection once",
+      "actual": {
+        "selected": [
+          "b"
+        ],
+        "changes": 1
+      },
+      "expected": {
+        "selected": [
+          "b"
+        ],
+        "changes": 1
+      },
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "rtl visual arrows",
+      "actual": "subject-b",
+      "expected": "subject-b",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "rtl arrows no selection",
+      "actual": [
+        "a"
+      ],
+      "expected": [
+        "a"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "rtl EnterSpace selection once",
+      "actual": {
+        "selected": [
+          "b"
+        ],
+        "changes": 1
+      },
+      "expected": {
+        "selected": [
+          "b"
+        ],
+        "changes": 1
+      },
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Vertical keyboard direction",
+      "actual": "subject-b",
+      "expected": "subject-b",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "None mode arrow navigation",
+      "actual": "subject-a",
+      "expected": "subject-b",
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "name": "None mode pointer-first Tab exit",
+      "actual": "subject-c",
+      "expected": "after",
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "name": "None mode has ordinary button semantics",
+      "actual": [
+        null,
+        null,
+        null
+      ],
+      "expected": [
+        null,
+        null,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "connected-extraSmall public gap",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "connected-extraSmall official inner corners",
+      "actual": 8,
+      "expected": 4,
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "name": "connected-small public gap",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "connected-small official inner corners",
+      "actual": 8,
+      "expected": 8,
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "connected-medium public gap",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "connected-medium official inner corners",
+      "actual": 8,
+      "expected": 8,
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "connected-large public gap",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "connected-large official inner corners",
+      "actual": 8,
+      "expected": 16,
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "name": "connected-extraLarge public gap",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "connected-extraLarge official inner corners",
+      "actual": 8,
+      "expected": 20,
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "name": "standard-extraSmall public gap",
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "standard-extraSmall official spacing",
+      "actual": 12,
+      "expected": 18,
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "name": "standard-small public gap",
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "standard-small official spacing",
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "standard-medium public gap",
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "standard-medium official spacing",
+      "actual": 12,
+      "expected": 8,
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "name": "standard-large public gap",
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "standard-large official spacing",
+      "actual": 12,
+      "expected": 8,
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "name": "standard-extraLarge public gap",
+      "actual": 12,
+      "expected": 12,
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "standard-extraLarge official spacing",
+      "actual": 12,
+      "expected": 8,
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "name": "Native hidden div semantics",
+      "actual": {
+        "group": {
+          "hidden": true,
+          "display": "inline-flex",
+          "rects": 1
+        },
+        "bare": {
+          "hidden": true,
+          "display": "none",
+          "rects": 0
+        }
+      },
+      "expected": "both unrendered",
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "name": "Native inert semantics",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Native fieldset disable and first legend",
+      "actual": {
+        "changes": 0,
+        "legend": 1,
+        "bare": 1
+      },
+      "expected": {
+        "changes": 0,
+        "legend": 1,
+        "bare": 1
+      },
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Ordinary grouped button does not submit",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Explicit grouped native submit",
+      "actual": [
+        "submit",
+        "bare-submit"
+      ],
+      "expected": [
+        "submit",
+        "bare-submit"
+      ],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Grouped native reset",
+      "actual": "initial",
+      "expected": "initial",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Cancelled grouped native reset",
+      "actual": "cancelled",
+      "expected": "cancelled",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Cancelled bare reset control",
+      "actual": "cancelled",
+      "expected": "cancelled",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Selection no native form field",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Nested overlay group selection",
+      "actual": "true",
+      "expected": "true",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Independent constrained group state",
+      "actual": "true",
+      "expected": "true",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Nested dismissal focus restore",
+      "actual": "nested-b",
+      "expected": "open-dialog",
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "name": "Axe main group",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Enlarged theme actually doubles font",
+      "actual": "28px",
+      "expected": "28px",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Compact fullWidth fits parent",
+      "actual": {
+        "width": 272,
+        "parentWidth": 272,
+        "right": 296,
+        "parentRight": 296,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      },
+      "expected": "root width equals parent",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "name": "Forced-colors platform control",
+      "actual": {
+        "media": true,
+        "supported": false,
+        "group": "rgba(128, 188, 254, 0.6)",
+        "auto": "rgb(85, 26, 139)",
+        "none": "rgb(85, 26, 139)"
+      },
+      "expected": "native auto substituted and none preserved to establish platform support",
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "name": "macOS keyboard preference control",
+      "actual": {
+        "nativeTab": "native-after",
+        "optionTab": "subject-a"
+      },
+      "expected": "native comparison retained; no product attribution from ordinary Tab alone",
+      "pass": true
+    }
+  ],
+  "console": [],
+  "images": [
+    "artifacts/chromium-storybook-connected.png",
+    "artifacts/chromium-storybook-standard.png",
+    "artifacts/chromium-vertical-focused.png",
+    "artifacts/chromium-none-mode-focus.png",
+    "artifacts/chromium-geometry-light.png",
+    "artifacts/chromium-native-hidden-form.png",
+    "artifacts/chromium-nested-overlay-resized.png",
+    "artifacts/chromium-dark-forest-rtl-outline-focus.png",
+    "artifacts/chromium-enlarged-320.png",
+    "artifacts/chromium-long-label-640.png",
+    "artifacts/chromium-viewport-320.png",
+    "artifacts/chromium-forced-colors.png",
+    "artifacts/firefox-vertical-focused.png",
+    "artifacts/firefox-none-mode-focus.png",
+    "artifacts/firefox-geometry-light.png",
+    "artifacts/firefox-native-hidden-form.png",
+    "artifacts/firefox-nested-overlay-resized.png",
+    "artifacts/firefox-dark-forest-rtl-outline-focus.png",
+    "artifacts/firefox-enlarged-320.png",
+    "artifacts/firefox-long-label-640.png",
+    "artifacts/firefox-viewport-320.png",
+    "artifacts/firefox-forced-colors.png",
+    "artifacts/webkit-vertical-focused.png",
+    "artifacts/webkit-none-mode-focus.png",
+    "artifacts/webkit-geometry-light.png",
+    "artifacts/webkit-native-hidden-form.png",
+    "artifacts/webkit-nested-overlay-resized.png",
+    "artifacts/webkit-dark-forest-rtl-outline-focus.png",
+    "artifacts/webkit-enlarged-320.png",
+    "artifacts/webkit-long-label-640.png",
+    "artifacts/webkit-viewport-320.png",
+    "artifacts/webkit-forced-colors.png"
+  ],
+  "cases": [
+    {
+      "engine": "chromium",
+      "scenario": "built Storybook connected",
+      "at": "2026-11-29T18:28:56.625Z"
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?",
+      "at": "2026-11-29T18:28:57.041Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?allowEmpty=true",
+      "at": "2026-11-29T18:28:57.224Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?mode=multiple",
+      "at": "2026-11-29T18:28:57.350Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?controlled=locked",
+      "at": "2026-11-29T18:28:57.536Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?controlled=accept",
+      "at": "2026-11-29T18:28:57.656Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?cancel=false",
+      "at": "2026-11-29T18:28:57.774Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?cancel=prevent",
+      "at": "2026-11-29T18:28:57.907Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?disabled=true",
+      "at": "2026-11-29T18:28:58.032Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?disabledChild=b",
+      "at": "2026-11-29T18:28:58.124Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?initial=b",
+      "at": "2026-11-29T18:28:58.213Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?",
+      "at": "2026-11-29T18:28:58.293Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?dir=ltr",
+      "at": "2026-11-29T18:28:58.409Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?dir=rtl",
+      "at": "2026-11-29T18:28:58.506Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?orientation=vertical",
+      "at": "2026-11-29T18:28:58.598Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?mode=none&variant=standard",
+      "at": "2026-11-29T18:28:58.719Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?scenario=geometry",
+      "at": "2026-11-29T18:28:58.886Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?scenario=native",
+      "at": "2026-11-29T18:28:59.038Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?scenario=integration",
+      "at": "2026-11-29T18:28:59.479Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?",
+      "at": "2026-11-29T18:29:00.080Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?scheme=dark&theme=forest&dir=rtl&buttonVariant=outlined",
+      "at": "2026-11-29T18:29:00.398Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?theme=enlarged&width=320",
+      "at": "2026-11-29T18:29:00.511Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?width=640&long=true",
+      "at": "2026-11-29T18:29:00.621Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?width=320",
+      "at": "2026-11-29T18:29:00.727Z",
+      "version": "button-group-v1",
+      "innerWidth": 320
+    },
+    {
+      "engine": "chromium",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?",
+      "at": "2026-11-29T18:29:00.833Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?",
+      "at": "2026-11-29T18:29:02.102Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?allowEmpty=true",
+      "at": "2026-11-29T18:29:02.422Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?mode=multiple",
+      "at": "2026-11-29T18:29:02.698Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?controlled=locked",
+      "at": "2026-11-29T18:29:03.029Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?controlled=accept",
+      "at": "2026-11-29T18:29:03.286Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?cancel=false",
+      "at": "2026-11-29T18:29:03.551Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?cancel=prevent",
+      "at": "2026-11-29T18:29:03.897Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?disabled=true",
+      "at": "2026-11-29T18:29:04.166Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?disabledChild=b",
+      "at": "2026-11-29T18:29:04.439Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?initial=b",
+      "at": "2026-11-29T18:29:04.677Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?",
+      "at": "2026-11-29T18:29:04.910Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?dir=ltr",
+      "at": "2026-11-29T18:29:05.175Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?dir=rtl",
+      "at": "2026-11-29T18:29:05.425Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?orientation=vertical",
+      "at": "2026-11-29T18:29:05.679Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?mode=none&variant=standard",
+      "at": "2026-11-29T18:29:05.929Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?scenario=geometry",
+      "at": "2026-11-29T18:29:06.239Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?scenario=native",
+      "at": "2026-11-29T18:29:06.514Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?scenario=integration",
+      "at": "2026-11-29T18:29:07.094Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?",
+      "at": "2026-11-29T18:29:08.126Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?scheme=dark&theme=forest&dir=rtl&buttonVariant=outlined",
+      "at": "2026-11-29T18:29:08.689Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?theme=enlarged&width=320",
+      "at": "2026-11-29T18:29:08.938Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?width=640&long=true",
+      "at": "2026-11-29T18:29:09.223Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?width=320",
+      "at": "2026-11-29T18:29:09.685Z",
+      "version": "button-group-v1",
+      "innerWidth": 320
+    },
+    {
+      "engine": "firefox",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?",
+      "at": "2026-11-29T18:29:10.002Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?",
+      "at": "2026-11-29T18:29:11.005Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?allowEmpty=true",
+      "at": "2026-11-29T18:29:11.270Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?mode=multiple",
+      "at": "2026-11-29T18:29:11.510Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?controlled=locked",
+      "at": "2026-11-29T18:29:11.825Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?controlled=accept",
+      "at": "2026-11-29T18:29:12.066Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?cancel=false",
+      "at": "2026-11-29T18:29:12.314Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?cancel=prevent",
+      "at": "2026-11-29T18:29:12.555Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?disabled=true",
+      "at": "2026-11-29T18:29:12.807Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?disabledChild=b",
+      "at": "2026-11-29T18:29:13.021Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?initial=b",
+      "at": "2026-11-29T18:29:13.229Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?",
+      "at": "2026-11-29T18:29:13.431Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?dir=ltr",
+      "at": "2026-11-29T18:29:13.658Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?dir=rtl",
+      "at": "2026-11-29T18:29:13.887Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?orientation=vertical",
+      "at": "2026-11-29T18:29:14.105Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?mode=none&variant=standard",
+      "at": "2026-11-29T18:29:14.319Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?scenario=geometry",
+      "at": "2026-11-29T18:29:14.609Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?scenario=native",
+      "at": "2026-11-29T18:29:14.862Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?scenario=integration",
+      "at": "2026-11-29T18:29:15.432Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?",
+      "at": "2026-11-29T18:29:17.463Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?scheme=dark&theme=forest&dir=rtl&buttonVariant=outlined",
+      "at": "2026-11-29T18:29:17.959Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?theme=enlarged&width=320",
+      "at": "2026-11-29T18:29:18.180Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?width=640&long=true",
+      "at": "2026-11-29T18:29:18.417Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?width=320",
+      "at": "2026-11-29T18:29:18.628Z",
+      "version": "button-group-v1",
+      "innerWidth": 320
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?",
+      "at": "2026-11-29T18:29:18.844Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    },
+    {
+      "engine": "webkit",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-group/harness.html?",
+      "at": "2026-11-29T18:29:19.043Z",
+      "version": "button-group-v1",
+      "innerWidth": 1280
+    }
+  ],
+  "completedAt": "2026-11-29T18:29:19.100Z"
+}

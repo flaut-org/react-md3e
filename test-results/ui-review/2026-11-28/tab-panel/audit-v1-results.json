@@ -1,0 +1,4310 @@
+{
+  "startedAt": "2026-11-29T20:59:16.026Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "platform": "darwin",
+      "architecture": "arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "platform": "darwin",
+      "architecture": "arm64"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "platform": "darwin",
+      "architecture": "arm64"
+    }
+  ],
+  "checks": [
+    {
+      "id": "TP-01",
+      "scenario": "built-storybook-primary",
+      "pass": true,
+      "actual": "- main:\n  - heading \"Tabs\" [level=1]\n  - tablist \"Travel\":\n    - tab \"Flights\"\n    - tab \"Hotels\" [selected]\n    - tab \"Cars\" [disabled]\n  - tabpanel \"Hotels\": Find a hotel"
+    },
+    {
+      "id": "TP-09",
+      "scenario": "chromium-native-props-ref",
+      "pass": true,
+      "actual": {
+        "tag": "DIV",
+        "id": "base-ui-_r_2_",
+        "title": "Native panel title",
+        "contract": "forwarded",
+        "className": "t1coc79r consumer-panel",
+        "lineHeight": "1.6"
+      }
+    },
+    {
+      "id": "TP-09",
+      "scenario": "chromium-native-event-bubble",
+      "pass": true,
+      "actual": [
+        {
+          "type": "focus",
+          "time": 708.6000000238419,
+          "target": "BUTTON"
+        },
+        {
+          "type": "child-click",
+          "time": 708.8000000119209,
+          "name": "Overview"
+        },
+        {
+          "type": "panel-click",
+          "time": 708.9000000357628,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "TP-04",
+      "scenario": "chromium-fresh-pointer-first-basic",
+      "pass": true,
+      "actual": [
+        "panel-b",
+        "Details input",
+        "Details count 0",
+        "after",
+        "Native before"
+      ]
+    },
+    {
+      "id": "TP-01",
+      "scenario": "chromium-manual-arrows-enter",
+      "pass": true,
+      "actual": {
+        "beforeEnter": {
+          "version": "tab-panel-v1",
+          "viewport": {
+            "innerWidth": 1000,
+            "clientWidth": 1000
+          },
+          "focus": "base-ui-_r_1_",
+          "ref": {
+            "tag": "DIV",
+            "id": "base-ui-_r_2_",
+            "title": "Native panel title",
+            "contract": "forwarded",
+            "className": "t1coc79r consumer-panel",
+            "lineHeight": "1.6"
+          },
+          "tabs": [
+            {
+              "id": "base-ui-_r_0_",
+              "name": "Overview",
+              "selected": "true",
+              "controls": "base-ui-_r_2_",
+              "targetExists": true
+            },
+            {
+              "id": "base-ui-_r_1_",
+              "name": "Details",
+              "selected": "false",
+              "controls": null,
+              "targetExists": false
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_2_",
+              "text": "Overview static reading content.",
+              "hidden": false,
+              "inert": false,
+              "labelledby": "base-ui-_r_0_",
+              "labelExists": true,
+              "display": "block",
+              "tabIndex": 0,
+              "rect": {
+                "x": 24,
+                "y": 169.15625,
+                "width": 720,
+                "height": 25.59375,
+                "top": 169.15625,
+                "right": 744,
+                "bottom": 194.75,
+                "left": 24
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "focus",
+              "time": 645.1999999880791,
+              "target": "before"
+            },
+            {
+              "type": "focus",
+              "time": 648.3999999761581,
+              "target": "base-ui-_r_0_"
+            },
+            {
+              "type": "focus",
+              "time": 667.6999999880791,
+              "target": "base-ui-_r_1_"
+            }
+          ]
+        },
+        "afterEnter": {
+          "version": "tab-panel-v1",
+          "viewport": {
+            "innerWidth": 1000,
+            "clientWidth": 1000
+          },
+          "focus": "base-ui-_r_1_",
+          "ref": null,
+          "tabs": [
+            {
+              "id": "base-ui-_r_0_",
+              "name": "Overview",
+              "selected": "false",
+              "controls": null,
+              "targetExists": false
+            },
+            {
+              "id": "base-ui-_r_1_",
+              "name": "Details",
+              "selected": "true",
+              "controls": "base-ui-_r_3_",
+              "targetExists": true
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_3_",
+              "text": "Details static reading content.",
+              "hidden": false,
+              "inert": false,
+              "labelledby": "base-ui-_r_1_",
+              "labelExists": true,
+              "display": "block",
+              "tabIndex": 0,
+              "rect": {
+                "x": 24,
+                "y": 169.15625,
+                "width": 720,
+                "height": 25.59375,
+                "top": 169.15625,
+                "right": 744,
+                "bottom": 194.75,
+                "left": 24
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "focus",
+              "time": 645.1999999880791,
+              "target": "before"
+            },
+            {
+              "type": "focus",
+              "time": 648.3999999761581,
+              "target": "base-ui-_r_0_"
+            },
+            {
+              "type": "focus",
+              "time": 667.6999999880791,
+              "target": "base-ui-_r_1_"
+            },
+            {
+              "type": "change",
+              "time": 669.6999999880791,
+              "value": "one",
+              "event": "click"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "TP-04",
+      "scenario": "chromium-keyboard-static-panel-entry-exit",
+      "pass": true,
+      "actual": {
+        "keyboard": [
+          "base-ui-_r_0_",
+          "panel-b",
+          "after",
+          "panel-b"
+        ],
+        "webkitAlternate": false
+      }
+    },
+    {
+      "id": "TP-02",
+      "scenario": "chromium-kept-hidden-state-unmounted-reset",
+      "pass": true,
+      "actual": {
+        "hidden": {
+          "hidden": true,
+          "inert": true,
+          "display": "none",
+          "rects": 0,
+          "childRectCount": 0
+        },
+        "keptAX": "- tablist \"Panel sections\":\n  - tab \"Overview\"\n  - tab \"Details\" [selected]\n- tabpanel \"Details\":\n  - text: Details input\n  - textbox \"Details input\": details changed\n  - button \"Details count 1\"",
+        "keptNext": "after",
+        "aIdentity": "1",
+        "kept": {
+          "identity": "1",
+          "value": "overview retained",
+          "count": 1
+        },
+        "remounted": {
+          "value": "Details initial",
+          "count": 1
+        }
+      }
+    },
+    {
+      "id": "TP-01",
+      "scenario": "chromium-rapid-selection",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "base-ui-_r_1_",
+        "ref": {
+          "tag": "DIV",
+          "id": "base-ui-_r_2_",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "false",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "true",
+            "controls": "base-ui-_r_3_",
+            "targetExists": true
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Overview input Overview count 1",
+            "hidden": false,
+            "inert": true,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "none",
+            "tabIndex": -1,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          {
+            "id": "base-ui-_r_3_",
+            "text": "Details input Details count 0",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_1_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 153.15625,
+              "width": 720,
+              "height": 25.59375,
+              "top": 153.15625,
+              "right": 744,
+              "bottom": 178.75,
+              "left": 24
+            }
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "time": 613.1999999880791,
+            "target": "Overview input"
+          },
+          {
+            "type": "focus",
+            "time": 645.1999999880791,
+            "target": "BUTTON"
+          },
+          {
+            "type": "child-click",
+            "time": 645.3999999761581,
+            "name": "Overview"
+          },
+          {
+            "type": "panel-click",
+            "time": 645.3999999761581,
+            "value": 0
+          },
+          {
+            "type": "focus",
+            "time": 679.5999999642372,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 679.8999999761581,
+            "value": "one",
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 687.8000000119209,
+            "target": "Details input"
+          },
+          {
+            "type": "focus",
+            "time": 713.3000000119209,
+            "target": "BUTTON"
+          },
+          {
+            "type": "child-click",
+            "time": 713.3999999761581,
+            "name": "Details"
+          },
+          {
+            "type": "focus",
+            "time": 734.0999999642372,
+            "target": "after"
+          },
+          {
+            "type": "focus",
+            "time": 765,
+            "target": "base-ui-_r_0_"
+          },
+          {
+            "type": "change",
+            "time": 765.3000000119209,
+            "value": 0,
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 811.3999999761581,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 811.5,
+            "value": "one",
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 860.1999999880791,
+            "target": "base-ui-_r_0_"
+          },
+          {
+            "type": "change",
+            "time": 867.1999999880791,
+            "value": 0,
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 910.6999999880791,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 917.3000000119209,
+            "value": "one",
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 978.1999999880791,
+            "target": "base-ui-_r_0_"
+          },
+          {
+            "type": "change",
+            "time": 985.0999999642372,
+            "value": 0,
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 1044.800000011921,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 1052,
+            "value": "one",
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 1111.0999999642372,
+            "target": "base-ui-_r_0_"
+          },
+          {
+            "type": "change",
+            "time": 1117.5,
+            "value": 0,
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 1177.199999988079,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 1183.5999999642372,
+            "value": "one",
+            "event": "click"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TP-01",
+      "scenario": "chromium-fixed-controlled",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "base-ui-_r_1_",
+        "ref": {
+          "tag": "DIV",
+          "id": "base-ui-_r_2_",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Overview input Overview count 0",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 153.15625,
+              "width": 720,
+              "height": 25.59375,
+              "top": 153.15625,
+              "right": 744,
+              "bottom": 178.75,
+              "left": 24
+            }
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "time": 636.9000000357628,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 637.1999999880791,
+            "value": "one",
+            "event": "click"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TP-01",
+      "scenario": "chromium-null-controlled",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "base-ui-_r_1_",
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [],
+        "events": [
+          {
+            "type": "focus",
+            "time": 611.1999999880791,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 611.5,
+            "value": "one",
+            "event": "click"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "chromium-public-ids-omit",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QAOverviewDetailsOverview static readin",
+        "ref": {
+          "tag": "DIV",
+          "id": "base-ui-_r_2_",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Overview static reading content.",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 169.15625,
+              "width": 720,
+              "height": 25.59375,
+              "top": 169.15625,
+              "right": 744,
+              "bottom": 194.75,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "chromium-public-ids-panel",
+      "pass": false,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QAOverviewDetailsOverview static readin",
+        "ref": {
+          "tag": "DIV",
+          "id": "consumer-panel-0",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": false
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "consumer-panel-0",
+            "text": "Overview static reading content.",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 169.15625,
+              "width": 720,
+              "height": 25.59375,
+              "top": 169.15625,
+              "right": 744,
+              "bottom": 194.75,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "chromium-public-ids-tab",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QAOverviewDetailsOverview static readin",
+        "ref": {
+          "tag": "DIV",
+          "id": "base-ui-_r_2_",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "consumer-tab-0",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "consumer-tab-1",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Overview static reading content.",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "consumer-tab-0",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 169.15625,
+              "width": 720,
+              "height": 25.59375,
+              "top": 169.15625,
+              "right": 744,
+              "bottom": 194.75,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "chromium-public-ids-both",
+      "pass": false,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QAOverviewDetailsOverview static readin",
+        "ref": {
+          "tag": "DIV",
+          "id": "consumer-panel-0",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "consumer-tab-0",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": false
+          },
+          {
+            "id": "consumer-tab-1",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "consumer-panel-0",
+            "text": "Overview static reading content.",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "consumer-tab-0",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 169.15625,
+              "width": 720,
+              "height": 25.59375,
+              "top": 169.15625,
+              "right": 744,
+              "bottom": 194.75,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "chromium-public-ids-undefined",
+      "pass": false,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QAOverviewDetailsOverview static readin",
+        "ref": {
+          "tag": "DIV",
+          "id": "",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": false
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "",
+            "text": "Overview static reading content.",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 169.15625,
+              "width": 720,
+              "height": 25.59375,
+              "top": 169.15625,
+              "right": 744,
+              "bottom": 194.75,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "chromium-base-ids-omit",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QABase overviewBase detailsBase overvie",
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Base overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Base details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Base overview content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 126.15625,
+              "width": 720,
+              "height": 19,
+              "top": 126.15625,
+              "right": 744,
+              "bottom": 145.15625,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "chromium-base-ids-panel",
+      "pass": false,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QABase overviewBase detailsBase overvie",
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Base overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": false
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Base details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "consumer-panel-0",
+            "text": "Base overview content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 126.15625,
+              "width": 720,
+              "height": 19,
+              "top": 126.15625,
+              "right": 744,
+              "bottom": 145.15625,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "chromium-base-ids-tab",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QABase overviewBase detailsBase overvie",
+        "tabs": [
+          {
+            "id": "consumer-tab-0",
+            "name": "Base overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "consumer-tab-1",
+            "name": "Base details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Base overview content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "consumer-tab-0",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 126.15625,
+              "width": 720,
+              "height": 19,
+              "top": 126.15625,
+              "right": 744,
+              "bottom": 145.15625,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "chromium-base-ids-both",
+      "pass": false,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QABase overviewBase detailsBase overvie",
+        "tabs": [
+          {
+            "id": "consumer-tab-0",
+            "name": "Base overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": false
+          },
+          {
+            "id": "consumer-tab-1",
+            "name": "Base details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "consumer-panel-0",
+            "text": "Base overview content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "consumer-tab-0",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 126.15625,
+              "width": 720,
+              "height": 19,
+              "top": 126.15625,
+              "right": 744,
+              "bottom": 145.15625,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "chromium-base-ids-undefined",
+      "pass": false,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QABase overviewBase detailsBase overvie",
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Base overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": false
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Base details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "",
+            "text": "Base overview content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 126.15625,
+              "width": 720,
+              "height": 19,
+              "top": 126.15625,
+              "right": 744,
+              "bottom": 145.15625,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-08",
+      "scenario": "chromium-nested-independent",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "base-ui-_r_4_",
+        "ref": {
+          "tag": "DIV",
+          "id": "base-ui-_r_2_",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          },
+          {
+            "id": "base-ui-_r_3_",
+            "name": "Inner first",
+            "selected": "false",
+            "controls": "base-ui-_r_5_",
+            "targetExists": true
+          },
+          {
+            "id": "base-ui-_r_4_",
+            "name": "Inner second",
+            "selected": "true",
+            "controls": "base-ui-_r_6_",
+            "targetExists": true
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Parent overview contentInner firstInner secondInner first contentInner second content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 169.15625,
+              "width": 720,
+              "height": 115.1875,
+              "top": 169.15625,
+              "right": 744,
+              "bottom": 284.34375,
+              "left": 24
+            }
+          },
+          {
+            "id": "base-ui-_r_5_",
+            "text": "Inner first content",
+            "hidden": false,
+            "inert": true,
+            "labelledby": "base-ui-_r_3_",
+            "labelExists": true,
+            "display": "none",
+            "tabIndex": -1,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          {
+            "id": "base-ui-_r_6_",
+            "text": "Inner second content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_4_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 258.75,
+              "width": 720,
+              "height": 25.59375,
+              "top": 258.75,
+              "right": 744,
+              "bottom": 284.34375,
+              "left": 24
+            }
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "time": 669.3999999761581,
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "type": "panel-click",
+            "time": 669.5999999642372,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "TP-05",
+      "scenario": "chromium-constrained-rtl-200pct",
+      "pass": true,
+      "actual": {
+        "panel": {
+          "x": 76,
+          "y": 230.15625,
+          "width": 260,
+          "height": 1465.25,
+          "top": 230.15625,
+          "right": 336,
+          "bottom": 1695.40625,
+          "left": 76
+        },
+        "parent": {
+          "x": 60,
+          "y": 8,
+          "width": 292,
+          "height": 1893.40625,
+          "top": 8,
+          "right": 352,
+          "bottom": 1901.40625,
+          "left": 60
+        },
+        "copy": {
+          "x": 76,
+          "y": 230.15625,
+          "width": 260,
+          "height": 1279.6875,
+          "top": 230.15625,
+          "right": 336,
+          "bottom": 1509.84375,
+          "left": 76
+        },
+        "after": {
+          "x": 183,
+          "y": 1710.40625,
+          "width": 153,
+          "height": 21,
+          "top": 1710.40625,
+          "right": 336,
+          "bottom": 1731.40625,
+          "left": 183
+        },
+        "scrollWidth": 292,
+        "clientWidth": 292,
+        "copyFont": "32px",
+        "dir": "rtl",
+        "color": "rgb(255, 220, 233)",
+        "background": "rgb(25, 9, 17)"
+      }
+    },
+    {
+      "id": "TP-06",
+      "scenario": "chromium-dark-expressive-rtl",
+      "pass": true,
+      "actual": {
+        "panel": {
+          "x": 76,
+          "y": 230.15625,
+          "width": 260,
+          "height": 1465.25,
+          "top": 230.15625,
+          "right": 336,
+          "bottom": 1695.40625,
+          "left": 76
+        },
+        "parent": {
+          "x": 60,
+          "y": 8,
+          "width": 292,
+          "height": 1893.40625,
+          "top": 8,
+          "right": 352,
+          "bottom": 1901.40625,
+          "left": 60
+        },
+        "copy": {
+          "x": 76,
+          "y": 230.15625,
+          "width": 260,
+          "height": 1279.6875,
+          "top": 230.15625,
+          "right": 336,
+          "bottom": 1509.84375,
+          "left": 76
+        },
+        "after": {
+          "x": 183,
+          "y": 1710.40625,
+          "width": 153,
+          "height": 21,
+          "top": 1710.40625,
+          "right": 336,
+          "bottom": 1731.40625,
+          "left": 183
+        },
+        "scrollWidth": 292,
+        "clientWidth": 292,
+        "copyFont": "32px",
+        "dir": "rtl",
+        "color": "rgb(255, 220, 233)",
+        "background": "rgb(25, 9, 17)"
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "chromium-axe-default",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "id": "TP-08",
+      "scenario": "chromium-console",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "id": "TP-09",
+      "scenario": "firefox-native-props-ref",
+      "pass": true,
+      "actual": {
+        "tag": "DIV",
+        "id": "base-ui-_r_2_",
+        "title": "Native panel title",
+        "contract": "forwarded",
+        "className": "t1coc79r consumer-panel",
+        "lineHeight": "1.6"
+      }
+    },
+    {
+      "id": "TP-09",
+      "scenario": "firefox-native-event-bubble",
+      "pass": true,
+      "actual": [
+        {
+          "type": "focus",
+          "time": 908,
+          "target": "BUTTON"
+        },
+        {
+          "type": "child-click",
+          "time": 910,
+          "name": "Overview"
+        },
+        {
+          "type": "panel-click",
+          "time": 910,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "TP-04",
+      "scenario": "firefox-fresh-pointer-first-basic",
+      "pass": true,
+      "actual": [
+        "panel-b",
+        "Details input",
+        "Details count 0",
+        "after",
+        "Native before"
+      ]
+    },
+    {
+      "id": "TP-01",
+      "scenario": "firefox-manual-arrows-enter",
+      "pass": true,
+      "actual": {
+        "beforeEnter": {
+          "version": "tab-panel-v1",
+          "viewport": {
+            "innerWidth": 1000,
+            "clientWidth": 1000
+          },
+          "focus": "base-ui-_r_1_",
+          "ref": {
+            "tag": "DIV",
+            "id": "base-ui-_r_2_",
+            "title": "Native panel title",
+            "contract": "forwarded",
+            "className": "t1coc79r consumer-panel",
+            "lineHeight": "1.6"
+          },
+          "tabs": [
+            {
+              "id": "base-ui-_r_0_",
+              "name": "Overview",
+              "selected": "true",
+              "controls": "base-ui-_r_2_",
+              "targetExists": true
+            },
+            {
+              "id": "base-ui-_r_1_",
+              "name": "Details",
+              "selected": "false",
+              "controls": null,
+              "targetExists": false
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_2_",
+              "text": "Overview static reading content.",
+              "hidden": false,
+              "inert": false,
+              "labelledby": "base-ui-_r_0_",
+              "labelExists": true,
+              "display": "block",
+              "tabIndex": 0,
+              "rect": {
+                "x": 24,
+                "y": 171.1666717529297,
+                "width": 720,
+                "height": 25.599990844726562,
+                "top": 171.1666717529297,
+                "right": 744,
+                "bottom": 196.76666259765625,
+                "left": 24
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "focus",
+              "time": 767,
+              "target": "before"
+            },
+            {
+              "type": "focus",
+              "time": 770,
+              "target": "base-ui-_r_0_"
+            },
+            {
+              "type": "focus",
+              "time": 793,
+              "target": "base-ui-_r_1_"
+            }
+          ]
+        },
+        "afterEnter": {
+          "version": "tab-panel-v1",
+          "viewport": {
+            "innerWidth": 1000,
+            "clientWidth": 1000
+          },
+          "focus": "base-ui-_r_1_",
+          "ref": null,
+          "tabs": [
+            {
+              "id": "base-ui-_r_0_",
+              "name": "Overview",
+              "selected": "false",
+              "controls": null,
+              "targetExists": false
+            },
+            {
+              "id": "base-ui-_r_1_",
+              "name": "Details",
+              "selected": "true",
+              "controls": "base-ui-_r_3_",
+              "targetExists": true
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_3_",
+              "text": "Details static reading content.",
+              "hidden": false,
+              "inert": false,
+              "labelledby": "base-ui-_r_1_",
+              "labelExists": true,
+              "display": "block",
+              "tabIndex": 0,
+              "rect": {
+                "x": 24,
+                "y": 171.1666717529297,
+                "width": 720,
+                "height": 25.599990844726562,
+                "top": 171.1666717529297,
+                "right": 744,
+                "bottom": 196.76666259765625,
+                "left": 24
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "focus",
+              "time": 767,
+              "target": "before"
+            },
+            {
+              "type": "focus",
+              "time": 770,
+              "target": "base-ui-_r_0_"
+            },
+            {
+              "type": "focus",
+              "time": 793,
+              "target": "base-ui-_r_1_"
+            },
+            {
+              "type": "change",
+              "time": 795,
+              "value": "one",
+              "event": "click"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "TP-04",
+      "scenario": "firefox-keyboard-static-panel-entry-exit",
+      "pass": true,
+      "actual": {
+        "keyboard": [
+          "base-ui-_r_0_",
+          "panel-b",
+          "after",
+          "panel-b"
+        ],
+        "webkitAlternate": false
+      }
+    },
+    {
+      "id": "TP-02",
+      "scenario": "firefox-kept-hidden-state-unmounted-reset",
+      "pass": true,
+      "actual": {
+        "hidden": {
+          "hidden": true,
+          "inert": true,
+          "display": "none",
+          "rects": 0,
+          "childRectCount": 0
+        },
+        "keptAX": "- tablist \"Panel sections\":\n  - tab \"Overview\"\n  - tab \"Details\" [selected]\n- tabpanel \"Details\":\n  - text: Details input\n  - textbox \"Details input\": details changed\n  - button \"Details count 1\"",
+        "keptNext": "after",
+        "aIdentity": "1",
+        "kept": {
+          "identity": "1",
+          "value": "overview retained",
+          "count": 1
+        },
+        "remounted": {
+          "value": "Details initial",
+          "count": 1
+        }
+      }
+    },
+    {
+      "id": "TP-01",
+      "scenario": "firefox-rapid-selection",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "base-ui-_r_1_",
+        "ref": {
+          "tag": "DIV",
+          "id": "base-ui-_r_2_",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "false",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "true",
+            "controls": "base-ui-_r_3_",
+            "targetExists": true
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Overview input Overview count 1",
+            "hidden": true,
+            "inert": true,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "none",
+            "tabIndex": -1,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          {
+            "id": "base-ui-_r_3_",
+            "text": "Details input Details count 0",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_1_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 155.1666717529297,
+              "width": 720,
+              "height": 25.599990844726562,
+              "top": 155.1666717529297,
+              "right": 744,
+              "bottom": 180.76666259765625,
+              "left": 24
+            }
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "time": 724,
+            "target": "Overview input"
+          },
+          {
+            "type": "focus",
+            "time": 755,
+            "target": "BUTTON"
+          },
+          {
+            "type": "child-click",
+            "time": 756,
+            "name": "Overview"
+          },
+          {
+            "type": "panel-click",
+            "time": 756,
+            "value": 0
+          },
+          {
+            "type": "focus",
+            "time": 789,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 790,
+            "value": "one",
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 807,
+            "target": "Details input"
+          },
+          {
+            "type": "focus",
+            "time": 847,
+            "target": "BUTTON"
+          },
+          {
+            "type": "child-click",
+            "time": 848,
+            "name": "Details"
+          },
+          {
+            "type": "focus",
+            "time": 874,
+            "target": "after"
+          },
+          {
+            "type": "focus",
+            "time": 904,
+            "target": "base-ui-_r_0_"
+          },
+          {
+            "type": "change",
+            "time": 905,
+            "value": 0,
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 937,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 938,
+            "value": "one",
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 972,
+            "target": "base-ui-_r_0_"
+          },
+          {
+            "type": "change",
+            "time": 978,
+            "value": 0,
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 1013,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 1021,
+            "value": "one",
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 1055,
+            "target": "base-ui-_r_0_"
+          },
+          {
+            "type": "change",
+            "time": 1062,
+            "value": 0,
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 1097,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 1104,
+            "value": "one",
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 1137,
+            "target": "base-ui-_r_0_"
+          },
+          {
+            "type": "change",
+            "time": 1143,
+            "value": 0,
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 1171,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 1179,
+            "value": "one",
+            "event": "click"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TP-01",
+      "scenario": "firefox-fixed-controlled",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "base-ui-_r_1_",
+        "ref": {
+          "tag": "DIV",
+          "id": "base-ui-_r_2_",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Overview input Overview count 0",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 155.1666717529297,
+              "width": 720,
+              "height": 25.599990844726562,
+              "top": 155.1666717529297,
+              "right": 744,
+              "bottom": 180.76666259765625,
+              "left": 24
+            }
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "time": 757,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 759,
+            "value": "one",
+            "event": "click"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TP-01",
+      "scenario": "firefox-null-controlled",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "base-ui-_r_1_",
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [],
+        "events": [
+          {
+            "type": "focus",
+            "time": 812,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 812,
+            "value": "one",
+            "event": "click"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "firefox-public-ids-omit",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QAOverviewDetailsOverview static readin",
+        "ref": {
+          "tag": "DIV",
+          "id": "base-ui-_r_2_",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Overview static reading content.",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 171.1666717529297,
+              "width": 720,
+              "height": 25.599990844726562,
+              "top": 171.1666717529297,
+              "right": 744,
+              "bottom": 196.76666259765625,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "firefox-public-ids-panel",
+      "pass": false,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QAOverviewDetailsOverview static readin",
+        "ref": {
+          "tag": "DIV",
+          "id": "consumer-panel-0",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": false
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "consumer-panel-0",
+            "text": "Overview static reading content.",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 171.1666717529297,
+              "width": 720,
+              "height": 25.599990844726562,
+              "top": 171.1666717529297,
+              "right": 744,
+              "bottom": 196.76666259765625,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "firefox-public-ids-tab",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QAOverviewDetailsOverview static readin",
+        "ref": {
+          "tag": "DIV",
+          "id": "base-ui-_r_2_",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "consumer-tab-0",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "consumer-tab-1",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Overview static reading content.",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "consumer-tab-0",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 171.1666717529297,
+              "width": 720,
+              "height": 25.599990844726562,
+              "top": 171.1666717529297,
+              "right": 744,
+              "bottom": 196.76666259765625,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "firefox-public-ids-both",
+      "pass": false,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QAOverviewDetailsOverview static readin",
+        "ref": {
+          "tag": "DIV",
+          "id": "consumer-panel-0",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "consumer-tab-0",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": false
+          },
+          {
+            "id": "consumer-tab-1",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "consumer-panel-0",
+            "text": "Overview static reading content.",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "consumer-tab-0",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 171.1666717529297,
+              "width": 720,
+              "height": 25.599990844726562,
+              "top": 171.1666717529297,
+              "right": 744,
+              "bottom": 196.76666259765625,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "firefox-public-ids-undefined",
+      "pass": false,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QAOverviewDetailsOverview static readin",
+        "ref": {
+          "tag": "DIV",
+          "id": "",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": false
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "",
+            "text": "Overview static reading content.",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 171.1666717529297,
+              "width": 720,
+              "height": 25.599990844726562,
+              "top": 171.1666717529297,
+              "right": 744,
+              "bottom": 196.76666259765625,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "firefox-base-ids-omit",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QABase overviewBase detailsBase overvie",
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Base overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Base details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Base overview content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 129.1666717529297,
+              "width": 720,
+              "height": 19,
+              "top": 129.1666717529297,
+              "right": 744,
+              "bottom": 148.1666717529297,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "firefox-base-ids-panel",
+      "pass": false,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QABase overviewBase detailsBase overvie",
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Base overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": false
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Base details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "consumer-panel-0",
+            "text": "Base overview content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 129.1666717529297,
+              "width": 720,
+              "height": 19,
+              "top": 129.1666717529297,
+              "right": 744,
+              "bottom": 148.1666717529297,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "firefox-base-ids-tab",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QABase overviewBase detailsBase overvie",
+        "tabs": [
+          {
+            "id": "consumer-tab-0",
+            "name": "Base overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "consumer-tab-1",
+            "name": "Base details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Base overview content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "consumer-tab-0",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 129.1666717529297,
+              "width": 720,
+              "height": 19,
+              "top": 129.1666717529297,
+              "right": 744,
+              "bottom": 148.1666717529297,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "firefox-base-ids-both",
+      "pass": false,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QABase overviewBase detailsBase overvie",
+        "tabs": [
+          {
+            "id": "consumer-tab-0",
+            "name": "Base overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": false
+          },
+          {
+            "id": "consumer-tab-1",
+            "name": "Base details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "consumer-panel-0",
+            "text": "Base overview content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "consumer-tab-0",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 129.1666717529297,
+              "width": 720,
+              "height": 19,
+              "top": 129.1666717529297,
+              "right": 744,
+              "bottom": 148.1666717529297,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "firefox-base-ids-undefined",
+      "pass": false,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QABase overviewBase detailsBase overvie",
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Base overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": false
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Base details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "",
+            "text": "Base overview content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 129.1666717529297,
+              "width": 720,
+              "height": 19,
+              "top": 129.1666717529297,
+              "right": 744,
+              "bottom": 148.1666717529297,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-08",
+      "scenario": "firefox-nested-independent",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "base-ui-_r_4_",
+        "ref": {
+          "tag": "DIV",
+          "id": "base-ui-_r_2_",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          },
+          {
+            "id": "base-ui-_r_3_",
+            "name": "Inner first",
+            "selected": "false",
+            "controls": "base-ui-_r_5_",
+            "targetExists": true
+          },
+          {
+            "id": "base-ui-_r_4_",
+            "name": "Inner second",
+            "selected": "true",
+            "controls": "base-ui-_r_6_",
+            "targetExists": true
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Parent overview contentInner firstInner secondInner first contentInner second content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 171.1666717529297,
+              "width": 720,
+              "height": 115.19999694824219,
+              "top": 171.1666717529297,
+              "right": 744,
+              "bottom": 286.3666687011719,
+              "left": 24
+            }
+          },
+          {
+            "id": "base-ui-_r_5_",
+            "text": "Inner first content",
+            "hidden": false,
+            "inert": true,
+            "labelledby": "base-ui-_r_3_",
+            "labelExists": true,
+            "display": "none",
+            "tabIndex": -1,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          {
+            "id": "base-ui-_r_6_",
+            "text": "Inner second content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_4_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 260.76666259765625,
+              "width": 720,
+              "height": 25.600006103515625,
+              "top": 260.76666259765625,
+              "right": 744,
+              "bottom": 286.3666687011719,
+              "left": 24
+            }
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "time": 733,
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "type": "panel-click",
+            "time": 734,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "TP-05",
+      "scenario": "firefox-constrained-rtl-200pct",
+      "pass": true,
+      "actual": {
+        "panel": {
+          "x": 76,
+          "y": 232.1666717529297,
+          "width": 260,
+          "height": 1465.5999755859375,
+          "top": 232.1666717529297,
+          "right": 336,
+          "bottom": 1697.7666473388672,
+          "left": 76
+        },
+        "parent": {
+          "x": 60,
+          "y": 8,
+          "width": 292,
+          "height": 1933.7666015625,
+          "top": 8,
+          "right": 352,
+          "bottom": 1941.7666015625,
+          "left": 60
+        },
+        "copy": {
+          "x": 76,
+          "y": 232.1666717529297,
+          "width": 260,
+          "height": 1280,
+          "top": 232.1666717529297,
+          "right": 336,
+          "bottom": 1512.1666717529297,
+          "left": 76
+        },
+        "after": {
+          "x": 147,
+          "y": 1711.7666015625,
+          "width": 189,
+          "height": 22,
+          "top": 1711.7666015625,
+          "right": 336,
+          "bottom": 1733.7666015625,
+          "left": 147
+        },
+        "scrollWidth": 292,
+        "clientWidth": 292,
+        "copyFont": "32px",
+        "dir": "rtl",
+        "color": "rgb(255, 220, 233)",
+        "background": "rgb(25, 9, 17)"
+      }
+    },
+    {
+      "id": "TP-06",
+      "scenario": "firefox-dark-expressive-rtl",
+      "pass": true,
+      "actual": {
+        "panel": {
+          "x": 76,
+          "y": 232.1666717529297,
+          "width": 260,
+          "height": 1465.5999755859375,
+          "top": 232.1666717529297,
+          "right": 336,
+          "bottom": 1697.7666473388672,
+          "left": 76
+        },
+        "parent": {
+          "x": 60,
+          "y": 8,
+          "width": 292,
+          "height": 1933.7666015625,
+          "top": 8,
+          "right": 352,
+          "bottom": 1941.7666015625,
+          "left": 60
+        },
+        "copy": {
+          "x": 76,
+          "y": 232.1666717529297,
+          "width": 260,
+          "height": 1280,
+          "top": 232.1666717529297,
+          "right": 336,
+          "bottom": 1512.1666717529297,
+          "left": 76
+        },
+        "after": {
+          "x": 147,
+          "y": 1711.7666015625,
+          "width": 189,
+          "height": 22,
+          "top": 1711.7666015625,
+          "right": 336,
+          "bottom": 1733.7666015625,
+          "left": 147
+        },
+        "scrollWidth": 292,
+        "clientWidth": 292,
+        "copyFont": "32px",
+        "dir": "rtl",
+        "color": "rgb(255, 220, 233)",
+        "background": "rgb(25, 9, 17)"
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "firefox-axe-default",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "id": "TP-08",
+      "scenario": "firefox-console",
+      "pass": false,
+      "actual": [
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=basic"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=basic"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=basic"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=basic"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=basic"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=basic"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=static"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=static"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=static"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=static"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=static"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=static"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=fixed"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=null"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=null"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=static&ids=omit"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=static&ids=panel"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=static&ids=tab"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=static&ids=both"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=static&ids=undefined"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=base&ids=omit"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=base&ids=panel"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=base&ids=tab"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=base&ids=both"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=base&ids=undefined"
+        },
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 6}]",
+          "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/tab-panel/harness-v1.html?mode=nested"
+        }
+      ]
+    },
+    {
+      "id": "TP-09",
+      "scenario": "webkit-native-props-ref",
+      "pass": true,
+      "actual": {
+        "tag": "DIV",
+        "id": "base-ui-_r_2_",
+        "title": "Native panel title",
+        "contract": "forwarded",
+        "className": "t1coc79r consumer-panel",
+        "lineHeight": "1.6"
+      }
+    },
+    {
+      "id": "TP-09",
+      "scenario": "webkit-native-event-bubble",
+      "pass": true,
+      "actual": [
+        {
+          "type": "focus",
+          "time": 889,
+          "target": "base-ui-_r_2_"
+        },
+        {
+          "type": "child-click",
+          "time": 890,
+          "name": "Overview"
+        },
+        {
+          "type": "panel-click",
+          "time": 890,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "TP-04",
+      "scenario": "webkit-fresh-pointer-first-basic",
+      "pass": true,
+      "actual": [
+        "panel-b",
+        "Details input",
+        "after",
+        "Native before",
+        "bare-panel"
+      ]
+    },
+    {
+      "id": "TP-01",
+      "scenario": "webkit-manual-arrows-enter",
+      "pass": true,
+      "actual": {
+        "beforeEnter": {
+          "version": "tab-panel-v1",
+          "viewport": {
+            "innerWidth": 1000,
+            "clientWidth": 1000
+          },
+          "focus": "base-ui-_r_1_",
+          "ref": {
+            "tag": "DIV",
+            "id": "base-ui-_r_2_",
+            "title": "Native panel title",
+            "contract": "forwarded",
+            "className": "t1coc79r consumer-panel",
+            "lineHeight": "1.6"
+          },
+          "tabs": [
+            {
+              "id": "base-ui-_r_0_",
+              "name": "Overview",
+              "selected": "true",
+              "controls": "base-ui-_r_2_",
+              "targetExists": true
+            },
+            {
+              "id": "base-ui-_r_1_",
+              "name": "Details",
+              "selected": "false",
+              "controls": null,
+              "targetExists": false
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_2_",
+              "text": "Overview static reading content.",
+              "hidden": false,
+              "inert": false,
+              "labelledby": "base-ui-_r_0_",
+              "labelExists": true,
+              "display": "block",
+              "tabIndex": 0,
+              "rect": {
+                "x": 24,
+                "y": 169.46875,
+                "width": 720,
+                "height": 25.59375,
+                "top": 169.46875,
+                "right": 744,
+                "bottom": 195.0625,
+                "left": 24
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "focus",
+              "time": 739,
+              "target": "before"
+            },
+            {
+              "type": "focus",
+              "time": 741,
+              "target": "base-ui-_r_0_"
+            },
+            {
+              "type": "focus",
+              "time": 760,
+              "target": "base-ui-_r_1_"
+            }
+          ]
+        },
+        "afterEnter": {
+          "version": "tab-panel-v1",
+          "viewport": {
+            "innerWidth": 1000,
+            "clientWidth": 1000
+          },
+          "focus": "base-ui-_r_1_",
+          "ref": {
+            "tag": "DIV",
+            "id": "base-ui-_r_2_",
+            "title": "Native panel title",
+            "contract": "forwarded",
+            "className": "t1coc79r consumer-panel",
+            "lineHeight": "1.6"
+          },
+          "tabs": [
+            {
+              "id": "base-ui-_r_0_",
+              "name": "Overview",
+              "selected": "false",
+              "controls": "base-ui-_r_2_",
+              "targetExists": true
+            },
+            {
+              "id": "base-ui-_r_1_",
+              "name": "Details",
+              "selected": "true",
+              "controls": "base-ui-_r_3_",
+              "targetExists": true
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_2_",
+              "text": "Overview static reading content.",
+              "hidden": false,
+              "inert": true,
+              "labelledby": "base-ui-_r_0_",
+              "labelExists": true,
+              "display": "none",
+              "tabIndex": -1,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              }
+            },
+            {
+              "id": "base-ui-_r_3_",
+              "text": "Details static reading content.",
+              "hidden": false,
+              "inert": false,
+              "labelledby": "base-ui-_r_1_",
+              "labelExists": true,
+              "display": "block",
+              "tabIndex": 0,
+              "rect": {
+                "x": 24,
+                "y": 169.46875,
+                "width": 720,
+                "height": 25.59375,
+                "top": 169.46875,
+                "right": 744,
+                "bottom": 195.0625,
+                "left": 24
+              }
+            }
+          ],
+          "events": [
+            {
+              "type": "focus",
+              "time": 739,
+              "target": "before"
+            },
+            {
+              "type": "focus",
+              "time": 741,
+              "target": "base-ui-_r_0_"
+            },
+            {
+              "type": "focus",
+              "time": 760,
+              "target": "base-ui-_r_1_"
+            },
+            {
+              "type": "change",
+              "time": 762,
+              "value": "one",
+              "event": "click"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "TP-04",
+      "scenario": "webkit-keyboard-static-panel-entry-exit",
+      "pass": true,
+      "actual": {
+        "keyboard": [
+          "base-ui-_r_0_",
+          "panel-b",
+          "after",
+          "panel-b"
+        ],
+        "webkitAlternate": false
+      }
+    },
+    {
+      "id": "TP-02",
+      "scenario": "webkit-kept-hidden-state-unmounted-reset",
+      "pass": true,
+      "actual": {
+        "hidden": {
+          "hidden": true,
+          "inert": true,
+          "display": "none",
+          "rects": 0,
+          "childRectCount": 0
+        },
+        "keptAX": "- tablist \"Panel sections\":\n  - tab \"Overview\"\n  - tab \"Details\" [selected]\n- tabpanel \"Details\":\n  - text: Details input\n  - textbox \"Details input\": details changed\n  - button \"Details count 1\"",
+        "keptNext": "after",
+        "aIdentity": "1",
+        "kept": {
+          "identity": "1",
+          "value": "overview retained",
+          "count": 1
+        },
+        "remounted": {
+          "value": "Details initial",
+          "count": 1
+        }
+      }
+    },
+    {
+      "id": "TP-01",
+      "scenario": "webkit-rapid-selection",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "base-ui-_r_1_",
+        "ref": {
+          "tag": "DIV",
+          "id": "base-ui-_r_2_",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "false",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "true",
+            "controls": "base-ui-_r_3_",
+            "targetExists": true
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Overview input Overview count 1",
+            "hidden": true,
+            "inert": true,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "none",
+            "tabIndex": -1,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          {
+            "id": "base-ui-_r_3_",
+            "text": "Details input Details count 0",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_1_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 153.46875,
+              "width": 720,
+              "height": 25.59375,
+              "top": 153.46875,
+              "right": 744,
+              "bottom": 179.0625,
+              "left": 24
+            }
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "time": 749,
+            "target": "Overview input"
+          },
+          {
+            "type": "focus",
+            "time": 803,
+            "target": "base-ui-_r_2_"
+          },
+          {
+            "type": "child-click",
+            "time": 804,
+            "name": "Overview"
+          },
+          {
+            "type": "panel-click",
+            "time": 804,
+            "value": 0
+          },
+          {
+            "type": "focus",
+            "time": 840,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 841,
+            "value": "one",
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 846,
+            "target": "Details input"
+          },
+          {
+            "type": "focus",
+            "time": 871,
+            "target": "base-ui-_r_3_"
+          },
+          {
+            "type": "child-click",
+            "time": 872,
+            "name": "Details"
+          },
+          {
+            "type": "focus",
+            "time": 892,
+            "target": "after"
+          },
+          {
+            "type": "focus",
+            "time": 920,
+            "target": "base-ui-_r_0_"
+          },
+          {
+            "type": "change",
+            "time": 924,
+            "value": 0,
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 954,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 954,
+            "value": "one",
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 1002,
+            "target": "base-ui-_r_0_"
+          },
+          {
+            "type": "change",
+            "time": 1009,
+            "value": 0,
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 1052,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 1059,
+            "value": "one",
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 1103,
+            "target": "base-ui-_r_0_"
+          },
+          {
+            "type": "change",
+            "time": 1109,
+            "value": 0,
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 1154,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 1166,
+            "value": "one",
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 1219,
+            "target": "base-ui-_r_0_"
+          },
+          {
+            "type": "change",
+            "time": 1226,
+            "value": 0,
+            "event": "click"
+          },
+          {
+            "type": "focus",
+            "time": 1269,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 1289,
+            "value": "one",
+            "event": "click"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TP-01",
+      "scenario": "webkit-fixed-controlled",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "base-ui-_r_1_",
+        "ref": {
+          "tag": "DIV",
+          "id": "base-ui-_r_2_",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Overview input Overview count 0",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 153.46875,
+              "width": 720,
+              "height": 25.59375,
+              "top": 153.46875,
+              "right": 744,
+              "bottom": 179.0625,
+              "left": 24
+            }
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "time": 785,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 786,
+            "value": "one",
+            "event": "click"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TP-01",
+      "scenario": "webkit-null-controlled",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "base-ui-_r_1_",
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [],
+        "events": [
+          {
+            "type": "focus",
+            "time": 792,
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "type": "change",
+            "time": 793,
+            "value": "one",
+            "event": "click"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "webkit-public-ids-omit",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QAOverviewDetailsOverview static readin",
+        "ref": {
+          "tag": "DIV",
+          "id": "base-ui-_r_2_",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Overview static reading content.",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 169.46875,
+              "width": 720,
+              "height": 25.59375,
+              "top": 169.46875,
+              "right": 744,
+              "bottom": 195.0625,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "webkit-public-ids-panel",
+      "pass": false,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QAOverviewDetailsOverview static readin",
+        "ref": {
+          "tag": "DIV",
+          "id": "consumer-panel-0",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": false
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "consumer-panel-0",
+            "text": "Overview static reading content.",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 169.46875,
+              "width": 720,
+              "height": 25.59375,
+              "top": 169.46875,
+              "right": 744,
+              "bottom": 195.0625,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "webkit-public-ids-tab",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QAOverviewDetailsOverview static readin",
+        "ref": {
+          "tag": "DIV",
+          "id": "base-ui-_r_2_",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "consumer-tab-0",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "consumer-tab-1",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Overview static reading content.",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "consumer-tab-0",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 169.46875,
+              "width": 720,
+              "height": 25.59375,
+              "top": 169.46875,
+              "right": 744,
+              "bottom": 195.0625,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "webkit-public-ids-both",
+      "pass": false,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QAOverviewDetailsOverview static readin",
+        "ref": {
+          "tag": "DIV",
+          "id": "consumer-panel-0",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "consumer-tab-0",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": false
+          },
+          {
+            "id": "consumer-tab-1",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "consumer-panel-0",
+            "text": "Overview static reading content.",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "consumer-tab-0",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 169.46875,
+              "width": 720,
+              "height": 25.59375,
+              "top": 169.46875,
+              "right": 744,
+              "bottom": 195.0625,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "webkit-public-ids-undefined",
+      "pass": false,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QAOverviewDetailsOverview static readin",
+        "ref": {
+          "tag": "DIV",
+          "id": "",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": false
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "",
+            "text": "Overview static reading content.",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 169.46875,
+              "width": 720,
+              "height": 25.59375,
+              "top": 169.46875,
+              "right": 744,
+              "bottom": 195.0625,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "webkit-base-ids-omit",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QABase overviewBase detailsBase overvie",
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Base overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Base details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Base overview content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 125.78125,
+              "width": 720,
+              "height": 19,
+              "top": 125.78125,
+              "right": 744,
+              "bottom": 144.78125,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "webkit-base-ids-panel",
+      "pass": false,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QABase overviewBase detailsBase overvie",
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Base overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": false
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Base details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "consumer-panel-0",
+            "text": "Base overview content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 125.78125,
+              "width": 720,
+              "height": 19,
+              "top": 125.78125,
+              "right": 744,
+              "bottom": 144.78125,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "webkit-base-ids-tab",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QABase overviewBase detailsBase overvie",
+        "tabs": [
+          {
+            "id": "consumer-tab-0",
+            "name": "Base overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "consumer-tab-1",
+            "name": "Base details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Base overview content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "consumer-tab-0",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 125.78125,
+              "width": 720,
+              "height": 19,
+              "top": 125.78125,
+              "right": 744,
+              "bottom": 144.78125,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "webkit-base-ids-both",
+      "pass": false,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QABase overviewBase detailsBase overvie",
+        "tabs": [
+          {
+            "id": "consumer-tab-0",
+            "name": "Base overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": false
+          },
+          {
+            "id": "consumer-tab-1",
+            "name": "Base details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "consumer-panel-0",
+            "text": "Base overview content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "consumer-tab-0",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 125.78125,
+              "width": 720,
+              "height": 19,
+              "top": 125.78125,
+              "right": 744,
+              "bottom": 144.78125,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "webkit-base-ids-undefined",
+      "pass": false,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "TabPanel independent QABase overviewBase detailsBase overvie",
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Base overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": false
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Base details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "",
+            "text": "Base overview content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 125.78125,
+              "width": 720,
+              "height": 19,
+              "top": 125.78125,
+              "right": 744,
+              "bottom": 144.78125,
+              "left": 24
+            }
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "id": "TP-08",
+      "scenario": "webkit-nested-independent",
+      "pass": true,
+      "actual": {
+        "version": "tab-panel-v1",
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        },
+        "focus": "base-ui-_r_4_",
+        "ref": {
+          "tag": "DIV",
+          "id": "base-ui-_r_2_",
+          "title": "Native panel title",
+          "contract": "forwarded",
+          "className": "t1coc79r consumer-panel",
+          "lineHeight": "1.6"
+        },
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "name": "Overview",
+            "selected": "true",
+            "controls": "base-ui-_r_2_",
+            "targetExists": true
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "name": "Details",
+            "selected": "false",
+            "controls": null,
+            "targetExists": false
+          },
+          {
+            "id": "base-ui-_r_3_",
+            "name": "Inner first",
+            "selected": "false",
+            "controls": "base-ui-_r_5_",
+            "targetExists": true
+          },
+          {
+            "id": "base-ui-_r_4_",
+            "name": "Inner second",
+            "selected": "true",
+            "controls": "base-ui-_r_6_",
+            "targetExists": true
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "text": "Parent overview contentInner firstInner secondInner first contentInner second content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 169.46875,
+              "width": 720,
+              "height": 115.1875,
+              "top": 169.46875,
+              "right": 744,
+              "bottom": 284.65625,
+              "left": 24
+            }
+          },
+          {
+            "id": "base-ui-_r_5_",
+            "text": "Inner first content",
+            "hidden": false,
+            "inert": true,
+            "labelledby": "base-ui-_r_3_",
+            "labelExists": true,
+            "display": "none",
+            "tabIndex": -1,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          },
+          {
+            "id": "base-ui-_r_6_",
+            "text": "Inner second content",
+            "hidden": false,
+            "inert": false,
+            "labelledby": "base-ui-_r_4_",
+            "labelExists": true,
+            "display": "block",
+            "tabIndex": 0,
+            "rect": {
+              "x": 24,
+              "y": 259.0625,
+              "width": 720,
+              "height": 25.59375,
+              "top": 259.0625,
+              "right": 744,
+              "bottom": 284.65625,
+              "left": 24
+            }
+          }
+        ],
+        "events": [
+          {
+            "type": "focus",
+            "time": 734,
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "type": "panel-click",
+            "time": 735,
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "TP-05",
+      "scenario": "webkit-constrained-rtl-200pct",
+      "pass": true,
+      "actual": {
+        "panel": {
+          "x": 76,
+          "y": 230.15625,
+          "width": 260,
+          "height": 1465.25,
+          "top": 230.15625,
+          "right": 336,
+          "bottom": 1695.40625,
+          "left": 76
+        },
+        "parent": {
+          "x": 60,
+          "y": 8,
+          "width": 292,
+          "height": 1893.40625,
+          "top": 8,
+          "right": 352,
+          "bottom": 1901.40625,
+          "left": 60
+        },
+        "copy": {
+          "x": 76,
+          "y": 230.15625,
+          "width": 260,
+          "height": 1279.6875,
+          "top": 230.15625,
+          "right": 336,
+          "bottom": 1509.84375,
+          "left": 76
+        },
+        "after": {
+          "x": 182.125,
+          "y": 1710.6875,
+          "width": 153.875,
+          "height": 21,
+          "top": 1710.6875,
+          "right": 336,
+          "bottom": 1731.6875,
+          "left": 182.125
+        },
+        "scrollWidth": 292,
+        "clientWidth": 292,
+        "copyFont": "32px",
+        "dir": "rtl",
+        "color": "rgb(255, 220, 233)",
+        "background": "rgb(25, 9, 17)"
+      }
+    },
+    {
+      "id": "TP-06",
+      "scenario": "webkit-dark-expressive-rtl",
+      "pass": true,
+      "actual": {
+        "panel": {
+          "x": 76,
+          "y": 230.15625,
+          "width": 260,
+          "height": 1465.25,
+          "top": 230.15625,
+          "right": 336,
+          "bottom": 1695.40625,
+          "left": 76
+        },
+        "parent": {
+          "x": 60,
+          "y": 8,
+          "width": 292,
+          "height": 1893.40625,
+          "top": 8,
+          "right": 352,
+          "bottom": 1901.40625,
+          "left": 60
+        },
+        "copy": {
+          "x": 76,
+          "y": 230.15625,
+          "width": 260,
+          "height": 1279.6875,
+          "top": 230.15625,
+          "right": 336,
+          "bottom": 1509.84375,
+          "left": 76
+        },
+        "after": {
+          "x": 182.125,
+          "y": 1710.6875,
+          "width": 153.875,
+          "height": 21,
+          "top": 1710.6875,
+          "right": 336,
+          "bottom": 1731.6875,
+          "left": 182.125
+        },
+        "scrollWidth": 292,
+        "clientWidth": 292,
+        "copyFont": "32px",
+        "dir": "rtl",
+        "color": "rgb(255, 220, 233)",
+        "background": "rgb(25, 9, 17)"
+      }
+    },
+    {
+      "id": "TP-03",
+      "scenario": "webkit-axe-default",
+      "pass": true,
+      "actual": []
+    },
+    {
+      "id": "TP-08",
+      "scenario": "webkit-console",
+      "pass": true,
+      "actual": []
+    }
+  ],
+  "anomalies": [],
+  "finishedAt": "2026-11-29T20:59:59.271Z"
+}

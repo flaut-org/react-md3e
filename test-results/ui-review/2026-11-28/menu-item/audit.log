@@ -1,0 +1,229 @@
+{
+  "versions": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "cases": [
+    {
+      "name": "S1 Storybook MenuItem",
+      "completed": true
+    },
+    {
+      "name": "chromium pointer-first Tab exit",
+      "completed": true
+    },
+    {
+      "name": "chromium pointer-first ShiftTab exit",
+      "completed": true
+    },
+    {
+      "name": "chromium keyboard disabled, endpoints,typeahead",
+      "completed": true
+    },
+    {
+      "name": "chromium cancellation,persistent,selection,disabledlink",
+      "completed": true
+    },
+    {
+      "name": "chromium default-action",
+      "completed": true
+    },
+    {
+      "name": "chromium native-link",
+      "completed": true
+    },
+    {
+      "name": "chromium native-hidden",
+      "completed": true
+    },
+    {
+      "name": "chromium densities",
+      "completed": true
+    },
+    {
+      "name": "chromium RTL visual/semantic",
+      "completed": true
+    },
+    {
+      "name": "chromium long-constrained resize",
+      "completed": true
+    },
+    {
+      "name": "chromium 200percent text",
+      "completed": true
+    },
+    {
+      "name": "chromium nested-Dialog-and-submenu",
+      "completed": false,
+      "error": "Error: locator.waitFor: Error: strict mode violation: getByTestId('nested-action') resolved to 2 elements:\n    1) <div tabindex=\"-1\" role=\"menuitem\" class=\"m1gepkuw\" id=\"base-ui-_r_1e_\" data-md3-menu-item=\"\" data-selected=\"false\" aria-labelledby=\"_r_1c_\" data-testid=\"nested-action\">…</div> aka locator('#base-ui-_r_1e_')\n    2) <div tabindex=\"0\" role=\"menuitem\" class=\"m1gepkuw\" id=\"base-ui-_r_2u_\" data-highlighted=\"\" data-md3-menu-item=\"\" data-selected=\"false\" aria-labelledby=\"_r_2s_\" data-testid=\"nested-action\">…</div> aka getByRole('menuitem', { name: 'Nested command' })\n\nCall log:\n\u001b[2m  - waiting for getByTestId('nested-action') to be visible\u001b[22m\n"
+    },
+    {
+      "name": "Chromium axe unfiltered + states",
+      "completed": true
+    },
+    {
+      "name": "Chromium light standard visual",
+      "completed": true
+    },
+    {
+      "name": "Chromium light vibrant visual",
+      "completed": true
+    },
+    {
+      "name": "Chromium dark standard visual",
+      "completed": true
+    },
+    {
+      "name": "Chromium dark vibrant visual",
+      "completed": true
+    },
+    {
+      "name": "Chromium forcedcolors with native controls",
+      "completed": true
+    },
+    {
+      "name": "chromium motion no-preference",
+      "completed": true
+    },
+    {
+      "name": "chromium motion reduce",
+      "completed": true
+    },
+    {
+      "name": "firefox pointer-first Tab exit",
+      "completed": true
+    },
+    {
+      "name": "firefox pointer-first ShiftTab exit",
+      "completed": true
+    },
+    {
+      "name": "firefox keyboard disabled, endpoints,typeahead",
+      "completed": true
+    },
+    {
+      "name": "firefox cancellation,persistent,selection,disabledlink",
+      "completed": true
+    },
+    {
+      "name": "firefox default-action",
+      "completed": true
+    },
+    {
+      "name": "firefox native-link",
+      "completed": true
+    },
+    {
+      "name": "firefox native-hidden",
+      "completed": true
+    },
+    {
+      "name": "firefox densities",
+      "completed": true
+    },
+    {
+      "name": "firefox RTL visual/semantic",
+      "completed": true
+    },
+    {
+      "name": "firefox long-constrained resize",
+      "completed": true
+    },
+    {
+      "name": "firefox 200percent text",
+      "completed": true
+    },
+    {
+      "name": "firefox nested-Dialog-and-submenu",
+      "completed": false,
+      "error": "Error: locator.waitFor: Error: strict mode violation: getByTestId('nested-action') resolved to 2 elements:\n    1) <div tabindex=\"-1\" role=\"menuitem\" class=\"m1gepkuw\" id=\"base-ui-_r_1e_\" data-md3-menu-item=\"\" data-selected=\"false\" aria-labelledby=\"_r_1c_\" data-testid=\"nested-action\">…</div> aka locator('#base-ui-_r_1e_')\n    2) <div tabindex=\"0\" role=\"menuitem\" class=\"m1gepkuw\" id=\"base-ui-_r_2u_\" data-highlighted=\"\" data-md3-menu-item=\"\" data-selected=\"false\" aria-labelledby=\"_r_2s_\" data-testid=\"nested-action\">…</div> aka getByRole('menuitem', { name: 'Nested command' })\n\nCall log:\n\u001b[2m  - waiting for getByTestId('nested-action') to be visible\u001b[22m\n"
+    },
+    {
+      "name": "firefox motion no-preference",
+      "completed": true
+    },
+    {
+      "name": "firefox motion reduce",
+      "completed": true
+    },
+    {
+      "name": "webkit pointer-first Tab exit",
+      "completed": true
+    },
+    {
+      "name": "webkit pointer-first ShiftTab exit",
+      "completed": true
+    },
+    {
+      "name": "webkit keyboard disabled, endpoints,typeahead",
+      "completed": true
+    },
+    {
+      "name": "webkit cancellation,persistent,selection,disabledlink",
+      "completed": true
+    },
+    {
+      "name": "webkit default-action",
+      "completed": true
+    },
+    {
+      "name": "webkit native-link",
+      "completed": true
+    },
+    {
+      "name": "webkit native-hidden",
+      "completed": true
+    },
+    {
+      "name": "webkit densities",
+      "completed": true
+    },
+    {
+      "name": "webkit RTL visual/semantic",
+      "completed": true
+    },
+    {
+      "name": "webkit long-constrained resize",
+      "completed": true
+    },
+    {
+      "name": "webkit 200percent text",
+      "completed": true
+    },
+    {
+      "name": "webkit nested-Dialog-and-submenu",
+      "completed": false,
+      "error": "Error: locator.waitFor: Error: strict mode violation: getByTestId('nested-action') resolved to 2 elements:\n    1) <div tabindex=\"-1\" role=\"menuitem\" class=\"m1gepkuw\" id=\"base-ui-_r_1e_\" data-md3-menu-item=\"\" data-selected=\"false\" aria-labelledby=\"_r_1c_\" data-testid=\"nested-action\">…</div> aka locator('#base-ui-_r_1e_')\n    2) <div tabindex=\"0\" role=\"menuitem\" class=\"m1gepkuw\" id=\"base-ui-_r_2u_\" data-highlighted=\"\" data-md3-menu-item=\"\" data-selected=\"false\" aria-labelledby=\"_r_2s_\" data-testid=\"nested-action\">…</div> aka getByRole('menuitem', { name: 'Nested command' })\n\nCall log:\n\u001b[2m  - waiting for getByTestId('nested-action') to be visible\u001b[22m\n"
+    },
+    {
+      "name": "webkit motion no-preference",
+      "completed": true
+    },
+    {
+      "name": "webkit motion reduce",
+      "completed": true
+    },
+    {
+      "name": "Chromium emulated touch density-3",
+      "completed": true
+    },
+    {
+      "name": "Production Next server composition/hydration",
+      "completed": true
+    }
+  ],
+  "console": [
+    {
+      "query": "",
+      "type": "warning",
+      "text": "[JavaScript Warning: \"This site appears to use a scroll-linked positioning effect. This may not work well with asynchronous panning; see https://firefox-source-docs.mozilla.org/performance/scroll-linked_effects.html for further details and to join the discussion on related tools and features!\" {file: \"http://127.0.0.1:6206/test-results/ui-review/2026-11-28/menu-item/harness.html?#destination\" line: 0}]"
+    }
+  ],
+  "errors": [
+    {
+      "query": "scenario=nested&clipped",
+      "error": "ResizeObserver loop completed with undelivered notifications."
+    }
+  ]
+}

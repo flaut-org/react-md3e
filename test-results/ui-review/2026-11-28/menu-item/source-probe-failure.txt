@@ -1,0 +1,14 @@
+Reference consultation, before library UI observation.
+source-expand.mjs first expansion attempt failed:
+locator.click: strict mode violation: getByText('Menus - Common', { exact: true }) resolved to 2 elements:
+1) span.active-token-set-button__text
+2) div[role=tooltip]
+No library UI was visited. The source-page locator was narrowed and then expand_all used successfully.
+
+Native frame composition first attempted Python PIL, which was unavailable:
+ModuleNotFoundError: No module named 'PIL'
+Native PNG extraction succeeded with the installed Playwright ffmpeg. Contact composition used installed sharp;
+each tile is an unscaled crop of its retained full native frame with an added label outside the image.
+
+Nonessential final own-process inspection was denied by the sandbox (ps: operation not permitted).
+All browser-owning scripts nevertheless returned exit0 through their context.close/browser.close finally blocks.

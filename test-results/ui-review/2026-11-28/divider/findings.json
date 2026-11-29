@@ -1,0 +1,120 @@
+[
+  {
+    "id": "DIV-F01",
+    "component": "Divider",
+    "title": "Vertical Divider exceeds a definite-height icon row when inherited text size is larger",
+    "category": "bug",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "Vertical Divider has an undocumented one-em minimum height. In a valid 24px icon-only flex row with inherited 32px font size, its rule becomes 32px and extends 8px below the row even with flexItem. The icons still fit the 24px row. Smaller definite-height parents show the same mechanism. This violates the documented vertical stretch contract and the derived containment invariant; the issue is visual bleed in compact or enlarged-text compositions.",
+    "steps": [
+      "Open the immutable harness-v4.html with the built public package.",
+      "Compare the two 24px icon rows, which differ only in inherited font size: 16px versus 32px.",
+      "Inspect the vertical Divider flexItem rule and compare its bounding rectangle with its parent."
+    ],
+    "expected": "The vertical rule spans the configured 24px row and stays within it, independent of irrelevant inherited text size. A supported minimum would need an explicit contract and an alternative way to fit definite-height icon layouts.",
+    "actual": "At font-size:16px the rule is 1x24px; at font-size:32px it is 1x32px, with 8px bottom overflow. Identical outcome in all three engines. Parents of 8px and 12px at 16px font render a 16px rule; native styled hr control fits the configured 8px height.",
+    "environment": "macOS 27.2.1 (26B131), arm64; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2; built public package at HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; diagnostic Vite 6206; viewport 1000x700, deviceScaleFactor 2.",
+    "invariantIds": [
+      "DIV-G03",
+      "DIV-G02",
+      "DIV-L01"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/divider.md",
+        "note": "Public vertical definite-height/flexItem contract; no text-relative minimum or variant/orientation restriction documented."
+      },
+      {
+        "url": "https://m3.material.io/components/divider/guidelines",
+        "note": "Rendered in Chromium, 2026-11-28; simple line for separating content, including vertical layout. Web containment criterion is derived, not a quoted MD3 minimum."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/androidx/androidx/160825094a81825468a95b115bfb1b541e549856/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Divider.kt",
+        "note": "Pinned official AndroidX reference successfully read by direct HTTPS; vertical line fills supplied maximum height without a font-based minimum. Android implementation is supporting rationale, not automatic web parity."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/divider/images/v4/chromium-font-and-insets.png",
+      "test-results/ui-review/2026-11-28/divider/images/v4/firefox-font-and-insets.png",
+      "test-results/ui-review/2026-11-28/divider/images/v4/webkit-font-and-insets.png",
+      "test-results/ui-review/2026-11-28/divider/raw/audit-controls-v4.json",
+      "test-results/ui-review/2026-11-28/divider/harness-v4.tsx",
+      "test-results/ui-review/2026-11-28/divider/raw/audit-boundaries-v3.json"
+    ],
+    "rootCause": "divider.styles.ts applies minBlockSize:'1em' to every vertical divider, including explicitly sized containers and flexItem. The minimum wins over percentage/stretch sizing.",
+    "suggestedSolution": "Allow the vertical rule to fit a definite parent or flex cross-size. If a fallback minimum is needed for unconstrained standalone usage, restrict it to that case rather than making explicit parent sizing depend on inherited text metrics.",
+    "acceptanceCriteria": [
+      "24px icon-only rows contain the Divider at both 16px and 32px inherited font sizes.",
+      "Vertical flexItem and definite-height standalone cases preserve one-pixel thickness and fit supported short parents.",
+      "No new client-side measurement is introduced for this passive component."
+    ],
+    "regressionRecommendations": [
+      "Assert actual paired parent/divider rectangles for fixed 24px icon rows under 200% text size in Chromium, Firefox and WebKit.",
+      "Include 8px, 12px and 24px parent boundary controls and a normal auto-height flex row.",
+      "Preserve the existing decorative, orientation, SSR and RTL checks."
+    ],
+    "affectedComponents": [
+      "Divider"
+    ]
+  },
+  {
+    "id": "DIV-F02",
+    "component": "Divider",
+    "title": "Vertical inset and middle Dividers overflow a definite-height non-flex container",
+    "category": "bug",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "The public API permits inset and middle variants with vertical orientation without flexItem. Inside an ordinary definite-height container that prevents margin collapse, the line retains 100% height and then adds block-start spacing, extending beyond its parent. Plain blocks can mask the problem through margin collapse. The same-size flexItem control remains contained.",
+    "steps": [
+      "Create a 64px-high, display:flow-root container.",
+      "Render <Divider orientation=\"vertical\" variant=\"inset\" /> or variant=\"middle\" without flexItem.",
+      "Compare actual divider top/bottom with the parent; compare a 64px flex row using middle and flexItem."
+    ],
+    "expected": "A supported vertical variant in a definite-height parent stays within that parent; insets reduce usable rule length or use another contained layout. Enabling flexItem should not be required for the documented non-flex definite-height case.",
+    "actual": "Both inset and middle render a 64px-high line whose top is 16px below the 64px parent top, so the rule ends 16px below the parent. The flexItem middle control is 32px high with 16px space at both ends. All three engines reproduce this.",
+    "environment": "macOS 27.2.1 (26B131), arm64; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2; built public package at HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; diagnostic Vite 6206; viewport 1000x700, deviceScaleFactor 2.",
+    "invariantIds": [
+      "DIV-G03",
+      "DIV-L01"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/divider.md",
+        "note": "Public vertical definite-height/flexItem contract; no text-relative minimum or variant/orientation restriction documented."
+      },
+      {
+        "url": "https://m3.material.io/components/divider/guidelines",
+        "note": "Rendered in Chromium, 2026-11-28; simple line for separating content, including vertical layout. Web containment criterion is derived, not a quoted MD3 minimum."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/divider/divider.types.ts",
+        "note": "All variants are accepted with both orientations; flexItem is optional."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/divider/images/v4/chromium-font-and-insets.png",
+      "test-results/ui-review/2026-11-28/divider/images/v4/firefox-font-and-insets.png",
+      "test-results/ui-review/2026-11-28/divider/images/v4/webkit-font-and-insets.png",
+      "test-results/ui-review/2026-11-28/divider/raw/audit-controls-v4.json",
+      "test-results/ui-review/2026-11-28/divider/harness-v4.tsx"
+    ],
+    "rootCause": "Vertical default blockSize:'100%' is combined with marginBlockStart:16 or marginBlock:16. The percentage height does not subtract these margins. Noncollapsing parent layout exposes the overflow; flexItem switches blockSize to auto and fits.",
+    "suggestedSolution": "Account for vertical variant spacing when calculating available block size, while preserving native CSS layout and the intended 16px block insets. Document the vertical adaptation explicitly.",
+    "acceptanceCriteria": [
+      "Inset and middle vertical dividers fit a 64px non-flex definite-height container, including flow-root, padding or overflow contexts.",
+      "Middle retains usable contained spacing at both ends; inset retains its intended logical start spacing.",
+      "The existing flexItem and horizontal variants keep their dimensions and RTL behavior."
+    ],
+    "regressionRecommendations": [
+      "Assert actual parent-relative top and bottom bounds for vertical fullWidth, inset and middle without flexItem in a noncollapsing definite-height parent.",
+      "Include a plain block control to reveal margin-collapse masking, plus flexItem controls.",
+      "Run at least the three current browser engines; do not use only computed height or margin assertions."
+    ],
+    "affectedComponents": [
+      "Divider"
+    ]
+  }
+]

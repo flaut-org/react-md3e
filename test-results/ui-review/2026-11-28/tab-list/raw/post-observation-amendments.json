@@ -1,0 +1,29 @@
+{
+  "recordedAt": "2026-11-29T20:48:05.708Z",
+  "amendments": [
+    {
+      "revision": "v1.2",
+      "id": "TL-09",
+      "timing": "after observation and initial native-frame review",
+      "reason": "Parent requests stricter50ms cadence adequacy for consolidation. Immutable TabListv1declared100ms beforeUI. Preserve both assessments;97.8msstandard-normal and51.3msexpressive-reduce meetoriginal but do notmeetstricter50msbound, soaffectedbroadmotionclaimsUNVERIFIED; no automaticnativeframeoverride."
+    },
+    {
+      "revision": "v1.3",
+      "id": "TL-01",
+      "timing": "after observing axe failure",
+      "reason": "v2 omitted-idcontrol usedexplicit id={undefined}; v3omitsproperty entirely todiscriminate fixture from associationAPI. Firstv3runner failedaxe becausebrowser.newPageconveniencecontextdoesnotallowauxiliarypage; v4usesexplicitbrowser.newContext. No productjudgment fromthatfailure."
+    },
+    {
+      "revision": "v1.4",
+      "id": "TL-09",
+      "timing": "after nativevideo extraction observation",
+      "reason": "Firstnativecontactsheetlast1.4seccontainedmostlysettledframes. Preservedoriginal; v2extracts0.55–1.65s and actually showsnormalintermediateposes/reducedinstantposes. No video orcomponentmodified."
+    },
+    {
+      "revision": "v1.2 withdrawal",
+      "recordedAt": "2026-11-29T20:54:22.072Z",
+      "timing": "after observation; parent corrected its own orchestration assumption",
+      "reason": "Parent withdrew stricter50ms request after verifying original TabListv1 and shared utility100ms. Original100ms criterion is retained unchanged. No rerun or threshold relaxation occurred; actual97.8/51.3ms gaps remain disclosed."
+    }
+  ]
+}

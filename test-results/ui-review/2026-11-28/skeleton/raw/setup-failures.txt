@@ -1,0 +1,5 @@
+2026-11-28: First command redirected audit-v1.log before driver-created raw/ existed.
+Shell returned `zsh:1: no such file or directory: .../skeleton/raw/audit-v1.log` (exit 1).
+No browser or component ran. Created owned output directories, then reran unchanged driver.
+Readiness fetch: Storybook index succeeded; Vite root / returned 404 because no root index exists.
+Exact diagnostic HTML URL is used. These are diagnostic setup artifacts, not component findings.

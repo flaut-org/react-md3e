@@ -1,0 +1,2047 @@
+{
+  "component": "SplitButton",
+  "scope": "Focused exposed native hidden and custom action-root leads only; completed audit preserved",
+  "inventory": "native-contract-inventory.md",
+  "priorExposure": "Parent reported sibling hidden/custom-root mechanisms before criteria; no sibling results used as proof",
+  "startedAt": "2026-11-28T22:04:47.846Z",
+  "typeControl": {
+    "compiler": "6.0.3",
+    "diagnostics": [
+      {
+        "code": 2882,
+        "message": "Cannot find module or type declarations for side-effect import of '@fontsource/roboto/400.css'."
+      },
+      {
+        "code": 2882,
+        "message": "Cannot find module or type declarations for side-effect import of '@fontsource/roboto/500.css'."
+      },
+      {
+        "code": 2339,
+        "message": "Property '__nativeContract' does not exist on type 'Window & typeof globalThis'."
+      },
+      {
+        "code": 2339,
+        "message": "Property '__nativeContract' does not exist on type 'Window & typeof globalThis'."
+      },
+      {
+        "code": 2339,
+        "message": "Property '__nativeContract' does not exist on type 'Window & typeof globalThis'."
+      },
+      {
+        "code": 2339,
+        "message": "Property '__nativeContract' does not exist on type 'Window & typeof globalThis'."
+      },
+      {
+        "code": 2339,
+        "message": "Property '__nativeContract' does not exist on type 'Window & typeof globalThis'."
+      }
+    ],
+    "contractDiagnostics": [
+      {
+        "code": 2882,
+        "message": "Cannot find module or type declarations for side-effect import of '@fontsource/roboto/400.css'."
+      },
+      {
+        "code": 2882,
+        "message": "Cannot find module or type declarations for side-effect import of '@fontsource/roboto/500.css'."
+      }
+    ],
+    "accepted": [
+      "root.hidden",
+      "buttonProps.hidden",
+      "menuButtonProps.hidden"
+    ],
+    "rejected": [
+      "root.component",
+      "buttonProps.component",
+      "menuButtonProps.component"
+    ],
+    "noAnyCasts": true,
+    "adequacyNote": "Initial whole-harness probe had diagnostic Window/CSS declaration errors, retained verbatim. Isolated strict native-contract-types.ts rerun has0 diagnostics with skipLibCheck:false; that is the accepted type-control evidence."
+  },
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "os": "darwin",
+      "architecture": "arm64",
+      "facts": {
+        "cases": [
+          {
+            "id": "visible",
+            "group": {
+              "tag": "DIV",
+              "hidden": false,
+              "hasHidden": false,
+              "role": "group",
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 136.03125,
+                "y": 259,
+                "width": 154.578125,
+                "height": 40,
+                "top": 259,
+                "right": 290.609375,
+                "bottom": 299,
+                "left": 136.03125
+              },
+              "tabIndex": -1,
+              "disabled": null,
+              "html": "<div data-testid=\"visible\" role=\"group\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"false\"><button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send visible</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" aria-label=\"More visible options\" data-md3-split-menu-button=\"\" id=\"_r_0_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+            },
+            "primary": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 136.03125,
+                "y": 259,
+                "width": 104.578125,
+                "height": 40,
+                "top": 259,
+                "right": 240.609375,
+                "bottom": 299,
+                "left": 136.03125
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send visible</span></button>"
+            },
+            "trailing": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 242.609375,
+                "y": 259,
+                "width": 48,
+                "height": 40,
+                "top": 259,
+                "right": 290.609375,
+                "bottom": 299,
+                "left": 242.609375
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" aria-label=\"More visible options\" data-md3-split-menu-button=\"\" id=\"_r_0_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button>"
+            }
+          },
+          {
+            "id": "root-hidden",
+            "group": {
+              "tag": "DIV",
+              "hidden": true,
+              "hasHidden": true,
+              "role": "group",
+              "display": "none",
+              "rectCount": 0,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1,
+              "disabled": null,
+              "html": "<div hidden=\"\" data-testid=\"root-hidden\" role=\"group\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"false\"><button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send root-hidden</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" aria-label=\"More root-hidden options\" data-md3-split-menu-button=\"\" id=\"_r_6_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+            },
+            "primary": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "inline-flex",
+              "rectCount": 0,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send root-hidden</span></button>"
+            },
+            "trailing": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "inline-flex",
+              "rectCount": 0,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" aria-label=\"More root-hidden options\" data-md3-split-menu-button=\"\" id=\"_r_6_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button>"
+            }
+          },
+          {
+            "id": "primary-hidden",
+            "group": {
+              "tag": "DIV",
+              "hidden": false,
+              "hasHidden": false,
+              "role": "group",
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 187.890625,
+                "y": 467.53125,
+                "width": 210.28125,
+                "height": 40,
+                "top": 467.53125,
+                "right": 398.171875,
+                "bottom": 507.53125,
+                "left": 187.890625
+              },
+              "tabIndex": -1,
+              "disabled": null,
+              "html": "<div data-testid=\"primary-hidden\" role=\"group\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"false\"><button type=\"button\" tabindex=\"0\" hidden=\"\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send primary-hidden</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" aria-label=\"More primary-hidden options\" data-md3-split-menu-button=\"\" id=\"_r_c_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+            },
+            "primary": {
+              "tag": "BUTTON",
+              "hidden": true,
+              "hasHidden": true,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 187.890625,
+                "y": 467.53125,
+                "width": 160.28125,
+                "height": 40,
+                "top": 467.53125,
+                "right": 348.171875,
+                "bottom": 507.53125,
+                "left": 187.890625
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" hidden=\"\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send primary-hidden</span></button>"
+            },
+            "trailing": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 350.171875,
+                "y": 467.53125,
+                "width": 48,
+                "height": 40,
+                "top": 467.53125,
+                "right": 398.171875,
+                "bottom": 507.53125,
+                "left": 350.171875
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" aria-label=\"More primary-hidden options\" data-md3-split-menu-button=\"\" id=\"_r_c_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button>"
+            }
+          },
+          {
+            "id": "trailing-hidden",
+            "group": {
+              "tag": "DIV",
+              "hidden": false,
+              "hasHidden": false,
+              "role": "group",
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 182.734375,
+                "y": 571.796875,
+                "width": 205.671875,
+                "height": 40,
+                "top": 571.796875,
+                "right": 388.40625,
+                "bottom": 611.796875,
+                "left": 182.734375
+              },
+              "tabIndex": -1,
+              "disabled": null,
+              "html": "<div data-testid=\"trailing-hidden\" role=\"group\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"false\"><button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send trailing-hidden</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" hidden=\"\" aria-label=\"More trailing-hidden options\" data-md3-split-menu-button=\"\" id=\"_r_i_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+            },
+            "primary": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 182.734375,
+                "y": 571.796875,
+                "width": 155.671875,
+                "height": 40,
+                "top": 571.796875,
+                "right": 338.40625,
+                "bottom": 611.796875,
+                "left": 182.734375
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send trailing-hidden</span></button>"
+            },
+            "trailing": {
+              "tag": "BUTTON",
+              "hidden": true,
+              "hasHidden": true,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 340.40625,
+                "y": 571.796875,
+                "width": 48,
+                "height": 40,
+                "top": 571.796875,
+                "right": 388.40625,
+                "bottom": 611.796875,
+                "left": 340.40625
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" hidden=\"\" aria-label=\"More trailing-hidden options\" data-md3-split-menu-button=\"\" id=\"_r_i_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button>"
+            }
+          },
+          {
+            "id": "disabled",
+            "group": {
+              "tag": "DIV",
+              "hidden": false,
+              "hasHidden": false,
+              "role": "group",
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 148.640625,
+                "y": 676.0625,
+                "width": 167.484375,
+                "height": 40,
+                "top": 676.0625,
+                "right": 316.125,
+                "bottom": 716.0625,
+                "left": 148.640625
+              },
+              "tabIndex": -1,
+              "disabled": null,
+              "html": "<div data-testid=\"disabled\" role=\"group\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"false\"><button type=\"button\" data-disabled=\"\" tabindex=\"0\" disabled=\"\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send disabled</span></button><span hidden=\"\"></span><button type=\"button\" data-disabled=\"\" tabindex=\"0\" disabled=\"\" aria-label=\"More disabled options\" data-md3-split-menu-button=\"\" id=\"_r_o_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+            },
+            "primary": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 148.640625,
+                "y": 676.0625,
+                "width": 117.484375,
+                "height": 40,
+                "top": 676.0625,
+                "right": 266.125,
+                "bottom": 716.0625,
+                "left": 148.640625
+              },
+              "tabIndex": 0,
+              "disabled": true,
+              "html": "<button type=\"button\" data-disabled=\"\" tabindex=\"0\" disabled=\"\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send disabled</span></button>"
+            },
+            "trailing": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 268.125,
+                "y": 676.0625,
+                "width": 48,
+                "height": 40,
+                "top": 676.0625,
+                "right": 316.125,
+                "bottom": 716.0625,
+                "left": 268.125
+              },
+              "tabIndex": 0,
+              "disabled": true,
+              "html": "<button type=\"button\" data-disabled=\"\" tabindex=\"0\" disabled=\"\" aria-label=\"More disabled options\" data-md3-split-menu-button=\"\" id=\"_r_o_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button>"
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-hidden-div",
+            "tag": "DIV",
+            "hidden": true,
+            "hasHidden": true,
+            "role": null,
+            "display": "none",
+            "rectCount": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "tabIndex": -1,
+            "disabled": null,
+            "html": "<div id=\"bare-hidden-div\" hidden=\"\">Bare hidden div</div>"
+          },
+          {
+            "id": "bare-hidden-button",
+            "tag": "BUTTON",
+            "hidden": true,
+            "hasHidden": true,
+            "role": null,
+            "display": "none",
+            "rectCount": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "tabIndex": 0,
+            "disabled": false,
+            "html": "<button id=\"bare-hidden-button\" hidden=\"\">Bare hidden button</button>"
+          },
+          {
+            "id": "bare-visible-button",
+            "tag": "BUTTON",
+            "hidden": false,
+            "hasHidden": false,
+            "role": null,
+            "display": "block",
+            "rectCount": 1,
+            "rect": {
+              "x": 24,
+              "y": 164.234375,
+              "width": 125.671875,
+              "height": 21,
+              "top": 164.234375,
+              "right": 149.671875,
+              "bottom": 185.234375,
+              "left": 24
+            },
+            "tabIndex": 0,
+            "disabled": false,
+            "html": "<button id=\"bare-visible-button\">Bare visible button</button>"
+          }
+        ],
+        "refs": {
+          "visible-primary": "BUTTON",
+          "visible-trailing": "BUTTON",
+          "visible-group": "DIV",
+          "root-hidden-primary": "BUTTON",
+          "root-hidden-trailing": "BUTTON",
+          "root-hidden-group": "DIV",
+          "primary-hidden-primary": "BUTTON",
+          "primary-hidden-trailing": "BUTTON",
+          "primary-hidden-group": "DIV",
+          "trailing-hidden-primary": "BUTTON",
+          "trailing-hidden-trailing": "BUTTON",
+          "trailing-hidden-group": "DIV",
+          "disabled-primary": "BUTTON",
+          "disabled-trailing": "BUTTON",
+          "disabled-group": "DIV"
+        }
+      },
+      "keyboard": [
+        {
+          "id": "visible",
+          "focusPath": [
+            {
+              "tag": "BUTTON",
+              "text": "Send visible",
+              "id": "",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "visible"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "",
+              "id": "_r_0_",
+              "hidden": false,
+              "ariaLabel": "More visible options",
+              "case": "visible"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "After visible",
+              "id": "after-visible",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "visible"
+            }
+          ]
+        },
+        {
+          "id": "root-hidden",
+          "focusPath": [
+            {
+              "tag": "BUTTON",
+              "text": "After root-hidden",
+              "id": "after-root-hidden",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "root-hidden"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "Before primary-hidden",
+              "id": "before-primary-hidden",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "primary-hidden"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "Send primary-hidden",
+              "id": "",
+              "hidden": true,
+              "ariaLabel": null,
+              "case": "primary-hidden"
+            }
+          ]
+        },
+        {
+          "id": "primary-hidden",
+          "focusPath": [
+            {
+              "tag": "BUTTON",
+              "text": "Send primary-hidden",
+              "id": "",
+              "hidden": true,
+              "ariaLabel": null,
+              "case": "primary-hidden"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "",
+              "id": "_r_c_",
+              "hidden": false,
+              "ariaLabel": "More primary-hidden options",
+              "case": "primary-hidden"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "After primary-hidden",
+              "id": "after-primary-hidden",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "primary-hidden"
+            }
+          ]
+        },
+        {
+          "id": "trailing-hidden",
+          "focusPath": [
+            {
+              "tag": "BUTTON",
+              "text": "Send trailing-hidden",
+              "id": "",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "trailing-hidden"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "",
+              "id": "_r_i_",
+              "hidden": true,
+              "ariaLabel": "More trailing-hidden options",
+              "case": "trailing-hidden"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "After trailing-hidden",
+              "id": "after-trailing-hidden",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "trailing-hidden"
+            }
+          ]
+        },
+        {
+          "id": "disabled",
+          "focusPath": [
+            {
+              "tag": "BUTTON",
+              "text": "After disabled",
+              "id": "after-disabled",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "disabled"
+            },
+            {
+              "tag": "BODY",
+              "text": "SplitButton native hidden contractBuilt public package; default component styles; no display overrides.Bare native controlsBare hidden divBare hidden buttonBare visible buttonVisible baselineBefore visibleSend visibleAfter visibleNative hidden on SplitButton groupBefore root-hiddenSend root-hiddenAfter root-hiddenNative hidden on primary actionBefore primary-hiddenSend primary-hiddenAfter primary-hiddenNative hidden on trailing actionBefore trailing-hiddenSend trailing-hiddenAfter trailing-hiddenNative disabled baselineBefore disabledSend disabledAfter disabledNative observations are saved by native-contract-control.mjs.Alternative visibleAlternative root-hiddenAlternative primary-hiddenAlternative trailing-hiddenAlternative disabled\n",
+              "id": "",
+              "hidden": false,
+              "ariaLabel": null
+            },
+            {
+              "tag": "BUTTON",
+              "text": "Bare visible button",
+              "id": "bare-visible-button",
+              "hidden": false,
+              "ariaLabel": null
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "primary",
+          "id": "visible",
+          "time": 473
+        },
+        {
+          "type": "primary",
+          "id": "visible",
+          "time": 782.3999999761581
+        },
+        {
+          "type": "primary",
+          "id": "primary-hidden",
+          "time": 1090.1000000238419
+        },
+        {
+          "type": "primary",
+          "id": "primary-hidden",
+          "time": 1397.8999999761581
+        },
+        {
+          "type": "primary",
+          "id": "trailing-hidden",
+          "time": 1704.699999988079
+        },
+        {
+          "type": "primary",
+          "id": "trailing-hidden",
+          "time": 2012.800000011921
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "visible",
+          "invariantId": "SB-NC4",
+          "status": "CONTROL",
+          "reason": "Native visible/disabled control; custom root API rejected separately"
+        },
+        {
+          "id": "root-hidden",
+          "invariantId": "SB-NC1",
+          "status": "PASS",
+          "reason": "Accepted native hidden suppresses rendering"
+        },
+        {
+          "id": "primary-hidden",
+          "invariantId": "SB-NC2",
+          "status": "FAIL",
+          "reason": "Accepted native hidden remains rendered under default component styles"
+        },
+        {
+          "id": "trailing-hidden",
+          "invariantId": "SB-NC3",
+          "status": "FAIL",
+          "reason": "Accepted native hidden remains rendered under default component styles"
+        },
+        {
+          "id": "disabled",
+          "invariantId": "SB-NC4",
+          "status": "CONTROL",
+          "reason": "Native visible/disabled control; custom root API rejected separately"
+        }
+      ],
+      "console": [],
+      "screenshots": [
+        "chromium-native-contract.png"
+      ]
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "os": "darwin",
+      "architecture": "arm64",
+      "facts": {
+        "cases": [
+          {
+            "id": "visible",
+            "group": {
+              "tag": "DIV",
+              "hidden": false,
+              "hasHidden": false,
+              "role": "group",
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 135.73333740234375,
+                "y": 262.0333251953125,
+                "width": 154.56666564941406,
+                "height": 40,
+                "top": 262.0333251953125,
+                "right": 290.3000030517578,
+                "bottom": 302.0333251953125,
+                "left": 135.73333740234375
+              },
+              "tabIndex": -1,
+              "disabled": null,
+              "html": "<div data-testid=\"visible\" role=\"group\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"false\"><button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send visible</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" aria-label=\"More visible options\" data-md3-split-menu-button=\"\" id=\"_r_0_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+            },
+            "primary": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 135.73333740234375,
+                "y": 262.0333251953125,
+                "width": 104.56666564941406,
+                "height": 40,
+                "top": 262.0333251953125,
+                "right": 240.3000030517578,
+                "bottom": 302.0333251953125,
+                "left": 135.73333740234375
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send visible</span></button>"
+            },
+            "trailing": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 242.3000030517578,
+                "y": 262.0333251953125,
+                "width": 48,
+                "height": 40,
+                "top": 262.0333251953125,
+                "right": 290.3000030517578,
+                "bottom": 302.0333251953125,
+                "left": 242.3000030517578
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" aria-label=\"More visible options\" data-md3-split-menu-button=\"\" id=\"_r_0_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button>"
+            }
+          },
+          {
+            "id": "root-hidden",
+            "group": {
+              "tag": "DIV",
+              "hidden": true,
+              "hasHidden": true,
+              "role": "group",
+              "display": "none",
+              "rectCount": 0,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1,
+              "disabled": null,
+              "html": "<div hidden=\"\" data-testid=\"root-hidden\" role=\"group\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"false\"><button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send root-hidden</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" aria-label=\"More root-hidden options\" data-md3-split-menu-button=\"\" id=\"_r_6_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+            },
+            "primary": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "inline-flex",
+              "rectCount": 0,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send root-hidden</span></button>"
+            },
+            "trailing": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "inline-flex",
+              "rectCount": 0,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" aria-label=\"More root-hidden options\" data-md3-split-menu-button=\"\" id=\"_r_6_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button>"
+            }
+          },
+          {
+            "id": "primary-hidden",
+            "group": {
+              "tag": "DIV",
+              "hidden": false,
+              "hasHidden": false,
+              "role": "group",
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 191.98333740234375,
+                "y": 470.6000061035156,
+                "width": 210.26666259765625,
+                "height": 40,
+                "top": 470.6000061035156,
+                "right": 402.25,
+                "bottom": 510.6000061035156,
+                "left": 191.98333740234375
+              },
+              "tabIndex": -1,
+              "disabled": null,
+              "html": "<div data-testid=\"primary-hidden\" role=\"group\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"false\"><button type=\"button\" tabindex=\"0\" hidden=\"\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send primary-hidden</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" aria-label=\"More primary-hidden options\" data-md3-split-menu-button=\"\" id=\"_r_c_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+            },
+            "primary": {
+              "tag": "BUTTON",
+              "hidden": true,
+              "hasHidden": true,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 191.98333740234375,
+                "y": 470.6000061035156,
+                "width": 160.26666259765625,
+                "height": 40,
+                "top": 470.6000061035156,
+                "right": 352.25,
+                "bottom": 510.6000061035156,
+                "left": 191.98333740234375
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" hidden=\"\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send primary-hidden</span></button>"
+            },
+            "trailing": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 354.25,
+                "y": 470.6000061035156,
+                "width": 48,
+                "height": 40,
+                "top": 470.6000061035156,
+                "right": 402.25,
+                "bottom": 510.6000061035156,
+                "left": 354.25
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" aria-label=\"More primary-hidden options\" data-md3-split-menu-button=\"\" id=\"_r_c_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button>"
+            }
+          },
+          {
+            "id": "trailing-hidden",
+            "group": {
+              "tag": "DIV",
+              "hidden": false,
+              "hasHidden": false,
+              "role": "group",
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 187.31666564941406,
+                "y": 574.88330078125,
+                "width": 205.6666717529297,
+                "height": 40,
+                "top": 574.88330078125,
+                "right": 392.98333740234375,
+                "bottom": 614.88330078125,
+                "left": 187.31666564941406
+              },
+              "tabIndex": -1,
+              "disabled": null,
+              "html": "<div data-testid=\"trailing-hidden\" role=\"group\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"false\"><button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send trailing-hidden</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" hidden=\"\" aria-label=\"More trailing-hidden options\" data-md3-split-menu-button=\"\" id=\"_r_i_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+            },
+            "primary": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 187.31666564941406,
+                "y": 574.88330078125,
+                "width": 155.6666717529297,
+                "height": 40,
+                "top": 574.88330078125,
+                "right": 342.98333740234375,
+                "bottom": 614.88330078125,
+                "left": 187.31666564941406
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send trailing-hidden</span></button>"
+            },
+            "trailing": {
+              "tag": "BUTTON",
+              "hidden": true,
+              "hasHidden": true,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 344.98333740234375,
+                "y": 574.88330078125,
+                "width": 48,
+                "height": 40,
+                "top": 574.88330078125,
+                "right": 392.98333740234375,
+                "bottom": 614.88330078125,
+                "left": 344.98333740234375
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" hidden=\"\" aria-label=\"More trailing-hidden options\" data-md3-split-menu-button=\"\" id=\"_r_i_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button>"
+            }
+          },
+          {
+            "id": "disabled",
+            "group": {
+              "tag": "DIV",
+              "hidden": false,
+              "hasHidden": false,
+              "role": "group",
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 148.81666564941406,
+                "y": 679.1666870117188,
+                "width": 167.4666748046875,
+                "height": 40,
+                "top": 679.1666870117188,
+                "right": 316.28334045410156,
+                "bottom": 719.1666870117188,
+                "left": 148.81666564941406
+              },
+              "tabIndex": -1,
+              "disabled": null,
+              "html": "<div data-testid=\"disabled\" role=\"group\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"false\"><button type=\"button\" data-disabled=\"\" tabindex=\"0\" disabled=\"\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send disabled</span></button><span hidden=\"\"></span><button type=\"button\" data-disabled=\"\" tabindex=\"0\" disabled=\"\" aria-label=\"More disabled options\" data-md3-split-menu-button=\"\" id=\"_r_o_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+            },
+            "primary": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 148.81666564941406,
+                "y": 679.1666870117188,
+                "width": 117.4666748046875,
+                "height": 40,
+                "top": 679.1666870117188,
+                "right": 266.28334045410156,
+                "bottom": 719.1666870117188,
+                "left": 148.81666564941406
+              },
+              "tabIndex": 0,
+              "disabled": true,
+              "html": "<button type=\"button\" data-disabled=\"\" tabindex=\"0\" disabled=\"\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send disabled</span></button>"
+            },
+            "trailing": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 268.2833251953125,
+                "y": 679.1666870117188,
+                "width": 48,
+                "height": 40,
+                "top": 679.1666870117188,
+                "right": 316.2833251953125,
+                "bottom": 719.1666870117188,
+                "left": 268.2833251953125
+              },
+              "tabIndex": 0,
+              "disabled": true,
+              "html": "<button type=\"button\" data-disabled=\"\" tabindex=\"0\" disabled=\"\" aria-label=\"More disabled options\" data-md3-split-menu-button=\"\" id=\"_r_o_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button>"
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-hidden-div",
+            "tag": "DIV",
+            "hidden": true,
+            "hasHidden": true,
+            "role": null,
+            "display": "none",
+            "rectCount": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "tabIndex": -1,
+            "disabled": null,
+            "html": "<div id=\"bare-hidden-div\" hidden=\"\">Bare hidden div</div>"
+          },
+          {
+            "id": "bare-hidden-button",
+            "tag": "BUTTON",
+            "hidden": true,
+            "hasHidden": true,
+            "role": null,
+            "display": "none",
+            "rectCount": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "tabIndex": 0,
+            "disabled": false,
+            "html": "<button id=\"bare-hidden-button\" hidden=\"\">Bare hidden button</button>"
+          },
+          {
+            "id": "bare-visible-button",
+            "tag": "BUTTON",
+            "hidden": false,
+            "hasHidden": false,
+            "role": null,
+            "display": "block",
+            "rectCount": 1,
+            "rect": {
+              "x": 24,
+              "y": 166.75,
+              "width": 127.63333129882812,
+              "height": 22,
+              "top": 166.75,
+              "right": 151.63333129882812,
+              "bottom": 188.75,
+              "left": 24
+            },
+            "tabIndex": 0,
+            "disabled": false,
+            "html": "<button id=\"bare-visible-button\">Bare visible button</button>"
+          }
+        ],
+        "refs": {
+          "visible-primary": "BUTTON",
+          "visible-trailing": "BUTTON",
+          "visible-group": "DIV",
+          "root-hidden-primary": "BUTTON",
+          "root-hidden-trailing": "BUTTON",
+          "root-hidden-group": "DIV",
+          "primary-hidden-primary": "BUTTON",
+          "primary-hidden-trailing": "BUTTON",
+          "primary-hidden-group": "DIV",
+          "trailing-hidden-primary": "BUTTON",
+          "trailing-hidden-trailing": "BUTTON",
+          "trailing-hidden-group": "DIV",
+          "disabled-primary": "BUTTON",
+          "disabled-trailing": "BUTTON",
+          "disabled-group": "DIV"
+        }
+      },
+      "keyboard": [
+        {
+          "id": "visible",
+          "focusPath": [
+            {
+              "tag": "BUTTON",
+              "text": "Send visible",
+              "id": "",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "visible"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "",
+              "id": "_r_0_",
+              "hidden": false,
+              "ariaLabel": "More visible options",
+              "case": "visible"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "After visible",
+              "id": "after-visible",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "visible"
+            }
+          ]
+        },
+        {
+          "id": "root-hidden",
+          "focusPath": [
+            {
+              "tag": "BUTTON",
+              "text": "After root-hidden",
+              "id": "after-root-hidden",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "root-hidden"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "Before primary-hidden",
+              "id": "before-primary-hidden",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "primary-hidden"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "Send primary-hidden",
+              "id": "",
+              "hidden": true,
+              "ariaLabel": null,
+              "case": "primary-hidden"
+            }
+          ]
+        },
+        {
+          "id": "primary-hidden",
+          "focusPath": [
+            {
+              "tag": "BUTTON",
+              "text": "Send primary-hidden",
+              "id": "",
+              "hidden": true,
+              "ariaLabel": null,
+              "case": "primary-hidden"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "",
+              "id": "_r_c_",
+              "hidden": false,
+              "ariaLabel": "More primary-hidden options",
+              "case": "primary-hidden"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "After primary-hidden",
+              "id": "after-primary-hidden",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "primary-hidden"
+            }
+          ]
+        },
+        {
+          "id": "trailing-hidden",
+          "focusPath": [
+            {
+              "tag": "BUTTON",
+              "text": "Send trailing-hidden",
+              "id": "",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "trailing-hidden"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "",
+              "id": "_r_i_",
+              "hidden": true,
+              "ariaLabel": "More trailing-hidden options",
+              "case": "trailing-hidden"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "After trailing-hidden",
+              "id": "after-trailing-hidden",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "trailing-hidden"
+            }
+          ]
+        },
+        {
+          "id": "disabled",
+          "focusPath": [
+            {
+              "tag": "BUTTON",
+              "text": "After disabled",
+              "id": "after-disabled",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "disabled"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "After disabled",
+              "id": "after-disabled",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "disabled"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "After disabled",
+              "id": "after-disabled",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "disabled"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "primary",
+          "id": "visible",
+          "time": 719
+        },
+        {
+          "type": "primary",
+          "id": "visible",
+          "time": 1028
+        },
+        {
+          "type": "primary",
+          "id": "primary-hidden",
+          "time": 1337
+        },
+        {
+          "type": "primary",
+          "id": "primary-hidden",
+          "time": 1643
+        },
+        {
+          "type": "primary",
+          "id": "trailing-hidden",
+          "time": 1950
+        },
+        {
+          "type": "primary",
+          "id": "trailing-hidden",
+          "time": 2259
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "visible",
+          "invariantId": "SB-NC4",
+          "status": "CONTROL",
+          "reason": "Native visible/disabled control; custom root API rejected separately"
+        },
+        {
+          "id": "root-hidden",
+          "invariantId": "SB-NC1",
+          "status": "PASS",
+          "reason": "Accepted native hidden suppresses rendering"
+        },
+        {
+          "id": "primary-hidden",
+          "invariantId": "SB-NC2",
+          "status": "FAIL",
+          "reason": "Accepted native hidden remains rendered under default component styles"
+        },
+        {
+          "id": "trailing-hidden",
+          "invariantId": "SB-NC3",
+          "status": "FAIL",
+          "reason": "Accepted native hidden remains rendered under default component styles"
+        },
+        {
+          "id": "disabled",
+          "invariantId": "SB-NC4",
+          "status": "CONTROL",
+          "reason": "Native visible/disabled control; custom root API rejected separately"
+        }
+      ],
+      "console": [],
+      "screenshots": [
+        "firefox-native-contract.png"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "os": "darwin",
+      "architecture": "arm64",
+      "facts": {
+        "cases": [
+          {
+            "id": "visible",
+            "group": {
+              "tag": "DIV",
+              "hidden": false,
+              "hasHidden": false,
+              "role": "group",
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 127.046875,
+                "y": 259,
+                "width": 154.5625,
+                "height": 40,
+                "top": 259,
+                "right": 281.609375,
+                "bottom": 299,
+                "left": 127.046875
+              },
+              "tabIndex": -1,
+              "disabled": null,
+              "html": "<div data-testid=\"visible\" role=\"group\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"false\"><button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send visible</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" aria-label=\"More visible options\" data-md3-split-menu-button=\"\" id=\"_r_0_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+            },
+            "primary": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 127.046875,
+                "y": 259,
+                "width": 104.5625,
+                "height": 40,
+                "top": 259,
+                "right": 231.609375,
+                "bottom": 299,
+                "left": 127.046875
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send visible</span></button>"
+            },
+            "trailing": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 233.609375,
+                "y": 259,
+                "width": 48,
+                "height": 40,
+                "top": 259,
+                "right": 281.609375,
+                "bottom": 299,
+                "left": 233.609375
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" aria-label=\"More visible options\" data-md3-split-menu-button=\"\" id=\"_r_0_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button>"
+            }
+          },
+          {
+            "id": "root-hidden",
+            "group": {
+              "tag": "DIV",
+              "hidden": true,
+              "hasHidden": true,
+              "role": "group",
+              "display": "none",
+              "rectCount": 0,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1,
+              "disabled": null,
+              "html": "<div hidden=\"\" data-testid=\"root-hidden\" role=\"group\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"false\"><button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send root-hidden</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" aria-label=\"More root-hidden options\" data-md3-split-menu-button=\"\" id=\"_r_6_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+            },
+            "primary": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "inline-flex",
+              "rectCount": 0,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send root-hidden</span></button>"
+            },
+            "trailing": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "inline-flex",
+              "rectCount": 0,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" aria-label=\"More root-hidden options\" data-md3-split-menu-button=\"\" id=\"_r_6_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button>"
+            }
+          },
+          {
+            "id": "primary-hidden",
+            "group": {
+              "tag": "DIV",
+              "hidden": false,
+              "hasHidden": false,
+              "role": "group",
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 174.484375,
+                "y": 467.53125,
+                "width": 210.28125,
+                "height": 40,
+                "top": 467.53125,
+                "right": 384.765625,
+                "bottom": 507.53125,
+                "left": 174.484375
+              },
+              "tabIndex": -1,
+              "disabled": null,
+              "html": "<div data-testid=\"primary-hidden\" role=\"group\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"false\"><button type=\"button\" tabindex=\"0\" hidden=\"\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send primary-hidden</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" aria-label=\"More primary-hidden options\" data-md3-split-menu-button=\"\" id=\"_r_c_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+            },
+            "primary": {
+              "tag": "BUTTON",
+              "hidden": true,
+              "hasHidden": true,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 174.484375,
+                "y": 467.53125,
+                "width": 160.28125,
+                "height": 40,
+                "top": 467.53125,
+                "right": 334.765625,
+                "bottom": 507.53125,
+                "left": 174.484375
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" hidden=\"\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send primary-hidden</span></button>"
+            },
+            "trailing": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 336.765625,
+                "y": 467.53125,
+                "width": 48,
+                "height": 40,
+                "top": 467.53125,
+                "right": 384.765625,
+                "bottom": 507.53125,
+                "left": 336.765625
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" aria-label=\"More primary-hidden options\" data-md3-split-menu-button=\"\" id=\"_r_c_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button>"
+            }
+          },
+          {
+            "id": "trailing-hidden",
+            "group": {
+              "tag": "DIV",
+              "hidden": false,
+              "hasHidden": false,
+              "role": "group",
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 170.765625,
+                "y": 571.796875,
+                "width": 205.671875,
+                "height": 40,
+                "top": 571.796875,
+                "right": 376.4375,
+                "bottom": 611.796875,
+                "left": 170.765625
+              },
+              "tabIndex": -1,
+              "disabled": null,
+              "html": "<div data-testid=\"trailing-hidden\" role=\"group\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"false\"><button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send trailing-hidden</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" hidden=\"\" aria-label=\"More trailing-hidden options\" data-md3-split-menu-button=\"\" id=\"_r_i_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+            },
+            "primary": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 170.765625,
+                "y": 571.796875,
+                "width": 155.671875,
+                "height": 40,
+                "top": 571.796875,
+                "right": 326.4375,
+                "bottom": 611.796875,
+                "left": 170.765625
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send trailing-hidden</span></button>"
+            },
+            "trailing": {
+              "tag": "BUTTON",
+              "hidden": true,
+              "hasHidden": true,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 328.4375,
+                "y": 571.796875,
+                "width": 48,
+                "height": 40,
+                "top": 571.796875,
+                "right": 376.4375,
+                "bottom": 611.796875,
+                "left": 328.4375
+              },
+              "tabIndex": 0,
+              "disabled": false,
+              "html": "<button type=\"button\" tabindex=\"0\" hidden=\"\" aria-label=\"More trailing-hidden options\" data-md3-split-menu-button=\"\" id=\"_r_i_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button>"
+            }
+          },
+          {
+            "id": "disabled",
+            "group": {
+              "tag": "DIV",
+              "hidden": false,
+              "hasHidden": false,
+              "role": "group",
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 138.015625,
+                "y": 676.0625,
+                "width": 167.484375,
+                "height": 40,
+                "top": 676.0625,
+                "right": 305.5,
+                "bottom": 716.0625,
+                "left": 138.015625
+              },
+              "tabIndex": -1,
+              "disabled": null,
+              "html": "<div data-testid=\"disabled\" role=\"group\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"false\"><button type=\"button\" data-disabled=\"\" tabindex=\"0\" disabled=\"\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send disabled</span></button><span hidden=\"\"></span><button type=\"button\" data-disabled=\"\" tabindex=\"0\" disabled=\"\" aria-label=\"More disabled options\" data-md3-split-menu-button=\"\" id=\"_r_o_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+            },
+            "primary": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 138.015625,
+                "y": 676.0625,
+                "width": 117.484375,
+                "height": 40,
+                "top": 676.0625,
+                "right": 255.5,
+                "bottom": 716.0625,
+                "left": 138.015625
+              },
+              "tabIndex": 0,
+              "disabled": true,
+              "html": "<button type=\"button\" data-disabled=\"\" tabindex=\"0\" disabled=\"\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send disabled</span></button>"
+            },
+            "trailing": {
+              "tag": "BUTTON",
+              "hidden": false,
+              "hasHidden": false,
+              "role": null,
+              "display": "flex",
+              "rectCount": 1,
+              "rect": {
+                "x": 257.5,
+                "y": 676.0625,
+                "width": 48,
+                "height": 40,
+                "top": 676.0625,
+                "right": 305.5,
+                "bottom": 716.0625,
+                "left": 257.5
+              },
+              "tabIndex": 0,
+              "disabled": true,
+              "html": "<button type=\"button\" data-disabled=\"\" tabindex=\"0\" disabled=\"\" aria-label=\"More disabled options\" data-md3-split-menu-button=\"\" id=\"_r_o_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button>"
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-hidden-div",
+            "tag": "DIV",
+            "hidden": true,
+            "hasHidden": true,
+            "role": null,
+            "display": "none",
+            "rectCount": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "tabIndex": -1,
+            "disabled": null,
+            "html": "<div id=\"bare-hidden-div\" hidden=\"\">Bare hidden div</div>"
+          },
+          {
+            "id": "bare-hidden-button",
+            "tag": "BUTTON",
+            "hidden": true,
+            "hasHidden": true,
+            "role": null,
+            "display": "none",
+            "rectCount": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "tabIndex": 0,
+            "disabled": false,
+            "html": "<button id=\"bare-hidden-button\" hidden=\"\">Bare hidden button</button>"
+          },
+          {
+            "id": "bare-visible-button",
+            "tag": "BUTTON",
+            "hidden": false,
+            "hasHidden": false,
+            "role": null,
+            "display": "block",
+            "rectCount": 1,
+            "rect": {
+              "x": 24,
+              "y": 165.734375,
+              "width": 114.015625,
+              "height": 18,
+              "top": 165.734375,
+              "right": 138.015625,
+              "bottom": 183.734375,
+              "left": 24
+            },
+            "tabIndex": 0,
+            "disabled": false,
+            "html": "<button id=\"bare-visible-button\">Bare visible button</button>"
+          }
+        ],
+        "refs": {
+          "visible-primary": "BUTTON",
+          "visible-trailing": "BUTTON",
+          "visible-group": "DIV",
+          "root-hidden-primary": "BUTTON",
+          "root-hidden-trailing": "BUTTON",
+          "root-hidden-group": "DIV",
+          "primary-hidden-primary": "BUTTON",
+          "primary-hidden-trailing": "BUTTON",
+          "primary-hidden-group": "DIV",
+          "trailing-hidden-primary": "BUTTON",
+          "trailing-hidden-trailing": "BUTTON",
+          "trailing-hidden-group": "DIV",
+          "disabled-primary": "BUTTON",
+          "disabled-trailing": "BUTTON",
+          "disabled-group": "DIV"
+        }
+      },
+      "keyboard": [
+        {
+          "id": "visible",
+          "focusPath": [
+            {
+              "tag": "BUTTON",
+              "text": "Send visible",
+              "id": "",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "visible"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "",
+              "id": "_r_0_",
+              "hidden": false,
+              "ariaLabel": "More visible options",
+              "case": "visible"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "Send primary-hidden",
+              "id": "",
+              "hidden": true,
+              "ariaLabel": null,
+              "case": "primary-hidden"
+            }
+          ]
+        },
+        {
+          "id": "root-hidden",
+          "focusPath": [
+            {
+              "tag": "BUTTON",
+              "text": "Send primary-hidden",
+              "id": "",
+              "hidden": true,
+              "ariaLabel": null,
+              "case": "primary-hidden"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "",
+              "id": "_r_c_",
+              "hidden": false,
+              "ariaLabel": "More primary-hidden options",
+              "case": "primary-hidden"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "Send trailing-hidden",
+              "id": "",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "trailing-hidden"
+            }
+          ]
+        },
+        {
+          "id": "primary-hidden",
+          "focusPath": [
+            {
+              "tag": "BUTTON",
+              "text": "Send primary-hidden",
+              "id": "",
+              "hidden": true,
+              "ariaLabel": null,
+              "case": "primary-hidden"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "",
+              "id": "_r_c_",
+              "hidden": false,
+              "ariaLabel": "More primary-hidden options",
+              "case": "primary-hidden"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "Send trailing-hidden",
+              "id": "",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "trailing-hidden"
+            }
+          ]
+        },
+        {
+          "id": "trailing-hidden",
+          "focusPath": [
+            {
+              "tag": "BUTTON",
+              "text": "Send trailing-hidden",
+              "id": "",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "trailing-hidden"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "",
+              "id": "_r_i_",
+              "hidden": true,
+              "ariaLabel": "More trailing-hidden options",
+              "case": "trailing-hidden"
+            },
+            {
+              "tag": "BODY",
+              "text": "SplitButton native hidden contractBuilt public package; default component styles; no display overrides.Bare native controlsBare hidden divBare hidden buttonBare visible buttonVisible baselineBefore visibleSend visibleAfter visibleNative hidden on SplitButton groupBefore root-hiddenSend root-hiddenAfter root-hiddenNative hidden on primary actionBefore primary-hiddenSend primary-hiddenAfter primary-hiddenNative hidden on trailing actionBefore trailing-hiddenSend trailing-hiddenAfter trailing-hiddenNative disabled baselineBefore disabledSend disabledAfter disabledNative observations are saved by native-contract-control.mjs.Alternative visibleAlternative root-hiddenAlternative primary-hiddenAlternative trailing-hiddenAlternative disabled\n",
+              "id": "",
+              "hidden": false,
+              "ariaLabel": null
+            }
+          ]
+        },
+        {
+          "id": "disabled",
+          "focusPath": [
+            {
+              "tag": "BODY",
+              "text": "SplitButton native hidden contractBuilt public package; default component styles; no display overrides.Bare native controlsBare hidden divBare hidden buttonBare visible buttonVisible baselineBefore visibleSend visibleAfter visibleNative hidden on SplitButton groupBefore root-hiddenSend root-hiddenAfter root-hiddenNative hidden on primary actionBefore primary-hiddenSend primary-hiddenAfter primary-hiddenNative hidden on trailing actionBefore trailing-hiddenSend trailing-hiddenAfter trailing-hiddenNative disabled baselineBefore disabledSend disabledAfter disabledNative observations are saved by native-contract-control.mjs.Alternative visibleAlternative root-hiddenAlternative primary-hiddenAlternative trailing-hiddenAlternative disabled\n",
+              "id": "",
+              "hidden": false,
+              "ariaLabel": null
+            },
+            {
+              "tag": "BUTTON",
+              "text": "Send visible",
+              "id": "",
+              "hidden": false,
+              "ariaLabel": null,
+              "case": "visible"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "",
+              "id": "_r_0_",
+              "hidden": false,
+              "ariaLabel": "More visible options",
+              "case": "visible"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "type": "primary",
+          "id": "visible",
+          "time": 654
+        },
+        {
+          "type": "primary",
+          "id": "visible",
+          "time": 963
+        },
+        {
+          "type": "primary",
+          "id": "primary-hidden",
+          "time": 1284
+        },
+        {
+          "type": "primary",
+          "id": "primary-hidden",
+          "time": 1598
+        },
+        {
+          "type": "primary",
+          "id": "trailing-hidden",
+          "time": 1916
+        },
+        {
+          "type": "primary",
+          "id": "trailing-hidden",
+          "time": 2225
+        }
+      ],
+      "outcomes": [
+        {
+          "id": "visible",
+          "invariantId": "SB-NC4",
+          "status": "CONTROL",
+          "reason": "Native visible/disabled control; custom root API rejected separately"
+        },
+        {
+          "id": "root-hidden",
+          "invariantId": "SB-NC1",
+          "status": "PASS",
+          "reason": "Accepted native hidden suppresses rendering"
+        },
+        {
+          "id": "primary-hidden",
+          "invariantId": "SB-NC2",
+          "status": "FAIL",
+          "reason": "Accepted native hidden remains rendered under default component styles"
+        },
+        {
+          "id": "trailing-hidden",
+          "invariantId": "SB-NC3",
+          "status": "FAIL",
+          "reason": "Accepted native hidden remains rendered under default component styles"
+        },
+        {
+          "id": "disabled",
+          "invariantId": "SB-NC4",
+          "status": "CONTROL",
+          "reason": "Native visible/disabled control; custom root API rejected separately"
+        }
+      ],
+      "console": [],
+      "screenshots": [
+        "webkit-native-contract.png"
+      ]
+    }
+  ],
+  "findingsDelta": [
+    {
+      "id": "SB-F03",
+      "confidence": "confirmed",
+      "severity": "medium",
+      "category": "bug",
+      "consolidation": "Shared Button native-hidden display-rule mechanism; root SplitButton hidden works and must remain differentiated."
+    }
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/split-button/chromium-native-contract.png",
+    "test-results/ui-review/2026-11-28/split-button/firefox-native-contract.png",
+    "test-results/ui-review/2026-11-28/split-button/webkit-native-contract.png",
+    "test-results/ui-review/2026-11-28/split-button/chromium-hidden-trailing-open.png",
+    "test-results/ui-review/2026-11-28/split-button/firefox-hidden-trailing-open.png",
+    "test-results/ui-review/2026-11-28/split-button/webkit-hidden-trailing-open.png"
+  ],
+  "customRoot": {
+    "invariantId": "SB-NC4",
+    "status": "NOT APPLICABLE",
+    "reason": "Public SplitButton/root/action prop types do not accept component/render/as; primary component is explicitly omitted. No function-div cast or unsupported runtime probe used."
+  },
+  "completedAt": "2026-11-28T22:04:57.005Z",
+  "strictTypeControl": {
+    "source": "native-contract-types.ts",
+    "strict": true,
+    "skipLibCheck": false,
+    "noAnyCasts": true,
+    "diagnostics": []
+  },
+  "rawEvidence": [
+    "test-results/ui-review/2026-11-28/split-button/native-contract-key-control.json",
+    "test-results/ui-review/2026-11-28/split-button/native-contract-source-inspection.json",
+    "test-results/ui-review/2026-11-28/split-button/native-contract-control.log",
+    "test-results/ui-review/2026-11-28/split-button/native-contract-types.ts",
+    "test-results/ui-review/2026-11-28/split-button/native-contract-v1.tsx"
+  ],
+  "contracts": [
+    {
+      "id": "SB-NC1",
+      "status": "PASS",
+      "scope": "hidden on group versus bare hidden div;0 rendered rectangles in all engines, visible role count0."
+    },
+    {
+      "id": "SB-NC2",
+      "status": "FAIL",
+      "scope": "buttonProps.hidden retained as hidden=true, but native button is rendered, reachable by ordinary Tab and primary activates with Enter/Space in all engines."
+    },
+    {
+      "id": "SB-NC3",
+      "status": "FAIL",
+      "scope": "menuButtonProps.hidden retained as hidden=true, but native trailing button is rendered, reachable by ordinary Tab and opens menu with Enter/Space in all engines."
+    },
+    {
+      "id": "SB-NC4",
+      "status": "NOT APPLICABLE",
+      "scope": "Function-div custom action-root lead rejected by public API; strict cast-free type probe confirms no component override on wrapper or either action."
+    }
+  ],
+  "limits": [
+    "No unsupported function-div or any-cast runtime path was exercised.",
+    "No repeated successful source/motion/size matrices.",
+    "Initial whole-harness type declaration failures preserved; separate strict type control passes.",
+    "WebKit native-button Tab preference skips bare native before/after controls without explicit tabindex; actual styled hidden button roots are nevertheless reached by real Tab, as captured.",
+    "Only ordinary boolean hidden under default component styles is tested; until-found and deliberate author CSS display overrides are out of scope."
+  ],
+  "closureSavedAt": "2026-11-28T22:08:16.286503+00:00"
+}

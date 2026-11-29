@@ -1,0 +1,2407 @@
+[
+  {
+    "name": "chromium",
+    "cases": [
+      {
+        "label": "fresh-tab",
+        "focus": {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Pin",
+          "label": null,
+          "inert": false,
+          "hidden": false,
+          "focusVisible": true
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "false",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": false,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [],
+          "refTag": "DIV"
+        }
+      },
+      {
+        "label": "keyboard-open",
+        "focus": {
+          "tag": "DIV",
+          "id": "base-ui-_r_h_",
+          "text": "Beta",
+          "label": null,
+          "inert": false,
+          "hidden": false,
+          "focusVisible": true
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "true",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": false,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [
+            "outer-click"
+          ],
+          "refTag": "DIV"
+        },
+        "ax": "- button \"Pin\"\n- button \"Alpha\"\n- button \"More commands\" [expanded]\n- menu \"More commands\":\n  - menuitem \"Beta\"\n  - menuitem \"Gamma\"\n  - menuitem \"Delta\"\n  - menuitem \"Unavailable\" [disabled]\n  - menuitemcheckbox \"Marks\"",
+        "menuAx": "- menu \"More commands\":\n  - menuitem \"Beta\"\n  - menuitem \"Gamma\"\n  - menuitem \"Delta\"\n  - menuitem \"Unavailable\" [disabled]\n  - menuitemcheckbox \"Marks\""
+      },
+      {
+        "label": "keyboard-activate",
+        "focus": {
+          "tag": "BUTTON",
+          "id": "_r_0_",
+          "text": "",
+          "label": "More commands",
+          "inert": false,
+          "hidden": false,
+          "focusVisible": true
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "false",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": false,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [
+            "outer-click",
+            "Gamma",
+            "outer-click",
+            "outer-click"
+          ],
+          "refTag": "DIV"
+        }
+      },
+      {
+        "label": "settled-tab-exit",
+        "focus": {
+          "tag": "INPUT",
+          "id": "after",
+          "text": "",
+          "label": "After toolbar",
+          "inert": false,
+          "hidden": false,
+          "focusVisible": true
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "false",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": false,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [
+            "outer-click",
+            "Gamma",
+            "outer-click",
+            "outer-click"
+          ],
+          "refTag": "DIV"
+        }
+      },
+      {
+        "label": "pointer-escape-settled",
+        "focus": {
+          "tag": "BUTTON",
+          "id": "_r_0_",
+          "text": "",
+          "label": "More commands",
+          "inert": false,
+          "hidden": false,
+          "focusVisible": true
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "false",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": false,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [
+            "outer-click",
+            "Gamma",
+            "outer-click",
+            "outer-click",
+            "outer-click"
+          ],
+          "refTag": "DIV"
+        }
+      },
+      {
+        "label": "hidden-native-activation",
+        "componentHidden": true,
+        "componentDisplay": "flex",
+        "componentRects": 1,
+        "nativeHidden": true,
+        "nativeDisplay": "none",
+        "nativeRects": 0,
+        "focus": {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Pin",
+          "label": null,
+          "inert": false,
+          "hidden": true,
+          "focusVisible": false
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "false",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": true,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [
+            "Pin",
+            "outer-click"
+          ],
+          "refTag": "DIV"
+        }
+      },
+      {
+        "label": "overflow-axe",
+        "violations": [
+          {
+            "id": "aria-hidden-focus",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  "span[data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(2)"
+                ],
+                "html": "<span aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>"
+              },
+              {
+                "target": [
+                  "span[data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(4)"
+                ],
+                "html": "<span aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>"
+              },
+              {
+                "target": [
+                  "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(6)"
+                ],
+                "html": "<span data-type=\"outside\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>"
+              },
+              {
+                "target": [
+                  "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(8)"
+                ],
+                "html": "<span data-type=\"outside\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>"
+              },
+              {
+                "target": [
+                  "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(1)"
+                ],
+                "html": "<span data-type=\"inside\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>"
+              },
+              {
+                "target": [
+                  "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(3)"
+                ],
+                "html": "<span data-type=\"inside\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>"
+              }
+            ]
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "nodes": [
+              {
+                "target": [
+                  "#base-ui-_r_2_"
+                ],
+                "html": "<div data-side=\"bottom\" data-align=\"end\" tabindex=\"-1\" data-base-ui-focusab...=\"\" id=\"base-ui-_r_2_\" role=\"menu\" aria-labelledby=\"_r_0_\" dir=\"ltr\" data-md3-menu=\"\" data-nested=\"false\" data-rootownerid=\"base-ui-_r_1_\" class=\"m1ry8u9i m38ehex\" data-md3-menu-surfac...=\"\" data-variant=\"standard\" ...>"
+              }
+            ]
+          }
+        ],
+        "guards": [
+          {
+            "tag": "SPAN",
+            "role": null,
+            "hidden": "true",
+            "tabindex": "0"
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "hidden": "true",
+            "tabindex": "0"
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "hidden": "true",
+            "tabindex": "0"
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "hidden": "true",
+            "tabindex": "0"
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "hidden": "true",
+            "tabindex": "0"
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "hidden": "true",
+            "tabindex": "0"
+          }
+        ]
+      },
+      {
+        "label": "bare-menu-axe",
+        "violations": [
+          {
+            "id": "aria-hidden-focus",
+            "impact": "serious",
+            "targets": [
+              [
+                "span[data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(2)"
+              ],
+              [
+                "span[data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(4)"
+              ],
+              [
+                "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(6)"
+              ],
+              [
+                "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(8)"
+              ],
+              [
+                "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(1)"
+              ],
+              [
+                "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(3)"
+              ]
+            ]
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "targets": [
+              [
+                "#base-ui-_r_8_"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "label": "reduced-activation",
+        "focus": {
+          "tag": "BUTTON",
+          "id": "_r_0_",
+          "text": "",
+          "label": "More commands",
+          "inert": false,
+          "hidden": false,
+          "focusVisible": false
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "false",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": false,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [
+            "outer-click",
+            "outer-click",
+            "Delta",
+            "outer-click",
+            "outer-click"
+          ],
+          "refTag": "DIV"
+        }
+      },
+      {
+        "label": "forced-colors",
+        "media": {
+          "match": true,
+          "supports": true,
+          "buttonColor": "rgb(0, 0, 0)",
+          "buttonBg": "rgb(255, 255, 255)"
+        }
+      }
+    ],
+    "errors": [],
+    "console": [],
+    "version": "156.0.8078.4"
+  },
+  {
+    "name": "firefox",
+    "cases": [
+      {
+        "label": "fresh-tab",
+        "focus": {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Pin",
+          "label": null,
+          "inert": false,
+          "hidden": false,
+          "focusVisible": true
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "false",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": false,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [],
+          "refTag": "DIV"
+        }
+      },
+      {
+        "label": "keyboard-open",
+        "focus": {
+          "tag": "DIV",
+          "id": "base-ui-_r_h_",
+          "text": "Beta",
+          "label": null,
+          "inert": false,
+          "hidden": false,
+          "focusVisible": true
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "true",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": false,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [
+            "outer-click"
+          ],
+          "refTag": "DIV"
+        },
+        "ax": "- button \"Pin\"\n- button \"Alpha\"\n- button \"More commands\" [expanded]\n- menu \"More commands\":\n  - menuitem \"Beta\"\n  - menuitem \"Gamma\"\n  - menuitem \"Delta\"\n  - menuitem \"Unavailable\" [disabled]\n  - menuitemcheckbox \"Marks\"",
+        "menuAx": "- menu \"More commands\":\n  - menuitem \"Beta\"\n  - menuitem \"Gamma\"\n  - menuitem \"Delta\"\n  - menuitem \"Unavailable\" [disabled]\n  - menuitemcheckbox \"Marks\""
+      },
+      {
+        "label": "keyboard-activate",
+        "focus": {
+          "tag": "BUTTON",
+          "id": "_r_0_",
+          "text": "",
+          "label": "More commands",
+          "inert": false,
+          "hidden": false,
+          "focusVisible": true
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "false",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": false,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [
+            "outer-click",
+            "Gamma",
+            "outer-click",
+            "outer-click"
+          ],
+          "refTag": "DIV"
+        }
+      },
+      {
+        "label": "settled-tab-exit",
+        "focus": {
+          "tag": "INPUT",
+          "id": "after",
+          "text": "",
+          "label": "After toolbar",
+          "inert": false,
+          "hidden": false,
+          "focusVisible": true
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "false",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": false,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [
+            "outer-click",
+            "Gamma",
+            "outer-click",
+            "outer-click"
+          ],
+          "refTag": "DIV"
+        }
+      },
+      {
+        "label": "pointer-escape-settled",
+        "focus": {
+          "tag": "BUTTON",
+          "id": "_r_0_",
+          "text": "",
+          "label": "More commands",
+          "inert": false,
+          "hidden": false,
+          "focusVisible": true
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "false",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": false,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [
+            "outer-click",
+            "Gamma",
+            "outer-click",
+            "outer-click",
+            "outer-click"
+          ],
+          "refTag": "DIV"
+        }
+      },
+      {
+        "label": "hidden-native-activation",
+        "componentHidden": true,
+        "componentDisplay": "flex",
+        "componentRects": 1,
+        "nativeHidden": true,
+        "nativeDisplay": "none",
+        "nativeRects": 0,
+        "focus": {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Pin",
+          "label": null,
+          "inert": false,
+          "hidden": true,
+          "focusVisible": false
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "false",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": true,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [
+            "Pin",
+            "outer-click"
+          ],
+          "refTag": "DIV"
+        }
+      },
+      {
+        "label": "overflow-axe",
+        "violations": [
+          {
+            "id": "aria-hidden-focus",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  "span[data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(2)"
+                ],
+                "html": "<span style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\"></span>"
+              },
+              {
+                "target": [
+                  "span[data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(4)"
+                ],
+                "html": "<span style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\"></span>"
+              },
+              {
+                "target": [
+                  "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(6)"
+                ],
+                "html": "<span data-type=\"outside\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\"></span>"
+              },
+              {
+                "target": [
+                  "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(8)"
+                ],
+                "html": "<span data-type=\"outside\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\"></span>"
+              },
+              {
+                "target": [
+                  "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(1)"
+                ],
+                "html": "<span data-type=\"inside\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\"></span>"
+              },
+              {
+                "target": [
+                  "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(3)"
+                ],
+                "html": "<span data-type=\"inside\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\"></span>"
+              }
+            ]
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "nodes": [
+              {
+                "target": [
+                  "#base-ui-_r_2_"
+                ],
+                "html": "<div data-side=\"top\" data-align=\"end\" tabindex=\"-1\" data-base-ui-focusab...=\"\" id=\"base-ui-_r_2_\" role=\"menu\" aria-labelledby=\"_r_0_\" dir=\"ltr\" data-md3-menu=\"\" data-nested=\"false\" data-rootownerid=\"base-ui-_r_1_\" class=\"m1ry8u9i m38ehex\" data-md3-menu-surfac...=\"\" data-variant=\"standard\" ...>"
+              }
+            ]
+          }
+        ],
+        "guards": [
+          {
+            "tag": "SPAN",
+            "role": null,
+            "hidden": "true",
+            "tabindex": "0"
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "hidden": "true",
+            "tabindex": "0"
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "hidden": "true",
+            "tabindex": "0"
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "hidden": "true",
+            "tabindex": "0"
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "hidden": "true",
+            "tabindex": "0"
+          },
+          {
+            "tag": "SPAN",
+            "role": null,
+            "hidden": "true",
+            "tabindex": "0"
+          }
+        ]
+      },
+      {
+        "label": "bare-menu-axe",
+        "violations": [
+          {
+            "id": "aria-hidden-focus",
+            "impact": "serious",
+            "targets": [
+              [
+                "span[data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(2)"
+              ],
+              [
+                "span[data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(4)"
+              ],
+              [
+                "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(6)"
+              ],
+              [
+                "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(8)"
+              ],
+              [
+                "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(1)"
+              ],
+              [
+                "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(3)"
+              ]
+            ]
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "targets": [
+              [
+                "#base-ui-_r_8_"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "label": "reduced-activation",
+        "focus": {
+          "tag": "BUTTON",
+          "id": "_r_0_",
+          "text": "",
+          "label": "More commands",
+          "inert": false,
+          "hidden": false,
+          "focusVisible": false
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "false",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": false,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [
+            "outer-click",
+            "outer-click",
+            "Delta",
+            "outer-click",
+            "outer-click"
+          ],
+          "refTag": "DIV"
+        }
+      },
+      {
+        "label": "forced-colors",
+        "media": {
+          "match": true,
+          "supports": true,
+          "buttonColor": "rgb(0, 0, 0)",
+          "buttonBg": "rgb(233, 233, 237)"
+        }
+      }
+    ],
+    "errors": [],
+    "console": [],
+    "version": "157.0"
+  },
+  {
+    "name": "webkit",
+    "cases": [
+      {
+        "label": "fresh-tab",
+        "focus": {
+          "tag": "BUTTON",
+          "id": "",
+          "text": "Pin",
+          "label": null,
+          "inert": false,
+          "hidden": false,
+          "focusVisible": true
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "false",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": false,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [],
+          "refTag": "DIV"
+        }
+      },
+      {
+        "label": "keyboard-open",
+        "focus": {
+          "tag": "DIV",
+          "id": "base-ui-_r_h_",
+          "text": "Beta",
+          "label": null,
+          "inert": false,
+          "hidden": false,
+          "focusVisible": true
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "true",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": false,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [
+            "outer-click"
+          ],
+          "refTag": "DIV"
+        },
+        "ax": "- button \"Pin\"\n- button \"Alpha\"\n- button\n- button \"More commands\" [expanded]\n- button\n- button\n- button\n- menu \"More commands\":\n  - menuitem \"Beta\"\n  - menuitem \"Gamma\"\n  - menuitem \"Delta\"\n  - menuitem \"Unavailable\" [disabled]\n  - menuitemcheckbox \"Marks\"\n- button\n- button",
+        "menuAx": "- menu \"More commands\":\n  - menuitem \"Beta\"\n  - menuitem \"Gamma\"\n  - menuitem \"Delta\"\n  - menuitem \"Unavailable\" [disabled]\n  - menuitemcheckbox \"Marks\""
+      },
+      {
+        "label": "keyboard-activate",
+        "focus": {
+          "tag": "BUTTON",
+          "id": "_r_0_",
+          "text": "",
+          "label": "More commands",
+          "inert": false,
+          "hidden": false,
+          "focusVisible": true
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "false",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": false,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [
+            "outer-click",
+            "Gamma",
+            "outer-click",
+            "outer-click"
+          ],
+          "refTag": "DIV"
+        }
+      },
+      {
+        "label": "settled-tab-exit",
+        "focus": {
+          "tag": "INPUT",
+          "id": "after",
+          "text": "",
+          "label": "After toolbar",
+          "inert": false,
+          "hidden": false,
+          "focusVisible": true
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "false",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": false,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [
+            "outer-click",
+            "Gamma",
+            "outer-click",
+            "outer-click"
+          ],
+          "refTag": "DIV"
+        }
+      },
+      {
+        "label": "pointer-escape-settled",
+        "focus": {
+          "tag": "BUTTON",
+          "id": "_r_0_",
+          "text": "",
+          "label": "More commands",
+          "inert": false,
+          "hidden": false,
+          "focusVisible": true
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "false",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": false,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [
+            "outer-click",
+            "Gamma",
+            "outer-click",
+            "outer-click",
+            "outer-click"
+          ],
+          "refTag": "DIV"
+        }
+      },
+      {
+        "label": "hidden-native-activation",
+        "componentHidden": true,
+        "componentDisplay": "flex",
+        "componentRects": 1,
+        "nativeHidden": true,
+        "nativeDisplay": "none",
+        "nativeRects": 0,
+        "focus": {
+          "tag": "DIV",
+          "id": "",
+          "text": "PinAlphaBetaGammaDeltaUnavailableMarks",
+          "label": "Audit commands",
+          "inert": false,
+          "hidden": false,
+          "focusVisible": false
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "false",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": true,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [
+            "Pin",
+            "outer-click"
+          ],
+          "refTag": "DIV"
+        }
+      },
+      {
+        "label": "overflow-axe",
+        "violations": [
+          {
+            "id": "aria-command-name",
+            "impact": "serious",
+            "nodes": [
+              {
+                "target": [
+                  "span[data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(2)"
+                ],
+                "html": "<span tabindex=\"0\" data-base-ui-focus-guard=\"\" role=\"button\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>"
+              },
+              {
+                "target": [
+                  "span[data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(4)"
+                ],
+                "html": "<span tabindex=\"0\" data-base-ui-focus-guard=\"\" role=\"button\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>"
+              },
+              {
+                "target": [
+                  "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(6)"
+                ],
+                "html": "<span data-type=\"outside\" tabindex=\"0\" data-base-ui-focus-guard=\"\" role=\"button\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>"
+              },
+              {
+                "target": [
+                  "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(8)"
+                ],
+                "html": "<span data-type=\"outside\" tabindex=\"0\" data-base-ui-focus-guard=\"\" role=\"button\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>"
+              },
+              {
+                "target": [
+                  "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(1)"
+                ],
+                "html": "<span data-type=\"inside\" tabindex=\"0\" data-base-ui-focus-guard=\"\" role=\"button\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>"
+              },
+              {
+                "target": [
+                  "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(3)"
+                ],
+                "html": "<span data-type=\"inside\" tabindex=\"0\" data-base-ui-focus-guard=\"\" role=\"button\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>"
+              }
+            ]
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "nodes": [
+              {
+                "target": [
+                  "#base-ui-_r_2_"
+                ],
+                "html": "<div data-side=\"bottom\" data-align=\"end\" tabindex=\"-1\" data-base-ui-focusab...=\"\" id=\"base-ui-_r_2_\" role=\"menu\" aria-labelledby=\"_r_0_\" dir=\"ltr\" data-md3-menu=\"\" data-nested=\"false\" data-rootownerid=\"base-ui-_r_1_\" class=\"m1ry8u9i m38ehex\" data-md3-menu-surfac...=\"\" data-variant=\"standard\" ...>"
+              }
+            ]
+          }
+        ],
+        "guards": [
+          {
+            "tag": "SPAN",
+            "role": "button",
+            "hidden": null,
+            "tabindex": "0"
+          },
+          {
+            "tag": "SPAN",
+            "role": "button",
+            "hidden": null,
+            "tabindex": "0"
+          },
+          {
+            "tag": "SPAN",
+            "role": "button",
+            "hidden": null,
+            "tabindex": "0"
+          },
+          {
+            "tag": "SPAN",
+            "role": "button",
+            "hidden": null,
+            "tabindex": "0"
+          },
+          {
+            "tag": "SPAN",
+            "role": "button",
+            "hidden": null,
+            "tabindex": "0"
+          },
+          {
+            "tag": "SPAN",
+            "role": "button",
+            "hidden": null,
+            "tabindex": "0"
+          }
+        ]
+      },
+      {
+        "label": "bare-menu-axe",
+        "violations": [
+          {
+            "id": "aria-command-name",
+            "impact": "serious",
+            "targets": [
+              [
+                "span[data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(2)"
+              ],
+              [
+                "span[data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(4)"
+              ],
+              [
+                "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(6)"
+              ],
+              [
+                "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(8)"
+              ],
+              [
+                "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(1)"
+              ],
+              [
+                "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(3)"
+              ]
+            ]
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "targets": [
+              [
+                "#base-ui-_r_8_"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "label": "reduced-activation",
+        "focus": {
+          "tag": "BUTTON",
+          "id": "_r_0_",
+          "text": "",
+          "label": "More commands",
+          "inert": false,
+          "hidden": false,
+          "focusVisible": false
+        },
+        "root": {
+          "width": 250,
+          "scroll": 0
+        },
+        "actions": [
+          {
+            "id": "Pin",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Alpha",
+            "hidden": "false",
+            "inert": false,
+            "aria": null
+          },
+          {
+            "id": "Beta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Gamma",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Delta",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Unavailable",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          },
+          {
+            "id": "Marks",
+            "hidden": "true",
+            "inert": true,
+            "aria": "true"
+          }
+        ],
+        "trigger": {
+          "expanded": "false",
+          "name": "More commands"
+        },
+        "domain": {
+          "config": {
+            "width": 300,
+            "vertical": false,
+            "rtl": false,
+            "dark": false,
+            "large": false,
+            "hidden": false,
+            "never": false,
+            "clip": false,
+            "primary": false,
+            "brand": "material",
+            "motion": "expressive",
+            "natural": false,
+            "extra": true,
+            "long": false
+          },
+          "selected": false,
+          "expanded": true,
+          "dialog": false,
+          "events": [
+            "outer-click",
+            "outer-click",
+            "Delta",
+            "outer-click",
+            "outer-click"
+          ],
+          "refTag": "DIV"
+        }
+      },
+      {
+        "label": "forced-colors",
+        "media": {
+          "match": true,
+          "supports": false,
+          "buttonColor": "rgba(0, 0, 0, 0.847)",
+          "buttonBg": "rgb(192, 192, 192)"
+        }
+      }
+    ],
+    "errors": [],
+    "console": [],
+    "version": "27.2"
+  },
+  {
+    "label": "mobile-touch-large-text",
+    "viewport": {
+      "inner": 390,
+      "client": 390,
+      "body": 390,
+      "overlay": false
+    },
+    "menu": "Beta\nGamma\nDelta\nUnavailable\nMarks",
+    "events": "outer-click\nDelta\nouter-click\nouter-click",
+    "narrow": {
+      "x": 66,
+      "y": 40,
+      "width": 113.515625,
+      "height": 306
+    }
+  }
+]

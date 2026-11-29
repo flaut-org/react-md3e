@@ -1,0 +1,370 @@
+{
+  "component": "Collapsible",
+  "slug": "collapsible",
+  "overallResult": "FAIL",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "reviewer": "/root/qa_collapsible",
+  "discoverySavedAt": "2026-11-29T18:06:26.154Z",
+  "firstUiCheckAt": "2026-11-29T18:10:45.980Z",
+  "executionStartedAt": "2026-11-29T18:10:45.823Z",
+  "executionFinishedAt": "2026-11-29T18:20:19.794Z",
+  "reportGeneratedAt": "2026-11-29T18:26:48.021Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "environment": {
+    "os": "macOS",
+    "architecture": "arm64",
+    "node": "v26.13.1",
+    "playwright": "1.64.1",
+    "browserIsolation": "Per-agent CFFIXED_USER_HOME for Firefox",
+    "viewport": "1000x800, 1000x900, 390x700, 320x600; narrow-parent220px; tall-control390x1400",
+    "services": {
+      "storybook": 6106,
+      "vite": 6206,
+      "next": 3100
+    },
+    "osVersion": "27.2.1",
+    "baseUI": "1.9.0"
+  },
+  "inventory": {
+    "version": "v1",
+    "path": "test-results/ui-review/2026-11-28/collapsible/initial-inventory.md",
+    "sha256": "cf46497a47e57889bc6fade811605022d7385da7c525eeedb1db2316d09eeffc",
+    "immutableMetadataUnchanged": true,
+    "documentaryExposure": "Historical verification claims in required docs/motion.md read before discovery; not used as oracle. No pre-inventory library UI/results/images/traces."
+  },
+  "checklist": {
+    "Functional correctness": {
+      "status": "FAIL",
+      "invariantIds": [
+        "C-ST1",
+        "C-ST2",
+        "C-ST3",
+        "C-IN1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/collapsible/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/collapsible/raw/native-props-results.json"
+      ],
+      "limits": "Native-button state/cancellation/mount behavior passes; accepted non-native trigger keyboard cannot perform disclosure (C-F01)."
+    },
+    "Behavioral correctness": {
+      "status": "FAIL",
+      "invariantIds": [
+        "C-ST1",
+        "C-ST2",
+        "C-ST3",
+        "C-IN1",
+        "C-M1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/collapsible/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/collapsible/raw/motion-summary.json"
+      ],
+      "limits": "Ownership, retention, cancellation and interruption work; C-F01 affects keyboard activation."
+    },
+    "Visual correctness": {
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "C-V1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/collapsible/images/storybook-open.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/chromium-expanded.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/chromium-dark-rtl-large-narrow.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/chromium-dark-rtl-large-resized.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/chromium-dialog-integration.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/chromium-keyboard-focus.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/native-chromium-expressive-contact.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/native-chromium-standard-contact.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/native-firefox-expressive-contact.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/native-firefox-standard-contact.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/native-webkit-expressive-contact.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/native-webkit-standard-contact.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/native-webkit-standard-clean-contact.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/finding-non-native-trigger-contact.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/finding-custom-id-name-contact.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/firefox-expanded.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/webkit-expanded.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/firefox-keyboard-focus.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/webkit-keyboard-focus.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/firefox-dark-rtl-large-narrow.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/webkit-dark-rtl-large-narrow.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/chromium-narrow-tall-control.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/webkit-narrow-tall-control.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/chromium-forest-narrow.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/firefox-forest-narrow.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/webkit-forest-narrow.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/chromium-forced-colors.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/firefox-forced-colors.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/webkit-forced-colors.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/native-firefox-expressive-dense-contact.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/chromium-touch-reduced.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/firefox-touch-reduced.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/webkit-touch-reduced.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/firefox-dialog-integration.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/webkit-dialog-integration.png"
+      ],
+      "limits": "35 actual viewed images/contacts support tested normal/focused/themes/narrow states; real forced-colors rendering unavailable in WebKit. No baseline or Figma parity."
+    },
+    "Motion correctness": {
+      "status": "PASS",
+      "invariantIds": [
+        "C-M1",
+        "C-M2",
+        "C-G1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/collapsible/raw/motion-summary.json",
+        "test-results/ui-review/2026-11-28/collapsible/raw/webkit-motion-clean-summary.json",
+        "test-results/ui-review/2026-11-28/collapsible/raw/reduced-spatial-analysis.json",
+        "test-results/ui-review/2026-11-28/collapsible/native-frames/manifest.json"
+      ],
+      "limits": "Scoped all3 engines, both schemes, open/close/interruption and reduced; no sampled violations and actual native/intermediate poses. Original WK standard-open 52ms invocation remains UNVERIFIED; clean current control has25ms opening gap. No sub-frame or velocity-parity claim."
+    },
+    "Layout stability": {
+      "status": "PASS",
+      "invariantIds": [
+        "C-G1",
+        "C-L1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/collapsible/raw/motion-summary.json",
+        "test-results/ui-review/2026-11-28/collapsible/raw/supplemental-results.json",
+        "test-results/ui-review/2026-11-28/collapsible/raw/final-checks.json"
+      ],
+      "limits": "Fixed harness paired geometry and narrow/dynamic/open/midmotion-resize scope. Author overflow:hidden clipping intentionally allowed."
+    },
+    "Accessibility": {
+      "status": "FAIL",
+      "invariantIds": [
+        "C-IN1",
+        "C-ST3"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/collapsible/raw/supplemental-results.json",
+        "test-results/ui-review/2026-11-28/collapsible/images/finding-non-native-trigger-contact.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/finding-custom-id-name-contact.png"
+      ],
+      "limits": "C-F01 missing button role/keyboard; C-F02 unnamed default region. Native-button open/closed scoped axe passes; physical AT not run."
+    },
+    "Keyboard interaction": {
+      "status": "FAIL",
+      "invariantIds": [
+        "C-IN1",
+        "C-ST2",
+        "C-ST3"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/collapsible/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/collapsible/raw/supplemental-results.json"
+      ],
+      "limits": "C-F01 all3 engines; native Enter/Space/Tab/Shift+Tab works. WebKit ordinary native focus preference controlled with Option+Tab."
+    },
+    "Touch interaction": {
+      "status": "PASS",
+      "invariantIds": [
+        "C-ST1",
+        "C-ST2",
+        "C-ST3",
+        "C-M2"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/collapsible/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/collapsible/raw/supplemental-results.json",
+        "test-results/ui-review/2026-11-28/collapsible/raw/final-checks.json"
+      ],
+      "limits": "Trusted emulated touchstart/end and pointerType=touch in all engines; reduced retained-note and cancel/disabled paths. Not physical devices; FF/WK maxTouchPoints=0 despite dispatched trusted touch."
+    },
+    "Responsive behavior": {
+      "status": "PASS",
+      "invariantIds": [
+        "C-L1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/collapsible/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/collapsible/raw/supplemental-results.json",
+        "test-results/ui-review/2026-11-28/collapsible/raw/final-checks.json"
+      ],
+      "limits": "320/390/1000px; 220px parent; doubled/RTL/localized text; dynamic insertion/removal and open/midmotion resize."
+    },
+    "Integration": {
+      "status": "FAIL",
+      "invariantIds": [
+        "C-IN1",
+        "C-IN2",
+        "C-API1",
+        "C-IT1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/collapsible/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/collapsible/raw/supplemental-results.json",
+        "test-results/ui-review/2026-11-28/collapsible/raw/native-props-results.json"
+      ],
+      "limits": "Constrained/native/form/nested popup/dialog scopes work; non-native trigger mode and consumer-trigger-ID naming are confirmed failures."
+    },
+    "Theme compatibility": {
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "C-V1",
+        "C-M1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/collapsible/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/collapsible/raw/motion-summary.json"
+      ],
+      "limits": "Light/dark/forest and schemes exercised. Real forced-color adjustment unsupported in WebKit control; no full parity claim."
+    },
+    "RTL": {
+      "status": "PASS",
+      "invariantIds": [
+        "C-L1",
+        "C-V1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/collapsible/images/chromium-dark-rtl-large-narrow.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/firefox-dark-rtl-large-narrow.png",
+        "test-results/ui-review/2026-11-28/collapsible/images/webkit-dark-rtl-large-narrow.png",
+        "test-results/ui-review/2026-11-28/collapsible/raw/audit-results.json"
+      ],
+      "limits": "Localized inline content/actions at 32px readable and operable; no disclosure-specific directional arrow keys."
+    },
+    "SSR and hydration": {
+      "status": "PASS",
+      "invariantIds": [
+        "C-SR1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/collapsible/raw/supplemental-results.json",
+        "test-results/ui-review/2026-11-28/collapsible/raw/final-checks.json"
+      ],
+      "limits": "Actual no-JS server HTML and compiled CSS, clean retained-edit hydration/console and streaming interactions in all engines."
+    },
+    "RSC compatibility": {
+      "status": "PASS",
+      "invariantIds": [
+        "C-SR1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/collapsible/raw/chromium-production-rsc.txt",
+        "test-results/ui-review/2026-11-28/collapsible/raw/firefox-production-rsc.txt",
+        "test-results/ui-review/2026-11-28/collapsible/raw/webkit-production-rsc.txt",
+        "test-results/ui-review/2026-11-28/collapsible/raw/final-checks.json"
+      ],
+      "limits": "Real server-authored Next import/text-x-component client references and preserved use-client emitted boundary. Interactive Collapsible is not claimed pure RSC; raw Node react-server is not used as oracle."
+    },
+    "Browser compatibility": {
+      "status": "FAIL",
+      "invariantIds": [
+        "C-XB1",
+        "C-IN1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/collapsible/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/collapsible/raw/supplemental-results.json"
+      ],
+      "limits": "Two confirmed same defects in actual Chromium156/Firefox157/WebKit27.2. Other bounded paths and support limits recorded."
+    }
+  },
+  "findingsCount": 2,
+  "findingsBySeverity": {
+    "high": 1,
+    "medium": 1
+  },
+  "findings": [
+    {
+      "id": "C-F01",
+      "title": "Non-native Collapsible triggers lose button semantics and keyboard activation",
+      "severity": "high",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "C-F02",
+      "title": "A consumer trigger ID breaks the default Collapsible panel accessible name",
+      "severity": "medium",
+      "confidence": "confirmed"
+    }
+  ],
+  "methodologyGaps": [
+    "Existing component tests omit non-native semantic mode, custom trigger ID/default resolved panel name, controlled ownership, real intermediate spatial motion/cadence, native props and cross-engine boundary controls.",
+    "No Collapsible requirements are registered in docs/testing/ui-requirements.json; add IDs and colocated regressions when fixing confirmed findings.",
+    "A green native-button-only axe scope misses unsupported-role composition; minimal accepted composition controls reveal aria-allowed-attr in all engines.",
+    "Node page-creation time is not exact native-video start; preserve approximate labels and inspect denser native frames when alignment disagrees.",
+    "WebKit forced-colors media emulation and ordinary macOS Tab need actual native controls; media match or failed native-button tab alone is not a product oracle."
+  ],
+  "unverified": [
+    "Actual forced-color rendering in WebKit: CSS.supports forced-color-adjust=false; native adjustment control inadequate.",
+    "Exact programmatic descendant-close focus restoration target remains an open hypothesis; continued navigation/trap exclusion was verified.",
+    "Original WebKit standard-open invocation has52ms gap against50ms criterion; independently adequate clean current run does not erase that invocation limit.",
+    "Physical touch devices and screen reader/assistive-technology behavior.",
+    "Canonical Linux visual baseline equality and human image/diff signoff; no candidates generated or approved.",
+    "Full Figma parity, dedicated Collapsible AndroidX numerical visual parity, unsupported browser platforms.",
+    "Exact motion token/parity, sub-frame continuity, velocity-preserving retargeting and independent performance benchmarking beyond finite recordings."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/collapsible/images/storybook-open.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/chromium-expanded.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/chromium-dark-rtl-large-narrow.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/chromium-dark-rtl-large-resized.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/chromium-dialog-integration.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/chromium-keyboard-focus.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/native-chromium-expressive-contact.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/native-chromium-standard-contact.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/native-firefox-expressive-contact.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/native-firefox-standard-contact.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/native-webkit-expressive-contact.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/native-webkit-standard-contact.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/native-webkit-standard-clean-contact.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/finding-non-native-trigger-contact.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/finding-custom-id-name-contact.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/firefox-expanded.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/webkit-expanded.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/firefox-keyboard-focus.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/webkit-keyboard-focus.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/firefox-dark-rtl-large-narrow.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/webkit-dark-rtl-large-narrow.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/chromium-narrow-tall-control.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/webkit-narrow-tall-control.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/chromium-forest-narrow.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/firefox-forest-narrow.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/webkit-forest-narrow.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/firefox-forced-colors.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/webkit-forced-colors.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/native-firefox-expressive-dense-contact.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/chromium-touch-reduced.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/firefox-touch-reduced.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/webkit-touch-reduced.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/firefox-dialog-integration.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/webkit-dialog-integration.png"
+  ],
+  "imagesViewedCount": 35,
+  "normalMotionRecordings": 18,
+  "reducedMotionRecordings": 6,
+  "cleanMotionRecordings": 3,
+  "nativeNodeImport": {
+    "status": "PASS",
+    "CollapsibleType": "function"
+  },
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/collapsible/source-access-control.json"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/collapsible/source-local/"
+  ],
+  "baselineApproval": "UNVERIFIED; no candidates or signoff",
+  "fixes": "Not authorized in audit; none made; independent fix re-verification pending",
+  "browserLifecycle": "All reviewer browser contexts and browsers explicitly closed; shared services left alone"
+}

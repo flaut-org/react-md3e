@@ -1,0 +1,960 @@
+{
+  "reset": [
+    {
+      "name": "chromium",
+      "phases": {
+        "initial": {
+          "slider": [
+            {
+              "v": "30",
+              "d": "30",
+              "a": "30"
+            }
+          ],
+          "range": [
+            {
+              "v": "20",
+              "d": "20",
+              "a": "20"
+            },
+            {
+              "v": "80",
+              "d": "80",
+              "a": "80"
+            }
+          ],
+          "pills": [
+            {
+              "text": "30",
+              "visibility": "visible"
+            }
+          ],
+          "bare": [
+            {
+              "id": "bare-scalar",
+              "v": "30",
+              "d": "30"
+            },
+            {
+              "id": "bare-lower",
+              "v": "20",
+              "d": "20"
+            },
+            {
+              "id": "bare-upper",
+              "v": "80",
+              "d": "80"
+            }
+          ],
+          "events": 0
+        },
+        "editedBeforeButton": {
+          "slider": [
+            {
+              "v": "80",
+              "d": "80",
+              "a": "80"
+            }
+          ],
+          "range": [
+            {
+              "v": "35",
+              "d": "35",
+              "a": "35"
+            },
+            {
+              "v": "90",
+              "d": "90",
+              "a": "90"
+            }
+          ],
+          "pills": [
+            {
+              "text": "80",
+              "visibility": "visible"
+            }
+          ],
+          "bare": [
+            {
+              "id": "bare-scalar",
+              "v": "80",
+              "d": "30"
+            },
+            {
+              "id": "bare-lower",
+              "v": "35",
+              "d": "20"
+            },
+            {
+              "id": "bare-upper",
+              "v": "90",
+              "d": "80"
+            }
+          ],
+          "events": 12
+        },
+        "afterResetButton": {
+          "slider": [
+            {
+              "v": "80",
+              "d": "80",
+              "a": "80"
+            }
+          ],
+          "range": [
+            {
+              "v": "35",
+              "d": "35",
+              "a": "35"
+            },
+            {
+              "v": "90",
+              "d": "90",
+              "a": "90"
+            }
+          ],
+          "pills": [
+            {
+              "text": "80",
+              "visibility": "visible"
+            }
+          ],
+          "bare": [
+            {
+              "id": "bare-scalar",
+              "v": "30",
+              "d": "30"
+            },
+            {
+              "id": "bare-lower",
+              "v": "20",
+              "d": "20"
+            },
+            {
+              "id": "bare-upper",
+              "v": "80",
+              "d": "80"
+            }
+          ],
+          "events": 13
+        },
+        "editedBeforeMethod": {
+          "slider": [
+            {
+              "v": "65",
+              "d": "65",
+              "a": "65"
+            }
+          ],
+          "range": [
+            {
+              "v": "30",
+              "d": "30",
+              "a": "30"
+            },
+            {
+              "v": "75",
+              "d": "75",
+              "a": "75"
+            }
+          ],
+          "pills": [
+            {
+              "text": "65",
+              "visibility": "visible"
+            }
+          ],
+          "bare": [
+            {
+              "id": "bare-scalar",
+              "v": "65",
+              "d": "30"
+            },
+            {
+              "id": "bare-lower",
+              "v": "30",
+              "d": "20"
+            },
+            {
+              "id": "bare-upper",
+              "v": "75",
+              "d": "80"
+            }
+          ],
+          "events": 25
+        },
+        "afterFormReset": {
+          "slider": [
+            {
+              "v": "65",
+              "d": "65",
+              "a": "65"
+            }
+          ],
+          "range": [
+            {
+              "v": "30",
+              "d": "30",
+              "a": "30"
+            },
+            {
+              "v": "75",
+              "d": "75",
+              "a": "75"
+            }
+          ],
+          "pills": [
+            {
+              "text": "65",
+              "visibility": "visible"
+            }
+          ],
+          "bare": [
+            {
+              "id": "bare-scalar",
+              "v": "30",
+              "d": "30"
+            },
+            {
+              "id": "bare-lower",
+              "v": "20",
+              "d": "20"
+            },
+            {
+              "id": "bare-upper",
+              "v": "80",
+              "d": "80"
+            }
+          ],
+          "events": 26
+        },
+        "afterRemount": {
+          "slider": [
+            {
+              "v": "30",
+              "d": "30",
+              "a": "30"
+            }
+          ],
+          "range": [
+            {
+              "v": "20",
+              "d": "20",
+              "a": "20"
+            },
+            {
+              "v": "80",
+              "d": "80",
+              "a": "80"
+            }
+          ],
+          "pills": [
+            {
+              "text": "30",
+              "visibility": "visible"
+            }
+          ],
+          "bare": [
+            {
+              "id": "bare-scalar",
+              "v": "30",
+              "d": "30"
+            },
+            {
+              "id": "bare-lower",
+              "v": "20",
+              "d": "20"
+            },
+            {
+              "id": "bare-upper",
+              "v": "80",
+              "d": "80"
+            }
+          ],
+          "events": 26
+        }
+      }
+    },
+    {
+      "name": "firefox",
+      "phases": {
+        "initial": {
+          "slider": [
+            {
+              "v": "30",
+              "d": "30",
+              "a": "30"
+            }
+          ],
+          "range": [
+            {
+              "v": "20",
+              "d": "20",
+              "a": "20"
+            },
+            {
+              "v": "80",
+              "d": "80",
+              "a": "80"
+            }
+          ],
+          "pills": [
+            {
+              "text": "30",
+              "visibility": "visible"
+            }
+          ],
+          "bare": [
+            {
+              "id": "bare-scalar",
+              "v": "30",
+              "d": "30"
+            },
+            {
+              "id": "bare-lower",
+              "v": "20",
+              "d": "20"
+            },
+            {
+              "id": "bare-upper",
+              "v": "80",
+              "d": "80"
+            }
+          ],
+          "events": 0
+        },
+        "editedBeforeButton": {
+          "slider": [
+            {
+              "v": "80",
+              "d": "80",
+              "a": "80"
+            }
+          ],
+          "range": [
+            {
+              "v": "35",
+              "d": "35",
+              "a": "35"
+            },
+            {
+              "v": "90",
+              "d": "90",
+              "a": "90"
+            }
+          ],
+          "pills": [
+            {
+              "text": "80",
+              "visibility": "visible"
+            }
+          ],
+          "bare": [
+            {
+              "id": "bare-scalar",
+              "v": "80",
+              "d": "30"
+            },
+            {
+              "id": "bare-lower",
+              "v": "35",
+              "d": "20"
+            },
+            {
+              "id": "bare-upper",
+              "v": "95",
+              "d": "80"
+            }
+          ],
+          "events": 12
+        },
+        "afterResetButton": {
+          "slider": [
+            {
+              "v": "80",
+              "d": "80",
+              "a": "80"
+            }
+          ],
+          "range": [
+            {
+              "v": "35",
+              "d": "35",
+              "a": "35"
+            },
+            {
+              "v": "90",
+              "d": "90",
+              "a": "90"
+            }
+          ],
+          "pills": [
+            {
+              "text": "80",
+              "visibility": "visible"
+            }
+          ],
+          "bare": [
+            {
+              "id": "bare-scalar",
+              "v": "30",
+              "d": "30"
+            },
+            {
+              "id": "bare-lower",
+              "v": "20",
+              "d": "20"
+            },
+            {
+              "id": "bare-upper",
+              "v": "80",
+              "d": "80"
+            }
+          ],
+          "events": 13
+        },
+        "editedBeforeMethod": {
+          "slider": [
+            {
+              "v": "65",
+              "d": "65",
+              "a": "65"
+            }
+          ],
+          "range": [
+            {
+              "v": "30",
+              "d": "30",
+              "a": "30"
+            },
+            {
+              "v": "75",
+              "d": "75",
+              "a": "75"
+            }
+          ],
+          "pills": [
+            {
+              "text": "65",
+              "visibility": "visible"
+            }
+          ],
+          "bare": [
+            {
+              "id": "bare-scalar",
+              "v": "65",
+              "d": "30"
+            },
+            {
+              "id": "bare-lower",
+              "v": "30",
+              "d": "20"
+            },
+            {
+              "id": "bare-upper",
+              "v": "75",
+              "d": "80"
+            }
+          ],
+          "events": 25
+        },
+        "afterFormReset": {
+          "slider": [
+            {
+              "v": "65",
+              "d": "65",
+              "a": "65"
+            }
+          ],
+          "range": [
+            {
+              "v": "30",
+              "d": "30",
+              "a": "30"
+            },
+            {
+              "v": "75",
+              "d": "75",
+              "a": "75"
+            }
+          ],
+          "pills": [
+            {
+              "text": "65",
+              "visibility": "visible"
+            }
+          ],
+          "bare": [
+            {
+              "id": "bare-scalar",
+              "v": "30",
+              "d": "30"
+            },
+            {
+              "id": "bare-lower",
+              "v": "20",
+              "d": "20"
+            },
+            {
+              "id": "bare-upper",
+              "v": "80",
+              "d": "80"
+            }
+          ],
+          "events": 26
+        },
+        "afterRemount": {
+          "slider": [
+            {
+              "v": "30",
+              "d": "30",
+              "a": "30"
+            }
+          ],
+          "range": [
+            {
+              "v": "20",
+              "d": "20",
+              "a": "20"
+            },
+            {
+              "v": "80",
+              "d": "80",
+              "a": "80"
+            }
+          ],
+          "pills": [
+            {
+              "text": "30",
+              "visibility": "visible"
+            }
+          ],
+          "bare": [
+            {
+              "id": "bare-scalar",
+              "v": "30",
+              "d": "30"
+            },
+            {
+              "id": "bare-lower",
+              "v": "20",
+              "d": "20"
+            },
+            {
+              "id": "bare-upper",
+              "v": "80",
+              "d": "80"
+            }
+          ],
+          "events": 26
+        }
+      }
+    },
+    {
+      "name": "webkit",
+      "phases": {
+        "initial": {
+          "slider": [
+            {
+              "v": "30",
+              "d": "30",
+              "a": "30"
+            }
+          ],
+          "range": [
+            {
+              "v": "20",
+              "d": "20",
+              "a": "20"
+            },
+            {
+              "v": "80",
+              "d": "80",
+              "a": "80"
+            }
+          ],
+          "pills": [
+            {
+              "text": "30",
+              "visibility": "visible"
+            }
+          ],
+          "bare": [
+            {
+              "id": "bare-scalar",
+              "v": "30",
+              "d": "30"
+            },
+            {
+              "id": "bare-lower",
+              "v": "20",
+              "d": "20"
+            },
+            {
+              "id": "bare-upper",
+              "v": "80",
+              "d": "80"
+            }
+          ],
+          "events": 0
+        },
+        "editedBeforeButton": {
+          "slider": [
+            {
+              "v": "80",
+              "d": "80",
+              "a": "80"
+            }
+          ],
+          "range": [
+            {
+              "v": "35",
+              "d": "35",
+              "a": "35"
+            },
+            {
+              "v": "90",
+              "d": "90",
+              "a": "90"
+            }
+          ],
+          "pills": [
+            {
+              "text": "80",
+              "visibility": "visible"
+            }
+          ],
+          "bare": [
+            {
+              "id": "bare-scalar",
+              "v": "80",
+              "d": "30"
+            },
+            {
+              "id": "bare-lower",
+              "v": "35",
+              "d": "20"
+            },
+            {
+              "id": "bare-upper",
+              "v": "95",
+              "d": "80"
+            }
+          ],
+          "events": 12
+        },
+        "afterResetButton": {
+          "slider": [
+            {
+              "v": "80",
+              "d": "80",
+              "a": "80"
+            }
+          ],
+          "range": [
+            {
+              "v": "35",
+              "d": "35",
+              "a": "35"
+            },
+            {
+              "v": "90",
+              "d": "90",
+              "a": "90"
+            }
+          ],
+          "pills": [
+            {
+              "text": "80",
+              "visibility": "visible"
+            }
+          ],
+          "bare": [
+            {
+              "id": "bare-scalar",
+              "v": "30",
+              "d": "30"
+            },
+            {
+              "id": "bare-lower",
+              "v": "20",
+              "d": "20"
+            },
+            {
+              "id": "bare-upper",
+              "v": "80",
+              "d": "80"
+            }
+          ],
+          "events": 13
+        },
+        "editedBeforeMethod": {
+          "slider": [
+            {
+              "v": "65",
+              "d": "65",
+              "a": "65"
+            }
+          ],
+          "range": [
+            {
+              "v": "30",
+              "d": "30",
+              "a": "30"
+            },
+            {
+              "v": "75",
+              "d": "75",
+              "a": "75"
+            }
+          ],
+          "pills": [
+            {
+              "text": "65",
+              "visibility": "visible"
+            }
+          ],
+          "bare": [
+            {
+              "id": "bare-scalar",
+              "v": "65",
+              "d": "30"
+            },
+            {
+              "id": "bare-lower",
+              "v": "30",
+              "d": "20"
+            },
+            {
+              "id": "bare-upper",
+              "v": "80",
+              "d": "80"
+            }
+          ],
+          "events": 24
+        },
+        "afterFormReset": {
+          "slider": [
+            {
+              "v": "65",
+              "d": "65",
+              "a": "65"
+            }
+          ],
+          "range": [
+            {
+              "v": "30",
+              "d": "30",
+              "a": "30"
+            },
+            {
+              "v": "75",
+              "d": "75",
+              "a": "75"
+            }
+          ],
+          "pills": [
+            {
+              "text": "65",
+              "visibility": "visible"
+            }
+          ],
+          "bare": [
+            {
+              "id": "bare-scalar",
+              "v": "30",
+              "d": "30"
+            },
+            {
+              "id": "bare-lower",
+              "v": "20",
+              "d": "20"
+            },
+            {
+              "id": "bare-upper",
+              "v": "80",
+              "d": "80"
+            }
+          ],
+          "events": 25
+        },
+        "afterRemount": {
+          "slider": [
+            {
+              "v": "30",
+              "d": "30",
+              "a": "30"
+            }
+          ],
+          "range": [
+            {
+              "v": "20",
+              "d": "20",
+              "a": "20"
+            },
+            {
+              "v": "80",
+              "d": "80",
+              "a": "80"
+            }
+          ],
+          "pills": [
+            {
+              "text": "30",
+              "visibility": "visible"
+            }
+          ],
+          "bare": [
+            {
+              "id": "bare-scalar",
+              "v": "30",
+              "d": "30"
+            },
+            {
+              "id": "bare-lower",
+              "v": "20",
+              "d": "20"
+            },
+            {
+              "id": "bare-upper",
+              "v": "80",
+              "d": "80"
+            }
+          ],
+          "events": 25
+        }
+      }
+    }
+  ],
+  "fonts": [
+    {
+      "name": "chromium",
+      "states": {
+        "baseline": {
+          "root": "16px",
+          "parent": "16px",
+          "caption": "14px",
+          "value": "14px",
+          "mark": "12px",
+          "inherited": "16px",
+          "nativeCaption": "16px",
+          "nativeButton": "13.3333px",
+          "overflow": false
+        },
+        "root200": {
+          "root": "32px",
+          "parent": "32px",
+          "caption": "28px",
+          "value": "28px",
+          "mark": "24px",
+          "inherited": "32px",
+          "nativeCaption": "32px",
+          "nativeButton": "13.3333px",
+          "overflow": false
+        },
+        "root200Keyboard": {
+          "value": "55",
+          "aria": "55",
+          "pill": "55"
+        },
+        "parent200": {
+          "root": "16px",
+          "parent": "32px",
+          "caption": "14px",
+          "value": "14px",
+          "mark": "12px",
+          "inherited": "32px",
+          "nativeCaption": "32px",
+          "nativeButton": "13.3333px",
+          "overflow": false
+        }
+      }
+    },
+    {
+      "name": "firefox",
+      "states": {
+        "baseline": {
+          "root": "16px",
+          "parent": "16px",
+          "caption": "14px",
+          "value": "14px",
+          "mark": "12px",
+          "inherited": "16px",
+          "nativeCaption": "16px",
+          "nativeButton": "13.3281px",
+          "overflow": false
+        },
+        "root200": {
+          "root": "32px",
+          "parent": "32px",
+          "caption": "28px",
+          "value": "28px",
+          "mark": "24px",
+          "inherited": "32px",
+          "nativeCaption": "32px",
+          "nativeButton": "13.3281px",
+          "overflow": false
+        },
+        "root200Keyboard": {
+          "value": "55",
+          "aria": "55",
+          "pill": "55"
+        },
+        "parent200": {
+          "root": "16px",
+          "parent": "32px",
+          "caption": "14px",
+          "value": "14px",
+          "mark": "12px",
+          "inherited": "32px",
+          "nativeCaption": "32px",
+          "nativeButton": "13.3281px",
+          "overflow": false
+        }
+      }
+    },
+    {
+      "name": "webkit",
+      "states": {
+        "baseline": {
+          "root": "16px",
+          "parent": "16px",
+          "caption": "14px",
+          "value": "14px",
+          "mark": "12px",
+          "inherited": "16px",
+          "nativeCaption": "16px",
+          "nativeButton": "11px",
+          "overflow": false
+        },
+        "root200": {
+          "root": "32px",
+          "parent": "32px",
+          "caption": "28px",
+          "value": "28px",
+          "mark": "24px",
+          "inherited": "32px",
+          "nativeCaption": "32px",
+          "nativeButton": "11px",
+          "overflow": false
+        },
+        "root200Keyboard": {
+          "value": "55",
+          "aria": "55",
+          "pill": "55"
+        },
+        "parent200": {
+          "root": "16px",
+          "parent": "32px",
+          "caption": "14px",
+          "value": "14px",
+          "mark": "12px",
+          "inherited": "32px",
+          "nativeCaption": "32px",
+          "nativeButton": "11px",
+          "overflow": false
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "recordedAt": "2026-11-29T18:39:53.596Z",
+  "note": "Preserved diagnostic observations/corrections; occurrence timestamps are in underlying scripts/JSON where mechanically captured. No criteria were silently relaxed.",
+  "attempts": [
+    {
+      "id": "D1",
+      "script": "scripts/read-tokens.mjs",
+      "outcome": "locator.click Timeout30000ms waiting for accessible name expand_all; text-filtered real button locator succeeded inread-tokens-v2. Reference consultation only."
+    },
+    {
+      "id": "D2",
+      "script": "scripts/audit.mjs",
+      "outcome": "nested-constrained ariaSnapshot Timeout30000ms waiting for role dialog; actual parentrole alertdialog. Followup exacttestid succeeded."
+    },
+    {
+      "id": "D3",
+      "script": "scripts/audit.mjs",
+      "outcome": "keyboard-fresh had prior pointer opening; not used as fresh-entry evidence. New context Tab/ArrowDown sequence in followups.mjs."
+    },
+    {
+      "id": "D4",
+      "script": "scripts/make-contacts.py",
+      "outcome": "ModuleNotFoundError: No module named PIL. Browser contact composition substituted; source screenshots unchanged."
+    },
+    {
+      "id": "D5",
+      "script": "scripts/extract-frames.py",
+      "outcome": "ffmpeg1011: Decoding requested, but no decoder found for vp9. extract-frames-v2.py uses installed1013; same recordings extracted."
+    },
+    {
+      "id": "D6",
+      "script": "scripts/contacts.mjs initial invocation",
+      "outcome": "ENOENT native-frame-index.json after failed extractor. Retained script; rerun after1013 extraction succeeded."
+    },
+    {
+      "id": "D7",
+      "script": "scripts/production.mjs and audit.mjs immediate exit checks",
+      "outcome": "Immediate isVisible remained true during retained exit. Delayed controls show false and restored opener focus; source-supported intended lifecycle."
+    },
+    {
+      "id": "D8",
+      "script": "scripts/audit.mjs grouped screenshot",
+      "outcome": "Screenshot after an outside Update caption click captured properly closed menu. Not used for resting grouped visual signoff; dedicated grouped-rest image viewed."
+    }
+  ]
+}

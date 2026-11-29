@@ -1,0 +1,113 @@
+{
+  "rules": [
+    {
+      "id": "TT-13-viewport",
+      "kind": "containment",
+      "target": "popup",
+      "boundary": "viewport"
+    },
+    {
+      "id": "TT-13-left-gutter",
+      "kind": "range",
+      "target": "popup",
+      "metric": "x",
+      "min": 8,
+      "max": 632
+    },
+    {
+      "id": "TT-13-right-gutter",
+      "kind": "range",
+      "target": "popup",
+      "metric": "right",
+      "min": 8,
+      "max": 632
+    },
+    {
+      "id": "TT-13-top-gutter",
+      "kind": "range",
+      "target": "popup",
+      "metric": "y",
+      "min": 8,
+      "max": 472
+    },
+    {
+      "id": "TT-13-bottom-gutter",
+      "kind": "range",
+      "target": "popup",
+      "metric": "bottom",
+      "min": 8,
+      "max": 472
+    },
+    {
+      "id": "TT-13-anchor-x",
+      "kind": "range",
+      "target": "trigger",
+      "metric": "x",
+      "min": 219.43333435058594,
+      "max": 220.43333435058594
+    },
+    {
+      "id": "TT-13-anchor-y",
+      "kind": "range",
+      "target": "trigger",
+      "metric": "y",
+      "min": 215.5,
+      "max": 216.5
+    },
+    {
+      "id": "TT-13-gap",
+      "kind": "gap",
+      "target": "popup",
+      "other": "trigger",
+      "axis": "y",
+      "min": 3,
+      "max": 1000
+    }
+  ],
+  "options": {
+    "tolerancePx": 1,
+    "maxFrameGapMs": 50,
+    "minSamples": 5
+  },
+  "result": {
+    "violations": [],
+    "coverage": [
+      {
+        "rule": "TT-13-viewport",
+        "samples": 129
+      },
+      {
+        "rule": "TT-13-left-gutter",
+        "samples": 129
+      },
+      {
+        "rule": "TT-13-right-gutter",
+        "samples": 129
+      },
+      {
+        "rule": "TT-13-top-gutter",
+        "samples": 129
+      },
+      {
+        "rule": "TT-13-bottom-gutter",
+        "samples": 129
+      },
+      {
+        "rule": "TT-13-anchor-x",
+        "samples": 296
+      },
+      {
+        "rule": "TT-13-anchor-y",
+        "samples": 296
+      },
+      {
+        "rule": "TT-13-gap",
+        "samples": 129
+      }
+    ],
+    "insufficient": [],
+    "maxFrameGapMs": 26,
+    "truncated": false,
+    "samplingAdequate": true
+  }
+}

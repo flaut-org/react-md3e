@@ -1,0 +1,403 @@
+{
+  "at": "2026-11-29T00:02:23.390Z",
+  "browser": "27.2",
+  "nativeTabControl": [
+    "explicit",
+    "text",
+    "",
+    "explicit",
+    "text",
+    ""
+  ],
+  "rows": [
+    {
+      "case": "keyboard-first",
+      "tabs": [
+        {
+          "id": "_r_0_",
+          "role": null,
+          "name": "Create actions"
+        }
+      ],
+      "steps": [
+        {
+          "id": "item-one",
+          "role": "menuitem",
+          "name": null
+        },
+        {
+          "key": "ArrowDown",
+          "focus": {
+            "id": "item-two",
+            "role": "menuitem",
+            "name": null
+          },
+          "events": [
+            {
+              "at": 338,
+              "kind": "open",
+              "next": true,
+              "type": "keydown",
+              "prevented": true
+            }
+          ]
+        },
+        {
+          "key": "ArrowDown",
+          "focus": {
+            "id": "item-disabled",
+            "role": "menuitem",
+            "name": null
+          },
+          "events": [
+            {
+              "at": 338,
+              "kind": "open",
+              "next": true,
+              "type": "keydown",
+              "prevented": true
+            }
+          ]
+        },
+        {
+          "key": "Enter",
+          "focus": {
+            "id": "item-disabled",
+            "role": "menuitem",
+            "name": null
+          },
+          "events": [
+            {
+              "at": 338,
+              "kind": "open",
+              "next": true,
+              "type": "keydown",
+              "prevented": true
+            }
+          ]
+        },
+        {
+          "key": "ArrowDown",
+          "focus": {
+            "id": "item-cancel",
+            "role": "menuitem",
+            "name": null
+          },
+          "events": [
+            {
+              "at": 338,
+              "kind": "open",
+              "next": true,
+              "type": "keydown",
+              "prevented": true
+            }
+          ]
+        },
+        {
+          "key": "Enter",
+          "focus": {
+            "id": "item-cancel",
+            "role": "menuitem",
+            "name": null
+          },
+          "events": [
+            {
+              "at": 338,
+              "kind": "open",
+              "next": true,
+              "type": "keydown",
+              "prevented": true
+            },
+            {
+              "at": 1392,
+              "kind": "action",
+              "id": "cancel",
+              "type": "click",
+              "trusted": false,
+              "preventedBefore": false
+            }
+          ]
+        },
+        {
+          "key": "ArrowDown",
+          "focus": {
+            "id": "item-prevent",
+            "role": "menuitem",
+            "name": null
+          },
+          "events": [
+            {
+              "at": 338,
+              "kind": "open",
+              "next": true,
+              "type": "keydown",
+              "prevented": true
+            },
+            {
+              "at": 1392,
+              "kind": "action",
+              "id": "cancel",
+              "type": "click",
+              "trusted": false,
+              "preventedBefore": false
+            }
+          ]
+        },
+        {
+          "key": "Space",
+          "focus": {
+            "id": "item-prevent",
+            "role": "menuitem",
+            "name": null
+          },
+          "events": [
+            {
+              "at": 338,
+              "kind": "open",
+              "next": true,
+              "type": "keydown",
+              "prevented": true
+            },
+            {
+              "at": 1392,
+              "kind": "action",
+              "id": "cancel",
+              "type": "click",
+              "trusted": false,
+              "preventedBefore": false
+            },
+            {
+              "at": 1508,
+              "kind": "action",
+              "id": "prevent",
+              "type": "click",
+              "trusted": false,
+              "preventedBefore": false
+            },
+            {
+              "at": 1508,
+              "kind": "canceled",
+              "id": "prevent",
+              "method": "prevent",
+              "defaultPrevented": true
+            }
+          ]
+        },
+        {
+          "key": "Home",
+          "focus": {
+            "id": "item-one",
+            "role": "menuitem",
+            "name": null
+          },
+          "events": [
+            {
+              "at": 338,
+              "kind": "open",
+              "next": true,
+              "type": "keydown",
+              "prevented": true
+            },
+            {
+              "at": 1392,
+              "kind": "action",
+              "id": "cancel",
+              "type": "click",
+              "trusted": false,
+              "preventedBefore": false
+            },
+            {
+              "at": 1508,
+              "kind": "action",
+              "id": "prevent",
+              "type": "click",
+              "trusted": false,
+              "preventedBefore": false
+            },
+            {
+              "at": 1508,
+              "kind": "canceled",
+              "id": "prevent",
+              "method": "prevent",
+              "defaultPrevented": true
+            }
+          ]
+        },
+        {
+          "key": "End",
+          "focus": {
+            "id": "item-last",
+            "role": "menuitem",
+            "name": null
+          },
+          "events": [
+            {
+              "at": 338,
+              "kind": "open",
+              "next": true,
+              "type": "keydown",
+              "prevented": true
+            },
+            {
+              "at": 1392,
+              "kind": "action",
+              "id": "cancel",
+              "type": "click",
+              "trusted": false,
+              "preventedBefore": false
+            },
+            {
+              "at": 1508,
+              "kind": "action",
+              "id": "prevent",
+              "type": "click",
+              "trusted": false,
+              "preventedBefore": false
+            },
+            {
+              "at": 1508,
+              "kind": "canceled",
+              "id": "prevent",
+              "method": "prevent",
+              "defaultPrevented": true
+            }
+          ]
+        },
+        {
+          "key": "f",
+          "focus": {
+            "id": "item-two",
+            "role": "menuitem",
+            "name": null
+          },
+          "events": [
+            {
+              "at": 338,
+              "kind": "open",
+              "next": true,
+              "type": "keydown",
+              "prevented": true
+            },
+            {
+              "at": 1392,
+              "kind": "action",
+              "id": "cancel",
+              "type": "click",
+              "trusted": false,
+              "preventedBefore": false
+            },
+            {
+              "at": 1508,
+              "kind": "action",
+              "id": "prevent",
+              "type": "click",
+              "trusted": false,
+              "preventedBefore": false
+            },
+            {
+              "at": 1508,
+              "kind": "canceled",
+              "id": "prevent",
+              "method": "prevent",
+              "defaultPrevented": true
+            }
+          ]
+        }
+      ],
+      "aria": "- menu \"Create actions\":\n  - menuitem \"Document\"\n  - menuitem \"Folder\":\n    - strong: Folder\n  - menuitem \"Archive unavailable\" [disabled]\n  - menuitem \"Cancel action\"\n  - menuitem \"Prevent action\"\n  - menuitem \"Zebra export\"",
+      "escape": {
+        "id": "_r_0_",
+        "role": null,
+        "name": "Create actions"
+      }
+    },
+    {
+      "case": "keyboard-exit",
+      "key": "Tab",
+      "tabs": [
+        {
+          "id": "_r_0_",
+          "role": null,
+          "name": "Create actions"
+        }
+      ],
+      "before": {
+        "id": "item-one",
+        "role": "menuitem",
+        "name": null
+      },
+      "after": {
+        "id": "after",
+        "role": null,
+        "name": null
+      },
+      "menuVisible": false,
+      "events": [
+        {
+          "at": 327,
+          "kind": "open",
+          "next": true,
+          "type": "click",
+          "prevented": false
+        },
+        {
+          "at": 1160,
+          "kind": "close",
+          "reason": "focusOut",
+          "type": "focusin"
+        },
+        {
+          "at": 1160,
+          "kind": "open",
+          "next": false,
+          "type": "focusin",
+          "prevented": false
+        }
+      ]
+    },
+    {
+      "case": "keyboard-exit",
+      "key": "Shift+Tab",
+      "tabs": [
+        {
+          "id": "_r_0_",
+          "role": null,
+          "name": "Create actions"
+        }
+      ],
+      "before": {
+        "id": "item-one",
+        "role": "menuitem",
+        "name": null
+      },
+      "after": {
+        "id": "_r_0_",
+        "role": null,
+        "name": "Create actions"
+      },
+      "menuVisible": false,
+      "events": [
+        {
+          "at": 320,
+          "kind": "open",
+          "next": true,
+          "type": "click",
+          "prevented": false
+        },
+        {
+          "at": 1154,
+          "kind": "close",
+          "reason": "focusOut",
+          "type": "keydown"
+        },
+        {
+          "at": 1154,
+          "kind": "open",
+          "next": false,
+          "type": "keydown",
+          "prevented": true
+        }
+      ]
+    }
+  ]
+}

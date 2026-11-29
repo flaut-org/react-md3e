@@ -1,0 +1,7 @@
+import React, { useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Avatar } from '@flaut-travel/react-md3e/avatar';
+import { ThemeProvider } from '@flaut-travel/react-md3e/theme-provider';
+const src='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="80" height="80"%3E%3Crect width="80" height="80" fill="%230076b8"/%3E%3C/svg%3E';
+function App(){const [hidden,setHidden]=useState(true);return <ThemeProvider data-harness-version="avatar-native-v2"><main><h1>Avatar native hidden contract</h1><p>Each sample uses native hidden without a consumer display override.</p><section id="comparisons"><p>Bare span hidden: <span id="bare" hidden={hidden}>BARE</span></p><p>Avatar initials hidden: <Avatar id="initials" hidden={hidden} alt="Initials identity">AI</Avatar></p><p>Avatar image hidden: <Avatar id="image" hidden={hidden} src={src} alt="Image identity">IM</Avatar></p><p>Visible Avatar: <Avatar id="visible" alt="Visible identity">VI</Avatar></p></section><button id="toggle" onClick={()=>setHidden((v)=>!v)}>Toggle native hidden</button><h2>Default keyboard controls</h2><input aria-label="Leading field" id="lead-input"/><button id="before">Before</button><Avatar id="passive" alt="Passive">PA</Avatar><span id="bare-passive">Bare passive span</span><button id="after">After</button><input aria-label="Trailing field" id="end-input"/></main></ThemeProvider>}
+createRoot(document.getElementById('root')).render(<App/>);

@@ -1,0 +1,65 @@
+{
+  "pendingOwners": [],
+  "activeOwners": [],
+  "resolvedOwners": [
+    {
+      "component": "Slider",
+      "agent": "qa_slider",
+      "reviewedAt": "2026-11-29T00:18:16.572Z",
+      "evidence": "test-results/ui-review/2026-11-28/slider/raw/text-enlargement-control.json",
+      "sha256": "639fac0fca0530c1b34c4f73020edbb3b7a8bfd32e16efc3105475cd002667ba",
+      "outcome": "CSS-root actual font growth14→28px and marks12→24px all3 with working keyboard; inherited-parent vs rem behavior controlled, no new defect. Actual browser text-only setting remains UNVERIFIED.",
+      "result": {
+        "rootCssFontEnlargement": "PASS",
+        "parentInheritedFontControl": "PASS: rem typography intentionally follows root, inherited comparison text grows",
+        "actualBrowserTextOnlySetting": "UNVERIFIED",
+        "captionOverlayIntent": "UNVERIFIED: retained separate low proposal",
+        "newConfirmedDefects": 0
+      }
+    },
+    {
+      "component": "Avatar",
+      "agent": "qa_avatar",
+      "reviewedAt": "2026-11-29T00:26:22.737Z",
+      "evidence": "test-results/ui-review/2026-11-28/avatar/enlargement-control.json",
+      "sha256": "0f70a401df6417137e5ddf348285de28c28867fab377407f72cd0876934a1e26",
+      "outcome": {
+        "classification": "One new confirmed narrow integration visual defect AV-F02; standalone enlargement policy anomalyAV-E3 remainsUNVERIFIED",
+        "rationale": "Ordinary two-letter identity fallback becomes almost empty in the documented ListItem composition. This violates independently derived identity legibilityAV-E4; arbitrary long-child clipping, complete fixed graphics and photos are legitimate counterexamples but do not justify losingAB. Failure is reproduced with direct public string children and matched native wrapping controls; no cross-platform raster parity claim.",
+        "notClaimed": "No universal WCAG1.4.4 violation or requirement that every graphic inherit wrapper font sizing. No ListItem-only source blame; Avatar should own its identity presentation policy within prose parents.",
+        "nextCheck": "After a future fix, independently rerun exact default/small direct-stringAB controls and native font/graphic controls; separately resolve standalone font/graphic scaling policy and native zoom scope."
+      }
+    },
+    {
+      "component": "ChipSet",
+      "agent": "qa_chip_set",
+      "reviewedAt": "2026-11-29T21:53:05.106Z",
+      "evidence": "test-results/ui-review/2026-11-28/chip-set/settled-focus-control-v8.json",
+      "sha256": "91e8ec3e4072d425d9065b08dce7a907d2c8c38166fb33821091b2dfec56f2df",
+      "outcome": "Existing CS10 integration native-only Chromium control passes settled containment after10 real Tab keys with200ms per-key/final1000ms; no close event, visible open aria-modal Dialog. Immediate protocol-speed traces remain UNVERIFIED timing/physical-repeat scope. No durable escape, no additional component/overlay finding."
+    },
+    {
+      "component": "DateField",
+      "agent": "qa_date_field",
+      "reviewedAt": "2026-11-29T22:31:00.595Z",
+      "evidence": "test-results/ui-review/2026-11-28/date-field/df10-pre-js-server-date.json",
+      "sha256": "8b7c637a6a9c65e1c97cf846e5998abc3d49d6512bc10d59c77fd5bd332d5978",
+      "outcome": "DF10 original-owner Chromium JS-disabled production Server date name/value/visible280x56/Roboto/outline/loadedCSS verified and screenshot actually viewed; initial inventory/raw findings unchanged. Existing streaming route contains no DateField, so late-stream visual remains explicitly UNVERIFIED. Own browser closed."
+    },
+    {
+      "component": "NavigationDrawer",
+      "agent": "qa_navigation_drawer",
+      "reviewedAt": "2026-11-29T23:04:10.083663+00:00",
+      "evidence": "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/classification.json",
+      "sha256": "658b0b4465d8f97d4e75d30a45a543d7231a690a00770ed5a87d2d5a9b5d40e7",
+      "outcome": "Original canonical two cadence assertions remain FAIL253/251ms>100; sampled spatial constraints show zero violations, native images actually viewed. Linux motion UNVERIFIED, root cause unresolved, no new demonstrated component defect or rerun. Seven additional viewed images; no source/test/baseline changes, closed handoff."
+    }
+  ],
+  "scopes": {
+    "Avatar": "Original owner bounded standalone/ListItem root-font200 initials clipping comparison, actual computed typography and native/graphics exceptions before classification.",
+    "Slider": "Original owner actual text-only/root/inherited-font enlargement closure, distinguish CSS zoom control; combine in native-form-reset followup, preserve caption-overlay proposal intent.",
+    "ChipSet": "Bounded closure of own CS10 nested Dialog→nonmodal Popover/native-buttons focus trace: original protocol-speed immediate samples unresolved; Chromium native-only200ms per-Tab plus final1s control. No recursive overlay audit or new component-specific defect without attribution.",
+    "DateField": "Original DF10 declared-coverage closure only: one JavaScript-disabled Chromium production /date-pickers server-authored Server date styled screenshot with actual computed styles/name/value/rect; already observed SSR/hydration/RSC retained. Use existing /streaming only if it already contains a DateField and bounded check is feasible; no product fixture edits, no new broad matrix. Preserve any remaining late-stream visual or capability limit explicitly.",
+    "NavigationDrawer": "Original owner bounded supplementary canonical Linux ND-001/ND-002 cadence failure triage, retained original JSON/native frames, unchanged 100ms and 0.5px constraints. Keep sampled geometry observations separate from full motion verification; no rerun or source/test/baseline edits."
+  }
+}

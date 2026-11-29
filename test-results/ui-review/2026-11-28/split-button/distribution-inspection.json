@@ -1,0 +1,68 @@
+[
+  {
+    "path": "packages/react-md3e/dist/components/split-button/split-button.component.js",
+    "sha256": "27c92530f6870e7350cb196ef9db907f12295adaf419d43a577b6eca8109ab2c",
+    "clientDirective": false,
+    "cssImports": [
+      "import \"../../styles/components/menu-surface/menu-surface.styles.wyw-in-js-Cq4DxkNR.css\";",
+      "import \"../../styles/components/menu/menu.styles.wyw-in-js-B2CKvhw1.css\";",
+      "import \"../../styles/internal/ripple/ripple.styles.wyw-in-js-CO7ixb8I.css\";",
+      "import \"../../styles/components/avatar/avatar-image/avatar-image.styles.wyw-in-js-BMUnifYx.css\";",
+      "import \"../../styles/components/avatar/avatar.styles.wyw-in-js-BLw8IxjV.css\";",
+      "import \"../../styles/components/list-item-content/list-item-content.styles.wyw-in-js-DGwWfsiy.css\";",
+      "import \"../../styles/components/selection-indicator/selection-indicator.styles.wyw-in-js-Bsn0xpA8.css\";",
+      "import \"../../styles/components/menu-item-content/menu-item-content.styles.wyw-in-js-BOhXZP6h.css\";"
+    ],
+    "imports": [
+      "import { jsxs, jsx } from \"react/jsx-runtime\";",
+      "import { Button } from \"../button/button.component.js\";",
+      "import { Menu } from \"../menu/menu.component.js\";",
+      "import { splitButtonAction, splitButtonChevron, splitButtonMenuButton, splitButtonRoot } from \"./split-button.styles.js\";"
+    ]
+  },
+  {
+    "path": "packages/react-md3e/dist/node/components/split-button/split-button.component.js",
+    "sha256": "475adcf10082f277f5d3e82b6bc088a6be1b8e83a68349fd14d2a1678842b040",
+    "clientDirective": false,
+    "cssImports": [],
+    "imports": [
+      "import { jsxs, jsx } from \"react/jsx-runtime\";",
+      "import { Button } from \"../button/button.component.js\";",
+      "import { Menu } from \"../menu/menu.component.js\";",
+      "import { splitButtonAction, splitButtonChevron, splitButtonMenuButton, splitButtonRoot } from \"./split-button.styles.js\";"
+    ]
+  },
+  {
+    "path": "packages/react-md3e/dist/components/button/button.component.js",
+    "sha256": "808ea8461e96c530a199cc0b1d6c54a1a1f4990570f52ae8c0525cd484c9e63b",
+    "clientDirective": true,
+    "cssImports": [],
+    "imports": [
+      "import { jsx, jsxs, Fragment } from \"react/jsx-runtime\";",
+      "import { Button as Button$1 } from \"@base-ui/react/button\";",
+      "import { mergeProps } from \"@base-ui/react/merge-props\";",
+      "import { createElement } from \"react\";",
+      "import { ButtonLoadingIndicator } from \"./button-loading-indicator/button-loading-indicator.component.js\";",
+      "import { buttonRoot, buttonIcon, buttonLabel } from \"./button.styles.js\";",
+      "import { rippleSurface } from \"../../internal/ripple/ripple.styles.js\";",
+      "import { useRipple } from \"../../internal/hooks/use-ripple.hook.js\";"
+    ]
+  },
+  {
+    "path": "packages/react-md3e/dist/components/menu/menu.component.js",
+    "sha256": "1e2147afd0fc4f355f9053d77b0bff0b53c0f3c74d92cbf286bd3b751bf219fb",
+    "clientDirective": true,
+    "cssImports": [],
+    "imports": [
+      "import { jsx, jsxs } from \"react/jsx-runtime\";",
+      "import { useId, useMemo, cloneElement } from \"react\";",
+      "import { Menu as Menu$1 } from \"@base-ui/react/menu\";",
+      "import { DirectionProvider } from \"@base-ui/react/direction-provider\";",
+      "import { useInheritedDirection } from \"../../internal/hooks/use-inherited-direction.hook.js\";",
+      "import { MenuContext } from \"./contexts/menu.context.js\";",
+      "import { MenuPopup } from \"./menu-popup/menu-popup.component.js\";",
+      "import { changeMenuOpen } from \"./menu.helpers.js\";",
+      "import { menuTrigger } from \"./menu.styles.js\";"
+    ]
+  }
+]

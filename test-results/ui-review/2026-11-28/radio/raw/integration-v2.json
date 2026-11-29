@@ -1,0 +1,73 @@
+[
+  {
+    "scenario": "nested Dialog/Popover",
+    "dialog": "true",
+    "nested": "true",
+    "active": "nested-choice-b",
+    "axe": []
+  },
+  {
+    "scenario": "nested dismiss retains dialog state",
+    "dialogVisible": true,
+    "checked": "true"
+  },
+  {
+    "scenario": "forced-colors focus",
+    "checked": "true",
+    "outline": "rgba(5, 0, 73, 0.8) solid 3px",
+    "ring": "rgba(5, 0, 73, 0.8)",
+    "dot": "rgba(5, 0, 73, 0.8)"
+  },
+  {
+    "scenario": "emulated touch actual viewport",
+    "innerWidth": 320,
+    "clientWidth": 320,
+    "checked": "true",
+    "events": [
+      {
+        "id": "primary",
+        "value": "b",
+        "type": "click",
+        "native": true,
+        "time": 719.1000000238419,
+        "defaultPrevented": false
+      }
+    ],
+    "readonlyChecked": "false"
+  },
+  {
+    "scenario": "production SSR noJS",
+    "status": 200,
+    "checked": "true",
+    "width": 48,
+    "ring": 20,
+    "label": "Server first"
+  },
+  {
+    "scenario": "production hydrated RSC page composition",
+    "selected": "true",
+    "console": [
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:3100/selection-controls"
+      },
+      {
+        "type": "error",
+        "text": "The Content-Security-Policy directive name 'feedback-pa.clients6.google.com' contains one or more invalid characters. Only ASCII alphanumeric characters or dashes '-' are allowed in directive names.",
+        "url": "https://m3.material.io/components/radio-button/specs"
+      },
+      {
+        "type": "error",
+        "text": "The Content-Security-Policy directive name 'feedback-pa.clients6.google.com' contains one or more invalid characters. Only ASCII alphanumeric characters or dashes '-' are allowed in directive names.",
+        "url": "https://m3.material.io/components/radio-button/specs"
+      }
+    ]
+  },
+  {
+    "scenario": "exact MD3 measurement rendered",
+    "url": "https://m3.material.io/components/radio-button/specs",
+    "accessedAt": "2026-11-28T23:39:08.013Z",
+    "measurements": "Icon size\n\t20dp"
+  }
+]

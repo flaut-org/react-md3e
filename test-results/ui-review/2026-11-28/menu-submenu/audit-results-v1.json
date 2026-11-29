@@ -1,0 +1,1588 @@
+{
+  "startedAt": "2026-11-29T20:22:41.935Z",
+  "versions": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "cases": [
+    {
+      "engine": "chromium",
+      "name": "keyboard",
+      "query": "",
+      "startedAt": "2026-11-29T20:22:42.268Z",
+      "status": "ERROR",
+      "error": {
+        "name": "AssertionError",
+        "message": "Expected values to be strictly equal:\n\nnull !== 'true'\n",
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nnull !== 'true'\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:42:32\n    at async caseRun (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:30:191)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:38:2"
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "pointer-tab-disabled",
+      "query": "",
+      "startedAt": "2026-11-29T20:22:44.291Z",
+      "status": "ERROR",
+      "error": {
+        "name": "AssertionError",
+        "message": "Expected values to be strictly equal:\n\ntrue !== false\n",
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:58:224\n    at async caseRun (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:30:191)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:52:2"
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "rtl-theme",
+      "query": "?dir=rtl&dark=true&variant=vibrant&density=-3&theme=forest",
+      "startedAt": "2026-11-29T20:22:51.517Z",
+      "status": "PASS",
+      "result": {
+        "geometry": {
+          "elements": {
+            "parent": {
+              "x": 627,
+              "y": 181,
+              "width": 189.5,
+              "height": 120,
+              "top": 181,
+              "right": 816.5,
+              "bottom": 301,
+              "left": 627,
+              "color": "rgb(93, 88, 34)",
+              "bg": "rgb(245, 237, 168)",
+              "radius": "8px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "rtl",
+              "density": "-3",
+              "variant": "vibrant",
+              "scrollHeight": 120,
+              "clientHeight": 120
+            },
+            "trigger": {
+              "x": 631,
+              "y": 185,
+              "width": 181.5,
+              "height": 36,
+              "top": 185,
+              "right": 812.5,
+              "bottom": 221,
+              "left": 631,
+              "color": "rgb(93, 88, 34)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "radius": "4px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "rtl",
+              "density": null,
+              "variant": null,
+              "scrollHeight": 36,
+              "clientHeight": 36
+            },
+            "child": {
+              "x": 477,
+              "y": 185,
+              "width": 150.15625,
+              "height": 158,
+              "top": 185,
+              "right": 627.15625,
+              "bottom": 343,
+              "left": 477,
+              "color": "rgb(93, 88, 34)",
+              "bg": "rgb(245, 237, 168)",
+              "radius": "16px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "rtl",
+              "density": "-3",
+              "variant": "vibrant",
+              "scrollHeight": 158,
+              "clientHeight": 158
+            },
+            "copy": {
+              "x": 481,
+              "y": 189,
+              "width": 142.15625,
+              "height": 36,
+              "top": 189,
+              "right": 623.15625,
+              "bottom": 225,
+              "left": 481,
+              "color": "rgb(93, 88, 34)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "radius": "12px 12px 4px 4px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "rtl",
+              "density": null,
+              "variant": null,
+              "scrollHeight": 36,
+              "clientHeight": 36
+            },
+            "glyph": {
+              "x": 548.8125,
+              "y": 199,
+              "width": 58.34375,
+              "height": 16,
+              "top": 199,
+              "right": 607.15625,
+              "bottom": 215,
+              "left": 548.8125,
+              "color": "rgb(93, 88, 34)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "radius": "0px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "rtl",
+              "density": null,
+              "variant": null,
+              "scrollHeight": 0,
+              "clientHeight": 0
+            }
+          },
+          "viewport": {
+            "width": 1000,
+            "height": 800,
+            "clientWidth": 1000
+          },
+          "bodyScrollWidth": 1000
+        },
+        "arrow": "matrix(-1, 0, 0, 1, 0, 0)",
+        "events": [
+          {
+            "at": 692.3000000119209,
+            "scope": "root",
+            "kind": "change",
+            "next": true,
+            "type": "keydown"
+          },
+          {
+            "at": 1276.6000000238419,
+            "scope": "child",
+            "kind": "change",
+            "next": true,
+            "type": "keydown",
+            "key": "ArrowLeft",
+            "prevented": true
+          },
+          {
+            "at": 1901.800000011921,
+            "scope": "child",
+            "kind": "close",
+            "reason": "programmatic",
+            "type": "keydown",
+            "key": "ArrowRight",
+            "prevented": true
+          },
+          {
+            "at": 1901.800000011921,
+            "scope": "child",
+            "kind": "change",
+            "next": false,
+            "type": "keydown",
+            "key": "ArrowRight",
+            "prevented": true
+          }
+        ]
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "state-holdClosed",
+      "query": "?mode=holdClosed",
+      "startedAt": "2026-11-29T20:22:54.042Z",
+      "status": "PASS",
+      "result": {
+        "autoVisible": false,
+        "afterOpen": false,
+        "events": [
+          {
+            "at": 695.9000000357628,
+            "scope": "root",
+            "kind": "change",
+            "next": true,
+            "type": "keydown"
+          },
+          {
+            "at": 1287.699999988079,
+            "scope": "child",
+            "kind": "change",
+            "next": true,
+            "type": "keydown",
+            "key": "ArrowRight",
+            "prevented": true
+          }
+        ],
+        "finalChild": false,
+        "focus": {
+          "id": "_r_7_",
+          "text": "Share",
+          "role": "menuitem"
+        }
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "state-holdOpen",
+      "query": "?mode=holdOpen",
+      "startedAt": "2026-11-29T20:22:57.075Z",
+      "status": "PASS",
+      "result": {
+        "autoVisible": true,
+        "afterOpen": true,
+        "events": [
+          {
+            "at": 717.1999999880791,
+            "scope": "root",
+            "kind": "change",
+            "next": true,
+            "type": "keydown"
+          },
+          {
+            "at": 1308.0999999642372,
+            "scope": "child",
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "key": "Escape",
+            "prevented": false
+          },
+          {
+            "at": 1308.199999988079,
+            "scope": "child",
+            "kind": "change",
+            "next": false,
+            "type": "keydown",
+            "key": "Escape",
+            "prevented": false
+          }
+        ],
+        "finalChild": false,
+        "focus": {
+          "id": "_r_7_",
+          "text": "Share",
+          "role": "menuitem"
+        }
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "state-controlled",
+      "query": "?mode=controlled",
+      "startedAt": "2026-11-29T20:23:00.127Z",
+      "status": "PASS",
+      "result": {
+        "autoVisible": false,
+        "afterOpen": true,
+        "events": [
+          {
+            "at": 690.6000000238419,
+            "scope": "root",
+            "kind": "change",
+            "next": true,
+            "type": "keydown"
+          },
+          {
+            "at": 1282.4000000357628,
+            "scope": "child",
+            "kind": "change",
+            "next": true,
+            "type": "keydown",
+            "key": "ArrowRight",
+            "prevented": true
+          },
+          {
+            "at": 1874.4000000357628,
+            "scope": "child",
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "key": "Escape",
+            "prevented": false
+          },
+          {
+            "at": 1874.4000000357628,
+            "scope": "child",
+            "kind": "change",
+            "next": false,
+            "type": "keydown",
+            "key": "Escape",
+            "prevented": false
+          }
+        ],
+        "finalChild": false,
+        "focus": {
+          "id": "_r_7_",
+          "text": "Share",
+          "role": "menuitem"
+        }
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "state-cancelOpen",
+      "query": "?mode=cancelOpen",
+      "startedAt": "2026-11-29T20:23:03.723Z",
+      "status": "PASS",
+      "result": {
+        "autoVisible": false,
+        "afterOpen": false,
+        "events": [
+          {
+            "at": 681.3000000119209,
+            "scope": "root",
+            "kind": "change",
+            "next": true,
+            "type": "keydown"
+          },
+          {
+            "at": 1270.6000000238419,
+            "scope": "child",
+            "kind": "change",
+            "next": true,
+            "type": "keydown",
+            "key": "ArrowRight",
+            "prevented": true
+          }
+        ],
+        "finalChild": false,
+        "focus": {
+          "id": "_r_7_",
+          "text": "Share",
+          "role": "menuitem"
+        }
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "state-preventOpen",
+      "query": "?mode=preventOpen",
+      "startedAt": "2026-11-29T20:23:05.609Z",
+      "status": "ERROR",
+      "error": {
+        "name": "AssertionError",
+        "message": "Expected values to be strictly equal:\n\ntrue !== false\n",
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:71:73\n    at async caseRun (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:30:191)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:67:4"
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "state-cancelClose",
+      "query": "?mode=cancelClose",
+      "startedAt": "2026-11-29T20:23:07.545Z",
+      "status": "PASS",
+      "result": {
+        "autoVisible": false,
+        "afterOpen": true,
+        "events": [
+          {
+            "at": 684.6999999880791,
+            "scope": "root",
+            "kind": "change",
+            "next": true,
+            "type": "keydown"
+          },
+          {
+            "at": 1256,
+            "scope": "child",
+            "kind": "change",
+            "next": true,
+            "type": "keydown",
+            "key": "ArrowRight",
+            "prevented": true
+          },
+          {
+            "at": 1822.199999988079,
+            "scope": "child",
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "key": "Escape",
+            "prevented": false
+          }
+        ],
+        "finalChild": true,
+        "focus": {
+          "id": "base-ui-_r_o_",
+          "text": "Copy link",
+          "role": "menuitem"
+        }
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "state-preventClose",
+      "query": "?mode=preventClose",
+      "startedAt": "2026-11-29T20:23:09.986Z",
+      "status": "PASS",
+      "result": {
+        "autoVisible": false,
+        "afterOpen": true,
+        "events": [
+          {
+            "at": 682.4000000357628,
+            "scope": "root",
+            "kind": "change",
+            "next": true,
+            "type": "keydown"
+          },
+          {
+            "at": 1271.2000000476837,
+            "scope": "child",
+            "kind": "change",
+            "next": true,
+            "type": "keydown",
+            "key": "ArrowRight",
+            "prevented": true
+          },
+          {
+            "at": 1846.7000000476837,
+            "scope": "child",
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "key": "Escape",
+            "prevented": false
+          }
+        ],
+        "finalChild": true,
+        "focus": {
+          "id": "base-ui-_r_o_",
+          "text": "Copy link",
+          "role": "menuitem"
+        }
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "state-defaultOpen",
+      "query": "?mode=defaultOpen",
+      "startedAt": "2026-11-29T20:23:12.441Z",
+      "status": "PASS",
+      "result": {
+        "autoVisible": true,
+        "afterOpen": true,
+        "events": [
+          {
+            "at": 684.3000000119209,
+            "scope": "root",
+            "kind": "change",
+            "next": true,
+            "type": "keydown"
+          },
+          {
+            "at": 1260.9000000357628,
+            "scope": "child",
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "key": "Escape",
+            "prevented": false
+          },
+          {
+            "at": 1261,
+            "scope": "child",
+            "kind": "change",
+            "next": false,
+            "type": "keydown",
+            "key": "Escape",
+            "prevented": false
+          }
+        ],
+        "finalChild": false,
+        "focus": {
+          "id": "_r_7_",
+          "text": "Share",
+          "role": "menuitem"
+        }
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "persistence",
+      "query": "",
+      "startedAt": "2026-11-29T20:23:14.312Z",
+      "status": "PASS",
+      "result": {
+        "closed": {
+          "visible": false,
+          "childInParentSnapshot": false,
+          "focus": {
+            "id": "_r_7_",
+            "text": "Share",
+            "role": "menuitem"
+          }
+        },
+        "events": [
+          {
+            "at": 669.6999999880791,
+            "scope": "root",
+            "kind": "change",
+            "next": true,
+            "type": "keydown"
+          },
+          {
+            "at": 1247.3999999761581,
+            "scope": "child",
+            "kind": "change",
+            "next": true,
+            "type": "keydown",
+            "key": "ArrowRight",
+            "prevented": true
+          },
+          {
+            "at": 1853,
+            "kind": "selection",
+            "checked": false
+          },
+          {
+            "at": 1896.8999999761581,
+            "scope": "child",
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "key": "Escape",
+            "prevented": false
+          },
+          {
+            "at": 1897,
+            "scope": "child",
+            "kind": "change",
+            "next": false,
+            "type": "keydown",
+            "key": "Escape",
+            "prevented": false
+          },
+          {
+            "at": 2474.699999988079,
+            "scope": "child",
+            "kind": "change",
+            "next": true,
+            "type": "keydown",
+            "key": "ArrowRight",
+            "prevented": true
+          }
+        ]
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "dispose",
+      "query": "?keep=false",
+      "startedAt": "2026-11-29T20:23:17.410Z",
+      "status": "PASS",
+      "result": {
+        "unmounted": true
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "override",
+      "query": "?variant=vibrant&density=-3&override=true&named=true",
+      "startedAt": "2026-11-29T20:23:20.539Z",
+      "status": "PASS",
+      "result": {
+        "elements": {
+          "parent": {
+            "x": 184,
+            "y": 181,
+            "width": 189.5,
+            "height": 120,
+            "top": 181,
+            "right": 373.5,
+            "bottom": 301,
+            "left": 184,
+            "color": "rgb(95, 57, 86)",
+            "bg": "rgb(244, 191, 227)",
+            "radius": "8px",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "dir": "ltr",
+            "density": "-3",
+            "variant": "vibrant",
+            "scrollHeight": 120,
+            "clientHeight": 120
+          },
+          "trigger": {
+            "x": 188,
+            "y": 185,
+            "width": 181.5,
+            "height": 36,
+            "top": 185,
+            "right": 369.5,
+            "bottom": 221,
+            "left": 188,
+            "color": "rgb(95, 57, 86)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "radius": "4px",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "dir": "ltr",
+            "density": null,
+            "variant": null,
+            "scrollHeight": 36,
+            "clientHeight": 36
+          },
+          "child": {
+            "x": 374,
+            "y": 185,
+            "width": 150.15625,
+            "height": 190,
+            "top": 185,
+            "right": 524.15625,
+            "bottom": 375,
+            "left": 374,
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgb(248, 241, 250)",
+            "radius": "16px",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "dir": "ltr",
+            "density": "-1",
+            "variant": "standard",
+            "scrollHeight": 190,
+            "clientHeight": 190
+          },
+          "copy": {
+            "x": 378,
+            "y": 189,
+            "width": 142.15625,
+            "height": 44,
+            "top": 189,
+            "right": 520.15625,
+            "bottom": 233,
+            "left": 378,
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "radius": "12px 12px 4px 4px",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "dir": "ltr",
+            "density": null,
+            "variant": null,
+            "scrollHeight": 44,
+            "clientHeight": 44
+          },
+          "glyph": {
+            "x": 394,
+            "y": 203,
+            "width": 58.34375,
+            "height": 16,
+            "top": 203,
+            "right": 452.34375,
+            "bottom": 219,
+            "left": 394,
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "radius": "0px",
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "dir": "ltr",
+            "density": null,
+            "variant": null,
+            "scrollHeight": 0,
+            "clientHeight": 0
+          }
+        },
+        "viewport": {
+          "width": 1000,
+          "height": 800,
+          "clientWidth": 1000
+        },
+        "bodyScrollWidth": 1000
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "native-hidden",
+      "query": "?hidden=true",
+      "startedAt": "2026-11-29T20:23:22.449Z",
+      "status": "PASS",
+      "result": {
+        "childVisible": false,
+        "bareVisible": false,
+        "expanded": null,
+        "hidden": ""
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "constrained",
+      "query": "?mode=constrained",
+      "startedAt": "2026-11-29T20:23:24.332Z",
+      "status": "PASS",
+      "result": {
+        "geometry": {
+          "elements": {
+            "parent": {
+              "x": 33,
+              "y": 179,
+              "width": 189.5,
+              "height": 156,
+              "top": 179,
+              "right": 222.5,
+              "bottom": 335,
+              "left": 33,
+              "color": "rgb(52, 49, 58)",
+              "bg": "rgb(248, 241, 250)",
+              "radius": "8px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "ltr",
+              "density": "0",
+              "variant": "standard",
+              "scrollHeight": 156,
+              "clientHeight": 156
+            },
+            "trigger": {
+              "x": 37,
+              "y": 183,
+              "width": 181.5,
+              "height": 48,
+              "top": 183,
+              "right": 218.5,
+              "bottom": 231,
+              "left": 37,
+              "color": "rgb(52, 49, 58)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "radius": "4px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "ltr",
+              "density": null,
+              "variant": null,
+              "scrollHeight": 48,
+              "clientHeight": 48
+            },
+            "child": {
+              "x": 223,
+              "y": 183,
+              "width": 150.15625,
+              "height": 206,
+              "top": 183,
+              "right": 373.15625,
+              "bottom": 389,
+              "left": 223,
+              "color": "rgb(52, 49, 58)",
+              "bg": "rgb(248, 241, 250)",
+              "radius": "16px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "ltr",
+              "density": "0",
+              "variant": "standard",
+              "scrollHeight": 206,
+              "clientHeight": 206
+            },
+            "copy": {
+              "x": 227,
+              "y": 187,
+              "width": 142.15625,
+              "height": 48,
+              "top": 187,
+              "right": 369.15625,
+              "bottom": 235,
+              "left": 227,
+              "color": "rgb(52, 49, 58)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "radius": "12px 12px 4px 4px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "ltr",
+              "density": null,
+              "variant": null,
+              "scrollHeight": 48,
+              "clientHeight": 48
+            },
+            "glyph": {
+              "x": 243,
+              "y": 203,
+              "width": 58.34375,
+              "height": 16,
+              "top": 203,
+              "right": 301.34375,
+              "bottom": 219,
+              "left": 243,
+              "color": "rgb(52, 49, 58)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "radius": "0px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "ltr",
+              "density": null,
+              "variant": null,
+              "scrollHeight": 0,
+              "clientHeight": 0
+            }
+          },
+          "viewport": {
+            "width": 1000,
+            "height": 800,
+            "clientWidth": 1000
+          },
+          "bodyScrollWidth": 1000
+        },
+        "resized": {
+          "elements": {
+            "parent": {
+              "x": 33,
+              "y": 179,
+              "width": 189.5,
+              "height": 156,
+              "top": 179,
+              "right": 222.5,
+              "bottom": 335,
+              "left": 33,
+              "color": "rgb(52, 49, 58)",
+              "bg": "rgb(248, 241, 250)",
+              "radius": "8px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "ltr",
+              "density": "0",
+              "variant": "standard",
+              "scrollHeight": 156,
+              "clientHeight": 156
+            },
+            "trigger": {
+              "x": 37,
+              "y": 183,
+              "width": 181.5,
+              "height": 48,
+              "top": 183,
+              "right": 218.5,
+              "bottom": 231,
+              "left": 37,
+              "color": "rgb(52, 49, 58)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "radius": "4px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "ltr",
+              "density": null,
+              "variant": null,
+              "scrollHeight": 48,
+              "clientHeight": 48
+            },
+            "child": {
+              "x": 223,
+              "y": 183,
+              "width": 150.15625,
+              "height": 206,
+              "top": 183,
+              "right": 373.15625,
+              "bottom": 389,
+              "left": 223,
+              "color": "rgb(52, 49, 58)",
+              "bg": "rgb(248, 241, 250)",
+              "radius": "16px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "ltr",
+              "density": "0",
+              "variant": "standard",
+              "scrollHeight": 206,
+              "clientHeight": 206
+            },
+            "copy": {
+              "x": 227,
+              "y": 187,
+              "width": 142.15625,
+              "height": 48,
+              "top": 187,
+              "right": 369.15625,
+              "bottom": 235,
+              "left": 227,
+              "color": "rgb(52, 49, 58)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "radius": "12px 12px 4px 4px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "ltr",
+              "density": null,
+              "variant": null,
+              "scrollHeight": 48,
+              "clientHeight": 48
+            },
+            "glyph": {
+              "x": 243,
+              "y": 203,
+              "width": 58.34375,
+              "height": 16,
+              "top": 203,
+              "right": 301.34375,
+              "bottom": 219,
+              "left": 243,
+              "color": "rgb(52, 49, 58)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "radius": "0px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "ltr",
+              "density": null,
+              "variant": null,
+              "scrollHeight": 0,
+              "clientHeight": 0
+            }
+          },
+          "viewport": {
+            "width": 600,
+            "height": 500,
+            "clientWidth": 600
+          },
+          "bodyScrollWidth": 600
+        },
+        "hit": true
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "long-boundary",
+      "query": "?mode=long&edge=right&large=true",
+      "startedAt": "2026-11-29T20:23:26.914Z",
+      "status": "PASS",
+      "result": {
+        "geometry": {
+          "elements": {
+            "parent": {
+              "x": 24,
+              "y": 8,
+              "width": 280,
+              "height": 188,
+              "top": 8,
+              "right": 304,
+              "bottom": 196,
+              "left": 24,
+              "color": "rgb(52, 49, 58)",
+              "bg": "rgb(248, 241, 250)",
+              "radius": "8px",
+              "fontSize": "21px",
+              "lineHeight": "30px",
+              "dir": "ltr",
+              "density": "0",
+              "variant": "standard",
+              "scrollHeight": 304,
+              "clientHeight": 188
+            },
+            "trigger": {
+              "x": 28,
+              "y": 12,
+              "width": 272,
+              "height": 196,
+              "top": 12,
+              "right": 300,
+              "bottom": 208,
+              "left": 28,
+              "color": "rgb(52, 49, 58)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "radius": "4px",
+              "fontSize": "21px",
+              "lineHeight": "30px",
+              "dir": "ltr",
+              "density": null,
+              "variant": null,
+              "scrollHeight": 196,
+              "clientHeight": 196
+            },
+            "child": {
+              "x": 28,
+              "y": 212,
+              "width": 280,
+              "height": 80,
+              "top": 212,
+              "right": 308,
+              "bottom": 292,
+              "left": 28,
+              "color": "rgb(52, 49, 58)",
+              "bg": "rgb(248, 241, 250)",
+              "radius": "16px",
+              "fontSize": "21px",
+              "lineHeight": "30px",
+              "dir": "ltr",
+              "density": "0",
+              "variant": "standard",
+              "scrollHeight": 1532,
+              "clientHeight": 80
+            },
+            "copy": {
+              "x": 32,
+              "y": 216,
+              "width": 272,
+              "height": 48,
+              "top": 216,
+              "right": 304,
+              "bottom": 264,
+              "left": 32,
+              "color": "rgb(52, 49, 58)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "radius": "12px 12px 4px 4px",
+              "fontSize": "21px",
+              "lineHeight": "30px",
+              "dir": "ltr",
+              "density": null,
+              "variant": null,
+              "scrollHeight": 48,
+              "clientHeight": 48
+            },
+            "glyph": {
+              "x": 48,
+              "y": 228,
+              "width": 87.078125,
+              "height": 24,
+              "top": 228,
+              "right": 135.078125,
+              "bottom": 252,
+              "left": 48,
+              "color": "rgb(52, 49, 58)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "radius": "0px",
+              "fontSize": "21px",
+              "lineHeight": "30px",
+              "dir": "ltr",
+              "density": null,
+              "variant": null,
+              "scrollHeight": 0,
+              "clientHeight": 0
+            }
+          },
+          "viewport": {
+            "width": 320,
+            "height": 300,
+            "clientWidth": 320
+          },
+          "bodyScrollWidth": 320
+        },
+        "last": {
+          "x": 32,
+          "y": 240,
+          "width": 272,
+          "height": 48
+        },
+        "hit": true
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "nested",
+      "query": "?mode=nested",
+      "startedAt": "2026-11-29T20:23:29.544Z",
+      "status": "PASS",
+      "result": {
+        "first": {
+          "child": false,
+          "parent": true,
+          "dialog": true
+        },
+        "second": {
+          "parent": false,
+          "dialog": true
+        },
+        "events": [
+          {
+            "at": 1315,
+            "scope": "root",
+            "kind": "change",
+            "next": true,
+            "type": "keydown"
+          },
+          {
+            "at": 1910.800000011921,
+            "scope": "child",
+            "kind": "change",
+            "next": true,
+            "type": "keydown",
+            "key": "ArrowRight",
+            "prevented": true
+          },
+          {
+            "at": 2522.699999988079,
+            "scope": "child",
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "key": "Escape",
+            "prevented": false
+          },
+          {
+            "at": 2522.800000011921,
+            "scope": "child",
+            "kind": "change",
+            "next": false,
+            "type": "keydown",
+            "key": "Escape",
+            "prevented": false
+          },
+          {
+            "at": 3098.899999976158,
+            "scope": "root",
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown"
+          },
+          {
+            "at": 3099,
+            "scope": "root",
+            "kind": "change",
+            "next": false,
+            "type": "keydown"
+          },
+          {
+            "at": 3668.100000023842,
+            "scope": "dialog",
+            "kind": "close",
+            "reason": "escapeKeyDown"
+          }
+        ]
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "container-earlyHost",
+      "query": "?mode=earlyHost",
+      "startedAt": "2026-11-29T20:23:33.872Z",
+      "status": "PASS",
+      "result": {
+        "first": {
+          "contained": true,
+          "hostExists": true,
+          "parent": "<div data-side=\"inline-end\" data-align=\"start\" data-nested=\"\" role=\"presentation\" data-md3-menu-layout=\"standard\" class=\"m1uesdww\" style=\"position: fi",
+          "background": "rgb(17, 20, 14)"
+        },
+        "reopen": {
+          "contained": true,
+          "background": "rgb(17, 20, 14)"
+        }
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "container-lateHost",
+      "query": "?mode=lateHost",
+      "startedAt": "2026-11-29T20:23:36.993Z",
+      "status": "ERROR",
+      "error": {
+        "name": "TimeoutError",
+        "message": "locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#custom-host') to be visible\u001b[22m\n\u001b[2m    20 × locator resolved to hidden <div id=\"custom-host\"></div>\u001b[22m\n",
+        "stack": "locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#custom-host') to be visible\u001b[22m\n\u001b[2m    20 × locator resolved to hidden <div id=\"custom-host\"></div>\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:99:118\n    at async caseRun (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:30:191)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:98:4"
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "touch",
+      "query": "?density=-3",
+      "startedAt": "2026-11-29T20:23:45.810Z",
+      "status": "ERROR",
+      "error": {
+        "name": "TimeoutError",
+        "message": "locator.tap: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('menuitem', { name: 'Disabled submenu', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <div id=\"_r_c_\" tabindex=\"-1\" role=\"menuitem\" data-disabled=\"\" class=\"m1gepkuw\" aria-disabled=\"true\" aria-haspopup=\"menu\" data-md3-menu-item=\"\" aria-expanded=\"false\" data-md3-menu-submenu-trigger=\"\">…</div>\u001b[22m\n\u001b[2m  - attempting tap action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    15 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying tap action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+        "stack": "locator.tap: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('menuitem', { name: 'Disabled submenu', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <div id=\"_r_c_\" tabindex=\"-1\" role=\"menuitem\" data-disabled=\"\" class=\"m1gepkuw\" aria-disabled=\"true\" aria-haspopup=\"menu\" data-md3-menu-item=\"\" aria-expanded=\"false\" data-md3-menu-submenu-trigger=\"\">…</div>\u001b[22m\n\u001b[2m  - attempting tap action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    15 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying tap action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at caseRun.viewport.width (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:105:545)\n    at async caseRun (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:30:191)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:104:3"
+      },
+      "console": []
+    },
+    {
+      "engine": "chromium",
+      "name": "forced-colors",
+      "query": "",
+      "startedAt": "2026-11-29T20:23:57.013Z",
+      "status": "PASS",
+      "result": {
+        "values": {
+          "media": true,
+          "support": true,
+          "native": "rgb(255, 255, 255)",
+          "child": "rgb(255, 255, 255)",
+          "focus": "rgba(5, 0, 73, 0.8) solid 3px"
+        },
+        "axe": []
+      },
+      "console": []
+    },
+    {
+      "engine": "firefox",
+      "name": "keyboard",
+      "query": "",
+      "startedAt": "2026-11-29T20:24:00.074Z",
+      "status": "ERROR",
+      "error": {
+        "name": "AssertionError",
+        "message": "Expected values to be strictly equal:\n\nnull !== 'true'\n",
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nnull !== 'true'\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:42:32\n    at async caseRun (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:30:191)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:38:2"
+      },
+      "console": []
+    },
+    {
+      "engine": "firefox",
+      "name": "pointer-tab-disabled",
+      "query": "",
+      "startedAt": "2026-11-29T20:24:02.305Z",
+      "status": "ERROR",
+      "error": {
+        "name": "AssertionError",
+        "message": "Expected values to be strictly equal:\n\ntrue !== false\n",
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:58:224\n    at async caseRun (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:30:191)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:52:2"
+      },
+      "console": []
+    },
+    {
+      "engine": "firefox",
+      "name": "rtl-theme",
+      "query": "?dir=rtl&dark=true&variant=vibrant&density=-3&theme=forest",
+      "startedAt": "2026-11-29T20:24:09.640Z",
+      "status": "PASS",
+      "result": {
+        "geometry": {
+          "elements": {
+            "parent": {
+              "x": 627,
+              "y": 181,
+              "width": 189.48333740234375,
+              "height": 120,
+              "top": 181,
+              "right": 816.4833374023438,
+              "bottom": 301,
+              "left": 627,
+              "color": "rgb(93, 88, 34)",
+              "bg": "rgb(245, 237, 168)",
+              "radius": "8px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "rtl",
+              "density": "-3",
+              "variant": "vibrant",
+              "scrollHeight": 120,
+              "clientHeight": 120
+            },
+            "trigger": {
+              "x": 631,
+              "y": 185,
+              "width": 181.48333740234375,
+              "height": 36,
+              "top": 185,
+              "right": 812.4833374023438,
+              "bottom": 221,
+              "left": 631,
+              "color": "rgb(93, 88, 34)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "radius": "4px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "rtl",
+              "density": null,
+              "variant": null,
+              "scrollHeight": 36,
+              "clientHeight": 36
+            },
+            "child": {
+              "x": 477,
+              "y": 185,
+              "width": 150.14999389648438,
+              "height": 158,
+              "top": 185,
+              "right": 627.1499938964844,
+              "bottom": 343,
+              "left": 477,
+              "color": "rgb(93, 88, 34)",
+              "bg": "rgb(245, 237, 168)",
+              "radius": "16px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "rtl",
+              "density": "-3",
+              "variant": "vibrant",
+              "scrollHeight": 158,
+              "clientHeight": 158
+            },
+            "copy": {
+              "x": 481,
+              "y": 189,
+              "width": 142.14999389648438,
+              "height": 36,
+              "top": 189,
+              "right": 623.1499938964844,
+              "bottom": 225,
+              "left": 481,
+              "color": "rgb(93, 88, 34)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "radius": "12px 12px 4px 4px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "rtl",
+              "density": null,
+              "variant": null,
+              "scrollHeight": 36,
+              "clientHeight": 36
+            },
+            "glyph": {
+              "x": 548.7999877929688,
+              "y": 198.5,
+              "width": 58.34999084472656,
+              "height": 17,
+              "top": 198.5,
+              "right": 607.1499786376953,
+              "bottom": 215.5,
+              "left": 548.7999877929688,
+              "color": "rgb(93, 88, 34)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "radius": "0px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "rtl",
+              "density": null,
+              "variant": null,
+              "scrollHeight": 17,
+              "clientHeight": 0
+            }
+          },
+          "viewport": {
+            "width": 1000,
+            "height": 800,
+            "clientWidth": 1000
+          },
+          "bodyScrollWidth": 1000
+        },
+        "arrow": "matrix(-1, 0, 0, 1, 0, 0)",
+        "events": [
+          {
+            "at": 804,
+            "scope": "root",
+            "kind": "change",
+            "next": true,
+            "type": "keydown"
+          },
+          {
+            "at": 1400,
+            "scope": "child",
+            "kind": "change",
+            "next": true,
+            "type": "keydown",
+            "key": "ArrowLeft",
+            "prevented": true
+          },
+          {
+            "at": 2046,
+            "scope": "child",
+            "kind": "close",
+            "reason": "programmatic",
+            "type": "keydown",
+            "key": "ArrowRight",
+            "prevented": true
+          },
+          {
+            "at": 2046,
+            "scope": "child",
+            "kind": "change",
+            "next": false,
+            "type": "keydown",
+            "key": "ArrowRight",
+            "prevented": true
+          }
+        ]
+      },
+      "console": []
+    },
+    {
+      "engine": "webkit",
+      "name": "keyboard",
+      "query": "",
+      "startedAt": "2026-11-29T20:24:13.085Z",
+      "status": "ERROR",
+      "error": {
+        "name": "AssertionError",
+        "message": "Expected values to be strictly equal:\n\nnull !== 'true'\n",
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nnull !== 'true'\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:42:32\n    at async caseRun (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:30:191)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:38:2"
+      },
+      "console": []
+    },
+    {
+      "engine": "webkit",
+      "name": "pointer-tab-disabled",
+      "query": "",
+      "startedAt": "2026-11-29T20:24:15.384Z",
+      "status": "ERROR",
+      "error": {
+        "name": "AssertionError",
+        "message": "Expected values to be strictly equal:\n\ntrue !== false\n",
+        "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:58:224\n    at async caseRun (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:30:191)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/run-audit-v1.mjs:52:2"
+      },
+      "console": []
+    },
+    {
+      "engine": "webkit",
+      "name": "rtl-theme",
+      "query": "?dir=rtl&dark=true&variant=vibrant&density=-3&theme=forest",
+      "startedAt": "2026-11-29T20:24:22.800Z",
+      "status": "PASS",
+      "result": {
+        "geometry": {
+          "elements": {
+            "parent": {
+              "x": 621,
+              "y": 181,
+              "width": 189.5,
+              "height": 120,
+              "top": 181,
+              "right": 810.5,
+              "bottom": 301,
+              "left": 621,
+              "color": "rgb(93, 88, 34)",
+              "bg": "rgb(245, 237, 168)",
+              "radius": "8px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "rtl",
+              "density": "-3",
+              "variant": "vibrant",
+              "scrollHeight": 120,
+              "clientHeight": 120
+            },
+            "trigger": {
+              "x": 625,
+              "y": 185,
+              "width": 181.5,
+              "height": 36,
+              "top": 185,
+              "right": 806.5,
+              "bottom": 221,
+              "left": 625,
+              "color": "rgb(93, 88, 34)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "radius": "4px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "rtl",
+              "density": null,
+              "variant": null,
+              "scrollHeight": 36,
+              "clientHeight": 36
+            },
+            "child": {
+              "x": 471,
+              "y": 185,
+              "width": 150.15625,
+              "height": 158,
+              "top": 185,
+              "right": 621.15625,
+              "bottom": 343,
+              "left": 471,
+              "color": "rgb(93, 88, 34)",
+              "bg": "rgb(245, 237, 168)",
+              "radius": "16px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "rtl",
+              "density": "-3",
+              "variant": "vibrant",
+              "scrollHeight": 158,
+              "clientHeight": 158
+            },
+            "copy": {
+              "x": 475,
+              "y": 189,
+              "width": 142.15625,
+              "height": 36,
+              "top": 189,
+              "right": 617.15625,
+              "bottom": 225,
+              "left": 475,
+              "color": "rgb(93, 88, 34)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "radius": "12px 12px 4px 4px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "rtl",
+              "density": null,
+              "variant": null,
+              "scrollHeight": 36,
+              "clientHeight": 36
+            },
+            "glyph": {
+              "x": 542.8138427734375,
+              "y": 198.796875,
+              "width": 58.3424072265625,
+              "height": 16.40625,
+              "top": 198.796875,
+              "right": 601.15625,
+              "bottom": 215.203125,
+              "left": 542.8138427734375,
+              "color": "rgb(93, 88, 34)",
+              "bg": "rgba(0, 0, 0, 0)",
+              "radius": "0px",
+              "fontSize": "14px",
+              "lineHeight": "20px",
+              "dir": "rtl",
+              "density": null,
+              "variant": null,
+              "scrollHeight": 0,
+              "clientHeight": 0
+            }
+          },
+          "viewport": {
+            "width": 1000,
+            "height": 800,
+            "clientWidth": 1000
+          },
+          "bodyScrollWidth": 1000
+        },
+        "arrow": "matrix(-1, 0, 0, 1, 0, 0)",
+        "events": [
+          {
+            "at": 822,
+            "scope": "root",
+            "kind": "change",
+            "next": true,
+            "type": "keydown"
+          },
+          {
+            "at": 1403,
+            "scope": "child",
+            "kind": "change",
+            "next": true,
+            "type": "keydown",
+            "key": "ArrowLeft",
+            "prevented": true
+          },
+          {
+            "at": 2015,
+            "scope": "child",
+            "kind": "close",
+            "reason": "programmatic",
+            "type": "keydown",
+            "key": "ArrowRight",
+            "prevented": true
+          },
+          {
+            "at": 2015,
+            "scope": "child",
+            "kind": "change",
+            "next": false,
+            "type": "keydown",
+            "key": "ArrowRight",
+            "prevented": true
+          }
+        ]
+      },
+      "console": []
+    }
+  ],
+  "errors": []
+}

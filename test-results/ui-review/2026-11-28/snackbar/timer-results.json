@@ -1,0 +1,513 @@
+{
+  "browser": "156.0.8078.4",
+  "startedAt": "2026-11-29T19:15:27.444Z",
+  "cases": [
+    {
+      "name": "persistent-default-null",
+      "final": {
+        "time": 105000,
+        "visible": true,
+        "events": [],
+        "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v2\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" st"
+      }
+    },
+    {
+      "name": "finite-expiry-event-null",
+      "before": {
+        "time": 105999,
+        "visible": true,
+        "events": [],
+        "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v2\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" st"
+      },
+      "atExpiry": {
+        "time": 106000,
+        "visible": true,
+        "events": [
+          {
+            "type": "close",
+            "time": 106000,
+            "reason": "timeout",
+            "eventType": null,
+            "defaultPrevented": null
+          },
+          {
+            "type": "change",
+            "time": 106000,
+            "open": false,
+            "eventType": null,
+            "defaultPrevented": null
+          }
+        ],
+        "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v2\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" st"
+      },
+      "final": {
+        "time": 106500,
+        "visible": true,
+        "events": [
+          {
+            "type": "close",
+            "time": 106000,
+            "reason": "timeout",
+            "eventType": null,
+            "defaultPrevented": null
+          },
+          {
+            "type": "change",
+            "time": 106000,
+            "open": false,
+            "eventType": null,
+            "defaultPrevented": null
+          }
+        ],
+        "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v2\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" st"
+      }
+    },
+    {
+      "name": "zero-duration",
+      "final": {
+        "time": 106510,
+        "visible": true,
+        "events": [
+          {
+            "type": "close",
+            "time": 106500,
+            "reason": "timeout",
+            "eventType": null,
+            "defaultPrevented": null
+          },
+          {
+            "type": "change",
+            "time": 106500,
+            "open": false,
+            "eventType": null,
+            "defaultPrevented": null
+          }
+        ],
+        "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v2\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" st"
+      }
+    },
+    {
+      "name": "hover-remaining",
+      "paused": {
+        "time": 108760,
+        "visible": true,
+        "events": [
+          {
+            "type": "pointerEnter",
+            "time": 106760
+          }
+        ],
+        "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v2\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" st"
+      },
+      "before": {
+        "time": 109509,
+        "visible": true,
+        "events": [
+          {
+            "type": "pointerEnter",
+            "time": 106760
+          },
+          {
+            "type": "pointerLeave",
+            "time": 108760
+          }
+        ],
+        "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v2\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" st"
+      },
+      "final": {
+        "time": 109510,
+        "visible": true,
+        "events": [
+          {
+            "type": "pointerEnter",
+            "time": 106760
+          },
+          {
+            "type": "pointerLeave",
+            "time": 108760
+          },
+          {
+            "type": "close",
+            "time": 109510,
+            "reason": "timeout",
+            "eventType": null,
+            "defaultPrevented": null
+          },
+          {
+            "type": "change",
+            "time": 109510,
+            "open": false,
+            "eventType": null,
+            "defaultPrevented": null
+          }
+        ],
+        "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v2\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" st"
+      }
+    },
+    {
+      "name": "overlapping-hover-focus",
+      "onlyFocus": {
+        "time": 113710,
+        "visible": true,
+        "events": [
+          {
+            "type": "pointerEnter",
+            "time": 109710
+          },
+          {
+            "type": "focus",
+            "time": 109710
+          },
+          {
+            "type": "pointerLeave",
+            "time": 111710
+          }
+        ],
+        "active": "<button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabl"
+      },
+      "before": {
+        "time": 114509,
+        "visible": true,
+        "events": [
+          {
+            "type": "pointerEnter",
+            "time": 109710
+          },
+          {
+            "type": "focus",
+            "time": 109710
+          },
+          {
+            "type": "pointerLeave",
+            "time": 111710
+          },
+          {
+            "type": "blur",
+            "time": 113710
+          }
+        ],
+        "active": "<input id=\"before\" aria-label=\"Before\">"
+      },
+      "final": {
+        "time": 114510,
+        "visible": true,
+        "events": [
+          {
+            "type": "pointerEnter",
+            "time": 109710
+          },
+          {
+            "type": "focus",
+            "time": 109710
+          },
+          {
+            "type": "pointerLeave",
+            "time": 111710
+          },
+          {
+            "type": "blur",
+            "time": 113710
+          },
+          {
+            "type": "close",
+            "time": 114510,
+            "reason": "timeout",
+            "eventType": null,
+            "defaultPrevented": null
+          },
+          {
+            "type": "change",
+            "time": 114510,
+            "open": false,
+            "eventType": null,
+            "defaultPrevented": null
+          }
+        ],
+        "active": "<input id=\"before\" aria-label=\"Before\">"
+      }
+    },
+    {
+      "name": "synthetic-window-blur-false",
+      "blurred": {
+        "time": 116810,
+        "visible": true,
+        "events": [],
+        "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v2\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" st"
+      },
+      "before": {
+        "time": 117509,
+        "visible": true,
+        "events": [],
+        "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v2\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" st"
+      },
+      "final": {
+        "time": 117510,
+        "visible": true,
+        "events": [
+          {
+            "type": "close",
+            "time": 117510,
+            "reason": "timeout",
+            "eventType": null,
+            "defaultPrevented": null
+          },
+          {
+            "type": "change",
+            "time": 117510,
+            "open": false,
+            "eventType": null,
+            "defaultPrevented": null
+          }
+        ],
+        "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v2\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" st"
+      },
+      "limit": "window event dispatched; actual OS tab blur is a separate control"
+    },
+    {
+      "name": "synthetic-window-blur-true",
+      "blurred": {
+        "time": 119810,
+        "visible": true,
+        "events": [
+          {
+            "type": "close",
+            "time": 118510,
+            "reason": "timeout",
+            "eventType": null,
+            "defaultPrevented": null
+          },
+          {
+            "type": "change",
+            "time": 118510,
+            "open": false,
+            "eventType": null,
+            "defaultPrevented": null
+          }
+        ],
+        "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v2\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" st"
+      },
+      "before": {
+        "time": 120509,
+        "visible": true,
+        "events": [
+          {
+            "type": "close",
+            "time": 118510,
+            "reason": "timeout",
+            "eventType": null,
+            "defaultPrevented": null
+          },
+          {
+            "type": "change",
+            "time": 118510,
+            "open": false,
+            "eventType": null,
+            "defaultPrevented": null
+          }
+        ],
+        "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v2\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" st"
+      },
+      "final": {
+        "time": 120510,
+        "visible": true,
+        "events": [
+          {
+            "type": "close",
+            "time": 118510,
+            "reason": "timeout",
+            "eventType": null,
+            "defaultPrevented": null
+          },
+          {
+            "type": "change",
+            "time": 118510,
+            "open": false,
+            "eventType": null,
+            "defaultPrevented": null
+          }
+        ],
+        "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v2\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" st"
+      },
+      "limit": "window event dispatched; actual OS tab blur is a separate control"
+    },
+    {
+      "name": "controlled-timeout-veto",
+      "final": {
+        "time": 125510,
+        "visible": true,
+        "events": [
+          {
+            "type": "close",
+            "time": 121510,
+            "reason": "timeout",
+            "eventType": null,
+            "defaultPrevented": null
+          }
+        ],
+        "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v2\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" st"
+      }
+    },
+    {
+      "name": "reopen-clears-stale-timer",
+      "opened": {
+        "time": 126710,
+        "visible": true,
+        "events": [
+          {
+            "type": "open",
+            "time": 125510
+          },
+          {
+            "type": "hide",
+            "time": 126210
+          },
+          {
+            "type": "open",
+            "time": 126710
+          }
+        ],
+        "active": "<button type=\"button\" tabindex=\"0\" data-testid=\"opener\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"ena"
+      },
+      "before": {
+        "time": 127709,
+        "visible": true,
+        "events": [
+          {
+            "type": "open",
+            "time": 125510
+          },
+          {
+            "type": "hide",
+            "time": 126210
+          },
+          {
+            "type": "open",
+            "time": 126710
+          }
+        ],
+        "active": "<button type=\"button\" tabindex=\"0\" data-testid=\"opener\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"ena"
+      },
+      "final": {
+        "time": 127710,
+        "visible": true,
+        "events": [
+          {
+            "type": "open",
+            "time": 125510
+          },
+          {
+            "type": "hide",
+            "time": 126210
+          },
+          {
+            "type": "open",
+            "time": 126710
+          },
+          {
+            "type": "close",
+            "time": 127710,
+            "reason": "timeout",
+            "eventType": null,
+            "defaultPrevented": null
+          },
+          {
+            "type": "change",
+            "time": 127710,
+            "open": false,
+            "eventType": null,
+            "defaultPrevented": null
+          }
+        ],
+        "active": "<button type=\"button\" tabindex=\"0\" data-testid=\"opener\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"ena"
+      }
+    },
+    {
+      "name": "message-update-does-not-duplicate",
+      "roots": 1,
+      "before": {
+        "time": 128709,
+        "visible": true,
+        "events": [],
+        "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v2\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" st"
+      },
+      "final": {
+        "time": 128710,
+        "visible": true,
+        "events": [
+          {
+            "type": "close",
+            "time": 128710,
+            "reason": "timeout",
+            "eventType": null,
+            "defaultPrevented": null
+          },
+          {
+            "type": "change",
+            "time": 128710,
+            "open": false,
+            "eventType": null,
+            "defaultPrevented": null
+          }
+        ],
+        "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v2\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" st"
+      }
+    },
+    {
+      "name": "duration-change-while-focused",
+      "final": {
+        "time": 129910,
+        "visible": true,
+        "events": [
+          {
+            "type": "focus",
+            "time": 128710
+          },
+          {
+            "type": "close",
+            "time": 129410,
+            "reason": "timeout",
+            "eventType": null,
+            "defaultPrevented": null
+          },
+          {
+            "type": "change",
+            "time": 129410,
+            "open": false,
+            "eventType": null,
+            "defaultPrevented": null
+          }
+        ],
+        "active": "<button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabl"
+      }
+    },
+    {
+      "name": "duration-change-while-hovered",
+      "final": {
+        "time": 131110,
+        "visible": true,
+        "events": [
+          {
+            "type": "pointerEnter",
+            "time": 129910
+          },
+          {
+            "type": "close",
+            "time": 130610,
+            "reason": "timeout",
+            "eventType": null,
+            "defaultPrevented": null
+          },
+          {
+            "type": "change",
+            "time": 130610,
+            "open": false,
+            "eventType": null,
+            "defaultPrevented": null
+          }
+        ],
+        "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v2\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" st"
+      }
+    }
+  ],
+  "console": []
+}

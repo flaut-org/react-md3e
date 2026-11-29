@@ -1,0 +1,429 @@
+{
+  "startedAt": "2026-11-29T21:46:07.933Z",
+  "engines": {
+    "chromium": {
+      "rows": [
+        {
+          "scenario": "CS-02 native actions inside set",
+          "events": [
+            {
+              "type": "click",
+              "value": "Delta",
+              "time": 677.3999999761581
+            },
+            {
+              "type": "root-key",
+              "value": "Enter",
+              "time": 683.5999999642372
+            },
+            {
+              "type": "click",
+              "value": "Delta",
+              "time": 683.6999999880791
+            },
+            {
+              "type": "click",
+              "value": "Delta",
+              "time": 684.5
+            },
+            {
+              "type": "root-key",
+              "value": " ",
+              "time": 684.5
+            }
+          ],
+          "active": true
+        },
+        {
+          "scenario": "CS-05 previous enabled fallback",
+          "focus": {
+            "chip": "chip-First",
+            "text": "First"
+          },
+          "events": [
+            {
+              "type": "delete",
+              "value": "Last",
+              "time": 609.7000000476837
+            }
+          ]
+        },
+        {
+          "scenario": "CS-02 empty tab behavior",
+          "focus": {
+            "id": "after",
+            "tag": "INPUT"
+          },
+          "aria": "- toolbar \"Audit chips\""
+        },
+        {
+          "scenario": "CS-02 passive tab behavior",
+          "focus": {
+            "id": "after",
+            "tag": "INPUT"
+          },
+          "aria": "- toolbar \"Audit chips\":\n  - group \"Passive one\"\n  - group \"Passive two\""
+        },
+        {
+          "scenario": "CS-10 scroll parent bottom action",
+          "state": {
+            "parentScroll": 92,
+            "pageScroll": 0,
+            "events": [
+              {
+                "type": "layout-click",
+                "value": 5,
+                "time": 659.5999999642372
+              }
+            ],
+            "selected": "true"
+          }
+        },
+        {
+          "scenario": "CS-10 resize while nested popup open",
+          "state": {
+            "innerWidth": 700,
+            "clientWidth": 700,
+            "selected": "true",
+            "set": {
+              "x": 248,
+              "y": 50,
+              "width": 288,
+              "height": 96,
+              "top": 50,
+              "right": 536,
+              "bottom": 146,
+              "left": 248
+            },
+            "popup": {
+              "x": 232,
+              "y": 34,
+              "width": 320,
+              "height": 152,
+              "top": 34,
+              "right": 552,
+              "bottom": 186,
+              "left": 232
+            },
+            "focus": "gamma-chip"
+          }
+        },
+        {
+          "scenario": "CS-10 first Escape",
+          "active": {
+            "id": "open-popover",
+            "text": "Open filters"
+          },
+          "popups": 0
+        },
+        {
+          "scenario": "CS-10 second Escape",
+          "active": {
+            "id": "open-popover",
+            "text": "Open filters"
+          }
+        },
+        {
+          "scenario": "CS-09 standard motion theme control",
+          "state": {
+            "selected": "true",
+            "inheritedMotion": "linear(0, 0.0013 0.4%, 0.0052 0.8%, 0.0112 1.2%, 0.0217 1.7%, 0.0349 2.2%, 0.0506 2.7%, 0.092 3.8%, 0.1313 4.7%, 0.1789 5.7%, 0.3878 9.8%, 0.4849 11.8%, 0.5304 12.8%, 0.5736 13.8%, 0.6141 14.8%, 0.6521 15.8%, 0.684 16.7%, 0.7169 17.7%, 0.7723 19.6%, 0.8213 21.6%, 0.8616 23.6%, 0.882 24.8%, 0.9013 26.1%, 0.918 27.4%, 0.9323 28.7%, 0.9571 31.6%, 0.9759 34.9%, 0.9884 38.5%, 0.9963 42.7%, 1.0003 47.8%, 1.0015 55%, 1)",
+            "rect": {
+              "x": 25,
+              "y": 127.265625,
+              "width": 600,
+              "height": 48,
+              "top": 127.265625,
+              "right": 625,
+              "bottom": 175.265625,
+              "left": 25
+            }
+          }
+        }
+      ]
+    },
+    "firefox": {
+      "rows": [
+        {
+          "scenario": "CS-02 native actions inside set",
+          "events": [
+            {
+              "type": "click",
+              "value": "Delta",
+              "time": 904
+            },
+            {
+              "type": "root-key",
+              "value": "Enter",
+              "time": 907
+            },
+            {
+              "type": "click",
+              "value": "Delta",
+              "time": 907
+            },
+            {
+              "type": "click",
+              "value": "Delta",
+              "time": 908
+            },
+            {
+              "type": "root-key",
+              "value": " ",
+              "time": 908
+            }
+          ],
+          "active": true
+        },
+        {
+          "scenario": "CS-05 previous enabled fallback",
+          "focus": {
+            "chip": "chip-First",
+            "text": "First"
+          },
+          "events": [
+            {
+              "type": "delete",
+              "value": "Last",
+              "time": 745
+            }
+          ]
+        },
+        {
+          "scenario": "CS-02 empty tab behavior",
+          "focus": {
+            "id": "after",
+            "tag": "INPUT"
+          },
+          "aria": "- toolbar \"Audit chips\""
+        },
+        {
+          "scenario": "CS-02 passive tab behavior",
+          "focus": {
+            "id": "after",
+            "tag": "INPUT"
+          },
+          "aria": "- toolbar \"Audit chips\":\n  - group \"Passive one\"\n  - group \"Passive two\""
+        },
+        {
+          "scenario": "CS-10 scroll parent bottom action",
+          "state": {
+            "parentScroll": 92,
+            "pageScroll": 0,
+            "events": [
+              {
+                "type": "layout-click",
+                "value": 5,
+                "time": 797
+              }
+            ],
+            "selected": "true"
+          }
+        },
+        {
+          "scenario": "CS-10 resize while nested popup open",
+          "state": {
+            "innerWidth": 700,
+            "clientWidth": 700,
+            "selected": "true",
+            "set": {
+              "x": 248,
+              "y": 49,
+              "width": 288,
+              "height": 96,
+              "top": 49,
+              "right": 536,
+              "bottom": 145,
+              "left": 248
+            },
+            "popup": {
+              "x": 232,
+              "y": 33,
+              "width": 320,
+              "height": 152,
+              "top": 33,
+              "right": 552,
+              "bottom": 185,
+              "left": 232
+            },
+            "focus": "gamma-chip"
+          }
+        },
+        {
+          "scenario": "CS-10 first Escape",
+          "active": {
+            "id": "open-popover",
+            "text": "Open filters"
+          },
+          "popups": 0
+        },
+        {
+          "scenario": "CS-10 second Escape",
+          "active": {
+            "id": "open-popover",
+            "text": "Open filters"
+          }
+        },
+        {
+          "scenario": "CS-09 standard motion theme control",
+          "state": {
+            "selected": "true",
+            "inheritedMotion": "linear(0, 0.0013 0.4%, 0.0052 0.8%, 0.0112 1.2%, 0.0217 1.7%, 0.0349 2.2%, 0.0506 2.7%, 0.092 3.8%, 0.1313 4.7%, 0.1789 5.7%, 0.3878 9.8%, 0.4849 11.8%, 0.5304 12.8%, 0.5736 13.8%, 0.6141 14.8%, 0.6521 15.8%, 0.684 16.7%, 0.7169 17.7%, 0.7723 19.6%, 0.8213 21.6%, 0.8616 23.6%, 0.882 24.8%, 0.9013 26.1%, 0.918 27.4%, 0.9323 28.7%, 0.9571 31.6%, 0.9759 34.9%, 0.9884 38.5%, 0.9963 42.7%, 1.0003 47.8%, 1.0015 55%, 1)",
+            "rect": {
+              "x": 25,
+              "y": 130.28334045410156,
+              "width": 600,
+              "height": 48,
+              "top": 130.28334045410156,
+              "right": 625,
+              "bottom": 178.28334045410156,
+              "left": 25
+            }
+          }
+        }
+      ]
+    },
+    "webkit": {
+      "rows": [
+        {
+          "scenario": "CS-02 native actions inside set",
+          "events": [
+            {
+              "type": "click",
+              "value": "Delta",
+              "time": 890
+            },
+            {
+              "type": "root-key",
+              "value": "Enter",
+              "time": 893
+            },
+            {
+              "type": "click",
+              "value": "Delta",
+              "time": 894
+            },
+            {
+              "type": "click",
+              "value": "Delta",
+              "time": 895
+            },
+            {
+              "type": "root-key",
+              "value": " ",
+              "time": 895
+            }
+          ],
+          "active": true
+        },
+        {
+          "scenario": "CS-05 previous enabled fallback",
+          "focus": {
+            "chip": "chip-First",
+            "text": "First"
+          },
+          "events": [
+            {
+              "type": "delete",
+              "value": "Last",
+              "time": 730
+            }
+          ]
+        },
+        {
+          "scenario": "CS-02 empty tab behavior",
+          "focus": {
+            "id": "after",
+            "tag": "INPUT"
+          },
+          "aria": "- toolbar \"Audit chips\""
+        },
+        {
+          "scenario": "CS-02 passive tab behavior",
+          "focus": {
+            "id": "after",
+            "tag": "INPUT"
+          },
+          "aria": "- toolbar \"Audit chips\":\n  - group \"Passive one\"\n  - group \"Passive two\""
+        },
+        {
+          "scenario": "CS-10 scroll parent bottom action",
+          "state": {
+            "parentScroll": 92,
+            "pageScroll": 0,
+            "events": [
+              {
+                "type": "layout-click",
+                "value": 5,
+                "time": 795
+              }
+            ],
+            "selected": "true"
+          }
+        },
+        {
+          "scenario": "CS-10 resize while nested popup open",
+          "state": {
+            "innerWidth": 700,
+            "clientWidth": 700,
+            "selected": "true",
+            "set": {
+              "x": 248,
+              "y": 52,
+              "width": 288,
+              "height": 96,
+              "top": 52,
+              "right": 536,
+              "bottom": 148,
+              "left": 248
+            },
+            "popup": {
+              "x": 232,
+              "y": 36,
+              "width": 320,
+              "height": 152,
+              "top": 36,
+              "right": 552,
+              "bottom": 188,
+              "left": 232
+            },
+            "focus": "gamma-chip"
+          }
+        },
+        {
+          "scenario": "CS-10 first Escape",
+          "active": {
+            "id": "open-popover",
+            "text": "Open filters"
+          },
+          "popups": 0
+        },
+        {
+          "scenario": "CS-10 second Escape",
+          "active": {
+            "id": "open-popover",
+            "text": "Open filters"
+          }
+        },
+        {
+          "scenario": "CS-09 standard motion theme control",
+          "state": {
+            "selected": "true",
+            "inheritedMotion": "linear(0, 0.0013 0.4%, 0.0052 0.8%, 0.0112 1.2%, 0.0217 1.7%, 0.0349 2.2%, 0.0506 2.7%, 0.092 3.8%, 0.1313 4.7%, 0.1789 5.7%, 0.3878 9.8%, 0.4849 11.8%, 0.5304 12.8%, 0.5736 13.8%, 0.6141 14.8%, 0.6521 15.8%, 0.684 16.7%, 0.7169 17.7%, 0.7723 19.6%, 0.8213 21.6%, 0.8616 23.6%, 0.882 24.8%, 0.9013 26.1%, 0.918 27.4%, 0.9323 28.7%, 0.9571 31.6%, 0.9759 34.9%, 0.9884 38.5%, 0.9963 42.7%, 1.0003 47.8%, 1.0015 55%, 1)",
+            "rect": {
+              "x": 25,
+              "y": 127.265625,
+              "width": 600,
+              "height": 48,
+              "top": 127.265625,
+              "right": 625,
+              "bottom": 175.265625,
+              "left": 25
+            }
+          }
+        }
+      ]
+    }
+  },
+  "finishedAt": "2026-11-29T21:46:33.117Z"
+}

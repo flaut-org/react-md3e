@@ -1,0 +1,1324 @@
+{
+  "firstUiCheckAt": "2026-11-28T19:29:25.760Z",
+  "environments": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "reducedMotion": "no-preference",
+      "checks": [
+        {
+          "name": "edit",
+          "actual": "Bob",
+          "expected": "Bob",
+          "pass": true
+        },
+        {
+          "name": "controlled refusal",
+          "actual": "Fixed",
+          "expected": "Fixed",
+          "pass": true
+        },
+        {
+          "name": "disabled native",
+          "actual": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "name": "readonly native",
+          "actual": "",
+          "expected": "",
+          "pass": true
+        },
+        {
+          "name": "required validity",
+          "actual": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "name": "type email",
+          "actual": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "name": "textarea newline",
+          "actual": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "name": "slot precedence",
+          "actual": "12345",
+          "expected": "12345",
+          "pass": true
+        },
+        {
+          "name": "slot accessible label",
+          "actual": "Final label",
+          "expected": "Final label",
+          "pass": true
+        },
+        {
+          "name": "disabled omitted",
+          "actual": false,
+          "expected": false,
+          "pass": true
+        },
+        {
+          "name": "readonly submitted",
+          "actual": "Retained",
+          "expected": "Retained",
+          "pass": true
+        },
+        {
+          "name": "native reset",
+          "actual": "Alice",
+          "expected": "Alice",
+          "pass": true
+        },
+        {
+          "name": "error invalid",
+          "actual": "true",
+          "expected": "true",
+          "pass": true
+        },
+        {
+          "name": "helper association",
+          "actual": "required-helper",
+          "expected": "required-helper",
+          "pass": true
+        }
+      ],
+      "motion": null,
+      "initialGeometry": {
+        "outlined": {
+          "root": {
+            "x": 16,
+            "y": 66.78125,
+            "width": 280,
+            "height": 76,
+            "right": 296,
+            "bottom": 142.78125
+          },
+          "input": {
+            "x": 32,
+            "y": 66.78125,
+            "width": 248,
+            "height": 56,
+            "right": 280,
+            "bottom": 122.78125
+          },
+          "label": {
+            "x": 32,
+            "y": 58.78125,
+            "width": 128.84375,
+            "height": 16,
+            "right": 160.84375,
+            "bottom": 74.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 16,
+            "y": 66.78125,
+            "width": 280,
+            "height": 56,
+            "right": 296,
+            "bottom": 122.78125
+          },
+          "labelText": "Outlined traveler name",
+          "labelFont": "12px",
+          "grid": "248px",
+          "overflow": "visible"
+        },
+        "filled": {
+          "root": {
+            "x": 320,
+            "y": 66.78125,
+            "width": 280,
+            "height": 76,
+            "right": 600,
+            "bottom": 142.78125
+          },
+          "input": {
+            "x": 336,
+            "y": 66.78125,
+            "width": 248,
+            "height": 56,
+            "right": 584,
+            "bottom": 122.78125
+          },
+          "label": {
+            "x": 336,
+            "y": 82.78125,
+            "width": 148.875,
+            "height": 24,
+            "right": 484.875,
+            "bottom": 106.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 320,
+            "y": 66.78125,
+            "width": 280,
+            "height": 56,
+            "right": 600,
+            "bottom": 122.78125
+          },
+          "labelText": "Filled traveler name",
+          "labelFont": "16px",
+          "grid": "248px",
+          "overflow": "visible"
+        },
+        "controlled": {
+          "root": {
+            "x": 624,
+            "y": 66.78125,
+            "width": 280,
+            "height": 56,
+            "right": 904,
+            "bottom": 122.78125
+          },
+          "input": {
+            "x": 640,
+            "y": 66.78125,
+            "width": 248,
+            "height": 56,
+            "right": 888,
+            "bottom": 122.78125
+          },
+          "label": {
+            "x": 640,
+            "y": 58.78125,
+            "width": 58.96875,
+            "height": 16,
+            "right": 698.96875,
+            "bottom": 74.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 624,
+            "y": 66.78125,
+            "width": 280,
+            "height": 56,
+            "right": 904,
+            "bottom": 122.78125
+          },
+          "labelText": "Controlled",
+          "labelFont": "12px",
+          "grid": "248px",
+          "overflow": "visible"
+        },
+        "refused": {
+          "root": {
+            "x": 16,
+            "y": 166.78125,
+            "width": 280,
+            "height": 56,
+            "right": 296,
+            "bottom": 222.78125
+          },
+          "input": {
+            "x": 32,
+            "y": 166.78125,
+            "width": 248,
+            "height": 56,
+            "right": 280,
+            "bottom": 222.78125
+          },
+          "label": {
+            "x": 32,
+            "y": 158.78125,
+            "width": 91.34375,
+            "height": 16,
+            "right": 123.34375,
+            "bottom": 174.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 16,
+            "y": 166.78125,
+            "width": 280,
+            "height": 56,
+            "right": 296,
+            "bottom": 222.78125
+          },
+          "labelText": "Fixed controlled",
+          "labelFont": "12px",
+          "grid": "248px",
+          "overflow": "visible"
+        },
+        "disabled": {
+          "root": {
+            "x": 320,
+            "y": 166.78125,
+            "width": 280,
+            "height": 56,
+            "right": 600,
+            "bottom": 222.78125
+          },
+          "input": {
+            "x": 336,
+            "y": 166.78125,
+            "width": 248,
+            "height": 56,
+            "right": 584,
+            "bottom": 222.78125
+          },
+          "label": {
+            "x": 336,
+            "y": 158.78125,
+            "width": 49.515625,
+            "height": 16,
+            "right": 385.515625,
+            "bottom": 174.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 320,
+            "y": 166.78125,
+            "width": 280,
+            "height": 56,
+            "right": 600,
+            "bottom": 222.78125
+          },
+          "labelText": "Disabled",
+          "labelFont": "12px",
+          "grid": "248px",
+          "overflow": "visible"
+        },
+        "readonly": {
+          "root": {
+            "x": 624,
+            "y": 166.78125,
+            "width": 280,
+            "height": 56,
+            "right": 904,
+            "bottom": 222.78125
+          },
+          "input": {
+            "x": 640,
+            "y": 166.78125,
+            "width": 248,
+            "height": 56,
+            "right": 888,
+            "bottom": 222.78125
+          },
+          "label": {
+            "x": 640,
+            "y": 158.78125,
+            "width": 55.703125,
+            "height": 16,
+            "right": 695.703125,
+            "bottom": 174.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 624,
+            "y": 166.78125,
+            "width": 280,
+            "height": 56,
+            "right": 904,
+            "bottom": 222.78125
+          },
+          "labelText": "Read only",
+          "labelFont": "12px",
+          "grid": "248px",
+          "overflow": "visible"
+        },
+        "required": {
+          "root": {
+            "x": 16,
+            "y": 246.78125,
+            "width": 280,
+            "height": 76,
+            "right": 296,
+            "bottom": 322.78125
+          },
+          "input": {
+            "x": 32,
+            "y": 246.78125,
+            "width": 248,
+            "height": 56,
+            "right": 280,
+            "bottom": 302.78125
+          },
+          "label": {
+            "x": 32,
+            "y": 262.78125,
+            "width": 53.96875,
+            "height": 24,
+            "right": 85.96875,
+            "bottom": 286.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 16,
+            "y": 246.78125,
+            "width": 280,
+            "height": 56,
+            "right": 296,
+            "bottom": 302.78125
+          },
+          "labelText": "Email *",
+          "labelFont": "16px",
+          "grid": "248px",
+          "overflow": "visible"
+        },
+        "native": {
+          "root": {
+            "x": 320,
+            "y": 246.78125,
+            "width": 280,
+            "height": 56,
+            "right": 600,
+            "bottom": 302.78125
+          },
+          "input": {
+            "x": 336,
+            "y": 246.78125,
+            "width": 248,
+            "height": 56,
+            "right": 584,
+            "bottom": 302.78125
+          },
+          "label": {
+            "x": 336,
+            "y": 262.78125,
+            "width": 95.046875,
+            "height": 24,
+            "right": 431.046875,
+            "bottom": 286.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 320,
+            "y": 246.78125,
+            "width": 280,
+            "height": 56,
+            "right": 600,
+            "bottom": 302.78125
+          },
+          "labelText": "Native limits",
+          "labelFont": "16px",
+          "grid": "248px",
+          "overflow": "visible"
+        },
+        "textarea": {
+          "root": {
+            "x": 624,
+            "y": 246.78125,
+            "width": 280,
+            "height": 124,
+            "right": 904,
+            "bottom": 370.78125
+          },
+          "input": {
+            "x": 640,
+            "y": 246.78125,
+            "width": 248,
+            "height": 104,
+            "right": 888,
+            "bottom": 350.78125
+          },
+          "label": {
+            "x": 640,
+            "y": 238.78125,
+            "width": 95.703125,
+            "height": 16,
+            "right": 735.703125,
+            "bottom": 254.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 624,
+            "y": 246.78125,
+            "width": 280,
+            "height": 104,
+            "right": 904,
+            "bottom": 350.78125
+          },
+          "labelText": "Multiline request",
+          "labelFont": "12px",
+          "grid": "248px",
+          "overflow": "visible"
+        },
+        "adorned": {
+          "root": {
+            "x": 16,
+            "y": 394.78125,
+            "width": 280,
+            "height": 76,
+            "right": 296,
+            "bottom": 470.78125
+          },
+          "input": {
+            "x": 68,
+            "y": 394.78125,
+            "width": 170.65625,
+            "height": 56,
+            "right": 238.65625,
+            "bottom": 450.78125
+          },
+          "label": {
+            "x": 68,
+            "y": 410.78125,
+            "width": 170.65625,
+            "height": 24,
+            "right": 238.65625,
+            "bottom": 434.78125
+          },
+          "leading": {
+            "x": 32,
+            "y": 410.78125,
+            "width": 24,
+            "height": 24,
+            "right": 56,
+            "bottom": 434.78125
+          },
+          "trailing": {
+            "x": 250.65625,
+            "y": 409.28125,
+            "width": 29.34375,
+            "height": 27,
+            "right": 280,
+            "bottom": 436.28125
+          },
+          "container": {
+            "x": 16,
+            "y": 394.78125,
+            "width": 280,
+            "height": 56,
+            "right": 296,
+            "bottom": 450.78125
+          },
+          "labelText": "Very long traveler password label with meaningful content",
+          "labelFont": "16px",
+          "grid": "24px 170.656px 29.3438px",
+          "overflow": "visible"
+        },
+        "wide-start": {
+          "root": {
+            "x": 320,
+            "y": 394.78125,
+            "width": 280,
+            "height": 76,
+            "right": 600,
+            "bottom": 470.78125
+          },
+          "input": {
+            "x": 403.859375,
+            "y": 394.78125,
+            "width": 180.140625,
+            "height": 56,
+            "right": 584,
+            "bottom": 450.78125
+          },
+          "label": {
+            "x": 372,
+            "y": 410.78125,
+            "width": 125.78125,
+            "height": 24,
+            "right": 497.78125,
+            "bottom": 434.78125
+          },
+          "leading": {
+            "x": 336,
+            "y": 410.78125,
+            "width": 55.859375,
+            "height": 24,
+            "right": 391.859375,
+            "bottom": 434.78125
+          },
+          "trailing": null,
+          "container": {
+            "x": 320,
+            "y": 394.78125,
+            "width": 280,
+            "height": 56,
+            "right": 600,
+            "bottom": 450.78125
+          },
+          "labelText": "Website address",
+          "labelFont": "16px",
+          "grid": "55.8594px 180.141px",
+          "overflow": "visible"
+        },
+        "wide-start-filled": {
+          "root": {
+            "x": 624,
+            "y": 394.78125,
+            "width": 280,
+            "height": 76,
+            "right": 904,
+            "bottom": 470.78125
+          },
+          "input": {
+            "x": 707.859375,
+            "y": 394.78125,
+            "width": 180.140625,
+            "height": 56,
+            "right": 888,
+            "bottom": 450.78125
+          },
+          "label": {
+            "x": 676,
+            "y": 410.78125,
+            "width": 125.78125,
+            "height": 24,
+            "right": 801.78125,
+            "bottom": 434.78125
+          },
+          "leading": {
+            "x": 640,
+            "y": 410.78125,
+            "width": 55.859375,
+            "height": 24,
+            "right": 695.859375,
+            "bottom": 434.78125
+          },
+          "trailing": null,
+          "container": {
+            "x": 624,
+            "y": 394.78125,
+            "width": 280,
+            "height": 56,
+            "right": 904,
+            "bottom": 450.78125
+          },
+          "labelText": "Website address",
+          "labelFont": "16px",
+          "grid": "55.8594px 180.141px",
+          "overflow": "visible"
+        },
+        "long-helper": {
+          "root": {
+            "x": 16,
+            "y": 494.78125,
+            "width": 280,
+            "height": 220,
+            "right": 296,
+            "bottom": 714.78125
+          },
+          "input": {
+            "x": 32,
+            "y": 494.78125,
+            "width": 248,
+            "height": 56,
+            "right": 280,
+            "bottom": 550.78125
+          },
+          "label": {
+            "x": 32,
+            "y": 510.78125,
+            "width": 89.109375,
+            "height": 24,
+            "right": 121.109375,
+            "bottom": 534.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 16,
+            "y": 494.78125,
+            "width": 280,
+            "height": 56,
+            "right": 296,
+            "bottom": 550.78125
+          },
+          "labelText": "Long helper",
+          "labelFont": "16px",
+          "grid": "248px",
+          "overflow": "visible"
+        }
+      },
+      "formData": {
+        "traveler": "Bob",
+        "filled": "",
+        "readonly": "Retained",
+        "email": "alice@example.com",
+        "limits": "12345",
+        "notes": "First\nSecond\nThird\nFourth"
+      }
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "reducedMotion": "no-preference",
+      "checks": [
+        {
+          "name": "edit",
+          "actual": "Bob",
+          "expected": "Bob",
+          "pass": true
+        },
+        {
+          "name": "controlled refusal",
+          "actual": "Fixed",
+          "expected": "Fixed",
+          "pass": true
+        },
+        {
+          "name": "disabled native",
+          "actual": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "name": "readonly native",
+          "actual": "",
+          "expected": "",
+          "pass": true
+        },
+        {
+          "name": "required validity",
+          "actual": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "name": "type email",
+          "actual": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "name": "textarea newline",
+          "actual": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "name": "slot precedence",
+          "actual": "12345",
+          "expected": "12345",
+          "pass": true
+        },
+        {
+          "name": "slot accessible label",
+          "actual": "Final label",
+          "expected": "Final label",
+          "pass": true
+        },
+        {
+          "name": "disabled omitted",
+          "actual": false,
+          "expected": false,
+          "pass": true
+        },
+        {
+          "name": "readonly submitted",
+          "actual": "Retained",
+          "expected": "Retained",
+          "pass": true
+        },
+        {
+          "name": "native reset",
+          "actual": "Alice",
+          "expected": "Alice",
+          "pass": true
+        },
+        {
+          "name": "error invalid",
+          "actual": "true",
+          "expected": "true",
+          "pass": true
+        },
+        {
+          "name": "helper association",
+          "actual": "required-helper",
+          "expected": "required-helper",
+          "pass": true
+        }
+      ],
+      "motion": null,
+      "initialGeometry": {
+        "outlined": {
+          "root": {
+            "x": 16,
+            "y": 66.78125,
+            "width": 280,
+            "height": 76,
+            "right": 296,
+            "bottom": 142.78125
+          },
+          "input": {
+            "x": 32,
+            "y": 66.78125,
+            "width": 248,
+            "height": 56,
+            "right": 280,
+            "bottom": 122.78125
+          },
+          "label": {
+            "x": 32,
+            "y": 58.78125,
+            "width": 128.84375,
+            "height": 16,
+            "right": 160.84375,
+            "bottom": 74.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 16,
+            "y": 66.78125,
+            "width": 280,
+            "height": 56,
+            "right": 296,
+            "bottom": 122.78125
+          },
+          "labelText": "Outlined traveler name",
+          "labelFont": "12px",
+          "grid": "248px",
+          "overflow": "visible"
+        },
+        "filled": {
+          "root": {
+            "x": 320,
+            "y": 66.78125,
+            "width": 280,
+            "height": 76,
+            "right": 600,
+            "bottom": 142.78125
+          },
+          "input": {
+            "x": 336,
+            "y": 66.78125,
+            "width": 248,
+            "height": 56,
+            "right": 584,
+            "bottom": 122.78125
+          },
+          "label": {
+            "x": 336,
+            "y": 82.78125,
+            "width": 148.875,
+            "height": 24,
+            "right": 484.875,
+            "bottom": 106.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 320,
+            "y": 66.78125,
+            "width": 280,
+            "height": 56,
+            "right": 600,
+            "bottom": 122.78125
+          },
+          "labelText": "Filled traveler name",
+          "labelFont": "16px",
+          "grid": "248px",
+          "overflow": "visible"
+        },
+        "controlled": {
+          "root": {
+            "x": 624,
+            "y": 66.78125,
+            "width": 280,
+            "height": 56,
+            "right": 904,
+            "bottom": 122.78125
+          },
+          "input": {
+            "x": 640,
+            "y": 66.78125,
+            "width": 248,
+            "height": 56,
+            "right": 888,
+            "bottom": 122.78125
+          },
+          "label": {
+            "x": 640,
+            "y": 58.78125,
+            "width": 58.96875,
+            "height": 16,
+            "right": 698.96875,
+            "bottom": 74.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 624,
+            "y": 66.78125,
+            "width": 280,
+            "height": 56,
+            "right": 904,
+            "bottom": 122.78125
+          },
+          "labelText": "Controlled",
+          "labelFont": "12px",
+          "grid": "248px",
+          "overflow": "visible"
+        },
+        "refused": {
+          "root": {
+            "x": 16,
+            "y": 166.78125,
+            "width": 280,
+            "height": 56,
+            "right": 296,
+            "bottom": 222.78125
+          },
+          "input": {
+            "x": 32,
+            "y": 166.78125,
+            "width": 248,
+            "height": 56,
+            "right": 280,
+            "bottom": 222.78125
+          },
+          "label": {
+            "x": 32,
+            "y": 158.78125,
+            "width": 91.34375,
+            "height": 16,
+            "right": 123.34375,
+            "bottom": 174.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 16,
+            "y": 166.78125,
+            "width": 280,
+            "height": 56,
+            "right": 296,
+            "bottom": 222.78125
+          },
+          "labelText": "Fixed controlled",
+          "labelFont": "12px",
+          "grid": "248px",
+          "overflow": "visible"
+        },
+        "disabled": {
+          "root": {
+            "x": 320,
+            "y": 166.78125,
+            "width": 280,
+            "height": 56,
+            "right": 600,
+            "bottom": 222.78125
+          },
+          "input": {
+            "x": 336,
+            "y": 166.78125,
+            "width": 248,
+            "height": 56,
+            "right": 584,
+            "bottom": 222.78125
+          },
+          "label": {
+            "x": 336,
+            "y": 158.78125,
+            "width": 49.515625,
+            "height": 16,
+            "right": 385.515625,
+            "bottom": 174.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 320,
+            "y": 166.78125,
+            "width": 280,
+            "height": 56,
+            "right": 600,
+            "bottom": 222.78125
+          },
+          "labelText": "Disabled",
+          "labelFont": "12px",
+          "grid": "248px",
+          "overflow": "visible"
+        },
+        "readonly": {
+          "root": {
+            "x": 624,
+            "y": 166.78125,
+            "width": 280,
+            "height": 56,
+            "right": 904,
+            "bottom": 222.78125
+          },
+          "input": {
+            "x": 640,
+            "y": 166.78125,
+            "width": 248,
+            "height": 56,
+            "right": 888,
+            "bottom": 222.78125
+          },
+          "label": {
+            "x": 640,
+            "y": 158.78125,
+            "width": 55.703125,
+            "height": 16,
+            "right": 695.703125,
+            "bottom": 174.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 624,
+            "y": 166.78125,
+            "width": 280,
+            "height": 56,
+            "right": 904,
+            "bottom": 222.78125
+          },
+          "labelText": "Read only",
+          "labelFont": "12px",
+          "grid": "248px",
+          "overflow": "visible"
+        },
+        "required": {
+          "root": {
+            "x": 16,
+            "y": 246.78125,
+            "width": 280,
+            "height": 76,
+            "right": 296,
+            "bottom": 322.78125
+          },
+          "input": {
+            "x": 32,
+            "y": 246.78125,
+            "width": 248,
+            "height": 56,
+            "right": 280,
+            "bottom": 302.78125
+          },
+          "label": {
+            "x": 32,
+            "y": 262.78125,
+            "width": 53.96875,
+            "height": 24,
+            "right": 85.96875,
+            "bottom": 286.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 16,
+            "y": 246.78125,
+            "width": 280,
+            "height": 56,
+            "right": 296,
+            "bottom": 302.78125
+          },
+          "labelText": "Email *",
+          "labelFont": "16px",
+          "grid": "248px",
+          "overflow": "visible"
+        },
+        "native": {
+          "root": {
+            "x": 320,
+            "y": 246.78125,
+            "width": 280,
+            "height": 56,
+            "right": 600,
+            "bottom": 302.78125
+          },
+          "input": {
+            "x": 336,
+            "y": 246.78125,
+            "width": 248,
+            "height": 56,
+            "right": 584,
+            "bottom": 302.78125
+          },
+          "label": {
+            "x": 336,
+            "y": 262.78125,
+            "width": 95.046875,
+            "height": 24,
+            "right": 431.046875,
+            "bottom": 286.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 320,
+            "y": 246.78125,
+            "width": 280,
+            "height": 56,
+            "right": 600,
+            "bottom": 302.78125
+          },
+          "labelText": "Native limits",
+          "labelFont": "16px",
+          "grid": "248px",
+          "overflow": "visible"
+        },
+        "textarea": {
+          "root": {
+            "x": 624,
+            "y": 246.78125,
+            "width": 280,
+            "height": 124,
+            "right": 904,
+            "bottom": 370.78125
+          },
+          "input": {
+            "x": 640,
+            "y": 246.78125,
+            "width": 248,
+            "height": 104,
+            "right": 888,
+            "bottom": 350.78125
+          },
+          "label": {
+            "x": 640,
+            "y": 238.78125,
+            "width": 95.703125,
+            "height": 16,
+            "right": 735.703125,
+            "bottom": 254.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 624,
+            "y": 246.78125,
+            "width": 280,
+            "height": 104,
+            "right": 904,
+            "bottom": 350.78125
+          },
+          "labelText": "Multiline request",
+          "labelFont": "12px",
+          "grid": "248px",
+          "overflow": "visible"
+        },
+        "adorned": {
+          "root": {
+            "x": 16,
+            "y": 394.78125,
+            "width": 280,
+            "height": 76,
+            "right": 296,
+            "bottom": 470.78125
+          },
+          "input": {
+            "x": 68,
+            "y": 394.78125,
+            "width": 173.828125,
+            "height": 56,
+            "right": 241.828125,
+            "bottom": 450.78125
+          },
+          "label": {
+            "x": 68,
+            "y": 410.78125,
+            "width": 173.828125,
+            "height": 24,
+            "right": 241.828125,
+            "bottom": 434.78125
+          },
+          "leading": {
+            "x": 32,
+            "y": 410.78125,
+            "width": 24,
+            "height": 24,
+            "right": 56,
+            "bottom": 434.78125
+          },
+          "trailing": {
+            "x": 253.828125,
+            "y": 413.78125,
+            "width": 26.171875,
+            "height": 18,
+            "right": 280,
+            "bottom": 431.78125
+          },
+          "container": {
+            "x": 16,
+            "y": 394.78125,
+            "width": 280,
+            "height": 56,
+            "right": 296,
+            "bottom": 450.78125
+          },
+          "labelText": "Very long traveler password label with meaningful content",
+          "labelFont": "16px",
+          "grid": "24px 173.828125px 26.171875px",
+          "overflow": "visible"
+        },
+        "wide-start": {
+          "root": {
+            "x": 320,
+            "y": 394.78125,
+            "width": 280,
+            "height": 76,
+            "right": 600,
+            "bottom": 470.78125
+          },
+          "input": {
+            "x": 403.859375,
+            "y": 394.78125,
+            "width": 180.140625,
+            "height": 56,
+            "right": 584,
+            "bottom": 450.78125
+          },
+          "label": {
+            "x": 372,
+            "y": 410.78125,
+            "width": 125.78125,
+            "height": 24,
+            "right": 497.78125,
+            "bottom": 434.78125
+          },
+          "leading": {
+            "x": 336,
+            "y": 410.78125,
+            "width": 55.859375,
+            "height": 24,
+            "right": 391.859375,
+            "bottom": 434.78125
+          },
+          "trailing": null,
+          "container": {
+            "x": 320,
+            "y": 394.78125,
+            "width": 280,
+            "height": 56,
+            "right": 600,
+            "bottom": 450.78125
+          },
+          "labelText": "Website address",
+          "labelFont": "16px",
+          "grid": "55.859375px 180.140625px",
+          "overflow": "visible"
+        },
+        "wide-start-filled": {
+          "root": {
+            "x": 624,
+            "y": 394.78125,
+            "width": 280,
+            "height": 76,
+            "right": 904,
+            "bottom": 470.78125
+          },
+          "input": {
+            "x": 707.859375,
+            "y": 394.78125,
+            "width": 180.140625,
+            "height": 56,
+            "right": 888,
+            "bottom": 450.78125
+          },
+          "label": {
+            "x": 676,
+            "y": 410.78125,
+            "width": 125.78125,
+            "height": 24,
+            "right": 801.78125,
+            "bottom": 434.78125
+          },
+          "leading": {
+            "x": 640,
+            "y": 410.78125,
+            "width": 55.859375,
+            "height": 24,
+            "right": 695.859375,
+            "bottom": 434.78125
+          },
+          "trailing": null,
+          "container": {
+            "x": 624,
+            "y": 394.78125,
+            "width": 280,
+            "height": 56,
+            "right": 904,
+            "bottom": 450.78125
+          },
+          "labelText": "Website address",
+          "labelFont": "16px",
+          "grid": "55.859375px 180.140625px",
+          "overflow": "visible"
+        },
+        "long-helper": {
+          "root": {
+            "x": 16,
+            "y": 494.78125,
+            "width": 280,
+            "height": 220,
+            "right": 296,
+            "bottom": 714.78125
+          },
+          "input": {
+            "x": 32,
+            "y": 494.78125,
+            "width": 248,
+            "height": 56,
+            "right": 280,
+            "bottom": 550.78125
+          },
+          "label": {
+            "x": 32,
+            "y": 510.78125,
+            "width": 89.109375,
+            "height": 24,
+            "right": 121.109375,
+            "bottom": 534.78125
+          },
+          "leading": null,
+          "trailing": null,
+          "container": {
+            "x": 16,
+            "y": 494.78125,
+            "width": 280,
+            "height": 56,
+            "right": 296,
+            "bottom": 550.78125
+          },
+          "labelText": "Long helper",
+          "labelFont": "16px",
+          "grid": "248px",
+          "overflow": "visible"
+        }
+      },
+      "formData": {
+        "traveler": "Bob",
+        "filled": "",
+        "readonly": "Retained",
+        "email": "alice@example.com",
+        "limits": "12345",
+        "notes": "First\nSecond\nThird\nFourth"
+      }
+    }
+  ],
+  "failures": [
+    {
+      "name": "chromium",
+      "stage": "execution",
+      "message": "page.evaluateHandle: SyntaxError: Failed to execute 'querySelector' on 'Document': '#filled >> xpath=..' is not a valid selector.\n    at sample (eval at evaluate (:370:30), <anonymous>:112:33)\n    at eval (eval at evaluate (:370:30), <anonymous>:136:7)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at recordMotion (/Users/abriginets/react-md3e/packages/react-md3e/tests/browser/ui-quality/motion.ts:6:31)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/text-field/run-audit.ts:57:28"
+    },
+    {
+      "name": "firefox",
+      "stage": "execution",
+      "message": "browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/abriginets/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/13/kzj_y0dj3zj4y7vy7nf9tpc40000gn/T/playwright_firefoxdev_profile-G9k6qg -juggler-pipe -silent\n<launched> pid=63700\n[pid=63700][err] *** You are running in headless mode.\n[pid=63700][err] Could not find profile folder.\n[pid=63700] <process did exit: exitCode=1, signal=null>\n[pid=63700] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/abriginets/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/13/kzj_y0dj3zj4y7vy7nf9tpc40000gn/T/playwright_firefoxdev_profile-G9k6qg -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=63700\u001b[22m\n\u001b[2m  - [pid=63700][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=63700][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=63700] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=63700] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=63700] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=63700] <kill>\u001b[22m\n\u001b[2m  - [pid=63700] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=63700] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=63700] <gracefully close end>\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/text-field/run-audit.ts:30:26"
+    },
+    {
+      "name": "webkit",
+      "stage": "execution",
+      "message": "page.evaluateHandle: SyntaxError: '#filled >> xpath=..' is not a valid selector.\n    at recordMotion (/Users/abriginets/react-md3e/packages/react-md3e/tests/browser/ui-quality/motion.ts:6:31)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/text-field/run-audit.ts:57:28"
+    }
+  ],
+  "console": [],
+  "screenshots": []
+}

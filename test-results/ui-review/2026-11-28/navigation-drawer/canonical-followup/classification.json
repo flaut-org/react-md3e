@@ -1,0 +1,256 @@
+{
+  "recordedAt": "2026-11-29T23:03:22.798Z",
+  "scopeSavedAt": "2026-11-29T22:56:12.761Z",
+  "source": "Original retained canonical outputs only; no new browser run, suite, build, host server or baseline operation.",
+  "classification": "Inadequate Linux canonical recording; no confirmed new component geometry defect; gap cause unresolved.",
+  "motionStatus": "UNVERIFIED",
+  "existingAssertions": "FAIL (253ms and 251ms > unchanged 100ms)",
+  "environment": {
+    "browser": "Chromium 156.0.8078.80",
+    "platform": "linux",
+    "architecture": "x64",
+    "playwright": "1.64.1",
+    "node": "v26.13.1",
+    "project": "chromium-light",
+    "container": "pinned linux/amd64 Docker run supplied by parent; source traced as unchanged"
+  },
+  "cases": [
+    {
+      "id": "ND-001",
+      "result": "UNVERIFIED",
+      "failure": "Existing 100ms cadence assertion FAIL; original failure preserved.",
+      "artifact": "test-results/ui-review/2026-11-28/canonical-comparison/output/src-components-navigation--40f26-tached-to-the-viewport-edge-chromium-light/expressive-ltr-1000-entry-motion.json",
+      "frames": 46,
+      "pairedDrawerBackdropSamples": 42,
+      "maxFrameGapMs": 253,
+      "spatialViolations": 0,
+      "additionalSpatialViolations": 0,
+      "truncated": false,
+      "gap": {
+        "duration": 253,
+        "before": {
+          "i": 3,
+          "time": 1825,
+          "active": "BODY",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1000,
+            "height": 720
+          },
+          "drawer": null,
+          "backdrop": null
+        },
+        "after": {
+          "i": 4,
+          "time": 2078,
+          "active": "base-ui-_r_1_",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1000,
+            "height": 720
+          },
+          "drawer": {
+            "x": -360,
+            "y": 0,
+            "width": 360,
+            "height": 720,
+            "opacity": 1,
+            "rendered": true,
+            "visibility": "visible",
+            "transform": "matrix(1, 0, 0, 1, -360, 0)",
+            "animations": 0,
+            "scrollLeft": 0,
+            "scrollTop": 0,
+            "ancestors": [
+              {
+                "target": "DIV",
+                "scrollLeft": 0,
+                "scrollTop": 0
+              },
+              {
+                "target": "_r_2_",
+                "scrollLeft": 0,
+                "scrollTop": 0
+              },
+              {
+                "target": "DIV",
+                "scrollLeft": 0,
+                "scrollTop": 0
+              },
+              {
+                "target": "storybook-root",
+                "scrollLeft": 0,
+                "scrollTop": 0
+              },
+              {
+                "target": "BODY",
+                "scrollLeft": 0,
+                "scrollTop": 0
+              },
+              {
+                "target": "HTML",
+                "scrollLeft": 0,
+                "scrollTop": 0
+              }
+            ]
+          },
+          "backdrop": {
+            "opacity": 0,
+            "animations": 0,
+            "x": 0,
+            "y": 0,
+            "width": 1000,
+            "height": 720
+          }
+        }
+      },
+      "sampledXRange": [
+        -360,
+        0
+      ],
+      "distinctIntermediatePoses": 12,
+      "sourceIdentityMatches": true,
+      "maxGapWithDrawerInBothSamples": 72,
+      "executedScope": "Only first expressive LTR 1000×720 entry; assertion stopped before exit and remaining loop cases."
+    },
+    {
+      "id": "ND-002",
+      "result": "UNVERIFIED",
+      "failure": "Existing 100ms cadence assertion FAIL; original failure preserved.",
+      "artifact": "test-results/ui-review/2026-11-28/canonical-comparison/output/src-components-navigation--f590a--edge-constraints-and-focus-chromium-light/expressive-ltr-repeat-0.json",
+      "frames": 94,
+      "pairedDrawerBackdropSamples": 82,
+      "maxFrameGapMs": 251,
+      "spatialViolations": 0,
+      "additionalSpatialViolations": 0,
+      "truncated": false,
+      "gap": {
+        "duration": 251,
+        "before": {
+          "i": 2,
+          "time": 1458,
+          "active": "BODY",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 700
+          },
+          "drawer": null,
+          "backdrop": null
+        },
+        "after": {
+          "i": 3,
+          "time": 1709,
+          "active": "base-ui-_r_1_",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 700
+          },
+          "drawer": {
+            "x": -334,
+            "y": 0,
+            "width": 334,
+            "height": 700,
+            "opacity": 1,
+            "rendered": true,
+            "visibility": "visible",
+            "transform": "matrix(1, 0, 0, 1, -334, 0)",
+            "animations": 0,
+            "scrollLeft": 0,
+            "scrollTop": 0,
+            "ancestors": [
+              {
+                "target": "DIV",
+                "scrollLeft": 0,
+                "scrollTop": 0
+              },
+              {
+                "target": "_r_2_",
+                "scrollLeft": 0,
+                "scrollTop": 0
+              },
+              {
+                "target": "DIV",
+                "scrollLeft": 0,
+                "scrollTop": 0
+              },
+              {
+                "target": "storybook-root",
+                "scrollLeft": 0,
+                "scrollTop": 0
+              },
+              {
+                "target": "BODY",
+                "scrollLeft": 0,
+                "scrollTop": 0
+              },
+              {
+                "target": "HTML",
+                "scrollLeft": 0,
+                "scrollTop": 0
+              }
+            ]
+          },
+          "backdrop": {
+            "opacity": 0,
+            "animations": 0,
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 700
+          }
+        }
+      },
+      "sampledXRange": [
+        -334,
+        0
+      ],
+      "distinctIntermediatePoses": 27,
+      "sourceIdentityMatches": true,
+      "maxGapWithDrawerInBothSamples": 70,
+      "executedScope": "Only expressive LTR 390×700 repeat 0; interrupted first opening, close, reopen, close. Remaining repeats/directions/schemes did not run."
+    }
+  ],
+  "competingExplanations": [
+    "Cold modal mount/initialization main-thread work under emulation.",
+    "Trace/snapshot/video instrumentation and two-worker load.",
+    "Clock-controller rAF/timer scheduling and performance observation under realtime mode.",
+    "A component/runtime performance problem specific to the canonical environment; not excluded by legal sampled geometry."
+  ],
+  "discriminatingEvidence": [
+    "Each single large gap spans no mounted drawer to a fully offscreen drawer with animations=0; ancestor scroll offsets remain zero.",
+    "ND-001 screenshot calls start only after the gap; ND-002 has no screenshot API during its recording. captureFrames is not the common initiating cause.",
+    "ND-002 second opening does not repeat the >100ms gap, supporting first-mount specificity without proving its cause.",
+    "Both original tests, Storybook fixture, motion.ts and spatial.ts embedded in traces SHA-match current unchanged workspace files.",
+    "Installed Playwright 1.64.1 setFixedTime installs its clock controller; the injected API routes rAF through clock.addTimer and wraps performance. Realtime operation must not be described as literal native callback identity. This does not prove that the clock caused these gaps.",
+    "Actually viewed original PNGs, native video frames and timestamped trace JPEGs show intermediate attached surfaces; 25fps scaled video and missing trace/rAF intervals cannot certify every missing pose."
+  ],
+  "controlDecision": "No rerun requested: original artifacts establish inadequate cadence and no demonstrated sampled geometry violation. A same-environment real-clock/native-recorder control would be needed before causal attribution; root cause intentionally remains unresolved. No passing control is inferred.",
+  "limits": [
+    "No >100ms interval is excused, deleted, resampled or assigned PASS.",
+    "Original records include drawer/backdrop, not nav/child targets: Linux child-coupling claims remain UNVERIFIED.",
+    "ND-001 exit and remaining loop scopes and ND-002 remaining repeats/directions/schemes did not execute.",
+    "Native video is 800×576 at 25fps; compact viewport is letterboxed/scaled in that fixed canvas. Video PTS, trace monotonic timestamps and clock performance values are not assumed to share an exact origin.",
+    "No Linux real-clock control, CPU/long-task profile or native amd64 hardware comparison was executed; emulation, clock and component-cost attribution remains unresolved."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/canonical-comparison/output/src-components-navigation--40f26-tached-to-the-viewport-edge-chromium-light/expressive-ltr-1000-entry-0.png",
+    "test-results/ui-review/2026-11-28/canonical-comparison/output/src-components-navigation--40f26-tached-to-the-viewport-edge-chromium-light/test-failed-1.png",
+    "test-results/ui-review/2026-11-28/canonical-comparison/output/src-components-navigation--f590a--edge-constraints-and-focus-chromium-light/test-failed-1.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/ND-001-native-contact-v1.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/ND-002-native-contact-v1.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/ND-001-trace-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/ND-002-trace-contact.png"
+  ],
+  "artifacts": [
+    "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup-scope.md",
+    "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/analysis-v1.json",
+    "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/trace-curated-v1.json",
+    "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/trace-analysis-v1.json"
+  ]
+}

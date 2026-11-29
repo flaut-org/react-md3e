@@ -1,0 +1,48 @@
+ffmpeg version n7.0.1-playwright-build-1013 Copyright (c) 2000-2024 the FFmpeg developers
+  built with Apple clang version 17.0.0 (clang-1700.6.4.2)
+  configuration: --pkg-config=pkg-config --pkg-config-flags=--static --extra-cflags=-I//Users/runner/work/playwright-browsers/playwright-browsers/browser_patches/ffmpeg/build/osx_prefix/include --extra-ldflags=-L//Users/runner/work/playwright-browsers/playwright-browsers/browser_patches/ffmpeg/build/osx_prefix/lib --prefix=/Users/runner/work/playwright-browsers/playwright-browsers/browser_patches/ffmpeg/build/osx_prefix --bindir=/Users/runner/work/playwright-browsers/playwright-browsers/browser_patches/ffmpeg/build/ffmpeg/bin --extra-version=playwright-build-1013 --disable-debug --disable-autodetect --disable-everything --enable-ffmpeg --enable-protocol=pipe --enable-protocol=file --enable-parser=mjpeg --enable-decoder=mjpeg --enable-demuxer=image2pipe --enable-filter=pad --enable-filter=crop --enable-filter=scale --enable-muxer=webm --enable-libvpx --enable-static --enable-encoder=libvpx_vp9 --enable-decoder=libvpx_vp9 --enable-bsf=vp9_superframe --enable-demuxer=matroska --enable-encoder=png --enable-zlib --enable-muxer=image2 --disable-iconv --disable-bzlib
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+[libvpx-vp9 @ 0x790b050380] v1.14.1
+Input #0, matroska,webm, from 'test-results/ui-review/2026-11-28/app-bar/video/final-chromium/page@deed533d742d2125e44e0de915a75805.webm':
+  Metadata:
+    creation_time   : 2026-11-28T21:11:20.968000Z
+    ENCODER         : Lavf61.1.100
+  Duration: 00:00:06.44, start: 0.000000, bitrate: 677 kb/s
+  Stream #0:0(eng): Video: vp9 (libvpx-vp9) (Profile 0), yuv420p(tv, progressive), 900x760, SAR 1:1 DAR 45:38, 25 fps, 25 tbr, 1k tbn (default)
+      Metadata:
+        ENCODER         : Lavc61.3.100 libvpx-vp9
+        DURATION        : 00:00:06.440000000
+[libvpx-vp9 @ 0x790b050e00] v1.14.1
+Stream mapping:
+  Stream #0:0 -> #0:0 (vp9 (libvpx-vp9) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0x790ab60000] [swscaler @ 0x790ab70000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x790ab60000] [swscaler @ 0x790aba0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x790ab60000] [swscaler @ 0x790abb0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x790ab60000] [swscaler @ 0x790abc0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x790ab60000] [swscaler @ 0x790abd0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x790ab60000] [swscaler @ 0x790abe0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x790ab60000] [swscaler @ 0x790abf0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x790ab60000] [swscaler @ 0x790a658000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x790ab60000] [swscaler @ 0x790a668000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x790ab60000] [swscaler @ 0x790a678000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x790ab60000] [swscaler @ 0x790a688000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x790ab60000] [swscaler @ 0x790a698000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x790ab60000] [swscaler @ 0x790a6a8000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x790ab60000] [swscaler @ 0x790a6b8000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x790ab60000] [swscaler @ 0x790a6c8000] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to 'test-results/ui-review/2026-11-28/app-bar/raw/gap-native-video-%02d.png':
+  Metadata:
+    encoder         : Lavf61.1.100
+  Stream #0:0(eng): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 640x130 [SAR 1:1 DAR 64:13], q=2-31, 200 kb/s, 25 fps, 25 tbn (default)
+      Metadata:
+        DURATION        : 00:00:06.440000000
+        encoder         : Lavc61.3.100 png
+[out#0/image2 @ 0x790b054180] video:1267KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   48 fps=0.0 q=-0.0 Lsize=N/A time=00:00:01.96 bitrate=N/A speed=19.5x    

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "TABLIST-001",
+    "component": "TabList",
+    "title": "TabList ignores the native hidden attribute and remains focusable",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "TabList accepts native div attributes, but hidden=true leaves its entire row rendered, exposed in the accessibility snapshot and interactive. Consumers using native hidden to remove a tab row retain visible choices and unexpected keyboard stops.",
+    "steps": [
+      "Render Tabs with an explicit defaultValue and a named TabList hidden containing three ordinary Tab children; do not apply any display override.",
+      "Place a bare div hidden with a native button beside it as the ordinary HTML control.",
+      "Observe both elements, then press Tab from a preceding text input (Option+Tab on the host WebKit keyboard preference).",
+      "Use ArrowRight and click another tab while hidden=true; inspect selected state, callbacks, hit testing and the accessibility snapshot."
+    ],
+    "expected": "The hidden TabList row has no rendered box, does not paint or receive hit testing/focus, and is absent from the accessibility tree, matching an equivalent ordinary hidden div. Showing it restores the row.",
+    "actual": "All three engines retain a 600×48px display:flex row with hidden=true. Keyboard entry focuses tab0, ArrowRight changes the selection, the third tab is hit-testable and clickable, and the named tablist remains in the accessibility snapshot. The bare hidden div has display:none and zero client rectangles. Showing TabList again works.",
+    "environment": "macOS arm64; built @flaut-travel/react-md3e1.0.0-alpha.3 at7d51532e4ab8785c9ccca063079a47de7272f435; Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0, WebKit27.2; local built public-package consumer on Vite6206.",
+    "invariantIds": [
+      "TL-07"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Hidden state suppresses ordinary rendering; living standard accessed2026-11-29."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/tabs.md",
+        "note": "All parts accept native attributes and refs to their div/button elements."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/tabs/tabs.types.ts",
+        "note": "TabListProps extends native div props; hidden is accepted."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/tab-list/images/hidden-cross-browser-contact.png",
+      "test-results/ui-review/2026-11-28/tab-list/images/chromium-hidden-native-comparison.png",
+      "test-results/ui-review/2026-11-28/tab-list/raw/controls-v2-results.json",
+      "test-results/ui-review/2026-11-28/tab-list/raw/audit-results.json",
+      "test-results/ui-review/2026-11-28/tab-list/controls-v2.tsx"
+    ],
+    "rootCause": "The extracted listStyles declares display:flex without a hidden-state override. Its author display rule overrides the user-agent hidden display:none rule; the attribute itself is forwarded correctly.",
+    "suggestedSolution": "Honor the ordinary native hidden state in TabList presentation, preserving its existing layout when shown.",
+    "acceptanceCriteria": [
+      "hidden=true removes the row from rendering, hit testing, sequential focus and the accessibility tree in Chromium, Firefox and WebKit.",
+      "An equivalent unstyled hidden div remains a passing native control.",
+      "Removing hidden restores equal/scrollable row geometry, focus policy and selection behavior without duplicate callbacks.",
+      "No consumer display override is required and no unrelated baseline is approved automatically."
+    ],
+    "regressionRecommendations": [
+      "Add a public built-package native-hidden comparison covering actual Tab entry, pointer hit testing, accessibility snapshot and hide/show lifecycle; preserve source requirement IDTL-07 when promoting a regression."
+    ],
+    "affectedComponents": [
+      "TabList"
+    ]
+  }
+]

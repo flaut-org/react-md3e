@@ -1,0 +1,19 @@
+{
+  "afterOutside": {
+    "active": "BODY",
+    "inside": false,
+    "events": [
+      {
+        "type": "close-request",
+        "reason": "backdropClick",
+        "eventType": "click",
+        "native": true
+      }
+    ]
+  },
+  "afterTyping": "Collection under edit",
+  "afterTab": {
+    "active": "confirm",
+    "inside": true
+  }
+}

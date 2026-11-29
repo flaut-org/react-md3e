@@ -1,0 +1,114 @@
+[
+  {
+    "id": "TO-F01",
+    "component": "ToolbarOverflow",
+    "title": "ToolbarOverflow ignores native hidden and leaves its controls visible and actionable",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "ToolbarOverflow accepts native div props but its extracted display:flex overrides the browser hidden presentation. Hidden content remains rendered in all three engines, can be clicked, and is also reached by ordinary Tab in Chromium and Firefox.",
+    "steps": [
+      "Open the built-package diagnostic harness-v2.html?width=300&hidden=1.",
+      "Compare #overflow[hidden] with the equivalent bare #native-hidden div.",
+      "Click Pin; in Chromium or Firefox, focus Before toolbar and press Tab."
+    ],
+    "expected": "A hidden outer div contributes no rendered region; its controls cannot receive ordinary pointer or sequential keyboard activation until revealed.",
+    "actual": "The component remains a visible250x48 flex region and Pin invokes its handler in Chromium, Firefox and WebKit. Chromium/Firefox Tab enters the hidden Pin. Bare hidden div has display:none and zero rectangles. WebKit skips the hidden controls on Tab but still invokes their pointer action.",
+    "environment": "macOS arm64; Chromium156.0.8078.4, Firefox157.0, WebKit27.2; built package at7d51532e4ab8785c9ccca063079a47de7272f435;1000x800 CSS viewport",
+    "invariantIds": [
+      "TO-04",
+      "TO-05",
+      "TO-08",
+      "TO-10"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "HTML Living Standard; actual browser/web access; authors must preserve hidden presentation when specifying display."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/toolbar/toolbar.types.ts",
+        "note": "Read locally at audited revision: ToolbarOverflowProps accepts native div props."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/toolbar-overflow/chromium-hidden.png",
+      "test-results/ui-review/2026-11-28/toolbar-overflow/cross-browser-results.json",
+      "test-results/ui-review/2026-11-28/toolbar-overflow/hidden-keyboard-results.json",
+      "test-results/ui-review/2026-11-28/toolbar-overflow/harness-v2.tsx"
+    ],
+    "rootCause": "Unconditional root display:flex in toolbar-overflow.styles.ts overrides the UA hidden display rule; the component has no matching hidden presentation override.",
+    "suggestedSolution": "Preserve ordinary hidden semantics when applying default display styling, including an intentional policy for hidden=until-found; share the remedy with other affected native roots after confirming each one.",
+    "acceptanceCriteria": [
+      "hidden=true yields zero rendered rectangles and no ordinary pointer/Tab activation across the three installed engines.",
+      "Removing hidden restores measurement, distribution, menu interaction and forwarded ref/native props.",
+      "Equivalent bare hidden div controls remain the independent oracle; deliberate consumer CSS overrides are tested separately."
+    ],
+    "regressionRecommendations": [
+      "Add native hidden presentation plus actual pointer/keyboard tests with a bare div control.",
+      "Register a reusable native-visibility requirement without weakening normal overflow checks."
+    ],
+    "affectedComponents": [
+      "ToolbarOverflow"
+    ]
+  },
+  {
+    "id": "TO-F02",
+    "component": "ToolbarOverflow",
+    "title": "Menu and ToolbarOverflow invoke ancestor click handlers twice for one menu-item click",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "One actual trusted item click reaches ToolbarOverflow onClick and an outer ancestor twice with identical nativeEvent identity and timestamp. The item handler itself fires once. A bare Menu wrapper reproduces this in all three engines; an equivalent React portal mounted to the same ThemeProvider host bubbles once.",
+    "steps": [
+      "Open events-v2.html, whose action objects are stable and whose handlers record nativeEvent identities without rerendering.",
+      "Open Overflow trigger and click Overflow item.",
+      "Open Bare Menu trigger and click Bare Menu item.",
+      "Open the plain React portal mounted to the same theme host and click Plain portal item.",
+      "Compare item/root/ancestor records in event-controls-v2-results.json."
+    ],
+    "expected": "One item activation invokes its authored handler once and bubbles that same native event to each applicable ancestor once, preserving ordinary React portal behavior.",
+    "actual": "The library Overflow item fires once, but Overflow root and ancestor each record two callbacks for the same trusted native event. Bare Menu also records its ancestor twice. Plain React portal records item and ancestor once. Chromium, Firefox and WebKit agree.",
+    "environment": "macOS arm64; Chromium156.0.8078.4, Firefox157.0, WebKit27.2; built package at7d51532e4ab8785c9ccca063079a47de7272f435;1000x800 CSS viewport",
+    "invariantIds": [
+      "TO-03",
+      "TO-08",
+      "TO-10"
+    ],
+    "sources": [
+      {
+        "url": "https://react.dev/reference/react-dom/createPortal",
+        "note": "React19.3 official reference accessed through web tool; portal events bubble through the React component tree."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/toolbar/toolbar.types.ts",
+        "note": "Native div onClick is a supported public prop; stable same-host portal controls establish multiplicity expectations."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/toolbar-overflow/event-count-summary.png",
+      "test-results/ui-review/2026-11-28/toolbar-overflow/event-controls-v2-results.json",
+      "test-results/ui-review/2026-11-28/toolbar-overflow/events-v2.tsx",
+      "test-results/ui-review/2026-11-28/toolbar-overflow/investigation-v2-results.json"
+    ],
+    "rootCause": "Unknown. A common Menu/portal event-routing path is evidenced, but this audit does not establish upstream or internal ownership.",
+    "suggestedSolution": "Trace the shared Menu event route and prevent duplicate ancestor dispatch while preserving the authored item callback and ordinary React portal bubbling. Consolidate this one shared Menu/ToolbarOverflow defect.",
+    "acceptanceCriteria": [
+      "For one pointer or keyboard item activation, authored item, Overflow root and each outer ancestor callback each fire once for that native event.",
+      "Bare Menu obeys the same one-event propagation contract.",
+      "The same-host plain React portal control continues to bubble once.",
+      "Dismissal, cancellation, focus restoration and nested-menu interaction remain covered separately."
+    ],
+    "regressionRecommendations": [
+      "Assert ancestor/root callback counts and nativeEvent identity in addition to the existing item action count.",
+      "Keep stable actions, a bare Menu control and a same-host bare React portal control in the regression.",
+      "Do not assume this shares a cause with submenu cancellation-policy findings."
+    ],
+    "affectedComponents": [
+      "ToolbarOverflow",
+      "Menu"
+    ]
+  }
+]

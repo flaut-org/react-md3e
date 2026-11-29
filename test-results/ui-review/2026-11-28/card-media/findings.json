@@ -1,0 +1,58 @@
+[
+  {
+    "id": "CM-F01",
+    "component": "CardMedia",
+    "title": "CardMedia remains visible and exposed to accessibility when hidden is true",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "CardMedia accepts native img attributes, but its unconditional display:block CSS overrides the native hidden presentation. A caller using hidden={true} still gets a painted image, occupied layout space and an img in the accessibility tree. This is independently reproduced in Chromium, Firefox and WebKit.",
+    "steps": [
+      "Open the immutable harness-v2.html in the CardMedia diagnostic directory.",
+      "Inspect the Native hidden comparison row: CardMedia and a bare img both receive hidden=true, with no caller display override.",
+      "Compare visible output, rendered boxes and accessible names. Toggle hidden twice or remove only the generated CardMedia class as a discrimination control."
+    ],
+    "expected": "An ordinary hidden native image has no rendered box, contributes no layout space and is absent from image semantics; hidden=false restores it.",
+    "actual": "CardMedia hidden=true has display:block, a 244 × 122 CSS-pixel rendered box and an exposed Hidden library image name. Bare img hidden=true has display:none, zero geometry and no image name. Removing only the generated class restores hiding; deliberately applying display:block to a native control reproduces the override.",
+    "environment": "macOS arm64; Playwright 1.64.1; Node 26.13.1; Chromium 156.0.8078.4, Firefox 157.0 (isolated CFFIXED_USER_HOME), WebKit 27.2; built public package at 7d51532e4ab8785c9ccca063079a47de7272f435; local Vite consumer at 1000 × 1000.",
+    "invariantIds": [
+      "CM-08"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Ordinary hidden state is not rendered; accessed 2026-11-29."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/card.md",
+        "note": "CardMedia native img attributes/ref contract, Container and parts."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/card-media/images/chromium-hidden-confirmation.png",
+      "test-results/ui-review/2026-11-28/card-media/images/firefox-hidden-confirmation.png",
+      "test-results/ui-review/2026-11-28/card-media/images/webkit-hidden-confirmation.png",
+      "test-results/ui-review/2026-11-28/card-media/raw/chromium-followup.json",
+      "test-results/ui-review/2026-11-28/card-media/raw/firefox-followup.json",
+      "test-results/ui-review/2026-11-28/card-media/raw/webkit-followup.json",
+      "test-results/ui-review/2026-11-28/card-media/raw/distribution-boundary.json"
+    ],
+    "rootCause": "packages/react-md3e/src/components/card/card-media/card-media.styles.ts sets display:block unconditionally; the compiled class wins over the ordinary UA hidden selector.",
+    "suggestedSolution": "Keep the block presentation from overriding ordinary native hidden state, while preserving deliberate caller style overrides. Review the shared native-hidden mechanism across other confirmed owners before deduplicating issues.",
+    "acceptanceCriteria": [
+      "hidden=true produces no rendered image box or exposed image name without a caller display override.",
+      "hidden=false restores full-width media and loading/native events.",
+      "A bare native img comparison behaves equivalently in Chromium, Firefox and WebKit.",
+      "The existing intrinsic/explicit crop behavior and public ref/props remain intact."
+    ],
+    "regressionRecommendations": [
+      "Add a native hidden behavior regression for CardMedia, including true→false→true with actual geometry and ARIA-role checks.",
+      "Compare an equivalent bare img to avoid attribute-only assertions.",
+      "Retain normal full-width and custom style forwarding checks."
+    ],
+    "affectedComponents": [
+      "CardMedia"
+    ]
+  }
+]

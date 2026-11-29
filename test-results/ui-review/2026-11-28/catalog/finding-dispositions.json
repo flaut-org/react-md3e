@@ -1,0 +1,1370 @@
+[
+  {
+    "key": "Button:BTN-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-001",
+    "reason": "Two independent reviewers reproduce the same intrinsic-versus-forwarding non-native role/keyboard mismatch in all three engines. Original source contains an identical component-identity predicate in each of Button and NavigationItem, so one native/non-native adaptation-policy task covers both modules. Extra NavigationItem disabled evidence is scoped explicitly; the separate Collapsible intrinsic-div failure has a different omission mechanism and is not merged."
+  },
+  {
+    "key": "NavigationItem:NAVITEM-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-001",
+    "reason": "Two independent reviewers reproduce the same intrinsic-versus-forwarding non-native role/keyboard mismatch in all three engines. Original source contains an identical component-identity predicate in each of Button and NavigationItem, so one native/non-native adaptation-policy task covers both modules. Extra NavigationItem disabled evidence is scoped explicitly; the separate Collapsible intrinsic-div failure has a different omission mechanism and is not merged."
+  },
+  {
+    "key": "Button:BTN-F02",
+    "disposition": "merged",
+    "issueFinding": "QA-002",
+    "reason": "SplitButton's independent same-label/same-width standalone Button control reproduces the defect in all three engines and identifies the shared Button stylesheet mechanism. One family content-layout fix must retain both regressions. Independent PopoverClose directly compares ordinary Button and confirms the exact shared centered-nowrap/fullWidth presentation cause. The popup clipping/scroll control establishes content loss rather than mere outer text-rectangle overflow; one Button policy fix covers the composed Close. ButtonGroup independently matches the ordinary Button in width, selected state, pill shape and flex context, showing the same text escaping its colored/hit surface. The group allocation is a trigger/possible mitigation rather than a separately promised automatic-fit behavior; merge observed readability loss without inventing CSS clipping. The independent Toolbar auditor matched label, width, state and flex context in bare ordinary Button controls in all three engines. The exact same shared centered-nowrap presentation reproduces. Add its integration evidence and public composition to this Button-policy task without creating or inventing another raw finding."
+  },
+  {
+    "key": "SplitButton:SB-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-002",
+    "reason": "SplitButton's independent same-label/same-width standalone Button control reproduces the defect in all three engines and identifies the shared Button stylesheet mechanism. One family content-layout fix must retain both regressions. Independent PopoverClose directly compares ordinary Button and confirms the exact shared centered-nowrap/fullWidth presentation cause. The popup clipping/scroll control establishes content loss rather than mere outer text-rectangle overflow; one Button policy fix covers the composed Close. ButtonGroup independently matches the ordinary Button in width, selected state, pill shape and flex context, showing the same text escaping its colored/hit surface. The group allocation is a trigger/possible mitigation rather than a separately promised automatic-fit behavior; merge observed readability loss without inventing CSS clipping. The independent Toolbar auditor matched label, width, state and flex context in bare ordinary Button controls in all three engines. The exact same shared centered-nowrap presentation reproduces. Add its integration evidence and public composition to this Button-policy task without creating or inventing another raw finding."
+  },
+  {
+    "key": "PopoverClose:PC-003",
+    "disposition": "merged",
+    "issueFinding": "QA-002",
+    "reason": "SplitButton's independent same-label/same-width standalone Button control reproduces the defect in all three engines and identifies the shared Button stylesheet mechanism. One family content-layout fix must retain both regressions. Independent PopoverClose directly compares ordinary Button and confirms the exact shared centered-nowrap/fullWidth presentation cause. The popup clipping/scroll control establishes content loss rather than mere outer text-rectangle overflow; one Button policy fix covers the composed Close. ButtonGroup independently matches the ordinary Button in width, selected state, pill shape and flex context, showing the same text escaping its colored/hit surface. The group allocation is a trigger/possible mitigation rather than a separately promised automatic-fit behavior; merge observed readability loss without inventing CSS clipping. The independent Toolbar auditor matched label, width, state and flex context in bare ordinary Button controls in all three engines. The exact same shared centered-nowrap presentation reproduces. Add its integration evidence and public composition to this Button-policy task without creating or inventing another raw finding."
+  },
+  {
+    "key": "ButtonGroup:BG-QA-002",
+    "disposition": "merged",
+    "issueFinding": "QA-002",
+    "reason": "SplitButton's independent same-label/same-width standalone Button control reproduces the defect in all three engines and identifies the shared Button stylesheet mechanism. One family content-layout fix must retain both regressions. Independent PopoverClose directly compares ordinary Button and confirms the exact shared centered-nowrap/fullWidth presentation cause. The popup clipping/scroll control establishes content loss rather than mere outer text-rectangle overflow; one Button policy fix covers the composed Close. ButtonGroup independently matches the ordinary Button in width, selected state, pill shape and flex context, showing the same text escaping its colored/hit surface. The group allocation is a trigger/possible mitigation rather than a separately promised automatic-fit behavior; merge observed readability loss without inventing CSS clipping. The independent Toolbar auditor matched label, width, state and flex context in bare ordinary Button controls in all three engines. The exact same shared centered-nowrap presentation reproduces. Add its integration evidence and public composition to this Button-policy task without creating or inventing another raw finding."
+  },
+  {
+    "key": "Button:BTN-F03",
+    "disposition": "create",
+    "issueFinding": "QA-003",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Button:BTN-F04",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "Fab:FAB-QA-003",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "ExtendedFab:EF-F03",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "SplitButton:SB-F03",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "CalendarDay:CD-F03",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "RangeCalendar:RC-F04",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "RangeCalendar:RC-F05",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "IconButton:IB-D01",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "AppBar:AB-F001",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "DialogTitle:DT-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "DialogActions:DA-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "List:LIST-001",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "ListItem:LI-001",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "Checkbox:CB-FIND-01",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "Switch:SW-FIND-02",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "Radio:RADIO-002",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "RadioGroup:RG-F004",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "Avatar:AV-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "Badge:BD-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "TextField:TF-F05",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "Autocomplete:ACQ-F02",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "PopoverClose:PC-002",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "Surface:SF-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "Card:CARD-001",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "CardActions:CA-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "CardMedia:CM-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "CardActionArea:CAA001",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "Shape:SH-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "SearchBar:SB-001",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "Skeleton:SK-F02",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "ButtonGroup:BG-QA-001",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "ButtonGroupButton:BGB-F001",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "SegmentedButton:SB-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "ButtonSegment:BS-001",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "Snackbar:SNACKBAR-004",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "LoadingIndicator:LI-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "ProgressIndicator:PI-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "MenuRadioGroup:MRG-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "MenuGroup:MG-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "TabList:TABLIST-001",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "Tab:TAB-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "Chip:CH-QA-001",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "ChipSet:CS-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "ToolbarOverflow:TO-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-004",
+    "reason": "All grouped independent controls identify the same author-display versus UA-hidden cascade mechanism. One cross-component default-style policy and regression matrix avoids duplicate fixes. Runtime-evidenced per-owner scope is preserved; positive native controls are not included as affected. DateField independently corroborates the native textbox branch through its accepted inherited input prop, with Chromium display/actual Tab/click versus bare-hidden control. Surrounding wrapper visibility is expressly outside the claim. Its additional report/inventory/raw/image evidence is retained in the shared index without inventing a raw finding or claiming all-engine DateField presentation coverage."
+  },
+  {
+    "key": "Fab:FAB-QA-001",
+    "disposition": "create",
+    "issueFinding": "QA-005",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Fab:FAB-QA-002",
+    "disposition": "merged",
+    "issueFinding": "QA-006",
+    "reason": "Both independent reviewers established the same active/hover specificity mechanism in shared fab-button.styles.ts. One fix can resolve both evidenced public components."
+  },
+  {
+    "key": "ExtendedFab:EF-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-006",
+    "reason": "Both independent reviewers established the same active/hover specificity mechanism in shared fab-button.styles.ts. One fix can resolve both evidenced public components."
+  },
+  {
+    "key": "Fab:FAB-QA-004",
+    "disposition": "create",
+    "issueFinding": "QA-007",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "ExtendedFab:EF-F02",
+    "disposition": "merged",
+    "issueFinding": "QA-008",
+    "reason": "Both proposals concern one documented unsupported interpolate-size architecture choice and a common compatibility strategy. One architectural improvement avoids duplicate fallback research while retaining independent component scenarios. Medium/P2 reflects the larger ExtendedFab transformation gap; the menu reviewer assessed its own manifestation low/P3. Independent FabMenuItem owner reproduces the same unsupported intrinsic-width transition mechanism with adequate native entry/exit recordings and font-load controls in all3 engines. Its low/P3 raw proposal is retained; no inference repairs unresolved parent positioner motion evidence. NavigationRail independently adds a documented intrinsic-size/minimum-bound WebKit opening limitation and same-bounds numeric/keyword controls. This is merged as one coherent compatibility-strategy proposal, not as a claim of identical source code, a guaranteed one-file remedy or universal Firefox/WebKit failure. Its raw medium/P2 scope and already-working Firefox entry remain explicit."
+  },
+  {
+    "key": "FabMenu:FM-P01",
+    "disposition": "merged",
+    "issueFinding": "QA-008",
+    "reason": "Both proposals concern one documented unsupported interpolate-size architecture choice and a common compatibility strategy. One architectural improvement avoids duplicate fallback research while retaining independent component scenarios. Medium/P2 reflects the larger ExtendedFab transformation gap; the menu reviewer assessed its own manifestation low/P3. Independent FabMenuItem owner reproduces the same unsupported intrinsic-width transition mechanism with adequate native entry/exit recordings and font-load controls in all3 engines. Its low/P3 raw proposal is retained; no inference repairs unresolved parent positioner motion evidence. NavigationRail independently adds a documented intrinsic-size/minimum-bound WebKit opening limitation and same-bounds numeric/keyword controls. This is merged as one coherent compatibility-strategy proposal, not as a claim of identical source code, a guaranteed one-file remedy or universal Firefox/WebKit failure. Its raw medium/P2 scope and already-working Firefox entry remain explicit."
+  },
+  {
+    "key": "FabMenuItem:FMI-P01",
+    "disposition": "merged",
+    "issueFinding": "QA-008",
+    "reason": "Both proposals concern one documented unsupported interpolate-size architecture choice and a common compatibility strategy. One architectural improvement avoids duplicate fallback research while retaining independent component scenarios. Medium/P2 reflects the larger ExtendedFab transformation gap; the menu reviewer assessed its own manifestation low/P3. Independent FabMenuItem owner reproduces the same unsupported intrinsic-width transition mechanism with adequate native entry/exit recordings and font-load controls in all3 engines. Its low/P3 raw proposal is retained; no inference repairs unresolved parent positioner motion evidence. NavigationRail independently adds a documented intrinsic-size/minimum-bound WebKit opening limitation and same-bounds numeric/keyword controls. This is merged as one coherent compatibility-strategy proposal, not as a claim of identical source code, a guaranteed one-file remedy or universal Firefox/WebKit failure. Its raw medium/P2 scope and already-working Firefox entry remain explicit."
+  },
+  {
+    "key": "NavigationRail:RAIL-F02",
+    "disposition": "merged",
+    "issueFinding": "QA-008",
+    "reason": "Both proposals concern one documented unsupported interpolate-size architecture choice and a common compatibility strategy. One architectural improvement avoids duplicate fallback research while retaining independent component scenarios. Medium/P2 reflects the larger ExtendedFab transformation gap; the menu reviewer assessed its own manifestation low/P3. Independent FabMenuItem owner reproduces the same unsupported intrinsic-width transition mechanism with adequate native entry/exit recordings and font-load controls in all3 engines. Its low/P3 raw proposal is retained; no inference repairs unresolved parent positioner motion evidence. NavigationRail independently adds a documented intrinsic-size/minimum-bound WebKit opening limitation and same-bounds numeric/keyword controls. This is merged as one coherent compatibility-strategy proposal, not as a claim of identical source code, a guaranteed one-file remedy or universal Firefox/WebKit failure. Its raw medium/P2 scope and already-working Firefox entry remain explicit."
+  },
+  {
+    "key": "FabMenu:FM-F01",
+    "disposition": "create",
+    "issueFinding": "QA-009",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "FabMenu:FM-F02",
+    "disposition": "merged",
+    "issueFinding": "QA-010",
+    "reason": "Both independent owners reproduced the same early-null/late-ref behavior through the exact shared MenuPopup→usePortalContainer call that omits the refresh argument. One shared lifecycle fix should cover both public consumers. Popover calls the same documented usePortalContainer(container) without open and confirms identical stable-null versus changed-identity ancestry/theme behavior. One helper/caller lifecycle task covers it while preserving the owner’s proposal/contract limitation. The independent Search owner confirms the exact shared helper/caller dependency omission with stable/changed callbacks, host ordering and reopen controls in all three engines. This is one common lifecycle task, retaining Popover’s weaker public timing/proposal caveat. Independent sheet owners establish the exact same shared resolver dependency omission in Sheet, with actual stable sibling/later-host ancestry versus early-host controls. Extend the one lifecycle task across these callers rather than duplicate per overlay. MenuSubmenu independently confirms this exact shared MenuPopup caller, with a corrected nonzero committed-host fixture and all3 early/late first/reopen ancestry and theme controls; no separate per-submenu Issue. NavigationDrawer provides an independent corrected earlier-ref/late-committed-host control with actual host-color loss, and its NavigationPanel caller omits the exact same resolver refresh argument. Extend the same architectural lifecycle task without implying every caller shares one wrapper. DatePicker owner independently proves its actual Dialog route with a corrected early-ref/late-committed host comparison. Parent confirms the exact Dialog→usePortalContainer omission, so the shared lifecycle task includes both the public DatePicker consumer and its evidenced Dialog implementation route. Exact new host coverage remains Chromium/modal; no invented raw Dialog finding or direct standalone matrix. DateRangePicker supplies an independently observed actual modal callback route, contrasting committed-late and static hosts. The exact shared resolver omission is source-confirmed. Its static three-engine control and Chromium-only late-host failure are distinguished, without another public-wrapper issue or speculative engine scope."
+  },
+  {
+    "key": "Popover:PO-P01",
+    "disposition": "merged",
+    "issueFinding": "QA-010",
+    "reason": "Both independent owners reproduced the same early-null/late-ref behavior through the exact shared MenuPopup→usePortalContainer call that omits the refresh argument. One shared lifecycle fix should cover both public consumers. Popover calls the same documented usePortalContainer(container) without open and confirms identical stable-null versus changed-identity ancestry/theme behavior. One helper/caller lifecycle task covers it while preserving the owner’s proposal/contract limitation. The independent Search owner confirms the exact shared helper/caller dependency omission with stable/changed callbacks, host ordering and reopen controls in all three engines. This is one common lifecycle task, retaining Popover’s weaker public timing/proposal caveat. Independent sheet owners establish the exact same shared resolver dependency omission in Sheet, with actual stable sibling/later-host ancestry versus early-host controls. Extend the one lifecycle task across these callers rather than duplicate per overlay. MenuSubmenu independently confirms this exact shared MenuPopup caller, with a corrected nonzero committed-host fixture and all3 early/late first/reopen ancestry and theme controls; no separate per-submenu Issue. NavigationDrawer provides an independent corrected earlier-ref/late-committed-host control with actual host-color loss, and its NavigationPanel caller omits the exact same resolver refresh argument. Extend the same architectural lifecycle task without implying every caller shares one wrapper. DatePicker owner independently proves its actual Dialog route with a corrected early-ref/late-committed host comparison. Parent confirms the exact Dialog→usePortalContainer omission, so the shared lifecycle task includes both the public DatePicker consumer and its evidenced Dialog implementation route. Exact new host coverage remains Chromium/modal; no invented raw Dialog finding or direct standalone matrix. DateRangePicker supplies an independently observed actual modal callback route, contrasting committed-late and static hosts. The exact shared resolver omission is source-confirmed. Its static three-engine control and Chromium-only late-host failure are distinguished, without another public-wrapper issue or speculative engine scope."
+  },
+  {
+    "key": "Search:search-late-callback-container",
+    "disposition": "merged",
+    "issueFinding": "QA-010",
+    "reason": "Both independent owners reproduced the same early-null/late-ref behavior through the exact shared MenuPopup→usePortalContainer call that omits the refresh argument. One shared lifecycle fix should cover both public consumers. Popover calls the same documented usePortalContainer(container) without open and confirms identical stable-null versus changed-identity ancestry/theme behavior. One helper/caller lifecycle task covers it while preserving the owner’s proposal/contract limitation. The independent Search owner confirms the exact shared helper/caller dependency omission with stable/changed callbacks, host ordering and reopen controls in all three engines. This is one common lifecycle task, retaining Popover’s weaker public timing/proposal caveat. Independent sheet owners establish the exact same shared resolver dependency omission in Sheet, with actual stable sibling/later-host ancestry versus early-host controls. Extend the one lifecycle task across these callers rather than duplicate per overlay. MenuSubmenu independently confirms this exact shared MenuPopup caller, with a corrected nonzero committed-host fixture and all3 early/late first/reopen ancestry and theme controls; no separate per-submenu Issue. NavigationDrawer provides an independent corrected earlier-ref/late-committed-host control with actual host-color loss, and its NavigationPanel caller omits the exact same resolver refresh argument. Extend the same architectural lifecycle task without implying every caller shares one wrapper. DatePicker owner independently proves its actual Dialog route with a corrected early-ref/late-committed host comparison. Parent confirms the exact Dialog→usePortalContainer omission, so the shared lifecycle task includes both the public DatePicker consumer and its evidenced Dialog implementation route. Exact new host coverage remains Chromium/modal; no invented raw Dialog finding or direct standalone matrix. DateRangePicker supplies an independently observed actual modal callback route, contrasting committed-late and static hosts. The exact shared resolver omission is source-confirmed. Its static three-engine control and Chromium-only late-host failure are distinguished, without another public-wrapper issue or speculative engine scope."
+  },
+  {
+    "key": "BottomSheet:BS-F05",
+    "disposition": "merged",
+    "issueFinding": "QA-010",
+    "reason": "Both independent owners reproduced the same early-null/late-ref behavior through the exact shared MenuPopup→usePortalContainer call that omits the refresh argument. One shared lifecycle fix should cover both public consumers. Popover calls the same documented usePortalContainer(container) without open and confirms identical stable-null versus changed-identity ancestry/theme behavior. One helper/caller lifecycle task covers it while preserving the owner’s proposal/contract limitation. The independent Search owner confirms the exact shared helper/caller dependency omission with stable/changed callbacks, host ordering and reopen controls in all three engines. This is one common lifecycle task, retaining Popover’s weaker public timing/proposal caveat. Independent sheet owners establish the exact same shared resolver dependency omission in Sheet, with actual stable sibling/later-host ancestry versus early-host controls. Extend the one lifecycle task across these callers rather than duplicate per overlay. MenuSubmenu independently confirms this exact shared MenuPopup caller, with a corrected nonzero committed-host fixture and all3 early/late first/reopen ancestry and theme controls; no separate per-submenu Issue. NavigationDrawer provides an independent corrected earlier-ref/late-committed-host control with actual host-color loss, and its NavigationPanel caller omits the exact same resolver refresh argument. Extend the same architectural lifecycle task without implying every caller shares one wrapper. DatePicker owner independently proves its actual Dialog route with a corrected early-ref/late-committed host comparison. Parent confirms the exact Dialog→usePortalContainer omission, so the shared lifecycle task includes both the public DatePicker consumer and its evidenced Dialog implementation route. Exact new host coverage remains Chromium/modal; no invented raw Dialog finding or direct standalone matrix. DateRangePicker supplies an independently observed actual modal callback route, contrasting committed-late and static hosts. The exact shared resolver omission is source-confirmed. Its static three-engine control and Chromium-only late-host failure are distinguished, without another public-wrapper issue or speculative engine scope."
+  },
+  {
+    "key": "SideSheet:SS-F3",
+    "disposition": "merged",
+    "issueFinding": "QA-010",
+    "reason": "Both independent owners reproduced the same early-null/late-ref behavior through the exact shared MenuPopup→usePortalContainer call that omits the refresh argument. One shared lifecycle fix should cover both public consumers. Popover calls the same documented usePortalContainer(container) without open and confirms identical stable-null versus changed-identity ancestry/theme behavior. One helper/caller lifecycle task covers it while preserving the owner’s proposal/contract limitation. The independent Search owner confirms the exact shared helper/caller dependency omission with stable/changed callbacks, host ordering and reopen controls in all three engines. This is one common lifecycle task, retaining Popover’s weaker public timing/proposal caveat. Independent sheet owners establish the exact same shared resolver dependency omission in Sheet, with actual stable sibling/later-host ancestry versus early-host controls. Extend the one lifecycle task across these callers rather than duplicate per overlay. MenuSubmenu independently confirms this exact shared MenuPopup caller, with a corrected nonzero committed-host fixture and all3 early/late first/reopen ancestry and theme controls; no separate per-submenu Issue. NavigationDrawer provides an independent corrected earlier-ref/late-committed-host control with actual host-color loss, and its NavigationPanel caller omits the exact same resolver refresh argument. Extend the same architectural lifecycle task without implying every caller shares one wrapper. DatePicker owner independently proves its actual Dialog route with a corrected early-ref/late-committed host comparison. Parent confirms the exact Dialog→usePortalContainer omission, so the shared lifecycle task includes both the public DatePicker consumer and its evidenced Dialog implementation route. Exact new host coverage remains Chromium/modal; no invented raw Dialog finding or direct standalone matrix. DateRangePicker supplies an independently observed actual modal callback route, contrasting committed-late and static hosts. The exact shared resolver omission is source-confirmed. Its static three-engine control and Chromium-only late-host failure are distinguished, without another public-wrapper issue or speculative engine scope."
+  },
+  {
+    "key": "Menu:MNU-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-010",
+    "reason": "Both independent owners reproduced the same early-null/late-ref behavior through the exact shared MenuPopup→usePortalContainer call that omits the refresh argument. One shared lifecycle fix should cover both public consumers. Popover calls the same documented usePortalContainer(container) without open and confirms identical stable-null versus changed-identity ancestry/theme behavior. One helper/caller lifecycle task covers it while preserving the owner’s proposal/contract limitation. The independent Search owner confirms the exact shared helper/caller dependency omission with stable/changed callbacks, host ordering and reopen controls in all three engines. This is one common lifecycle task, retaining Popover’s weaker public timing/proposal caveat. Independent sheet owners establish the exact same shared resolver dependency omission in Sheet, with actual stable sibling/later-host ancestry versus early-host controls. Extend the one lifecycle task across these callers rather than duplicate per overlay. MenuSubmenu independently confirms this exact shared MenuPopup caller, with a corrected nonzero committed-host fixture and all3 early/late first/reopen ancestry and theme controls; no separate per-submenu Issue. NavigationDrawer provides an independent corrected earlier-ref/late-committed-host control with actual host-color loss, and its NavigationPanel caller omits the exact same resolver refresh argument. Extend the same architectural lifecycle task without implying every caller shares one wrapper. DatePicker owner independently proves its actual Dialog route with a corrected early-ref/late-committed host comparison. Parent confirms the exact Dialog→usePortalContainer omission, so the shared lifecycle task includes both the public DatePicker consumer and its evidenced Dialog implementation route. Exact new host coverage remains Chromium/modal; no invented raw Dialog finding or direct standalone matrix. DateRangePicker supplies an independently observed actual modal callback route, contrasting committed-late and static hosts. The exact shared resolver omission is source-confirmed. Its static three-engine control and Chromium-only late-host failure are distinguished, without another public-wrapper issue or speculative engine scope."
+  },
+  {
+    "key": "MenuSubmenu:QA-MS-03",
+    "disposition": "merged",
+    "issueFinding": "QA-010",
+    "reason": "Both independent owners reproduced the same early-null/late-ref behavior through the exact shared MenuPopup→usePortalContainer call that omits the refresh argument. One shared lifecycle fix should cover both public consumers. Popover calls the same documented usePortalContainer(container) without open and confirms identical stable-null versus changed-identity ancestry/theme behavior. One helper/caller lifecycle task covers it while preserving the owner’s proposal/contract limitation. The independent Search owner confirms the exact shared helper/caller dependency omission with stable/changed callbacks, host ordering and reopen controls in all three engines. This is one common lifecycle task, retaining Popover’s weaker public timing/proposal caveat. Independent sheet owners establish the exact same shared resolver dependency omission in Sheet, with actual stable sibling/later-host ancestry versus early-host controls. Extend the one lifecycle task across these callers rather than duplicate per overlay. MenuSubmenu independently confirms this exact shared MenuPopup caller, with a corrected nonzero committed-host fixture and all3 early/late first/reopen ancestry and theme controls; no separate per-submenu Issue. NavigationDrawer provides an independent corrected earlier-ref/late-committed-host control with actual host-color loss, and its NavigationPanel caller omits the exact same resolver refresh argument. Extend the same architectural lifecycle task without implying every caller shares one wrapper. DatePicker owner independently proves its actual Dialog route with a corrected early-ref/late-committed host comparison. Parent confirms the exact Dialog→usePortalContainer omission, so the shared lifecycle task includes both the public DatePicker consumer and its evidenced Dialog implementation route. Exact new host coverage remains Chromium/modal; no invented raw Dialog finding or direct standalone matrix. DateRangePicker supplies an independently observed actual modal callback route, contrasting committed-late and static hosts. The exact shared resolver omission is source-confirmed. Its static three-engine control and Chromium-only late-host failure are distinguished, without another public-wrapper issue or speculative engine scope."
+  },
+  {
+    "key": "NavigationDrawer:NDQ-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-010",
+    "reason": "Both independent owners reproduced the same early-null/late-ref behavior through the exact shared MenuPopup→usePortalContainer call that omits the refresh argument. One shared lifecycle fix should cover both public consumers. Popover calls the same documented usePortalContainer(container) without open and confirms identical stable-null versus changed-identity ancestry/theme behavior. One helper/caller lifecycle task covers it while preserving the owner’s proposal/contract limitation. The independent Search owner confirms the exact shared helper/caller dependency omission with stable/changed callbacks, host ordering and reopen controls in all three engines. This is one common lifecycle task, retaining Popover’s weaker public timing/proposal caveat. Independent sheet owners establish the exact same shared resolver dependency omission in Sheet, with actual stable sibling/later-host ancestry versus early-host controls. Extend the one lifecycle task across these callers rather than duplicate per overlay. MenuSubmenu independently confirms this exact shared MenuPopup caller, with a corrected nonzero committed-host fixture and all3 early/late first/reopen ancestry and theme controls; no separate per-submenu Issue. NavigationDrawer provides an independent corrected earlier-ref/late-committed-host control with actual host-color loss, and its NavigationPanel caller omits the exact same resolver refresh argument. Extend the same architectural lifecycle task without implying every caller shares one wrapper. DatePicker owner independently proves its actual Dialog route with a corrected early-ref/late-committed host comparison. Parent confirms the exact Dialog→usePortalContainer omission, so the shared lifecycle task includes both the public DatePicker consumer and its evidenced Dialog implementation route. Exact new host coverage remains Chromium/modal; no invented raw Dialog finding or direct standalone matrix. DateRangePicker supplies an independently observed actual modal callback route, contrasting committed-late and static hosts. The exact shared resolver omission is source-confirmed. Its static three-engine control and Chromium-only late-host failure are distinguished, without another public-wrapper issue or speculative engine scope."
+  },
+  {
+    "key": "DatePicker:DPK-F03",
+    "disposition": "merged",
+    "issueFinding": "QA-010",
+    "reason": "Both independent owners reproduced the same early-null/late-ref behavior through the exact shared MenuPopup→usePortalContainer call that omits the refresh argument. One shared lifecycle fix should cover both public consumers. Popover calls the same documented usePortalContainer(container) without open and confirms identical stable-null versus changed-identity ancestry/theme behavior. One helper/caller lifecycle task covers it while preserving the owner’s proposal/contract limitation. The independent Search owner confirms the exact shared helper/caller dependency omission with stable/changed callbacks, host ordering and reopen controls in all three engines. This is one common lifecycle task, retaining Popover’s weaker public timing/proposal caveat. Independent sheet owners establish the exact same shared resolver dependency omission in Sheet, with actual stable sibling/later-host ancestry versus early-host controls. Extend the one lifecycle task across these callers rather than duplicate per overlay. MenuSubmenu independently confirms this exact shared MenuPopup caller, with a corrected nonzero committed-host fixture and all3 early/late first/reopen ancestry and theme controls; no separate per-submenu Issue. NavigationDrawer provides an independent corrected earlier-ref/late-committed-host control with actual host-color loss, and its NavigationPanel caller omits the exact same resolver refresh argument. Extend the same architectural lifecycle task without implying every caller shares one wrapper. DatePicker owner independently proves its actual Dialog route with a corrected early-ref/late-committed host comparison. Parent confirms the exact Dialog→usePortalContainer omission, so the shared lifecycle task includes both the public DatePicker consumer and its evidenced Dialog implementation route. Exact new host coverage remains Chromium/modal; no invented raw Dialog finding or direct standalone matrix. DateRangePicker supplies an independently observed actual modal callback route, contrasting committed-late and static hosts. The exact shared resolver omission is source-confirmed. Its static three-engine control and Chromium-only late-host failure are distinguished, without another public-wrapper issue or speculative engine scope."
+  },
+  {
+    "key": "DateRangePicker:DRP-F03",
+    "disposition": "merged",
+    "issueFinding": "QA-010",
+    "reason": "Both independent owners reproduced the same early-null/late-ref behavior through the exact shared MenuPopup→usePortalContainer call that omits the refresh argument. One shared lifecycle fix should cover both public consumers. Popover calls the same documented usePortalContainer(container) without open and confirms identical stable-null versus changed-identity ancestry/theme behavior. One helper/caller lifecycle task covers it while preserving the owner’s proposal/contract limitation. The independent Search owner confirms the exact shared helper/caller dependency omission with stable/changed callbacks, host ordering and reopen controls in all three engines. This is one common lifecycle task, retaining Popover’s weaker public timing/proposal caveat. Independent sheet owners establish the exact same shared resolver dependency omission in Sheet, with actual stable sibling/later-host ancestry versus early-host controls. Extend the one lifecycle task across these callers rather than duplicate per overlay. MenuSubmenu independently confirms this exact shared MenuPopup caller, with a corrected nonzero committed-host fixture and all3 early/late first/reopen ancestry and theme controls; no separate per-submenu Issue. NavigationDrawer provides an independent corrected earlier-ref/late-committed-host control with actual host-color loss, and its NavigationPanel caller omits the exact same resolver refresh argument. Extend the same architectural lifecycle task without implying every caller shares one wrapper. DatePicker owner independently proves its actual Dialog route with a corrected early-ref/late-committed host comparison. Parent confirms the exact Dialog→usePortalContainer omission, so the shared lifecycle task includes both the public DatePicker consumer and its evidenced Dialog implementation route. Exact new host coverage remains Chromium/modal; no invented raw Dialog finding or direct standalone matrix. DateRangePicker supplies an independently observed actual modal callback route, contrasting committed-late and static hosts. The exact shared resolver omission is source-confirmed. Its static three-engine control and Chromium-only late-host failure are distinguished, without another public-wrapper issue or speculative engine scope."
+  },
+  {
+    "key": "FabMenuItem:FMI-F01",
+    "disposition": "create",
+    "issueFinding": "QA-011",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "SplitButton:SB-I02",
+    "disposition": "merged",
+    "issueFinding": "QA-012",
+    "reason": "The original SplitButton observer delegated this reproducible Menu pointer-to-keyboard symptom pending indicator adequacy/ownership. Independent radio proof now measures the only8% cue against a predeclared normative3:1 criterion, and source confirms the exact shared MenuItemControl/presentation and missing effective ring condition. One Menu focus-indication task covers the evidenced paths, using the new confirmed medium/P2 primary while retaining the original raw low investigation and source/AT limits. No unevidenced FabMenuItem or catalog-wide affected claim is added."
+  },
+  {
+    "key": "MenuRadioItem:MRI-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-012",
+    "reason": "The original SplitButton observer delegated this reproducible Menu pointer-to-keyboard symptom pending indicator adequacy/ownership. Independent radio proof now measures the only8% cue against a predeclared normative3:1 criterion, and source confirms the exact shared MenuItemControl/presentation and missing effective ring condition. One Menu focus-indication task covers the evidenced paths, using the new confirmed medium/P2 primary while retaining the original raw low investigation and source/AT limits. No unevidenced FabMenuItem or catalog-wide affected claim is added."
+  },
+  {
+    "key": "Calendar:CAL-F01",
+    "disposition": "create",
+    "issueFinding": "QA-013",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Calendar:CAL-F02",
+    "disposition": "create",
+    "issueFinding": "QA-014",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Calendar:CAL-F03",
+    "disposition": "create",
+    "issueFinding": "QA-015",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Calendar:CAL-F04",
+    "disposition": "merged",
+    "issueFinding": "QA-016",
+    "reason": "Both independent owners directly reproduce the same media/prop behavior and trace it to the exact shared CalendarTransition completion mechanism. One state-lifecycle fix must retain both controls. Medium/P2 follows Calendar's broader three-engine proof; the RangeCalendar owner rated its own rare-path impact low/P3."
+  },
+  {
+    "key": "RangeCalendar:RC-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-016",
+    "reason": "Both independent owners directly reproduce the same media/prop behavior and trace it to the exact shared CalendarTransition completion mechanism. One state-lifecycle fix must retain both controls. Medium/P2 follows Calendar's broader three-engine proof; the RangeCalendar owner rated its own rare-path impact low/P3."
+  },
+  {
+    "key": "Calendar:CAL-F05",
+    "disposition": "merged",
+    "issueFinding": "QA-017",
+    "reason": "Both original independent owners separately reproduce the same nominal option, exact target reduction, boundary activation failure and shared calendar.styles grid mechanism in all3 engines. One week-number layout policy fixes both consumers without overlapping ambiguous targets."
+  },
+  {
+    "key": "RangeCalendar:RC-F03",
+    "disposition": "merged",
+    "issueFinding": "QA-017",
+    "reason": "Both original independent owners separately reproduce the same nominal option, exact target reduction, boundary activation failure and shared calendar.styles grid mechanism in all3 engines. One week-number layout policy fixes both consumers without overlapping ambiguous targets."
+  },
+  {
+    "key": "CalendarDay:CD-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-018",
+    "reason": "Both independently audited scopes identify the exact shared dayStyles foreground/background timing mechanism and corroborate visible loss of the same enabled date information. One stylesheet fix covers the public day and calendar consumers. Medium/P2 follows CalendarDay's complete three-engine native proof; RangeCalendar rated its integration manifestation low/P3."
+  },
+  {
+    "key": "RangeCalendar:RC-F02",
+    "disposition": "merged",
+    "issueFinding": "QA-018",
+    "reason": "Both independently audited scopes identify the exact shared dayStyles foreground/background timing mechanism and corroborate visible loss of the same enabled date information. One stylesheet fix covers the public day and calendar consumers. Medium/P2 follows CalendarDay's complete three-engine native proof; RangeCalendar rated its integration manifestation low/P3."
+  },
+  {
+    "key": "CalendarDay:CD-F02",
+    "disposition": "create",
+    "issueFinding": "QA-019",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "IconButton:IB-P01",
+    "disposition": "create",
+    "issueFinding": "QA-020",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "IconButton:IB-P02",
+    "disposition": "create",
+    "issueFinding": "QA-021",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "AppBar:AB-F002",
+    "disposition": "create",
+    "issueFinding": "QA-022",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "AppBar:AB-I003",
+    "disposition": "create",
+    "issueFinding": "QA-023",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Dialog:DLG-F01",
+    "disposition": "create",
+    "issueFinding": "QA-024",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Dialog:DLG-F02",
+    "disposition": "merged",
+    "issueFinding": "QA-025",
+    "reason": "Both independent owners directly observe the same nonshrinking chrome plus bounded overflow:hidden parent layout and inaccessible programmatic scroll. One Dialog fallback fixes both triggers; Title explicitly returned its case as DLG-F02 corroboration. BottomSheet independently confirms the identical architectural overflow policy failure, despite distinct implementation styles. One actionable bounded-overlay chrome fallback task enumerates both layout implementations and all retained regression cases; notification natural-height overflow remains separate."
+  },
+  {
+    "key": "DialogTitle:DT-F02",
+    "disposition": "merged",
+    "issueFinding": "QA-025",
+    "reason": "Both independent owners directly observe the same nonshrinking chrome plus bounded overflow:hidden parent layout and inaccessible programmatic scroll. One Dialog fallback fixes both triggers; Title explicitly returned its case as DLG-F02 corroboration. BottomSheet independently confirms the identical architectural overflow policy failure, despite distinct implementation styles. One actionable bounded-overlay chrome fallback task enumerates both layout implementations and all retained regression cases; notification natural-height overflow remains separate."
+  },
+  {
+    "key": "BottomSheet:BS-F04",
+    "disposition": "merged",
+    "issueFinding": "QA-025",
+    "reason": "Both independent owners directly observe the same nonshrinking chrome plus bounded overflow:hidden parent layout and inaccessible programmatic scroll. One Dialog fallback fixes both triggers; Title explicitly returned its case as DLG-F02 corroboration. BottomSheet independently confirms the identical architectural overflow policy failure, despite distinct implementation styles. One actionable bounded-overlay chrome fallback task enumerates both layout implementations and all retained regression cases; notification natural-height overflow remains separate."
+  },
+  {
+    "key": "Dialog:DLG-F03",
+    "disposition": "merged",
+    "issueFinding": "QA-026",
+    "reason": "Both independent reviewers identify the same installed Base UI1.9.0 FocusGuard WebKit role/aria-hidden branch and the same unresolved VoiceOver compatibility question. A single upstream/library investigation should adjudicate the shared mechanism with all evidenced compositions. Independent Popover/directBaseUI controls reproduce the exactsame pinned intentional WebKit FocusGuard branch and unnamed guard rule; noactualVoiceOver conclusion is added. MenuSubmenu owner supplied explicit child-closed/open AX and guard controls and routed them without creating a duplicate own finding. Parent reviewed raw final-ax-control.json: four AX button appearances versus two queried outside DOM guards, not a claim of four distinct queried guard elements. Additional corroboration references preserve its report/inventory/evidence without fabricating another source finding or an AT defect. NavigationDrawer supplies its own unfiltered AX/axe and pinned compatibility-guard attribution, with no claim of actual speech harm. The same primitive/platform/AT question belongs in this existing investigation. ToolbarOverflow owner explicitly routes its matching guard branch and bare-Menu comparison without another raw finding. Add the public integration contexts and retain the Chromium/Firefox hidden-sentinel rule distinction; no new confirmed AT defect or upstream harm is inferred. DateRangePicker independently routes its two unfiltered WebKit guards and pinned BaseUI1.9 VoiceOver rationale; actual AT effect remains UNVERIFIED and no raw duplicate finding is created."
+  },
+  {
+    "key": "Popover:PO-I02",
+    "disposition": "merged",
+    "issueFinding": "QA-026",
+    "reason": "Both independent reviewers identify the same installed Base UI1.9.0 FocusGuard WebKit role/aria-hidden branch and the same unresolved VoiceOver compatibility question. A single upstream/library investigation should adjudicate the shared mechanism with all evidenced compositions. Independent Popover/directBaseUI controls reproduce the exactsame pinned intentional WebKit FocusGuard branch and unnamed guard rule; noactualVoiceOver conclusion is added. MenuSubmenu owner supplied explicit child-closed/open AX and guard controls and routed them without creating a duplicate own finding. Parent reviewed raw final-ax-control.json: four AX button appearances versus two queried outside DOM guards, not a claim of four distinct queried guard elements. Additional corroboration references preserve its report/inventory/evidence without fabricating another source finding or an AT defect. NavigationDrawer supplies its own unfiltered AX/axe and pinned compatibility-guard attribution, with no claim of actual speech harm. The same primitive/platform/AT question belongs in this existing investigation. ToolbarOverflow owner explicitly routes its matching guard branch and bare-Menu comparison without another raw finding. Add the public integration contexts and retain the Chromium/Firefox hidden-sentinel rule distinction; no new confirmed AT defect or upstream harm is inferred. DateRangePicker independently routes its two unfiltered WebKit guards and pinned BaseUI1.9 VoiceOver rationale; actual AT effect remains UNVERIFIED and no raw duplicate finding is created."
+  },
+  {
+    "key": "Tooltip:TT-F02",
+    "disposition": "merged",
+    "issueFinding": "QA-026",
+    "reason": "Both independent reviewers identify the same installed Base UI1.9.0 FocusGuard WebKit role/aria-hidden branch and the same unresolved VoiceOver compatibility question. A single upstream/library investigation should adjudicate the shared mechanism with all evidenced compositions. Independent Popover/directBaseUI controls reproduce the exactsame pinned intentional WebKit FocusGuard branch and unnamed guard rule; noactualVoiceOver conclusion is added. MenuSubmenu owner supplied explicit child-closed/open AX and guard controls and routed them without creating a duplicate own finding. Parent reviewed raw final-ax-control.json: four AX button appearances versus two queried outside DOM guards, not a claim of four distinct queried guard elements. Additional corroboration references preserve its report/inventory/evidence without fabricating another source finding or an AT defect. NavigationDrawer supplies its own unfiltered AX/axe and pinned compatibility-guard attribution, with no claim of actual speech harm. The same primitive/platform/AT question belongs in this existing investigation. ToolbarOverflow owner explicitly routes its matching guard branch and bare-Menu comparison without another raw finding. Add the public integration contexts and retain the Chromium/Firefox hidden-sentinel rule distinction; no new confirmed AT defect or upstream harm is inferred. DateRangePicker independently routes its two unfiltered WebKit guards and pinned BaseUI1.9 VoiceOver rationale; actual AT effect remains UNVERIFIED and no raw duplicate finding is created."
+  },
+  {
+    "key": "NavigationDrawer:NDQ-F03",
+    "disposition": "merged",
+    "issueFinding": "QA-026",
+    "reason": "Both independent reviewers identify the same installed Base UI1.9.0 FocusGuard WebKit role/aria-hidden branch and the same unresolved VoiceOver compatibility question. A single upstream/library investigation should adjudicate the shared mechanism with all evidenced compositions. Independent Popover/directBaseUI controls reproduce the exactsame pinned intentional WebKit FocusGuard branch and unnamed guard rule; noactualVoiceOver conclusion is added. MenuSubmenu owner supplied explicit child-closed/open AX and guard controls and routed them without creating a duplicate own finding. Parent reviewed raw final-ax-control.json: four AX button appearances versus two queried outside DOM guards, not a claim of four distinct queried guard elements. Additional corroboration references preserve its report/inventory/evidence without fabricating another source finding or an AT defect. NavigationDrawer supplies its own unfiltered AX/axe and pinned compatibility-guard attribution, with no claim of actual speech harm. The same primitive/platform/AT question belongs in this existing investigation. ToolbarOverflow owner explicitly routes its matching guard branch and bare-Menu comparison without another raw finding. Add the public integration contexts and retain the Chromium/Firefox hidden-sentinel rule distinction; no new confirmed AT defect or upstream harm is inferred. DateRangePicker independently routes its two unfiltered WebKit guards and pinned BaseUI1.9 VoiceOver rationale; actual AT effect remains UNVERIFIED and no raw duplicate finding is created."
+  },
+  {
+    "key": "Dialog:DLG-F04",
+    "disposition": "create",
+    "issueFinding": "QA-027",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "DialogContent:DC-F01",
+    "disposition": "create",
+    "issueFinding": "QA-028",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "List:LIST-002",
+    "disposition": "create",
+    "issueFinding": "QA-029",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "List:LIST-003",
+    "disposition": "merged",
+    "issueFinding": "QA-030",
+    "reason": "Both owners independently identify the exact same SelectionIndicator [data-indicator=radio]::after selector outranking the generic reduced pseudo override. One stylesheet-policy fix covers both actual consumer paths. Low/P3 reflects a minor decorative contract mismatch with stable geometry; raw ListItem low/P2 is retained in its original report. The independent Radio owner additionally reproduces the identical shared pseudo specificity mechanism in all three engines (7/13/10 intermediate opacity samples); its leaf control is now included without generalizing untested consumers. Independent RadioGroup tests confirm the same shared finite pseudo fade in both motion schemes/all3 engines with zero-interpolation control; this adds group composition corroboration, not an extra leaf implementation defect."
+  },
+  {
+    "key": "ListItem:LI-003",
+    "disposition": "merged",
+    "issueFinding": "QA-030",
+    "reason": "Both owners independently identify the exact same SelectionIndicator [data-indicator=radio]::after selector outranking the generic reduced pseudo override. One stylesheet-policy fix covers both actual consumer paths. Low/P3 reflects a minor decorative contract mismatch with stable geometry; raw ListItem low/P2 is retained in its original report. The independent Radio owner additionally reproduces the identical shared pseudo specificity mechanism in all three engines (7/13/10 intermediate opacity samples); its leaf control is now included without generalizing untested consumers. Independent RadioGroup tests confirm the same shared finite pseudo fade in both motion schemes/all3 engines with zero-interpolation control; this adds group composition corroboration, not an extra leaf implementation defect."
+  },
+  {
+    "key": "Radio:RADIO-005",
+    "disposition": "merged",
+    "issueFinding": "QA-030",
+    "reason": "Both owners independently identify the exact same SelectionIndicator [data-indicator=radio]::after selector outranking the generic reduced pseudo override. One stylesheet-policy fix covers both actual consumer paths. Low/P3 reflects a minor decorative contract mismatch with stable geometry; raw ListItem low/P2 is retained in its original report. The independent Radio owner additionally reproduces the identical shared pseudo specificity mechanism in all three engines (7/13/10 intermediate opacity samples); its leaf control is now included without generalizing untested consumers. Independent RadioGroup tests confirm the same shared finite pseudo fade in both motion schemes/all3 engines with zero-interpolation control; this adds group composition corroboration, not an extra leaf implementation defect."
+  },
+  {
+    "key": "RadioGroup:RG-F005",
+    "disposition": "merged",
+    "issueFinding": "QA-030",
+    "reason": "Both owners independently identify the exact same SelectionIndicator [data-indicator=radio]::after selector outranking the generic reduced pseudo override. One stylesheet-policy fix covers both actual consumer paths. Low/P3 reflects a minor decorative contract mismatch with stable geometry; raw ListItem low/P2 is retained in its original report. The independent Radio owner additionally reproduces the identical shared pseudo specificity mechanism in all three engines (7/13/10 intermediate opacity samples); its leaf control is now included without generalizing untested consumers. Independent RadioGroup tests confirm the same shared finite pseudo fade in both motion schemes/all3 engines with zero-interpolation control; this adds group composition corroboration, not an extra leaf implementation defect."
+  },
+  {
+    "key": "ListItem:LI-002",
+    "disposition": "create",
+    "issueFinding": "QA-031",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Checkbox:CB-FIND-02",
+    "disposition": "merged",
+    "issueFinding": "QA-032",
+    "reason": "Independent Checkbox, Switch, Slider and Radio owners confirm the same visible-interaction/native-input effective-disabled mismatch in all three engines with native, first-legend, explicit-disabled and dynamic controls. One architectural form-interoperation issue covers these actual consumers, with Slider pointer-only versus Checkbox/Switch/Radio keyboard scope explicit. Raw Checkbox medium/P2 and Switch/Slider/Radio high/P1 remain in source reports; consolidated high/P1 reflects actual setting changes and consumer callbacks while unavailable. TextField and Fab native activation positives are excluded. The independent RadioGroup owner corroborates the same Radio integration with first-legend/native controls in all3; its raw medium/P2 rating is preserved, while consolidated high/P1 follows observed setting/callback impact across consumers. Search adds independent actual editing/native-input/FormData disagreement through the same architectural omission of inherited disabledness; its portal bypass is scoped separately from selection proxies, and its raw mediumP2 rating is retained under the existing highP1 aggregate. One native form-interoperation task should cover these demonstrated paths; untested sibling APIs are excluded."
+  },
+  {
+    "key": "Switch:SW-FIND-01",
+    "disposition": "merged",
+    "issueFinding": "QA-032",
+    "reason": "Independent Checkbox, Switch, Slider and Radio owners confirm the same visible-interaction/native-input effective-disabled mismatch in all three engines with native, first-legend, explicit-disabled and dynamic controls. One architectural form-interoperation issue covers these actual consumers, with Slider pointer-only versus Checkbox/Switch/Radio keyboard scope explicit. Raw Checkbox medium/P2 and Switch/Slider/Radio high/P1 remain in source reports; consolidated high/P1 reflects actual setting changes and consumer callbacks while unavailable. TextField and Fab native activation positives are excluded. The independent RadioGroup owner corroborates the same Radio integration with first-legend/native controls in all3; its raw medium/P2 rating is preserved, while consolidated high/P1 follows observed setting/callback impact across consumers. Search adds independent actual editing/native-input/FormData disagreement through the same architectural omission of inherited disabledness; its portal bypass is scoped separately from selection proxies, and its raw mediumP2 rating is retained under the existing highP1 aggregate. One native form-interoperation task should cover these demonstrated paths; untested sibling APIs are excluded."
+  },
+  {
+    "key": "Slider:SLIDER-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-032",
+    "reason": "Independent Checkbox, Switch, Slider and Radio owners confirm the same visible-interaction/native-input effective-disabled mismatch in all three engines with native, first-legend, explicit-disabled and dynamic controls. One architectural form-interoperation issue covers these actual consumers, with Slider pointer-only versus Checkbox/Switch/Radio keyboard scope explicit. Raw Checkbox medium/P2 and Switch/Slider/Radio high/P1 remain in source reports; consolidated high/P1 reflects actual setting changes and consumer callbacks while unavailable. TextField and Fab native activation positives are excluded. The independent RadioGroup owner corroborates the same Radio integration with first-legend/native controls in all3; its raw medium/P2 rating is preserved, while consolidated high/P1 follows observed setting/callback impact across consumers. Search adds independent actual editing/native-input/FormData disagreement through the same architectural omission of inherited disabledness; its portal bypass is scoped separately from selection proxies, and its raw mediumP2 rating is retained under the existing highP1 aggregate. One native form-interoperation task should cover these demonstrated paths; untested sibling APIs are excluded."
+  },
+  {
+    "key": "Radio:RADIO-001",
+    "disposition": "merged",
+    "issueFinding": "QA-032",
+    "reason": "Independent Checkbox, Switch, Slider and Radio owners confirm the same visible-interaction/native-input effective-disabled mismatch in all three engines with native, first-legend, explicit-disabled and dynamic controls. One architectural form-interoperation issue covers these actual consumers, with Slider pointer-only versus Checkbox/Switch/Radio keyboard scope explicit. Raw Checkbox medium/P2 and Switch/Slider/Radio high/P1 remain in source reports; consolidated high/P1 reflects actual setting changes and consumer callbacks while unavailable. TextField and Fab native activation positives are excluded. The independent RadioGroup owner corroborates the same Radio integration with first-legend/native controls in all3; its raw medium/P2 rating is preserved, while consolidated high/P1 follows observed setting/callback impact across consumers. Search adds independent actual editing/native-input/FormData disagreement through the same architectural omission of inherited disabledness; its portal bypass is scoped separately from selection proxies, and its raw mediumP2 rating is retained under the existing highP1 aggregate. One native form-interoperation task should cover these demonstrated paths; untested sibling APIs are excluded."
+  },
+  {
+    "key": "RadioGroup:RG-F003",
+    "disposition": "merged",
+    "issueFinding": "QA-032",
+    "reason": "Independent Checkbox, Switch, Slider and Radio owners confirm the same visible-interaction/native-input effective-disabled mismatch in all three engines with native, first-legend, explicit-disabled and dynamic controls. One architectural form-interoperation issue covers these actual consumers, with Slider pointer-only versus Checkbox/Switch/Radio keyboard scope explicit. Raw Checkbox medium/P2 and Switch/Slider/Radio high/P1 remain in source reports; consolidated high/P1 reflects actual setting changes and consumer callbacks while unavailable. TextField and Fab native activation positives are excluded. The independent RadioGroup owner corroborates the same Radio integration with first-legend/native controls in all3; its raw medium/P2 rating is preserved, while consolidated high/P1 follows observed setting/callback impact across consumers. Search adds independent actual editing/native-input/FormData disagreement through the same architectural omission of inherited disabledness; its portal bypass is scoped separately from selection proxies, and its raw mediumP2 rating is retained under the existing highP1 aggregate. One native form-interoperation task should cover these demonstrated paths; untested sibling APIs are excluded."
+  },
+  {
+    "key": "Search:search-fieldset-disabled-bypass",
+    "disposition": "merged",
+    "issueFinding": "QA-032",
+    "reason": "Independent Checkbox, Switch, Slider and Radio owners confirm the same visible-interaction/native-input effective-disabled mismatch in all three engines with native, first-legend, explicit-disabled and dynamic controls. One architectural form-interoperation issue covers these actual consumers, with Slider pointer-only versus Checkbox/Switch/Radio keyboard scope explicit. Raw Checkbox medium/P2 and Switch/Slider/Radio high/P1 remain in source reports; consolidated high/P1 reflects actual setting changes and consumer callbacks while unavailable. TextField and Fab native activation positives are excluded. The independent RadioGroup owner corroborates the same Radio integration with first-legend/native controls in all3; its raw medium/P2 rating is preserved, while consolidated high/P1 follows observed setting/callback impact across consumers. Search adds independent actual editing/native-input/FormData disagreement through the same architectural omission of inherited disabledness; its portal bypass is scoped separately from selection proxies, and its raw mediumP2 rating is retained under the existing highP1 aggregate. One native form-interoperation task should cover these demonstrated paths; untested sibling APIs are excluded."
+  },
+  {
+    "key": "Checkbox:CB-FIND-04",
+    "disposition": "create",
+    "issueFinding": "QA-033",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Checkbox:CB-FIND-05",
+    "disposition": "merged",
+    "issueFinding": "QA-034",
+    "reason": "Independent Radio, RadioGroup and Checkbox owners reproduce the same uncontrolled UI/ARIA versus native/submitted reset divergence with actual defaults, user input, settled observations and native controls in all3 engines. One form-adapter architecture issue preserves per-family scenarios without claiming one identical internal function. Raw Checkbox medium/P2 remains; consolidated high/P1 retains Radio/RadioGroup submitted-choice impact. Explicitly documented unsupported reset capability in Switch/Slider is handled in a separate feature proposal, preserving its different contract. Autocomplete independently adds the same accepted uncontrolled native-default restoration contract in all3engines, but both UI/native submitted values retain edits rather than diverging. Its raw medium/P2 and exact output difference are preserved; no one identical controller or upstream bug is inferred."
+  },
+  {
+    "key": "Radio:RADIO-003",
+    "disposition": "merged",
+    "issueFinding": "QA-034",
+    "reason": "Independent Radio, RadioGroup and Checkbox owners reproduce the same uncontrolled UI/ARIA versus native/submitted reset divergence with actual defaults, user input, settled observations and native controls in all3 engines. One form-adapter architecture issue preserves per-family scenarios without claiming one identical internal function. Raw Checkbox medium/P2 remains; consolidated high/P1 retains Radio/RadioGroup submitted-choice impact. Explicitly documented unsupported reset capability in Switch/Slider is handled in a separate feature proposal, preserving its different contract. Autocomplete independently adds the same accepted uncontrolled native-default restoration contract in all3engines, but both UI/native submitted values retain edits rather than diverging. Its raw medium/P2 and exact output difference are preserved; no one identical controller or upstream bug is inferred."
+  },
+  {
+    "key": "RadioGroup:RG-F001",
+    "disposition": "merged",
+    "issueFinding": "QA-034",
+    "reason": "Independent Radio, RadioGroup and Checkbox owners reproduce the same uncontrolled UI/ARIA versus native/submitted reset divergence with actual defaults, user input, settled observations and native controls in all3 engines. One form-adapter architecture issue preserves per-family scenarios without claiming one identical internal function. Raw Checkbox medium/P2 remains; consolidated high/P1 retains Radio/RadioGroup submitted-choice impact. Explicitly documented unsupported reset capability in Switch/Slider is handled in a separate feature proposal, preserving its different contract. Autocomplete independently adds the same accepted uncontrolled native-default restoration contract in all3engines, but both UI/native submitted values retain edits rather than diverging. Its raw medium/P2 and exact output difference are preserved; no one identical controller or upstream bug is inferred."
+  },
+  {
+    "key": "Autocomplete:ACQ-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-034",
+    "reason": "Independent Radio, RadioGroup and Checkbox owners reproduce the same uncontrolled UI/ARIA versus native/submitted reset divergence with actual defaults, user input, settled observations and native controls in all3 engines. One form-adapter architecture issue preserves per-family scenarios without claiming one identical internal function. Raw Checkbox medium/P2 remains; consolidated high/P1 retains Radio/RadioGroup submitted-choice impact. Explicitly documented unsupported reset capability in Switch/Slider is handled in a separate feature proposal, preserving its different contract. Autocomplete independently adds the same accepted uncontrolled native-default restoration contract in all3engines, but both UI/native submitted values retain edits rather than diverging. Its raw medium/P2 and exact output difference are preserved; no one identical controller or upstream bug is inferred."
+  },
+  {
+    "key": "Switch:SW-FIND-03",
+    "disposition": "create",
+    "issueFinding": "QA-035",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Switch:SW-FIND-04",
+    "disposition": "merged",
+    "issueFinding": "QA-036",
+    "reason": "Both original owners verify the same intentionally unsupported automatic native-reset capability and the documented remount workaround. One feature-policy task covers this related addition while preserving different current outcomes and excluding it from the Checkbox/Radio bug. Raw Switch confirmed medium/P2 capability absence and Slider low/P3 proposal remain in reports; consolidated proposal/mediumP2 reflects a requested capability, not a reclassified regression."
+  },
+  {
+    "key": "Slider:SLIDER-P03",
+    "disposition": "merged",
+    "issueFinding": "QA-036",
+    "reason": "Both original owners verify the same intentionally unsupported automatic native-reset capability and the documented remount workaround. One feature-policy task covers this related addition while preserving different current outcomes and excluding it from the Checkbox/Radio bug. Raw Switch confirmed medium/P2 capability absence and Slider low/P3 proposal remain in reports; consolidated proposal/mediumP2 reflects a requested capability, not a reclassified regression."
+  },
+  {
+    "key": "Slider:SLIDER-P01",
+    "disposition": "create",
+    "issueFinding": "QA-037",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Slider:SLIDER-P02",
+    "disposition": "create",
+    "issueFinding": "QA-038",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Radio:RADIO-004",
+    "disposition": "merged",
+    "issueFinding": "QA-039",
+    "reason": "Both independent owners reproduce the identical checked-b/readOnly-focus/Tab-out/ShiftTab-in sequence in all3 engines. Group owner adds eligible text sentinels to exclude macOS native-button Tab policy; no selection change or fade explains the target. One radio-group roving-entry repair, separate from List pointer-first initialization."
+  },
+  {
+    "key": "RadioGroup:RG-F002",
+    "disposition": "merged",
+    "issueFinding": "QA-039",
+    "reason": "Both independent owners reproduce the identical checked-b/readOnly-focus/Tab-out/ShiftTab-in sequence in all3 engines. Group owner adds eligible text sentinels to exclude macOS native-button Tab policy; no selection change or fade explains the target. One radio-group roving-entry repair, separate from List pointer-first initialization."
+  },
+  {
+    "key": "Avatar:AV-F02",
+    "disposition": "create",
+    "issueFinding": "QA-040",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "TextField:TF-F01",
+    "disposition": "create",
+    "issueFinding": "QA-041",
+    "reason": "DateField independently verifies the same supported arbitrary leading-content versus fixed TextField icon-offset mechanism, after a dated DF13 amendment and settled resting/focused discrimination. Its accepted public InputProps composition and raw/image evidence extend the original TextField task without inventing a separate raw finding; exact DateField additional control is Chromium-only."
+  },
+  {
+    "key": "TextField:TF-F02",
+    "disposition": "create",
+    "issueFinding": "QA-042",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "TextField:TF-F03",
+    "disposition": "create",
+    "issueFinding": "QA-043",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "TextField:TF-F04",
+    "disposition": "create",
+    "issueFinding": "QA-044",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "TextField:TF-F06",
+    "disposition": "create",
+    "issueFinding": "QA-045",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "TextField:TF-F07",
+    "disposition": "create",
+    "issueFinding": "QA-046",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "TextField:TF-F08",
+    "disposition": "merged",
+    "issueFinding": "QA-047",
+    "reason": "Independent TextField and Autocomplete owners reproduce the same extracted TextField focus selector outranking its error state. TextField has both-variant all3engine proof; Autocomplete exactnew color/DOM/vision proof is Chromium-only and emitted shared import establishes the same consumer mechanism. OneTextField selector fix with both public regressions, preserving scopes. DateField public forwarding reproduces the same extracted TextField selector precedence with a real invalid date and settled focus/blur comparison. Add the composition and exact Chromium scope; no separate date-field palette cause or raw finding is fabricated. DateRangeField own DRF002 independently confirms the same TextField selector precedence through reversed-range validation and a fresh pinned-token/resolved-reference control. Its targeted Chromium/light/outlined coverage and raw low/P2 assessment are explicitly retained under the primary medium/P2 shared task."
+  },
+  {
+    "key": "Autocomplete:ACQ-F04",
+    "disposition": "merged",
+    "issueFinding": "QA-047",
+    "reason": "Independent TextField and Autocomplete owners reproduce the same extracted TextField focus selector outranking its error state. TextField has both-variant all3engine proof; Autocomplete exactnew color/DOM/vision proof is Chromium-only and emitted shared import establishes the same consumer mechanism. OneTextField selector fix with both public regressions, preserving scopes. DateField public forwarding reproduces the same extracted TextField selector precedence with a real invalid date and settled focus/blur comparison. Add the composition and exact Chromium scope; no separate date-field palette cause or raw finding is fabricated. DateRangeField own DRF002 independently confirms the same TextField selector precedence through reversed-range validation and a fresh pinned-token/resolved-reference control. Its targeted Chromium/light/outlined coverage and raw low/P2 assessment are explicitly retained under the primary medium/P2 shared task."
+  },
+  {
+    "key": "DateRangeField:DRF-002",
+    "disposition": "merged",
+    "issueFinding": "QA-047",
+    "reason": "Independent TextField and Autocomplete owners reproduce the same extracted TextField focus selector outranking its error state. TextField has both-variant all3engine proof; Autocomplete exactnew color/DOM/vision proof is Chromium-only and emitted shared import establishes the same consumer mechanism. OneTextField selector fix with both public regressions, preserving scopes. DateField public forwarding reproduces the same extracted TextField selector precedence with a real invalid date and settled focus/blur comparison. Add the composition and exact Chromium scope; no separate date-field palette cause or raw finding is fabricated. DateRangeField own DRF002 independently confirms the same TextField selector precedence through reversed-range validation and a fresh pinned-token/resolved-reference control. Its targeted Chromium/light/outlined coverage and raw low/P2 assessment are explicitly retained under the primary medium/P2 shared task."
+  },
+  {
+    "key": "Autocomplete:ACQ-F03",
+    "disposition": "create",
+    "issueFinding": "QA-048",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Autocomplete:ACQ-P01",
+    "disposition": "create",
+    "issueFinding": "QA-049",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Popover:PO-I01",
+    "disposition": "create",
+    "issueFinding": "QA-050",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Popover:PO-I03",
+    "disposition": "create",
+    "issueFinding": "QA-051",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "PopoverClose:PC-001",
+    "disposition": "create",
+    "issueFinding": "QA-052",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Surface:SF-F02",
+    "disposition": "create",
+    "issueFinding": "QA-053",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Surface:SF-F03",
+    "disposition": "create",
+    "issueFinding": "QA-054",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Surface:SF-F04",
+    "disposition": "create",
+    "issueFinding": "QA-055",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Card:CARD-002",
+    "disposition": "create",
+    "issueFinding": "QA-056",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Shape:SH-F02",
+    "disposition": "create",
+    "issueFinding": "QA-057",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Search:search-webkit-exit-key-loss",
+    "disposition": "create",
+    "issueFinding": "QA-058",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Search:search-webkit-width-trajectory",
+    "disposition": "create",
+    "issueFinding": "QA-059",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Search:search-rapid-tab-focus-investigation",
+    "disposition": "create",
+    "issueFinding": "QA-060",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Search:search-short-window-height-policy",
+    "disposition": "create",
+    "issueFinding": "QA-061",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Search:search-divided-style-backlog",
+    "disposition": "create",
+    "issueFinding": "QA-062",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "SearchBar:SB-002",
+    "disposition": "create",
+    "issueFinding": "QA-063",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Skeleton:SK-F01",
+    "disposition": "create",
+    "issueFinding": "QA-064",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Divider:DIV-F01",
+    "disposition": "create",
+    "issueFinding": "QA-065",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Divider:DIV-F02",
+    "disposition": "create",
+    "issueFinding": "QA-066",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Tooltip:TT-F01",
+    "disposition": "create",
+    "issueFinding": "QA-067",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Tooltip:TT-F03",
+    "disposition": "create",
+    "issueFinding": "QA-068",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Tooltip:TT-F04",
+    "disposition": "create",
+    "issueFinding": "QA-069",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Collapsible:C-F01",
+    "disposition": "create",
+    "issueFinding": "QA-070",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Collapsible:C-F02",
+    "disposition": "create",
+    "issueFinding": "QA-071",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "ButtonGroup:BG-QA-003",
+    "disposition": "create",
+    "issueFinding": "QA-072",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "ButtonGroup:BG-QA-004",
+    "disposition": "merged",
+    "issueFinding": "QA-073",
+    "reason": "Both raw findings identify missing group-size resolution in fixed small-default group presentation within the same owner/styles: standard gaps and connected inner radii remain small while public sizes change the children. One size-aware group-geometry policy/table should cover both mode-specific metrics. This consolidation retains separate raw public-contract versus current-spec outcomes and positive controls; it does not absorb independent state-specific corner bugs."
+  },
+  {
+    "key": "ButtonGroup:BG-QA-005",
+    "disposition": "merged",
+    "issueFinding": "QA-073",
+    "reason": "Both raw findings identify missing group-size resolution in fixed small-default group presentation within the same owner/styles: standard gaps and connected inner radii remain small while public sizes change the children. One size-aware group-geometry policy/table should cover both mode-specific metrics. This consolidation retains separate raw public-contract versus current-spec outcomes and positive controls; it does not absorb independent state-specific corner bugs."
+  },
+  {
+    "key": "ButtonGroup:BG-QA-006",
+    "disposition": "create",
+    "issueFinding": "QA-074",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "ButtonGroup:BG-QA-007",
+    "disposition": "create",
+    "issueFinding": "QA-075",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "ButtonGroup:BG-QA-008",
+    "disposition": "create",
+    "issueFinding": "QA-076",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "ButtonGroup:BG-QA-009",
+    "disposition": "create",
+    "issueFinding": "QA-077",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "ButtonGroupButton:BGB-F002",
+    "disposition": "create",
+    "issueFinding": "QA-078",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "SegmentedButton:SB-I01",
+    "disposition": "create",
+    "issueFinding": "QA-079",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "SegmentedButton:SB-P01",
+    "disposition": "create",
+    "issueFinding": "QA-080",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "BottomSheet:BS-F01",
+    "disposition": "create",
+    "issueFinding": "QA-081",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "BottomSheet:BS-F02",
+    "disposition": "merged",
+    "issueFinding": "QA-082",
+    "reason": "Two independent owners measure the same shared Sheet overflow-hidden positioning viewport being scrolled by default focus while transformed; no-focus controls eliminate scroll and restore real entry poses. One common positioning/focus integration task covers both axes, preserving per-owner severity and differing engine compensation. This is independent of the smaller spring-only inward coverage defect."
+  },
+  {
+    "key": "SideSheet:SS-F1",
+    "disposition": "merged",
+    "issueFinding": "QA-082",
+    "reason": "Two independent owners measure the same shared Sheet overflow-hidden positioning viewport being scrolled by default focus while transformed; no-focus controls eliminate scroll and restore real entry poses. One common positioning/focus integration task covers both axes, preserving per-owner severity and differing engine compensation. This is independent of the smaller spring-only inward coverage defect."
+  },
+  {
+    "key": "BottomSheet:BS-F03",
+    "disposition": "merged",
+    "issueFinding": "QA-083",
+    "reason": "Both owners isolate the same shared Sheet fixed-panel spring translation and missing painted edge compensation, on separate axes with zero ancestor scroll. One edge-coverage architecture task covers both; raw severities remain distinct and the side medium/P2 impact sets the aggregate. Focus-scroll has a separate mechanism and Issue."
+  },
+  {
+    "key": "SideSheet:SS-F2",
+    "disposition": "merged",
+    "issueFinding": "QA-083",
+    "reason": "Both owners isolate the same shared Sheet fixed-panel spring translation and missing painted edge compensation, on separate axes with zero ancestor scroll. One edge-coverage architecture task covers both; raw severities remain distinct and the side medium/P2 impact sets the aggregate. Focus-scroll has a separate mechanism and Issue."
+  },
+  {
+    "key": "BottomSheet:BS-F06",
+    "disposition": "create",
+    "issueFinding": "QA-084",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "BottomSheet:BS-F07",
+    "disposition": "create",
+    "issueFinding": "QA-085",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "BottomSheet:BS-P01",
+    "disposition": "create",
+    "issueFinding": "QA-086",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "BottomSheet:BS-P02",
+    "disposition": "create",
+    "issueFinding": "QA-087",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "SideSheet:SS-F4",
+    "disposition": "merged",
+    "issueFinding": "QA-088",
+    "reason": "Two independent component owners identify the exact shared mount-only useInheritedDirection hook and independently reproduce stale inherited state with static/explicit controls in all3 engines. Tabs keyboard impact sets medium/P2; SideSheet original low/P3 remains explicit. TabList supplied an additional independent root-composition direction control, referenced without fabricating another raw finding. One shared hook fix covers the evidenced paths; no speculative catalog-wide affected list. ChipSet independently establishes the exact shared useInheritedDirection→DirectionProvider lifecycle defect after a dated pre-check amendment and both-direction all-engine native/static/explicit controls. This extends the one evidenced shared-hook task; it does not make source-only claims about other callers."
+  },
+  {
+    "key": "Tabs:TABS-001",
+    "disposition": "merged",
+    "issueFinding": "QA-088",
+    "reason": "Two independent component owners identify the exact shared mount-only useInheritedDirection hook and independently reproduce stale inherited state with static/explicit controls in all3 engines. Tabs keyboard impact sets medium/P2; SideSheet original low/P3 remains explicit. TabList supplied an additional independent root-composition direction control, referenced without fabricating another raw finding. One shared hook fix covers the evidenced paths; no speculative catalog-wide affected list. ChipSet independently establishes the exact shared useInheritedDirection→DirectionProvider lifecycle defect after a dated pre-check amendment and both-direction all-engine native/static/explicit controls. This extends the one evidenced shared-hook task; it does not make source-only claims about other callers."
+  },
+  {
+    "key": "ChipSet:CS-F02",
+    "disposition": "merged",
+    "issueFinding": "QA-088",
+    "reason": "Two independent component owners identify the exact shared mount-only useInheritedDirection hook and independently reproduce stale inherited state with static/explicit controls in all3 engines. Tabs keyboard impact sets medium/P2; SideSheet original low/P3 remains explicit. TabList supplied an additional independent root-composition direction control, referenced without fabricating another raw finding. One shared hook fix covers the evidenced paths; no speculative catalog-wide affected list. ChipSet independently establishes the exact shared useInheritedDirection→DirectionProvider lifecycle defect after a dated pre-check amendment and both-direction all-engine native/static/explicit controls. This extends the one evidenced shared-hook task; it does not make source-only claims about other callers."
+  },
+  {
+    "key": "Snackbar:SNACKBAR-001",
+    "disposition": "create",
+    "issueFinding": "QA-089",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Snackbar:SNACKBAR-002",
+    "disposition": "create",
+    "issueFinding": "QA-090",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Snackbar:SNACKBAR-003",
+    "disposition": "create",
+    "issueFinding": "QA-091",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Snackbar:SNACKBAR-005",
+    "disposition": "create",
+    "issueFinding": "QA-092",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Snackbar:SNACKBAR-006",
+    "disposition": "create",
+    "issueFinding": "QA-093",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "LoadingIndicator:LI-F02",
+    "disposition": "merged",
+    "issueFinding": "QA-094",
+    "reason": "Two independent owners reproduce the same accepted CSS-width size being applied to both independently resolving axes. Source confirms the exact repeated inlineSize/blockSize pattern in separate modules. One square-sizing policy task enumerates both implementations and preserves their distinct visible consequences, original category ratings and positive controls; no unevidenced component is listed."
+  },
+  {
+    "key": "ProgressIndicator:PI-F03",
+    "disposition": "merged",
+    "issueFinding": "QA-094",
+    "reason": "Two independent owners reproduce the same accepted CSS-width size being applied to both independently resolving axes. Source confirms the exact repeated inlineSize/blockSize pattern in separate modules. One square-sizing policy task enumerates both implementations and preserves their distinct visible consequences, original category ratings and positive controls; no unevidenced component is listed."
+  },
+  {
+    "key": "LoadingIndicator:LI-F03",
+    "disposition": "create",
+    "issueFinding": "QA-095",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "ProgressIndicator:PI-F02",
+    "disposition": "create",
+    "issueFinding": "QA-096",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "ProgressIndicator:PI-F04",
+    "disposition": "create",
+    "issueFinding": "QA-097",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Menu:MNU-F02",
+    "disposition": "create",
+    "issueFinding": "QA-098",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Menu:MNU-F03",
+    "disposition": "create",
+    "issueFinding": "QA-099",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Menu:MNU-I01",
+    "disposition": "create",
+    "issueFinding": "QA-100",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Menu:MNU-P01",
+    "disposition": "create",
+    "issueFinding": "QA-101",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Menu:MNU-P02",
+    "disposition": "create",
+    "issueFinding": "QA-102",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Menu:MNU-P03",
+    "disposition": "create",
+    "issueFinding": "QA-103",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Menu:MNU-I02",
+    "disposition": "create",
+    "issueFinding": "QA-104",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "MenuItem:MENUITEM-01",
+    "disposition": "merged",
+    "issueFinding": "QA-105",
+    "reason": "Two independent owners reproduce the same exact shared MenuItemContent→ListItemContent flex allocation with actual default-width and ordinary/short-shortcut countercontrols. One shared presentation fix covers the demonstrated command and checkbox cases while preserving their distinct behavior. Do not infer untested ListItem or other menu variants as affected; group-caption reflow and label/name interpretation have different mechanisms. The third owner confirms the exact same shared renderer after recording post-discovery lead exposure, a pre-check amendment and four positive/negative Chromium controls. It adds radio context, not a separate issue or an inferred all-engine claim."
+  },
+  {
+    "key": "MenuCheckboxItem:MCI-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-105",
+    "reason": "Two independent owners reproduce the same exact shared MenuItemContent→ListItemContent flex allocation with actual default-width and ordinary/short-shortcut countercontrols. One shared presentation fix covers the demonstrated command and checkbox cases while preserving their distinct behavior. Do not infer untested ListItem or other menu variants as affected; group-caption reflow and label/name interpretation have different mechanisms. The third owner confirms the exact same shared renderer after recording post-discovery lead exposure, a pre-check amendment and four positive/negative Chromium controls. It adds radio context, not a separate issue or an inferred all-engine claim."
+  },
+  {
+    "key": "MenuRadioItem:MRI-F03",
+    "disposition": "merged",
+    "issueFinding": "QA-105",
+    "reason": "Two independent owners reproduce the same exact shared MenuItemContent→ListItemContent flex allocation with actual default-width and ordinary/short-shortcut countercontrols. One shared presentation fix covers the demonstrated command and checkbox cases while preserving their distinct behavior. Do not infer untested ListItem or other menu variants as affected; group-caption reflow and label/name interpretation have different mechanisms. The third owner confirms the exact same shared renderer after recording post-discovery lead exposure, a pre-check amendment and four positive/negative Chromium controls. It adds radio context, not a separate issue or an inferred all-engine claim."
+  },
+  {
+    "key": "MenuItem:MENUITEM-02",
+    "disposition": "create",
+    "issueFinding": "QA-106",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "MenuCheckboxItem:MCI-P01",
+    "disposition": "create",
+    "issueFinding": "QA-107",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "MenuRadioItem:MRI-F02",
+    "disposition": "create",
+    "issueFinding": "QA-108",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "MenuRadioGroup:MRG-I02",
+    "disposition": "create",
+    "issueFinding": "QA-109",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "MenuGroup:MG-F02",
+    "disposition": "create",
+    "issueFinding": "QA-110",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "MenuSubmenu:QA-MS-01",
+    "disposition": "create",
+    "issueFinding": "QA-111",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "MenuSubmenu:QA-MS-02",
+    "disposition": "create",
+    "issueFinding": "QA-112",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "MenuSubmenu:QA-MS-04",
+    "disposition": "create",
+    "issueFinding": "QA-113",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Tabs:TABS-002",
+    "disposition": "create",
+    "issueFinding": "QA-114",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Tabs:TABS-003",
+    "disposition": "create",
+    "issueFinding": "QA-115",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Tab:TAB-F02",
+    "disposition": "create",
+    "issueFinding": "QA-116",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "TabPanel:TP-F01",
+    "disposition": "create",
+    "issueFinding": "QA-117",
+    "reason": "Dedicated TabPanel owner independently confirms the single upstream1.9.0 Panel ID-registration/native-prop override defect, with genuine omitted/custom/undefined and direct primitive controls in all3 engines. Earlier Tab and TabList owners supplied separately recorded association controls and explicitly routed ownership instead of duplicate findings. Their reports/inventories/raw evidence are additional corroboration only. No shared cause is inferred with Collapsible’s separate adapter-generated trigger/render ID mismatch."
+  },
+  {
+    "key": "NavigationBar:NB-F1",
+    "disposition": "create",
+    "issueFinding": "QA-118",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "NavigationRail:RAIL-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-119",
+    "reason": "Both independent preUI inventories identify the full-row target versus content-sized indicator distinction and documented adaptation. Separate real input controls reproduce the same Rail fit-content target policy, including points independently proven outside the short pill yet inside row bounds, with LTR/RTL and touch evidence. One parent target/indicator separation task covers both public components."
+  },
+  {
+    "key": "NavigationItem:NAVITEM-F02",
+    "disposition": "merged",
+    "issueFinding": "QA-119",
+    "reason": "Both independent preUI inventories identify the full-row target versus content-sized indicator distinction and documented adaptation. Separate real input controls reproduce the same Rail fit-content target policy, including points independently proven outside the short pill yet inside row bounds, with LTR/RTL and touch evidence. One parent target/indicator separation task covers both public components."
+  },
+  {
+    "key": "NavigationDrawer:NDQ-F02",
+    "disposition": "create",
+    "issueFinding": "QA-120",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Chip:CH-QA-002",
+    "disposition": "create",
+    "issueFinding": "QA-121",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Chip:CH-QA-003",
+    "disposition": "create",
+    "issueFinding": "QA-122",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Toolbar:TB-F01",
+    "disposition": "create",
+    "issueFinding": "QA-123",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "Toolbar:TB-F02",
+    "disposition": "create",
+    "issueFinding": "QA-124",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "ToolbarOverflow:TO-F02",
+    "disposition": "create",
+    "issueFinding": "QA-125",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "DateField:DateField-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-126",
+    "reason": "Independent single-date and single/multi range consumers reproduce ignored native reset cancellation with same-form native controls and final trusted/defaultPrevented references. Both paths traverse the exact DateEntry listener that does not inspect the event. One shared native reset lifecycle task covers them; preserve normal reset, controlled ownership and per-engine executed cancellation scope. Do not merge the distinct Search late-microtask or ordinary native reset/model divergence tasks. DatePicker adds its independently exercised public picker-state/DateEntry form path with same-form native comparator and exact phase/engine scope. The exact event-ignorant shared reset listener is source-correlated; no additional per-picker reset Issue. The fourth independent owner adds DateRangePicker’s own public form adapter, valid-edit Chromium/WebKit proof and explicitly qualified Firefox raw-edit proof. Same shared DateEntry native listener ignores cancellation; one lifecycle fix/task, preserving exact engine and controlled/default scopes."
+  },
+  {
+    "key": "DateRangeField:DRF-001",
+    "disposition": "merged",
+    "issueFinding": "QA-126",
+    "reason": "Independent single-date and single/multi range consumers reproduce ignored native reset cancellation with same-form native controls and final trusted/defaultPrevented references. Both paths traverse the exact DateEntry listener that does not inspect the event. One shared native reset lifecycle task covers them; preserve normal reset, controlled ownership and per-engine executed cancellation scope. Do not merge the distinct Search late-microtask or ordinary native reset/model divergence tasks. DatePicker adds its independently exercised public picker-state/DateEntry form path with same-form native comparator and exact phase/engine scope. The exact event-ignorant shared reset listener is source-correlated; no additional per-picker reset Issue. The fourth independent owner adds DateRangePicker’s own public form adapter, valid-edit Chromium/WebKit proof and explicitly qualified Firefox raw-edit proof. Same shared DateEntry native listener ignores cancellation; one lifecycle fix/task, preserving exact engine and controlled/default scopes."
+  },
+  {
+    "key": "DatePicker:DPK-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-126",
+    "reason": "Independent single-date and single/multi range consumers reproduce ignored native reset cancellation with same-form native controls and final trusted/defaultPrevented references. Both paths traverse the exact DateEntry listener that does not inspect the event. One shared native reset lifecycle task covers them; preserve normal reset, controlled ownership and per-engine executed cancellation scope. Do not merge the distinct Search late-microtask or ordinary native reset/model divergence tasks. DatePicker adds its independently exercised public picker-state/DateEntry form path with same-form native comparator and exact phase/engine scope. The exact event-ignorant shared reset listener is source-correlated; no additional per-picker reset Issue. The fourth independent owner adds DateRangePicker’s own public form adapter, valid-edit Chromium/WebKit proof and explicitly qualified Firefox raw-edit proof. Same shared DateEntry native listener ignores cancellation; one lifecycle fix/task, preserving exact engine and controlled/default scopes."
+  },
+  {
+    "key": "DateRangePicker:DRP-F01",
+    "disposition": "merged",
+    "issueFinding": "QA-126",
+    "reason": "Independent single-date and single/multi range consumers reproduce ignored native reset cancellation with same-form native controls and final trusted/defaultPrevented references. Both paths traverse the exact DateEntry listener that does not inspect the event. One shared native reset lifecycle task covers them; preserve normal reset, controlled ownership and per-engine executed cancellation scope. Do not merge the distinct Search late-microtask or ordinary native reset/model divergence tasks. DatePicker adds its independently exercised public picker-state/DateEntry form path with same-form native comparator and exact phase/engine scope. The exact event-ignorant shared reset listener is source-correlated; no additional per-picker reset Issue. The fourth independent owner adds DateRangePicker’s own public form adapter, valid-edit Chromium/WebKit proof and explicitly qualified Firefox raw-edit proof. Same shared DateEntry native listener ignores cancellation; one lifecycle fix/task, preserving exact engine and controlled/default scopes."
+  },
+  {
+    "key": "DateField:DateField-P01",
+    "disposition": "merged",
+    "issueFinding": "QA-127",
+    "reason": "Both independent field owners identify the same documented mandatory DateEntry section-mask policy versus the accessible official post-entry formatting recommendation. One optional input-mode/tolerant-delimiter design task covers single-date and range fields while retaining their different endpoint and form contracts. This is a proposal, not a declaration that the existing documented workflow regressed. DateRangePicker’s independently exercised entry/API path extends that same optional DateEntry mode design. Retain its raw missing-feature category and the primary improvement classification transparently; do not treat taxonomy as another actionable problem."
+  },
+  {
+    "key": "DateRangeField:DRF-003",
+    "disposition": "merged",
+    "issueFinding": "QA-127",
+    "reason": "Both independent field owners identify the same documented mandatory DateEntry section-mask policy versus the accessible official post-entry formatting recommendation. One optional input-mode/tolerant-delimiter design task covers single-date and range fields while retaining their different endpoint and form contracts. This is a proposal, not a declaration that the existing documented workflow regressed. DateRangePicker’s independently exercised entry/API path extends that same optional DateEntry mode design. Retain its raw missing-feature category and the primary improvement classification transparently; do not treat taxonomy as another actionable problem."
+  },
+  {
+    "key": "DateRangePicker:DRP-P01",
+    "disposition": "merged",
+    "issueFinding": "QA-127",
+    "reason": "Both independent field owners identify the same documented mandatory DateEntry section-mask policy versus the accessible official post-entry formatting recommendation. One optional input-mode/tolerant-delimiter design task covers single-date and range fields while retaining their different endpoint and form contracts. This is a proposal, not a declaration that the existing documented workflow regressed. DateRangePicker’s independently exercised entry/API path extends that same optional DateEntry mode design. Retain its raw missing-feature category and the primary improvement classification transparently; do not treat taxonomy as another actionable problem."
+  },
+  {
+    "key": "DateRangeField:DRF-004",
+    "disposition": "create",
+    "issueFinding": "QA-128",
+    "reason": "Independent actionable finding."
+  },
+  {
+    "key": "DatePicker:DPK-F02",
+    "disposition": "merged",
+    "issueFinding": "QA-129",
+    "reason": "Independent single/range picker owners measure unrequested settled day-target compression using actual viewport, same-owner hit domains and real input, with roomy/width/short-input fallback controls. Source confirms the exact shared DatePickerPanel→usePickerMedia height-only modal fit decision. One available-size/presentation policy task covers both while preserving their different geometry, target/circle observations and exact engine scopes. Optional standalone week-number allocation has a distinct independent trigger/fix and stays separate."
+  },
+  {
+    "key": "DateRangePicker:DRP-F02",
+    "disposition": "merged",
+    "issueFinding": "QA-129",
+    "reason": "Independent single/range picker owners measure unrequested settled day-target compression using actual viewport, same-owner hit domains and real input, with roomy/width/short-input fallback controls. Source confirms the exact shared DatePickerPanel→usePickerMedia height-only modal fit decision. One available-size/presentation policy task covers both while preserving their different geometry, target/circle observations and exact engine scopes. Optional standalone week-number allocation has a distinct independent trigger/fix and stays separate."
+  }
+]

@@ -1,0 +1,316 @@
+{
+  "component": "TextField",
+  "scope": "TF-NATIVE-HIDDEN-01 and TF-NATIVE-FIELDSET-01; only accepted native input/textarea leaves, no polymorphic action-root probes.",
+  "generatedAt": "2026-11-28T23:02:06.728Z",
+  "precontrol": "test-results/ui-review/2026-11-28/text-field/native-contract-precontrol.json",
+  "criteriaSavedAt": "2026-11-28T22:52:51.256Z",
+  "firstNativeUiCheckAt": "2026-11-28T22:54:17.134Z",
+  "finished": "2026-11-28T22:54:23.156Z",
+  "marker": "TF-NATIVE-20261129-01",
+  "sourceHashes": {
+    "native-contract-20261129.html": "9e8ae8a71fb5e1c3988a8a0dba7b194fbb5503ecf2e4aa692c4196e8641e12da",
+    "native-contract-20261129.tsx": "3e69a4b85b22ce8525a9697f12cbef79f234447289cdac104a8d47384b2f18d9"
+  },
+  "invariantIds": [
+    "TF-NATIVE-HIDDEN-01",
+    "TF-NATIVE-FIELDSET-01"
+  ],
+  "outcomes": [
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "markers": [
+        "TF-NATIVE-20261129-01",
+        "TF-NATIVE-20261129-01"
+      ],
+      "hiddenNativeLeaf": {
+        "status": "FAIL",
+        "disposition": "Confirmed TF-F05; decorated root is not the oracle.",
+        "textFieldInputs": [
+          {
+            "id": "hidden-input-tf",
+            "tag": "INPUT",
+            "hidden": true,
+            "display": "block",
+            "clientRects": 1,
+            "rootHidden": false
+          },
+          {
+            "id": "hidden-textarea-tf",
+            "tag": "TEXTAREA",
+            "hidden": true,
+            "display": "block",
+            "clientRects": 1,
+            "rootHidden": false
+          }
+        ],
+        "bareReceivers": [
+          {
+            "id": "hidden-input-bare",
+            "tag": "INPUT",
+            "hidden": true,
+            "display": "none",
+            "clientRects": 0
+          },
+          {
+            "id": "hidden-textarea-bare",
+            "tag": "TEXTAREA",
+            "hidden": true,
+            "display": "none",
+            "clientRects": 0
+          }
+        ],
+        "actualTabSequence": [
+          "hidden-input-tf",
+          "hidden-textarea-tf",
+          "visible-input-tf",
+          "visible-input-bare",
+          "after-hidden",
+          "toggle-fieldset"
+        ],
+        "pointerAndKeyboard": [
+          {
+            "id": "hidden-input-tf",
+            "active": "hidden-input-tf",
+            "edited": true,
+            "callbacks": 1
+          },
+          {
+            "id": "hidden-textarea-tf",
+            "active": "hidden-textarea-tf",
+            "edited": true,
+            "callbacks": 1
+          }
+        ],
+        "bareFocusControls": [
+          {
+            "id": "hidden-input-bare",
+            "activeAfterFocus": "before-hidden",
+            "callbacks": 0
+          },
+          {
+            "id": "hidden-textarea-bare",
+            "activeAfterFocus": "before-hidden",
+            "callbacks": 0
+          }
+        ],
+        "submissionNote": "Global hidden by itself does not omit successful form values; both hidden bare controls and library controls are present in FormData. No omission requirement is imposed."
+      },
+      "disabledFieldset": {
+        "status": "PASS",
+        "scope": "Actual native leaf interaction/submission semantics only; no claim from data-disabled or appearance.",
+        "blocked": true,
+        "disabledFieldsOmittedFromFormData": true,
+        "firstLegendAllowsEditing": true,
+        "enablingAllowsLibraryAndBareInputTextarea": true,
+        "explicitDisabledSurvivesEnable": true
+      },
+      "pageErrors": []
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "markers": [
+        "TF-NATIVE-20261129-01",
+        "TF-NATIVE-20261129-01"
+      ],
+      "hiddenNativeLeaf": {
+        "status": "FAIL",
+        "disposition": "Confirmed TF-F05; decorated root is not the oracle.",
+        "textFieldInputs": [
+          {
+            "id": "hidden-input-tf",
+            "tag": "INPUT",
+            "hidden": true,
+            "display": "block",
+            "clientRects": 1,
+            "rootHidden": false
+          },
+          {
+            "id": "hidden-textarea-tf",
+            "tag": "TEXTAREA",
+            "hidden": true,
+            "display": "block",
+            "clientRects": 1,
+            "rootHidden": false
+          }
+        ],
+        "bareReceivers": [
+          {
+            "id": "hidden-input-bare",
+            "tag": "INPUT",
+            "hidden": true,
+            "display": "none",
+            "clientRects": 0
+          },
+          {
+            "id": "hidden-textarea-bare",
+            "tag": "TEXTAREA",
+            "hidden": true,
+            "display": "none",
+            "clientRects": 0
+          }
+        ],
+        "actualTabSequence": [
+          "hidden-input-tf",
+          "hidden-textarea-tf",
+          "visible-input-tf",
+          "visible-input-bare",
+          "after-hidden",
+          "toggle-fieldset"
+        ],
+        "pointerAndKeyboard": [
+          {
+            "id": "hidden-input-tf",
+            "active": "hidden-input-tf",
+            "edited": true,
+            "callbacks": 1
+          },
+          {
+            "id": "hidden-textarea-tf",
+            "active": "hidden-textarea-tf",
+            "edited": true,
+            "callbacks": 1
+          }
+        ],
+        "bareFocusControls": [
+          {
+            "id": "hidden-input-bare",
+            "activeAfterFocus": "before-hidden",
+            "callbacks": 0
+          },
+          {
+            "id": "hidden-textarea-bare",
+            "activeAfterFocus": "before-hidden",
+            "callbacks": 0
+          }
+        ],
+        "submissionNote": "Global hidden by itself does not omit successful form values; both hidden bare controls and library controls are present in FormData. No omission requirement is imposed."
+      },
+      "disabledFieldset": {
+        "status": "PASS",
+        "scope": "Actual native leaf interaction/submission semantics only; no claim from data-disabled or appearance.",
+        "blocked": true,
+        "disabledFieldsOmittedFromFormData": true,
+        "firstLegendAllowsEditing": true,
+        "enablingAllowsLibraryAndBareInputTextarea": true,
+        "explicitDisabledSurvivesEnable": true
+      },
+      "pageErrors": []
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "markers": [
+        "TF-NATIVE-20261129-01",
+        "TF-NATIVE-20261129-01"
+      ],
+      "hiddenNativeLeaf": {
+        "status": "FAIL",
+        "disposition": "Confirmed TF-F05; decorated root is not the oracle.",
+        "textFieldInputs": [
+          {
+            "id": "hidden-input-tf",
+            "tag": "INPUT",
+            "hidden": true,
+            "display": "block",
+            "clientRects": 1,
+            "rootHidden": false
+          },
+          {
+            "id": "hidden-textarea-tf",
+            "tag": "TEXTAREA",
+            "hidden": true,
+            "display": "block",
+            "clientRects": 1,
+            "rootHidden": false
+          }
+        ],
+        "bareReceivers": [
+          {
+            "id": "hidden-input-bare",
+            "tag": "INPUT",
+            "hidden": true,
+            "display": "none",
+            "clientRects": 0
+          },
+          {
+            "id": "hidden-textarea-bare",
+            "tag": "TEXTAREA",
+            "hidden": true,
+            "display": "none",
+            "clientRects": 0
+          }
+        ],
+        "actualTabSequence": [
+          "hidden-input-tf",
+          "hidden-textarea-tf",
+          "visible-input-tf",
+          "visible-input-bare",
+          "first-legend-tf",
+          "first-legend-bare"
+        ],
+        "pointerAndKeyboard": [
+          {
+            "id": "hidden-input-tf",
+            "active": "hidden-input-tf",
+            "edited": true,
+            "callbacks": 1
+          },
+          {
+            "id": "hidden-textarea-tf",
+            "active": "hidden-textarea-tf",
+            "edited": true,
+            "callbacks": 1
+          }
+        ],
+        "bareFocusControls": [
+          {
+            "id": "hidden-input-bare",
+            "activeAfterFocus": "before-hidden",
+            "callbacks": 0
+          },
+          {
+            "id": "hidden-textarea-bare",
+            "activeAfterFocus": "before-hidden",
+            "callbacks": 0
+          }
+        ],
+        "submissionNote": "Global hidden by itself does not omit successful form values; both hidden bare controls and library controls are present in FormData. No omission requirement is imposed."
+      },
+      "disabledFieldset": {
+        "status": "PASS",
+        "scope": "Actual native leaf interaction/submission semantics only; no claim from data-disabled or appearance.",
+        "blocked": true,
+        "disabledFieldsOmittedFromFormData": true,
+        "firstLegendAllowsEditing": true,
+        "enablingAllowsLibraryAndBareInputTextarea": true,
+        "explicitDisabledSurvivesEnable": true
+      },
+      "pageErrors": []
+    }
+  ],
+  "notApplicable": [
+    "Function-div action-root native activation lead: TextField is a native text-entry contract; no cast/rejected composition exercised."
+  ],
+  "rawEvidence": [
+    "test-results/ui-review/2026-11-28/text-field/native-contract-control-raw.json",
+    "test-results/ui-review/2026-11-28/text-field/native-contract-control.log",
+    "test-results/ui-review/2026-11-28/text-field/native-contract-run.ts",
+    "test-results/ui-review/2026-11-28/text-field/native-contract-20261129.html",
+    "test-results/ui-review/2026-11-28/text-field/native-contract-20261129.tsx"
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/text-field/chromium-native-hidden.png",
+    "test-results/ui-review/2026-11-28/text-field/chromium-native-fieldset-disabled.png",
+    "test-results/ui-review/2026-11-28/text-field/firefox-native-hidden.png",
+    "test-results/ui-review/2026-11-28/text-field/firefox-native-fieldset-disabled.png",
+    "test-results/ui-review/2026-11-28/text-field/webkit-native-hidden.png",
+    "test-results/ui-review/2026-11-28/text-field/webkit-native-fieldset-disabled.png"
+  ],
+  "limits": [
+    "Real pointer/keyboard and headless3-engine evidence; no physical touch/AT.",
+    "Inherited disabled styling parity was not judged from wrapper appearance; ordinary native input task is verified.",
+    "Other native attributes were not re-audited."
+  ]
+}

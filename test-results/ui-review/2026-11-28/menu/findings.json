@@ -1,0 +1,439 @@
+[
+  {
+    "id": "MNU-F01",
+    "component": "Menu",
+    "title": "Menu ignores a custom portal container whose sibling ref attaches after its initial effect",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "A stable container callback returning a later sibling ref is resolved once while null. Even though the target exists before opening, the menu continues to use its fallback host on first open, reopening and an unrelated parent rerender. The earlier-sibling control uses the requested host and inherits its green surface color. This directly violates the custom container contract; the parent has matching independently observed FabMenu evidence for consolidation.",
+    "steps": [
+      "Serve control.html through the diagnostic Vite service.",
+      "Open control.html?container=late; the callback is stable and the host is a following sibling.",
+      "Open Menu, close with Escape and reopen. Inspect popup ancestry and inherited surface color.",
+      "Compare control.html?container=early."
+    ],
+    "expected": "Once its requested HTMLElement exists before opening, Menu should resolve/use that host and inherit its CSS scope. Reopening must refresh a previously unavailable host.",
+    "actual": "All3 engines resolve the late ref once with found=false and remain outside custom-host with rgb(248,241,250). Early sibling resolves found=true, popup is within custom-host and rgb(212,240,224).",
+    "environment": "macOS arm64; Node26.13.1/Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; built public package at7d51532e4ab8785c9ccca063079a47de7272f435; diagnostic Vite6206, Storybook6106, production Next3100.",
+    "invariantIds": [
+      "MNU-13",
+      "MNU-07"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/menu.md",
+        "note": "Public container callback and inherited-theme contract."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu/investigation-results.json",
+      "test-results/ui-review/2026-11-28/menu/control-v1.tsx",
+      "test-results/ui-review/2026-11-28/menu/investigate.ts",
+      "test-results/ui-review/2026-11-28/menu/container-controls-contact.png",
+      "test-results/ui-review/2026-11-28/menu/chromium-container-early.png",
+      "test-results/ui-review/2026-11-28/menu/chromium-container-late.png",
+      "test-results/ui-review/2026-11-28/menu/firefox-container-late.png",
+      "test-results/ui-review/2026-11-28/menu/webkit-container-late.png"
+    ],
+    "rootCause": "MenuPopup calls usePortalContainer(container) without its optional open refresh dependency. The hook layout effect depends on container/open, so a stable callback is not reevaluated for Base UI open-state changes.",
+    "suggestedSolution": "Refresh the public custom host at the relevant open lifecycle, preserving theme/portal ownership and the stable callback API; consolidate with the matching FabMenu consumer issue.",
+    "acceptanceCriteria": [
+      "Later-sibling stable callback portals into the target on first opening after attachment and on reopening.",
+      "Earlier-sibling/existing HTMLElement controls continue to work.",
+      "Custom-container theme and nested-overlay behavior remain correct in all3 engines."
+    ],
+    "regressionRecommendations": [
+      "Add direct Menu late-ref vs early-ref browser controls; assert ancestry and theme, then close/reopen.",
+      "Cover both uncontrolled and controlled open state without depending on callback identity changes."
+    ],
+    "affectedComponents": [
+      "Menu"
+    ]
+  },
+  {
+    "id": "MNU-F02",
+    "component": "Menu",
+    "title": "Returning false to veto outside dismissal loses menu focus and repeats close callbacks",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The documented return-false cancellation preserves open state but allows an outside pointer gesture to move focus to BODY. ArrowDown then no longer navigates the menu. One click invokes the canceled clickAway close callback twice (pointerdown and mousedown). Calling event.preventDefault instead preserves item focus and navigation. Escape still works when its own dismissal is allowed; no Escape failure is claimed.",
+    "steps": [
+      "Open harness.html?cancel=close:clickAway. Focus its trigger and press Enter.",
+      "Click blank space outside the modal menu.",
+      "Press ArrowDown and inspect activeElement/events.",
+      "Compare harness.html?cancel=close:clickAway&prevent=true; repeat the same input.",
+      "Press Escape in each control; the outside-only veto permits this dismissal."
+    ],
+    "expected": "A canceled outside dismissal should leave the open menu operational for continued keyboard navigation, retaining appropriate item focus. The return-false convenience must not silently lose that usability compared with newly preventing the event.",
+    "actual": "In all3 engines activeElement changes alpha→BODY for false and ArrowDown remains on BODY. The preventDefault control stays alpha→disabled-item. Return-false emits2 clickAway callbacks; preventDefault emits1. Escape closes correctly in outside-only controls.",
+    "environment": "macOS arm64; Node26.13.1/Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; built public package at7d51532e4ab8785c9ccca063079a47de7272f435; diagnostic Vite6206, Storybook6106, production Next3100.",
+    "invariantIds": [
+      "MNU-03",
+      "MNU-11",
+      "MNU-12"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/menu.md",
+        "note": "Cancellation public API and default modal menu behavior."
+      },
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menubar/",
+        "note": "Menu keyboard operation relies on focus within the composite; derived continued-operability invariant after a veto."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu/final-controls.json",
+      "test-results/ui-review/2026-11-28/menu/final-controls.ts",
+      "test-results/ui-review/2026-11-28/menu/investigation-results.json",
+      "test-results/ui-review/2026-11-28/menu/control-v1.tsx",
+      "test-results/ui-review/2026-11-28/menu/firefox-cancel-close-return.png",
+      "test-results/ui-review/2026-11-28/menu/firefox-cancel-close-prevent.png"
+    ],
+    "rootCause": "changeMenuOpen calls Base UI details.cancel() for a false callback but does not prevent the native outside-press default. The raw Base UI cancel control reproduces the mechanism. The library return-false adapter owns the public convenience contract.",
+    "suggestedSolution": "Make outside-press cancellation preserve keyboard operability and prevent duplicate gesture requests where appropriate. Test native event/default and focus behavior, rather than only visible open state.",
+    "acceptanceCriteria": [
+      "False and newly-preventDefault outside veto controls retain usable active menu focus.",
+      "Arrow navigation continues after veto in normal and reduced motion.",
+      "One outside gesture does not duplicate public canceled close requests.",
+      "Escape closes when not vetoed; modal/nonmodal outside-action policy remains correct."
+    ],
+    "regressionRecommendations": [
+      "Add an outside-only onClose and onOpenChange false-veto test with real pointer input then ArrowDown.",
+      "Assert event counts and activeElement; do not infer usability from aria-expanded or visibility alone."
+    ],
+    "affectedComponents": [
+      "Menu"
+    ]
+  },
+  {
+    "id": "MNU-F03",
+    "component": "Menu",
+    "title": "Tab dismissal reports focusOut instead of the public tabKeyDown close reason",
+    "category": "API inconsistency",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "The public close-reason union documents tabKeyDown, but forward and backward Tab dismissal emit focusOut in the tested Menu. A consumer veto conditioned on tabKeyDown therefore never runs. Focus progression itself works.",
+    "steps": [
+      "Open harness.html?cancel=close:tabKeyDown. Focus trigger, press Enter and wait for the first item.",
+      "Press Tab; inspect close reason and expanded state.",
+      "Use control.html and repeat with Shift+Tab."
+    ],
+    "expected": "Keyboard Tab dismissal should expose the documented tabKeyDown reason, allowing reason-specific cancellation/analytics; unrelated focus departure should retain focusOut.",
+    "actual": "All3 engines emit focusOut. Forward Tab callback event is focusin; Shift+Tab is keydown with Tab but still maps to focusOut. The tabKeyDown-only veto fails to prevent dismissal.",
+    "environment": "macOS arm64; Node26.13.1/Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; built public package at7d51532e4ab8785c9ccca063079a47de7272f435; diagnostic Vite6206, Storybook6106, production Next3100.",
+    "invariantIds": [
+      "MNU-02",
+      "MNU-11"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/menu.md",
+        "note": "Public closing reasons include tabKeyDown and support cancellation by reason."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu/final-controls.json",
+      "test-results/ui-review/2026-11-28/menu/investigation-results.json",
+      "test-results/ui-review/2026-11-28/menu/final-controls.ts",
+      "test-results/ui-review/2026-11-28/menu/investigate.ts"
+    ],
+    "rootCause": "closeReason maps Base UI focus-out directly to focusOut before examining keyboard cause. The tabKeyDown mapping exists only for list-navigation, which did not supply tested Tab dismissals.",
+    "suggestedSolution": "Preserve/translate Tab causality consistently for the public close-reason API, or explicitly revise the documented public contract if a change is intended.",
+    "acceptanceCriteria": [
+      "Forward and backward Tab dismissal expose tabKeyDown.",
+      "A reason-specific veto executes and preserves a usable focus state.",
+      "Genuine outside focus transfers still expose focusOut; ordinary Tab navigation remains correct."
+    ],
+    "regressionRecommendations": [
+      "Assert onClose reason for Tab and Shift+Tab, not only visibility/focus destination."
+    ],
+    "affectedComponents": [
+      "Menu"
+    ]
+  },
+  {
+    "id": "MNU-I01",
+    "component": "Menu",
+    "title": "Investigate Firefox native-video frames with missing popup surface bands during unfolding",
+    "category": "investigation",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "investigation",
+    "description": "Screenshot-free native Firefox video contains transient missing bottom regions and horizontal bands inside the opening popup while paired actual rectangles remain intact. Chromium decoding of the same WebM reproduces the missing region, excluding the ffmpeg/contact-sheet decoder as its cause. A fresh normal-motion live-PNG sequence and reduced-motion control show intact surfaces; these do not resolve whether this is a native recording/compositor artifact or user-visible paint defect. It remains unconfirmed.",
+    "steps": [
+      "Run the Firefox case of motion-control.ts with real clock and native video; it performs no screenshots during opening.",
+      "Inspect native-frames-firefox/frame-023.png,025.png,028.png and the native contact sheet.",
+      "Compare firefox-video-browser-0.92.png (independent browser decode).",
+      "Compare the14 live normal and14 reduced frames from firefox-paint-control.ts."
+    ],
+    "expected": "Rendered popup paint should cover its visible unfolding surface continuously. Capture artifacts must be distinguished before attributing a component defect.",
+    "actual": "Original encoded frames visibly omit bands/bottom portions; geometry and native interpolation criteria pass. Live screenshot controls did not reproduce missing regions; attribution remains unresolved.",
+    "environment": "macOS arm64; Node26.13.1/Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; built public package at7d51532e4ab8785c9ccca063079a47de7272f435; diagnostic Vite6206, Storybook6106, production Next3100.",
+    "invariantIds": [
+      "MNU-08",
+      "MNU-10",
+      "MNU-16"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/menu.md",
+        "note": "Documented continuous surface unfolding; general perceivability rationale, no Figma parity claim."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu/firefox-native-contact.png",
+      "test-results/ui-review/2026-11-28/menu/native-frames-firefox/frame-023.png",
+      "test-results/ui-review/2026-11-28/menu/native-frames-firefox/frame-025.png",
+      "test-results/ui-review/2026-11-28/menu/native-frames-firefox/frame-028.png",
+      "test-results/ui-review/2026-11-28/menu/firefox-video-browser-0.92.png",
+      "test-results/ui-review/2026-11-28/menu/firefox-paint-normal-contact.png",
+      "test-results/ui-review/2026-11-28/menu/firefox-paint-reduced-contact.png",
+      "test-results/ui-review/2026-11-28/menu/firefox-paint-control.json",
+      "test-results/ui-review/2026-11-28/menu/motion-controls.json"
+    ],
+    "rootCause": "Unknown: headless Firefox paint/compositor vs screencast/encoder capture remains unresolved; independent decode rules out contact-sheet/ffmpeg-only artifact.",
+    "suggestedSolution": "Compare a headed screenshot-free native capture and independent screen capture, retaining the same normal/reduced contract; inspect Firefox paint/compositing only after confirming visible reproduction.",
+    "acceptanceCriteria": [
+      "Demonstrate whether the missing regions exist in user-visible painting or only in the recording path.",
+      "If a component/browser compatibility defect is confirmed, add an adequate regression and independently rerun default motion.",
+      "Retain Firefox visual/motion claims as UNVERIFIED while attribution is unresolved."
+    ],
+    "regressionRecommendations": [
+      "Keep real-clock native frames plus actual bounding-rectangle spatial checks; green geometry is insufficient for paint signoff."
+    ],
+    "affectedComponents": [
+      "Menu"
+    ]
+  },
+  {
+    "id": "MNU-P01",
+    "component": "Menu",
+    "title": "Consider a context-menu trigger API for pointer and keyboard contextual actions",
+    "category": "missing feature",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "This is a documented current capability gap, not a regression or failed requirement. Menu requires a button trigger and does not offer context-menu gestures or pointer-coordinate anchoring. A future API could make contextual actions available without application-authored hidden anchors and gesture/focus controllers.",
+    "steps": [
+      "Inspect MenuProps and its documented native-button trigger contract.",
+      "Right-click or press Shift+F10 on the harness trigger: neither requests opening through this API."
+    ],
+    "expected": "Optional future capability: pointer context action and keyboard context action open a suitable menu and restore focus to the invoking context.",
+    "actual": "Public documentation explicitly excludes context-menu gestures; observed right click/Shift+F10 leave expanded=false without open callbacks.",
+    "environment": "macOS arm64; Node26.13.1/Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; built public package at7d51532e4ab8785c9ccca063079a47de7272f435; diagnostic Vite6206, Storybook6106, production Next3100.",
+    "invariantIds": [
+      "MNU-01",
+      "MNU-11"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/menu.md",
+        "note": "Explicitly documented out-of-current-API capability."
+      },
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menubar/",
+        "note": "Describes context invocation as a legitimate menu use case; rationale, not a mandate for this root API."
+      },
+      {
+        "url": "https://m3.material.io/foundations/desktop/components",
+        "note": "Accessible official desktop guidance supports contextual actions as an optional adaptation/use case; does not mandate it for the existing button API."
+      },
+      {
+        "url": "https://m3.material.io/components/menus/guidelines",
+        "note": "Exact rendered article describes secondary-click context menus. This strengthens optional capability rationale, not a new current-API mandate."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu/final-controls.json",
+      "test-results/ui-review/2026-11-28/menu/final-controls.ts",
+      "test-results/ui-review/2026-11-28/menu/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/menu/source-access-control.json"
+    ],
+    "rootCause": "Intentional API scope: required button trigger, Element geometry anchor; no context gesture/virtual point-anchor public option.",
+    "suggestedSolution": "Consider a separate context-menu composition or focused public trigger/point-anchor extension, keeping Base UI details private and avoiding automatic behavior changes to button menus.",
+    "acceptanceCriteria": [
+      "If accepted, support pointer context and keyboard context invocation with predictable placement, naming, dismissal and focus return.",
+      "Retain the current button menu contract and verify all3 engines plus RTL/collision behavior."
+    ],
+    "regressionRecommendations": [
+      "Add a dedicated future context-menu fixture with real right-click, Shift+F10, pointer coordinates, keyboard selection and focus return."
+    ],
+    "affectedComponents": [
+      "Menu"
+    ]
+  },
+  {
+    "id": "MNU-P02",
+    "component": "Menu",
+    "title": "Consider a horizontal command-menu layout with an explicit web interaction contract",
+    "category": "missing feature",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "README explicitly lists horizontal menus as absent; the public root supports vertical command menus only. A future horizontal temporary command surface could serve small peer-action sets where vertical space is constrained. This is an optional backlog capability, not a runtime defect or a claim that this root must act as a persistent menubar. The exact article is now accessible; its prose emphasizes vertical/baseline while expanded Common tokens include Horizontal groups. Token presence alone does not define a complete or mandatory horizontal public API.",
+    "steps": [
+      "Inspect README Component support and docs/components/menu.md.",
+      "Inspect MenuProps: layout standard/grouped controls surface grouping, not horizontal geometry/navigation."
+    ],
+    "expected": "Optional future temporary-menu anatomy, orientation, keyboard interaction, focus and overflow contract.",
+    "actual": "Horizontal menus are documented as unsupported; current root made no contrary promise.",
+    "environment": "macOS arm64; Node26.13.1/Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; built public package at7d51532e4ab8785c9ccca063079a47de7272f435; diagnostic Vite6206, Storybook6106, production Next3100.",
+    "invariantIds": [
+      "MNU-11",
+      "MNU-14"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/README.md",
+        "note": "Explicit horizontal menu capability gap."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/menu.md",
+        "note": "Current vertical-only scope."
+      },
+      {
+        "url": "https://www.w3.org/TR/wai-aria-1.2/#menu",
+        "note": "Menu focus/semantic orientation must match geometry; not a Google horizontal design reference."
+      },
+      {
+        "url": "https://m3.material.io/components/menus/specs",
+        "note": "Expanded Common table includes Horizontal and Horizontal icon-only token groups. Prose focuses on vertical/baseline; complete horizontal web interaction contract not established."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/menu/report.md",
+      "test-results/ui-review/2026-11-28/menu/source-access-control.json"
+    ],
+    "rootCause": "Intentional public scope; layout controls surface grouping rather than orientation.",
+    "suggestedSolution": "First obtain an accessible official design and define the temporary horizontal use case separately from menubar/Toolbar. If accepted, expose focused orientation-aware composition and constrained-width fallback.",
+    "acceptanceCriteria": [
+      "Record accessible official/web-adaptation sources before implementation.",
+      "Make semantic orientation and direction-aware keyboard navigation match the actual geometry.",
+      "Keep commands reachable at constrained widths and preserve vertical defaults."
+    ],
+    "regressionRecommendations": [
+      "Future independent horizontal-specific discovery and pointer/keyboard/RTL/overflow/cross-browser tests."
+    ],
+    "affectedComponents": [
+      "Menu"
+    ]
+  },
+  {
+    "id": "MNU-P03",
+    "component": "Menu",
+    "title": "Consider an explicit Material 3 baseline menu appearance for incremental migrations",
+    "category": "missing feature",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "README explicitly lists the Material3 baseline variant as absent. Current standard/vibrant are both Expressive color styles. A separately named baseline appearance could support incremental migration of existing Material3 surfaces. This is optional documented scope, not an MD2 alias, a visual-regression baseline change, or a confirmed conformance defect.",
+    "steps": [
+      "Inspect README Menus partial-support entry.",
+      "Inspect MenuVariant/docs: standard/vibrant are Expressive color styles without a baseline appearance mode."
+    ],
+    "expected": "Optional future Material3 baseline appearance with independently sourced geometry/color/motion and deliberate naming.",
+    "actual": "Baseline menu appearance is documented as unsupported; current Expressive output is intentional.",
+    "environment": "macOS arm64; Node26.13.1/Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; built public package at7d51532e4ab8785c9ccca063079a47de7272f435; diagnostic Vite6206, Storybook6106, production Next3100.",
+    "invariantIds": [
+      "MNU-10"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/README.md",
+        "note": "Explicit baseline appearance capability gap."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/menu.md",
+        "note": "Current Expressive design and standard/vibrant names."
+      },
+      {
+        "url": "https://m3.material.io/components/menus/specs",
+        "note": "Exact article keeps baseline available while recommending vertical Expressive menus for new designs; optional migration capability."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/menu/report.md",
+      "test-results/ui-review/2026-11-28/menu/source-access-control.json"
+    ],
+    "rootCause": "Intentional current appearance/API scope.",
+    "suggestedSolution": "If migration demand warrants it, verify current official Material3 baseline sources and expose a distinct appearance choice while preserving Expressive defaults and avoiding MD2 aliases.",
+    "acceptanceCriteria": [
+      "Verify accessible official sources and record exact revisions/adaptations.",
+      "Keep baseline appearance distinct from standard/vibrant color styles and screenshot baseline files.",
+      "Preserve accessible Menu interaction and current default appearance."
+    ],
+    "regressionRecommendations": [
+      "Future independent baseline-specific appearance/state/motion matrix and human image review; current snapshots are not its oracle."
+    ],
+    "affectedComponents": [
+      "Menu"
+    ]
+  },
+  {
+    "id": "MNU-I02",
+    "component": "Menu",
+    "title": "Clarify pointer-open initial focus against Material Menu accessibility guidance",
+    "category": "investigation",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "investigation",
+    "description": "Fresh pointer entry focuses the menu composite in both DOM and Chromium AX, with no aria-activedescendant. One ArrowDown reaches the first command; fresh keyboard Enter already focuses that first command in DOM/AX. The exact Material accessibility article names the first item as initial focus and gives keyboard/AT rationale without an explicit pointer qualification. Whether the observed pointer-specific behavior is an intended web adaptation or a source-conformance deviation remains unresolved. This is a policy/source-reconciliation task, not a confirmed functional or WCAG defect. Original MNU-11 only allowed mouse-trigger focus retention; it did not approve a container-focus exception.",
+    "steps": [
+      "Load a fresh public-package harness.html page in Chromium with the menu-v1 DOM marker.",
+      "Open by a real pointer click; inspect document.activeElement, popup aria-activedescendant and the Chromium accessibility tree.",
+      "Press ArrowDown once and inspect focus again.",
+      "On a fresh page focus the trigger and press Enter; compare DOM/AX initial focus.",
+      "Compare the exact official Menu accessibility Initial focus paragraph, accounting for its keyboard/AT rationale and unspecified pointer modality."
+    ],
+    "expected": "Resolve and document the intended pointer-modality focus contract from authoritative guidance and representative web/AT behavior. Then keep either first-item focus or a justified composite-focus adaptation explicit and testable; no unconditional DOM-only rule is assumed here.",
+    "actual": "Pointer: DOM role=menu and AX menu focused=true; first item not focused, no virtual active descendant. First ArrowDown focuses Alpha. Keyboard Enter: Alpha receives DOM/AX focus immediately; next ArrowDown reaches the disabled next item as expected.",
+    "environment": "macOS arm64; Node26.13.1/Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; built public package at7d51532e4ab8785c9ccca063079a47de7272f435; diagnostic Vite6206, Storybook6106, production Next3100.",
+    "invariantIds": [
+      "MNU-11",
+      "MNU-SC01"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/menus/accessibility",
+        "note": "Exact substantive article accessed via Chromium HTTPS200 in this closure; first-item initial-focus wording has keyboard/AT rationale but no explicit pointer-input qualification."
+      },
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/",
+        "note": "Web menu-button keyboard entry describes first-item focus. It is not used to invent a blanket pointer exception or a generic DOM-only rule."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/menu.md",
+        "note": "Published keyboard behavior and web adaptation context; does not explicitly promise/justify pointer container focus."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu/source-focus-control.json",
+      "test-results/ui-review/2026-11-28/menu/source-access-control.json",
+      "test-results/ui-review/2026-11-28/menu/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/menu/report.md"
+    ],
+    "rootCause": "Unresolved source/modality/adaptation interpretation. Observed focus is real AX composite focus, not hidden first-item virtual focus; underlying implementation behavior alone is not the conformance oracle.",
+    "suggestedSolution": "Clarify the intended scope of the official recommendation with authoritative web guidance/maintainer decision and representative AT pointer-to-keyboard behavior. Document a justified adaptation if retained, or correct focus placement if the accepted contract requires first-item focus for pointer entry.",
+    "acceptanceCriteria": [
+      "Record the accepted pointer and keyboard initial-focus policy with exact sources and any justified platform adaptation.",
+      "Verify DOM plus actual accessibility focus or active-descendant semantics instead of DOM focus alone.",
+      "Keep immediate first-command keyboard reachability and predictable exit/focus restoration.",
+      "Until the policy is resolved, retain affected Material pointer-initial-focus conformance as UNVERIFIED without labeling it a proven WCAG defect."
+    ],
+    "regressionRecommendations": [
+      "Add a fresh-page pointer-first vs keyboard-first entry check against the accepted policy, preserving the source of each expectation.",
+      "Use representative assistive technology or a normative web-source discriminator if needed; do not repeat the full successful visual matrix."
+    ],
+    "affectedComponents": [
+      "Menu"
+    ]
+  }
+]

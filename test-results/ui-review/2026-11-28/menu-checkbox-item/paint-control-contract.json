@@ -1,0 +1,6 @@
+{
+  "savedAt": "2026-11-29T20:13:53.756Z",
+  "timing": "after production screenshot observation; before color control",
+  "invariant": "MCI-05",
+  "hypothesis": "A light-vibrant checkbox label may transiently use its next-state foreground while its previous-state background remains. Keyboard-only, public disableRipple=true control, actual ::before color/opacity and backing are recorded to discriminate hover, ripple and compositing. Stable label readability is a derived usability invariant, but no universal ban on all fades is asserted. Investigate colors/native frames; do not infer an all-animation 4.5 ratio requirement from a static endpoint criterion. Contrast-preserving effects are a usability proposal if reproduced, unless independent motion guidance resolves the exact transient requirement."
+}

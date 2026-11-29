@@ -1,0 +1,37 @@
+{
+  "at": "2026-11-29T00:23:26.010Z",
+  "publicSubpathSSR": true,
+  "graph": [
+    {
+      "path": "packages/react-md3e/dist/node/components/card/card.component.js",
+      "useClient": false,
+      "imports": [
+        "react/jsx-runtime",
+        "../surface/surface.component.js",
+        "./card.styles.js"
+      ],
+      "runtimeStyleInsertion": false
+    },
+    {
+      "path": "packages/react-md3e/dist/node/components/card/card.styles.js",
+      "useClient": false,
+      "imports": [],
+      "runtimeStyleInsertion": false
+    },
+    {
+      "path": "packages/react-md3e/dist/node/components/surface/surface.component.js",
+      "useClient": false,
+      "imports": [
+        "react",
+        "./surface.styles.js"
+      ],
+      "runtimeStyleInsertion": false
+    },
+    {
+      "path": "packages/react-md3e/dist/node/components/surface/surface.styles.js",
+      "useClient": false,
+      "imports": [],
+      "runtimeStyleInsertion": false
+    }
+  ]
+}

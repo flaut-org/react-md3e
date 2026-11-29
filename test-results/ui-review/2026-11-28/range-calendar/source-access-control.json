@@ -1,0 +1,116 @@
+{
+  "component": "RangeCalendar",
+  "savedAt": "2026-11-28T22:43:59.269Z",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "exposureSavedAt": "2026-11-28T22:39:22.922Z",
+  "scope": "Source/native closure only; original inventory and audit preserved. No new component checks yet in this closure.",
+  "priorAccessCorrection": "The earlier web-tool JavaScript shell/cache misses were not proof of source unavailability. Exact official DatePicker articles now rendered in real Chromium through actual component links and checked content.",
+  "sources": [
+    {
+      "url": "https://m3.material.io/components/date-pickers/specs",
+      "status": 200,
+      "finalURL": "https://m3.material.io/components/date-pickers/specs",
+      "accessDate": "2026-11-28T22:40:47.045Z",
+      "revision": "live official page; no per-page revision exposed",
+      "method": "exact article heading or changed article body after actual component tab link",
+      "articleReady": true,
+      "briefFacts": [
+        "The specifications present docked/modal/input anatomy and state/color/measurement sections. Range-selector color roles include primary and secondary-container families."
+      ]
+    },
+    {
+      "url": "https://m3.material.io/components/date-pickers/guidelines",
+      "status": "SPA client navigation, initial document200",
+      "finalURL": "https://m3.material.io/components/date-pickers/guidelines",
+      "accessDate": "2026-11-28T22:40:48.595Z",
+      "revision": "live official page; no per-page revision exposed",
+      "method": "exact article heading or changed article body after actual component tab link",
+      "articleReady": true,
+      "briefFacts": [
+        "Range selection supplies start/end dates and highlights the interval. Native modal ranges use vertical month navigation. Selection is communicated with color and connected interval emphasis."
+      ]
+    },
+    {
+      "url": "https://m3.material.io/components/date-pickers/accessibility",
+      "status": "SPA client navigation, initial document200",
+      "finalURL": "https://m3.material.io/components/date-pickers/accessibility",
+      "accessDate": "2026-11-28T22:40:48.650Z",
+      "revision": "live official page; no per-page revision exposed",
+      "method": "exact article heading or changed article body after actual component tab link",
+      "articleReady": true,
+      "briefFacts": [
+        "DatePicker interactive targets have a48x48dp minimum. Date text/background contrast guidance is4.5:1. Grid and button roles, full-date names and keyboard navigation are documented."
+      ]
+    }
+  ],
+  "pinnedSource": {
+    "url": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/DatePickerModalTokens.kt",
+    "status": 200,
+    "accessDate": "2026-11-28T22:41:51.834Z",
+    "revision": "009564af4f3f92df06e213711cb5327ceabc4e47",
+    "briefFacts": [
+      "ContainerWidth360dp; date circle/state layer40dp; range active indicator40dp; selected primary/onPrimary; range secondaryContainer/onSecondaryContainer."
+    ],
+    "limits": [
+      "No48px event target is inferred from the40dp visual-circle token. Official Accessibility explicitly supplies the48dp interactive-target requirement.",
+      "No56dp navigation-button prescription found in this token file; the original local wording ambiguity remains separately qualified."
+    ]
+  },
+  "reconciliation": [
+    {
+      "ids": [
+        "RC-G01",
+        "RC-G02",
+        "RC-V01"
+      ],
+      "delta": "Accessible official source/pinned values now support existing360/40px geometry and meaningful selection/readability criteria; no Figma parity implied."
+    },
+    {
+      "ids": [
+        "RC-G03"
+      ],
+      "delta": "Official48dp interactive minimum plus local48px date contract apply to nominal360px RangeCalendar displayWeekNumber mode; metadata column is no documented target-size exception. Public package CSS maps documented units to CSSpx. Run actual hit/activation control before confirming any violation."
+    },
+    {
+      "ids": [
+        "RC-I02",
+        "RC-N01",
+        "RC-N02"
+      ],
+      "delta": "APG locale-week Home/End, transparent inline surface, multi-panel wrapping and requested horizontal paging remain explicit web adaptations. Official modal input/toolbar/vertical-list requirements are not blindly imposed on standalone inline RangeCalendar."
+    },
+    {
+      "ids": [
+        "RC-NATIVE01",
+        "RC-NATIVE03"
+      ],
+      "delta": "Ordinary accepted boolean hidden semantics derive from native div/button contracts, not an MD3 visibility rule. No consumer display overrides used."
+    }
+  ],
+  "limits": [
+    "Exact source images/tokens were not exhaustively measured; no full official/Figma parity claim.",
+    "Initial Anatomy wait was wrong for the current Specs article and timed out, though article loaded. Corrected exact Tokens & specs readiness succeeded.",
+    "Initial immediate SPA screenshot was pale/transitioning; retained as source-capture artifact. Later heading/ancestor-opacity/font/rAF-ready crops inspected.",
+    "Wholesale official-* source downloads remain local reference material, not GitHub evidence attachments."
+  ],
+  "viewedSourceCrops": [
+    "official-accessibility-touch-target-crop.png",
+    "official-accessibility-target-crop-ready.png",
+    "official-accessibility-contrast-crop-ready.png"
+  ],
+  "newRunDecisionCriteria": {
+    "nativeHidden": "No rendered hit/focus/activation for accepted hidden=true under default styles, compared with bare equivalent; pointer and fresh keyboard controls; no deliberate caller override.",
+    "weekNumber": "No caller width/style override; panel360±0.5px; date interactive target≥48x48px ±0.5px; enabled mid-row date center±23px must hit/activate that same date.40px circle is allowed but must not be substituted for effective hit target.",
+    "functionRoot": "NOT APPLICABLE: no RangeCalendar action-root polymorphic API. No casts or invented props."
+  },
+  "nativeStandardFollowup": {
+    "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+    "accessDate": "2026-11-28T22:49:34.248Z",
+    "revision": "Living Standard last updated2026-11-27 as shown by retrieved page",
+    "classification": "Corroborating source consulted after controls; criterion unchanged",
+    "briefFacts": [
+      "Ordinary hidden state is not rendered. Author CSS can override that state, so styles must preserve the intended attribute behavior."
+    ],
+    "scope": "Library default CSS overrides, no deliberate consumer override; not a claim that browser rendering violates HTML."
+  }
+}

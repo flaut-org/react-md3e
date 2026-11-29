@@ -1,0 +1,11 @@
+import { chromium } from '@playwright/test';
+import { writeFile } from 'node:fs/promises';
+const out='test-results/ui-review/2026-11-28/avatar';
+const browser=await chromium.launch();const page=await browser.newPage({viewport:{width:1500,height:1080}});
+await page.goto('http://127.0.0.1:6206/test-results/ui-review/2026-11-28/avatar/native-v2.html');
+const src='http://127.0.0.1:6206/test-results/ui-review/2026-11-28/avatar/videos/page@cb67de17754a70df5885066f9cc2db60.webm';
+await page.setContent(`<html><head><title>Avatar native video frames</title></head><body style="margin:0;display:grid;grid-template-columns:repeat(3,500px);font:16px sans-serif">${[1,2,3,4,5,6].map((t)=>`<div>${t}s native recorded video frame<video data-time="${t}" src="${src}" muted preload="auto" style="display:block;width:500px;height:500px"></video></div>`).join('')}</body></html>`);
+const result=await page.locator('video').evaluateAll(async(nodes)=>Promise.all(nodes.map(async(n)=>{await new Promise((resolve,reject)=>{if(n.readyState>=2){resolve();return}n.addEventListener('loadeddata',resolve,{once:true});n.addEventListener('error',reject,{once:true})});n.pause();await new Promise((resolve)=>{n.addEventListener('seeked',resolve,{once:true});n.currentTime=Number(n.dataset.time)});return{requested:Number(n.dataset.time),currentTime:n.currentTime,width:n.videoWidth,height:n.videoHeight,duration:n.duration}})));
+await page.screenshot({path:`${out}/images/native-video-contact.png`});
+await writeFile(`${out}/raw/native-video-review.json`,JSON.stringify({method:'Native Chromium video decoder; seeked frames from retained25fps video',frames:result,priorFfmpegAttempts:'Bundled Playwright ffmpeg lacks fps/tile filters and VP9 decoder; failed attempts not component failures.'},null,2));
+console.log(JSON.stringify(result));await browser.close();

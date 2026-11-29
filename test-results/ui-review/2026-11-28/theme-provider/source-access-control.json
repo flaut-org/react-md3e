@@ -1,0 +1,440 @@
+{
+  "component": "ThemeProvider",
+  "scope": "Bounded official-source access closure; no product or UI-matrix rerun.",
+  "savedAt": "2026-11-28T23:17:57.136Z",
+  "accessStartedAt": "2026-11-28T23:15:17.975Z",
+  "accessCompletedAt": "2026-11-28T23:16:54.714Z",
+  "browser": {
+    "name": "Chromium",
+    "version": "156.0.8078.4"
+  },
+  "worktreeHead": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "priorExposure": "Original component audit, source documents, all own UI outcomes/images and parent access-control correction were already known. This is post-observation source closure, not new blind invariant discovery.",
+  "originalInventory": {
+    "path": "test-results/ui-review/2026-11-28/theme-provider/initial-inventory.md",
+    "sha256": "ddbe8973bb15806363cbc2f1284ba033240c3531878be02d6058f66fea6526f9",
+    "preserved": true,
+    "firstLibraryUiCheckAt": "2026-11-28T20:54:51.710Z"
+  },
+  "correction": "The original text/web-tool response exposed a JavaScript shell only; it did not establish that official MD3 guidance was inaccessible. Real Chromium loads the exact relevant articles after content readiness.",
+  "pages": [
+    {
+      "exactURL": "https://m3.material.io/styles/color/roles",
+      "finalURL": "https://m3.material.io/styles/color/roles",
+      "status": 200,
+      "accessStartedAt": "2026-11-28T23:15:18.018Z",
+      "articleReadyAt": "2026-11-28T23:15:19.752Z",
+      "accessCompletedAt": "2026-11-28T23:15:19.766Z",
+      "title": "Color roles - Material Design 3",
+      "access": "rendered guideline article available in real Chromium",
+      "revision": null,
+      "revisionNote": "Live official page; no commit or revision exposed by rendered article metadata.",
+      "bodyCharacters": 15829,
+      "articleCharacters": 14893,
+      "contentSha256": "4653104501a6fb72cb6653f981cf0a078a914d890de6a5663c5aba8f0eb999ac",
+      "sourceFacts": [
+        "Color roles are reusable tokens assigned by semantic purpose rather than hard-coded UI palette values.",
+        "On-primary pairs with primary; on-surface is intended for text/icons on surface and surface-container backgrounds.",
+        "Correct pairing/layering protects contrast; changing scheme or contrast does not justify arbitrary foreground/background mixing.",
+        "Layout regions should retain their role mapping across breakpoints; fixed accent roles intentionally retain tone across light/dark.",
+        "The page describes general paired-color accessibility of at least 3:1. TP-04 still uses WCAG 4.5:1 for its normal text; no threshold is lowered."
+      ],
+      "affectedInvariantIds": [
+        "TP-01",
+        "TP-02",
+        "TP-04",
+        "TP-06"
+      ],
+      "failedRequestCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "exactURL": "https://m3.material.io/styles/color/overview",
+      "finalURL": "https://m3.material.io/styles/color/system/overview",
+      "status": 200,
+      "accessStartedAt": "2026-11-28T23:15:19.802Z",
+      "articleReadyAt": "2026-11-28T23:15:21.455Z",
+      "accessCompletedAt": "2026-11-28T23:15:21.463Z",
+      "title": "Color - Material Design 3 - Create personal color schemes",
+      "access": "rendered guideline article available in real Chromium",
+      "revision": null,
+      "revisionNote": "Live official page; no commit or revision exposed by rendered article metadata.",
+      "bodyCharacters": 4341,
+      "articleCharacters": 3387,
+      "contentSha256": "fc279dfdc54551f665ccac4308138a0507c5edac992b8ebdb1cb632c58370bea",
+      "sourceFacts": [
+        "Material defines role-based accessible color relationships, a static baseline and dark theme, with dynamic color as an additional option.",
+        "The May2025 update describes three contrast levels. Tone-based surface roles replace older elevation+1 through+5 surface handling.",
+        "The request to /styles/color/overview redirects to the current /styles/color/system/overview page."
+      ],
+      "affectedInvariantIds": [
+        "TP-01",
+        "TP-02",
+        "TP-04",
+        "TP-06"
+      ],
+      "failedRequestCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "exactURL": "https://m3.material.io/blog/material-theme-builder",
+      "finalURL": "https://m3.material.io/blog/material-theme-builder",
+      "status": 200,
+      "accessStartedAt": "2026-11-28T23:15:21.499Z",
+      "articleReadyAt": "2026-11-28T23:15:23.204Z",
+      "accessCompletedAt": "2026-11-28T23:15:23.212Z",
+      "title": "Introducing Material Theme Builder - Material Design",
+      "access": "rendered guideline article available in real Chromium",
+      "revision": null,
+      "revisionNote": "Live official page; no commit or revision exposed by rendered article metadata.",
+      "bodyCharacters": 5941,
+      "articleCharacters": 5015,
+      "contentSha256": "e9912ee30d6979e1d26fff37e9abcc93327dba298aab2283da5aeb0c15628aa1",
+      "sourceFacts": [
+        "The article presents design tokens as reusable decisions shared by design and code, plus custom themes and light/dark switching.",
+        "It recommends consuming semantic theme roles rather than hard-coded palette values.",
+        "Its export examples target Android Views and Compose and discuss historical Surface1–5 handling; the current color overview supersedes that surface approach.",
+        "No React provider DOM, hooks, context, nested-reset or hydration implementation is prescribed."
+      ],
+      "affectedInvariantIds": [
+        "TP-01",
+        "TP-02",
+        "TP-06",
+        "TP-07"
+      ],
+      "failedRequestCount": 0,
+      "pageErrorCount": 0
+    },
+    {
+      "exactURL": "https://m3.material.io/styles/color/system/how-the-system-works",
+      "entryURL": "https://m3.material.io/styles/color/system/overview",
+      "finalURL": "https://m3.material.io/styles/color/system/how-the-system-works",
+      "status": {
+        "entryHTTP": 200,
+        "targetDocumentHTTP": null,
+        "note": "Target article read through its official SPA tab; no separate target-document status was inferred."
+      },
+      "accessStartedAt": "2026-11-28T23:16:50.800Z",
+      "articleReadyAt": "2026-11-28T23:16:54.705Z",
+      "accessCompletedAt": "2026-11-28T23:16:54.714Z",
+      "title": "Color - Material Design 3 - Create personal color schemes",
+      "access": "rendered guideline tab available in real Chromium",
+      "selectedTab": [
+        "How the system works"
+      ],
+      "revision": null,
+      "revisionNote": "Live official page; no revision or commit exposed.",
+      "articleCharacters": 12164,
+      "contentSha256": "cd9878119123db10a7c758460f64e5d5e573f398e4261fe18ee21da27ae0b1b5",
+      "sourceFacts": [
+        "The selected How the system works tab explains source color, algorithms, key colors, tonal palettes and assignment of tones to semantic roles.",
+        "Both static hand-selected schemes and dynamic generation are supported concepts.",
+        "MCU supplies generation algorithms; the guide does not require runtime generation inside a React theme-scope component."
+      ],
+      "affectedInvariantIds": [
+        "TP-01",
+        "TP-02",
+        "TP-06"
+      ]
+    }
+  ],
+  "pinnedReferences": [
+    {
+      "exactURL": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ExpressiveMotionTokens.kt",
+      "finalURL": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ExpressiveMotionTokens.kt",
+      "status": 200,
+      "revision": "009564af4f3f92df06e213711cb5327ceabc4e47",
+      "accessStartedAt": "2026-11-28T23:15:23.214Z",
+      "accessCompletedAt": "2026-11-28T23:15:23.558Z",
+      "access": "source read via direct authorized HTTPS",
+      "bytes": 1355,
+      "sha256": "deefcefc93405c69445071b40e4d9894458bb20cff18b805192c90aea5ba6c73",
+      "sourceClassification": "official pinned AndroidX token data",
+      "sourceFacts": [
+        "File token version v0_14_0. Expressive fast spatial damping0.6/stiffness800; default0.8/380; slow0.8/200.",
+        "These agree with retained expressive theme data; this confirms provenance, not child interpolation or velocity continuity."
+      ],
+      "affectedInvariantIds": [
+        "TP-02",
+        "TP-08"
+      ]
+    },
+    {
+      "exactURL": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/StandardMotionTokens.kt",
+      "finalURL": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/StandardMotionTokens.kt",
+      "status": 200,
+      "revision": "009564af4f3f92df06e213711cb5327ceabc4e47",
+      "accessStartedAt": "2026-11-28T23:15:23.558Z",
+      "accessCompletedAt": "2026-11-28T23:15:23.804Z",
+      "access": "source read via direct authorized HTTPS",
+      "bytes": 1352,
+      "sha256": "4b36c30679dcc0b1ec6010e4e40c070901151b59252d9a21d0e4348511370592",
+      "sourceClassification": "official pinned AndroidX token data",
+      "sourceFacts": [
+        "File token version v0_14_0. Standard fast spatial damping0.9/stiffness1400; default0.9/700; slow0.9/300.",
+        "These agree with retained standard theme data; provider scope owns transport and reset, not physics execution."
+      ],
+      "affectedInvariantIds": [
+        "TP-02",
+        "TP-08"
+      ]
+    },
+    {
+      "exactURL": "https://raw.githubusercontent.com/matraic/m3e/7520f333699ceeaaf9eb7704a54fe28e14cf08af/packages/web/src/theme/ThemeElement.ts",
+      "finalURL": "https://raw.githubusercontent.com/matraic/m3e/7520f333699ceeaaf9eb7704a54fe28e14cf08af/packages/web/src/theme/ThemeElement.ts",
+      "status": 200,
+      "revision": "7520f333699ceeaaf9eb7704a54fe28e14cf08af",
+      "accessStartedAt": "2026-11-28T23:15:23.804Z",
+      "accessCompletedAt": "2026-11-28T23:15:24.033Z",
+      "access": "source read via direct authorized HTTPS",
+      "bytes": 15469,
+      "sha256": "d4f354338614ee5d0e91dddfc9844d2e883e421a45ac04a1c65240844461db5d",
+      "sourceClassification": "third-party pinned web adaptation; not official MD3",
+      "sourceFacts": [
+        "The pinned ThemeElement adapter selects sampled linear() spring easing when supported and has a separate fallback path.",
+        "Its custom-element runtime is adaptation provenance, not a normative React provider behavior oracle."
+      ],
+      "affectedInvariantIds": [
+        "TP-02",
+        "TP-08"
+      ]
+    }
+  ],
+  "retainedEvidenceReused": [
+    "test-results/ui-review/2026-11-28/theme-provider/browser-results.json",
+    "test-results/ui-review/2026-11-28/theme-provider/boundaries-results.json",
+    "test-results/ui-review/2026-11-28/theme-provider/server-results.json",
+    "test-results/ui-review/2026-11-28/theme-provider/themes.json"
+  ],
+  "newInvariantCriteria": false,
+  "invariantChanges": [],
+  "findingDelta": {
+    "added": 0,
+    "removed": 0,
+    "changed": 0,
+    "findingsCount": 0
+  },
+  "checklistDelta": [],
+  "decision": "Newly read source facts corroborate TP-01/02/04/06/08 without changing their criteria or justified exceptions; TP-03/05/07 remain web/public-contract invariants. Existing adequate measurements are reused; no affected UI rerun is necessary.",
+  "diagnostics": [
+    {
+      "id": "SOURCE-TAB-TIMING",
+      "disposition": "closed recorder/readiness artifact",
+      "description": "Initial capture saved Overview before tab navigation settled; selected-tab state was not accepted as proof. Repeated with aria-selected=true and article-specific headings.",
+      "preservedEvidence": "test-results/ui-review/2026-11-28/theme-provider/source-tab-initial-premature-metadata.json",
+      "correctedEvidence": "test-results/ui-review/2026-11-28/theme-provider/source-tab-raw-metadata.json"
+    }
+  ],
+  "remainingLimits": [
+    "No Figma parity or whole-generator algorithm certification.",
+    "Live MD3 articles expose no immutable revision; exact URLs, access timestamps and content hashes identify the accessed material.",
+    "No broader conformance or UI coverage is inferred from successful reference access."
+  ],
+  "localOnlyDoNotPublish": [
+    "source-local/",
+    "source-access-raw-metadata.json",
+    "source-tab-raw-metadata.json",
+    "source-tab-initial-premature-metadata.json"
+  ],
+  "publicationNote": "This JSON contains paraphrased source facts and metadata only. Full downloaded source text remains local and is not public evidence.",
+  "retainedPinnedParameterComparison": {
+    "status": "matched",
+    "count": 24,
+    "comparisonTime": "2026-11-28T23:18:36.751Z",
+    "dataOnlyNoUiRerun": true,
+    "comparisons": [
+      {
+        "sourceKey": "expressive-motion",
+        "themeKey": "default",
+        "parameter": "SpringFastSpatialDamping",
+        "sourceValue": 0.6,
+        "retainedValue": 0.6,
+        "match": true
+      },
+      {
+        "sourceKey": "expressive-motion",
+        "themeKey": "default",
+        "parameter": "SpringFastSpatialStiffness",
+        "sourceValue": 800,
+        "retainedValue": 800,
+        "match": true
+      },
+      {
+        "sourceKey": "expressive-motion",
+        "themeKey": "default",
+        "parameter": "SpringFastEffectsDamping",
+        "sourceValue": 1,
+        "retainedValue": 1,
+        "match": true
+      },
+      {
+        "sourceKey": "expressive-motion",
+        "themeKey": "default",
+        "parameter": "SpringFastEffectsStiffness",
+        "sourceValue": 3800,
+        "retainedValue": 3800,
+        "match": true
+      },
+      {
+        "sourceKey": "expressive-motion",
+        "themeKey": "default",
+        "parameter": "SpringDefaultSpatialDamping",
+        "sourceValue": 0.8,
+        "retainedValue": 0.8,
+        "match": true
+      },
+      {
+        "sourceKey": "expressive-motion",
+        "themeKey": "default",
+        "parameter": "SpringDefaultSpatialStiffness",
+        "sourceValue": 380,
+        "retainedValue": 380,
+        "match": true
+      },
+      {
+        "sourceKey": "expressive-motion",
+        "themeKey": "default",
+        "parameter": "SpringDefaultEffectsDamping",
+        "sourceValue": 1,
+        "retainedValue": 1,
+        "match": true
+      },
+      {
+        "sourceKey": "expressive-motion",
+        "themeKey": "default",
+        "parameter": "SpringDefaultEffectsStiffness",
+        "sourceValue": 1600,
+        "retainedValue": 1600,
+        "match": true
+      },
+      {
+        "sourceKey": "expressive-motion",
+        "themeKey": "default",
+        "parameter": "SpringSlowSpatialDamping",
+        "sourceValue": 0.8,
+        "retainedValue": 0.8,
+        "match": true
+      },
+      {
+        "sourceKey": "expressive-motion",
+        "themeKey": "default",
+        "parameter": "SpringSlowSpatialStiffness",
+        "sourceValue": 200,
+        "retainedValue": 200,
+        "match": true
+      },
+      {
+        "sourceKey": "expressive-motion",
+        "themeKey": "default",
+        "parameter": "SpringSlowEffectsDamping",
+        "sourceValue": 1,
+        "retainedValue": 1,
+        "match": true
+      },
+      {
+        "sourceKey": "expressive-motion",
+        "themeKey": "default",
+        "parameter": "SpringSlowEffectsStiffness",
+        "sourceValue": 800,
+        "retainedValue": 800,
+        "match": true
+      },
+      {
+        "sourceKey": "standard-motion",
+        "themeKey": "a",
+        "parameter": "SpringFastSpatialDamping",
+        "sourceValue": 0.9,
+        "retainedValue": 0.9,
+        "match": true
+      },
+      {
+        "sourceKey": "standard-motion",
+        "themeKey": "a",
+        "parameter": "SpringFastSpatialStiffness",
+        "sourceValue": 1400,
+        "retainedValue": 1400,
+        "match": true
+      },
+      {
+        "sourceKey": "standard-motion",
+        "themeKey": "a",
+        "parameter": "SpringFastEffectsDamping",
+        "sourceValue": 1,
+        "retainedValue": 1,
+        "match": true
+      },
+      {
+        "sourceKey": "standard-motion",
+        "themeKey": "a",
+        "parameter": "SpringFastEffectsStiffness",
+        "sourceValue": 3800,
+        "retainedValue": 3800,
+        "match": true
+      },
+      {
+        "sourceKey": "standard-motion",
+        "themeKey": "a",
+        "parameter": "SpringDefaultSpatialDamping",
+        "sourceValue": 0.9,
+        "retainedValue": 0.9,
+        "match": true
+      },
+      {
+        "sourceKey": "standard-motion",
+        "themeKey": "a",
+        "parameter": "SpringDefaultSpatialStiffness",
+        "sourceValue": 700,
+        "retainedValue": 700,
+        "match": true
+      },
+      {
+        "sourceKey": "standard-motion",
+        "themeKey": "a",
+        "parameter": "SpringDefaultEffectsDamping",
+        "sourceValue": 1,
+        "retainedValue": 1,
+        "match": true
+      },
+      {
+        "sourceKey": "standard-motion",
+        "themeKey": "a",
+        "parameter": "SpringDefaultEffectsStiffness",
+        "sourceValue": 1600,
+        "retainedValue": 1600,
+        "match": true
+      },
+      {
+        "sourceKey": "standard-motion",
+        "themeKey": "a",
+        "parameter": "SpringSlowSpatialDamping",
+        "sourceValue": 0.9,
+        "retainedValue": 0.9,
+        "match": true
+      },
+      {
+        "sourceKey": "standard-motion",
+        "themeKey": "a",
+        "parameter": "SpringSlowSpatialStiffness",
+        "sourceValue": 300,
+        "retainedValue": 300,
+        "match": true
+      },
+      {
+        "sourceKey": "standard-motion",
+        "themeKey": "a",
+        "parameter": "SpringSlowEffectsDamping",
+        "sourceValue": 1,
+        "retainedValue": 1,
+        "match": true
+      },
+      {
+        "sourceKey": "standard-motion",
+        "themeKey": "a",
+        "parameter": "SpringSlowEffectsStiffness",
+        "sourceValue": 800,
+        "retainedValue": 800,
+        "match": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,2822 @@
+{
+  "startedAt": "2026-11-28T22:09:07.483Z",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "checks": [
+    {
+      "name": "storybook real activation",
+      "status": "PASS",
+      "actual": "true",
+      "expected": "true"
+    },
+    {
+      "name": "chromium immutable fixture marker",
+      "status": "PASS",
+      "actual": "checkbox-v1",
+      "expected": "checkbox-v1"
+    },
+    {
+      "name": "chromium 48/18 geometry",
+      "status": "PASS",
+      "actual": {
+        "r": {
+          "x": 37,
+          "y": 206.15625,
+          "width": 48,
+          "height": 48
+        },
+        "i": {
+          "x": 52,
+          "y": 221.15625,
+          "width": 18,
+          "height": 18
+        }
+      },
+      "expected": "48px root,18px centered box"
+    },
+    {
+      "name": "chromium uncontrolled mouse+Space",
+      "status": "PASS",
+      "actual": {
+        "state": {
+          "aria": "false",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": false,
+          "indeterminate": false,
+          "outer": "<span role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_0_\" aria-checked=\"false\" data-testid=\"uncontrolled\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"u-label\" data-unchecked=\"\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 56.57739065313834px; --_ripple-start-x: -8.288695326569169px; --_ripple-start-y: -8.294951430084794px;\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"false\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+        },
+        "events": [
+          {
+            "id": "uncontrolled",
+            "type": "click",
+            "native": true,
+            "checked": true,
+            "prevented": false,
+            "time": 560.4000000357628
+          },
+          {
+            "id": "uncontrolled",
+            "type": "click",
+            "native": true,
+            "checked": false,
+            "prevented": false,
+            "time": 565.6999999880791
+          }
+        ]
+      },
+      "expected": "false after2activations;2native next-value events"
+    },
+    {
+      "name": "chromium wrapping label",
+      "status": "PASS",
+      "actual": {
+        "aria": "true",
+        "disabled": null,
+        "readonly": null,
+        "tabIndex": 0,
+        "checked": true,
+        "indeterminate": false,
+        "outer": "<span role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_0_\" aria-checked=\"true\" data-testid=\"uncontrolled\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"u-label\" data-checked=\"\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 56.57739065313834px; --_ripple-start-x: -8.288695326569169px; --_ripple-start-y: -8.294951430084794px;\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+      },
+      "expected": "checked"
+    },
+    {
+      "name": "chromium for/id label",
+      "status": "PASS",
+      "actual": {
+        "aria": "true",
+        "disabled": null,
+        "readonly": null,
+        "tabIndex": 0,
+        "checked": true,
+        "indeterminate": false,
+        "outer": "<span role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_1j_\" aria-checked=\"true\" data-testid=\"for-label\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"for-input-label\" data-checked=\"\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+      },
+      "expected": "checked"
+    },
+    {
+      "name": "chromium controlled+veto",
+      "status": "PASS",
+      "actual": [
+        {
+          "aria": "true",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": true,
+          "indeterminate": false,
+          "outer": "<span role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_6_\" aria-checked=\"true\" data-testid=\"controlled\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_7_-label\" data-checked=\"\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 56.57739065313834px; --_ripple-start-x: -8.288695326569169px; --_ripple-start-y: -8.294951430084794px;\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+        },
+        {
+          "aria": "false",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": false,
+          "indeterminate": false,
+          "outer": "<span data-unchecked=\"\" role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_9_\" aria-checked=\"false\" data-testid=\"fixed-false\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_a_-label\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 56.57739065313834px; --_ripple-start-x: -8.288695326569169px; --_ripple-start-y: -8.294951430084794px;\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"false\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+        },
+        {
+          "aria": "true",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": true,
+          "indeterminate": false,
+          "outer": "<span data-checked=\"\" role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_c_\" aria-checked=\"true\" data-testid=\"fixed-true\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_d_-label\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 56.57739065313834px; --_ripple-start-x: -8.288695326569169px; --_ripple-start-y: -8.294951430084794px;\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+        },
+        {
+          "aria": "false",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": false,
+          "indeterminate": false,
+          "outer": "<span data-unchecked=\"\" role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_f_\" aria-checked=\"false\" data-testid=\"veto\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_g_-label\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 56.57739065313834px; --_ripple-start-x: -8.288695326569169px; --_ripple-start-y: -8.294951430084794px;\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"false\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+        }
+      ],
+      "expected": "updating true,fixed false/true,veto false"
+    },
+    {
+      "name": "chromium mixed ownership",
+      "status": "PASS",
+      "actual": [
+        {
+          "aria": "mixed",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": true,
+          "indeterminate": true,
+          "outer": "<span data-indeterminate=\"\" role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_i_\" aria-checked=\"mixed\" data-testid=\"mixed-false\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_j_-label\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 56.57739065313834px; --_ripple-start-x: -8.288695326569169px; --_ripple-start-y: -8.294951430084794px;\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"true\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M5 12h14\"></path></svg></span></span>"
+        },
+        {
+          "aria": "mixed",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": false,
+          "indeterminate": true,
+          "outer": "<span data-indeterminate=\"\" role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_l_\" aria-checked=\"mixed\" data-testid=\"mixed-true\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_m_-label\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 56.57739065313834px; --_ripple-start-x: -8.288695326569169px; --_ripple-start-y: -8.294951430084794px;\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"true\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M5 12h14\"></path></svg></span></span>"
+        },
+        {
+          "aria": "true",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": true,
+          "indeterminate": false,
+          "outer": "<span role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_o_\" aria-checked=\"true\" data-testid=\"mixed-clear\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_p_-label\" data-checked=\"\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 56.57739065313834px; --_ripple-start-x: -8.288695326569169px; --_ripple-start-y: -8.294951430084794px;\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+        }
+      ],
+      "expected": "retained mixed,mixed,cleared true"
+    },
+    {
+      "name": "firefox immutable fixture marker",
+      "status": "PASS",
+      "actual": "checkbox-v1",
+      "expected": "checkbox-v1"
+    },
+    {
+      "name": "firefox 48/18 geometry",
+      "status": "PASS",
+      "actual": {
+        "r": {
+          "x": 37,
+          "y": 208.1666717529297,
+          "width": 48,
+          "height": 48.00001525878906
+        },
+        "i": {
+          "x": 52,
+          "y": 223.1666717529297,
+          "width": 18,
+          "height": 18
+        }
+      },
+      "expected": "48px root,18px centered box"
+    },
+    {
+      "name": "firefox uncontrolled mouse+Space",
+      "status": "PASS",
+      "actual": {
+        "state": {
+          "aria": "false",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": false,
+          "indeterminate": false,
+          "outer": "<span role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_0_\" aria-checked=\"false\" data-testid=\"uncontrolled\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"u-label\" data-unchecked=\"\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 56.804740984900626px; --_ripple-start-x: -8.402370492450313px; --_ripple-start-y: -8.56904224538px;\" data-leaving=\"true\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"false\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+        },
+        "events": [
+          {
+            "id": "uncontrolled",
+            "type": "click",
+            "native": true,
+            "checked": true,
+            "prevented": false,
+            "time": 730
+          },
+          {
+            "id": "uncontrolled",
+            "type": "click",
+            "native": true,
+            "checked": false,
+            "prevented": false,
+            "time": 735
+          }
+        ]
+      },
+      "expected": "false after2activations;2native next-value events"
+    },
+    {
+      "name": "firefox wrapping label",
+      "status": "PASS",
+      "actual": {
+        "aria": "true",
+        "disabled": null,
+        "readonly": null,
+        "tabIndex": 0,
+        "checked": true,
+        "indeterminate": false,
+        "outer": "<span role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_0_\" aria-checked=\"true\" data-testid=\"uncontrolled\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"u-label\" data-checked=\"\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 56.804740984900626px; --_ripple-start-x: -8.402370492450313px; --_ripple-start-y: -8.56904224538px;\" data-leaving=\"true\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+      },
+      "expected": "checked"
+    },
+    {
+      "name": "firefox for/id label",
+      "status": "PASS",
+      "actual": {
+        "aria": "true",
+        "disabled": null,
+        "readonly": null,
+        "tabIndex": 0,
+        "checked": true,
+        "indeterminate": false,
+        "outer": "<span role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_1j_\" aria-checked=\"true\" data-testid=\"for-label\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"for-input-label\" data-checked=\"\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+      },
+      "expected": "checked"
+    },
+    {
+      "name": "firefox controlled+veto",
+      "status": "PASS",
+      "actual": [
+        {
+          "aria": "true",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": true,
+          "indeterminate": false,
+          "outer": "<span role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_6_\" aria-checked=\"true\" data-testid=\"controlled\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_7_-label\" data-checked=\"\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 56.804740984900626px; --_ripple-start-x: -8.402370492450313px; --_ripple-start-y: -8.56904224538px;\" data-leaving=\"true\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+        },
+        {
+          "aria": "false",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": false,
+          "indeterminate": false,
+          "outer": "<span data-unchecked=\"\" role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_9_\" aria-checked=\"false\" data-testid=\"fixed-false\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_a_-label\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 57.51329062366062px; --_ripple-start-x: -9.256645311830312px; --_ripple-start-y: -8.923317064759999px;\" data-leaving=\"true\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"false\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+        },
+        {
+          "aria": "true",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": true,
+          "indeterminate": false,
+          "outer": "<span data-checked=\"\" role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_c_\" aria-checked=\"true\" data-testid=\"fixed-true\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_d_-label\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 56.80476265344749px; --_ripple-start-x: -8.402381326723745px; --_ripple-start-y: -8.569068338442495px;\" data-leaving=\"true\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+        },
+        {
+          "aria": "false",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": false,
+          "indeterminate": false,
+          "outer": "<span data-unchecked=\"\" role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_f_\" aria-checked=\"false\" data-testid=\"veto\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_g_-label\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 57.513312025256404px; --_ripple-start-x: -9.256656012628202px; --_ripple-start-y: -8.923343024346952px;\" data-leaving=\"true\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"false\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+        }
+      ],
+      "expected": "updating true,fixed false/true,veto false"
+    },
+    {
+      "name": "firefox mixed ownership",
+      "status": "PASS",
+      "actual": [
+        {
+          "aria": "mixed",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": true,
+          "indeterminate": true,
+          "outer": "<span data-indeterminate=\"\" role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_i_\" aria-checked=\"mixed\" data-testid=\"mixed-false\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_j_-label\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 56.80476265344749px; --_ripple-start-x: -8.402381326723745px; --_ripple-start-y: -8.569068338442495px;\" data-leaving=\"true\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"true\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M5 12h14\"></path></svg></span></span>"
+        },
+        {
+          "aria": "mixed",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": false,
+          "indeterminate": true,
+          "outer": "<span data-indeterminate=\"\" role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_l_\" aria-checked=\"mixed\" data-testid=\"mixed-true\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_m_-label\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 57.513312025256404px; --_ripple-start-x: -9.256656012628202px; --_ripple-start-y: -8.923343024346952px;\" data-leaving=\"true\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"true\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M5 12h14\"></path></svg></span></span>"
+        },
+        {
+          "aria": "true",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": true,
+          "indeterminate": false,
+          "outer": "<span role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_o_\" aria-checked=\"true\" data-testid=\"mixed-clear\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_p_-label\" data-checked=\"\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 56.80476265344749px; --_ripple-start-x: -8.402381326723745px; --_ripple-start-y: -8.569068338442495px;\" data-leaving=\"true\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+        }
+      ],
+      "expected": "retained mixed,mixed,cleared true"
+    },
+    {
+      "name": "webkit immutable fixture marker",
+      "status": "PASS",
+      "actual": "checkbox-v1",
+      "expected": "checkbox-v1"
+    },
+    {
+      "name": "webkit 48/18 geometry",
+      "status": "PASS",
+      "actual": {
+        "r": {
+          "x": 37,
+          "y": 206.15625,
+          "width": 48,
+          "height": 48
+        },
+        "i": {
+          "x": 52,
+          "y": 221.15625,
+          "width": 18,
+          "height": 18
+        }
+      },
+      "expected": "48px root,18px centered box"
+    },
+    {
+      "name": "webkit uncontrolled mouse+Space",
+      "status": "PASS",
+      "actual": {
+        "state": {
+          "aria": "false",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": false,
+          "indeterminate": false,
+          "outer": "<span role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_0_\" aria-checked=\"false\" data-testid=\"uncontrolled\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"u-label\" data-unchecked=\"\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 56.789943266832026px; --_ripple-start-x: -8.394971633416013px; --_ripple-start-y: -8.551221633416013px;\" data-leaving=\"true\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"false\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+        },
+        "events": [
+          {
+            "id": "uncontrolled",
+            "type": "click",
+            "native": true,
+            "checked": true,
+            "prevented": false,
+            "time": 768
+          },
+          {
+            "id": "uncontrolled",
+            "type": "click",
+            "native": true,
+            "checked": false,
+            "prevented": false,
+            "time": 776
+          }
+        ]
+      },
+      "expected": "false after2activations;2native next-value events"
+    },
+    {
+      "name": "webkit wrapping label",
+      "status": "PASS",
+      "actual": {
+        "aria": "true",
+        "disabled": null,
+        "readonly": null,
+        "tabIndex": 0,
+        "checked": true,
+        "indeterminate": false,
+        "outer": "<span role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_0_\" aria-checked=\"true\" data-testid=\"uncontrolled\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"u-label\" data-checked=\"\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 56.789943266832026px; --_ripple-start-x: -8.394971633416013px; --_ripple-start-y: -8.551221633416013px;\" data-leaving=\"true\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+      },
+      "expected": "checked"
+    },
+    {
+      "name": "webkit for/id label",
+      "status": "PASS",
+      "actual": {
+        "aria": "true",
+        "disabled": null,
+        "readonly": null,
+        "tabIndex": 0,
+        "checked": true,
+        "indeterminate": false,
+        "outer": "<span role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_1j_\" aria-checked=\"true\" data-testid=\"for-label\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"for-input-label\" data-checked=\"\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+      },
+      "expected": "checked"
+    },
+    {
+      "name": "webkit controlled+veto",
+      "status": "PASS",
+      "actual": [
+        {
+          "aria": "true",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": true,
+          "indeterminate": false,
+          "outer": "<span role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_6_\" aria-checked=\"true\" data-testid=\"controlled\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_7_-label\" data-checked=\"\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 56.789943266832026px; --_ripple-start-x: -8.394971633416013px; --_ripple-start-y: -8.551221633416013px;\" data-leaving=\"true\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+        },
+        {
+          "aria": "false",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": false,
+          "indeterminate": false,
+          "outer": "<span data-unchecked=\"\" role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_9_\" aria-checked=\"false\" data-testid=\"fixed-false\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_a_-label\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 57.498675256478734px; --_ripple-start-x: -9.249337628239367px; --_ripple-start-y: -8.905587628239367px;\" data-leaving=\"true\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"false\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+        },
+        {
+          "aria": "true",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": true,
+          "indeterminate": false,
+          "outer": "<span data-checked=\"\" role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_c_\" aria-checked=\"true\" data-testid=\"fixed-true\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_d_-label\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 56.789943266832026px; --_ripple-start-x: -8.394971633416013px; --_ripple-start-y: -8.551221633416013px;\" data-leaving=\"true\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+        },
+        {
+          "aria": "false",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": false,
+          "indeterminate": false,
+          "outer": "<span data-unchecked=\"\" role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_f_\" aria-checked=\"false\" data-testid=\"veto\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_g_-label\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 57.498675256478734px; --_ripple-start-x: -9.249337628239367px; --_ripple-start-y: -8.905587628239367px;\" data-leaving=\"true\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"false\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+        }
+      ],
+      "expected": "updating true,fixed false/true,veto false"
+    },
+    {
+      "name": "webkit mixed ownership",
+      "status": "PASS",
+      "actual": [
+        {
+          "aria": "mixed",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": true,
+          "indeterminate": true,
+          "outer": "<span data-indeterminate=\"\" role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_i_\" aria-checked=\"mixed\" data-testid=\"mixed-false\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_j_-label\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 56.789943266832026px; --_ripple-start-x: -8.394971633416013px; --_ripple-start-y: -8.551221633416013px;\" data-leaving=\"true\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"true\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M5 12h14\"></path></svg></span></span>"
+        },
+        {
+          "aria": "mixed",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": false,
+          "indeterminate": true,
+          "outer": "<span data-indeterminate=\"\" role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_l_\" aria-checked=\"mixed\" data-testid=\"mixed-true\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_m_-label\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 57.498675256478734px; --_ripple-start-x: -9.249337628239367px; --_ripple-start-y: -8.905587628239367px;\" data-leaving=\"true\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"true\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"M5 12h14\"></path></svg></span></span>"
+        },
+        {
+          "aria": "true",
+          "disabled": null,
+          "readonly": null,
+          "tabIndex": 0,
+          "checked": true,
+          "indeterminate": false,
+          "outer": "<span role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_o_\" aria-checked=\"true\" data-testid=\"mixed-clear\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\" aria-labelledby=\"base-ui-_r_p_-label\" data-checked=\"\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 56.789943266832026px; --_ripple-start-x: -8.394971633416013px; --_ripple-start-y: -8.551221633416013px;\" data-leaving=\"true\"></span></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+        }
+      ],
+      "expected": "retained mixed,mixed,cleared true"
+    }
+  ],
+  "screenshots": [
+    "chromium-states.png",
+    "firefox-states.png",
+    "webkit-states.png"
+  ],
+  "anomalies": [
+    {
+      "browser": "chromium",
+      "error": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Disabled unchecked', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <span>Disabled unchecked</span>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    9 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/checkbox/audit-v2.mts:67:61"
+    },
+    {
+      "browser": "firefox",
+      "error": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Disabled unchecked', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <span>Disabled unchecked</span>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    10 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/checkbox/audit-v2.mts:67:61"
+    },
+    {
+      "browser": "webkit",
+      "error": "locator.click: Timeout 5000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByText('Disabled unchecked', { exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <span>Disabled unchecked</span>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    9 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/checkbox/audit-v2.mts:67:61"
+    }
+  ],
+  "console": [],
+  "storybook": {
+    "url": "http://127.0.0.1:6106/iframe.html?id=components-checkbox--playground&viewMode=story",
+    "state": {
+      "aria": "false",
+      "disabled": null,
+      "readonly": null,
+      "tabIndex": 0,
+      "checked": false,
+      "indeterminate": false,
+      "outer": "<span data-unchecked=\"\" role=\"checkbox\" tabindex=\"0\" id=\"base-ui-_r_0_\" aria-checked=\"false\" aria-label=\"Travel updates\" data-error=\"false\" data-md3-checkbox=\"\" class=\"syy3ded\"><span class=\"r1et3fq5 so9gzel\" aria-hidden=\"true\"></span><span class=\"s1lwj67w\" data-indicator=\"checkbox\" data-selected=\"false\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span>"
+    },
+    "body": ""
+  },
+  "chromium": {
+    "initial": [
+      {
+        "testid": "uncontrolled",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 206.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 221.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "initial-true",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 340.5,
+          "y": 206.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 221.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "controlled",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 644,
+          "y": 206.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 221.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "fixed-false",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 947.5,
+          "y": 206.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 962.5,
+          "y": 221.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "fixed-true",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 268.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 283.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "veto",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 340.5,
+          "y": 268.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 283.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "mixed-false",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 644,
+          "y": 268.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 283.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "mixed-true",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 947.5,
+          "y": 268.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 962.5,
+          "y": 283.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "mixed-clear",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 330.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 345.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "disabled",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": -1,
+        "rect": {
+          "x": 340.5,
+          "y": 330.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 345.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "disabled-checked",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": -1,
+        "rect": {
+          "x": 644,
+          "y": 330.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 345.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "color(srgb 0.203922 0.192157 0.227451 / 0.38)"
+      },
+      {
+        "testid": "disabled-mixed",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": -1,
+        "rect": {
+          "x": 947.5,
+          "y": 330.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 962.5,
+          "y": 345.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "color(srgb 0.203922 0.192157 0.227451 / 0.38)"
+      },
+      {
+        "testid": "readonly",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 392.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 407.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "error",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 340.5,
+          "y": 392.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 407.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "error-checked",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 644,
+          "y": 392.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 407.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(168, 54, 75)"
+      },
+      {
+        "testid": "error-mixed",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 947.5,
+          "y": 392.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 962.5,
+          "y": 407.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(168, 54, 75)"
+      },
+      {
+        "testid": "no-ripple",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 454.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 469.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "for-label",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 644.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 659.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "aria-label",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 340.5,
+          "y": 644.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 659.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "labelledby",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 644,
+          "y": 644.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 659.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "tab-minus",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": -1,
+        "rect": {
+          "x": 947.5,
+          "y": 644.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 962.5,
+          "y": 659.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "hidden-checkbox",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 204.53125,
+          "y": 695.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": true,
+        "indicator": {
+          "x": 219.53125,
+          "y": 710.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "required",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 878.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 893.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "form-a",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 340.5,
+          "y": 878.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 893.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "form-b",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 644,
+          "y": 878.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 893.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": null,
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": -1,
+        "rect": {
+          "x": 947.5,
+          "y": 878.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 962.5,
+          "y": 893.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "color(srgb 0.203922 0.192157 0.227451 / 0.38)"
+      },
+      {
+        "testid": null,
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 940.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 955.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "mixed-form-off",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 340.5,
+          "y": 940.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 955.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "mixed-form-on",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 644,
+          "y": 940.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 955.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "external",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 1041.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 1056.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "fieldset-checkbox",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 53,
+          "y": 1119.75,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 68,
+          "y": 1134.75,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "narrow-checkbox",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 38,
+          "y": 1399.09375,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 53,
+          "y": 1414.09375,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "scroll-checkbox",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 1621.4375,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 1636.4375,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "hidden-parent",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 1658.4375,
+          "width": 48,
+          "height": 48
+        },
+        "display": "inline-flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 1673.4375,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "rtl-checkbox",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 1195,
+          "y": 1721.4375,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 1210,
+          "y": 1736.4375,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "nested-theme",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 50,
+          "y": 1788.4375,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 65,
+          "y": 1803.4375,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(205, 192, 236)"
+      }
+    ]
+  },
+  "firefox": {
+    "initial": [
+      {
+        "testid": "uncontrolled",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 208.1666717529297,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 223.1666717529297,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "initial-true",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 340.5,
+          "y": 208.1666717529297,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 223.1666717529297,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "controlled",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 644,
+          "y": 208.1666717529297,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 223.1666717529297,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "fixed-false",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 947.5,
+          "y": 208.1666717529297,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 962.5,
+          "y": 223.1666717529297,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "fixed-true",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 270.16668701171875,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 285.16668701171875,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "veto",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 340.5,
+          "y": 270.16668701171875,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 285.16668701171875,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "mixed-false",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 644,
+          "y": 270.16668701171875,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 285.16668701171875,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "mixed-true",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 947.5,
+          "y": 270.16668701171875,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 962.5,
+          "y": 285.16668701171875,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "mixed-clear",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 332.16668701171875,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 347.16668701171875,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "disabled",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": -1,
+        "rect": {
+          "x": 340.5,
+          "y": 332.16668701171875,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 347.16668701171875,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "disabled-checked",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": -1,
+        "rect": {
+          "x": 644,
+          "y": 332.16668701171875,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 347.16668701171875,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "color(srgb 0.203922 0.192157 0.227451 / 0.38)"
+      },
+      {
+        "testid": "disabled-mixed",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": -1,
+        "rect": {
+          "x": 947.5,
+          "y": 332.16668701171875,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 962.5,
+          "y": 347.16668701171875,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "color(srgb 0.203922 0.192157 0.227451 / 0.38)"
+      },
+      {
+        "testid": "readonly",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 394.16668701171875,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 409.16668701171875,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "error",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 340.5,
+          "y": 394.16668701171875,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 409.16668701171875,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "error-checked",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 644,
+          "y": 394.16668701171875,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 409.16668701171875,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(168, 54, 75)"
+      },
+      {
+        "testid": "error-mixed",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 947.5,
+          "y": 394.16668701171875,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 962.5,
+          "y": 409.16668701171875,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(168, 54, 75)"
+      },
+      {
+        "testid": "no-ripple",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 456.16668701171875,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 471.16668701171875,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "for-label",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 647.1666870117188,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 662.1666870117188,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "aria-label",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 340.5,
+          "y": 647.1666870117188,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 662.1666870117188,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "labelledby",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 644,
+          "y": 647.1666870117188,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 662.1666870117188,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "tab-minus",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": -1,
+        "rect": {
+          "x": 947.5,
+          "y": 647.1666870117188,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 962.5,
+          "y": 662.1666870117188,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "hidden-checkbox",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 204.5,
+          "y": 698.1666870117188,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": true,
+        "indicator": {
+          "x": 219.5,
+          "y": 713.1666870117188,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "required",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 882.1666870117188,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 897.1666870117188,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "form-a",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 340.5,
+          "y": 882.1666870117188,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 897.1666870117188,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "form-b",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 644,
+          "y": 882.1666870117188,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 897.1666870117188,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": null,
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": -1,
+        "rect": {
+          "x": 947.5,
+          "y": 882.1666870117188,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 962.5,
+          "y": 897.1666870117188,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "color(srgb 0.203922 0.192157 0.227451 / 0.38)"
+      },
+      {
+        "testid": null,
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 944.1666870117188,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 959.1666870117188,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "mixed-form-off",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 340.5,
+          "y": 944.1666870117188,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 959.1666870117188,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "mixed-form-on",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 644,
+          "y": 944.1666870117188,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 959.1666870117188,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "external",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 1045.1666259765625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 1060.1666259765625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "fieldset-checkbox",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 53,
+          "y": 1123.7666015625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 68,
+          "y": 1138.7666015625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "narrow-checkbox",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 38,
+          "y": 1404.1666259765625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 53,
+          "y": 1419.1666259765625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "scroll-checkbox",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 1626.566650390625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 1641.566650390625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "hidden-parent",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 1663.566650390625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "inline-flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 1678.566650390625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "rtl-checkbox",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 1195,
+          "y": 1726.566650390625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 1210,
+          "y": 1741.566650390625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "nested-theme",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 50,
+          "y": 1793.566650390625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 65,
+          "y": 1808.566650390625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(205, 192, 236)"
+      }
+    ]
+  },
+  "webkit": {
+    "initial": [
+      {
+        "testid": "uncontrolled",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 206.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 221.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "initial-true",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 340.5,
+          "y": 206.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 221.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "controlled",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 644,
+          "y": 206.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 221.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "fixed-false",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 947.5,
+          "y": 206.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 962.5,
+          "y": 221.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "fixed-true",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 268.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 283.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "veto",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 340.5,
+          "y": 268.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 283.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "mixed-false",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 644,
+          "y": 268.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 283.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "mixed-true",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 947.5,
+          "y": 268.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 962.5,
+          "y": 283.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "mixed-clear",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 330.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 345.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "disabled",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": -1,
+        "rect": {
+          "x": 340.5,
+          "y": 330.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 345.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "disabled-checked",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": -1,
+        "rect": {
+          "x": 644,
+          "y": 330.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 345.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "color(srgb 0.203922 0.192157 0.227451 / 0.38)"
+      },
+      {
+        "testid": "disabled-mixed",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": -1,
+        "rect": {
+          "x": 947.5,
+          "y": 330.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 962.5,
+          "y": 345.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "color(srgb 0.203922 0.192157 0.227451 / 0.38)"
+      },
+      {
+        "testid": "readonly",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 392.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 407.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "error",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 340.5,
+          "y": 392.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 407.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "error-checked",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 644,
+          "y": 392.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 407.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(168, 54, 75)"
+      },
+      {
+        "testid": "error-mixed",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 947.5,
+          "y": 392.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 962.5,
+          "y": 407.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(168, 54, 75)"
+      },
+      {
+        "testid": "no-ripple",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 454.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 469.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "for-label",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 644.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 659.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "aria-label",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 340.5,
+          "y": 644.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 659.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "labelledby",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 644,
+          "y": 644.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 659.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "tab-minus",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": -1,
+        "rect": {
+          "x": 947.5,
+          "y": 644.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 962.5,
+          "y": 659.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "hidden-checkbox",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 204.53125,
+          "y": 695.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": true,
+        "indicator": {
+          "x": 219.53125,
+          "y": 710.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "required",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 878.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 893.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "form-a",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 340.5,
+          "y": 878.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 893.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "form-b",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 644,
+          "y": 878.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 893.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": null,
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": -1,
+        "rect": {
+          "x": 947.5,
+          "y": 878.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 962.5,
+          "y": 893.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "color(srgb 0.203922 0.192157 0.227451 / 0.38)"
+      },
+      {
+        "testid": null,
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 940.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 955.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "mixed-form-off",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 340.5,
+          "y": 940.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 355.5,
+          "y": 955.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "mixed-form-on",
+        "aria": "mixed",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 644,
+          "y": 940.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 659,
+          "y": 955.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "external",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 1041.15625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 1056.15625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(101, 87, 137)"
+      },
+      {
+        "testid": "fieldset-checkbox",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 53,
+          "y": 1119.75,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 68,
+          "y": 1134.75,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "narrow-checkbox",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 38,
+          "y": 1399.0625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 53,
+          "y": 1414.0625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "scroll-checkbox",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 1621.40625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 1636.40625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "hidden-parent",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 37,
+          "y": 1658.40625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "inline-flex",
+        "hidden": false,
+        "indicator": {
+          "x": 52,
+          "y": 1673.40625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "rtl-checkbox",
+        "aria": "false",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 1195,
+          "y": 1721.40625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 1210,
+          "y": 1736.40625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "testid": "nested-theme",
+        "aria": "true",
+        "role": "checkbox",
+        "tabIndex": 0,
+        "rect": {
+          "x": 50,
+          "y": 1788.40625,
+          "width": 48,
+          "height": 48
+        },
+        "display": "flex",
+        "hidden": false,
+        "indicator": {
+          "x": 65,
+          "y": 1803.40625,
+          "width": 18,
+          "height": 18
+        },
+        "fill": "rgb(205, 192, 236)"
+      }
+    ]
+  },
+  "finishedAt": "2026-11-28T22:09:27.559Z"
+}

@@ -1,0 +1,510 @@
+{
+  "engines": {
+    "chromium": {
+      "version": "156.0.8078.4",
+      "failures": [
+        {
+          "name": "CS-01 hidden matches bare div",
+          "status": "FAIL",
+          "actual": {
+            "rect": {
+              "x": 25,
+              "y": 127.265625,
+              "width": 600,
+              "height": 48,
+              "top": 127.265625,
+              "right": 625,
+              "bottom": 175.265625,
+              "left": 25
+            },
+            "display": "flex",
+            "hidden": true,
+            "native": "none"
+          }
+        }
+      ],
+      "console": []
+    },
+    "firefox": {
+      "version": "157.0",
+      "failures": [
+        {
+          "name": "CS-01 hidden matches bare div",
+          "status": "FAIL",
+          "actual": {
+            "rect": {
+              "x": 25,
+              "y": 130.28334045410156,
+              "width": 600,
+              "height": 48,
+              "top": 130.28334045410156,
+              "right": 625,
+              "bottom": 178.28334045410156,
+              "left": 25
+            },
+            "display": "flex",
+            "hidden": true,
+            "native": "none"
+          }
+        }
+      ],
+      "console": []
+    },
+    "webkit": {
+      "version": "27.2",
+      "failures": [
+        {
+          "name": "CS-01 hidden matches bare div",
+          "status": "FAIL",
+          "actual": {
+            "rect": {
+              "x": 25,
+              "y": 127.265625,
+              "width": 600,
+              "height": 48,
+              "top": 127.265625,
+              "right": 625,
+              "bottom": 175.265625,
+              "left": 25
+            },
+            "display": "flex",
+            "hidden": true,
+            "native": "none"
+          }
+        }
+      ],
+      "console": []
+    }
+  },
+  "touchEvents": [
+    {
+      "type": "layout-click",
+      "value": 0,
+      "time": 743.3000000119209
+    },
+    {
+      "type": "layout-click",
+      "value": 0,
+      "time": 765.6999999880791
+    }
+  ],
+  "motion": {
+    "normal": {
+      "child": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "CS-08-set-in-parent",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-alpha-in-set",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-gamma-in-set",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-height",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-y",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-gap",
+            "samples": 48
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 51.299999952316284,
+        "truncated": false,
+        "samplingAdequate": false,
+        "poseFrames": 48,
+        "animationFrames": 36
+      },
+      "overlay": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "CS-10-alpha-in-set",
+            "samples": 35
+          },
+          {
+            "rule": "CS-10-set-in-popup",
+            "samples": 0
+          }
+        ],
+        "insufficient": [
+          {
+            "rule": "CS-10-set-in-popup",
+            "samples": 0
+          }
+        ],
+        "maxFrameGapMs": 20.400000035762787,
+        "truncated": false,
+        "samplingAdequate": false,
+        "poseFrames": 38
+      },
+      "end": {
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000,
+          "innerHeight": 780
+        },
+        "marker": "chip-set-v1",
+        "viteOverlay": false,
+        "rootRef": "DIV",
+        "set": {
+          "x": 398,
+          "y": 449,
+          "width": 288,
+          "height": 96,
+          "right": 686,
+          "bottom": 545,
+          "role": "toolbar",
+          "name": "Audit chips",
+          "labelledby": null,
+          "orientation": "horizontal",
+          "direction": "ltr",
+          "gap": "16px 8px",
+          "padding": "8px 0px",
+          "display": "flex",
+          "hidden": false,
+          "tabIndex": -1,
+          "disabled": null,
+          "forwarded": "forwarded"
+        },
+        "chips": [
+          {
+            "x": 398,
+            "y": 457,
+            "width": 86.546875,
+            "height": 32,
+            "right": 484.546875,
+            "bottom": 489,
+            "id": "alpha-chip",
+            "text": "Alpha",
+            "selected": "false",
+            "fontSize": "14px",
+            "radius": "12px"
+          },
+          {
+            "x": 492.546875,
+            "y": 457,
+            "width": 118.375,
+            "height": 32,
+            "right": 610.921875,
+            "bottom": 489,
+            "id": "beta-chip",
+            "text": "Beta disabled",
+            "selected": "false",
+            "fontSize": "14px",
+            "radius": "8px"
+          },
+          {
+            "x": 398,
+            "y": 505,
+            "width": 81.53125,
+            "height": 32,
+            "right": 479.53125,
+            "bottom": 537,
+            "id": "gamma-chip",
+            "text": "Gamma",
+            "selected": "false",
+            "fontSize": "14px",
+            "radius": "12px"
+          },
+          {
+            "x": 487.53125,
+            "y": 505,
+            "width": 64.921875,
+            "height": 32,
+            "right": 552.453125,
+            "bottom": 537,
+            "id": "delta-chip",
+            "text": "Delta",
+            "selected": "false",
+            "fontSize": "14px",
+            "radius": "8px"
+          }
+        ],
+        "controls": [
+          {
+            "x": 399,
+            "y": 458,
+            "width": 84.546875,
+            "height": 30,
+            "right": 483.546875,
+            "bottom": 488,
+            "text": "Alpha",
+            "label": null,
+            "tabIndex": 0,
+            "disabled": false,
+            "pressed": "false",
+            "afterInset": "-9px"
+          },
+          {
+            "x": 493.546875,
+            "y": 458,
+            "width": 116.375,
+            "height": 30,
+            "right": 609.921875,
+            "bottom": 488,
+            "text": "Beta disabled",
+            "label": null,
+            "tabIndex": -1,
+            "disabled": true,
+            "pressed": "false",
+            "afterInset": "-9px"
+          },
+          {
+            "x": 399,
+            "y": 506,
+            "width": 79.53125,
+            "height": 30,
+            "right": 478.53125,
+            "bottom": 536,
+            "text": "Gamma",
+            "label": null,
+            "tabIndex": -1,
+            "disabled": false,
+            "pressed": "false",
+            "afterInset": "-9px"
+          },
+          {
+            "x": 488.53125,
+            "y": 506,
+            "width": 62.921875,
+            "height": 30,
+            "right": 551.453125,
+            "bottom": 536,
+            "text": "Delta",
+            "label": null,
+            "tabIndex": -1,
+            "disabled": false,
+            "pressed": null,
+            "afterInset": "-9px"
+          }
+        ],
+        "scroll": {
+          "width": 1000,
+          "height": 780
+        },
+        "events": []
+      },
+      "videoPath": "artifacts/videos/page@99ee257cf768a32144cf111fc1b779ac.webm"
+    },
+    "reduced": {
+      "child": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "CS-08-set-in-parent",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-alpha-in-set",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-gamma-in-set",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-height",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-y",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-gap",
+            "samples": 48
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 51.69999998807907,
+        "truncated": false,
+        "samplingAdequate": false,
+        "poseFrames": 48,
+        "animationFrames": 0
+      },
+      "overlay": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "CS-10-alpha-in-set",
+            "samples": 36
+          },
+          {
+            "rule": "CS-10-set-in-popup",
+            "samples": 0
+          }
+        ],
+        "insufficient": [
+          {
+            "rule": "CS-10-set-in-popup",
+            "samples": 0
+          }
+        ],
+        "maxFrameGapMs": 28.30000001192093,
+        "truncated": false,
+        "samplingAdequate": false,
+        "poseFrames": 40
+      },
+      "end": {
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000,
+          "innerHeight": 780
+        },
+        "marker": "chip-set-v1",
+        "viteOverlay": false,
+        "rootRef": "DIV",
+        "set": {
+          "x": 398,
+          "y": 449,
+          "width": 288,
+          "height": 96,
+          "right": 686,
+          "bottom": 545,
+          "role": "toolbar",
+          "name": "Audit chips",
+          "labelledby": null,
+          "orientation": "horizontal",
+          "direction": "ltr",
+          "gap": "16px 8px",
+          "padding": "8px 0px",
+          "display": "flex",
+          "hidden": false,
+          "tabIndex": -1,
+          "disabled": null,
+          "forwarded": "forwarded"
+        },
+        "chips": [
+          {
+            "x": 398,
+            "y": 457,
+            "width": 86.546875,
+            "height": 32,
+            "right": 484.546875,
+            "bottom": 489,
+            "id": "alpha-chip",
+            "text": "Alpha",
+            "selected": "false",
+            "fontSize": "14px",
+            "radius": "12px"
+          },
+          {
+            "x": 492.546875,
+            "y": 457,
+            "width": 118.375,
+            "height": 32,
+            "right": 610.921875,
+            "bottom": 489,
+            "id": "beta-chip",
+            "text": "Beta disabled",
+            "selected": "false",
+            "fontSize": "14px",
+            "radius": "8px"
+          },
+          {
+            "x": 398,
+            "y": 505,
+            "width": 81.53125,
+            "height": 32,
+            "right": 479.53125,
+            "bottom": 537,
+            "id": "gamma-chip",
+            "text": "Gamma",
+            "selected": "false",
+            "fontSize": "14px",
+            "radius": "12px"
+          },
+          {
+            "x": 487.53125,
+            "y": 505,
+            "width": 64.921875,
+            "height": 32,
+            "right": 552.453125,
+            "bottom": 537,
+            "id": "delta-chip",
+            "text": "Delta",
+            "selected": "false",
+            "fontSize": "14px",
+            "radius": "8px"
+          }
+        ],
+        "controls": [
+          {
+            "x": 399,
+            "y": 458,
+            "width": 84.546875,
+            "height": 30,
+            "right": 483.546875,
+            "bottom": 488,
+            "text": "Alpha",
+            "label": null,
+            "tabIndex": 0,
+            "disabled": false,
+            "pressed": "false",
+            "afterInset": "-9px"
+          },
+          {
+            "x": 493.546875,
+            "y": 458,
+            "width": 116.375,
+            "height": 30,
+            "right": 609.921875,
+            "bottom": 488,
+            "text": "Beta disabled",
+            "label": null,
+            "tabIndex": -1,
+            "disabled": true,
+            "pressed": "false",
+            "afterInset": "-9px"
+          },
+          {
+            "x": 399,
+            "y": 506,
+            "width": 79.53125,
+            "height": 30,
+            "right": 478.53125,
+            "bottom": 536,
+            "text": "Gamma",
+            "label": null,
+            "tabIndex": -1,
+            "disabled": false,
+            "pressed": "false",
+            "afterInset": "-9px"
+          },
+          {
+            "x": 488.53125,
+            "y": 506,
+            "width": 62.921875,
+            "height": 30,
+            "right": 551.453125,
+            "bottom": 536,
+            "text": "Delta",
+            "label": null,
+            "tabIndex": -1,
+            "disabled": false,
+            "pressed": null,
+            "afterInset": "-9px"
+          }
+        ],
+        "scroll": {
+          "width": 1000,
+          "height": 780
+        },
+        "events": []
+      },
+      "videoPath": "artifacts/videos/page@aeefb248da5515e6d0d3b78b5dca096a.webm"
+    }
+  },
+  "failures": []
+}

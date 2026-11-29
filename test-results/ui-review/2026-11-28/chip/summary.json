@@ -1,0 +1,306 @@
+{
+  "component": "Chip",
+  "slug": "chip",
+  "result": "FAIL",
+  "discoverySavedAt": "2026-11-29T21:30:09.497Z",
+  "firstUiCheckAt": "2026-11-29T21:34:04.894Z",
+  "completedAt": "2026-11-29T21:47:25.660Z",
+  "initialInventorySha256": "849fb58a3852d5c93ffab8d7da8b640093c42ead918031789fb8ec7b233a735d",
+  "initialInventoryMtime": "2026-11-29T21:30:09.521Z",
+  "environment": {
+    "os": "macOS arm64",
+    "browsers": [
+      {
+        "name": "Chromium",
+        "version": "156.0.8078.4"
+      },
+      {
+        "name": "Firefox",
+        "version": "157.0",
+        "workaround": "CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-chip"
+      },
+      {
+        "name": "WebKit",
+        "version": "27.2"
+      }
+    ],
+    "node": "26.13.1",
+    "playwright": "1.64.1",
+    "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+    "consumer": "built package; Storybook6106 / diagnostic Vite6206 / production Next3100"
+  },
+  "browsers": [
+    {
+      "name": "Chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "Firefox",
+      "version": "157.0",
+      "workaround": "CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-chip"
+    },
+    {
+      "name": "WebKit",
+      "version": "27.2"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/chip/report.md",
+        "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/motion-control-summary.json",
+        "test-results/ui-review/2026-11-28/chip/raw/production-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/final-support-v2-results.json"
+      ],
+      "limits": "C06 native selection/actions/cancellation pass; C10 hidden actions remain operable (CH-QA-001)."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/chip/report.md",
+        "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/motion-control-summary.json",
+        "test-results/ui-review/2026-11-28/chip/raw/production-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/final-support-v2-results.json"
+      ],
+      "limits": "Ordinary focus/removal pass; actual Tab reaches hidden action."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/chip/report.md",
+        "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/motion-control-summary.json",
+        "test-results/ui-review/2026-11-28/chip/raw/production-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/final-support-v2-results.json"
+      ],
+      "limits": "Viewed source-based anatomy; hidden tokens still visible. No baseline/Figma signoff."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/chip/report.md",
+        "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/motion-control-summary.json",
+        "test-results/ui-review/2026-11-28/chip/raw/production-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/final-support-v2-results.json"
+      ],
+      "limits": "36 real-clock paired/native-video controls;34 meet cadence,2 exceed50ms; no sampled spatial violations."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/chip/report.md",
+        "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/motion-control-summary.json",
+        "test-results/ui-review/2026-11-28/chip/raw/production-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/final-support-v2-results.json"
+      ],
+      "limits": "Hidden roots occupy32px layout; recorded motion geometry stable within tested adequate scopes."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/chip/report.md",
+        "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/motion-control-summary.json",
+        "test-results/ui-review/2026-11-28/chip/raw/production-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/final-support-v2-results.json"
+      ],
+      "limits": "Hidden AX exposure and official48px target deviation; default native-control axe zero, custom replacements separately owned."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/chip/report.md",
+        "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/motion-control-summary.json",
+        "test-results/ui-review/2026-11-28/chip/raw/production-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/final-support-v2-results.json"
+      ],
+      "limits": "Ordinary keyboard/removal works; hidden action remains actual Tab stop in all engines."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/chip/report.md",
+        "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/motion-control-summary.json",
+        "test-results/ui-review/2026-11-28/chip/raw/production-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/final-support-v2-results.json"
+      ],
+      "limits": "Emulated taps route correctly but independent horizontal targets are33–34px; physical touch unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/chip/report.md",
+        "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/motion-control-summary.json",
+        "test-results/ui-review/2026-11-28/chip/raw/production-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/final-support-v2-results.json"
+      ],
+      "limits": "320/1280px resize,160px constrained token, viewed RTL/ellipsis and usable action coverage. Full browser text zoom not claimed."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/chip/report.md",
+        "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/motion-control-summary.json",
+        "test-results/ui-review/2026-11-28/chip/raw/production-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/final-support-v2-results.json"
+      ],
+      "limits": "Forms/fieldset/overlay/constrained hosts work; native hidden root contract fails."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/chip/report.md",
+        "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/motion-control-summary.json",
+        "test-results/ui-review/2026-11-28/chip/raw/production-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/final-support-v2-results.json"
+      ],
+      "limits": "Light/dark/forest viewed; Chromium/Firefox settled forced colors checked; WebKit unsupported adjustment and complete contrast sweep unverified."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/chip/report.md",
+        "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/motion-control-summary.json",
+        "test-results/ui-review/2026-11-28/chip/raw/production-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/final-support-v2-results.json"
+      ],
+      "limits": "Logical geometry/Arabic names and actual delete routing checked; ChipSet-owned navigation not separately claimed."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/chip/report.md",
+        "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/motion-control-summary.json",
+        "test-results/ui-review/2026-11-28/chip/raw/production-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/final-support-v2-results.json"
+      ],
+      "limits": "Production JS-disabled CSS/HTML and hydrated single transition without console errors in all3 engines."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/chip/report.md",
+        "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/motion-control-summary.json",
+        "test-results/ui-review/2026-11-28/chip/raw/production-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/final-support-v2-results.json"
+      ],
+      "limits": "Real passive-page Flight lacks Chip client references; dispatcher/content emitted boundaries preserved."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/chip/report.md",
+        "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/motion-control-summary.json",
+        "test-results/ui-review/2026-11-28/chip/raw/production-results.json",
+        "test-results/ui-review/2026-11-28/chip/raw/final-support-v2-results.json"
+      ],
+      "limits": "Shared confirmed findings reproduced in Chromium156,Firefox157,WebKit27.2; scoped ordinary behavior works."
+    }
+  ],
+  "findingsCount": 3,
+  "confirmedFindingsCount": 2,
+  "proposedFindingsCount": 1,
+  "methodologyGaps": [
+    "Required public design docs exposed implementer verification claims before discovery; explicitly recorded, not used as outcomes.",
+    "Original broad C05 input non-color cue was an unsupported overgeneralization; retained and corrected after observation with affected rerun.",
+    "Diagnostic operational PASS labels for measurement/axe collection are not product verdicts; report independently examines arrays and deviations.",
+    "First target-grid summary merged neighboring owners; original preserved and root-specific grid/control rerun.",
+    "Stable-waiting locator interruption was not meaningful rapid input and caused automation scroll; direct mouse control discriminated in the same fixture and compact native recorder.",
+    "Two setup errors (motion import path, Axe implicit context) retained and corrected in fresh diagnostic script versions.",
+    "Native25fps frame timestamps do not guarantee exact document-clock alignment or sub-frame coverage; gap limits retained."
+  ],
+  "unverified": [
+    "Chromium standard normal entry53ms and expressive reduced entry53.2ms rAF gaps exceed initial50ms limit.",
+    "WebKit real forced-color-adjust behavior unsupported despite media match; full all-state contrast sweep not measured.",
+    "Original mandatory non-color input-selection cue oracle lacks source support; revised pressed-state input contract verified.",
+    "Figma parity, human baseline signoff, real assistive technologies, physical touch devices, native Linux visual baselines, full browser text-only zoom, production performance/tree-shaking budgets, and velocity-preserving motion.",
+    "Audit-only scope contains no implementation fix or independent fix re-verification."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/chip/images/chromium-storybook.png",
+    "test-results/ui-review/2026-11-28/chip/images/chromium-overview.png",
+    "test-results/ui-review/2026-11-28/chip/images/firefox-overview.png",
+    "test-results/ui-review/2026-11-28/chip/images/chromium-narrow-rtl.png",
+    "test-results/ui-review/2026-11-28/chip/images/webkit-narrow-rtl.png",
+    "test-results/ui-review/2026-11-28/chip/images/chromium-large-text.png",
+    "test-results/ui-review/2026-11-28/chip/images/webkit-dark-brand.png",
+    "test-results/ui-review/2026-11-28/chip/images/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/chip/images/chromium-nested-overlay.png",
+    "test-results/ui-review/2026-11-28/chip/images/chromium-remove-hover-v2.png",
+    "test-results/ui-review/2026-11-28/chip/images/chromium-remove-focus-v2.png",
+    "test-results/ui-review/2026-11-28/chip/images/firefox-hidden-proof-v2.png",
+    "test-results/ui-review/2026-11-28/chip/images/chromium-production.png",
+    "test-results/ui-review/2026-11-28/chip/images/native-probe.png",
+    "test-results/ui-review/2026-11-28/chip/images/control-chromium-expressive-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/chip/images/control-chromium-standard-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/chip/images/control-chromium-expressive-reduce-native-contact.png",
+    "test-results/ui-review/2026-11-28/chip/images/control-firefox-expressive-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/chip/images/control-firefox-standard-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/chip/images/control-firefox-expressive-reduce-native-contact.png",
+    "test-results/ui-review/2026-11-28/chip/images/control-webkit-expressive-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/chip/images/control-webkit-standard-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/chip/images/control-webkit-expressive-reduce-native-contact.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/chip/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/chip/source-access-control.json"
+  ],
+  "nativeEvidence": {
+    "recordings": 36,
+    "totalFrames": 2206,
+    "adequateSamplingRecords": 34,
+    "maxFrameGapMs": 53.2,
+    "pairedSamplesMinimum": 42,
+    "truncatedRecords": 0,
+    "sampledSpatialViolations": 0,
+    "videoFps": 25,
+    "contactSheetsActuallyViewed": 9
+  },
+  "closure": "All own browser contexts/browsers and bounded commands have completed. No shared service was stopped; no product/test/baseline files edited, no Issues/uploads or human signoff."
+}

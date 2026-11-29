@@ -1,0 +1,11 @@
+import { chromium } from '@playwright/test';
+import { writeFile } from 'node:fs/promises';
+const out='test-results/ui-review/2026-11-28/avatar';
+const browser=await chromium.launch();const page=await browser.newPage({viewport:{width:2000,height:360}});
+await page.goto('http://127.0.0.1:6206/test-results/ui-review/2026-11-28/avatar/native-v2.html');
+const src='http://127.0.0.1:6206/test-results/ui-review/2026-11-28/avatar/videos/page@cb67de17754a70df5885066f9cc2db60.webm';
+await page.setContent(`<html><head><title>Avatar native lifecycle frames</title></head><body style="margin:0;display:grid;grid-template-columns:repeat(4,500px);font:16px sans-serif">${[3,3.1,3.2,3.3,3.4,3.5,3.6,3.7].map((t)=>`<div>${t}s native frame (spatial crop)<div style="width:500px;height:140px;overflow:hidden"><video data-time="${t}" src="${src}" muted preload="auto" style="display:block;width:1000px;height:1000px;transform:translateY(-380px)"></video></div></div>`).join('')}</body></html>`);
+const result=await page.locator('video').evaluateAll(async(nodes)=>Promise.all(nodes.map(async(n)=>{await new Promise((resolve,reject)=>{if(n.readyState>=2){resolve();return}n.addEventListener('loadeddata',resolve,{once:true});n.addEventListener('error',reject,{once:true})});n.pause();await new Promise((resolve)=>{n.addEventListener('seeked',resolve,{once:true});n.currentTime=Number(n.dataset.time)});return{requested:Number(n.dataset.time),actual:n.currentTime}})));
+await page.screenshot({path:`${out}/images/native-lifecycle-contact.png`});
+await writeFile(`${out}/raw/native-lifecycle-review.json`,JSON.stringify({method:'Chromium native decoding of recorded25fps video; display crop only; 0.1s samples do not establish every frame or subframe absence',frames:result},null,2));
+await browser.close();

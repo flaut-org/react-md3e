@@ -1,0 +1,105 @@
+{
+  "recordedAt": "2026-11-29T22:47:19.794Z",
+  "policy": "All original diagnostic UI attempts retained; corrections use fresh immutable harness modules. No product/test/baseline changes.",
+  "attempts": [
+    {
+      "id": "D01",
+      "kind": "invalid localized locator",
+      "artifact": "audit-v1-results.json:rtl-large-dark-brand",
+      "error": "English /Choose date range/ locator times out against Ukrainian locale",
+      "disposition": "Fixture locator corrected to native aria-haspopup in fresh harness/runner; followup rtl-large-corrected completes. No product failure."
+    },
+    {
+      "id": "D02",
+      "kind": "invalid constrained mobile fixture",
+      "artifacts": [
+        "audit-v1-results.json:touch",
+        "touch-failed.png"
+      ],
+      "error": "Native fieldset min-content constraint produces oversized parent and opener interception",
+      "disposition": "Fresh harness-v3 minWidth0 + viewport meta/version/innerWidth/clientWidth/scrollWidth guard; actual touch rerun completes. Original image/log retained."
+    },
+    {
+      "id": "D03",
+      "kind": "fixture accessibility omission",
+      "artifact": "audit-v1-results.json:axe-baseline",
+      "error": "html-has-lang on diagnostic HTML",
+      "disposition": "Fresh immutable HTML has lang=en. Corrected Chromium and Firefox axe zero; WebKit guards retained separately, not excluded."
+    },
+    {
+      "id": "D04",
+      "kind": "premature endpoint observation",
+      "artifact": "audit-v1-results.json",
+      "error": "300ms snapshots can retain exiting dialog DOM/focus",
+      "disposition": "Settled hidden/focus rerun in followup-v1-results.json passes. No stale-layer claim from original samples."
+    },
+    {
+      "id": "D05",
+      "kind": "invalid early-ref positive control",
+      "artifact": "followup-v1-results.json:late-early-container-control",
+      "error": "Initially rendered later sibling ref may attach after picker layout effect",
+      "disposition": "Retained both outcomes; static host existing before React mount is the valid positive control in discriminate-v1-results.json/evidence-v1.json."
+    },
+    {
+      "id": "D06",
+      "kind": "driver/selection-sensitive replacement",
+      "artifacts": [
+        "discriminate-v1-results.json",
+        "final-controls.json",
+        "firefox-single-input-filled.png"
+      ],
+      "error": "Unfocused Firefox fill uses insertCompositionText and appends after first-section focus selection",
+      "disposition": "Explicit locale/format, equivalent DateRangeField, real digits, pre-focused fill/select-all insertion retained. Correct canonical result after explicit focus. Physical composition and duplicate callbacks remain unverified, not a confirmed parser finding."
+    },
+    {
+      "id": "D07",
+      "kind": "unresolved native paint anomaly",
+      "artifacts": [
+        "native-frames/normal-2.20.png",
+        "no-preference-native-motion.webm",
+        "clean-native-frames/no-preference-contact.png"
+      ],
+      "error": "Partial background paint bands in original normal native recording",
+      "disposition": "Screenshot-free control has intact backgrounds; exact attribution unresolved and broad visual-motion claim UNVERIFIED. Original recording retained."
+    },
+    {
+      "id": "D08",
+      "kind": "unsettled rapid focus sampling",
+      "artifacts": [
+        "discriminate-v1-results.json",
+        "final-controls.json"
+      ],
+      "error": "Zero-gap Tab stream sees guard/background before queued rAF focus restoration",
+      "disposition": "40ms settled sequence stays inside. Physical AT/burst outcome not established; keyboard continuous-containment claim UNVERIFIED."
+    },
+    {
+      "id": "D09",
+      "kind": "tooling dependency unavailable",
+      "command": "python3 contact sheet script importing PIL",
+      "error": "ModuleNotFoundError: No module named 'PIL'",
+      "disposition": "No installation; existing sharp used by contact-sheets.mjs. Resulting images actually viewed."
+    },
+    {
+      "id": "D10",
+      "kind": "metadata probe expected nonzero",
+      "command": "ffmpeg-mac -hide_banner -i no-preference-native-motion.webm",
+      "exitCode": 1,
+      "error": "At least one output file must be specified",
+      "disposition": "Metadata displayed successfully; not a UI test failure. Clean extraction script preserves probe stderr and uses actual frame outputs."
+    },
+    {
+      "id": "D11",
+      "kind": "diagnostic reader typo",
+      "command": "Ad hoc node JSON summarizer",
+      "error": "SyntaxError: Unexpected token ')' in console.log",
+      "disposition": "Read-only command corrected. No evidence files changed or UI check outcomes affected."
+    },
+    {
+      "id": "D12",
+      "kind": "read-path correction",
+      "command": "cat packages/react-md3e/src/components/theme-provider/theme-provider.types.ts",
+      "error": "No such file; actual module lives under src/theme/theme-provider",
+      "disposition": "Correct path read. No behavior inference from error."
+    }
+  ]
+}

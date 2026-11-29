@@ -1,0 +1,168 @@
+[
+  {
+    "component": "Collapsible",
+    "environment": {
+      "os": "macOS 27.2.1",
+      "architecture": "arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "viewports": "1000x800 / 1000x900 / 390x700 / 320x600; DPR 1",
+      "input": "Real browser mouse/keyboard and emulated trusted touch",
+      "fixture": "Built public package in isolated Vite, built Storybook and production Next"
+    },
+    "invariantIds": [
+      "C-IN1",
+      "C-XB1"
+    ],
+    "affectedComponents": [
+      "Collapsible"
+    ],
+    "id": "C-F01",
+    "title": "Non-native Collapsible triggers lose button semantics and keyboard activation",
+    "category": "accessibility",
+    "severity": "high",
+    "priority": "P1",
+    "confidence": "confirmed",
+    "description": "The public trigger contract accepts a prop/ref-forwarding ReactElement, but intrinsic span and forwarding-function div triggers are composed with Base UI nativeButton=true. They receive tabindex and aria-expanded without a button role. Mouse/touch activation can open the panel, while Enter and Space do not toggle or emit a disclosure callback. Both cases reproduce in all three actual browser engines. Native forwarding-function buttons and direct Base UI nativeButton=false controls work.",
+    "steps": [
+      "Open the retained investigation.html harness through diagnostic Vite, or render <Collapsible trigger={<span>More details</span>}>Details</Collapsible> from the built public package.",
+      "Repeat with a forwardRef function that spreads DOM props/ref onto a div.",
+      "Focus the trigger using normal Tab or HTMLElement.focus and press Enter, then Space.",
+      "Compare aria-expanded, role, callback counts and accessible snapshot with a forwarding native button and the explicit Base UI non-native-mode controls.",
+      "Click the non-native trigger to confirm that the pointer path and ref forwarding still work."
+    ],
+    "expected": "Every accepted disclosure trigger is exposed as a button and toggles once from Enter or Space when focused; native and non-native composition select correct underlying button semantics.",
+    "actual": "The span/div have no role, remain aria-expanded=false after Enter and Space and emit no keyboard callback. Pointer opens them. Axe reports aria-allowed-attr on both, and the browser console reports the nativeButton=true mismatch. Actual refs reach the DOM nodes; supported native-button controls pass.",
+    "sources": [
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
+        "note": "Disclosure control has button semantics and Enter/Space activation; read in real browser 2026-11-29."
+      },
+      {
+        "url": "https://base-ui.com/react/components/collapsible",
+        "note": "Base UI Trigger nativeButton must be false for non-native render elements; explicit control succeeds."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/collapsible.md",
+        "note": "Optional trigger element forwarding props/ref; no native-button-only restriction."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/collapsible/collapsible.types.ts",
+        "note": "Public trigger is ReactElement; no nativeButton escape hatch."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/collapsible/images/finding-non-native-trigger-contact.png",
+      "test-results/ui-review/2026-11-28/collapsible/raw/supplemental-results.json",
+      "test-results/ui-review/2026-11-28/collapsible/raw/chromium-axe-trigger-controls.json",
+      "test-results/ui-review/2026-11-28/collapsible/raw/firefox-axe-trigger-controls.json",
+      "test-results/ui-review/2026-11-28/collapsible/raw/webkit-axe-trigger-controls.json",
+      "test-results/ui-review/2026-11-28/collapsible/investigation-v1.tsx"
+    ],
+    "rootCause": "Collapsible always renders BaseCollapsible.Trigger with id and render but never selects/exposes nativeButton mode. The Base UI Trigger default is true, unlike the required non-native mode. This affects both intrinsic non-native and forwarding-function DOM nodes; it is not evidence of a function-type-only heuristic.",
+    "suggestedSolution": "Provide a deliberate native/non-native trigger semantic mode or robust adapter and pass the correct nativeButton value to Base UI. Preserve native button behavior. Do not infer actual native DOM semantics from typeof function alone; align documented/type-accepted composition with supported behavior.",
+    "acceptanceCriteria": [
+      "Intrinsic non-native and prop/ref-forwarding function triggers have role=button and meaningful expanded/controls state.",
+      "Real Tab, Enter and Space operate each accepted trigger exactly once in Chromium, Firefox and WebKit.",
+      "Native forwarding button controls retain native disabled/form behavior.",
+      "Disabled non-native triggers cannot activate; no nativeButton mismatch console errors or relevant axe violations."
+    ],
+    "regressionRecommendations": [
+      "Add requirement IDs to the specification registry and colocated behavioral/quality tests for both intrinsic and forwarding-function non-native triggers.",
+      "Compare pointer-first and keyboard-first entry, actual active element, callback counts and accessible roles.",
+      "Keep a native forwarding-function and explicit primitive non-native-mode control so role/keyboard regressions cannot hide behind ref or OS-focus assumptions."
+    ]
+  },
+  {
+    "component": "Collapsible",
+    "environment": {
+      "os": "macOS 27.2.1",
+      "architecture": "arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "viewports": "1000x800 / 1000x900 / 390x700 / 320x600; DPR 1",
+      "input": "Real browser mouse/keyboard and emulated trusted touch",
+      "fixture": "Built public package in isolated Vite, built Storybook and production Next"
+    },
+    "invariantIds": [
+      "C-IN1",
+      "C-XB1"
+    ],
+    "affectedComponents": [
+      "Collapsible"
+    ],
+    "id": "C-F02",
+    "title": "A consumer trigger ID breaks the default Collapsible panel accessible name",
+    "category": "accessibility",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "When a consumer supplies id on the trigger element, Base UI composition retains that ID in the DOM. Collapsible still labels the panel with its generated triggerId. The reference points at no element and the expanded region has no accessible name. The generated-ID and explicit panel aria-labelledby controls retain correct names in all three browser engines.",
+    "steps": [
+      "Render <Collapsible id=\"custom\" trigger={<button id=\"consumer-id\" type=\"button\">Custom id disclosure</button>}>Details</Collapsible>.",
+      "Activate the native trigger.",
+      "Inspect the actual trigger ID, panel aria-labelledby and expanded region accessible name.",
+      "Compare with an omitted trigger ID and with panelProps={{\"aria-labelledby\":\"consumer-id\"}}."
+    ],
+    "expected": "Default panel labelling refers to the actual rendered trigger ID, giving the expanded region the trigger name while preserving explicit panel naming overrides.",
+    "actual": "Actual trigger id is consumer-id; panel aria-labelledby is custom-trigger, which does not exist. Actual accessible snapshot is an unnamed region. Activation and aria-controls still work, and the explicit-label control names correctly.",
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/collapsible.md",
+        "note": "The trigger names the panel region by default; trigger element forwards native props/ref."
+      },
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/",
+        "note": "Disclosure semantics associate visible content and its control; wrapper explicitly promises the additional region naming."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/collapsible/images/finding-custom-id-name-contact.png",
+      "test-results/ui-review/2026-11-28/collapsible/raw/supplemental-results.json",
+      "test-results/ui-review/2026-11-28/collapsible/raw/audit-results.json",
+      "test-results/ui-review/2026-11-28/collapsible/investigation-v1.tsx"
+    ],
+    "rootCause": "The wrapper computes triggerId from root id/useId and uses it for default aria-labelledby. The rendered trigger element can override its id through Base UI prop merging, but the panel IDREF is not updated to that effective trigger ID.",
+    "suggestedSolution": "Use one effective trigger ID consistently for trigger and default panel naming, while retaining the explicit panelProps aria-labelledby override. Add actual accessible-name coverage rather than checking only role/attribute existence.",
+    "acceptanceCriteria": [
+      "A trigger with an explicit consumer ID and no explicit panel name produces a region named from that actual trigger.",
+      "Generated-ID controls and explicit panel aria-labelledby overrides still work.",
+      "Opening/closing/remounting keeps valid trigger/panel references in all three browser engines."
+    ],
+    "regressionRecommendations": [
+      "Register a requirement for valid default panel naming with consumer trigger IDs.",
+      "Cover explicit root ID and no root ID, native and prop/ref-forwarding triggers, and explicit panel label overrides.",
+      "Assert actual resolved accessible region name plus document IDREF resolution; do not rely on screenshots or attribute presence alone."
+    ]
+  }
+]

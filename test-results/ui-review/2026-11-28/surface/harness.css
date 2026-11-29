@@ -1,0 +1,40 @@
+html { background: #ededed; font-family: Roboto, sans-serif; }
+body { margin: 0; }
+button, input { font: inherit; }
+button { min-height: 36px; }
+.page { padding: 24px; }
+h1 { margin-block: 0 16px; }
+h2 { margin-block: 24px 14px; }
+h3 { margin-block: 0 8px; font-size: 1.1em; }
+p { margin-block: 0 12px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; }
+.corner-sample { width: 120px; height: 72px; padding: 8px; overflow-wrap: anywhere; }
+.color-sample { padding: 12px; min-height: 70px; overflow-wrap: anywhere; }
+.elevation-sample { width: 140px; height: 72px; padding: 16px; }
+.elevations { padding-bottom: 20px; }
+.outline-sample { width: 250px; height: 72px; padding: 16px; }
+.boundaries-grid { display: flex; flex-wrap: wrap; align-items: start; gap: 24px; }
+.growth-parent { width: 220px; max-width: 100%; min-width: 0; }
+#growth { padding: 12px; overflow-wrap: anywhere; }
+#growth h3 { font-size: inherit; }
+#growth button { font-size: inherit; max-width: 100%; }
+#growth-sibling { background: white; padding: 8px; }
+.rtl-sample { width: 220px; max-width: 100%; padding: 12px; }
+.scroll-parent { width: 220px; max-width: 100%; height: 140px; overflow: auto; border: 2px solid #999; }
+#scroll-surface { padding: 12px; }
+.tall-copy { margin-top: 160px; }
+.clip-pair { display: flex; gap: 48px; flex-wrap: wrap; padding: 24px 16px; }
+.clip-sample { width: 160px; height: 96px; position: relative; }
+.overflow-child { position: absolute; top: -10px; left: -10px; width: 120px; height: 42px; color: #fff; background: #17633d; border: none; }
+.overflow-child:focus-visible { outline: 4px solid #c000c0; outline-offset: 4px; }
+.center-label { position: absolute; bottom: 12px; left: 24px; }
+.native-block { max-width: 600px; }
+#styled, #inert-surface, #hidden-surface { margin-block: 12px; }
+.interaction-surface { padding: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; max-width: 550px; }
+.fixed-parent { width: 240px; height: 100px; padding: 10px; box-sizing: border-box; position: relative; margin-top: 16px; }
+.dynamic { width: 220px; height: 80px; position: relative; }
+#dynamic-marker { position: absolute; top: 24px; left: 24px; }
+#tag-matrix { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag-sample { padding: 8px; border: 1px solid #999; margin: 0; }
+@media(max-width: 420px) { .page { padding: 16px; } .clip-pair { gap: 24px; } .outline-sample { max-width: 100%; } }

@@ -1,0 +1,278 @@
+{
+  "component": "ProgressIndicator",
+  "slug": "progress-indicator",
+  "overallResult": "FAIL",
+  "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "discoverySavedAt": "2026-11-29T19:30:07.184Z",
+  "firstUiCheckAt": "2026-11-29T19:31:35.918Z",
+  "completedAt": "2026-11-29T20:06:41.807Z",
+  "environment": {
+    "os": "macOS27.2.1 build26B131 arm64",
+    "node": "26.13.1",
+    "npm": "11.20.0",
+    "playwright": "1.64.1",
+    "browsers": {
+      "chromium": "156.0.8078.4",
+      "firefox": "157.0",
+      "webkit": "27.2"
+    },
+    "viewports": [
+      "1440x1000",
+      "1000x800",
+      "900x550",
+      "375x812",
+      "812x375"
+    ],
+    "sources": "Audited HEAD7d51532e4ab8785c9ccca063079a47de7272f435; built public package via Vite/Storybook and productionNext."
+  },
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": "PI-01 values, inference, clamps and invalid input checks pass in tested ranges. PI-06 hidden and PI-13 percentage diameter fail."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "PASS",
+      "evidence": "PI-06/07/10: passive ownership, repeated and rapid updates, mode switches and dynamic media checks. Native pointer blur matches a bare span."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": "PI-02 startup dot, PI-13 sizing and PI-14 WebKit wave failures; actual images and native frames viewed."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "evidence": "PI-14 WebKit has no painted wave phase. PI-07/08/09 bounds and trajectories pass for sampled scope; PI-10 reduced activity freezes/resumes."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": "PI-13 percentage allocation and PI-06 hidden space fail. Sampled finite/continuous root and neighbor geometry otherwise stays within 0.5px."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": "PI-02 source-prescribed visible startup cue fails. Axe has zero violations in all three engines; names and ARIA values pass. Real AT speech and WebKit forced-color substitution remain unverified."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "evidence": "Default Tab skips the passive display between text-input sentinels in all three engines. No internal navigation API; native click blur is permitted."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": "Chromium emulated touch at an actual 375px CSS viewport: one consumer click callback, display remains 40, and real consumer control updates it to 80. Physical and other-engine touch unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "evidence": "PI-13 fails across engines. Compact/landscape resize, 200% neighboring text, 40/80px widths, grid and scrolling/hidden/transformed ancestry were exercised."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": "Rectangular parent sizing fails PI-13. Nested Dialog/Popover progress, hit-tested update/cancel controls and reduced motion pass for the child scope; full overlay lifecycle is outside this owner."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "evidence": "Light/dark/forest, nested ink and actual CSS overrides inspected. Default active contrast is 6.05–12.09:1. Chromium/Firefox native forced-color controls substitute; WebKit lacks UA adjustment in this emulation."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": "Mirrored linear geometry and direction changes verified, including real-clock RTL recordings at 80px. Circular clockwise orientation preserved."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "All three engines: production Next styled HTML with JS disabled; hydrated 40 → 100 → unknown; streamed progress 65 at 10px height. No console/hydration errors in completed fixtures."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": "Actual Next text/x-component response has 14 server-authored progress markers; streaming response has 2 including the awaited progress. Public Node react-server subpath returns a span."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": "Chromium 156.0.8078.4, Firefox 157.0 and WebKit 27.2 on macOS 27.2.1. Cross-engine hidden/size/dot defects and WebKit masking defect. Other platforms unverified."
+    }
+  ],
+  "findingsCount": 4,
+  "findingsBySeverity": {
+    "medium": 3,
+    "low": 1
+  },
+  "methodologyGaps": [
+    "Existing owner suite covers Chromium and mostly paused/playhead motion; no hidden/native control,percentage diameter,painted WebKit mask or tiny startup cap regression.",
+    "Rectangles do not measure masked/partial SVG paint. Native frame/feature controls are necessary.",
+    "A first post-reset rAF pose need not be fully offscreen; resetting can occur then advance before the next sample. Original invalid reset oracle retained and corrected without changing spatial contract.",
+    "Auxiliary pose recorder left active during JSON writes included teardown gaps; use bounded primary recording interval for cadence/claim.",
+    "Lazy official illustration was initially blank; distinguish loaded media from shell/placeholder."
+  ],
+  "unverified": [
+    "Figma parity and exact native Android physics/pixel/video parity not requested or claimed.",
+    "Physical touch/keyboards,real assistive-technology announcements,actual deviceSafari and LinuxCI not executed.",
+    "WebKit UA forced-colors substitution unsupported in this emulation control; no forced-colors accessibility signoff there.",
+    "No proof of pixel-perfect transparent track gaps at every sub-frame/phase or arbitrary custom consumer CSS. Representative native masks/frames inspected.",
+    "No human baseline approval,baseline comparison/update,fix implementation or independent post-fix re-verification.",
+    "Nested overlay retained DOM immediately after closing is not a ProgressIndicator immediate-unmount contract; full overlay focus/lifecycle belongs other owners."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/progress-indicator/storybook-playground.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/matrix-first.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-targeted.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-hidden-and-range.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-native-motion-sheet.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/firefox-native-motion-sheet.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/webkit-native-motion-sheet.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/webkit-matrix.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/firefox-matrix.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-dark-rtl.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-motion-reduced.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/webkit-motion-reduced.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-native-finite-sheet.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-nested-overlay.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-compact-layout.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-mask-controls.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/webkit-mask-controls.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/firefox-native-finite-sheet.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/webkit-native-finite-sheet.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-next-nojs.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-mask-controls-v2.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/webkit-mask-controls-v2.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/forced-colors-contact.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/source-local/md3-startup-figure.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/source-local/md3-startup-reference.png"
+  ],
+  "actuallyViewedImages": [
+    "test-results/ui-review/2026-11-28/progress-indicator/storybook-playground.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/matrix-first.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-targeted.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-hidden-and-range.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-native-motion-sheet.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/firefox-native-motion-sheet.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/webkit-native-motion-sheet.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/webkit-matrix.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/firefox-matrix.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-dark-rtl.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-motion-reduced.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/webkit-motion-reduced.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-native-finite-sheet.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-nested-overlay.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-compact-layout.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-mask-controls.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/webkit-mask-controls.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/firefox-native-finite-sheet.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/webkit-native-finite-sheet.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-next-nojs.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/chromium-mask-controls-v2.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/webkit-mask-controls-v2.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/forced-colors-contact.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/source-local/md3-startup-figure.png",
+    "test-results/ui-review/2026-11-28/progress-indicator/source-local/md3-startup-reference.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/progress-indicator/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/progress-indicator/source-access-control.json",
+    "test-results/ui-review/2026-11-28/progress-indicator/source-figure-access-control.json",
+    "test-results/ui-review/2026-11-28/progress-indicator/source-figure-v2-access-control.json",
+    "test-results/ui-review/2026-11-28/progress-indicator/source-figure-v3-access-control.json"
+  ],
+  "motion": {
+    "normalRuns": [
+      {
+        "tag": "chromium-expressive",
+        "frames": 379,
+        "durationMs": 6302.5,
+        "maxRafGapMs": 33.5,
+        "truncated": false,
+        "pairedViolations": 0,
+        "resets": 6
+      },
+      {
+        "tag": "chromium-standard",
+        "frames": 380,
+        "durationMs": 6303.099999964237,
+        "maxRafGapMs": 18,
+        "truncated": false,
+        "pairedViolations": 0,
+        "resets": 6
+      },
+      {
+        "tag": "firefox-expressive",
+        "frames": 759,
+        "durationMs": 6302,
+        "maxRafGapMs": 15,
+        "truncated": false,
+        "pairedViolations": 0,
+        "resets": 6
+      },
+      {
+        "tag": "firefox-standard",
+        "frames": 758,
+        "durationMs": 6303,
+        "maxRafGapMs": 14,
+        "truncated": false,
+        "pairedViolations": 0,
+        "resets": 6
+      },
+      {
+        "tag": "webkit-expressive",
+        "frames": 380,
+        "durationMs": 6304,
+        "maxRafGapMs": 28,
+        "truncated": false,
+        "pairedViolations": 0,
+        "resets": 6
+      },
+      {
+        "tag": "webkit-standard",
+        "frames": 381,
+        "durationMs": 6306,
+        "maxRafGapMs": 27,
+        "truncated": false,
+        "pairedViolations": 0,
+        "resets": 6
+      }
+    ],
+    "finiteRuns": [
+      {
+        "browser": "chromium",
+        "frames": 108,
+        "poses": 41,
+        "maxRafGapMs": 17.899999976158142,
+        "truncated": false,
+        "violations": 0
+      },
+      {
+        "browser": "firefox",
+        "frames": 214,
+        "poses": 86,
+        "maxRafGapMs": 11,
+        "truncated": false,
+        "violations": 0
+      },
+      {
+        "browser": "webkit",
+        "frames": 119,
+        "poses": 46,
+        "maxRafGapMs": 27,
+        "truncated": false,
+        "violations": 0
+      }
+    ]
+  },
+  "initialInventorySha256": "28789618a23099af88cfda6907c89b3bc836fb12a07dbcb1e79aae4e9baef438"
+}

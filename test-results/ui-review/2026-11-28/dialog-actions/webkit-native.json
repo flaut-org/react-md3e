@@ -1,0 +1,225 @@
+{
+  "native": {
+    "ref": {
+      "tag": "DIV",
+      "id": "hidden-actions"
+    },
+    "component": {
+      "id": "hidden-actions",
+      "tag": "DIV",
+      "hidden": true,
+      "inert": false,
+      "display": "flex",
+      "rect": {
+        "x": 16,
+        "y": 163.6875,
+        "width": 968,
+        "height": 66,
+        "top": 163.6875,
+        "right": 984,
+        "bottom": 229.6875,
+        "left": 16
+      },
+      "renderedRects": 1,
+      "outerHTML": "<div hidden=\"\" id=\"hidden-actions\" title=\"native-title\" aria-label=\"Hidden actions\" data-probe=\"forwarded\" class=\"dqkktij custom-probe\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" id=\"hidden-action\" style=\"font-style: normal; font-variant-caps: normal; font-weight: 500; font-width: normal; font-size: 14px; line-height: 20px; font-family: Roboto, sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: none; color: inherit; white-space: nowrap; min-height: 40px;\">Hidden component child</button></div>"
+    },
+    "control": {
+      "id": "hidden-bare",
+      "tag": "DIV",
+      "hidden": true,
+      "inert": false,
+      "display": "none",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "renderedRects": 0,
+      "outerHTML": "<div hidden=\"\" id=\"hidden-bare\"><button type=\"button\" id=\"hidden-control\" style=\"font-style: normal; font-variant-caps: normal; font-weight: 500; font-width: normal; font-size: 14px; line-height: 20px; font-family: Roboto, sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: none; color: inherit; white-space: nowrap; min-height: 40px;\">Hidden bare div child</button></div>"
+    },
+    "inertComponent": {
+      "id": "inert-actions",
+      "tag": "DIV",
+      "hidden": false,
+      "inert": true,
+      "display": "flex",
+      "rect": {
+        "x": 16,
+        "y": 275.21875,
+        "width": 968,
+        "height": 66,
+        "top": 275.21875,
+        "right": 984,
+        "bottom": 341.21875,
+        "left": 16
+      },
+      "renderedRects": 1,
+      "outerHTML": "<div inert=\"\" id=\"inert-actions\" class=\"dqkktij\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" id=\"inert-action\" style=\"font-style: normal; font-variant-caps: normal; font-weight: 500; font-width: normal; font-size: 14px; line-height: 20px; font-family: Roboto, sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: none; color: inherit; white-space: nowrap; min-height: 40px;\">Inert component child</button></div>"
+    },
+    "inertControl": {
+      "id": "inert-bare",
+      "tag": "DIV",
+      "hidden": false,
+      "inert": true,
+      "display": "block",
+      "rect": {
+        "x": 16,
+        "y": 341.21875,
+        "width": 968,
+        "height": 42,
+        "top": 341.21875,
+        "right": 984,
+        "bottom": 383.21875,
+        "left": 16
+      },
+      "renderedRects": 1,
+      "outerHTML": "<div inert=\"\" id=\"inert-bare\"><button type=\"button\" id=\"inert-control\" style=\"font-style: normal; font-variant-caps: normal; font-weight: 500; font-width: normal; font-size: 14px; line-height: 20px; font-family: Roboto, sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: none; color: inherit; white-space: nowrap; min-height: 40px;\">Inert native child</button></div>"
+    }
+  },
+  "tabs": [
+    "form-name",
+    "",
+    "",
+    "form-name",
+    ""
+  ],
+  "logs": [
+    {
+      "type": "confirm"
+    },
+    {
+      "type": "bubble",
+      "target": "event-confirm"
+    },
+    {
+      "type": "submit",
+      "submitter": "event-confirm",
+      "payload": "journey"
+    },
+    {
+      "type": "confirm"
+    },
+    {
+      "type": "bubble",
+      "target": "event-confirm"
+    },
+    {
+      "type": "submit",
+      "submitter": "event-confirm",
+      "payload": "journey"
+    },
+    {
+      "type": "bare-submit",
+      "submitter": "bare-confirm",
+      "payload": " "
+    }
+  ],
+  "stackData": {
+    "id": "event-actions",
+    "rect": {
+      "x": 16,
+      "y": 576.0625,
+      "width": 320,
+      "height": 166,
+      "right": 336,
+      "bottom": 742.0625
+    },
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "padding": [
+      "0px",
+      "24px",
+      "24px",
+      "24px"
+    ],
+    "gap": "8px",
+    "direction": "ltr",
+    "flexDirection": "column-reverse",
+    "flexWrap": "nowrap",
+    "children": [
+      {
+        "id": "event-cancel",
+        "rect": {
+          "x": 235.140625,
+          "y": 676.0625,
+          "width": 76.859375,
+          "height": 42,
+          "right": 312,
+          "bottom": 718.0625
+        },
+        "text": "Cancel",
+        "textRects": [
+          {
+            "x": 252.14306640625,
+            "y": 688.859375,
+            "width": 42.8544921875,
+            "height": 16.40625
+          }
+        ],
+        "fontSize": "14px",
+        "color": "rgb(52, 49, 58)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "outline": "3px none rgb(52, 49, 58)",
+        "tabIndex": 0,
+        "disabled": false
+      },
+      {
+        "id": "event-confirm",
+        "rect": {
+          "x": 247.71875,
+          "y": 626.0625,
+          "width": 64.28125,
+          "height": 42,
+          "right": 312,
+          "bottom": 668.0625
+        },
+        "text": "Save",
+        "textRects": [
+          {
+            "x": 264.72119140625,
+            "y": 638.859375,
+            "width": 30.2763671875,
+            "height": 16.40625
+          }
+        ],
+        "fontSize": "14px",
+        "color": "rgb(52, 49, 58)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "outline": "3px none rgb(52, 49, 58)",
+        "tabIndex": 0,
+        "disabled": false
+      },
+      {
+        "id": "event-disabled",
+        "rect": {
+          "x": 223.703125,
+          "y": 576.0625,
+          "width": 88.296875,
+          "height": 42,
+          "right": 312,
+          "bottom": 618.0625
+        },
+        "text": "Disabled",
+        "textRects": [
+          {
+            "x": 240.70947265625,
+            "y": 588.859375,
+            "width": 54.2841796875,
+            "height": 16.40625
+          }
+        ],
+        "fontSize": "14px",
+        "color": "rgb(52, 49, 58)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "outline": "3px none rgb(52, 49, 58)",
+        "tabIndex": 0,
+        "disabled": true
+      }
+    ]
+  }
+}

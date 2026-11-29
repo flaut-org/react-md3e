@@ -1,0 +1,18 @@
+{
+  "nativeFrameDecode": {
+    "initialCommand": "asdf exec node test-results/ui-review/2026-11-28/tab/media-contact-sheet.mjs",
+    "exitCode": 234,
+    "cause": "Cached Playwright ffmpeg auto decoder selection did not find vp9; no image created. Explicit libvpx-vp9 decoder is available in ffmpeg-1013.",
+    "control": "media-contact-sheet-v2.mjs"
+  },
+  "pythonContactTool": {
+    "command": "import PIL",
+    "result": "ModuleNotFoundError; used installed sharp instead; no install"
+  },
+  "outOfRangeSeek": {
+    "command": "media-contact-sheet-v2.mjs",
+    "lastAttempt": "chromium-reduced-control native seek2.60s",
+    "cause": "Shorter control video ended before2.60s. Existing meaningful0.50–2.40s native frames were composed; no frame invented.",
+    "exitCode": 1
+  }
+}

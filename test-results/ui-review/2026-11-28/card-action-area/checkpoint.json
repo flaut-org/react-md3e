@@ -1,0 +1,87 @@
+{
+  "component": "CardActionArea",
+  "slug": "card-action-area",
+  "status": "PAUSED_USER_CHECKPOINT_NOT_FINISHED",
+  "stoppedAt": "2026-11-29T01:02:01.498Z",
+  "reason": "User steering: stop audit at exactly 40 finished component reports; this component is next after the checkpoint and must not become a 41st report.",
+  "owner": "/root/qa_card_action_area",
+  "worktree": "/Users/abriginets/react-md3e",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "discoverySavedAt": "2026-11-29T00:57:38.675Z",
+  "firstUiCheckAt": null,
+  "completed": [
+    "Original requirements and agent brief read",
+    "Required repository/workflow/config/design/public API/testing utility discovery completed",
+    "Official MD3 Card specs/guidelines/accessibility browser source consultation succeeded HTTPS200",
+    "Pinned AndroidX Card token sources retrieved HTTPS200 after web-tool cache misses",
+    "Immutable initial UI invariant inventory v1 saved before any library UI observation",
+    "Isolated harness-v1.tsx and audit.mjs prepared but never loaded/run"
+  ],
+  "libraryUiChecksExecuted": 0,
+  "imagesViewed": [],
+  "findings": [],
+  "provisionalAnomalies": [],
+  "exposure": [
+    "Required design docs contain implementer verification claims; not accepted as evidence",
+    "Parent disclosed Card-root held hover shadow defect after discovery; routed to parent only, not re-audited or independently confirmed for this component"
+  ],
+  "currentFiles": [
+    "audit.mjs",
+    "discovery-meta.json",
+    "harness-v1.tsx",
+    "harness.html",
+    "initial-inventory.md",
+    "read-official.mjs",
+    "source-access-control.json",
+    "source-local"
+  ],
+  "harness": {
+    "entry": "harness.html",
+    "module": "harness-v1.tsx",
+    "marker": "card-action-area-v1",
+    "loaded": false
+  },
+  "scripts": {
+    "official": "read-official.mjs completed and browser closed",
+    "audit": "audit.mjs prepared, never executed; contains behavior/forms/layout/integration across selected engine but motion/touch need separate additional script"
+  },
+  "processes": {
+    "ownBrowser": "none running; source-consultation Chromium closed normally",
+    "ownExecSessions": "none running",
+    "sharedServices": "left untouched"
+  },
+  "remaining": [
+    "Run built Storybook and first library UI observation timestamp via audit.mjs",
+    "Chromium/Firefox/WebKit native button/link keyboard mouse focus semantics refs native events counts cancellation disabled fieldset first-legend default submit reset external form hidden native controls",
+    "Target/modifier/download and pointer-first vs actual keyboard-first native preference comparison",
+    "Long constrained enlarged localized text 320px viewport 220px parent RTL dark responsive resize and scrolling/transformed/hidden parents",
+    "Light/dark focus states forced-colors native control plus axe manual accessibility; actually view images",
+    "Nested Dialog/Popover primary/sibling action integration",
+    "Production Next /surfaces server HTML and hydration; inspect emitted client boundary and actual RSC evidence separately",
+    "Implement and run normal/reduced real-clock paired motion native recording using shared motion/spatial utilities with predeclared inventory contract; require intermediate actual ripple poses/native frames cadence and nontruncation",
+    "Implement and run emulated touch with viewport meta and asserted CSS width, taps disabled states and scroll/cancellation",
+    "Read/audit missing existing requirements after discovery as needed; investigate every anomaly with discrimination and preserve failures",
+    "Write report.md/findings.json/summary.json only after resumed full finite matrix, with all15 checklist rows and limits"
+  ],
+  "resumeCommands": [
+    "asdf exec node test-results/ui-review/2026-11-28/card-action-area/audit.mjs chromium",
+    "asdf exec node test-results/ui-review/2026-11-28/card-action-area/audit.mjs firefox",
+    "asdf exec node test-results/ui-review/2026-11-28/card-action-area/audit.mjs webkit"
+  ],
+  "resumeRequirements": [
+    "User explicitly resumes audit after 40-report checkpoint",
+    "Read retained initial-inventory.md and checkpoint, preserve initial unchanged; append amendments to eventual report",
+    "Reconfirm correct worktree HEAD and built public package identity without global builds",
+    "Parent owns shared services: built Storybook127.0.0.1:6106, diagnostic Vite6206, productionNext3100",
+    "Use asdf exec Node26.13.1, Playwright1.64.1 installed3engines; authorized require_escalated local/browser commands",
+    "Firefox CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-card-action-area isolated browser control, no HOME changes",
+    "Once a harness module is loaded, future edits need immutable new filename/query and asserted version due Vite test-results watcher cache",
+    "No fixes/Issues/baseline signoff/product tests or shared service edits"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/card-action-area/source-local"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/card-action-area/source-access-control.json"
+  ]
+}

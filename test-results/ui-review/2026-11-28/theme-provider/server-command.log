@@ -1,0 +1,231 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+ExpectError: expect(locator).toBeVisible() failed
+
+Locator: locator('[data-fixture="request-time-content"]')
+Expected: visible
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "toBeVisible" locator('[data-fixture="request-time-content"]') with timeout 5000ms
+  - waiting for locator('[data-fixture="request-time-content"]')
+
+    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)
+    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)
+    at Object.toBeVisible (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)
+    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/theme-provider/server-audit.mjs:58:73 {
+  matcherResult: {
+    message: 'expect(locator).toBeVisible() failed\n' +
+      '\n' +
+      `Locator: locator('[data-fixture="request-time-content"]')\n` +
+      'Expected: visible\n' +
+      'Timeout: 5000ms\n' +
+      'Error: element(s) not found\n' +
+      '\n' +
+      'Call log:\n' +
+      `  - Expect "toBeVisible" locator('[data-fixture="request-time-content"]') with timeout 5000ms\n` +
+      `  - waiting for locator('[data-fixture="request-time-content"]')\n`,
+    pass: false,
+    actual: undefined,
+    name: 'toBeVisible',
+    expected: 'visible',
+    log: [
+      `  - Expect "toBeVisible" locator('[data-fixture="request-time-content"]') with timeout 5000ms`,
+      `  - waiting for locator('[data-fixture="request-time-content"]')`
+    ],
+    timeout: 5000,
+    ariaSnapshot: '- banner: Streaming shell\n' +
+      '- main:\n' +
+      '  - heading "Streaming fixture" [level=1]\n' +
+      '  - toolbar "Streamed tools":\n' +
+      '    - button "Streamed edit"\n' +
+      '    - button "Streamed share"\n' +
+      '    - button "Streamed export"\n' +
+      '  - group "Streamed split button":\n' +
+      '    - button "Streamed split button"\n' +
+      '    - button "More streamed options"\n' +
+      '  - button "Streamed floating action"\n' +
+      '  - button "Streamed extended action"\n' +
+      '  - button "Streamed create actions"\n' +
+      '  - button "Streamed menu"\n' +
+      '  - paragraph: Streamed inbox, 12 unread messages\n' +
+      '  - group "Streamed volume":\n' +
+      '    - text: Streamed volume\n' +
+      '    - slider "Streamed volume": "35"\n' +
+      '  - group "Streamed calendar":\n' +
+      '    - button "February 2024. Choose year": February 2024\n' +
+      '    - button "Previous month"\n' +
+      '    - button "Next month"\n' +
+      '    - grid "February 2024":\n' +
+      '      - row "Sunday Monday Tuesday Wednesday Thursday Friday Saturday":\n' +
+      '        - columnheader "Sunday": S\n' +
+      '        - columnheader "Monday": M\n' +
+      '        - columnheader "Tuesday": T\n' +
+      '        - columnheader "Wednesday": W\n' +
+      '        - columnheader "Thursday": T\n' +
+      '        - columnheader "Friday": F\n' +
+      '        - columnheader "Saturday": S\n' +
+      '      - row "Thursday, February 1, 2024 Friday, February 2, 2024 Saturday, February 3, 2024":\n' +
+      '        - gridcell "Thursday, February 1, 2024":\n' +
+      '          - button "Thursday, February 1, 2024": "1"\n' +
+      '        - gridcell "Friday, February 2, 2024":\n' +
+      '          - button "Friday, February 2, 2024": "2"\n' +
+      '        - gridcell "Saturday, February 3, 2024":\n' +
+      '          - button "Saturday, February 3, 2024": "3"\n' +
+      '      - row "Sunday, February 4, 2024 Monday, February 5, 2024 Tuesday, February 6, 2024 Wednesday, February 7, 2024 Thursday, February 8, 2024 Friday, February 9, 2024 Saturday, February 10, 2024":\n' +
+      '        - gridcell "Sunday, February 4, 2024":\n' +
+      '          - button "Sunday, February 4, 2024": "4"\n' +
+      '        - gridcell "Monday, February 5, 2024":\n' +
+      '          - button "Monday, February 5, 2024": "5"\n' +
+      '        - gridcell "Tuesday, February 6, 2024":\n' +
+      '          - button "Tuesday, February 6, 2024": "6"\n' +
+      '        - gridcell "Wednesday, February 7, 2024":\n' +
+      '          - button "Wednesday, February 7, 2024": "7"\n' +
+      '        - gridcell "Thursday, February 8, 2024":\n' +
+      '          - button "Thursday, February 8, 2024": "8"\n' +
+      '        - gridcell "Friday, February 9, 2024":\n' +
+      '          - button "Friday, February 9, 2024": "9"\n' +
+      '        - gridcell "Saturday, February 10, 2024":\n' +
+      '          - button "Saturday, February 10, 2024": "10"\n' +
+      '      - row "Sunday, February 11, 2024 Monday, February 12, 2024 Tuesday, February 13, 2024 Wednesday, February 14, 2024 Thursday, February 15, 2024 Friday, February 16, 2024 Saturday, February 17, 2024":\n' +
+      '        - gridcell "Sunday, February 11, 2024":\n' +
+      '          - button "Sunday, February 11, 2024": "11"\n' +
+      '        - gridcell "Monday, February 12, 2024":\n' +
+      '          - button "Monday, February 12, 2024": "12"\n' +
+      '        - gridcell "Tuesday, February 13, 2024":\n' +
+      '          - button "Tuesday, February 13, 2024": "13"\n' +
+      '        - gridcell "Wednesday, February 14, 2024":\n' +
+      '          - button "Wednesday, February 14, 2024": "14"\n' +
+      '        - gridcell "Thursday, February 15, 2024":\n' +
+      '          - button "Thursday, February 15, 2024": "15"\n' +
+      '        - gridcell "Friday, February 16, 2024":\n' +
+      '          - button "Friday, February 16, 2024": "16"\n' +
+      '        - gridcell "Saturday, February 17, 2024":\n' +
+      '          - button "Saturday, February 17, 2024": "17"\n' +
+      '      - row "Sunday, February 18, 2024 Monday, February 19, 2024 Tuesday, February 20, 2024 Wednesday, February 21, 2024 Thursday, February 22, 2024 Friday, February 23, 2024 Saturday, February 24, 2024":\n' +
+      '        - gridcell "Sunday, February 18, 2024":\n' +
+      '          - button "Sunday, February 18, 2024": "18"\n' +
+      '        - gridcell "Monday, February 19, 2024":\n' +
+      '          - button "Monday, February 19, 2024": "19"\n' +
+      '        - gridcell "Tuesday, February 20, 2024":\n' +
+      '          - button "Tuesday, February 20, 2024": "20"\n' +
+      '        - gridcell "Wednesday, February 21, 2024":\n' +
+      '          - button "Wednesday, February 21, 2024": "21"\n' +
+      '        - gridcell "Thursday, February 22, 2024":\n' +
+      '          - button "Thursday, February 22, 2024": "22"\n' +
+      '        - gridcell "Friday, February 23, 2024":\n' +
+      '          - button "Friday, February 23, 2024": "23"\n' +
+      '        - gridcell "Saturday, February 24, 2024":\n' +
+      '          - button "Saturday, February 24, 2024": "24"\n' +
+      '      - row "Sunday, February 25, 2024 Monday, February 26, 2024 Tuesday, February 27, 2024 Wednesday, February 28, 2024 Thursday, February 29, 2024":\n' +
+      '        - gridcell "Sunday, February 25, 2024":\n' +
+      '          - button "Sunday, February 25, 2024": "25"\n' +
+      '        - gridcell "Monday, February 26, 2024":\n' +
+      '          - button "Monday, February 26, 2024": "26"\n' +
+      '        - gridcell "Tuesday, February 27, 2024":\n' +
+      '          - button "Tuesday, February 27, 2024": "27"\n' +
+      '        - gridcell "Wednesday, February 28, 2024":\n' +
+      '          - button "Wednesday, February 28, 2024": "28"\n' +
+      '        - gridcell "Thursday, February 29, 2024" [selected]:\n' +
+      '          - button "Thursday, February 29, 2024": "29"\n' +
+      '  - textbox "Streamed date picker":\n' +
+      '    - /placeholder: MM/DD/YYYY\n' +
+      '    - text: 02/29/2024\n' +
+      '  - text: Streamed date picker\n' +
+      '  - button "Choose date, Thu, Feb 29"\n' +
+      '  - textbox "Streamed date range picker":\n' +
+      '    - /placeholder: MM/DD/YYYY – MM/DD/YYYY\n' +
+      '  - text: Streamed date range picker\n' +
+      '  - button "Choose date range"\n' +
+      '  - group "Streamed range calendar":\n' +
+      '    - group "Calendar":\n' +
+      '      - text: February 2024\n' +
+      '      - button "Previous month"\n' +
+      '      - grid "February 2024":\n' +
+      '        - row "Sunday Monday Tuesday Wednesday Thursday Friday Saturday":\n' +
+      '          - columnheader "Sunday": S\n' +
+      '          - columnheader "Monday": M\n' +
+      '          - columnheader "Tuesday": T\n' +
+      '          - columnheader "Wednesday": W\n' +
+      '          - columnheader "Thursday": T\n' +
+      '          - columnheader "Friday": F\n' +
+      '          - columnheader "Saturday": S\n' +
+      '        - row "Thursday, February 1, 2024 Friday, February 2, 2024 Saturday, February 3, 2024":\n' +
+      '          - gridcell "Thursday, February 1, 2024":\n' +
+      '            - button "Thursday, February 1, 2024": "1"\n' +
+      '          - gridcell "Friday, February 2, 2024":\n' +
+      '            - button "Friday, February 2, 2024": "2"\n' +
+      '          - gridcell "Saturday, February 3, 2024":\n' +
+      '            - button "Saturday, February 3, 2024": "3"\n' +
+      '        - row "Sunday, February 4, 2024 Monday, February 5, 2024 Tuesday, February 6, 2024 Wednesday, February 7, 2024 Thursday, February 8, 2024 Friday, February 9, 2024 Saturday, February 10, 2024":\n' +
+      '          - gridcell "Sunday, February 4, 2024":\n' +
+      '            - button "Sunday, February 4, 2024": "4"\n' +
+      '          - gridcell "Monday, February 5, 2024":\n' +
+      '            - button "Monday, February 5, 2024": "5"\n' +
+      '          - gridcell "Tuesday, February 6, 2024":\n' +
+      '            - button "Tuesday, February 6, 2024": "6"\n' +
+      '          - gridcell "Wednesday, February 7, 2024":\n' +
+      '            - button "Wednesday, February 7, 2024": "7"\n' +
+      '          - gridcell "Thursday, February 8, 2024":\n' +
+      '            - button "Thursday, February 8, 2024": "8"\n' +
+      '          - gridcell "Friday, February 9, 2024":\n' +
+      '            - button "Friday, February 9, 2024": "9"\n' +
+      '          - gridcell "Saturday, February 10, 2024":\n' +
+      '            - button "Saturday, February 10, 2024": "10"\n' +
+      '        - row "Sunday, February 11, 2024 Monday, February 12, 2024 Tuesday, February 13, 2024 Wednesday, February 14, 2024 Thursday, February 15, 2024 Friday, February 16, 2024 Saturday, February 17, 2024":\n' +
+      '          - gridcell "Sunday, February 11, 2024":\n' +
+      '            - button "Sunday, February 11, 2024": "11"\n' +
+      '          - gridcell "Monday, February 12, 2024":\n' +
+      '            - button "Monday, February 12, 2024": "12"\n' +
+      '          - gridcell "Tuesday, February 13, 2024":\n' +
+      '            - button "Tuesday, February 13, 2024": "13"\n' +
+      '          - gridcell "Wednesday, February 14, 2024":\n' +
+      '            - button "Wednesday, February 14, 2024": "14"\n' +
+      '          - gridcell "Thursday, February 15, 2024":\n' +
+      '            - button "Thursday, February 15, 2024": "15"\n' +
+      '          - gridcell "Friday, February 16, 2024":\n' +
+      '            - button "Friday, February 16, 2024": "16"\n' +
+      '          - gridcell "Saturday, February 17, 2024":\n' +
+      '            - button "Saturday, February 17, 2024": "17"\n' +
+      '        - row "Sunday, February 18, 2024 Monday, February 19, 2024 Tuesday, February 20, 2024 Wednesday, February 21, 2024 Thursday, February 22, 2024 Friday, February 23, 2024 Saturday, February 24, 2024":\n' +
+      '          - gridcell "Sunday, February 18, 2024":\n' +
+      '            - button "Sunday, February 18, 2024": "18"\n' +
+      '          - gridcell "Monday, February 19, 2024":\n' +
+      '            - button "Monday, February 19, 2024": "19"\n' +
+      '          - gridcell "Tuesday, February 20, 2024":\n' +
+      '            - button "Tuesday, February 20, 2024": "20"\n' +
+      '          - gridcell "Wednesday, February 21, 2024":\n' +
+      '            - button "Wednesday, February 21, 2024": "21"\n' +
+      '          - gridcell "Thursday, February 22, 2024":\n' +
+      '            - button "Thursday, February 22, 2024": "22"\n' +
+      '          - gridcell "Friday, February 23, 2024":\n' +
+      '            - button "Friday, February 23, 2024": "23"\n' +
+      '          - gridcell "Saturday, February 24, 2024":\n' +
+      '            - button "Saturday, February 24, 2024": "24"\n' +
+      '        - row "Sunday, February 25, 2024 Monday, February 26, 2024 Tuesday, February 27, 2024 Wednesday, February 28, 2024 Thursday, February 29, 2024":\n' +
+      '          - gridcell "Sunday, February 25, 2024":\n' +
+      '            - button "Sunday, February 25, 2024": "25"\n' +
+      '          - gridcell "Monday, February 26, 2024":\n' +
+      '            - button "Monday, February 26, 2024": "26"\n' +
+      '          - gridcell "Tuesday, February 27, 2024" [selected]:\n' +
+      '            - button "Tuesday, February 27, 2024": "27"\n' +
+      '          - gridcell "Wednesday, February 28, 2024" [selected]:\n' +
+      '            - button "Wednesday, February 28, 2024": "28"\n' +
+      '          - gridcell "Thursday, February 29, 2024" [selected]:\n' +
+      '            - button "Thursday, February 29, 2024": "29"\n' +
+      '    - group "Calendar":\n' +
+      '      - text: March 2024\n' +
+      '      - button "Next month"\n' +
+      '      - grid "March 2024":\n' +
+      '        - row "Sunday Monday Tuesday Wednesday Thursday Friday Saturday":\n' +
+      '          - columnheader "Sunday": S\n' +
+      '          - columnheader "Monday": M\n' +
+      '          - columnheader "Tuesday": T\n' +
+      ' '... 5755 more characters
+  }
+}
+
+Node.js v26.13.1

@@ -1,0 +1,7 @@
+import{chromium}from'@playwright/test';import{writeFile}from'node:fs/promises';
+const dir=new URL('.',import.meta.url).pathname;const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:950},locale:'en-US',timezoneId:'UTC'});p.setDefaultTimeout(7000);const out=[];
+await p.goto('http://127.0.0.1:3100/calendars');await p.getByRole('button',{name:'Check calendar refs',exact:true}).click();out.push({name:'production-range-ref',actual:await p.getByRole('group',{name:'Travel dates',exact:true}).getAttribute('data-ref-checked')});
+for(const c of[{calendars:1,fixedWeeks:1,outside:true},{calendars:2,fixedWeeks:6,outside:true}]){
+await p.goto(`http://127.0.0.1:6206/test-results/ui-review/2026-11-28/range-calendar/harness.html?config=${encodeURIComponent(JSON.stringify(c))}`);await p.locator('[data-harness-version="range-v1"]').waitFor();
+out.push({name:'fixed-week-outside',config:c,actual:await p.locator('#range').evaluate(r=>({rootBackground:getComputedStyle(r).backgroundColor,panels:[...r.querySelectorAll('[data-md3-calendar]')].map(x=>({background:getComputedStyle(x).backgroundColor,days:[...x.querySelectorAll('[data-calendar-current] button[data-date]')].map(b=>b.dataset.date),rows:x.querySelectorAll('[data-calendar-current] tbody tr').length})),circle:getComputedStyle(r.querySelector('button[data-date]'),'::before').height,band:getComputedStyle(r.querySelector('td[data-in-range]'),'::before').height}))});}
+await b.close();await writeFile(`${dir}final-checks.json`,JSON.stringify(out,null,2));console.log(JSON.stringify(out));

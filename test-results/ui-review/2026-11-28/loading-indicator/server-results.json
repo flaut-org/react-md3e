@@ -1,0 +1,457 @@
+{
+  "startedAt": "2026-11-29T19:26:20.309Z",
+  "node": "v26.13.1",
+  "ranges": [
+    {
+      "props": {},
+      "html": "<span aria-label=\"SSR loading\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" class=\"l1bpp8w2\" data-md3-loading-indicator=\"\" data-variant=\"uncontained\" data-color=\"primary\" data-indeterminate=\"true\" style=\"--_loading-progress:0\"><span class=\"l1fnopd1\" aria-hidden=\"true\" data-md3-loading-rotor=\"\"><span class=\"l1btm1mn\" data-md3-loading-shape=\"\"></span></span></span>"
+    },
+    {
+      "props": {
+        "value": 0
+      },
+      "html": "<span aria-label=\"SSR loading\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"0\" class=\"l1bpp8w2\" data-md3-loading-indicator=\"\" data-variant=\"uncontained\" data-color=\"primary\" data-indeterminate=\"false\" style=\"--_loading-progress:0\"><span class=\"l1fnopd1\" aria-hidden=\"true\" data-md3-loading-rotor=\"\"><span class=\"l1btm1mn\" data-md3-loading-shape=\"\"></span></span></span>"
+    },
+    {
+      "props": {
+        "value": 100
+      },
+      "html": "<span aria-label=\"SSR loading\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"100\" class=\"l1bpp8w2\" data-md3-loading-indicator=\"\" data-variant=\"uncontained\" data-color=\"primary\" data-indeterminate=\"false\" style=\"--_loading-progress:1\"><span class=\"l1fnopd1\" aria-hidden=\"true\" data-md3-loading-rotor=\"\"><span class=\"l1btm1mn\" data-md3-loading-shape=\"\"></span></span></span>"
+    },
+    {
+      "props": {
+        "value": -20
+      },
+      "html": "<span aria-label=\"SSR loading\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"0\" class=\"l1bpp8w2\" data-md3-loading-indicator=\"\" data-variant=\"uncontained\" data-color=\"primary\" data-indeterminate=\"false\" style=\"--_loading-progress:0\"><span class=\"l1fnopd1\" aria-hidden=\"true\" data-md3-loading-rotor=\"\"><span class=\"l1btm1mn\" data-md3-loading-shape=\"\"></span></span></span>"
+    },
+    {
+      "props": {
+        "value": 220
+      },
+      "html": "<span aria-label=\"SSR loading\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"100\" class=\"l1bpp8w2\" data-md3-loading-indicator=\"\" data-variant=\"uncontained\" data-color=\"primary\" data-indeterminate=\"false\" style=\"--_loading-progress:1\"><span class=\"l1fnopd1\" aria-hidden=\"true\" data-md3-loading-rotor=\"\"><span class=\"l1btm1mn\" data-md3-loading-shape=\"\"></span></span></span>"
+    },
+    {
+      "props": {
+        "value": 25,
+        "min": 10,
+        "max": 40
+      },
+      "html": "<span aria-label=\"SSR loading\" role=\"progressbar\" aria-valuemin=\"10\" aria-valuemax=\"40\" aria-valuenow=\"25\" class=\"l1bpp8w2\" data-md3-loading-indicator=\"\" data-variant=\"uncontained\" data-color=\"primary\" data-indeterminate=\"false\" style=\"--_loading-progress:0.5\"><span class=\"l1fnopd1\" aria-hidden=\"true\" data-md3-loading-rotor=\"\"><span class=\"l1btm1mn\" data-md3-loading-shape=\"\"></span></span></span>"
+    },
+    {
+      "props": {
+        "value": "NaN"
+      },
+      "error": "TypeError",
+      "message": "Indicator value must be finite, or null for indeterminate progress."
+    },
+    {
+      "props": {
+        "value": "Infinity"
+      },
+      "error": "TypeError",
+      "message": "Indicator value must be finite, or null for indeterminate progress."
+    },
+    {
+      "props": {
+        "value": "-Infinity"
+      },
+      "error": "TypeError",
+      "message": "Indicator value must be finite, or null for indeterminate progress."
+    },
+    {
+      "props": {
+        "min": 4,
+        "max": 4
+      },
+      "error": "RangeError",
+      "message": "Indicator range must have finite min < max."
+    },
+    {
+      "props": {
+        "min": 20,
+        "max": 10
+      },
+      "error": "RangeError",
+      "message": "Indicator range must have finite min < max."
+    },
+    {
+      "props": {
+        "min": -1.7976931348623157e+308,
+        "max": 1.7976931348623157e+308
+      },
+      "error": "RangeError",
+      "message": "Indicator range must have finite min < max."
+    },
+    {
+      "props": {
+        "min": "NaN"
+      },
+      "error": "RangeError",
+      "message": "Indicator range must have finite min < max."
+    },
+    {
+      "props": {
+        "max": "Infinity"
+      },
+      "error": "RangeError",
+      "message": "Indicator range must have finite min < max."
+    }
+  ],
+  "graph": [
+    {
+      "path": "loading-indicator.js",
+      "client": false,
+      "imports": [
+        "./components/loading-indicator/loading-indicator.component.js"
+      ],
+      "hasHooks": false,
+      "runtimeRule": false
+    },
+    {
+      "path": "components/loading-indicator/loading-indicator.component.js",
+      "client": false,
+      "imports": [
+        "react/jsx-runtime",
+        "../../internal/indicators/indicator-state.js",
+        "./loading-indicator.styles.js"
+      ],
+      "hasHooks": false,
+      "runtimeRule": false
+    },
+    {
+      "path": "internal/indicators/indicator-state.js",
+      "client": false,
+      "imports": [],
+      "hasHooks": false,
+      "runtimeRule": false
+    },
+    {
+      "path": "components/loading-indicator/loading-indicator.styles.js",
+      "client": false,
+      "imports": [
+        "../../styles/components/loading-indicator/loading-indicator.styles.wyw-in-js-C0tQlYjs.css"
+      ],
+      "hasHooks": false,
+      "runtimeRule": false
+    }
+  ],
+  "http": [
+    {
+      "route": "/indicators",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "chunks": [
+        {
+          "atMs": 16.814458000000002,
+          "bytes": 16384,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 16.876958000000002,
+          "bytes": 16384,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 16.927999999999997,
+          "bytes": 16384,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 16.978125000000006,
+          "bytes": 16384,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 17.023291999999998,
+          "bytes": 16384,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 17.065875000000005,
+          "bytes": 16384,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 17.306708000000015,
+          "bytes": 14120,
+          "hasFallback": false,
+          "hasReady": false
+        }
+      ],
+      "hasServerLoading": true,
+      "hasFallback": false,
+      "hasReady": false
+    },
+    {
+      "route": "/indicators RSC",
+      "status": 200,
+      "contentType": "text/x-component",
+      "chars": 55875,
+      "hasSerializedRoot": true,
+      "hasClientReferenceToLoading": false,
+      "hasServerLoading": true,
+      "hasFallback": false,
+      "hasReady": false
+    },
+    {
+      "route": "/streaming",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "chunks": [
+        {
+          "atMs": 4.994042000000007,
+          "bytes": 8987,
+          "hasFallback": true,
+          "hasReady": false
+        },
+        {
+          "atMs": 5.0325420000000065,
+          "bytes": 60,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 5.0971250000000055,
+          "bytes": 3778,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 5.118959000000018,
+          "bytes": 3559,
+          "hasFallback": true,
+          "hasReady": false
+        },
+        {
+          "atMs": 5.139334000000019,
+          "bytes": 369,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 5.179250000000025,
+          "bytes": 522,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 5.209750000000014,
+          "bytes": 2866,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 5.263292000000007,
+          "bytes": 4843,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 5.284250000000014,
+          "bytes": 4818,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 5.306875000000019,
+          "bytes": 781,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 5.342334000000022,
+          "bytes": 195,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 5.359791999999999,
+          "bytes": 334,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 788.070709,
+          "bytes": 1395,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 788.165834,
+          "bytes": 261,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 788.2189999999999,
+          "bytes": 5865,
+          "hasFallback": false,
+          "hasReady": true
+        },
+        {
+          "atMs": 788.419125,
+          "bytes": 5136,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 788.6235,
+          "bytes": 4781,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 788.833042,
+          "bytes": 602,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 788.918875,
+          "bytes": 3324,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 790.109709,
+          "bytes": 13060,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 790.196459,
+          "bytes": 16384,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 790.239917,
+          "bytes": 16384,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 790.297917,
+          "bytes": 9593,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 790.339334,
+          "bytes": 6791,
+          "hasFallback": false,
+          "hasReady": true
+        },
+        {
+          "atMs": 790.458,
+          "bytes": 13735,
+          "hasFallback": false,
+          "hasReady": false
+        },
+        {
+          "atMs": 790.61,
+          "bytes": 14,
+          "hasFallback": false,
+          "hasReady": false
+        }
+      ],
+      "hasServerLoading": false,
+      "hasFallback": true,
+      "hasReady": true
+    },
+    {
+      "route": "/streaming RSC",
+      "status": 200,
+      "contentType": "text/x-component",
+      "chars": 36285,
+      "hasSerializedRoot": true,
+      "hasClientReferenceToLoading": false,
+      "hasServerLoading": false,
+      "hasFallback": true,
+      "hasReady": true
+    }
+  ],
+  "browsers": [
+    {
+      "javaScriptEnabled": false,
+      "route": "/indicators",
+      "records": [
+        {
+          "testid": "server-loading",
+          "width": 48,
+          "height": 48,
+          "display": "grid",
+          "role": "progressbar",
+          "now": null,
+          "animations": 2
+        }
+      ],
+      "errors": []
+    },
+    {
+      "javaScriptEnabled": false,
+      "route": "/streaming",
+      "records": [
+        {
+          "testid": "streaming-loading-indicator",
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "role": "progressbar",
+          "now": null,
+          "animations": 2
+        },
+        {
+          "testid": "streamed-loading-indicator",
+          "width": 0,
+          "height": 0,
+          "display": "inline-grid",
+          "role": "progressbar",
+          "now": null,
+          "animations": 0
+        }
+      ],
+      "errors": []
+    },
+    {
+      "javaScriptEnabled": true,
+      "route": "/indicators",
+      "records": [
+        {
+          "testid": "server-loading",
+          "width": 48,
+          "height": 48,
+          "display": "grid",
+          "role": "progressbar",
+          "now": null,
+          "animations": 2
+        }
+      ],
+      "errors": []
+    },
+    {
+      "javaScriptEnabled": true,
+      "route": "/streaming",
+      "records": [
+        {
+          "testid": "streamed-loading-indicator",
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "role": "progressbar",
+          "now": null,
+          "animations": 2
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "completedAt": "2026-11-29T19:26:28.199Z"
+}

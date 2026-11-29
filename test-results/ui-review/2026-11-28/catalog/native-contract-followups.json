@@ -1,0 +1,76 @@
+{
+  "createdAt": "2026-11-28T21:51:23.895Z",
+  "rationale": "Bounded closure of shared native-hidden and custom non-native function semantics leads for early audited native roots/action-family consumers. Each original owner must inspect accepted API and append exposed criteria before controls; positive/N/A outcomes are valid, affected scope is never inferred from source alone.",
+  "pendingOwners": [],
+  "activeOwners": [],
+  "resolvedOwners": [
+    {
+      "component": "ExtendedFab",
+      "agent": "qa_extended_fab",
+      "reviewedAt": "2026-11-28T21:59:32.888Z",
+      "evidence": "test-results/ui-review/2026-11-28/extended-fab/native-contract-control.json",
+      "sha256": "613c3292af869ab47c713ef97dada312b8f9811ee5262f5eebbe95524e25542b",
+      "outcome": "Native hidden confirmed all3; function/non-native root composition correctly N/A to accepted public API."
+    },
+    {
+      "component": "SplitButton",
+      "agent": "qa_split_button",
+      "reviewedAt": "2026-11-28T22:09:17.531Z",
+      "evidence": "test-results/ui-review/2026-11-28/split-button/native-contract-control.json",
+      "sha256": "c0e5a4cf0911d15232fc65cefaa98629b22c9db68f4852e85e108a8a5d00d2e6",
+      "outcome": "Root hidden PASS; accepted primary/trailing hidden FAIL with real Tab/Enter/Space all3; arbitrary root function composition N/A, strict cast-free type control."
+    },
+    {
+      "component": "IconButton",
+      "agent": "qa_icon_button",
+      "reviewedAt": "2026-11-28T22:19:06.626Z",
+      "evidence": "test-results/ui-review/2026-11-28/icon-button/native-contract-control.json",
+      "sha256": "4b0398b485f754006488ea8f2e8ba0cbff58dc8837f180a01fffd60a826e150a",
+      "outcome": "Ordinary native hidden FAIL all3 with Enter/Space/mouse and bare controls; arbitrary component/render root replacement N/A per checked public types."
+    },
+    {
+      "component": "Calendar",
+      "agent": "qa_calendar",
+      "reviewedAt": "2026-11-28T22:32:43.048Z",
+      "evidence": "test-results/ui-review/2026-11-28/calendar/native-contract-control.json",
+      "sha256": "0e862d63a13964208b759570ca92239a789fc6bdb7ce0e087d6468028c3ae2eb",
+      "outcome": "Ordinary native root hidden PASS all3 incl show/hide/no callbacks; function-div action API N/A. No affected-hidden claim for Calendar."
+    },
+    {
+      "component": "CalendarDay",
+      "agent": "qa_calendar_day",
+      "reviewedAt": "2026-11-28T22:38:36.843Z",
+      "evidence": "test-results/ui-review/2026-11-28/calendar-day/native-contract-control.json",
+      "sha256": "d988bf79e57263950b61999f4298949b573033684b17e432f682a9c3c29137b8",
+      "outcome": "Native hidden FAIL all3 in supported Calendar day-slot owner vs bare native slot; no replacement API, no unsupported standalone inference."
+    },
+    {
+      "component": "RangeCalendar",
+      "agent": "qa_range_calendar",
+      "reviewedAt": "2026-11-28T22:53:20.243Z",
+      "evidence": "test-results/ui-review/2026-11-28/range-calendar/native-contract-control.json",
+      "sha256": "b3d19435e0220d3b2a5477f38df8635771c5db38c03109a7ccc5123d4c5e75ae",
+      "outcome": "Native root and native day-slot hidden FAIL all3 with actual input/bare controls; replacement N/A. Distinct week-number target defect independently corroborates Calendar."
+    },
+    {
+      "component": "TextField",
+      "agent": "qa_text_field",
+      "reviewedAt": "2026-11-28T23:05:36.284Z",
+      "evidence": "test-results/ui-review/2026-11-28/text-field/native-contract-control.json",
+      "sha256": "5f9c17a7dd08ec8c0b380c0100caa5c4eef5f03055474d81bb9af53cb57ecb07",
+      "outcome": "Native INPUT/TEXTAREA hidden FAIL all3, decorated root excluded; hidden values still submit natively. Native disabled-fieldset input tasks/FormData PASS incl first-legend/enabling/explicitdisabled; action-root lead N/A."
+    },
+    {
+      "component": "Fab",
+      "agent": "qa_fab",
+      "reviewedAt": "2026-11-28T23:14:29.507Z",
+      "evidence": "test-results/ui-review/2026-11-28/fab/native-contract-control.json",
+      "sha256": "2a4fe977e0045f2ab232d8d475c0c1286753ea0463f25dfce0a1efb82b1370e7",
+      "outcome": "Native hidden button/href FAIL all3; native fieldset activation/focus and first-legend/anchor controls PASS, disabled ripple feedback FAIL narrowly. Unsupported function-div action root N/A."
+    }
+  ],
+  "leads": [
+    "Ordinary accepted native hidden true/false vs bare equivalent, without consumer display override; stateful visibility contracts and until-found kept distinct.",
+    "If public polymorphic function composition is accepted for an action, compare forwarding custom div vs intrinsic/native controls with correct role/real Enter+Space callbacks/disabled semantics."
+  ]
+}

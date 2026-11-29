@@ -1,0 +1,331 @@
+{
+  "component": "ButtonSegment",
+  "slug": "button-segment",
+  "overall": "FAIL",
+  "discoverySavedAt": "2026-11-29T18:48:35.923Z",
+  "firstUiCheckAt": "2026-11-29T18:52:29.429Z",
+  "finishedAt": "2026-11-29T19:07:48.875Z",
+  "initialInventorySha256": "3f6382f019f510a6fe7ef24894f9b7b85da37086e0d4e55deadd72e0cb9697e8",
+  "worktree": {
+    "path": "/Users/abriginets/react-md3e",
+    "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+    "productEditsByReviewer": false
+  },
+  "environment": {
+    "node": "26.13.1",
+    "npm": "11.20.0",
+    "playwright": "1.64.1",
+    "react": "19.3.1",
+    "baseUI": "1.9.0",
+    "os": "darwin",
+    "arch": "arm64",
+    "firefoxControl": "CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-button-segment"
+  },
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "checklist": {
+    "Functional correctness": {
+      "status": "FAIL",
+      "invariantIds": [
+        "BS-S1",
+        "BS-I2",
+        "BS-N1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-segment/raw/hidden-keyboard.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/chromium-ownership.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/chromium-forms.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/selected-disabled-controlled-reset.json"
+      ],
+      "limits": "Native hidden contract fails; representative owner selection/form outcomes pass. Full root matrix belongs to SegmentedButton audit."
+    },
+    "Behavioral correctness": {
+      "status": "FAIL",
+      "invariantIds": [
+        "BS-I2",
+        "BS-S1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-segment/raw/hidden-keyboard.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/audit-results.json"
+      ],
+      "limits": "Hidden segment accepts pointer/arrow/Enter activation in all engines. Child veto and disabled/readOnly behavior pass tested paths."
+    },
+    "Visual correctness": {
+      "status": "FAIL",
+      "invariantIds": [
+        "BS-I2",
+        "BS-V1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-segment/images/hidden-contact.png",
+        "test-results/ui-review/2026-11-28/button-segment/images/cross-browser-contact.png",
+        "test-results/ui-review/2026-11-28/button-segment/images/chromium-focus-target.png",
+        "test-results/ui-review/2026-11-28/button-segment/images/chromium-themes.png"
+      ],
+      "limits": "Hidden element visibly rendered. Baseline geometry, focus, icons and colors viewed; no Figma/pixelbaseline parity claim."
+    },
+    "Motion correctness": {
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "BS-M1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-segment/raw/no-preference-motion-analysis.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/investigation-results.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/button-segment/images/native-motion-contact.png",
+        "test-results/ui-review/2026-11-28/button-segment/images/native-variants-contact.png"
+      ],
+      "limits": "Original Chromium select gap55.2ms and first small control54ms exceed unchanged50ms contract; those intervals remain unverified. Warmed select17.8ms and other normal/reduced samples satisfy contract with intermediate poses. Native paint frames viewed in Chromium; Firefox/WebKit have paired rect evidence,not native video review."
+    },
+    "Layout stability": {
+      "status": "FAIL",
+      "invariantIds": [
+        "BS-G1",
+        "BS-L1",
+        "BS-M1",
+        "BS-I2"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-segment/raw/chromium-baseline-geometry.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/investigation-results.json",
+        "test-results/ui-review/2026-11-28/button-segment/images/chromium-stress.png",
+        "test-results/ui-review/2026-11-28/button-segment/images/hidden-contact.png"
+      ],
+      "limits": "Hidden segment retains a layout cell. Tested adequate motion samples keep outer cells fixed. Oversized arbitrary label readability remains open."
+    },
+    "Accessibility": {
+      "status": "FAIL",
+      "invariantIds": [
+        "BS-I2",
+        "BS-I1",
+        "BS-V1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-segment/raw/hidden-keyboard.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/chromium-component-axe-control.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/chromium-contrast.json"
+      ],
+      "limits": "Hidden option remains in accessible radio list and focus order. Component-scoped active controls axe0 violations in all engines; inactive fieldset contrast failures retained/explained. No screen-reader device session."
+    },
+    "Keyboard interaction": {
+      "status": "FAIL",
+      "invariantIds": [
+        "BS-I1",
+        "BS-I2"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-segment/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/hidden-keyboard.json"
+      ],
+      "limits": "Default pointer-first/keyboard-first entry,Tab/ShiftTab exit,arrows,Home/End,Enter/Space pass all engines. Hidden segment is erroneously keyboard reachable/selectable."
+    },
+    "Touch interaction": {
+      "status": "PASS",
+      "invariantIds": [
+        "BS-S1",
+        "BS-G1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-segment/raw/chromium-mobile-control.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/webkit-mobile-control.json",
+        "test-results/ui-review/2026-11-28/button-segment/images/mobile-contact.png"
+      ],
+      "limits": "Narrow claim: actual emulated touch tap changes enabled second segment in Chromium/WebKit at verified320CSSpx viewport. No physical devices; Firefox mobile emulation unsupported; hidden-specific tap not separately claimed."
+    },
+    "Responsive behavior": {
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "BS-L1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-segment/raw/chromium-stress.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/chromium-resize.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/chromium-mobile-control.json",
+        "test-results/ui-review/2026-11-28/button-segment/images/chromium-stress.png",
+        "test-results/ui-review/2026-11-28/button-segment/images/mobile-contact.png"
+      ],
+      "limits": "Short text,200%type,no-wrap/resize and320px controls exercised. Deliberately long localized text truncates to ambiguous ellipses in240px; official source recommends short labels/icon fallback,so broad long-label usability is unresolved,not confirmed defect. Original mobile327px attempt was fixture overflow."
+    },
+    "Integration": {
+      "status": "FAIL",
+      "invariantIds": [
+        "BS-I2",
+        "BS-N1",
+        "BS-N2"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-segment/raw/chromium-forms.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/webkit-nested-focus-control.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/hidden-keyboard.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/selected-disabled-controlled-reset.json"
+      ],
+      "limits": "Accepted native hidden integration fails. Native reset/cancellation/external form,disabledfieldset/legend,nested Dialog+Popover and reduced integration otherwise pass tested scopes. No full root audit duplication."
+    },
+    "Theme compatibility": {
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "BS-V1",
+        "BS-N2"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-segment/raw/chromium-contrast.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/firefox-contrast.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/webkit-contrast.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/webkit-forced-colors.json",
+        "test-results/ui-review/2026-11-28/button-segment/images/chromium-themes.png",
+        "test-results/ui-review/2026-11-28/button-segment/images/cross-browser-contact.png"
+      ],
+      "limits": "Light/dark/forest selected and unselected enabled contrast pass all engines;Chromium/Firefox forcedcolors native controls distinguish auto/none. WebKit CSS.supports forced-color-adjust=false and auto/none native colors unchanged;real UA substitution unverified."
+    },
+    "RTL": {
+      "status": "PASS",
+      "invariantIds": [
+        "BS-I1",
+        "BS-N2"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-segment/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/chromium-stress.json",
+        "test-results/ui-review/2026-11-28/button-segment/images/chromium-stress.png"
+      ],
+      "limits": "Inherited RTL arrows,disabled skipping,logical outer corners and icon/check ordering checked in all engines. Direction supplied by consumer;no entire localization catalog claim."
+    },
+    "SSR and hydration": {
+      "status": "PASS",
+      "invariantIds": [
+        "BS-N3"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-segment/raw/chromium-ssr.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/firefox-ssr.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/webkit-ssr.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/production-response.html",
+        "test-results/ui-review/2026-11-28/button-segment/raw/audit-results.json"
+      ],
+      "limits": "Production Next route has3styled native segments and selected Week before JS in all engines;hydrated Day click works without captured pageerrors. Narrow assigned component contract."
+    },
+    "RSC compatibility": {
+      "status": "PASS",
+      "invariantIds": [
+        "BS-N3"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-segment/raw/production-rsc.txt",
+        "test-results/ui-review/2026-11-28/button-segment/raw/rsc-metadata.json"
+      ],
+      "limits": "Actual production server-authored route returns text/x-component with SegmentedButton and ButtonSegment client reference records. Interactive child legitimately has use client. No bareNode react-server oracle or server-purity claim."
+    },
+    "Browser compatibility": {
+      "status": "FAIL",
+      "invariantIds": [
+        "BS-I2",
+        "BS-G1",
+        "BS-I1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-segment/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/button-segment/raw/hidden-keyboard.json",
+        "test-results/ui-review/2026-11-28/button-segment/images/cross-browser-contact.png"
+      ],
+      "limits": "Chromium156.0.8078.4,Firefox157.0,WebKit27.2 on macOSarm64 actually tested;hidden defect reproduced in all. Not real iOS/Android/Windows/Linux rendering."
+    }
+  },
+  "findingsCount": 1,
+  "findingsByConfidence": {
+    "confirmed": 1,
+    "proposal": 0,
+    "investigation": 0
+  },
+  "methodologyGaps": [
+    "Full-main axe contrasts include deliberately failing forcedcolor controls and inactive descendants of disabled fieldsets;manual effective-disabled/AX controls are needed to interpret rather than hide these results.",
+    "Axe include/exclude ancestor context did not remove descendants already explicitly included;the retained follow-up specifies actual component roots and separately evidences inactive controls.",
+    "The first Chromium recordMotion collection can show an initial54–55.2ms gap even with actual intermediate poses;retain cadence failure,native frames and real-clock warmed control,not an inferred interpolation PASS.",
+    "Mobile viewportmeta alone does not prevent authored fixture fieldset/min-content and content-box padding overflow;verify innerWidth/clientWidth and isolate a bounded consumer."
+  ],
+  "unverified": [
+    "Original normal-select recording intervals with54/55.2ms rAF gaps;no sub-frame or unsampled-interval guarantee.",
+    "Firefox/WebKit native paint video review for motion;actual paired normal/reduced DOMRect samples were recorded.",
+    "Arbitrary oversized localized labels in240px can become ambiguous ellipses;no independent full-label disclosure contract established beyond official short-label/icon fallback guidance.",
+    "WebKit real forced-color UA substitution is unsupported in this emulation control.",
+    "Physical devices,keyboards and assistive technology;real iOS/Android and canonical Linux pixelbaseline comparison.",
+    "Figma nodes/parity and baseline human approval were not performed."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/button-segment/images/chromium-content-native.png",
+    "test-results/ui-review/2026-11-28/button-segment/images/chromium-stress.png",
+    "test-results/ui-review/2026-11-28/button-segment/images/chromium-focus-target.png",
+    "test-results/ui-review/2026-11-28/button-segment/images/chromium-themes.png",
+    "test-results/ui-review/2026-11-28/button-segment/images/original-motion-1.15.png",
+    "test-results/ui-review/2026-11-28/button-segment/images/hidden-contact.png",
+    "test-results/ui-review/2026-11-28/button-segment/images/native-motion-contact.png",
+    "test-results/ui-review/2026-11-28/button-segment/images/cross-browser-contact.png",
+    "test-results/ui-review/2026-11-28/button-segment/images/mobile-contact.png",
+    "test-results/ui-review/2026-11-28/button-segment/images/native-variants-contact.png",
+    "test-results/ui-review/2026-11-28/button-segment/images/selected-disabled-form-control.png"
+  ],
+  "imagesViewedNote": "Contact sheets were actually viewed after final compact composition. Their labelled source images/native frames were examined within the sheet;only separately opened images are listed individually.",
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/button-segment/source-access-control.json"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/button-segment/source-local/"
+  ],
+  "sourceAccess": [
+    {
+      "url": "https://m3.material.io/components/segmented-buttons/overview",
+      "status": 200,
+      "revision": "living, no version exposed",
+      "accessedAt": "2026-11-29T18:47:01.991Z"
+    },
+    {
+      "url": "https://m3.material.io/components/segmented-buttons/specs",
+      "status": 200,
+      "revision": "living, no version exposed",
+      "accessedAt": "2026-11-29T18:47:07.379Z"
+    },
+    {
+      "url": "https://m3.material.io/components/segmented-buttons/guidelines",
+      "status": 200,
+      "revision": "living, no version exposed",
+      "accessedAt": "2026-11-29T18:47:13.020Z"
+    },
+    {
+      "url": "https://m3.material.io/components/segmented-buttons/accessibility",
+      "status": 200,
+      "revision": "living, no version exposed",
+      "accessedAt": "2026-11-29T18:47:18.576Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/OutlinedSegmentedButtonTokens.kt",
+      "status": 200,
+      "revision": "009564af4f3f92df06e213711cb5327ceabc4e47",
+      "accessedAt": "2026-11-29T18:47:18.863Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/SegmentedButton.kt",
+      "status": 200,
+      "revision": "009564af4f3f92df06e213711cb5327ceabc4e47",
+      "accessedAt": "2026-11-29T18:47:19.071Z"
+    }
+  ],
+  "browserCleanup": "Every own browser/context closed in finally or explicit close;shared services untouched",
+  "issuesCreated": 0,
+  "baselineCandidatesCreated": false,
+  "baselineApproved": false
+}

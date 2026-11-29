@@ -1,0 +1,361 @@
+{
+  "component": "ButtonGroup",
+  "slug": "button-group",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "discoverySavedAt": "2026-11-29T18:24:44.125Z",
+  "firstUiCheckAt": "2026-11-29T18:28:56.625Z",
+  "completedAt": "2026-11-29T18:51:12.175Z",
+  "initialInventorySha256": "de2cc95672bd5c798ec1b4358b04b481dfd7c5b1d588644e8a20561e5fad17ed",
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "environment": {
+    "os": "macOS 27.2.1 (26B131)",
+    "architecture": "arm64",
+    "node": "26.13.1",
+    "playwright": "1.64.1",
+    "browsers": [
+      {
+        "engine": "chromium",
+        "version": "156.0.8078.4"
+      },
+      {
+        "engine": "firefox",
+        "version": "157.0"
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2"
+      }
+    ],
+    "viewport": "1280x1100, 1000x900, 800x600/650, 640x650, 320x700/720; DPR1",
+    "builtPackage": "@flaut-travel/react-md3e@1.0.0-alpha.3",
+    "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+    "input": "real browser keyboard/mouse and emulated touch; no physical device"
+  },
+  "overallResult": "FAIL",
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "BG-S6",
+        "BG-S7",
+        "BG-N10"
+      ],
+      "limits": "Selection modes, callbacks, cancellation, disabled, native submit/reset/cancelled reset and no hidden field passed; hidden root remains interactive (BG-QA-001).",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group/browser-results.json",
+        "test-results/ui-review/2026-11-28/button-group/investigation-results.json",
+        "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-native-logs.json"
+      ]
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "BG-M4",
+        "BG-M5a",
+        "BG-I8"
+      ],
+      "limits": "Direct-neighbor coupling/pressed shape and public none-mode keyboard description fail. Correctly awaited nested dismissal passed; original burst retained.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group/motion-summary.json",
+        "test-results/ui-review/2026-11-28/button-group/completion-results.json",
+        "test-results/ui-review/2026-11-28/button-group/investigation-results.json"
+      ]
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "BG-G1",
+        "BG-G2",
+        "BG-L3",
+        "BG-M5",
+        "BG-V9"
+      ],
+      "limits": "Actually viewed label loss, size/shape differences and shape motion. Source conformance differs from documented12px behavior. No baseline or Figma parity claim.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-geometry-light.png",
+        "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-label-selected-control.png",
+        "test-results/ui-review/2026-11-28/button-group/artifacts/theme-contact.png",
+        "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-radius-control-native-contact.png"
+      ]
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "BG-M4",
+        "BG-M5",
+        "BG-M5a"
+      ],
+      "limits": "15 paired normal/reduced/interrupted runs plus3 fresh native corner controls; geometry stable for connected but shape interpolation/press and nonadjacent standard coupling fail.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group/motion-results.json",
+        "test-results/ui-review/2026-11-28/button-group/motion-summary.json",
+        "test-results/ui-review/2026-11-28/button-group/completion-results.json",
+        "test-results/ui-review/2026-11-28/button-group/native-frame-index.json",
+        "test-results/ui-review/2026-11-28/button-group/radius-control-frame-index.json"
+      ]
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "invariantIds": [
+        "BG-M4",
+        "BG-L3"
+      ],
+      "limits": "Root/outside/cross-axis/gaps/containment passed in motion; nonadjacent width changes and label overhang violate scoped constraints.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group/motion-summary.json",
+        "test-results/ui-review/2026-11-28/button-group/label-selected-control.json"
+      ]
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "invariantIds": [
+        "BG-N10",
+        "BG-I8",
+        "BG-V9"
+      ],
+      "limits": "Hidden actions are focusable/operable. Named normal group axe scan0violations in3engines; manual pressed/name/disabled semantics checked. Chromium forced-colors native anomaly/real AT and target perimeter remain UNVERIFIED.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group/browser-results.json",
+        "test-results/ui-review/2026-11-28/button-group/investigation-results.json",
+        "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-axe.json",
+        "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-axe.json",
+        "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-axe.json",
+        "test-results/ui-review/2026-11-28/button-group/completion-results.json"
+      ]
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "invariantIds": [
+        "BG-I8",
+        "BG-N10"
+      ],
+      "limits": "Fresh selection-mode keyboard/pointer entry, Tab/ShiftTab, disabled skip, vertical and explicit/inherited RTL passed. Hidden Tab exposure and action-mode docs mismatch remain failures; ordinary action Tab sequence is itself legitimate.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group/browser-results.json",
+        "test-results/ui-review/2026-11-28/button-group/final-scope-controls.json",
+        "test-results/ui-review/2026-11-28/button-group/investigation-results.json"
+      ]
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "invariantIds": [
+        "BG-S6",
+        "BG-S7"
+      ],
+      "limits": "Bounded scope: real emulated tap input in all 3 engines at actual320px CSSviewport,3 short labels, correct final choice and2changes. Firefox hasTouch without isMobile; physical devices/perimeter48px target coverage UNVERIFIED.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group/completion-results.json",
+        "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-touch-320.png"
+      ]
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "invariantIds": [
+        "BG-L3",
+        "BG-G1"
+      ],
+      "limits": "320/640/1280 resize and200percent short-label text cases work; long asymmetric labels fail readability despite aggregate room. All 5vertical sizes keep2px gaps.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group/browser-results.json",
+        "test-results/ui-review/2026-11-28/button-group/completion-results.json",
+        "test-results/ui-review/2026-11-28/button-group/final-scope-controls.json",
+        "test-results/ui-review/2026-11-28/button-group/artifacts/theme-contact.png",
+        "test-results/ui-review/2026-11-28/button-group/label-allocation-control.json"
+      ]
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "invariantIds": [
+        "BG-N10",
+        "BG-IN11",
+        "BG-IN12"
+      ],
+      "limits": "Hidden div interoperability fails. Native fieldset/firstlegend, form actions, cancelled reset, independent groups, constrained/scrolling parents, Dialog→Popover lifecycle and production Next interactions otherwise passed in tested scope.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group/browser-results.json",
+        "test-results/ui-review/2026-11-28/button-group/investigation-results.json",
+        "test-results/ui-review/2026-11-28/button-group/completion-results.json"
+      ]
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "BG-V9",
+        "BG-M4",
+        "BG-M5"
+      ],
+      "limits": "Light/dark, material/forest,4container styles and2motion schemes exercised; ordinary visual states reviewed. Chromium forced-color label loss also occurs on bare controls; WebKit UA substitution unsupported. Cross-platform forced-color accessibility unresolved.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group/artifacts/theme-contact.png",
+        "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-forced-colors-control.png",
+        "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-forced-colors-control.png",
+        "test-results/ui-review/2026-11-28/button-group/completion-results.json"
+      ]
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "invariantIds": [
+        "BG-I8",
+        "BG-G1"
+      ],
+      "limits": "Bounded default-small scope: inherited RTL in public harness and explicit dir=rtl Storybook in all 3 engines; arrows follow visual direction and viewed dark focus order/outline is coherent. Full variant/size Cartesian combinations are not claimed.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group/browser-results.json",
+        "test-results/ui-review/2026-11-28/button-group/final-scope-controls.json",
+        "test-results/ui-review/2026-11-28/button-group/artifacts/theme-contact.png"
+      ]
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "invariantIds": [
+        "BG-IN12"
+      ],
+      "limits": "Native Node CSS-free subpath render has2buttons/selected markup; production Next HTML has8groups before JS; actual Dark selection updates after hydration in3engines with no instrumented console errors.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group/ssr-module-evidence.json",
+        "test-results/ui-review/2026-11-28/button-group/artifacts/ssr-public-subpath.html",
+        "test-results/ui-review/2026-11-28/button-group/artifacts/next-server.html",
+        "test-results/ui-review/2026-11-28/button-group/completion-results.json"
+      ]
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "BG-IN12"
+      ],
+      "limits": "Client directives and genuine Next RSC payload/client reference verified, but existing fixture nests groups inside client EssentialsDemo. Direct server-authored ButtonGroup composition/streamed-child ownership is not exercised; no standalone react-server false oracle used.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group/ssr-module-evidence.json",
+        "test-results/ui-review/2026-11-28/button-group/artifacts/next-rsc.txt",
+        "test-results/ui-review/2026-11-28/button-group/completion-results.json"
+      ]
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "invariantIds": [
+        "BG-G1",
+        "BG-G2",
+        "BG-L3",
+        "BG-M4",
+        "BG-M5",
+        "BG-N10"
+      ],
+      "limits": "Chromium156.0.8078.4/Firefox157.0/WebKit27.2 on macOS27.2.1; all reported component deviations reproduced. Browser emulation is not physical Safari/iOS/Windows evidence.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group/browser-results.json",
+        "test-results/ui-review/2026-11-28/button-group/motion-results.json",
+        "test-results/ui-review/2026-11-28/button-group/completion-results.json"
+      ]
+    }
+  ],
+  "findingsCount": 9,
+  "findingsBySeverity": {
+    "medium": 2,
+    "low": 7
+  },
+  "findingsByConfidence": {
+    "confirmed": 9,
+    "proposal": 0,
+    "investigation": 0
+  },
+  "methodologyGaps": [
+    "No ButtonGroup requirements in the seed registry. Existing tests cover small endpoints/one active width; they miss fresh-entry none mode, native hidden, all-size source conflicts, nonadjacent redistribution and real painted corner interpolation.",
+    "Computed radius variation/animation counts and adequate rAF cadence do not establish visible shape interpolation. recordMotion lacks corner-paint fields, so effective-radius/native-frame controls were required.",
+    "A text range outside a button does not establish CSS clipping or its cause. Same-width controls must also match selected color, shape and flex context; invalid intermediate paint interpretations are retained and corrected.",
+    "Official MD3 pages require JS and use internal smooth scrolling. Web text shell failure and fullPage source screenshot existence cannot prove source unavailability or that a numerical section was viewed.",
+    "Forced-color media emulation needs native substitution and same-color controls; WebKit support and Chromium Highlight paint anomaly limit attribution.",
+    "Production client-demo SSR/RSC evidence does not establish direct server-authored group composition; the current fixture leaves that specific contract unverified.",
+    "Performance profiling, physical touch/AT and complete48px hit-perimeter coverage were not executed; the15-row checklist has no separate performance row."
+  ],
+  "unverified": [
+    "Chromium forced-colors selected-label readability: same failure on bare native Highlight/HighlightText direct/span controls; browser/platform-emulation attribution unresolved. No ButtonGroup defect asserted from this anomaly.",
+    "WebKit forced-color-adjust is unsupported here and native auto/none colors are unchanged; real UA forced colors unverified.",
+    "Direct server-authored ButtonGroup RSC composition and streamed-child ownership (existing production fixture uses client EssentialsDemo).",
+    "Physical touch devices, assistive-technology speech, real iOS/Safari/Windows, performance profiling and exhaustive48px target perimeter interactions.",
+    "Full Figma parity (not required), snapshot baseline comparisons/candidates and human baseline signoff; none attempted or approved.",
+    "Additional content/size/shape/theme/input Cartesian combinations beyond the explicitly finite scenarios; no blanket catalog or exhaustive conformance claim."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-native-hidden-form.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-none-mode-focus.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-geometry-light.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-enlarged-320.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-long-label-640.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-dark-forest-rtl-outline-focus.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-standard-expressive-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-connected-expressive-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-standard-expressive-reduced-native-contact.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-standard-expressive-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-standard-expressive-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-connected-expressive-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-long-label-control.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-forced-colors.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-forced-colors.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-forced-colors-control.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-forced-colors-control.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-square-connected.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-touch-320.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-elevated.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-radius-control-native-contact.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-radius-control-native-contact.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-radius-control-native-contact.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/theme-contact.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-label-allocation-control.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-label-flex-control.png",
+    "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-label-selected-control.png",
+    "test-results/ui-review/2026-11-28/button-group/source-local/md3-specs.png",
+    "test-results/ui-review/2026-11-28/button-group/source-local/md3-measurements.png",
+    "test-results/ui-review/2026-11-28/button-group/source-local/md3-measurements-v2.png"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/button-group/source-access-control.json"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/button-group/source-local/"
+  ],
+  "browserSessions": "All reviewer-owned browser contexts and browser processes closed by scripts.",
+  "scopeNotes": [
+    "This owner independently audited ButtonGroup; child Button/ButtonGroupButton tests were bounded integration controls, not exhaustive independent child audits.",
+    "Content-aware row allocation is a proposed mitigation, not an explicit public fullWidth guarantee.",
+    "Ordinary-action native Tab behavior is legitimate; the corresponding finding is documentation/API consistency.",
+    "Public standard12px behavior passes; the distinct official per-size source comparison fails.",
+    "Parent/child duplicate corner and shared constrained-Button mechanisms require consolidation before Issue publication."
+  ],
+  "initialAssertionFailuresRetained": {
+    "browserChecks": 34,
+    "motionSpatialRuns": 9,
+    "artifacts": [
+      "test-results/ui-review/2026-11-28/button-group/browser-results.json",
+      "test-results/ui-review/2026-11-28/button-group/motion-results.json"
+    ]
+  }
+}

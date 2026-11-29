@@ -1,0 +1,274 @@
+{
+  "component": "Typography",
+  "scope": "Bounded official-source-access closure of the existing independent audit; original component matrix not rerun.",
+  "preflightSavedAt": "2026-11-28T23:35:08.086Z",
+  "firstReferenceNavigationAt": "2026-11-28T23:35:08.212Z",
+  "completedAt": "2026-11-28T23:40:37.907Z",
+  "browser": {
+    "name": "Chromium",
+    "version": "156.0.8078.4",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "originalDiscoverySavedAt": "2026-11-28T21:08:16.046Z",
+  "originalFirstLibraryComponentUiAt": "2026-11-28T21:12:24.879Z",
+  "sourceAccessCorrection": "The original web extractor returned a JavaScript shell. Exact Typography articles render successfully in the real browser; source unavailability is withdrawn. This is a reference-access correction, not a retrospective blind derivation.",
+  "priorExposure": "Initial audit used web extractor which returned JavaScript shell; parent later disclosed real Chromium homepage loads. Exact Typography articles have not been read in a browser by this reviewer before this control.",
+  "sources": [
+    {
+      "exactURL": "https://m3.material.io/styles/typography/type-scale-tokens",
+      "finalURL": "https://m3.material.io/styles/typography/type-scale-tokens",
+      "status": 200,
+      "access": "ARTICLE_READY_CONFIRMED_IN_REAL_CHROMIUM_WITH_JAVASCRIPT",
+      "navigationStartedAt": "2026-11-28T23:35:08.212Z",
+      "articleReadyAt": "2026-11-28T23:35:10.081Z",
+      "reviewedAt": "2026-11-28T23:40:37.907Z",
+      "revision": null,
+      "revisionStatus": "Unknown: no article content hash or full revision identifier was exposed in the reviewed page.",
+      "displayedUpdateDates": [],
+      "articleReadyProof": {
+        "title": "Typography – Material Design 3",
+        "visibleBodyCharacters": 8926,
+        "mainCount": 1,
+        "h1Typography": true,
+        "relevantHeadings": [
+          "Type scale",
+          "M3 type scale",
+          "Emphasized type styles",
+          "Language height support"
+        ],
+        "failedRequestCount": 0,
+        "pageErrorCount": 0
+      },
+      "facts": [
+        "The scale pairs 15 baseline styles with 15 emphasized styles over the same role and size families.",
+        "Emphasized styling uses greater weight and may adjust other properties; components retain baseline styling unless the matching emphasized token is chosen.",
+        "Brand and plain typefaces are customizable; both default to Roboto. Web sizes use rem with a 16px-root conversion example.",
+        "Current language-height guidance distinguishes four script categories and recommends adapting context. It does not establish an automatic detection contract for this independent fixed-scale component."
+      ],
+      "visualScope": "Article text and selected source viewport screenshots reviewed. Some illustration placeholders remained blurred/lazy-loaded; no diagram or Figma pixel parity inferred.",
+      "localOnlyDoNotPublish": [
+        "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-body.txt",
+        "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-reference.png",
+        "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-view-1.png",
+        "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-view-2.png",
+        "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-view-3.png"
+      ]
+    },
+    {
+      "exactURL": "https://m3.material.io/styles/typography/applying-type",
+      "finalURL": "https://m3.material.io/styles/typography/applying-type",
+      "status": 200,
+      "access": "ARTICLE_READY_CONFIRMED_IN_REAL_CHROMIUM_WITH_JAVASCRIPT",
+      "navigationStartedAt": "2026-11-28T23:35:10.196Z",
+      "articleReadyAt": "2026-11-28T23:35:13.240Z",
+      "reviewedAt": "2026-11-28T23:40:37.907Z",
+      "revision": null,
+      "revisionStatus": "Unknown: no article content hash or full revision identifier was exposed in the reviewed page.",
+      "displayedUpdateDates": [],
+      "articleReadyProof": {
+        "title": "Typography – Material Design 3",
+        "visibleBodyCharacters": 9205,
+        "mainCount": 1,
+        "h1Typography": true,
+        "relevantHeadings": [
+          "Applying type",
+          "Roles",
+          "Using padding and bounding boxes",
+          "Ensuring readability",
+          "Color & contrast"
+        ],
+        "failedRequestCount": 0,
+        "pageErrorCount": 0
+      },
+      "facts": [
+        "Five role families each have three sizes and serve different content hierarchies; body styling is intended for sustained reading.",
+        "Web typesetting uses CSS line height, padding and bounding boxes; Android baseline measurements are a separate platform method.",
+        "Readability guidance gives approximate line-height ratios; these do not replace the independently pinned exact token measurements.",
+        "Text contrast guidance uses 3:1 for large text and 4.5:1 for small text. It recommends surface text colors and underlined primary/tertiary hyperlinks."
+      ],
+      "visualScope": "Article text and selected source viewport screenshots reviewed. Some illustration placeholders remained blurred/lazy-loaded; no diagram or Figma pixel parity inferred.",
+      "localOnlyDoNotPublish": [
+        "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-body.txt",
+        "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-reference.png",
+        "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-view-1.png",
+        "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-view-2.png",
+        "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-view-3.png"
+      ]
+    },
+    {
+      "exactURL": "https://m3.material.io/styles/typography/overview",
+      "finalURL": "https://m3.material.io/styles/typography/overview",
+      "status": 200,
+      "access": "ARTICLE_READY_CONFIRMED_IN_REAL_CHROMIUM_WITH_JAVASCRIPT",
+      "navigationStartedAt": "2026-11-28T23:35:13.351Z",
+      "articleReadyAt": "2026-11-28T23:35:15.187Z",
+      "reviewedAt": "2026-11-28T23:40:37.907Z",
+      "revision": null,
+      "revisionStatus": "Unknown: no article content hash or full revision identifier was exposed in the reviewed page.",
+      "displayedUpdateDates": [
+        "August 2026: language-script height support",
+        "May 2025: emphasized expressive update"
+      ],
+      "articleReadyProof": {
+        "title": "Typography – Material Design 3",
+        "visibleBodyCharacters": 4206,
+        "mainCount": 1,
+        "h1Typography": true,
+        "relevantHeadings": [
+          "Updates",
+          "Language script height support",
+          "M3 Expressive update"
+        ],
+        "failedRequestCount": 0,
+        "pageErrorCount": 0
+      },
+      "facts": [
+        "The overview describes 30 styles split equally between baseline and emphasized sets.",
+        "Its visible update sections date language-script height support to August 2026 and the emphasized expressive update to May 2025.",
+        "Variable fonts are an expressive option, not evidence that every text use must include a variable font. Official Web Expressive implementation availability is listed separately from the design guidance."
+      ],
+      "visualScope": "Article text and selected source viewport screenshots reviewed. Some illustration placeholders remained blurred/lazy-loaded; no diagram or Figma pixel parity inferred.",
+      "localOnlyDoNotPublish": [
+        "test-results/ui-review/2026-11-28/typography/official-source-local/overview-body.txt",
+        "test-results/ui-review/2026-11-28/typography/official-source-local/overview-reference.png",
+        "test-results/ui-review/2026-11-28/typography/official-source-local/overview-view-1.png"
+      ]
+    }
+  ],
+  "reusedPinnedSources": [
+    {
+      "exactURL": "https://raw.githubusercontent.com/androidx/androidx/160825094a81825468a95b115bfb1b541e549856/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/TypeScaleTokens.kt",
+      "revision": "160825094a81825468a95b115bfb1b541e549856",
+      "tokenVersion": "v0_103",
+      "status": null,
+      "access": "REUSED_ORIGINAL_DIRECT_HTTPS_READ_BEFORE_INITIAL_INVENTORY",
+      "note": "Original retrieval did not persist an HTTP status field. Size/line-height/weight/emphasized-tracking expectations and original three-engine results are reused without redownload or broad UI rerun."
+    },
+    {
+      "exactURL": "https://raw.githubusercontent.com/androidx/androidx/160825094a81825468a95b115bfb1b541e549856/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/TypefaceTokens.kt",
+      "revision": "160825094a81825468a95b115bfb1b541e549856",
+      "tokenVersion": "v0_103",
+      "status": null,
+      "access": "REUSED_ORIGINAL_DIRECT_HTTPS_READ_BEFORE_INITIAL_INVENTORY",
+      "note": "Original font-family/weight reference retained."
+    }
+  ],
+  "reconciliation": [
+    {
+      "invariantIds": [
+        "TYP-02",
+        "TYP-03",
+        "TYP-06"
+      ],
+      "disposition": "Existing role/emphasis/custom-font/rem contract supported. No numeric replacement or new universal weight rule introduced."
+    },
+    {
+      "invariantIds": [
+        "TYP-04",
+        "TYP-09"
+      ],
+      "disposition": "Web bounding-box/line-height guidance supports the original platform-specific layout method; it does not impose Android baseline offsets or animation on static text."
+    },
+    {
+      "invariantIds": [
+        "TYP-06",
+        "TYP-08",
+        "TYP-12"
+      ],
+      "disposition": "Official default surface colors and hyperlink recommendations differ in scope from the documented color=inherit polymorphic API. Explicit named colors and native underline are supported. Documented inherited-color adaptation is not reclassified as an accidental defect."
+    },
+    {
+      "invariantIds": [
+        "TYP-H14"
+      ],
+      "disposition": "Language-height guidance adds a source/version and legibility hypothesis. No automatic language detection or percentage enlargement promise was inferred; one bounded native-host comparison executed below."
+    }
+  ],
+  "boundedAffectedControl": {
+    "id": "TYP-H14",
+    "hypothesisSavedAt": "2026-11-28T23:37:50.847Z",
+    "firstNewComponentUiAt": "2026-11-28T23:37:54.409Z",
+    "completedAt": "2026-11-28T23:37:54.548Z",
+    "harnessVersion": "typography-language-v1",
+    "browser": {
+      "name": "Chromium",
+      "version": "156.0.8078.4"
+    },
+    "sourceInformedScope": "Default bodyLarge 16/24 Thai and Hindi multiline text, auto-height and overflow-visible parents; equivalent bare p fixed metrics plus native normal-line-height control.",
+    "cases": [
+      {
+        "language": "th",
+        "domContentEqual": true,
+        "explicitMetricsEqual": true,
+        "paragraphHeightEqual": true,
+        "withinAutoHeightParent": true,
+        "typographyHeight": 72,
+        "nativeFixedHeight": 72,
+        "nativeNormalHeight": 66,
+        "platformFonts": [
+          "Thonburi",
+          "Roboto"
+        ]
+      },
+      {
+        "language": "hi",
+        "domContentEqual": true,
+        "explicitMetricsEqual": true,
+        "paragraphHeightEqual": true,
+        "withinAutoHeightParent": true,
+        "typographyHeight": 72,
+        "nativeFixedHeight": 72,
+        "nativeNormalHeight": 75,
+        "platformFonts": [
+          "Kohinoor Devanagari",
+          "Roboto"
+        ]
+      }
+    ],
+    "viewedImage": "test-results/ui-review/2026-11-28/typography/language-height-chromium.png",
+    "imageReviewedAt": "2026-11-28T23:40:37.907Z",
+    "inkObservation": "No observed Typography-only clipping or overlap in the viewed strings; matching fixed-metric native hosts use the same platform fallback fonts and line boxes. Range rectangles alone are not painted-ink measurements.",
+    "status": "PASS_FOR_TESTED_STRINGS_AND_PLATFORM_ONLY",
+    "remaining": "Automatic adaptation, all script categories/fonts/platforms and latest live-token version parity remain UNVERIFIED; no forced new feature Issue.",
+    "nextDiscriminatingCheck": "If a concrete tall-script report arises, compare the same text and font against native fixed and normal line-height hosts, inspect ink at requested font/root scale, and establish a supported-contract violation before classification.",
+    "recorderArtifact": "Initial optional CDP fallback-font probe omitted CSS.enable. Original failure retained in language-height-results.json; metadata-only retry with agents enabled succeeded in language-height-platform-fonts.json."
+  },
+  "newComponentUiChecksOnly": [
+    "TYP-H14 bounded Thai/Hindi native-host comparison"
+  ],
+  "findingDelta": {
+    "before": 0,
+    "after": 0,
+    "added": [],
+    "removed": [],
+    "changed": [],
+    "explanation": "No actionable defect or proposal follows from source access or the bounded control. Existing findings.json remains unchanged."
+  },
+  "initialInventoryPreserved": true,
+  "noFullFigmaParityClaim": true,
+  "referenceImagesActuallyViewed": [
+    "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-view-1.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-view-3.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-view-2.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-view-3.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/overview-view-1.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-body.txt",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-reference.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-view-1.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-view-2.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-view-3.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/browser-access-raw.json",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/overview-body.txt",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/overview-reference.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/overview-view-1.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-body.txt",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-reference.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-view-1.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-view-2.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-view-3.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/viewport-views.json"
+  ]
+}

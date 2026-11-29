@@ -1,0 +1,52 @@
+{
+  "at": "2026-11-29T18:07:33.860Z",
+  "observation": "Thin rule looked absent in downsampled contact preview. Original image pixels already contain solid black separator row; settled direct full screenshots and HTML background/border controls corroborate visible line. This is preview adequacy artifact, not an observed missing rule in native screenshot.",
+  "observations": [
+    {
+      "file": "images/chromium-forced-crop.png",
+      "width": 240,
+      "height": 127,
+      "rows": [
+        {
+          "y": 0,
+          "dark": 200
+        },
+        {
+          "y": 63,
+          "dark": 200
+        },
+        {
+          "y": 126,
+          "dark": 200
+        }
+      ]
+    },
+    {
+      "file": "images/chromium-forced-colors.png",
+      "width": 1000,
+      "height": 760,
+      "rows": [
+        {
+          "y": 191,
+          "dark": 186
+        },
+        {
+          "y": 254,
+          "dark": 184
+        },
+        {
+          "y": 317,
+          "dark": 186
+        },
+        {
+          "y": 330,
+          "dark": 160
+        },
+        {
+          "y": 354,
+          "dark": 160
+        }
+      ]
+    }
+  ]
+}

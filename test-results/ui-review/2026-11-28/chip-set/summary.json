@@ -1,0 +1,195 @@
+{
+  "component": "ChipSet",
+  "slug": "chip-set",
+  "overallStatus": "FAIL",
+  "completedAt": "2026-11-29T21:57:50.249Z",
+  "discoverySavedAt": "2026-11-29T21:38:11.191Z",
+  "firstUiCheckAt": "2026-11-29T21:42:07.982Z",
+  "worktree": "/Users/abriginets/react-md3e",
+  "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "initialInventorySha256": "e954a7e218cf87c57190d26c2a957c68191a99c7d868365ec64fe3745378da08",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": "CS-01/04/05; disabled, independent selection and sync removal pass, but native hidden fails.",
+      "limits": "No set-level form/default/reset API; individual Chip form audit excluded."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": "CS-02/03/05; fresh pointer/keyboard entry, loops and removal pass; live direction fails.",
+      "limits": "CS-A05 protocol-speed nested focus samples remain UNVERIFIED; settled native control passes."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": "CS-01/07/09; hidden content is visibly painted; viewed light/dark/RTL/mobile/large-text/overlay images.",
+      "limits": "No Figma or baseline parity; CS-A06 Firefox native video paint artifact unresolved."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "evidence": "CS-08/10 actual paired rectangles pass normal/reduced in all3 engines; Chromium intermediate native frame viewed.",
+      "limits": "CS-A06 unexplained Firefox native-frame paint band prevents cross-browser painted-motion signoff; standard scheme terminal control only."
+    },
+    {
+      "category": "Layout stability",
+      "status": "PASS",
+      "evidence": "CS-06/07/08:32px surfaces,8px inline gap,16px row gap,8px reserves; actual roomy set stays600x48 at fixed x/y; spatial records pass.",
+      "limits": "Intentional wrapping/removal reflow allowed; bounded scenarios, no sub-frame guarantee."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": "CS-01/02/03/09: axe0 violations in each engine and manual toolbar names/pressed/disabled pass; hidden exposure and live RTL fail.",
+      "limits": "No physical screen reader; WebKit forced-color-adjust unsupported; rapid overlay focus unresolved."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": "CS-02/03/05: actual Tab/Shift+Tab exits, arrows/Home/End, Enter/Space and deletion tested in all3; inherited-direction change fails.",
+      "limits": "Settled nested native control contained focus; protocol-speed transient samples retained."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": "CS-06: Chromium320x740 actual viewport verified; taps7px above/below32px visual surface each activate intended token exactly once.",
+      "limits": "Emulated touch only; no physical iOS/Android."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": "CS-06/07/10:260px parent,320px mobile,700x360 resize while nested popup open; localized max190px labels reflow and remain operable.",
+      "limits": "28px/40px authored text stress is not a claim of full browser-zoom conformance."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": "CS-01/03 fail native hidden and live ancestor direction; CS-10 scrolling, nested action, resize and paired containment pass.",
+      "limits": "CS-A05 rapid focus timing remains UNVERIFIED; native settled control excludes durable escape."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "evidence": "CS-09: light/material and dark/forest viewed in all3; expressive/standard terminal controls; native forced-colors comparison.",
+      "limits": "WebKit forced-color-adjust unsupported on host; full real high-contrast environment unverified."
+    },
+    {
+      "category": "RTL",
+      "status": "FAIL",
+      "evidence": "CS-03: static explicit/inherited RTL and vertical controls pass; live ancestor direction fails both ways in all3.",
+      "limits": "Full localization/text script matrix excluded."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "CS-11: production /chips JavaScript-disabled named toolbar styled48px; real hydrated filter action passes all3, no console errors.",
+      "limits": "/chips/server has passive Chip examples but no ChipSet; not falsely claimed as an additional ChipSet route."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": "CS-11: actual Next text/x-component response200 contains ChipSet client reference and server-authored children; emitted module retains use client.",
+      "limits": "ChipSet intentionally interactive; no claim of client-free output or complete package graph validation."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": "Chromium156.0.8078.4, Firefox157.0, WebKit27.2 actual behavior/layout/AX/theming/RTL and production checks; both confirmed defects reproduce all3.",
+      "limits": "macOS arm64; untested physical platforms, Firefox paint-video limit and WebKit UA color limitation retained."
+    }
+  ],
+  "findingsCount": 2,
+  "methodologyGaps": [
+    "Seed ui-requirements.json has no ChipSet-specific IDs; local CS IDs used, no implementation/test inventory edits allowed in audit.",
+    "Existing Chip tests do not protect native hidden or live inherited direction, and keyboard-first setup does not independently establish pointer-first entry.",
+    "Original v1 popup selector absent and51.3/51.7ms child cadence gaps explicitly rejected; retained, corrected with unchanged50ms limit.",
+    "Protocol-speed activeElement sampling can precede async focus guards; parent-requested200ms settled native control passed. Do not assert durable escape from immediate samples.",
+    "A lone Firefox native video frame contains an unexplained white paint band despite adequate paired geometry; retain artifact and withhold painted-motion approval."
+  ],
+  "unverified": [
+    "CS-A05 rapid nested-overlay focus timing/physical repeat; settled native-only control passes without durable escape.",
+    "CS-A06 Firefox recorded paint-band attribution and full native painted-motion continuity; alternate decoder lacksVP9 support.",
+    "WebKit actual forced-color UA adjustment, physical touch devices/screen readers, full browser zoom, and other OS/platforms.",
+    "Standard motion intermediate frames, exhaustive native-prop forwarding, global package/bundler/performance budgets and visual baseline signoff were not executed."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/chromium-hidden.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/chromium-layout-dark-rtl.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/chromium-nested-overlay.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/chromium-layout-large.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/chromium-mobile-touch.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/webkit-forced-colors.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/cross-browser-contact-sheet.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/webkit-nested-resize.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/native-frames/normal-0.70.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/native-frames/normal-2.70.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/native-frames/reduced-0.70.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/native-frames/reduced-2.70.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/chromium-live-inherited-rtl.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/native-motion-contact-sheet.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/focus-control-chip-set.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/focus-control-native.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/settled-native-focus-control.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/native-frames/firefox-normal-tail-0.50.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/native-frames/firefox-reduced-tail-0.50.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/native-frames/webkit-normal-tail-0.50.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/native-frames/webkit-reduced-tail-0.50.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/native-frames/firefox-normal-3.2.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/native-frames/firefox-normal-3.3.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/native-frames/webkit-normal-3.2.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/native-frames/webkit-normal-3.3.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/native-frames/firefox-normal-2.9.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/native-frames/firefox-normal-3.0.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/native-frames/webkit-normal-2.9.png",
+    "test-results/ui-review/2026-11-28/chip-set/artifacts/native-frames/webkit-normal-3.0.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/chip-set/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/chip-set/source-access-control.json"
+  ],
+  "routedObservations": [
+    {
+      "id": "CS-A05",
+      "scope": "Dialog/Popover native-only control",
+      "disposition": "No durable escape confirmed after settling; rapid-path focus timing UNVERIFIED.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/chip-set/focus-anomaly-control-v5.json",
+        "test-results/ui-review/2026-11-28/chip-set/settled-focus-control-v8.json"
+      ]
+    },
+    {
+      "id": "CS-A06",
+      "scope": "Firefox video evidence",
+      "disposition": "Unconfirmed paint/recording anomaly; no component defect attributed.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/chip-set/artifacts/native-frames/firefox-normal-3.0.png",
+        "test-results/ui-review/2026-11-28/chip-set/native-paint-anomaly-control.json"
+      ]
+    }
+  ],
+  "files": [
+    "test-results/ui-review/2026-11-28/chip-set/initial-inventory.md",
+    "test-results/ui-review/2026-11-28/chip-set/report.md",
+    "test-results/ui-review/2026-11-28/chip-set/findings.json",
+    "test-results/ui-review/2026-11-28/chip-set/summary.json"
+  ],
+  "cleanup": "All owned browser contexts/instances closed via finally; no shared servers or global runners started. Process-list corroboration via pgrep was unavailable: host sysmond service not found; browser cleanup is evidenced by completed scripts with awaited finally close calls."
+}

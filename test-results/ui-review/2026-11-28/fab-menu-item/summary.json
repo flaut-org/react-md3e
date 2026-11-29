@@ -1,0 +1,164 @@
+{
+  "component": "FabMenuItem",
+  "slug": "fab-menu-item",
+  "reviewedAt": "2026-11-29T00:10:39.156Z",
+  "discoverySavedAt": "2026-11-28T23:52:23.593Z",
+  "inventoryMtime": "2026-11-28T23:52:23.524Z",
+  "firstUiCheckAt": "2026-11-28T23:55:42.354Z",
+  "initialInventorySha256": "ecddffefe932a2bfd12b70183a30e720b9191ffb7a6cde488a7a06bed75f0e5b",
+  "overallResult": "FAIL",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "os": "macOS arm64",
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "PASS",
+      "evidence": "FMI-S1/I2; behavior.json exact callback, disabled/canceled/control-held state, native href/ref/hidden scope. Actual download/new-window behavior unexecuted."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "PASS",
+      "evidence": "FMI-S1/I1/X1; fresh entry, focus, cancel/repeat, keyboard-webkit.json corrected exits; Chromium interruption local geometry."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": "FMI-F01/FMI-L1/V1; viewed corner-comparison and originals; ordinary themes/forced colors observed. Pressed/ripple choreography not isolated."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "evidence": "FMI-M1; Chromium normal local spatial/poses/native frames pass; FF/WebKit0 width intermediates and fallback policy unresolved. Root trajectory separately owned."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": "FMI-F01 rounded paint containment loss despite valid outer boxes. Native font swap control resolved; local intermediate geometry recorded."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": "FMI-F01 enlarged-label glyph loss. Roles/names/disabled/hidden and9 scoped axe scans pass; AT output not run."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "evidence": "FMI-I1; Chromium/Firefox behavior.json, WebKit corrected real first-use/Tab/Shift+Tab/cancel/typeahead in keyboard-webkit.json; invalid initial attempt retained."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": "FMI-S1;3-engine390×844 CSS viewport asserted; emulated tap paths accepted/canceled/disabled. Physical devices unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "evidence": "FMI-F01 at200%/320px. Long-content wrapping, horizontal overflow and landscape resize/End access exercised."
+    },
+    {
+      "category": "Integration",
+      "status": "PASS",
+      "evidence": "FMI-X1; settled transformed/overflow-hidden200px parent and nested Dialog3 engines, one action and containing Dialog retained. No root motion signoff."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidence": "Ordinary content light primary, dark forest secondary, dark expressive tertiary;9 scoped axe scans, viewed theme sheet and forced colors. Full cartesian set unexecuted."
+    },
+    {
+      "category": "RTL",
+      "status": "UNVERIFIED",
+      "evidence": "Mirrored icon/text geometry and long200% RTL/resize observed; independent corner proof used LTR stress. Full localized Arabic keyboard/paint matrix not executed."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "ssr-static.json native Node SSR and emitted directive check; Chromium production Next/fabs server-authored item names/actions, no console/hydration errors. Other-engine production hydration unverified."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "UNVERIFIED",
+      "evidence": "Passive emitted item/delegated client directive and real server-authored Next composition evidenced; cold react-server and isolated streamed arrival unexecuted."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": "FMI-F01 confirmed Chromium156.0.8078.4/Firefox157.0/WebKit27.2 macOS arm64; ordinary behavior matrix completes, intrinsic fallback separately proposal."
+    }
+  ],
+  "findingsCount": 2,
+  "confirmedFindingsCount": 1,
+  "proposalCount": 1,
+  "methodologyGaps": [
+    "Rounded mask paint loss is not covered by ordinary rect/center-hit/scrollWidth assertions.",
+    "Portalled font weight must be explicitly loaded when interpreting fixed-size glyph motion; fonts.ready before mounting can be insufficient.",
+    "Native platform Tab order must be controlled before deriving keyboard entry from fixed Tab counts.",
+    "Motion target selectors must be verified to match actual paired nodes before analyzer verdicts.",
+    "No FAB-specific registry IDs exist in the seed inventory; retain local IDs until authorized registry work."
+  ],
+  "unverified": [
+    "Normal intrinsic-width interpolation/fallback policy in Firefox/WebKit.",
+    "Full parent spatial trajectory (separate FabMenu audit); no parent defect attributed to this passive item.",
+    "Cold react-server graph and isolated streamed arrival; production-other-engine hydration.",
+    "Physical devices/keyboards, AT output, actual Windows forced colors, Figma/pixel parity.",
+    "Full localized Arabic keyboard/paint matrix and full browser/theme cartesian set.",
+    "Actual downloads/new-window behavior; isolated disableRipple/pressed/ripple visual choreography.",
+    "Post-fix independent re-verification and human baseline signoff (no fix/baseline change made)."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/chromium-long-200-rtl-320.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/chromium-landscape.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/chromium-keyboard-focus.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/chromium-hidden.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/chromium-corner-control-default.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/chromium-corner-overflow-visible-diagnostic.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/firefox-long-200-rtl-320.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/webkit-two-pointer.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/theme-contact-sheet.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/webkit-keyboard-corrected.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/chromium-forced.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/firefox-forced.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/webkit-forced.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/storybook-chromium.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/production-server-composition.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/corner-comparison.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/native-chromium-expressive-no-preference-v2.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/native-exit-chromium-expressive-no-preference-v2.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/native-chromium-standard-no-preference-v2.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/native-exit-chromium-standard-no-preference-v2.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/native-firefox-expressive-no-preference-v2.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/native-exit-firefox-expressive-no-preference-v2.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/native-webkit-expressive-no-preference-v2.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/native-exit-webkit-expressive-no-preference-v2.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/native-chromium-expressive-reduce-v2.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/native-exit-chromium-expressive-reduce-v2.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/native-chromium-standard-reduce-v2.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/native-exit-chromium-standard-reduce-v2.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/native-firefox-expressive-reduce-v2.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/native-exit-firefox-expressive-reduce-v2.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/native-webkit-expressive-reduce-v2.png",
+    "test-results/ui-review/2026-11-28/fab-menu-item/images/native-exit-webkit-expressive-reduce-v2.png"
+  ],
+  "artifacts": {
+    "inventory": "test-results/ui-review/2026-11-28/fab-menu-item/initial-inventory.md",
+    "amendments": "test-results/ui-review/2026-11-28/fab-menu-item/amendments.md",
+    "report": "test-results/ui-review/2026-11-28/fab-menu-item/report.md",
+    "findings": "test-results/ui-review/2026-11-28/fab-menu-item/findings.json",
+    "behavior": "test-results/ui-review/2026-11-28/fab-menu-item/behavior.json",
+    "motion": "test-results/ui-review/2026-11-28/fab-menu-item/motion-analysis-v2.json",
+    "fontControlledMotion": "test-results/ui-review/2026-11-28/fab-menu-item/motion-analysis-v3-font-preloaded.json",
+    "nativeMedia": "test-results/ui-review/2026-11-28/fab-menu-item/media-review.json",
+    "nativeExitMedia": "test-results/ui-review/2026-11-28/fab-menu-item/media-review-exit.json"
+  },
+  "notes": [
+    "No product/test/baseline changes or Issue writes.",
+    "Native form/fieldset/reset and native-button/function-render polymorphism NOT APPLICABLE by public type/ownership contract.",
+    "Exact MD3 article pages and pinned AndroidX sources loaded before library UI observation; Figma not accessed.",
+    "Original invalid recorder/WebKit-entry attempts retained, corrected without numeric threshold changes."
+  ],
+  "hiddenKeyboardEvidence": "test-results/ui-review/2026-11-28/fab-menu-item/hidden-keyboard.json"
+}

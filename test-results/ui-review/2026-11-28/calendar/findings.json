@@ -1,0 +1,281 @@
+[
+  {
+    "id": "CAL-F01",
+    "component": "Calendar",
+    "title": "Final month or year selection drops keyboard focus out of Calendar",
+    "category": "accessibility",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "When month or year is the final configured view, selecting a different choice with Enter remounts the active view and leaves document.activeElement on BODY. Subsequent arrow keys do not navigate the chooser. The value callback is correct, but keyboard users lose their place and must re-enter the widget. Confirmed in all three engines with normal motion and reduceAnimations.",
+    "steps": [
+      "Render Calendar with views={['month']}, openTo=\"month\", defaultValue=\"2024-02-29\", today=\"2024-02-29\".",
+      "Focus February, press ArrowRight to focus March, then Enter.",
+      "Wait for the transition, inspect document.activeElement, then press ArrowLeft.",
+      "Repeat with views={['year']}, openTo=\"year\", bounds 2023-01-01 through 2026-12-31; select 2025 from 2024."
+    ],
+    "expected": "A final inline selection retains meaningful focus in the current active chooser; subsequent arrow navigation remains operable. Advancing to a finer view may deliberately hand focus to that view.",
+    "actual": "The selected value changes correctly (e.g. 2024-03-29/finish/month), but focus becomes BODY immediately and remains there after 750ms. ArrowLeft has no Calendar effect. Day-view and native-button Enter controls retain focus.",
+    "environment": "macOS arm64; Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2; built package HEAD 7d51532; normal and reduceAnimations; 1000\u00d7850.",
+    "invariantIds": [
+      "CAL-16",
+      "CAL-04",
+      "CAL-05"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/calendar.md",
+        "note": "Public inline chooser, final view, radio and keyboard contracts; locally accessed at pinned HEAD."
+      },
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/",
+        "note": "Accessible radio navigation/selection reference. Focus-retention expectation is a derived inline-widget operability invariant; no modal dismissal applies."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/calendar/focus-month-before.png",
+      "test-results/ui-review/2026-11-28/calendar/focus-month-after.png",
+      "test-results/ui-review/2026-11-28/calendar/focus-investigation-results.json",
+      "test-results/ui-review/2026-11-28/calendar/focus-investigation-v2.mjs",
+      "test-results/ui-review/2026-11-28/calendar/final-controls-results.json"
+    ],
+    "rootCause": "CalendarTransition keys its current frame by view/month and remounts it when final month/year selection changes month. Calendar.selectDate does not set pendingFocus for a final configured view; pendingFocus is set when changeView advances to another view. The month-change layout effect consequently does not restore focus.",
+    "suggestedSolution": "Preserve or explicitly restore keyboard focus to the active enabled choice when final-view selection remounts the current frame. Keep outgoing inert content unfocusable and respect consumers that intentionally remove the Calendar.",
+    "acceptanceCriteria": [
+      "Month-only and year-only keyboard selection retain focus in the active chooser after selecting a different month/year.",
+      "A subsequent arrow key moves focus to another enabled choice without tabbing back into the widget.",
+      "Normal, reduced-media and reduceAnimations behavior agree; outgoing frames never receive focus.",
+      "Date callbacks, partial/finish behavior and consumer-controlled values remain correct."
+    ],
+    "regressionRecommendations": [
+      "Add a requirement for final coarse-view focus retention and a browser regression with real Enter/Space followed by another arrow.",
+      "Cover month-only/year-only, all three engines, normal/reduced motion and normal multi-view advancement as a control."
+    ],
+    "affectedComponents": [
+      "Calendar"
+    ]
+  },
+  {
+    "id": "CAL-F02",
+    "component": "Calendar",
+    "title": "Define safe rendering or length guidance for custom weekday captions",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "dayOfWeekFormatter accepts arbitrary strings, but full localized weekday names paint over adjacent columns at the default 360px width. The overlap is reproduced independently without text enlargement. The public contract does not specify a caption-length limit, so this is a proposed robustness improvement, not an asserted MD3 conformance defect.",
+    "steps": [
+      "Render Calendar locale=\"de-DE\" with dayOfWeekFormatter returning Intl weekday:\"long\" labels.",
+      "Observe the weekday row at the nominal 360px Calendar width."
+    ],
+    "expected": "Document an appropriate formatter-length contract or contain custom labels through wrapping/truncation while preserving full accessible weekday names and column identity.",
+    "actual": "Montag, Dienstag, Mittwoch, Donnerstag and following labels collide; default narrow captions remain readable.",
+    "environment": "Nominal Chromium 156.0.8078.4 at 1000\u00d7850; also observed in three-engine custom-label matrix; 16px day/header text, no viewport zoom required.",
+    "invariantIds": [
+      "CAL-12",
+      "CAL-13"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/calendar.md",
+        "note": "Public dayOfWeekFormatter and full weekday accessible-name contracts; no explicit caption-length guarantee."
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+        "note": "Readability rationale; calendar 2D-layout exception is retained, no blanket 320px reflow claim."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/calendar/geometry-long-weekdays.png",
+      "test-results/ui-review/2026-11-28/calendar/geometry-controls-results.json",
+      "test-results/ui-review/2026-11-28/calendar/geometry-controls.mjs"
+    ],
+    "rootCause": "Weekday columns use minmax(0,1fr); text overflow has no containment/wrapping policy. Intended consumer responsibility versus supported formatter length is unspecified.",
+    "suggestedSolution": "Define the formatter contract and either constrain visual text to its column or provide safe wrap/ellipsis behavior with the full accessible weekday name retained.",
+    "acceptanceCriteria": [
+      "Supported weekday-caption formats remain visually distinguishable without painting into neighboring columns.",
+      "Full accessible weekday names remain present.",
+      "Default narrow captions, ISO week-number alignment and RTL columns retain their geometry."
+    ],
+    "regressionRecommendations": [
+      "Add a representative long-caption boundary check once the intended length/overflow contract is decided."
+    ],
+    "affectedComponents": [
+      "Calendar"
+    ]
+  },
+  {
+    "id": "CAL-F03",
+    "component": "Calendar",
+    "title": "Clarify Calendar header height and navigation target dimensions",
+    "category": "nice-to-have",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "The appearance paragraph says \"56px navigation\", while the actual navigation header is 56px high and each arrow button is 48\u00d748px. The wording can legitimately refer to the header region, so no implementation defect is confirmed. Explicitly naming both dimensions would avoid an ambiguous conformance oracle.",
+    "steps": [
+      "Read the Material appearance paragraph in docs/components/calendar.md.",
+      "Measure the default Calendar header and previous/next button rectangles."
+    ],
+    "expected": "Documentation explicitly distinguishes navigation/header region height from arrow-button target dimensions and notes constrained/week-number day widths where relevant.",
+    "actual": "56px navigation is ambiguous; nominal header=56px, arrow targets=48\u00d748px, ordinary day targets=48\u00d748px.",
+    "environment": "Nominal built Calendar, Chromium 156.0.8078.4, 1000\u00d7850; HEAD 7d51532.",
+    "invariantIds": [
+      "CAL-07"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/calendar.md",
+        "note": "Ambiguous local public sentence; pinned AndroidX token fetch unavailable, so no independent button-size mandate is claimed."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/calendar/geometry-controls-results.json",
+      "test-results/ui-review/2026-11-28/calendar/geometry-nominal.png",
+      "test-results/ui-review/2026-11-28/calendar/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/calendar/report.md"
+    ],
+    "rootCause": "Ambiguous documentation language; the initial QA reading interpreted navigation as button targets, but a 56px header is a valid counterexample to that interpretation.",
+    "suggestedSolution": "Specify header height and arrow target dimensions separately, linked to the actual intended web adaptation.",
+    "acceptanceCriteria": [
+      "The appearance contract names the header/navigation-region height and arrow-button target size separately.",
+      "The documented sizes can be independently verified without interpreting the word navigation."
+    ],
+    "regressionRecommendations": [
+      "Keep dimension checks tied to named anatomy rather than ambiguous aggregate language."
+    ],
+    "affectedComponents": [
+      "Calendar"
+    ]
+  },
+  {
+    "id": "CAL-F04",
+    "component": "Calendar",
+    "title": "Completed reduced-motion navigation replays stale month when animations are enabled",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "After a month navigation completes with reduced motion or reduceAnimations enabled, the transition retains its outgoing month and active flag. Disabling the reduction without any navigation replays the completed month slide, makes the superseded month visible again, and displaces the current month by a full viewport width. This is the shared CalendarTransition mechanism independently reported for RangeCalendar; consolidate into one shared issue after comparing the two owners' evidence.",
+    "steps": [
+      "Render Calendar defaultValue=\"2026-11-18\", today=\"2026-11-20\" under prefers-reduced-motion: reduce.",
+      "Activate Next month once and wait700ms. The current December grid is settled and the hidden previous November frame remains mounted.",
+      "Change the media preference to no-preference without navigation or changing value/view/month.",
+      "Observe the old November content becoming visible under the December heading as the current grid slides in again.",
+      "Equivalent prop control: navigate with reduceAnimations=true, wait700ms, then update only reduceAnimations=false without remounting."
+    ],
+    "expected": "Changing animation policy after a finite navigation has settled must not replay that navigation or expose a stale month. The current month remains at its settled rectangle; prior content stays hidden/absent. Policy changes affect subsequent legitimate transitions.",
+    "actual": "All three engines replay the slide on reduce\u2192no-preference and reduceAnimations=true\u2192false. Same root DOM identity, same December heading and unchanged navigation/selection event counts exclude remount/new-navigation explanations. Current-grid displacement peaks at336px; old November frame is visible for24\u201347 sampled frames;21 Chromium/WebKit and41 Firefox distinct moving poses. Normal-completed preference cycle and holding reduceAnimations=true while toggling media remain stationary.",
+    "environment": "HEAD7d51532; macOS arm64; Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0, WebKit27.2;1000\u00d7850; fresh immutable calendar-motion-pref-v1 fixture marker; actual real-clock intermediate rectangles and native screenshots.",
+    "invariantIds": [
+      "CAL-17",
+      "CAL-09",
+      "CAL-10"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/calendar.md",
+        "note": "Public finite slide lifecycle/reduced-motion contract; local pinned source accessed. Rest-state preference invariant is independently derived from inline date-selection purpose."
+      },
+      {
+        "url": "https://drafts.csswg.org/mediaqueries-5/#prefers-reduced-motion",
+        "note": "CSS Media Queries5 draft4Nov2026 accessed28Nov2026; preference indicates desired motion policy, not a date-navigation request."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/calendar/calendar-transition/calendar-transition.component.tsx",
+        "note": "Source inspected after independent reproduction: previous/active cleanup occurs only on enter animationend."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/calendar/motion-preference-recheck-results.json",
+      "test-results/ui-review/2026-11-28/calendar/motion-preference-recheck-command.log",
+      "test-results/ui-review/2026-11-28/calendar/motion-preference-recheck-v1.mjs",
+      "test-results/ui-review/2026-11-28/calendar/harness-motion-pref-v1.tsx",
+      "test-results/ui-review/2026-11-28/calendar/chromium-pref-reduced-completed-to-normal-native-0.png",
+      "test-results/ui-review/2026-11-28/calendar/chromium-pref-reduced-completed-to-normal-native-2.png",
+      "test-results/ui-review/2026-11-28/calendar/firefox-pref-reduced-completed-to-normal-native-2.png",
+      "test-results/ui-review/2026-11-28/calendar/webkit-pref-reduced-completed-to-normal-native-2.png",
+      "test-results/ui-review/2026-11-28/calendar/chromium-pref-prop-true-to-false-native-2.png",
+      "test-results/ui-review/2026-11-28/calendar/chromium-pref-reduced-completed-to-normal-motion.json"
+    ],
+    "rootCause": "CalendarTransition clears previous and active only on md3-calendar-enter animationend. Reduced media and reduceAnimations apply animation:none, so completion never clears that state. Re-enabling CSS animation exposes the retained previous frame and restarts the active current/previous animations.",
+    "suggestedSolution": "Complete transition state cleanup when navigation is rendered without motion, and make enabling motion after a settled transition incapable of replaying an already completed transition. Keep active in-progress preference changes and normal navigation cleanup deterministic.",
+    "acceptanceCriteria": [
+      "After reduced-media navigation settles, changing to no-preference produces no current-grid movement, stale outgoing visibility or new month/value callbacks.",
+      "After reduceAnimations=true navigation settles, setting only that prop false has the same stable result.",
+      "Normal-completed preference cycles and a still-true reduceAnimations prop remain stationary.",
+      "Subsequent genuine previous/next navigation retains the documented adjacent opaque paging envelope, including RTL and rapid interaction.",
+      "Calendar and independently verified RangeCalendar controls pass in Chromium/Firefox/WebKit with adequate real-clock paired geometry and viewed native frames."
+    ],
+    "regressionRecommendations": [
+      "Add a shared CalendarTransition lifecycle regression for policy changes at rest after motion-disabled navigation; include CAL-17 or a promoted requirement ID.",
+      "Measure actual current/outgoing bounding rectangles and unchanged callback counts, not only CSS animation names/endpoints.",
+      "Cover media and prop toggles, normal-completed and prop-locked controls, plus subsequent normal navigation."
+    ],
+    "affectedComponents": [
+      "Calendar"
+    ]
+  },
+  {
+    "id": "CAL-F05",
+    "component": "Calendar",
+    "title": "Week numbers compress Calendar day hit targets below the published48px minimum",
+    "category": "specification deviation",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "At the nominal360px Calendar width with no caller overrides, displayWeekNumber=true adds an eighth equal grid column and reduces actual day hit regions from48\u00d748px to42\u00d748px. Pseudo-elements and td bounds do not expand the target. Real center\u00b123px boundary clicks select adjacent dates only in the week-number layout; Chromium emulated touch confirms the same compression. This violates the local48px day-target promise and applicable Material48dp interactive-target guidance. The arbitrary280px constrained-parent case is not used to establish this finding.",
+    "steps": [
+      "Render Calendar defaultValue=\"2026-11-18\", today=\"2026-11-20\", displayWeekNumber=true with default styles in a420px parent (Calendar remains360px).",
+      "Inspect the actual day/td/pseudo target geometry and browser elementFromPoint identities across November18's horizontal center.",
+      "Click or tap at23px to the right of November18's center.",
+      "Compare the same coordinate offset with displayWeekNumber=false."
+    ],
+    "expected": "The supported week-number option preserves the published48\u00d748px effective date target, including the transparent part around its40px visible indicator. Week numbers must not compress the date hit regions.",
+    "actual": "All3 engines measure42\u00d748px effective day targets with week numbers versus48\u00d748px without. Pseudo-elements remain40px wide,td is42px, and actual hit identity owns offsets[-21,+20] versus[-24,+23]. Center+23px selects November19 with week numbers and November18 in the normal control;center-23px selects November17 only with week numbers. Chromium coarse-pointer touch repeats the right-boundary result.",
+    "environment": "HEAD7d51532; public built Calendar default CSS; nominal360px root/420px parent/no caller target override; Chromium156.0.8078.4,Firefox157.0,WebKit27.2 macOS arm64;1000\u00d7850; Chromium hasTouch/coarse-pointer control. Actual marker calendar-target-contract-v1.",
+    "invariantIds": [
+      "CAL-19",
+      "CAL-07"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/date-pickers/accessibility",
+        "note": "Actually rendered/read by Chromium at2026-11-28T22:20\u201322:27Z;48\u00d748dp interactive-target minimum; source-target-policy-exact-crop.png is the readable excerpt."
+      },
+      {
+        "url": "https://m3.material.io/components/date-pickers/specs",
+        "note": "Actually rendered; measurement figure distinguishes40dp visible date indicator from target geometry."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/calendar.md",
+        "note": "Published local48px day-target contract and supported displayWeekNumber option; no nominal week-number density exception."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/calendar/target-contract-control.json",
+      "test-results/ui-review/2026-11-28/calendar/target-contract-control-v1.mjs",
+      "test-results/ui-review/2026-11-28/calendar/target-contract-v1.tsx",
+      "test-results/ui-review/2026-11-28/calendar/chromium-target-normal.png",
+      "test-results/ui-review/2026-11-28/calendar/chromium-target-weeks.png",
+      "test-results/ui-review/2026-11-28/calendar/source-target-policy-exact-crop.png",
+      "test-results/ui-review/2026-11-28/calendar/source-access-control.json",
+      "test-results/ui-review/2026-11-28/calendar/week-number-target-source-reconciliation.json"
+    ],
+    "rootCause": "Calendar uses eight equal minmax(0,1fr) columns for week-number mode inside its336px content width. Each actual button fills its42px column;40px pseudo-elements provide no expanded hit area. The ordinary seven-column mode provides48px.",
+    "suggestedSolution": "Reserve a separate passive week-number gutter or expand the supported week-number layout so all seven date hit regions remain at least48px wide and tall, without overlapping neighboring activation regions. Preserve week/header alignment and the40px visible date indicator.",
+    "acceptanceCriteria": [
+      "The nominal supported week-number layout retains effective date hit regions at least48\u00d748 CSS px.",
+      "Actual boundary hit tests and real mouse/touch activation confirm each target region rather than only measuring a visual/border box.",
+      "Week numbers stay noninteractive and aligned with their rows; date order/labels/keyboard selection remain correct.",
+      "Normal no-week-number geometry stays unchanged; arbitrary hostile parent constraints are tested separately and documented honestly."
+    ],
+    "regressionRecommendations": [
+      "Add source-traceable nominal week-number target-size regression using actual rectangles plus hit-test/activation checks and a no-week-number control.",
+      "Include Chromium/Firefox/WebKit and at least emulated coarse-pointer touch; do not substitute the weaker WCAG24px minimum for the published Material48px requirement."
+    ],
+    "affectedComponents": [
+      "Calendar"
+    ]
+  }
+]

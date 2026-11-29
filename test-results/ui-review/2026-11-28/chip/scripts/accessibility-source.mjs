@@ -1,0 +1,15 @@
+import { chromium } from '@playwright/test';
+import { readFile, writeFile } from 'node:fs/promises';
+const dir = new URL('../', import.meta.url);
+const browser = await chromium.launch();
+const page = await browser.newPage();
+const url = 'https://m3.material.io/components/chips/accessibility';
+const response = await page.goto(url, { waitUntil: 'domcontentloaded' });
+await page.waitForTimeout(6000);
+const body = await page.locator('body').innerText();
+await writeFile(new URL('source-local/md3-accessibility.txt', dir), body);
+const metadata = JSON.parse(await readFile(new URL('source-access-control.json', dir), 'utf8'));
+metadata.push({ url, status: response.status(), title: await page.title(), characters: body.length, accessedAt: new Date().toISOString(), path: 'source-local/md3-accessibility.txt' });
+await writeFile(new URL('source-access-control.json', dir), JSON.stringify(metadata, null, 2));
+console.log(JSON.stringify(metadata.at(-1)));
+await browser.close();

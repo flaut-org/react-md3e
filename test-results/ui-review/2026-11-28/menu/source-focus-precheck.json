@@ -1,0 +1,14 @@
+{
+  "id": "MNU-SC01",
+  "at": "2026-11-28T23:55:11.910Z",
+  "kind": "open source-interpretation hypothesis, discovered after original audit",
+  "source": "https://m3.material.io/components/menus/accessibility",
+  "sourceMeaning": "Initial-focus guidance names first menu item and gives keyboard/AT rationale; it does not explicitly qualify pointer vs keyboard.",
+  "originalContract": "MNU-11 explicitly permitted pointer opening to retain trigger/container focus until navigation, based on a derived web-input rationale.",
+  "competingExplanations": [
+    "Virtual accessibility focus may be first item despite DOM container focus.",
+    "DOM and accessibility focus may remain container while first ArrowDown reaches first item, a web adaptation whose exact Material conformance is unresolved."
+  ],
+  "decisionCriteria": "Record fresh pointer-first and keyboard-first DOM focus, aria-activedescendant target and actual Chromium AX focus, then one ArrowDown. Do not infer a normative conformance verdict from DOM focus alone. No new unconditional first-DOM-item requirement or exception is adopted.",
+  "plannedCases": 2
+}

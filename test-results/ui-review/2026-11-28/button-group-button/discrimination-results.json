@@ -1,0 +1,279 @@
+{
+  "startedAt": "2026-11-29T18:36:38.058Z",
+  "runs": [
+    {
+      "events": [
+        {
+          "event": "clicked-hidden-product"
+        },
+        {
+          "event": "submit",
+          "form": "product-form",
+          "submitter": "product-submit",
+          "nativeValue": "",
+          "data": [
+            [
+              "operation",
+              ""
+            ]
+          ]
+        },
+        {
+          "event": "submit",
+          "form": "toggle-form",
+          "submitter": "toggle-submit",
+          "nativeValue": "",
+          "data": [
+            [
+              "operation",
+              ""
+            ]
+          ]
+        },
+        {
+          "event": "submit",
+          "form": "bare-form",
+          "submitter": "bare-submit",
+          "nativeValue": "save",
+          "data": [
+            [
+              "operation",
+              "save"
+            ]
+          ]
+        },
+        {
+          "event": "product-native-default-prevented",
+          "defaultPrevented": true
+        },
+        {
+          "event": "root-onChange-veto",
+          "defaultPrevented": true
+        }
+      ],
+      "hidden": {
+        "nativeHidden": true,
+        "display": "flex",
+        "hit": true
+      },
+      "veto": [
+        "true",
+        "false"
+      ],
+      "props": [
+        {
+          "id": "product-submit",
+          "tag": "BUTTON",
+          "name": "operation",
+          "type": "submit",
+          "value": "",
+          "attributeValue": null
+        },
+        {
+          "id": "toggle-submit",
+          "tag": "BUTTON",
+          "name": "operation",
+          "type": "submit",
+          "value": "",
+          "attributeValue": null
+        },
+        {
+          "id": "bare-submit",
+          "tag": "BUTTON",
+          "name": "operation",
+          "type": "submit",
+          "value": "save",
+          "attributeValue": "save"
+        }
+      ],
+      "hiddenFocus": "product-hidden",
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "accessibleSnapshot": "- main:\n  - 'heading \"ButtonGroupButton: native attribute comparison\" [level=1]'\n  - heading \"Accepted hidden attribute\" [level=2]\n  - textbox \"Before hidden controls\"\n  - group \"Hidden comparison\":\n    - button \"Product hidden=true\"\n  - textbox \"After hidden controls\"\n  - heading \"Explicit native submitter payload\" [level=2]\n  - group \"Product actions\":\n    - button \"Product submit value=save\"\n    - button \"Prevent native submit\"\n  - group \"Product choices\":\n    - button \"Toggle submit value=save\" [pressed]\n  - button \"Bare submit value=save\"\n  - heading \"Documented selection veto\" [level=2]\n  - group \"Root veto\":\n    - button \"Kept\" [pressed]\n    - button \"Vetoed\"\n  - text: \"[ { \\\"event\\\": \\\"clicked-hidden-product\\\" }, { \\\"event\\\": \\\"submit\\\", \\\"form\\\": \\\"product-form\\\", \\\"submitter\\\": \\\"product-submit\\\", \\\"nativeValue\\\": \\\"\\\", \\\"data\\\": [ [ \\\"operation\\\", \\\"\\\" ] ] }, { \\\"event\\\": \\\"submit\\\", \\\"form\\\": \\\"toggle-form\\\", \\\"submitter\\\": \\\"toggle-submit\\\", \\\"nativeValue\\\": \\\"\\\", \\\"data\\\": [ [ \\\"operation\\\", \\\"\\\" ] ] }, { \\\"event\\\": \\\"submit\\\", \\\"form\\\": \\\"bare-form\\\", \\\"submitter\\\": \\\"bare-submit\\\", \\\"nativeValue\\\": \\\"save\\\", \\\"data\\\": [ [ \\\"operation\\\", \\\"save\\\" ] ] }, { \\\"event\\\": \\\"product-native-default-prevented\\\", \\\"defaultPrevented\\\": true }, { \\\"event\\\": \\\"root-onChange-veto\\\", \\\"defaultPrevented\\\": true } ]\"",
+      "screenshot": "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-chromium.png"
+    },
+    {
+      "events": [
+        {
+          "event": "clicked-hidden-product"
+        },
+        {
+          "event": "submit",
+          "form": "product-form",
+          "submitter": "product-submit",
+          "nativeValue": "",
+          "data": [
+            [
+              "operation",
+              ""
+            ]
+          ]
+        },
+        {
+          "event": "submit",
+          "form": "toggle-form",
+          "submitter": "toggle-submit",
+          "nativeValue": "",
+          "data": [
+            [
+              "operation",
+              ""
+            ]
+          ]
+        },
+        {
+          "event": "submit",
+          "form": "bare-form",
+          "submitter": "bare-submit",
+          "nativeValue": "save",
+          "data": [
+            [
+              "operation",
+              "save"
+            ]
+          ]
+        },
+        {
+          "event": "product-native-default-prevented",
+          "defaultPrevented": true
+        },
+        {
+          "event": "root-onChange-veto",
+          "defaultPrevented": true
+        }
+      ],
+      "hidden": {
+        "nativeHidden": true,
+        "display": "flex",
+        "hit": true
+      },
+      "veto": [
+        "true",
+        "false"
+      ],
+      "props": [
+        {
+          "id": "product-submit",
+          "tag": "BUTTON",
+          "name": "operation",
+          "type": "submit",
+          "value": "",
+          "attributeValue": null
+        },
+        {
+          "id": "toggle-submit",
+          "tag": "BUTTON",
+          "name": "operation",
+          "type": "submit",
+          "value": "",
+          "attributeValue": null
+        },
+        {
+          "id": "bare-submit",
+          "tag": "BUTTON",
+          "name": "operation",
+          "type": "submit",
+          "value": "save",
+          "attributeValue": "save"
+        }
+      ],
+      "hiddenFocus": "product-hidden",
+      "engine": "firefox",
+      "version": "157.0",
+      "accessibleSnapshot": "- main:\n  - 'heading \"ButtonGroupButton: native attribute comparison\" [level=1]'\n  - heading \"Accepted hidden attribute\" [level=2]\n  - textbox \"Before hidden controls\"\n  - group \"Hidden comparison\":\n    - button \"Product hidden=true\"\n  - textbox \"After hidden controls\"\n  - heading \"Explicit native submitter payload\" [level=2]\n  - group \"Product actions\":\n    - button \"Product submit value=save\"\n    - button \"Prevent native submit\"\n  - group \"Product choices\":\n    - button \"Toggle submit value=save\" [pressed]\n  - button \"Bare submit value=save\"\n  - heading \"Documented selection veto\" [level=2]\n  - group \"Root veto\":\n    - button \"Kept\" [pressed]\n    - button \"Vetoed\"\n  - text: \"[ { \\\"event\\\": \\\"clicked-hidden-product\\\" }, { \\\"event\\\": \\\"submit\\\", \\\"form\\\": \\\"product-form\\\", \\\"submitter\\\": \\\"product-submit\\\", \\\"nativeValue\\\": \\\"\\\", \\\"data\\\": [ [ \\\"operation\\\", \\\"\\\" ] ] }, { \\\"event\\\": \\\"submit\\\", \\\"form\\\": \\\"toggle-form\\\", \\\"submitter\\\": \\\"toggle-submit\\\", \\\"nativeValue\\\": \\\"\\\", \\\"data\\\": [ [ \\\"operation\\\", \\\"\\\" ] ] }, { \\\"event\\\": \\\"submit\\\", \\\"form\\\": \\\"bare-form\\\", \\\"submitter\\\": \\\"bare-submit\\\", \\\"nativeValue\\\": \\\"save\\\", \\\"data\\\": [ [ \\\"operation\\\", \\\"save\\\" ] ] }, { \\\"event\\\": \\\"product-native-default-prevented\\\", \\\"defaultPrevented\\\": true }, { \\\"event\\\": \\\"root-onChange-veto\\\", \\\"defaultPrevented\\\": true } ]\"",
+      "screenshot": "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-firefox.png"
+    },
+    {
+      "events": [
+        {
+          "event": "clicked-hidden-product"
+        },
+        {
+          "event": "submit",
+          "form": "product-form",
+          "submitter": "product-submit",
+          "nativeValue": "",
+          "data": [
+            [
+              "operation",
+              ""
+            ]
+          ]
+        },
+        {
+          "event": "submit",
+          "form": "toggle-form",
+          "submitter": "toggle-submit",
+          "nativeValue": "",
+          "data": [
+            [
+              "operation",
+              ""
+            ]
+          ]
+        },
+        {
+          "event": "submit",
+          "form": "bare-form",
+          "submitter": "bare-submit",
+          "nativeValue": "save",
+          "data": [
+            [
+              "operation",
+              "save"
+            ]
+          ]
+        },
+        {
+          "event": "product-native-default-prevented",
+          "defaultPrevented": true
+        },
+        {
+          "event": "root-onChange-veto",
+          "defaultPrevented": true
+        }
+      ],
+      "hidden": {
+        "nativeHidden": true,
+        "display": "flex",
+        "hit": true
+      },
+      "veto": [
+        "true",
+        "false"
+      ],
+      "props": [
+        {
+          "id": "product-submit",
+          "tag": "BUTTON",
+          "name": "operation",
+          "type": "submit",
+          "value": "",
+          "attributeValue": null
+        },
+        {
+          "id": "toggle-submit",
+          "tag": "BUTTON",
+          "name": "operation",
+          "type": "submit",
+          "value": "",
+          "attributeValue": null
+        },
+        {
+          "id": "bare-submit",
+          "tag": "BUTTON",
+          "name": "operation",
+          "type": "submit",
+          "value": "save",
+          "attributeValue": "save"
+        }
+      ],
+      "hiddenFocus": "product-hidden",
+      "engine": "webkit",
+      "version": "27.2",
+      "accessibleSnapshot": "- main:\n  - 'heading \"ButtonGroupButton: native attribute comparison\" [level=1]'\n  - heading \"Accepted hidden attribute\" [level=2]\n  - textbox \"Before hidden controls\"\n  - group \"Hidden comparison\":\n    - button \"Product hidden=true\"\n  - textbox \"After hidden controls\"\n  - heading \"Explicit native submitter payload\" [level=2]\n  - group \"Product actions\":\n    - button \"Product submit value=save\"\n    - button \"Prevent native submit\"\n  - group \"Product choices\":\n    - button \"Toggle submit value=save\" [pressed]\n  - button \"Bare submit value=save\"\n  - heading \"Documented selection veto\" [level=2]\n  - group \"Root veto\":\n    - button \"Kept\" [pressed]\n    - button \"Vetoed\"\n  - text: \"[ { \\\"event\\\": \\\"clicked-hidden-product\\\" }, { \\\"event\\\": \\\"submit\\\", \\\"form\\\": \\\"product-form\\\", \\\"submitter\\\": \\\"product-submit\\\", \\\"nativeValue\\\": \\\"\\\", \\\"data\\\": [ [ \\\"operation\\\", \\\"\\\" ] ] }, { \\\"event\\\": \\\"submit\\\", \\\"form\\\": \\\"toggle-form\\\", \\\"submitter\\\": \\\"toggle-submit\\\", \\\"nativeValue\\\": \\\"\\\", \\\"data\\\": [ [ \\\"operation\\\", \\\"\\\" ] ] }, { \\\"event\\\": \\\"submit\\\", \\\"form\\\": \\\"bare-form\\\", \\\"submitter\\\": \\\"bare-submit\\\", \\\"nativeValue\\\": \\\"save\\\", \\\"data\\\": [ [ \\\"operation\\\", \\\"save\\\" ] ] }, { \\\"event\\\": \\\"product-native-default-prevented\\\", \\\"defaultPrevented\\\": true }, { \\\"event\\\": \\\"root-onChange-veto\\\", \\\"defaultPrevented\\\": true } ]\"",
+      "screenshot": "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-webkit.png"
+    }
+  ],
+  "finishedAt": "2026-11-29T18:36:44.022Z"
+}

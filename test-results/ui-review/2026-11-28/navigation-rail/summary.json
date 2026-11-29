@@ -1,0 +1,290 @@
+{
+  "component": "NavigationRail",
+  "slug": "navigation-rail",
+  "reviewer": "/root/qa_navigation_rail",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "discoverySavedAt": "2026-11-29T21:03:05.988Z",
+  "firstUiCheckAt": "2026-11-29T21:05:36.316Z",
+  "completedAt": "2026-11-29T21:23:31.552Z",
+  "overall": "FAIL",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "platform": "macOS arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "platform": "macOS arm64"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "platform": "macOS arm64"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/navigation-rail/deep-v1-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/followup-v1-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/target-proof-v1/results.json"
+      ],
+      "limits": "RAIL-03 selection, cancellation, controlled hold and null passed tested paths. RAIL-07 fails the official full-row target contract; intentional local documentation is distinguished."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/navigation-rail/probe-v2-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/deep-v1-results.json"
+      ],
+      "limits": "Tested focus restoration, nested Escape, keepMounted, close cancellation, backdrop, repetition/interruption and selection persistence. Optional callback/focus-target permutations were not exhausted."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheets.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/ff-continuous-v1/contact.png",
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/ff-clean-decode-v1/contact.png"
+      ],
+      "limits": "33 images/contact sheets actually viewed. Earlier Firefox paint bands remain unattributed despite a clean repeat; no Figma or baseline parity claim."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/navigation-rail/deep-v1-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/bounds-control-v1-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/additional-analysis-v1.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheets.json"
+      ],
+      "limits": "WebKit normal entry lacks strict interior width poses before 220px. Its documented platform requirement makes a fallback an improvement proposal. Firefox earlier native-paint uncertainty remains. Spatial envelopes passed sampled geometry."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/navigation-rail/probe-v2-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/deep-v1-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/followup-v1-results.json"
+      ],
+      "limits": "Leading-edge attachment, body gap and icon stability passed. WebKit normal opening moves the coupled body 124px in one step rather than the planned width reveal; this is not a detachment or overshoot defect."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/navigation-rail/probe-v2-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/deep-v1-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/target-proof-v1/touch.png"
+      ],
+      "limits": "Axe rail and modal scans found 0 violations in each engine; names, current state, focus and disabled checks passed. Official expanded-target guidance fails. This is not asserted as a WCAG minimum-target violation. Assistive technology was not tested."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/navigation-rail/probe-v2-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/deep-v1-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/followup-v1-results.json"
+      ],
+      "limits": "Fresh pointer-first and keyboard-first entry, Tab/Shift+Tab, arrows/Home/End/wrap/skip, Enter/Space, modal containment/restoration. WebKit native Tab preference was controlled with an equivalent native button and Option+Tab."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/navigation-rail/deep-v1-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/followup-v1-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/target-proof-v1/touch.png",
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-touch.png"
+      ],
+      "limits": "Chromium emulated touch selection and 16px canceled-swipe return passed LTR/RTL normal/reduced scope. Trailing-row tap fails the official target contract. Physical devices were not tested."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/navigation-rail/probe-v2-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/deep-v1-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/chromium-modal-resize320.png"
+      ],
+      "limits": "Short 240px parent, expanded 2x labels with own scrolling, and modal 390/320 resize to 334/264px preserve a 56px scrim. Automatic rail/bar replacement is application policy. No full viewport Cartesian claim."
+    },
+    {
+      "category": "Integration",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/navigation-rail/deep-v1-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/followup-v1-results.json"
+      ],
+      "limits": "Constrained transformed/hidden parent portal, nested Popover, header/footer/alignment, hidden versus bare nav, refs, selection and child-state persistence passed functional scope. Modal native-paint uncertainty remains; other components are separately owned."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/navigation-rail/probe-v2-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/deep-v1-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/followup-v1-results.json"
+      ],
+      "limits": "Material light and forest dark/RTL/2x plus both motion schemes exercised. Chromium/Firefox native forced-color controls differ and viewed focus survives. WebKit emulated match lacks actual UA adjustment, leaving that scope unverified."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/navigation-rail/probe-v2-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/deep-v1-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-touch.png"
+      ],
+      "limits": "Leading-edge reversal, Arabic label/2x wrapping, local scroll reveal, paired RTL normal/reduced geometry and canceled-swipe return tested. No native predictive-back claim."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/navigation-rail/deep-v1-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/next-navigation.html",
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/next-server-nojs.png",
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/next-hydrated-rail.png"
+      ],
+      "limits": "Production Next HTML 200; JS-disabled server rail 96px/current; hydrated selection, expansion and modal interaction produced no console errors. Chromium consumer scope."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/navigation-rail/deep-v1-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/next-navigation.rsc.txt"
+      ],
+      "limits": "Actual text/x-component contains server-authored intrinsic nav/server rail; emitted NavigationRail has no client directive. Rail-specific streamed children and package-wide graph validation were not executed. The shared route streams a bar child, which is not rail streaming proof."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/navigation-rail/probe-v2-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/deep-v1-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/bounds-control-v1-results.json"
+      ],
+      "limits": "Actual three-engine behavior/rest geometry checked. WebKit normal-entry limitation and Firefox native-paint uncertainty remain. Playwright WebKit was tested, not native Safari/iOS."
+    }
+  ],
+  "findingsCount": 2,
+  "findings": [
+    {
+      "id": "RAIL-F01",
+      "title": "Restore full-row hit targets for expanded content indicators",
+      "severity": "medium",
+      "category": "specification deviation",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "RAIL-F02",
+      "title": "Provide smooth rail opening when WebKit cannot interpolate the intrinsic width",
+      "severity": "medium",
+      "category": "improvement",
+      "confidence": "proposal"
+    }
+  ],
+  "methodologyGaps": [
+    {
+      "id": "RAIL-QA01",
+      "description": "Earlier Firefox native modal video has intermittent horizontal paint bands despite full-height paired DOM rectangles. Continuous decoding preserves them; one fresh isolated screenshot-free rerun has no band. Capture/render attribution remains unresolved. This is an environment/recorder investigation, not a confirmed component defect.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/ff-continuous-v1/contact.png",
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/firefox-modal-expressive-ltr-no-preference-6.png",
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/ff-clean-decode-v1/contact.png",
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/firefox-modal-expressive-ltr-no-preference-motion.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/artifacts/bounds-control-v1/firefox-clean-modal.json"
+      ]
+    },
+    {
+      "id": "RAIL-QA02",
+      "description": "Aggregate intermediate-width counts can incorrectly PASS an instant entry followed by smooth collapse or overshoot. WebKit required per-direction strict-interior analysis; criteria were retained.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/navigation-rail/deep-v1-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/bounds-control-v1-results.json"
+      ]
+    },
+    {
+      "id": "RAIL-QA03",
+      "description": "Existing rail tests explicitly encode content-only expanded targets contrary to current official full-width-target guidance. Existing green assertions cannot establish conformance.",
+      "evidence": [
+        "packages/react-md3e/src/components/navigation-rail/tests/navigation-rail.browser.spec.ts"
+      ]
+    },
+    {
+      "id": "RAIL-QA04",
+      "description": "Diagnostic v1 JSX error 500 and ffmpeg 1011 missing VP9 decoder were retained. Fresh immutable v2/v3 modules with markers/zero-overlay checks and ffmpeg 1013 plus sharp resolved those failures. No product issue was attributed to them.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/navigation-rail/probe-v1-results.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/fixture-amendment-v2.json",
+        "test-results/ui-review/2026-11-28/navigation-rail/native-extract-console.txt",
+        "test-results/ui-review/2026-11-28/navigation-rail/native-extract-v2-console.txt"
+      ]
+    }
+  ],
+  "unverified": [
+    "Earlier Firefox native paint bands remain unexplained; a clean repeat does not erase the original observation.",
+    "Actual forced-color UA substitution is unsupported in tested WebKit. A matched emulated media query does not verify it.",
+    "Rail-specific RSC streaming and package-wide graph validation were not run. The actual production RSC import boundary was observed.",
+    "No Figma access/parity, baseline comparison/approval, physical touch, assistive technology, native Safari/iOS, Android predictive back, or sub-frame kinetics claim.",
+    "Optional focus refs, every dismissal/container/keepMounted combination, focused-item DOM identity under every external update, and application adaptive replacement were not exhaustively tested."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/storybook-collapsed.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/storybook-expanded.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/v2/chromium-expanded.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/v2/firefox-expanded.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/v2/webkit-expanded.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/v2/chromium-boundary-rtl-2x.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/v2/chromium-boundary-end.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/v2/webkit-boundary-end.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/v2/chromium-modal.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/v2/firefox-modal.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/v2/webkit-modal.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-standard-normal-chromium.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-standard-normal-firefox.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-standard-normal-webkit.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-modal-normal-chromium.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-modal-normal-firefox.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-modal-normal-webkit.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-reduced.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-touch.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-intrinsic.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/firefox-modal-expressive-ltr-no-preference-6.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/ff-continuous-v1/contact.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/ff-clean-decode-v1/contact.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/chromium-target-control.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/webkit-forced-focus.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/chromium-modal-resize320.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/next-hydrated-rail.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/next-server-nojs.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/target-proof-v1/pointer.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/target-proof-v1/touch.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/chromium-forced-focus.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/firefox-forced-focus.png",
+    "test-results/ui-review/2026-11-28/navigation-rail/artifacts/followup-v1/webkit-forced-control.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/navigation-rail/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/navigation-rail/source-access-control.json"
+  ],
+  "sourceMetadata": "test-results/ui-review/2026-11-28/navigation-rail/source-access-control.json",
+  "firstFixtureFailure": "probe-v1-results.json",
+  "fixesMade": false,
+  "baselineUpdates": false,
+  "baselineApprovals": false,
+  "servicesStarted": false,
+  "cleanup": "All own browser contexts/browsers were closed in diagnostic scripts; no shared service was stopped.",
+  "reportFormattedAt": "2026-11-29T21:26:14.551Z"
+}

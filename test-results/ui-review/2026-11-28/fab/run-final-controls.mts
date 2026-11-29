@@ -1,0 +1,11 @@
+import {chromium,firefox,webkit} from '@playwright/test';
+import {writeFile,mkdir,readFile} from 'node:fs/promises';
+import path from 'node:path';
+const out=path.resolve('test-results/ui-review/2026-11-28/fab');const results:any={startedAt:new Date().toISOString(),checks:[],images:[]};
+for(const[name,engine]of Object.entries({chromium,firefox,webkit})){
+ const opts:any={headless:true};if(name==='firefox'){await mkdir('/private/tmp/react-md3e-qa-firefox-fab',{recursive:true});opts.env={...process.env,CFFIXED_USER_HOME:'/private/tmp/react-md3e-qa-firefox-fab'};}
+ const browser=await engine.launch(opts);const page=await browser.newPage({viewport:{width:1280,height:960},acceptDownloads:true});await page.goto('http://127.0.0.1:6206/test-results/ui-review/2026-11-28/fab/harness-v3.html');await page.locator('[data-harness-version="fab-harness-v3"]').waitFor();await page.evaluate(()=>document.fonts.ready);
+ const[download]=await Promise.all([page.waitForEvent('download'),page.locator('[data-testid="download"]').click()]);const filepath=path.join(out,`${name}-download.txt`);await download.saveAs(filepath);results.checks.push({browser:name,scenario:'native-download',filename:download.suggestedFilename(),content:await readFile(filepath,'utf8'),failure:await download.failure()});
+ const target=page.locator('[data-testid="tooltip-fab"]');await target.focus();await page.keyboard.press('Shift+Tab');await page.keyboard.press('Tab');const tip=page.getByRole('tooltip');await tip.waitFor();await page.evaluate(async()=>{await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);await Promise.all(document.getAnimations().filter(a=>a.effect?.getComputedTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{})));});const style=await tip.evaluate(n=>({opacity:getComputedStyle(n).opacity,rect:n.getBoundingClientRect().toJSON(),text:n.textContent}));const image=`${name}-tooltip-settled.png`;await page.screenshot({path:path.join(out,image),animations:'allow'});results.images.push(image);results.checks.push({browser:name,scenario:'tooltip-settled',style});await browser.close();await writeFile(path.join(out,'final-controls.json'),JSON.stringify(results,null,2));
+}
+console.log(JSON.stringify(results,null,2));

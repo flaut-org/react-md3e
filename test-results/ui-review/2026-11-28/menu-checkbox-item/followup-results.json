@@ -1,0 +1,1145 @@
+[
+  {
+    "engine": "chromium",
+    "version": "156.0.8078.4",
+    "cases": [
+      {
+        "cancel": "change-false",
+        "close": false,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 216.19999998807907
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 766.6999999880791
+            },
+            {
+              "id": "candidate",
+              "type": "change",
+              "checked": true,
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 766.8000000119209
+            }
+          ],
+          "checked": "false",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "change-false",
+        "close": true,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 147.10000002384186
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 707.6000000238419
+            },
+            {
+              "id": "candidate",
+              "type": "change",
+              "checked": true,
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 707.6999999880791
+            },
+            {
+              "id": "menu",
+              "type": "close",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 707.8999999761581
+            }
+          ],
+          "checked": "false",
+          "popupVisible": false,
+          "focus": "opener"
+        }
+      },
+      {
+        "cancel": "change-prevent",
+        "close": false,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 131.5
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 707.3999999761581
+            },
+            {
+              "id": "candidate",
+              "type": "change",
+              "checked": true,
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 707.3999999761581
+            }
+          ],
+          "checked": "false",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "change-prevent",
+        "close": true,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 129.9000000357628
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 683.3000000119209
+            },
+            {
+              "id": "candidate",
+              "type": "change",
+              "checked": true,
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 683.3000000119209
+            },
+            {
+              "id": "menu",
+              "type": "close",
+              "defaultPrevented": true,
+              "eventType": "click",
+              "at": 683.3000000119209
+            }
+          ],
+          "checked": "false",
+          "popupVisible": false,
+          "focus": "opener"
+        }
+      },
+      {
+        "cancel": "click-false",
+        "close": false,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 128.60000002384186
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 692.1999999880791
+            }
+          ],
+          "checked": "false",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "click-false",
+        "close": true,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 129.60000002384186
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 685.3000000119209
+            }
+          ],
+          "checked": "false",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "click-prevent",
+        "close": false,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 128.19999998807907
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 683
+            }
+          ],
+          "checked": "false",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "click-prevent",
+        "close": true,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 128.0999999642372
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 705.0999999642372
+            }
+          ],
+          "checked": "false",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "none",
+        "close": false,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 126.89999997615814
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 684.5
+            },
+            {
+              "id": "candidate",
+              "type": "change",
+              "checked": true,
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 684.5
+            }
+          ],
+          "checked": "true",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "none",
+        "close": true,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 126.79999995231628
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 683.8999999761581
+            },
+            {
+              "id": "candidate",
+              "type": "change",
+              "checked": true,
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 683.8999999761581
+            },
+            {
+              "id": "menu",
+              "type": "close",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 684
+            }
+          ],
+          "checked": "true",
+          "popupVisible": false,
+          "focus": "opener"
+        }
+      }
+    ],
+    "state": {
+      "basic": {
+        "checked": "true",
+        "open": true
+      },
+      "frozen": "false",
+      "live": "true",
+      "ref": {
+        "same": true,
+        "tag": "DIV",
+        "events": [
+          {
+            "id": "menu",
+            "type": "open",
+            "defaultPrevented": false,
+            "eventType": "mousedown",
+            "at": 141.30000001192093
+          },
+          {
+            "id": "basic",
+            "type": "click",
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 694
+          },
+          {
+            "id": "basic",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 694
+          },
+          {
+            "id": "frozen",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 729.3999999761581
+          },
+          {
+            "id": "live",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 762.3999999761581
+          }
+        ]
+      }
+    },
+    "rsc": {
+      "status": 200,
+      "contentType": "text/x-component",
+      "hasClientRefs": true,
+      "hasServerLabel": true,
+      "hasCheckbox": true,
+      "length": 42994
+    },
+    "serverAuthoredCheckbox": {
+      "before": "true",
+      "after": "false"
+    }
+  },
+  {
+    "engine": "firefox",
+    "version": "157.0",
+    "cases": [
+      {
+        "cancel": "change-false",
+        "close": false,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 394
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 1002
+            },
+            {
+              "id": "candidate",
+              "type": "change",
+              "checked": true,
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 1002
+            }
+          ],
+          "checked": "false",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "change-false",
+        "close": true,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 280
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 872
+            },
+            {
+              "id": "candidate",
+              "type": "change",
+              "checked": true,
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 872
+            },
+            {
+              "id": "menu",
+              "type": "close",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 872
+            }
+          ],
+          "checked": "false",
+          "popupVisible": false,
+          "focus": "opener"
+        }
+      },
+      {
+        "cancel": "change-prevent",
+        "close": false,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 260
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 854
+            },
+            {
+              "id": "candidate",
+              "type": "change",
+              "checked": true,
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 854
+            }
+          ],
+          "checked": "false",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "change-prevent",
+        "close": true,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 270
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 853
+            },
+            {
+              "id": "candidate",
+              "type": "change",
+              "checked": true,
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 853
+            },
+            {
+              "id": "menu",
+              "type": "close",
+              "defaultPrevented": true,
+              "eventType": "click",
+              "at": 853
+            }
+          ],
+          "checked": "false",
+          "popupVisible": false,
+          "focus": "opener"
+        }
+      },
+      {
+        "cancel": "click-false",
+        "close": false,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 256
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 837
+            }
+          ],
+          "checked": "false",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "click-false",
+        "close": true,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 271
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 842
+            }
+          ],
+          "checked": "false",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "click-prevent",
+        "close": false,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 249
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 830
+            }
+          ],
+          "checked": "false",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "click-prevent",
+        "close": true,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 318
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 898
+            }
+          ],
+          "checked": "false",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "none",
+        "close": false,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 247
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 828
+            },
+            {
+              "id": "candidate",
+              "type": "change",
+              "checked": true,
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 828
+            }
+          ],
+          "checked": "true",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "none",
+        "close": true,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 253
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 835
+            },
+            {
+              "id": "candidate",
+              "type": "change",
+              "checked": true,
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 835
+            },
+            {
+              "id": "menu",
+              "type": "close",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 835
+            }
+          ],
+          "checked": "true",
+          "popupVisible": false,
+          "focus": "opener"
+        }
+      }
+    ],
+    "state": {
+      "basic": {
+        "checked": "true",
+        "open": true
+      },
+      "frozen": "false",
+      "live": "true",
+      "ref": {
+        "same": true,
+        "tag": "DIV",
+        "events": [
+          {
+            "id": "menu",
+            "type": "open",
+            "defaultPrevented": false,
+            "eventType": "mousedown",
+            "at": 274
+          },
+          {
+            "id": "basic",
+            "type": "click",
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 852
+          },
+          {
+            "id": "basic",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 852
+          },
+          {
+            "id": "frozen",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 886
+          },
+          {
+            "id": "live",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 921
+          }
+        ]
+      }
+    }
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "cases": [
+      {
+        "cancel": "change-false",
+        "close": false,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 354
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 934
+            },
+            {
+              "id": "candidate",
+              "type": "change",
+              "checked": true,
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 934
+            }
+          ],
+          "checked": "false",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "change-false",
+        "close": true,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 237
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 820
+            },
+            {
+              "id": "candidate",
+              "type": "change",
+              "checked": true,
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 820
+            },
+            {
+              "id": "menu",
+              "type": "close",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 820
+            }
+          ],
+          "checked": "false",
+          "popupVisible": false,
+          "focus": "opener"
+        }
+      },
+      {
+        "cancel": "change-prevent",
+        "close": false,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 259
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 823
+            },
+            {
+              "id": "candidate",
+              "type": "change",
+              "checked": true,
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 823
+            }
+          ],
+          "checked": "false",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "change-prevent",
+        "close": true,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 277
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 854
+            },
+            {
+              "id": "candidate",
+              "type": "change",
+              "checked": true,
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 854
+            },
+            {
+              "id": "menu",
+              "type": "close",
+              "defaultPrevented": true,
+              "eventType": "click",
+              "at": 854
+            }
+          ],
+          "checked": "false",
+          "popupVisible": false,
+          "focus": "opener"
+        }
+      },
+      {
+        "cancel": "click-false",
+        "close": false,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 266
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 847
+            }
+          ],
+          "checked": "false",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "click-false",
+        "close": true,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 261
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 840
+            }
+          ],
+          "checked": "false",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "click-prevent",
+        "close": false,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 261
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 839
+            }
+          ],
+          "checked": "false",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "click-prevent",
+        "close": true,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 272
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 833
+            }
+          ],
+          "checked": "false",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "none",
+        "close": false,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 262
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 817
+            },
+            {
+              "id": "candidate",
+              "type": "change",
+              "checked": true,
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 817
+            }
+          ],
+          "checked": "true",
+          "popupVisible": true,
+          "focus": "candidate"
+        }
+      },
+      {
+        "cancel": "none",
+        "close": true,
+        "actual": {
+          "events": [
+            {
+              "id": "menu",
+              "type": "open",
+              "defaultPrevented": false,
+              "eventType": "mousedown",
+              "at": 265
+            },
+            {
+              "id": "candidate",
+              "type": "click",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 823
+            },
+            {
+              "id": "candidate",
+              "type": "change",
+              "checked": true,
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 823
+            },
+            {
+              "id": "menu",
+              "type": "close",
+              "defaultPrevented": false,
+              "eventType": "click",
+              "at": 823
+            }
+          ],
+          "checked": "true",
+          "popupVisible": false,
+          "focus": "opener"
+        }
+      }
+    ],
+    "state": {
+      "basic": {
+        "checked": "true",
+        "open": true
+      },
+      "frozen": "false",
+      "live": "true",
+      "ref": {
+        "same": true,
+        "tag": "DIV",
+        "events": [
+          {
+            "id": "menu",
+            "type": "open",
+            "defaultPrevented": false,
+            "eventType": "mousedown",
+            "at": 259
+          },
+          {
+            "id": "basic",
+            "type": "click",
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 816
+          },
+          {
+            "id": "basic",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 816
+          },
+          {
+            "id": "frozen",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 852
+          },
+          {
+            "id": "live",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 885
+          }
+        ]
+      }
+    }
+  }
+]

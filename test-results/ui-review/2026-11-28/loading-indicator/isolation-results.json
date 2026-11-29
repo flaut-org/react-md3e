@@ -1,0 +1,825 @@
+{
+  "startedAt": "2026-11-29T19:28:27.441Z",
+  "engines": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "values": [
+        {
+          "id": "hidden",
+          "hidden": true,
+          "width": 48,
+          "height": 48,
+          "display": "grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(101, 87, 137)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": "--_loading-progress: 0;"
+        },
+        {
+          "id": "native-hidden",
+          "hidden": true,
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "inlineSize": "auto",
+          "blockSize": "auto",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": null
+        },
+        {
+          "id": "visible",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(101, 87, 137)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": "--_loading-progress: 0;"
+        },
+        {
+          "id": "explicit-hide",
+          "hidden": true,
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(101, 87, 137)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": "--_loading-progress: 0; display: none;"
+        },
+        {
+          "id": "percent",
+          "hidden": false,
+          "width": 100,
+          "height": 60,
+          "display": "inline-grid",
+          "inlineSize": "100px",
+          "blockSize": "60px",
+          "color": "rgb(73, 60, 108)",
+          "background": "rgb(212, 195, 253)",
+          "style": "--_loading-progress: 0; inline-size: 50%; block-size: 50%;"
+        },
+        {
+          "id": "percent-square",
+          "hidden": false,
+          "width": 100,
+          "height": 100,
+          "display": "inline-grid",
+          "inlineSize": "100px",
+          "blockSize": "100px",
+          "color": "rgb(73, 60, 108)",
+          "background": "rgb(212, 195, 253)",
+          "style": "--_loading-progress: 0; inline-size: 50%; block-size: 50%;"
+        },
+        {
+          "id": "pixels",
+          "hidden": false,
+          "width": 100,
+          "height": 100,
+          "display": "inline-grid",
+          "inlineSize": "100px",
+          "blockSize": "100px",
+          "color": "rgb(73, 60, 108)",
+          "background": "rgb(212, 195, 253)",
+          "style": "--_loading-progress: 0; inline-size: 100px; block-size: 100px;"
+        },
+        {
+          "id": "override-primary",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(10, 20, 30)",
+          "background": "rgb(230, 235, 240)",
+          "style": "--_loading-progress: 0; --md-loading-indicator-color: rgb(10, 20, 30); --md-loading-indicator-container-color: rgb(230, 235, 240);"
+        },
+        {
+          "id": "override-primary-plain",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(10, 20, 30)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": "--_loading-progress: 0; --md-loading-indicator-color: rgb(10, 20, 30); --md-loading-indicator-container-color: rgb(230, 235, 240);"
+        },
+        {
+          "id": "override-secondary",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(85, 79, 99)",
+          "background": "rgb(232, 222, 248)",
+          "style": "--_loading-progress: 0; --md-loading-indicator-color: rgb(10, 20, 30); --md-loading-indicator-container-color: rgb(230, 235, 240);"
+        },
+        {
+          "id": "override-secondary-plain",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(98, 92, 113)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": "--_loading-progress: 0; --md-loading-indicator-color: rgb(10, 20, 30); --md-loading-indicator-container-color: rgb(230, 235, 240);"
+        },
+        {
+          "id": "override-tertiary",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "style": "--_loading-progress: 0; --md-loading-indicator-color: rgb(10, 20, 30); --md-loading-indicator-container-color: rgb(230, 235, 240);"
+        },
+        {
+          "id": "override-tertiary-plain",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(123, 82, 112)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": "--_loading-progress: 0; --md-loading-indicator-color: rgb(10, 20, 30); --md-loading-indicator-container-color: rgb(230, 235, 240);"
+        }
+      ],
+      "aria": "- main:\n  - heading \"LoadingIndicator · isolated public API controls\" [level=1]\n  - heading \"Both native span and LoadingIndicator have hidden=true\" [level=2]\n  - progressbar \"Hidden component\"\n  - text: Only this status text should remain visible\n  - paragraph:\n    - text: \"Positive controls:\"\n    - progressbar \"Visible component\"\n  - heading \"size=\\\"50%\\\" should preserve the square frame and circular container\" [level=2]\n  - progressbar \"Percentage in rectangle\"\n  - paragraph: Parent200×120 · size50% Expected100×100 square\n  - progressbar \"Percentage in square\"\n  - paragraph: Parent200×200 · size50% Expected100×100 square\n  - progressbar \"Pixel control\"\n  - paragraph: Parent200×120 · size100px Expected100×100 square\n  - heading \"Documented component color variables (identical values on all three)\" [level=2]\n  - progressbar \"Override primary\"\n  - progressbar \"Override plain primary\"\n  - paragraph: primary\n  - progressbar \"Override secondary\"\n  - progressbar \"Override plain secondary\"\n  - paragraph: secondary\n  - progressbar \"Override tertiary\"\n  - progressbar \"Override plain tertiary\"\n  - paragraph: tertiary\n  - paragraph: Expected active ink rgb(10,20,30); contained surface rgb(230,235,240).",
+      "unhidden": {
+        "x": 34,
+        "y": 119.84375,
+        "width": 48,
+        "height": 48
+      },
+      "rehidden": {
+        "x": 34,
+        "y": 119.84375,
+        "width": 48,
+        "height": 48
+      },
+      "contrast": [
+        {
+          "id": "light-primary",
+          "color": "rgb(72, 103, 56)",
+          "background": "rgb(249, 250, 241)",
+          "ratio": 6.102629544041344
+        },
+        {
+          "id": "light-primary-contained",
+          "color": "rgb(60, 89, 44)",
+          "background": "rgb(201, 237, 178)",
+          "ratio": 6.111132280739875
+        },
+        {
+          "id": "light-secondary",
+          "color": "rgb(91, 97, 83)",
+          "background": "rgb(249, 250, 241)",
+          "ratio": 6.089853020629013
+        },
+        {
+          "id": "light-secondary-contained",
+          "color": "rgb(78, 84, 70)",
+          "background": "rgb(223, 229, 211)",
+          "ratio": 6.075692736376714
+        },
+        {
+          "id": "light-tertiary",
+          "color": "rgb(57, 102, 105)",
+          "background": "rgb(249, 250, 241)",
+          "ratio": 6.091914021075403
+        },
+        {
+          "id": "light-tertiary-contained",
+          "color": "rgb(50, 95, 98)",
+          "background": "rgb(199, 247, 250)",
+          "ratio": 6.142396923960466
+        },
+        {
+          "id": "light-inherit",
+          "color": "rgb(47, 52, 42)",
+          "background": "rgb(249, 250, 241)",
+          "ratio": 12.137583947487075
+        },
+        {
+          "id": "light-inherit-contained",
+          "color": "rgb(47, 52, 42)",
+          "background": "rgb(201, 237, 178)",
+          "ratio": 9.869383513568302
+        },
+        {
+          "id": "dark-primary",
+          "color": "rgb(179, 207, 161)",
+          "background": "rgb(12, 15, 10)",
+          "ratio": 11.353488655514912
+        },
+        {
+          "id": "dark-primary-contained",
+          "color": "rgb(208, 236, 188)",
+          "background": "rgb(65, 89, 52)",
+          "ratio": 6.068996774035763
+        },
+        {
+          "id": "dark-secondary",
+          "color": "rgb(195, 201, 184)",
+          "background": "rgb(12, 15, 10)",
+          "ratio": 11.363323813067792
+        },
+        {
+          "id": "dark-secondary-contained",
+          "color": "rgb(188, 194, 177)",
+          "background": "rgb(55, 61, 49)",
+          "ratio": 6.130234316427253
+        },
+        {
+          "id": "dark-tertiary",
+          "color": "rgb(231, 254, 255)",
+          "background": "rgb(12, 15, 10)",
+          "ratio": 18.39353291629555
+        },
+        {
+          "id": "dark-tertiary-contained",
+          "color": "rgb(48, 94, 97)",
+          "background": "rgb(196, 244, 247)",
+          "ratio": 6.080804575464412
+        },
+        {
+          "id": "dark-inherit",
+          "color": "rgb(226, 231, 217)",
+          "background": "rgb(12, 15, 10)",
+          "ratio": 15.3132204098844
+        },
+        {
+          "id": "dark-inherit-contained",
+          "color": "rgb(226, 231, 217)",
+          "background": "rgb(65, 89, 52)",
+          "ratio": 6.165078592063711
+        }
+      ]
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "values": [
+        {
+          "id": "hidden",
+          "hidden": true,
+          "width": 48,
+          "height": 48,
+          "display": "grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(101, 87, 137)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": "--_loading-progress: 0;"
+        },
+        {
+          "id": "native-hidden",
+          "hidden": true,
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "inlineSize": "auto",
+          "blockSize": "auto",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": null
+        },
+        {
+          "id": "visible",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(101, 87, 137)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": "--_loading-progress: 0;"
+        },
+        {
+          "id": "explicit-hide",
+          "hidden": true,
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(101, 87, 137)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": "--_loading-progress: 0; display: none;"
+        },
+        {
+          "id": "percent",
+          "hidden": false,
+          "width": 100,
+          "height": 60,
+          "display": "inline-grid",
+          "inlineSize": "100px",
+          "blockSize": "60px",
+          "color": "rgb(73, 60, 108)",
+          "background": "rgb(212, 195, 253)",
+          "style": "--_loading-progress: 0; inline-size: 50%; block-size: 50%;"
+        },
+        {
+          "id": "percent-square",
+          "hidden": false,
+          "width": 100,
+          "height": 100,
+          "display": "inline-grid",
+          "inlineSize": "100px",
+          "blockSize": "100px",
+          "color": "rgb(73, 60, 108)",
+          "background": "rgb(212, 195, 253)",
+          "style": "--_loading-progress: 0; inline-size: 50%; block-size: 50%;"
+        },
+        {
+          "id": "pixels",
+          "hidden": false,
+          "width": 100,
+          "height": 100,
+          "display": "inline-grid",
+          "inlineSize": "100px",
+          "blockSize": "100px",
+          "color": "rgb(73, 60, 108)",
+          "background": "rgb(212, 195, 253)",
+          "style": "--_loading-progress: 0; inline-size: 100px; block-size: 100px;"
+        },
+        {
+          "id": "override-primary",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(10, 20, 30)",
+          "background": "rgb(230, 235, 240)",
+          "style": "--_loading-progress: 0; --md-loading-indicator-color: rgb(10, 20, 30); --md-loading-indicator-container-color: rgb(230, 235, 240);"
+        },
+        {
+          "id": "override-primary-plain",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(10, 20, 30)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": "--_loading-progress: 0; --md-loading-indicator-color: rgb(10, 20, 30); --md-loading-indicator-container-color: rgb(230, 235, 240);"
+        },
+        {
+          "id": "override-secondary",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(85, 79, 99)",
+          "background": "rgb(232, 222, 248)",
+          "style": "--_loading-progress: 0; --md-loading-indicator-color: rgb(10, 20, 30); --md-loading-indicator-container-color: rgb(230, 235, 240);"
+        },
+        {
+          "id": "override-secondary-plain",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(98, 92, 113)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": "--_loading-progress: 0; --md-loading-indicator-color: rgb(10, 20, 30); --md-loading-indicator-container-color: rgb(230, 235, 240);"
+        },
+        {
+          "id": "override-tertiary",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "style": "--_loading-progress: 0; --md-loading-indicator-color: rgb(10, 20, 30); --md-loading-indicator-container-color: rgb(230, 235, 240);"
+        },
+        {
+          "id": "override-tertiary-plain",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(123, 82, 112)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": "--_loading-progress: 0; --md-loading-indicator-color: rgb(10, 20, 30); --md-loading-indicator-container-color: rgb(230, 235, 240);"
+        }
+      ],
+      "aria": "- main:\n  - heading \"LoadingIndicator · isolated public API controls\" [level=1]\n  - heading \"Both native span and LoadingIndicator have hidden=true\" [level=2]\n  - progressbar \"Hidden component\"\n  - text: Only this status text should remain visible\n  - paragraph:\n    - text: \"Positive controls:\"\n    - progressbar \"Visible component\"\n  - heading \"size=\\\"50%\\\" should preserve the square frame and circular container\" [level=2]\n  - progressbar \"Percentage in rectangle\"\n  - paragraph: Parent200×120 · size50% Expected100×100 square\n  - progressbar \"Percentage in square\"\n  - paragraph: Parent200×200 · size50% Expected100×100 square\n  - progressbar \"Pixel control\"\n  - paragraph: Parent200×120 · size100px Expected100×100 square\n  - heading \"Documented component color variables (identical values on all three)\" [level=2]\n  - progressbar \"Override primary\"\n  - progressbar \"Override plain primary\"\n  - paragraph: primary\n  - progressbar \"Override secondary\"\n  - progressbar \"Override plain secondary\"\n  - paragraph: secondary\n  - progressbar \"Override tertiary\"\n  - progressbar \"Override plain tertiary\"\n  - paragraph: tertiary\n  - paragraph: Expected active ink rgb(10,20,30); contained surface rgb(230,235,240).",
+      "unhidden": {
+        "x": 34,
+        "y": 121.8499984741211,
+        "width": 48,
+        "height": 48.00000762939453
+      },
+      "rehidden": {
+        "x": 34,
+        "y": 121.8499984741211,
+        "width": 48,
+        "height": 48.00000762939453
+      },
+      "contrast": [
+        {
+          "id": "light-primary",
+          "color": "rgb(72, 103, 56)",
+          "background": "rgb(249, 250, 241)",
+          "ratio": 6.102629544041344
+        },
+        {
+          "id": "light-primary-contained",
+          "color": "rgb(60, 89, 44)",
+          "background": "rgb(201, 237, 178)",
+          "ratio": 6.111132280739875
+        },
+        {
+          "id": "light-secondary",
+          "color": "rgb(91, 97, 83)",
+          "background": "rgb(249, 250, 241)",
+          "ratio": 6.089853020629013
+        },
+        {
+          "id": "light-secondary-contained",
+          "color": "rgb(78, 84, 70)",
+          "background": "rgb(223, 229, 211)",
+          "ratio": 6.075692736376714
+        },
+        {
+          "id": "light-tertiary",
+          "color": "rgb(57, 102, 105)",
+          "background": "rgb(249, 250, 241)",
+          "ratio": 6.091914021075403
+        },
+        {
+          "id": "light-tertiary-contained",
+          "color": "rgb(50, 95, 98)",
+          "background": "rgb(199, 247, 250)",
+          "ratio": 6.142396923960466
+        },
+        {
+          "id": "light-inherit",
+          "color": "rgb(47, 52, 42)",
+          "background": "rgb(249, 250, 241)",
+          "ratio": 12.137583947487075
+        },
+        {
+          "id": "light-inherit-contained",
+          "color": "rgb(47, 52, 42)",
+          "background": "rgb(201, 237, 178)",
+          "ratio": 9.869383513568302
+        },
+        {
+          "id": "dark-primary",
+          "color": "rgb(179, 207, 161)",
+          "background": "rgb(12, 15, 10)",
+          "ratio": 11.353488655514912
+        },
+        {
+          "id": "dark-primary-contained",
+          "color": "rgb(208, 236, 188)",
+          "background": "rgb(65, 89, 52)",
+          "ratio": 6.068996774035763
+        },
+        {
+          "id": "dark-secondary",
+          "color": "rgb(195, 201, 184)",
+          "background": "rgb(12, 15, 10)",
+          "ratio": 11.363323813067792
+        },
+        {
+          "id": "dark-secondary-contained",
+          "color": "rgb(188, 194, 177)",
+          "background": "rgb(55, 61, 49)",
+          "ratio": 6.130234316427253
+        },
+        {
+          "id": "dark-tertiary",
+          "color": "rgb(231, 254, 255)",
+          "background": "rgb(12, 15, 10)",
+          "ratio": 18.39353291629555
+        },
+        {
+          "id": "dark-tertiary-contained",
+          "color": "rgb(48, 94, 97)",
+          "background": "rgb(196, 244, 247)",
+          "ratio": 6.080804575464412
+        },
+        {
+          "id": "dark-inherit",
+          "color": "rgb(226, 231, 217)",
+          "background": "rgb(12, 15, 10)",
+          "ratio": 15.3132204098844
+        },
+        {
+          "id": "dark-inherit-contained",
+          "color": "rgb(226, 231, 217)",
+          "background": "rgb(65, 89, 52)",
+          "ratio": 6.165078592063711
+        }
+      ]
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "values": [
+        {
+          "id": "hidden",
+          "hidden": true,
+          "width": 48,
+          "height": 48,
+          "display": "grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(101, 87, 137)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": "--_loading-progress: 0;"
+        },
+        {
+          "id": "native-hidden",
+          "hidden": true,
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "inlineSize": "auto",
+          "blockSize": "auto",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": null
+        },
+        {
+          "id": "visible",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(101, 87, 137)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": "--_loading-progress: 0;"
+        },
+        {
+          "id": "explicit-hide",
+          "hidden": true,
+          "width": 0,
+          "height": 0,
+          "display": "none",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(101, 87, 137)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": "--_loading-progress: 0; display: none;"
+        },
+        {
+          "id": "percent",
+          "hidden": false,
+          "width": 100,
+          "height": 60,
+          "display": "inline-grid",
+          "inlineSize": "100px",
+          "blockSize": "60px",
+          "color": "rgb(73, 60, 108)",
+          "background": "rgb(212, 195, 253)",
+          "style": "--_loading-progress: 0; inline-size: 50%; block-size: 50%;"
+        },
+        {
+          "id": "percent-square",
+          "hidden": false,
+          "width": 100,
+          "height": 100,
+          "display": "inline-grid",
+          "inlineSize": "100px",
+          "blockSize": "100px",
+          "color": "rgb(73, 60, 108)",
+          "background": "rgb(212, 195, 253)",
+          "style": "--_loading-progress: 0; inline-size: 50%; block-size: 50%;"
+        },
+        {
+          "id": "pixels",
+          "hidden": false,
+          "width": 100,
+          "height": 100,
+          "display": "inline-grid",
+          "inlineSize": "100px",
+          "blockSize": "100px",
+          "color": "rgb(73, 60, 108)",
+          "background": "rgb(212, 195, 253)",
+          "style": "--_loading-progress: 0; inline-size: 100px; block-size: 100px;"
+        },
+        {
+          "id": "override-primary",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(10, 20, 30)",
+          "background": "rgb(230, 235, 240)",
+          "style": "--_loading-progress: 0; --md-loading-indicator-color: rgb(10, 20, 30); --md-loading-indicator-container-color: rgb(230, 235, 240);"
+        },
+        {
+          "id": "override-primary-plain",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(10, 20, 30)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": "--_loading-progress: 0; --md-loading-indicator-color: rgb(10, 20, 30); --md-loading-indicator-container-color: rgb(230, 235, 240);"
+        },
+        {
+          "id": "override-secondary",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(85, 79, 99)",
+          "background": "rgb(232, 222, 248)",
+          "style": "--_loading-progress: 0; --md-loading-indicator-color: rgb(10, 20, 30); --md-loading-indicator-container-color: rgb(230, 235, 240);"
+        },
+        {
+          "id": "override-secondary-plain",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(98, 92, 113)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": "--_loading-progress: 0; --md-loading-indicator-color: rgb(10, 20, 30); --md-loading-indicator-container-color: rgb(230, 235, 240);"
+        },
+        {
+          "id": "override-tertiary",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "style": "--_loading-progress: 0; --md-loading-indicator-color: rgb(10, 20, 30); --md-loading-indicator-container-color: rgb(230, 235, 240);"
+        },
+        {
+          "id": "override-tertiary-plain",
+          "hidden": false,
+          "width": 48,
+          "height": 48,
+          "display": "inline-grid",
+          "inlineSize": "48px",
+          "blockSize": "48px",
+          "color": "rgb(123, 82, 112)",
+          "background": "rgba(0, 0, 0, 0)",
+          "style": "--_loading-progress: 0; --md-loading-indicator-color: rgb(10, 20, 30); --md-loading-indicator-container-color: rgb(230, 235, 240);"
+        }
+      ],
+      "aria": "- main:\n  - heading \"LoadingIndicator · isolated public API controls\" [level=1]\n  - heading \"Both native span and LoadingIndicator have hidden=true\" [level=2]\n  - progressbar \"Hidden component\"\n  - text: Only this status text should remain visible\n  - paragraph:\n    - text: \"Positive controls:\"\n    - progressbar \"Visible component\"\n  - heading \"size=\\\"50%\\\" should preserve the square frame and circular container\" [level=2]\n  - progressbar \"Percentage in rectangle\"\n  - paragraph: Parent200×120 · size50% Expected100×100 square\n  - progressbar \"Percentage in square\"\n  - paragraph: Parent200×200 · size50% Expected100×100 square\n  - progressbar \"Pixel control\"\n  - paragraph: Parent200×120 · size100px Expected100×100 square\n  - heading \"Documented component color variables (identical values on all three)\" [level=2]\n  - progressbar \"Override primary\"\n  - progressbar \"Override plain primary\"\n  - paragraph: primary\n  - progressbar \"Override secondary\"\n  - progressbar \"Override plain secondary\"\n  - paragraph: secondary\n  - progressbar \"Override tertiary\"\n  - progressbar \"Override plain tertiary\"\n  - paragraph: tertiary\n  - paragraph: Expected active ink rgb(10,20,30); contained surface rgb(230,235,240).",
+      "unhidden": {
+        "x": 34,
+        "y": 119.84375,
+        "width": 48,
+        "height": 48
+      },
+      "rehidden": {
+        "x": 34,
+        "y": 119.84375,
+        "width": 48,
+        "height": 48
+      },
+      "contrast": [
+        {
+          "id": "light-primary",
+          "color": "rgb(72, 103, 56)",
+          "background": "rgb(249, 250, 241)",
+          "ratio": 6.102629544041344
+        },
+        {
+          "id": "light-primary-contained",
+          "color": "rgb(60, 89, 44)",
+          "background": "rgb(201, 237, 178)",
+          "ratio": 6.111132280739875
+        },
+        {
+          "id": "light-secondary",
+          "color": "rgb(91, 97, 83)",
+          "background": "rgb(249, 250, 241)",
+          "ratio": 6.089853020629013
+        },
+        {
+          "id": "light-secondary-contained",
+          "color": "rgb(78, 84, 70)",
+          "background": "rgb(223, 229, 211)",
+          "ratio": 6.075692736376714
+        },
+        {
+          "id": "light-tertiary",
+          "color": "rgb(57, 102, 105)",
+          "background": "rgb(249, 250, 241)",
+          "ratio": 6.091914021075403
+        },
+        {
+          "id": "light-tertiary-contained",
+          "color": "rgb(50, 95, 98)",
+          "background": "rgb(199, 247, 250)",
+          "ratio": 6.142396923960466
+        },
+        {
+          "id": "light-inherit",
+          "color": "rgb(47, 52, 42)",
+          "background": "rgb(249, 250, 241)",
+          "ratio": 12.137583947487075
+        },
+        {
+          "id": "light-inherit-contained",
+          "color": "rgb(47, 52, 42)",
+          "background": "rgb(201, 237, 178)",
+          "ratio": 9.869383513568302
+        },
+        {
+          "id": "dark-primary",
+          "color": "rgb(179, 207, 161)",
+          "background": "rgb(12, 15, 10)",
+          "ratio": 11.353488655514912
+        },
+        {
+          "id": "dark-primary-contained",
+          "color": "rgb(208, 236, 188)",
+          "background": "rgb(65, 89, 52)",
+          "ratio": 6.068996774035763
+        },
+        {
+          "id": "dark-secondary",
+          "color": "rgb(195, 201, 184)",
+          "background": "rgb(12, 15, 10)",
+          "ratio": 11.363323813067792
+        },
+        {
+          "id": "dark-secondary-contained",
+          "color": "rgb(188, 194, 177)",
+          "background": "rgb(55, 61, 49)",
+          "ratio": 6.130234316427253
+        },
+        {
+          "id": "dark-tertiary",
+          "color": "rgb(231, 254, 255)",
+          "background": "rgb(12, 15, 10)",
+          "ratio": 18.39353291629555
+        },
+        {
+          "id": "dark-tertiary-contained",
+          "color": "rgb(48, 94, 97)",
+          "background": "rgb(196, 244, 247)",
+          "ratio": 6.080804575464412
+        },
+        {
+          "id": "dark-inherit",
+          "color": "rgb(226, 231, 217)",
+          "background": "rgb(12, 15, 10)",
+          "ratio": 15.3132204098844
+        },
+        {
+          "id": "dark-inherit-contained",
+          "color": "rgb(226, 231, 217)",
+          "background": "rgb(65, 89, 52)",
+          "ratio": 6.165078592063711
+        }
+      ]
+    }
+  ],
+  "completedAt": "2026-11-29T19:28:30.769Z"
+}

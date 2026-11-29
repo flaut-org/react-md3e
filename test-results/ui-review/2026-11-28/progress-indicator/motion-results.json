@@ -1,0 +1,1620 @@
+{
+  "startedAt": "2026-11-29T19:35:01.165Z",
+  "runs": [
+    {
+      "tag": "chromium-expressive",
+      "browser": "156.0.8078.4",
+      "startedAt": "2026-11-29T19:35:01.525Z",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "PI03-linear-contain-Flat",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-stable-linear-Flatx",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-stable-linear-Flaty",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-stable-linear-Flatwidth",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-stable-linear-Flatheight",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-stable-root-Flatx",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-stable-root-Flaty",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-stable-root-Flatwidth",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-stable-root-Flatheight",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-x-firstFlat",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-right-firstFlat",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-width-firstFlat",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-x-secondFlat",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-right-secondFlat",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-width-secondFlat",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-rotated-square-width-Flat",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-rotated-square-height-Flat",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-linear-contain-Wavy",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyx",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyy",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-stable-linear-Wavywidth",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyheight",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-stable-root-Wavyx",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-stable-root-Wavyy",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-stable-root-Wavywidth",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-stable-root-Wavyheight",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-x-firstWavy",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-right-firstWavy",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-width-firstWavy",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-x-secondWavy",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-right-secondWavy",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-width-secondWavy",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-rotated-square-width-Wavy",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-rotated-square-height-Wavy",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-neighbor-y",
+            "samples": 379
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 33.5,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 379,
+      "duration": 6302.5,
+      "linear": {
+        "Flat": {
+          "resets": 6,
+          "reversals": [
+            {
+              "time": 2330.800000011921,
+              "s": "first",
+              "tail": -104.88927459716797,
+              "pt": 320,
+              "head": 10.007804870605469,
+              "ph": 608,
+              "type": "visible-reset"
+            },
+            {
+              "time": 4430.699999988079,
+              "s": "first",
+              "tail": -104.93183898925781,
+              "pt": 320,
+              "head": 9.947807312011719,
+              "ph": 608,
+              "type": "visible-reset"
+            },
+            {
+              "time": 6530.199999988079,
+              "s": "first",
+              "tail": -104.97440338134766,
+              "pt": 320,
+              "head": 9.887840270996094,
+              "ph": 608,
+              "type": "visible-reset"
+            },
+            {
+              "time": 1381.6000000238419,
+              "s": "second",
+              "tail": -576.563232421875,
+              "pt": 342.3999938964844,
+              "head": 22.3160400390625,
+              "ph": 345.6000061035156,
+              "type": "visible-reset"
+            },
+            {
+              "time": 3481.399999976158,
+              "s": "second",
+              "tail": -576.9312133789062,
+              "pt": 342.3999938964844,
+              "head": 22.18682861328125,
+              "ph": 345.6000061035156,
+              "type": "visible-reset"
+            },
+            {
+              "time": 5581.300000011921,
+              "s": "second",
+              "tail": -576.9312133789062,
+              "pt": 342.3999938964844,
+              "head": 22.18682861328125,
+              "ph": 345.6000061035156,
+              "type": "visible-reset"
+            }
+          ],
+          "firstDistinctWidths": 91,
+          "secondDistinctWidths": 119
+        },
+        "Wavy": {
+          "resets": 6,
+          "reversals": [
+            {
+              "time": 2330.800000011921,
+              "s": "first",
+              "tail": -104.88927459716797,
+              "pt": 320,
+              "head": 10.007804870605469,
+              "ph": 608,
+              "type": "visible-reset"
+            },
+            {
+              "time": 4430.699999988079,
+              "s": "first",
+              "tail": -104.93183898925781,
+              "pt": 320,
+              "head": 9.947807312011719,
+              "ph": 608,
+              "type": "visible-reset"
+            },
+            {
+              "time": 6530.199999988079,
+              "s": "first",
+              "tail": -104.97440338134766,
+              "pt": 320,
+              "head": 9.887840270996094,
+              "ph": 608,
+              "type": "visible-reset"
+            },
+            {
+              "time": 1381.6000000238419,
+              "s": "second",
+              "tail": -576.563232421875,
+              "pt": 342.3999938964844,
+              "head": 22.3160400390625,
+              "ph": 345.6000061035156,
+              "type": "visible-reset"
+            },
+            {
+              "time": 3481.399999976158,
+              "s": "second",
+              "tail": -576.9312133789062,
+              "pt": 342.3999938964844,
+              "head": 22.18682861328125,
+              "ph": 345.6000061035156,
+              "type": "visible-reset"
+            },
+            {
+              "time": 5581.300000011921,
+              "s": "second",
+              "tail": -576.9312133789062,
+              "pt": 342.3999938964844,
+              "head": 22.18682861328125,
+              "ph": 345.6000061035156,
+              "type": "visible-reset"
+            }
+          ],
+          "firstDistinctWidths": 91,
+          "secondDistinctWidths": 119
+        }
+      },
+      "circular": {},
+      "error": "ReferenceError: Cannot access 'a' before initialization",
+      "logs": [],
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/progress-indicator/videos/chromium-expressive/page@98c4686baa994aefc57bc0b4a99a03ca.webm"
+    },
+    {
+      "tag": "chromium-standard",
+      "browser": "156.0.8078.4",
+      "startedAt": "2026-11-29T19:35:09.518Z",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "PI03-linear-contain-Flat",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Flatx",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Flaty",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Flatwidth",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Flatheight",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Flatx",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Flaty",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Flatwidth",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Flatheight",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-x-firstFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-right-firstFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-width-firstFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-x-secondFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-right-secondFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-width-secondFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-rotated-square-width-Flat",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-rotated-square-height-Flat",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-linear-contain-Wavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyx",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyy",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Wavywidth",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyheight",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Wavyx",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Wavyy",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Wavywidth",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Wavyheight",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-x-firstWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-right-firstWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-width-firstWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-x-secondWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-right-secondWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-width-secondWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-rotated-square-width-Wavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-rotated-square-height-Wavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-neighbor-y",
+            "samples": 380
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 380,
+      "duration": 6303.099999964237,
+      "linear": {
+        "Flat": {
+          "resets": 6,
+          "reversals": [
+            {
+              "time": 2272.400000035763,
+              "s": "first",
+              "tail": -26.22650146484375,
+              "pt": 80,
+              "head": 2.49609375,
+              "ph": 152,
+              "type": "visible-reset"
+            },
+            {
+              "time": 4372.900000035763,
+              "s": "first",
+              "tail": -26.23712158203125,
+              "pt": 80,
+              "head": 2.4810791015625,
+              "ph": 152,
+              "type": "visible-reset"
+            },
+            {
+              "time": 6472,
+              "s": "first",
+              "tail": -26.23712158203125,
+              "pt": 80,
+              "head": 2.4810791015625,
+              "ph": 152,
+              "type": "visible-reset"
+            },
+            {
+              "time": 1321.800000011921,
+              "s": "second",
+              "tail": -144.17681884765625,
+              "pt": 85.5999755859375,
+              "head": 5.56640625,
+              "ph": 86.4000244140625,
+              "type": "visible-reset"
+            },
+            {
+              "time": 3421.2000000476837,
+              "s": "second",
+              "tail": -144.17681884765625,
+              "pt": 85.5999755859375,
+              "head": 5.56640625,
+              "ph": 86.4000244140625,
+              "type": "visible-reset"
+            },
+            {
+              "time": 5522.100000023842,
+              "s": "second",
+              "tail": -144.36077880859375,
+              "pt": 85.5999755859375,
+              "head": 5.5018310546875,
+              "ph": 86.4000244140625,
+              "type": "visible-reset"
+            }
+          ],
+          "firstDistinctWidths": 82,
+          "secondDistinctWidths": 86
+        },
+        "Wavy": {
+          "resets": 6,
+          "reversals": [
+            {
+              "time": 2272.400000035763,
+              "s": "first",
+              "tail": -26.22650146484375,
+              "pt": 80,
+              "head": 2.49609375,
+              "ph": 152,
+              "type": "visible-reset"
+            },
+            {
+              "time": 4372.900000035763,
+              "s": "first",
+              "tail": -26.23712158203125,
+              "pt": 80,
+              "head": 2.4810791015625,
+              "ph": 152,
+              "type": "visible-reset"
+            },
+            {
+              "time": 6472,
+              "s": "first",
+              "tail": -26.23712158203125,
+              "pt": 80,
+              "head": 2.4810791015625,
+              "ph": 152,
+              "type": "visible-reset"
+            },
+            {
+              "time": 1321.800000011921,
+              "s": "second",
+              "tail": -144.17681884765625,
+              "pt": 85.5999755859375,
+              "head": 5.56640625,
+              "ph": 86.4000244140625,
+              "type": "visible-reset"
+            },
+            {
+              "time": 3421.2000000476837,
+              "s": "second",
+              "tail": -144.17681884765625,
+              "pt": 85.5999755859375,
+              "head": 5.56640625,
+              "ph": 86.4000244140625,
+              "type": "visible-reset"
+            },
+            {
+              "time": 5522.100000023842,
+              "s": "second",
+              "tail": -144.36077880859375,
+              "pt": 85.5999755859375,
+              "head": 5.5018310546875,
+              "ph": 86.4000244140625,
+              "type": "visible-reset"
+            }
+          ],
+          "firstDistinctWidths": 82,
+          "secondDistinctWidths": 86
+        }
+      },
+      "circular": {},
+      "error": "ReferenceError: Cannot access 'a' before initialization",
+      "logs": [],
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/progress-indicator/videos/chromium-standard/page@d2865d20536130f25fbde4d5b25bff74.webm"
+    },
+    {
+      "tag": "firefox-expressive",
+      "browser": "157.0",
+      "startedAt": "2026-11-29T19:35:18.344Z",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "PI03-linear-contain-Flat",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-stable-linear-Flatx",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-stable-linear-Flaty",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-stable-linear-Flatwidth",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-stable-linear-Flatheight",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-stable-root-Flatx",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-stable-root-Flaty",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-stable-root-Flatwidth",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-stable-root-Flatheight",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-x-firstFlat",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-right-firstFlat",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-width-firstFlat",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-x-secondFlat",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-right-secondFlat",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-width-secondFlat",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-rotated-square-width-Flat",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-rotated-square-height-Flat",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-linear-contain-Wavy",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyx",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyy",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-stable-linear-Wavywidth",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyheight",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-stable-root-Wavyx",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-stable-root-Wavyy",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-stable-root-Wavywidth",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-stable-root-Wavyheight",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-x-firstWavy",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-right-firstWavy",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-width-firstWavy",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-x-secondWavy",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-right-secondWavy",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-width-secondWavy",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-rotated-square-width-Wavy",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-rotated-square-height-Wavy",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-neighbor-y",
+            "samples": 759
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 15,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 759,
+      "duration": 6302,
+      "linear": {
+        "Flat": {
+          "resets": 6,
+          "reversals": [
+            {
+              "time": 2454,
+              "s": "first",
+              "tail": -108.41667175292969,
+              "pt": 320,
+              "head": 5.0833282470703125,
+              "ph": 608,
+              "type": "visible-reset"
+            },
+            {
+              "time": 4553,
+              "s": "first",
+              "tail": -108.44999694824219,
+              "pt": 320,
+              "head": 5.0500030517578125,
+              "ph": 608,
+              "type": "visible-reset"
+            },
+            {
+              "time": 6655,
+              "s": "first",
+              "tail": -108.41667175292969,
+              "pt": 320,
+              "head": 5.0833282470703125,
+              "ph": 608,
+              "type": "visible-reset"
+            },
+            {
+              "time": 1503,
+              "s": "second",
+              "tail": -607.566650390625,
+              "pt": 342.3833312988281,
+              "head": 11.433349609375,
+              "ph": 345.6333312988281,
+              "type": "visible-reset"
+            }
+          ],
+          "firstDistinctWidths": 237,
+          "secondDistinctWidths": 238
+        },
+        "Wavy": {
+          "resets": 6,
+          "reversals": [
+            {
+              "time": 2454,
+              "s": "first",
+              "tail": -108.41667175292969,
+              "pt": 320,
+              "head": 5.0833282470703125,
+              "ph": 608,
+              "type": "visible-reset"
+            },
+            {
+              "time": 4553,
+              "s": "first",
+              "tail": -108.44999694824219,
+              "pt": 320,
+              "head": 5.0500030517578125,
+              "ph": 608,
+              "type": "visible-reset"
+            },
+            {
+              "time": 6655,
+              "s": "first",
+              "tail": -108.41667175292969,
+              "pt": 320,
+              "head": 5.0833282470703125,
+              "ph": 608,
+              "type": "visible-reset"
+            },
+            {
+              "time": 1503,
+              "s": "second",
+              "tail": -607.566650390625,
+              "pt": 342.3833312988281,
+              "head": 11.433349609375,
+              "ph": 345.6333312988281,
+              "type": "visible-reset"
+            }
+          ],
+          "firstDistinctWidths": 237,
+          "secondDistinctWidths": 238
+        }
+      },
+      "circular": {},
+      "error": "ReferenceError: Cannot access 'a' before initialization",
+      "logs": [],
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/progress-indicator/videos/firefox-expressive/page@c52ce7c259cd960a4224abaa20cd26b2.webm"
+    },
+    {
+      "tag": "firefox-standard",
+      "browser": "157.0",
+      "startedAt": "2026-11-29T19:35:28.204Z",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "PI03-linear-contain-Flat",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-stable-linear-Flatx",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-stable-linear-Flaty",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-stable-linear-Flatwidth",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-stable-linear-Flatheight",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-stable-root-Flatx",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-stable-root-Flaty",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-stable-root-Flatwidth",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-stable-root-Flatheight",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-x-firstFlat",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-right-firstFlat",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-width-firstFlat",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-x-secondFlat",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-right-secondFlat",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-width-secondFlat",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-rotated-square-width-Flat",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-rotated-square-height-Flat",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-linear-contain-Wavy",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyx",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyy",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-stable-linear-Wavywidth",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyheight",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-stable-root-Wavyx",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-stable-root-Wavyy",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-stable-root-Wavywidth",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-stable-root-Wavyheight",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-x-firstWavy",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-right-firstWavy",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-width-firstWavy",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-x-secondWavy",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-right-secondWavy",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-width-secondWavy",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-rotated-square-width-Wavy",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-rotated-square-height-Wavy",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-neighbor-y",
+            "samples": 758
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 14,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 758,
+      "duration": 6303,
+      "linear": {
+        "Flat": {
+          "resets": 6,
+          "reversals": [
+            {
+              "time": 2371,
+              "s": "first",
+              "tail": -27.233367919921875,
+              "pt": 80,
+              "head": 1.13330078125,
+              "ph": 152,
+              "type": "visible-reset"
+            },
+            {
+              "time": 4472,
+              "s": "first",
+              "tail": -27.116683959960938,
+              "pt": 80,
+              "head": 1.2833251953125,
+              "ph": 152,
+              "type": "visible-reset"
+            },
+            {
+              "time": 6571,
+              "s": "first",
+              "tail": -27.133331298828125,
+              "pt": 80,
+              "head": 1.25,
+              "ph": 152,
+              "type": "visible-reset"
+            },
+            {
+              "time": 1421,
+              "s": "second",
+              "tail": -151.8166961669922,
+              "pt": 85.58334350585938,
+              "head": 2.88330078125,
+              "ph": 86.41668701171875,
+              "type": "visible-reset"
+            }
+          ],
+          "firstDistinctWidths": 173,
+          "secondDistinctWidths": 178
+        },
+        "Wavy": {
+          "resets": 6,
+          "reversals": [
+            {
+              "time": 2371,
+              "s": "first",
+              "tail": -27.233367919921875,
+              "pt": 80,
+              "head": 1.13330078125,
+              "ph": 152,
+              "type": "visible-reset"
+            },
+            {
+              "time": 4472,
+              "s": "first",
+              "tail": -27.116683959960938,
+              "pt": 80,
+              "head": 1.2833251953125,
+              "ph": 152,
+              "type": "visible-reset"
+            },
+            {
+              "time": 6571,
+              "s": "first",
+              "tail": -27.133331298828125,
+              "pt": 80,
+              "head": 1.25,
+              "ph": 152,
+              "type": "visible-reset"
+            },
+            {
+              "time": 1421,
+              "s": "second",
+              "tail": -151.8166961669922,
+              "pt": 85.58334350585938,
+              "head": 2.88330078125,
+              "ph": 86.41668701171875,
+              "type": "visible-reset"
+            }
+          ],
+          "firstDistinctWidths": 173,
+          "secondDistinctWidths": 178
+        }
+      },
+      "circular": {},
+      "error": "ReferenceError: Cannot access 'a' before initialization",
+      "logs": [],
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/progress-indicator/videos/firefox-standard/page@9983514101f7446d4b6b4fe75df2d569.webm"
+    },
+    {
+      "tag": "webkit-expressive",
+      "browser": "27.2",
+      "startedAt": "2026-11-29T19:35:38.528Z",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "PI03-linear-contain-Flat",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Flatx",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Flaty",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Flatwidth",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Flatheight",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Flatx",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Flaty",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Flatwidth",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Flatheight",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-x-firstFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-right-firstFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-width-firstFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-x-secondFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-right-secondFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-width-secondFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-rotated-square-width-Flat",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-rotated-square-height-Flat",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-linear-contain-Wavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyx",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyy",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Wavywidth",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyheight",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Wavyx",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Wavyy",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Wavywidth",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Wavyheight",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-x-firstWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-right-firstWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-width-firstWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-x-secondWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-right-secondWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-width-secondWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-rotated-square-width-Wavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-rotated-square-height-Wavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-neighbor-y",
+            "samples": 380
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 28,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 380,
+      "duration": 6304,
+      "linear": {
+        "Flat": {
+          "resets": 6,
+          "reversals": [
+            {
+              "time": 2461,
+              "s": "first",
+              "tail": -107.28494262695312,
+              "pt": 320,
+              "head": 6.636016845703125,
+              "ph": 608,
+              "type": "visible-reset"
+            },
+            {
+              "time": 4561,
+              "s": "first",
+              "tail": -107.28494262695312,
+              "pt": 320,
+              "head": 6.636016845703125,
+              "ph": 608,
+              "type": "visible-reset"
+            },
+            {
+              "time": 6662,
+              "s": "first",
+              "tail": -106.857666015625,
+              "pt": 320,
+              "head": 7.2373504638671875,
+              "ph": 608,
+              "type": "visible-reset"
+            },
+            {
+              "time": 1512,
+              "s": "second",
+              "tail": -593.6898193359375,
+              "pt": 342.4000244140625,
+              "head": 16.29150390625,
+              "ph": 345.60003662109375,
+              "type": "visible-reset"
+            },
+            {
+              "time": 3612,
+              "s": "second",
+              "tail": -593.6898193359375,
+              "pt": 342.4000244140625,
+              "head": 16.29150390625,
+              "ph": 345.60003662109375,
+              "type": "visible-reset"
+            },
+            {
+              "time": 5711,
+              "s": "second",
+              "tail": -597.4502563476562,
+              "pt": 342.4000244140625,
+              "head": 14.9686279296875,
+              "ph": 345.60003662109375,
+              "type": "visible-reset"
+            }
+          ],
+          "firstDistinctWidths": 159,
+          "secondDistinctWidths": 151
+        },
+        "Wavy": {
+          "resets": 6,
+          "reversals": [
+            {
+              "time": 2461,
+              "s": "first",
+              "tail": -107.28494262695312,
+              "pt": 320,
+              "head": 6.636016845703125,
+              "ph": 608,
+              "type": "visible-reset"
+            },
+            {
+              "time": 4561,
+              "s": "first",
+              "tail": -107.28494262695312,
+              "pt": 320,
+              "head": 6.636016845703125,
+              "ph": 608,
+              "type": "visible-reset"
+            },
+            {
+              "time": 6662,
+              "s": "first",
+              "tail": -106.857666015625,
+              "pt": 320,
+              "head": 7.2373504638671875,
+              "ph": 608,
+              "type": "visible-reset"
+            },
+            {
+              "time": 1512,
+              "s": "second",
+              "tail": -593.6898193359375,
+              "pt": 342.4000244140625,
+              "head": 16.29150390625,
+              "ph": 345.60003662109375,
+              "type": "visible-reset"
+            },
+            {
+              "time": 3612,
+              "s": "second",
+              "tail": -593.6898193359375,
+              "pt": 342.4000244140625,
+              "head": 16.29150390625,
+              "ph": 345.60003662109375,
+              "type": "visible-reset"
+            },
+            {
+              "time": 5711,
+              "s": "second",
+              "tail": -597.4502563476562,
+              "pt": 342.4000244140625,
+              "head": 14.9686279296875,
+              "ph": 345.60003662109375,
+              "type": "visible-reset"
+            }
+          ],
+          "firstDistinctWidths": 159,
+          "secondDistinctWidths": 151
+        }
+      },
+      "circular": {},
+      "error": "ReferenceError: Cannot access 'a' before initialization",
+      "logs": [],
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/progress-indicator/videos/webkit-expressive/page@2a776817db2af5d17a7c54008768bb3c.webm"
+    },
+    {
+      "tag": "webkit-standard",
+      "browser": "27.2",
+      "startedAt": "2026-11-29T19:35:46.681Z",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "PI03-linear-contain-Flat",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-stable-linear-Flatx",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-stable-linear-Flaty",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-stable-linear-Flatwidth",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-stable-linear-Flatheight",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-stable-root-Flatx",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-stable-root-Flaty",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-stable-root-Flatwidth",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-stable-root-Flatheight",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-x-firstFlat",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-right-firstFlat",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-width-firstFlat",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-x-secondFlat",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-right-secondFlat",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-width-secondFlat",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-rotated-square-width-Flat",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-rotated-square-height-Flat",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-linear-contain-Wavy",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyx",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyy",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-stable-linear-Wavywidth",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyheight",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-stable-root-Wavyx",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-stable-root-Wavyy",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-stable-root-Wavywidth",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-stable-root-Wavyheight",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-x-firstWavy",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-right-firstWavy",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-width-firstWavy",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-x-secondWavy",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-right-secondWavy",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-width-secondWavy",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-rotated-square-width-Wavy",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-rotated-square-height-Wavy",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-neighbor-y",
+            "samples": 381
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 27,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 381,
+      "duration": 6306,
+      "linear": {
+        "Flat": {
+          "resets": 6,
+          "reversals": [
+            {
+              "time": 2415,
+              "s": "first",
+              "tail": -26.2877197265625,
+              "pt": 80,
+              "head": 2.40985107421875,
+              "ph": 152,
+              "type": "visible-reset"
+            },
+            {
+              "time": 6615,
+              "s": "first",
+              "tail": -26.2877197265625,
+              "pt": 80,
+              "head": 2.40985107421875,
+              "ph": 152,
+              "type": "visible-reset"
+            },
+            {
+              "time": 1466,
+              "s": "second",
+              "tail": -143.787109375,
+              "pt": 85.5999755859375,
+              "head": 5.70355224609375,
+              "ph": 86.4000244140625,
+              "type": "visible-reset"
+            },
+            {
+              "time": 3564,
+              "s": "second",
+              "tail": -145.6282958984375,
+              "pt": 85.5999755859375,
+              "head": 5.05584716796875,
+              "ph": 86.4000244140625,
+              "type": "visible-reset"
+            },
+            {
+              "time": 5665,
+              "s": "second",
+              "tail": -145.6282958984375,
+              "pt": 85.5999755859375,
+              "head": 5.05584716796875,
+              "ph": 86.4000244140625,
+              "type": "visible-reset"
+            }
+          ],
+          "firstDistinctWidths": 116,
+          "secondDistinctWidths": 118
+        },
+        "Wavy": {
+          "resets": 6,
+          "reversals": [
+            {
+              "time": 2415,
+              "s": "first",
+              "tail": -26.2877197265625,
+              "pt": 80,
+              "head": 2.40985107421875,
+              "ph": 152,
+              "type": "visible-reset"
+            },
+            {
+              "time": 6615,
+              "s": "first",
+              "tail": -26.2877197265625,
+              "pt": 80,
+              "head": 2.40985107421875,
+              "ph": 152,
+              "type": "visible-reset"
+            },
+            {
+              "time": 1466,
+              "s": "second",
+              "tail": -143.787109375,
+              "pt": 85.5999755859375,
+              "head": 5.70355224609375,
+              "ph": 86.4000244140625,
+              "type": "visible-reset"
+            },
+            {
+              "time": 3564,
+              "s": "second",
+              "tail": -145.6282958984375,
+              "pt": 85.5999755859375,
+              "head": 5.05584716796875,
+              "ph": 86.4000244140625,
+              "type": "visible-reset"
+            },
+            {
+              "time": 5665,
+              "s": "second",
+              "tail": -145.6282958984375,
+              "pt": 85.5999755859375,
+              "head": 5.05584716796875,
+              "ph": 86.4000244140625,
+              "type": "visible-reset"
+            }
+          ],
+          "firstDistinctWidths": 116,
+          "secondDistinctWidths": 118
+        }
+      },
+      "circular": {},
+      "error": "ReferenceError: Cannot access 'a' before initialization",
+      "logs": [],
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/progress-indicator/videos/webkit-standard/page@001775d7c4e744a65dccf19c6a80fd0d.webm"
+    }
+  ],
+  "finishedAt": "2026-11-29T19:35:54.573Z"
+}

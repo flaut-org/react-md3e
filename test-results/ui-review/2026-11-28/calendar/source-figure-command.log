@@ -1,0 +1,16 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+locator.screenshot: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('img[alt="Diagram of padding, size, and layout measurements."]').nth(3)[22m
+
+    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/calendar/source-figure-controls-v1.mjs:2:797 {
+  log: [
+    `  - waiting for locator('img[alt="Diagram of padding, size, and layout measurements."]').nth(3)`
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.13.1

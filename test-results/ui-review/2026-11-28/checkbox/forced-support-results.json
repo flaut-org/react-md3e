@@ -1,0 +1,150 @@
+{
+  "startedAt": "2026-11-28T22:24:54.341Z",
+  "browsers": {
+    "chromium": {
+      "version": "156.0.8078.4",
+      "matchMedia": true,
+      "supportsNone": true,
+      "supportsAuto": true,
+      "controls": [
+        {
+          "id": "native-auto",
+          "tag": "BUTTON",
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "accent": "auto",
+          "adjust": "auto"
+        },
+        {
+          "id": "native-none",
+          "tag": "BUTTON",
+          "bg": "rgb(0, 128, 0)",
+          "color": "rgb(255, 0, 0)",
+          "border": "rgb(0, 0, 255)",
+          "accent": "auto",
+          "adjust": "none"
+        },
+        {
+          "id": "native-checked-auto",
+          "tag": "INPUT",
+          "bg": "rgba(255, 255, 255, 0)",
+          "color": "rgb(0, 0, 0)",
+          "border": "rgba(5, 0, 73, 0.8)",
+          "accent": "auto",
+          "adjust": "auto",
+          "checked": true
+        },
+        {
+          "id": "native-checked-none",
+          "tag": "INPUT",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "accent": "rgb(168, 54, 75)",
+          "adjust": "none",
+          "checked": true
+        }
+      ],
+      "error": {
+        "bg": "rgb(168, 54, 75)",
+        "adjust": "none"
+      }
+    },
+    "firefox": {
+      "version": "157.0",
+      "matchMedia": true,
+      "supportsNone": true,
+      "supportsAuto": true,
+      "controls": [
+        {
+          "id": "native-auto",
+          "tag": "BUTTON",
+          "bg": "rgb(233, 233, 237)",
+          "color": "rgb(0, 0, 0)",
+          "border": "rgb(143, 143, 157)",
+          "accent": "auto",
+          "adjust": "auto"
+        },
+        {
+          "id": "native-none",
+          "tag": "BUTTON",
+          "bg": "rgb(0, 128, 0)",
+          "color": "rgb(255, 0, 0)",
+          "border": "rgb(0, 0, 255)",
+          "accent": "auto",
+          "adjust": "none"
+        },
+        {
+          "id": "native-checked-auto",
+          "tag": "INPUT",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "accent": "auto",
+          "adjust": "auto",
+          "checked": true
+        },
+        {
+          "id": "native-checked-none",
+          "tag": "INPUT",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "accent": "rgb(168, 54, 75)",
+          "adjust": "none",
+          "checked": true
+        }
+      ],
+      "error": {
+        "bg": "rgb(168, 54, 75)",
+        "adjust": "none"
+      }
+    },
+    "webkit": {
+      "version": "27.2",
+      "matchMedia": true,
+      "supportsNone": false,
+      "supportsAuto": false,
+      "controls": [
+        {
+          "id": "native-auto",
+          "tag": "BUTTON",
+          "bg": "rgb(0, 128, 0)",
+          "color": "rgb(255, 0, 0)",
+          "border": "rgb(0, 0, 255)",
+          "accent": "auto"
+        },
+        {
+          "id": "native-none",
+          "tag": "BUTTON",
+          "bg": "rgb(0, 128, 0)",
+          "color": "rgb(255, 0, 0)",
+          "border": "rgb(0, 0, 255)",
+          "accent": "auto"
+        },
+        {
+          "id": "native-checked-auto",
+          "tag": "INPUT",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "accent": "rgb(168, 54, 75)",
+          "checked": true
+        },
+        {
+          "id": "native-checked-none",
+          "tag": "INPUT",
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "accent": "rgb(168, 54, 75)",
+          "checked": true
+        }
+      ],
+      "error": {
+        "bg": "rgb(168, 54, 75)"
+      }
+    }
+  }
+}

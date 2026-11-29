@@ -1,0 +1,119 @@
+{
+  "component": "Calendar",
+  "accessDate": "2026-11-28T22:20:35.536Z",
+  "completedAt": "2026-11-28T22:27:30Z",
+  "browser": {
+    "name": "Chromium",
+    "version": "156.0.8078.4"
+  },
+  "method": "Actual-browser overview\u2192specs\u2192guidelines\u2192accessibility links; actual substantive article text read. First no-link attempts were traversal-order artifacts, not unavailability.",
+  "pages": [
+    {
+      "url": "https://m3.material.io/components/date-pickers/overview",
+      "status": "RENDERED_SUBSTANTIVE_ARTICLE",
+      "documentHttpStatus": 200,
+      "finalURL": "https://m3.material.io/components/date-pickers/overview",
+      "accessDate": "2026-11-28T22:20:37.626Z",
+      "viaActualHref": null,
+      "briefFacts": [
+        "The component supports docked, modal and input presentations; calendar dates retain distinct current/selected states.",
+        "M3 increases spacing for48dp interactive targets."
+      ],
+      "outcome": "READ_AND_RECONCILED",
+      "delta": "Accessible official source now independently read; no wholesale modal anatomy imposed on inline Calendar.",
+      "limits": [
+        "Current official web article is not revision-pinned; access date recorded.",
+        "No Figma node inspection or complete pixel parity."
+      ]
+    },
+    {
+      "url": "https://m3.material.io/components/date-pickers/specs",
+      "status": "RENDERED_SUBSTANTIVE_ARTICLE",
+      "documentHttpStatus": "SPA link navigation",
+      "finalURL": "https://m3.material.io/components/date-pickers/specs",
+      "accessDate": "2026-11-28T22:20:39.273Z",
+      "viaActualHref": "/components/date-pickers/specs",
+      "briefFacts": [
+        "Rendered anatomy includes weekday labels, current/selected/unselected dates and navigation controls.",
+        "The actually fetched/read docked measurement figure labels360dp container width,12dp side padding and40dp visible date indicators; visible indicators are distinct from hit targets."
+      ],
+      "outcome": "READ_AND_RECONCILED",
+      "delta": "Accessible official source now independently read; no wholesale modal anatomy imposed on inline Calendar.",
+      "limits": [
+        "Current official web article is not revision-pinned; access date recorded.",
+        "No Figma node inspection or complete pixel parity."
+      ]
+    },
+    {
+      "url": "https://m3.material.io/components/date-pickers/guidelines",
+      "status": "RENDERED_SUBSTANTIVE_ARTICLE",
+      "documentHttpStatus": "SPA link navigation",
+      "finalURL": "https://m3.material.io/components/date-pickers/guidelines",
+      "accessDate": "2026-11-28T22:21:33.292Z",
+      "viaActualHref": "/components/date-pickers/guidelines",
+      "briefFacts": [
+        "Date-picker presentation depends on context and breakpoint.",
+        "Month/year/date navigation and separate modal input/container areas belong to composed DatePicker; standalone Calendar remains the documented inline body adaptation."
+      ],
+      "outcome": "READ_AND_RECONCILED",
+      "delta": "Accessible official source now independently read; no wholesale modal anatomy imposed on inline Calendar.",
+      "limits": [
+        "Current official web article is not revision-pinned; access date recorded.",
+        "No Figma node inspection or complete pixel parity."
+      ]
+    },
+    {
+      "url": "https://m3.material.io/components/date-pickers/accessibility",
+      "status": "RENDERED_SUBSTANTIVE_ARTICLE",
+      "documentHttpStatus": "SPA link navigation",
+      "finalURL": "https://m3.material.io/components/date-pickers/accessibility",
+      "accessDate": "2026-11-28T22:21:34.914Z",
+      "viaActualHref": "/components/date-pickers/accessibility",
+      "briefFacts": [
+        "All interactive elements have a48\u00d748dp target minimum; increased density is discouraged for accessibility.",
+        "Keyboard, complete date labels and alternate entry methods are covered; Calendar documents its inline/APG keyboard adaptation."
+      ],
+      "outcome": "READ_AND_RECONCILED",
+      "delta": "Replaces prior browser-unverified/JS-shell source limitation. Accessibility target policy promotes scoped CAL-19; documented inline/APG adaptations retained.",
+      "limits": [
+        "Current official web article is not revision-pinned; access date recorded.",
+        "No Figma node inspection or complete pixel parity."
+      ]
+    }
+  ],
+  "outcome": "ACCESS_CONFIRMED_AND_RECONCILED",
+  "delta": [
+    "Official DatePicker pages are accessible in a real browser; the earlier web.open JS shell limitation is superseded.",
+    "CAL-18 native hidden PASS all3 engines; function action-root NOT APPLICABLE.",
+    "CAL-19 confirms effective42px hit targets in the supported nominal week-number layout against official48dp/local48px promises.",
+    "CAL-F03 remains documentation wording proposal:48px arrow targets are compatible with the source,56px describes a legitimate navigation-region reading.",
+    "Full modal field/header/actions/dismissal and platform keyboard wording do not replace documented standalone inline/APG web adaptations."
+  ],
+  "imagesActuallyViewed": [
+    {
+      "path": "test-results/ui-review/2026-11-28/calendar/source-target-policy-exact-crop.png",
+      "attachmentEligible": true
+    },
+    {
+      "path": "test-results/ui-review/2026-11-28/calendar/official-docked-measurement-original.png",
+      "attachmentEligible": false,
+      "reason": "Wholesale official figure retained local-only."
+    },
+    {
+      "path": "test-results/ui-review/2026-11-28/calendar/source-interaction-targets-crop.png",
+      "attachmentEligible": false,
+      "reason": "Preserved viewport crop artifact cut left text."
+    },
+    {
+      "path": "test-results/ui-review/2026-11-28/calendar/source-modal-day-measurements-crop.png",
+      "attachmentEligible": false,
+      "reason": "Preserved lazy-load scroll artifact shows preceding color-role figure,not measurement conformance."
+    }
+  ],
+  "limits": [
+    "Figma and exact versioned AndroidX source remain separately unverified.",
+    "48dp\u2192CSS-px applicability follows the local published48px target contract; no physical-device pixel-density or WCAG24px minimum violation claimed.",
+    "Whole article text/HTML/figure/source attempts are local official-* files and must not be attached wholesale.",
+    "First lazy-image locator and anchored paragraph-selector failures retained; exact readable paragraph crop supersedes them."
+  ]
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "EF-F01",
+    "component": "ExtendedFab",
+    "title": "FAB family retains hover elevation during a held pointer press",
+    "category": "specification deviation",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "ExtendedFab's documented pressed state must retain resting elevation. A 650ms real held mouse press stays at hover elevation in all three installed engines: normal level 4 instead of level 3, lowered level 2 instead of level 1. Geometry/corners remain stable; activation still works. The same shared FabButton style mechanism is relevant to the independently reviewed Fab and should be consolidated into one family issue.",
+    "steps": [
+      "Render <ExtendedFab>Compose</ExtendedFab> and <ExtendedFab lowered>Compose</ExtendedFab> from the built public package in a hover-capable browser.",
+      "Move the pointer outside and wait 650ms; retain resting shadow.",
+      "Hover and wait 650ms; press and hold the primary mouse button for 650ms.",
+      "Observe :active=true and compare settled box-shadow with resting and hovered values.",
+      "Release and move outside; resting shadow returns. Reproduced by elevation-control.ts in Chromium, Firefox and WebKit."
+    ],
+    "expected": "During a held pointer press, normal ExtendedFab uses resting elevation 3 and lowered ExtendedFab uses resting elevation 1, including when the pointer is over the button. Corners do not morph.",
+    "actual": "Normal pressed shadow equals hover level 4: 0 2px 3px / 0 6px 10px 4px; resting level 3 is 0 1px 3px / 0 4px 8px 3px. Lowered pressed equals hover level 2: 0 1px 2px / 0 2px 6px 2px; resting level 1 is 0 1px 2px / 0 1px 3px 1px. All engines report :active=true after the wait.",
+    "environment": "macOS arm64; Node 26.13.1, Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2; built public package HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; real clock, 1100×850, Material light theme, hover-capable mouse.",
+    "invariantIds": [
+      "EF-04"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/fab.md",
+        "note": "Buttons: focus and press retain resting elevation; lowered rest/hover 1/2."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/androidx/androidx/33b3d2d28722bf91670634ab0e707192330de497/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/FloatingActionButton.kt",
+        "note": "Pinned default/lowered FloatingActionButtonElevation assignments; lowered press equals default Level1."
+      },
+      {
+        "url": "https://m3.material.io/components/extended-fab/specs",
+        "note": "Official rendered state/elevation specification accessed independently, 2026-11-28."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/extended-fab/elevation-state-control.json",
+      "test-results/ui-review/2026-11-28/extended-fab/verification-results.json",
+      "test-results/ui-review/2026-11-28/extended-fab/shadow-color-primaryContainer-rest.png",
+      "test-results/ui-review/2026-11-28/extended-fab/shadow-color-primaryContainer-hover.png",
+      "test-results/ui-review/2026-11-28/extended-fab/shadow-color-primaryContainer-pressed.png",
+      "test-results/ui-review/2026-11-28/extended-fab/shadow-lowered-rest.png",
+      "test-results/ui-review/2026-11-28/extended-fab/shadow-lowered-pressed.png"
+    ],
+    "rootCause": "The shared FabButton :hover selector assigns the hover --_elevation while the element is :active, and no pressed-state elevation reset overrides it. Inspected FabButton and Button compiled/source presentation after independent discovery.",
+    "suggestedSolution": "Give the held pressed state precedence over hover elevation for normal and lowered FAB-family controls while preserving scoped elevation overrides, static CSS extraction, ripple and focus treatment. Consolidate with the Fab owner's independently evidenced issue.",
+    "acceptanceCriteria": [
+      "Held normal press resolves to its resting elevation in Chromium, Firefox and WebKit.",
+      "Held lowered press resolves to its resting elevation in all three engines.",
+      "Hover still uses its intended elevated state; release, disabled, keyboard focus and theme overrides retain their documented behavior.",
+      "Corner and size relationships remain unchanged during press."
+    ],
+    "regressionRecommendations": [
+      "Add a requirement-linked held-mouse regression comparing resting/hovered/:active shadow after effects settle, normal and lowered.",
+      "Cover hover-plus-press and focus/press state precedence, including consumer elevation overrides.",
+      "Retain current independent real-clock control and rerun it after the fix; no baseline approval by agents."
+    ],
+    "affectedComponents": [
+      "ExtendedFab",
+      "Fab"
+    ]
+  },
+  {
+    "id": "EF-F02",
+    "component": "ExtendedFab",
+    "title": "Add an intrinsic-width transition fallback for ExtendedFab in Firefox and WebKit",
+    "category": "improvement",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "proposal",
+    "description": "The documented intrinsic-size support limitation is visible in current Firefox and WebKit: a normal-motion collapse jumps directly from expanded width to the square endpoint. Expansion jumps most of its width immediately and interpolates only gap/padding. Native video and adequate paired DOMRect sampling confirm this; Chromium smoothly traverses the range. This is an enhancement request for a documented unsupported motion path, not an unannounced guaranteed-browser regression.",
+    "steps": [
+      "Render a short-label icon ExtendedFab with consumer-controlled extended in Firefox 157 or WebKit 27.2, prefers-reduced-motion:no-preference.",
+      "Toggle extended from true to false through a real pointer action.",
+      "Record actual intermediate bounding rectangles and inspect native WebM frames.",
+      "Compare with Chromium 156 using the same built-package consumer and real clock."
+    ],
+    "expected": "A future browser-compatibility improvement should preserve the container transformation and label fade with actual intermediate width poses across the useful trajectory in these engines, while retaining icon size, name and reduced-motion behavior.",
+    "actual": "CSS.supports('interpolate-size','allow-keywords') is false in both engines. All three sizes have zero interior collapse widths despite adequate 16–28ms maximum rAF gaps and no truncation. For small expansion Firefox jumps from56px to125.75px before approaching133.75px; Chromium has 5 collapse and 5 expansion interior widths and permitted spring overshoot.",
+    "environment": "macOS arm64; Node 26.13.1, Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2; built public package HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; real clock, 1100×850, Material light theme, hover-capable mouse.",
+    "invariantIds": [
+      "EF-09",
+      "EF-10",
+      "EF-14"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/fab.md",
+        "note": "Current documentation honestly limits intrinsic-width interpolation to browser interpolate-size support and previously verified Chromium."
+      },
+      {
+        "url": "https://m3.material.io/components/extended-fab/guidelines",
+        "note": "Independently rendered official transforming guidance describes a surface transformation, icon movement and label fade."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/extended-fab/firefox-normal-collapse-analysis.json",
+      "test-results/ui-review/2026-11-28/extended-fab/webkit-normal-collapse-analysis.json",
+      "test-results/ui-review/2026-11-28/extended-fab/firefox-normal-expand-analysis.json",
+      "test-results/ui-review/2026-11-28/extended-fab/webkit-normal-expand-analysis.json",
+      "test-results/ui-review/2026-11-28/extended-fab/chromium-dense-native-frames.png",
+      "test-results/ui-review/2026-11-28/extended-fab/firefox-dense-native-frames.png",
+      "test-results/ui-review/2026-11-28/extended-fab/webkit-dense-native-frames.png",
+      "test-results/ui-review/2026-11-28/extended-fab/control-results.json"
+    ],
+    "rootCause": "The CSS transition changes inline-size between max-content and a length; the current non-Chromium engines do not support the required interpolate-size behavior. Gap/padding still transition independently.",
+    "suggestedSolution": "Investigate a static, build-extracted CSS intrinsic-layout/clipping fallback for engines without interpolate-size, maintaining the architecture's no runtime solver/style-generation contract. Keep the documented limitation until that fallback is implemented and independently verified.",
+    "acceptanceCriteria": [
+      "A documented supported fallback provides actual intermediate width poses in normal-motion Firefox/WebKit for collapse and expansion.",
+      "The icon stays unscaled, contained and centered at the collapsed endpoint; the accessible name and focused action persist.",
+      "Existing Chromium expressive overshoot remains within the declared spatial envelope.",
+      "Reduced motion remains immediate and theme/RTL/native semantics stay correct."
+    ],
+    "regressionRecommendations": [
+      "Add actual native motion coverage in all three engines, using paired rectangles and inspected native frames rather than endpoints or callback cadence alone.",
+      "Verify the useful width range in both directions so small gap-only interpolation cannot be mistaken for complete intrinsic interpolation.",
+      "Cover all sizes, RTL, rapid interruption, normal/reduced motion and constrained caller-managed layout."
+    ],
+    "affectedComponents": [
+      "ExtendedFab"
+    ]
+  },
+  {
+    "id": "EF-F03",
+    "component": "ExtendedFab",
+    "title": "ExtendedFab ignores ordinary native hidden state and remains visible and activatable",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Ordinary hidden=true is accepted through the native button and anchor public prop contracts, but default component display styles override the browser hidden presentation. Both ExtendedFab forms remain visible56px actions with a rendered box, browser ARIA snapshot entry and real pointer activation in Chromium, Firefox and WebKit; the hidden button is also reached and Enter-activated through sequential Tab. Equivalent bare controls in the same document remain display:none with zero rectangles.",
+    "steps": [
+      "Render a native button ExtendedFab with hidden={true} and a native href ExtendedFab with hidden={true}, using default styles and no caller display override.",
+      "Render equivalent bare button and a controls with the same hidden state next to them.",
+      "Observe the initial page, inspect getClientRects/computed display, and Tab from the preceding control.",
+      "Press Enter when the hidden ExtendedFab action receives focus and click the hidden ExtendedFab surfaces through real pointer input.",
+      "Toggle hidden=false: bare controls reveal normally; the same ExtendedFab controls were already visible."
+    ],
+    "expected": "An ordinary hidden=true native ExtendedFab button/link should not render, occupy flow space, appear as an available action in browser accessibility semantics, receive sequential focus or offer a real pointer target under default library styles. hidden=false should reveal and enable the same action normally.",
+    "actual": "All three engines retain hidden=true on the DOM nodes but compute display:inline-flex, one client rect and height56px for both library controls. Both are pointer-hit and clicked. Hidden library buttons occur in every engine Tab path and Enter invokes them; Chromium/Firefox also sequentially reach the hidden links. Bare hidden controls compute display:none/zero rects. No console errors or caller style override.",
+    "environment": "macOS arm64; Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0, WebKit27.2; built public package HEAD7d51532e4ab8785c9ccca063079a47de7272f435; immutable native-contract-v1 consumer,1280×780, default light ThemeProvider.",
+    "invariantIds": [
+      "EF-15"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Living Standard updated2026-11-27, read2026-11-28: ordinary Hidden state is not rendered; CSS may override the style layer and authors must ensure it remains styled as intended. This finding applies the accepted native-prop promise with no deliberate caller override."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/extended-fab/extended-fab.types.ts",
+        "note": "Button/anchor overloads inherit ComponentPropsWithRef and accept ordinary hidden."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/extended-fab/native-contract-control.json",
+      "test-results/ui-review/2026-11-28/extended-fab/native-contract-observations.json",
+      "test-results/ui-review/2026-11-28/extended-fab/chromium-native-hidden-true.png",
+      "test-results/ui-review/2026-11-28/extended-fab/firefox-native-hidden-true.png",
+      "test-results/ui-review/2026-11-28/extended-fab/webkit-native-hidden-true.png",
+      "test-results/ui-review/2026-11-28/extended-fab/chromium-native-hidden-false.png"
+    ],
+    "rootCause": "The shared Button author stylesheet sets display:inline-flex without preserving the ordinary hidden state; it overrides the browser default hidden display rule. ExtendedFab forwards the hidden prop correctly but inherits that presentation. The equivalent bare-native controls isolate the author-style mechanism.",
+    "suggestedSolution": "Preserve ordinary hidden semantics at the shared Button presentation boundary while keeping distinct until-found semantics and intentional caller overrides deliberate. Consolidate independently demonstrated affected components into the existing shared native-hidden issue.",
+    "acceptanceCriteria": [
+      "Both native button and native href ExtendedFab with ordinary hidden=true have no rendered rect/flow footprint under default styles in Chromium/Firefox/WebKit.",
+      "Ordinary hidden actions are absent from sequential focus/browser ARIA availability and cannot be real-pointer activated.",
+      "hidden=false reveals the same controls and native button/link interactions still work.",
+      "No rejected polymorphic API, blanket until-found breakage or caller display override is used to satisfy this regression."
+    ],
+    "regressionRecommendations": [
+      "Add a native-contract requirement linked to hidden=true/false button and href controls plus equivalent bare controls.",
+      "Use actual style/rect/focus/pointer/ARIA evidence; attribute presence alone misses this failure.",
+      "Run the bounded three-engine control after the shared fix and independently reverify the original EF-15 inventory."
+    ],
+    "affectedComponents": [
+      "ExtendedFab"
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+- main:
+  - heading "TabPanel independent QA" [level=1]
+  - textbox "Before sentinel"
+  - tablist "Panel sections":
+    - tab "Overview" [selected]
+    - tab "Details"
+  - tabpanel "Overview":
+    - text: Overview input
+    - textbox "Overview input": Overview initial
+    - button "Overview count 0"
+  - textbox "After sentinel"
+  - textbox "Native before"
+  - button "Native button"
+  - text: Native focusable reading region
+  - textbox "Native after"

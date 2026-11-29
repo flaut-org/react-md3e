@@ -1,0 +1,195 @@
+{
+  "component": "Shape",
+  "slug": "shape",
+  "overall": "FAIL",
+  "discoverySavedAt": "2026-11-28T21:25:52.795Z",
+  "firstUiCheckAt": "2026-11-28T21:28:25.482Z",
+  "finishedAt": "2026-11-28T21:40:08.657Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "platform": "macOS arm64",
+      "modes": [
+        "no-preference",
+        "reduce"
+      ]
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "platform": "macOS arm64",
+      "modes": [
+        "no-preference",
+        "reduce"
+      ]
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "platform": "macOS arm64",
+      "modes": [
+        "no-preference",
+        "reduce"
+      ]
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": "SH-I1/SH-F01: hidden visibility fails all engines. Catalog/default/sizes, child layout, label updates, ref/title/data/style and click forwarding passed executed cases."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "PASS",
+      "evidence": "SH-I2, SH-M1/M2: keyboard Enter, mouse, rapid retarget latest value, opt-out/reduced behavior; Shape has no focus or form state. Overlay restoration is separately unresolved under Integration."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": "SH-F01 paints hidden Shape. All35 morph/static pairs viewed on three engines; native interpolation/imagery/theme/RTL/forced-color images viewed. Exact AndroidX raster/Figma parity unverified."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "PASS",
+      "evidence": "SH-M1/M2: actual native intermediate contour poses viewed in three native-video contacts; all6 paired spatial recordings adequate; reduced motion had exactly before/after clips and zero running transitions. Scope circle→heart plus final rapid targets, not all1190 directed distinct pairs or velocity preservation."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": "SH-F01 reserves space despite hidden=true. SH-L1 in-place morph: zero spatial violations, paired image/root/sibling geometry, no truncation. Constrained parent clipping was intentional."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": "SH-F01 exposes hidden named illustration in actual Chromium AX tree. Six axe scans zero violations; names/decorative state/inert verified. SH-S1 raw SVG aggregate/AT claim unverified, proposal SH-F02."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "evidence": "Enter activates external change once; focus remains change; Shape absent passive navigation. Chromium/Firefox Tab→rapid. WebKit Alt+Tab→rapid matches native controls; ordinary Tab/click native policy retained."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": "Chromium 320×700 isMobile/hasTouch, actual CSS viewport320 verified; taps change/rapid yield counts1/2 and heart/flower. Physical devices unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": "SH-G1/G2/L1: 40/80/120 default sizes,24×24 and160×80 custom, 320px text200% plus resize1000; responsive Shape128px→180px and page scrollWidth320."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": "SH-F01 native hidden integration. Built Storybook, constrained/scrolling/transformed parents, named Shape within nested Dialog/Popover visible in all engines. Overlay final-focus difference in WebKit remains UNVERIFIED and routed to owners."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidence": "17 named pairs sampled Chromium; material/forest/expressive light/dark checked there. Material light/forest dark tested all engines; Chromium forced colors CanvasText/Canvas visible. Untested combinations remain outside scope."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": "All3 forest-dark RTL screenshots viewed; Chromium LTR/RTL clip strings identical. Flow reverses through native dir; silhouettes remain unmirrored."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "Production Next /surfaces HTTP200, noJS42Shapes/35staticcatalog, styled image viewed; hydrated42Shapes no console/page errors. Chromium only; full streaming not claimed."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "UNVERIFIED",
+      "evidence": "Built node Shape component/style graph inspected: jsx-runtime + class string, no client directive/hooks; production server rendering succeeds. Full streaming and exhaustive transitive artifact validation were not executed."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": "All finite matrix cases ran Chromium156.0.8078.4/Firefox157.0/WebKit27.2; SH-F01 reproduces in each. This is macOS engine coverage, not physical Safari/iOS or other OS coverage."
+    }
+  ],
+  "findingsCount": 2,
+  "confirmedFindingsCount": 1,
+  "proposalFindingsCount": 1,
+  "methodologyGaps": [
+    "Existing Shape motion tests slow CSS to2s and pause/finish transitions. Those checks are useful interpolation probes but do not satisfy the current workflow requirement for unchanged real-clock intermediate/native-frame evidence or shared paired spatial/cadence checks.",
+    "Existing Shape tests do not test ordinary hidden rendering/hit semantics against bare HTML; checking forwarded attribute presence would miss SH-F01.",
+    "Playwright ariaSnapshot included inert nodes that Chromium CDP correctly marks ignored:inertElement. DOM-derived ARIA snapshots alone are not authoritative native accessibility exclusion evidence.",
+    "Named SVG aggregate exposure needs actual AT confirmation; AX descendants alone cannot establish audible duplication.",
+    "A JavaScript-only web-extractor response does not establish that an official design source is unavailable. Actual browser navigation accessed both exact Shape guidance URLs successfully; the source-access limitation was corrected before handoff."
+  ],
+  "unverified": [
+    "Exact independent AndroidX raster/curve parity and unavailable Figma parity. Pinned source definitions were accessed, but not recompiled/rasterized independently.",
+    "Raw decorative SVG child retains an unnamed Chromium AX image node, also in bare control; actual AT announcement impact unresolved (SH-F02).",
+    "WebKit nested overlay final-focus observation retained/routed to parent; not attributed to Shape.",
+    "Full streaming, exhaustive server graph/package validation and production bundle/tree-shaking performance.",
+    "Physical touch/assistive technology, non-macOS platforms, every directed catalog morph pair, velocity-preserving retargeting, forced colors outside Chromium, and unexecuted theme/browser combinations.",
+    "Official overview image was still showing a blurred lazy-loading preview in the section capture, and some overview video requests were aborted; no exact official media-frame parity is claimed. Official article text and the rendered morph-guidance phone illustration were accessible and inspected."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/shape/images/chromium-no-preference-catalog.png",
+    "test-results/ui-review/2026-11-28/shape/images/chromium-no-preference-motion-mid.png",
+    "test-results/ui-review/2026-11-28/shape/images/firefox-no-preference-catalog.png",
+    "test-results/ui-review/2026-11-28/shape/images/webkit-no-preference-catalog.png",
+    "test-results/ui-review/2026-11-28/shape/images/chromium-no-preference-dark-rtl.png",
+    "test-results/ui-review/2026-11-28/shape/images/chromium-no-preference-nested.png",
+    "test-results/ui-review/2026-11-28/shape/images/firefox-no-preference-motion-mid.png",
+    "test-results/ui-review/2026-11-28/shape/images/webkit-no-preference-motion-mid.png",
+    "test-results/ui-review/2026-11-28/shape/images/chromium-reduce-motion-mid.png",
+    "test-results/ui-review/2026-11-28/shape/images/hidden-native-control.png",
+    "test-results/ui-review/2026-11-28/shape/images/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/shape/images/touch-compact.png",
+    "test-results/ui-review/2026-11-28/shape/images/storybook-gallery.png",
+    "test-results/ui-review/2026-11-28/shape/images/storybook-morphing.png",
+    "test-results/ui-review/2026-11-28/shape/images/next-nojs-catalog.png",
+    "test-results/ui-review/2026-11-28/shape/images/compact-large-text.png",
+    "test-results/ui-review/2026-11-28/shape/images/native-chromium-contact.png",
+    "test-results/ui-review/2026-11-28/shape/images/native-firefox-contact.png",
+    "test-results/ui-review/2026-11-28/shape/images/native-webkit-contact.png",
+    "test-results/ui-review/2026-11-28/shape/images/firefox-reduce-motion-mid.png",
+    "test-results/ui-review/2026-11-28/shape/images/webkit-reduce-motion-mid.png",
+    "test-results/ui-review/2026-11-28/shape/images/chromium-no-preference-motion-end.png",
+    "test-results/ui-review/2026-11-28/shape/images/firefox-no-preference-dark-rtl.png",
+    "test-results/ui-review/2026-11-28/shape/images/webkit-no-preference-dark-rtl.png",
+    "test-results/ui-review/2026-11-28/shape/images/firefox-no-preference-nested.png",
+    "test-results/ui-review/2026-11-28/shape/images/webkit-no-preference-nested.png",
+    "test-results/ui-review/2026-11-28/shape/images/official-overview.png",
+    "test-results/ui-review/2026-11-28/shape/images/official-morph.png",
+    "test-results/ui-review/2026-11-28/shape/images/official-overview-library.png",
+    "test-results/ui-review/2026-11-28/shape/images/official-morph-guidance.png"
+  ],
+  "artifacts": {
+    "inventory": "test-results/ui-review/2026-11-28/shape/initial-inventory.md",
+    "report": "test-results/ui-review/2026-11-28/shape/report.md",
+    "findings": "test-results/ui-review/2026-11-28/shape/findings.json",
+    "matrix": "test-results/ui-review/2026-11-28/shape/raw/matrix-summary.json"
+  },
+  "fixes": "No fixes authorized in this audit; independent fix re-verification not performed.",
+  "sourceAccessAmendment": {
+    "id": "A5",
+    "accessedAt": "2026-11-28T21:38:28.844Z",
+    "timing": "After initial testing, before final handoff; initial discovery preserved.",
+    "urls": [
+      "https://m3.material.io/styles/shape/overview-principles",
+      "https://m3.material.io/styles/shape/shape-morph"
+    ],
+    "browser": "Chromium 156.0.8078.4",
+    "status": [
+      200,
+      200
+    ],
+    "visibleCharacters": [
+      5715,
+      1943
+    ],
+    "comparison": "Official guidance supports35 decorative shapes, imagery/noninteractive use and expressive morph defaults; the web package is an independent adaptation because official web implementation is unavailable. No new numerical criterion or conflicting requirement was discovered, so product checks did not require rerun.",
+    "evidence": [
+      "test-results/ui-review/2026-11-28/shape/raw/official-browser-access.json",
+      "test-results/ui-review/2026-11-28/shape/raw/official-scroll.json"
+    ],
+    "limits": "Some overview video requests aborted; overview grid was a blurred lazy-loading preview. No Figma or exact official media/raster parity claim."
+  }
+}

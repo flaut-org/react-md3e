@@ -1,0 +1,763 @@
+{
+  "analysis": {
+    "violations": [],
+    "coverage": [
+      {
+        "rule": "small-surface-contained",
+        "samples": 61
+      },
+      {
+        "rule": "small-icon-contained",
+        "samples": 61
+      },
+      {
+        "rule": "small-height",
+        "samples": 61
+      },
+      {
+        "rule": "small-icon-width",
+        "samples": 61
+      },
+      {
+        "rule": "small-icon-height",
+        "samples": 61
+      },
+      {
+        "rule": "small-top",
+        "samples": 61
+      },
+      {
+        "rule": "small-start",
+        "samples": 61
+      },
+      {
+        "rule": "small-protected-row",
+        "samples": 61
+      },
+      {
+        "rule": "medium-surface-contained",
+        "samples": 61
+      },
+      {
+        "rule": "medium-icon-contained",
+        "samples": 61
+      },
+      {
+        "rule": "medium-height",
+        "samples": 61
+      },
+      {
+        "rule": "medium-icon-width",
+        "samples": 61
+      },
+      {
+        "rule": "medium-icon-height",
+        "samples": 61
+      },
+      {
+        "rule": "medium-top",
+        "samples": 61
+      },
+      {
+        "rule": "medium-start",
+        "samples": 61
+      },
+      {
+        "rule": "medium-protected-row",
+        "samples": 61
+      },
+      {
+        "rule": "large-surface-contained",
+        "samples": 61
+      },
+      {
+        "rule": "large-icon-contained",
+        "samples": 61
+      },
+      {
+        "rule": "large-height",
+        "samples": 61
+      },
+      {
+        "rule": "large-icon-width",
+        "samples": 61
+      },
+      {
+        "rule": "large-icon-height",
+        "samples": 61
+      },
+      {
+        "rule": "large-top",
+        "samples": 61
+      },
+      {
+        "rule": "large-start",
+        "samples": 61
+      },
+      {
+        "rule": "large-protected-row",
+        "samples": 61
+      }
+    ],
+    "insufficient": [],
+    "maxFrameGapMs": 19.600000023841858,
+    "truncated": false,
+    "samplingAdequate": true
+  },
+  "interpolation": [
+    {
+      "size": "small",
+      "start": 133.75,
+      "end": 56,
+      "min": 56,
+      "max": 133.75,
+      "intermediateWidths": [],
+      "runningFrames": 0
+    },
+    {
+      "size": "medium",
+      "start": 186.09375,
+      "end": 80,
+      "min": 80,
+      "max": 186.09375,
+      "intermediateWidths": [],
+      "runningFrames": 0
+    },
+    {
+      "size": "large",
+      "start": 210.640625,
+      "end": 96,
+      "min": 96,
+      "max": 210.640625,
+      "intermediateWidths": [],
+      "runningFrames": 0
+    }
+  ],
+  "before": [
+    {
+      "id": "motion-small",
+      "tag": "BUTTON",
+      "rect": {
+        "x": 35,
+        "y": 247.34375,
+        "width": 133.75,
+        "height": 56,
+        "right": 168.75,
+        "bottom": 303.34375
+      },
+      "icon": {
+        "x": 51,
+        "y": 263.34375,
+        "width": 24,
+        "height": 24,
+        "right": 75,
+        "bottom": 287.34375
+      },
+      "glyph": {
+        "x": 51,
+        "y": 263.34375,
+        "width": 24,
+        "height": 24,
+        "right": 75,
+        "bottom": 287.34375
+      },
+      "label": {
+        "x": 83,
+        "y": 263.34375,
+        "width": 69.75,
+        "height": 24,
+        "right": 152.75,
+        "bottom": 287.34375
+      },
+      "text": {
+        "x": 83,
+        "y": 265.34375,
+        "width": 69.75,
+        "height": 19,
+        "right": 152.75,
+        "bottom": 284.34375
+      },
+      "labelOpacity": "1",
+      "style": {
+        "height": "56px",
+        "paddingInlineStart": "16px",
+        "paddingInlineEnd": "16px",
+        "gap": "8px",
+        "borderRadius": "16px",
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "lineHeight": "24px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgb(255, 255, 255)",
+        "boxShadow": "none",
+        "outline": "rgb(0, 0, 0) solid 1px",
+        "transition": "none",
+        "overflow": "visible"
+      },
+      "attrs": {
+        "ariaLabel": "Compose",
+        "labelledby": null,
+        "pressed": null,
+        "disabled": null,
+        "ariaDisabled": null,
+        "href": null,
+        "tabIndex": 0,
+        "type": "button"
+      },
+      "hit": "motion-small"
+    },
+    {
+      "id": "motion-medium",
+      "tag": "BUTTON",
+      "rect": {
+        "x": 35,
+        "y": 442.34375,
+        "width": 186.09375,
+        "height": 80,
+        "right": 221.09375,
+        "bottom": 522.34375
+      },
+      "icon": {
+        "x": 61,
+        "y": 468.34375,
+        "width": 28,
+        "height": 28,
+        "right": 89,
+        "bottom": 496.34375
+      },
+      "glyph": {
+        "x": 61,
+        "y": 468.34375,
+        "width": 28,
+        "height": 28,
+        "right": 89,
+        "bottom": 496.34375
+      },
+      "label": {
+        "x": 101,
+        "y": 468.34375,
+        "width": 94.09375,
+        "height": 28,
+        "right": 195.09375,
+        "bottom": 496.34375
+      },
+      "text": {
+        "x": 101,
+        "y": 469.34375,
+        "width": 94.09375,
+        "height": 25,
+        "right": 195.09375,
+        "bottom": 494.34375
+      },
+      "labelOpacity": "1",
+      "style": {
+        "height": "80px",
+        "paddingInlineStart": "26px",
+        "paddingInlineEnd": "26px",
+        "gap": "12px",
+        "borderRadius": "20px",
+        "fontSize": "22px",
+        "fontWeight": "400",
+        "lineHeight": "28px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgb(255, 255, 255)",
+        "boxShadow": "none",
+        "outline": "rgb(0, 0, 0) solid 1px",
+        "transition": "none",
+        "overflow": "visible"
+      },
+      "attrs": {
+        "ariaLabel": "Compose",
+        "labelledby": null,
+        "pressed": null,
+        "disabled": null,
+        "ariaDisabled": null,
+        "href": null,
+        "tabIndex": 0,
+        "type": "button"
+      },
+      "hit": "motion-medium"
+    },
+    {
+      "id": "motion-large",
+      "tag": "BUTTON",
+      "rect": {
+        "x": 35,
+        "y": 637.34375,
+        "width": 210.640625,
+        "height": 96,
+        "right": 245.640625,
+        "bottom": 733.34375
+      },
+      "icon": {
+        "x": 63,
+        "y": 667.34375,
+        "width": 36,
+        "height": 36,
+        "right": 99,
+        "bottom": 703.34375
+      },
+      "glyph": {
+        "x": 63,
+        "y": 667.34375,
+        "width": 36,
+        "height": 36,
+        "right": 99,
+        "bottom": 703.34375
+      },
+      "label": {
+        "x": 115,
+        "y": 669.34375,
+        "width": 102.640625,
+        "height": 32,
+        "right": 217.640625,
+        "bottom": 701.34375
+      },
+      "text": {
+        "x": 115,
+        "y": 671.34375,
+        "width": 102.640625,
+        "height": 28,
+        "right": 217.640625,
+        "bottom": 699.34375
+      },
+      "labelOpacity": "1",
+      "style": {
+        "height": "96px",
+        "paddingInlineStart": "28px",
+        "paddingInlineEnd": "28px",
+        "gap": "16px",
+        "borderRadius": "28px",
+        "fontSize": "24px",
+        "fontWeight": "400",
+        "lineHeight": "32px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgb(255, 255, 255)",
+        "boxShadow": "none",
+        "outline": "rgb(0, 0, 0) solid 1px",
+        "transition": "none",
+        "overflow": "visible"
+      },
+      "attrs": {
+        "ariaLabel": "Compose",
+        "labelledby": null,
+        "pressed": null,
+        "disabled": null,
+        "ariaDisabled": null,
+        "href": null,
+        "tabIndex": 0,
+        "type": "button"
+      },
+      "hit": "motion-large"
+    }
+  ],
+  "after": [
+    {
+      "id": "motion-small",
+      "tag": "BUTTON",
+      "rect": {
+        "x": 35,
+        "y": 247.34375,
+        "width": 56,
+        "height": 56,
+        "right": 91,
+        "bottom": 303.34375
+      },
+      "icon": {
+        "x": 51,
+        "y": 263.34375,
+        "width": 24,
+        "height": 24,
+        "right": 75,
+        "bottom": 287.34375
+      },
+      "glyph": {
+        "x": 51,
+        "y": 263.34375,
+        "width": 24,
+        "height": 24,
+        "right": 75,
+        "bottom": 287.34375
+      },
+      "label": {
+        "x": 75,
+        "y": 263.34375,
+        "width": 0,
+        "height": 24,
+        "right": 75,
+        "bottom": 287.34375
+      },
+      "text": {
+        "x": 75,
+        "y": 265.34375,
+        "width": 69.75,
+        "height": 19,
+        "right": 144.75,
+        "bottom": 284.34375
+      },
+      "labelOpacity": "0",
+      "style": {
+        "height": "56px",
+        "paddingInlineStart": "16px",
+        "paddingInlineEnd": "16px",
+        "gap": "0px",
+        "borderRadius": "16px",
+        "fontSize": "16px",
+        "fontWeight": "500",
+        "lineHeight": "24px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgb(255, 255, 255)",
+        "boxShadow": "none",
+        "outline": "rgb(0, 0, 0) solid 1px",
+        "transition": "none",
+        "overflow": "visible"
+      },
+      "attrs": {
+        "ariaLabel": "Compose",
+        "labelledby": null,
+        "pressed": null,
+        "disabled": null,
+        "ariaDisabled": null,
+        "href": null,
+        "tabIndex": 0,
+        "type": "button"
+      },
+      "hit": "motion-small"
+    },
+    {
+      "id": "motion-medium",
+      "tag": "BUTTON",
+      "rect": {
+        "x": 35,
+        "y": 442.34375,
+        "width": 80,
+        "height": 80,
+        "right": 115,
+        "bottom": 522.34375
+      },
+      "icon": {
+        "x": 61,
+        "y": 468.34375,
+        "width": 28,
+        "height": 28,
+        "right": 89,
+        "bottom": 496.34375
+      },
+      "glyph": {
+        "x": 61,
+        "y": 468.34375,
+        "width": 28,
+        "height": 28,
+        "right": 89,
+        "bottom": 496.34375
+      },
+      "label": {
+        "x": 89,
+        "y": 468.34375,
+        "width": 0,
+        "height": 28,
+        "right": 89,
+        "bottom": 496.34375
+      },
+      "text": {
+        "x": 89,
+        "y": 469.34375,
+        "width": 94.09375,
+        "height": 25,
+        "right": 183.09375,
+        "bottom": 494.34375
+      },
+      "labelOpacity": "0",
+      "style": {
+        "height": "80px",
+        "paddingInlineStart": "26px",
+        "paddingInlineEnd": "26px",
+        "gap": "0px",
+        "borderRadius": "20px",
+        "fontSize": "22px",
+        "fontWeight": "400",
+        "lineHeight": "28px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgb(255, 255, 255)",
+        "boxShadow": "none",
+        "outline": "rgb(0, 0, 0) solid 1px",
+        "transition": "none",
+        "overflow": "visible"
+      },
+      "attrs": {
+        "ariaLabel": "Compose",
+        "labelledby": null,
+        "pressed": null,
+        "disabled": null,
+        "ariaDisabled": null,
+        "href": null,
+        "tabIndex": 0,
+        "type": "button"
+      },
+      "hit": "motion-medium"
+    },
+    {
+      "id": "motion-large",
+      "tag": "BUTTON",
+      "rect": {
+        "x": 35,
+        "y": 637.34375,
+        "width": 96,
+        "height": 96,
+        "right": 131,
+        "bottom": 733.34375
+      },
+      "icon": {
+        "x": 65,
+        "y": 667.34375,
+        "width": 36,
+        "height": 36,
+        "right": 101,
+        "bottom": 703.34375
+      },
+      "glyph": {
+        "x": 65,
+        "y": 667.34375,
+        "width": 36,
+        "height": 36,
+        "right": 101,
+        "bottom": 703.34375
+      },
+      "label": {
+        "x": 101,
+        "y": 669.34375,
+        "width": 0,
+        "height": 32,
+        "right": 101,
+        "bottom": 701.34375
+      },
+      "text": {
+        "x": 101,
+        "y": 671.34375,
+        "width": 102.640625,
+        "height": 28,
+        "right": 203.640625,
+        "bottom": 699.34375
+      },
+      "labelOpacity": "0",
+      "style": {
+        "height": "96px",
+        "paddingInlineStart": "30px",
+        "paddingInlineEnd": "30px",
+        "gap": "0px",
+        "borderRadius": "28px",
+        "fontSize": "24px",
+        "fontWeight": "400",
+        "lineHeight": "32px",
+        "color": "rgb(0, 0, 0)",
+        "background": "rgb(255, 255, 255)",
+        "boxShadow": "none",
+        "outline": "rgb(0, 0, 0) solid 1px",
+        "transition": "none",
+        "overflow": "visible"
+      },
+      "attrs": {
+        "ariaLabel": "Compose",
+        "labelledby": null,
+        "pressed": null,
+        "disabled": null,
+        "ariaDisabled": null,
+        "href": null,
+        "tabIndex": 0,
+        "type": "button"
+      },
+      "hit": "motion-large"
+    }
+  ],
+  "rules": [
+    {
+      "id": "small-surface-contained",
+      "kind": "containment",
+      "target": "small",
+      "boundary": "smallParent"
+    },
+    {
+      "id": "small-icon-contained",
+      "kind": "containment",
+      "target": "smallIcon",
+      "boundary": "small"
+    },
+    {
+      "id": "small-height",
+      "kind": "range",
+      "target": "small",
+      "metric": "height",
+      "min": 56,
+      "max": 56
+    },
+    {
+      "id": "small-icon-width",
+      "kind": "range",
+      "target": "smallIcon",
+      "metric": "width",
+      "min": 24,
+      "max": 24
+    },
+    {
+      "id": "small-icon-height",
+      "kind": "range",
+      "target": "smallIcon",
+      "metric": "height",
+      "min": 24,
+      "max": 24
+    },
+    {
+      "id": "small-top",
+      "kind": "relative",
+      "target": "small",
+      "other": "smallParent",
+      "metric": "y",
+      "min": 11,
+      "max": 11
+    },
+    {
+      "id": "small-start",
+      "kind": "relative",
+      "target": "small",
+      "other": "smallParent",
+      "metric": "x",
+      "min": 11,
+      "max": 11
+    },
+    {
+      "id": "small-protected-row",
+      "kind": "relative",
+      "target": "smallProtected",
+      "other": "smallParent",
+      "metric": "y",
+      "min": 120,
+      "max": 120
+    },
+    {
+      "id": "medium-surface-contained",
+      "kind": "containment",
+      "target": "medium",
+      "boundary": "mediumParent"
+    },
+    {
+      "id": "medium-icon-contained",
+      "kind": "containment",
+      "target": "mediumIcon",
+      "boundary": "medium"
+    },
+    {
+      "id": "medium-height",
+      "kind": "range",
+      "target": "medium",
+      "metric": "height",
+      "min": 80,
+      "max": 80
+    },
+    {
+      "id": "medium-icon-width",
+      "kind": "range",
+      "target": "mediumIcon",
+      "metric": "width",
+      "min": 28,
+      "max": 28
+    },
+    {
+      "id": "medium-icon-height",
+      "kind": "range",
+      "target": "mediumIcon",
+      "metric": "height",
+      "min": 28,
+      "max": 28
+    },
+    {
+      "id": "medium-top",
+      "kind": "relative",
+      "target": "medium",
+      "other": "mediumParent",
+      "metric": "y",
+      "min": 11,
+      "max": 11
+    },
+    {
+      "id": "medium-start",
+      "kind": "relative",
+      "target": "medium",
+      "other": "mediumParent",
+      "metric": "x",
+      "min": 11,
+      "max": 11
+    },
+    {
+      "id": "medium-protected-row",
+      "kind": "relative",
+      "target": "mediumProtected",
+      "other": "mediumParent",
+      "metric": "y",
+      "min": 120,
+      "max": 120
+    },
+    {
+      "id": "large-surface-contained",
+      "kind": "containment",
+      "target": "large",
+      "boundary": "largeParent"
+    },
+    {
+      "id": "large-icon-contained",
+      "kind": "containment",
+      "target": "largeIcon",
+      "boundary": "large"
+    },
+    {
+      "id": "large-height",
+      "kind": "range",
+      "target": "large",
+      "metric": "height",
+      "min": 96,
+      "max": 96
+    },
+    {
+      "id": "large-icon-width",
+      "kind": "range",
+      "target": "largeIcon",
+      "metric": "width",
+      "min": 36,
+      "max": 36
+    },
+    {
+      "id": "large-icon-height",
+      "kind": "range",
+      "target": "largeIcon",
+      "metric": "height",
+      "min": 36,
+      "max": 36
+    },
+    {
+      "id": "large-top",
+      "kind": "relative",
+      "target": "large",
+      "other": "largeParent",
+      "metric": "y",
+      "min": 11,
+      "max": 11
+    },
+    {
+      "id": "large-start",
+      "kind": "relative",
+      "target": "large",
+      "other": "largeParent",
+      "metric": "x",
+      "min": 11,
+      "max": 11
+    },
+    {
+      "id": "large-protected-row",
+      "kind": "relative",
+      "target": "largeProtected",
+      "other": "largeParent",
+      "metric": "y",
+      "min": 120,
+      "max": 120
+    }
+  ]
+}

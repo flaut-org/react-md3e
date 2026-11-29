@@ -1,0 +1,273 @@
+{
+  "component": "NavigationBar",
+  "slug": "navigation-bar",
+  "reviewer": "/root/qa_navigation_bar",
+  "overallStatus": "FAIL",
+  "result": "FAIL",
+  "discoverySavedAt": "2026-11-29T20:58:05.877Z",
+  "firstUiCheckAt": "2026-11-29T21:00:55.575Z",
+  "completedAt": "2026-11-29T21:15:48.783Z",
+  "initialInventorySha256": "db595a787ca02dcf60f65472fe4eae2c12418c3873615da2c3af04b416ac4f8c",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "os": "macOS27.2.1",
+      "architecture": "arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "os": "macOS27.2.1",
+      "architecture": "arm64"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "os": "macOS27.2.1",
+      "architecture": "arm64"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "NB-S2",
+        "NB-A8",
+        "NB-L7"
+      ],
+      "evidence": "Selection/current-repeat/cancel/frozen/null/filter/native props pass in ordinary cases; NB-F1 removes pointer access to a destination.",
+      "limits": "No form value/reset contract; consumer owns routing."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "NB-S2",
+        "NB-I3",
+        "NB-L7"
+      ],
+      "evidence": "Fresh pointer/keyboard entry,repeat,cancel,dialog restoration pass; overflow focus remains invisible(NB-F1).",
+      "limits": "Full NavigationItem polymorphism belongs separate owner."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "NB-G1",
+        "NB-V4",
+        "NB-L6",
+        "NB-L7"
+      ],
+      "evidence": "31 image files/contact sheets actually viewed; ordinary state geometry matches declared contract; clipped labels/leading target confirmed.",
+      "limits": "No Figma/pixel parity or human baseline signoff."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "NB-M5"
+      ],
+      "evidence": "Shared paired actual rectangles and native-frame views:9 normal recordings(including3 standard resize),6 reduced matrix recordings,1 reduced control. No spatial violations.",
+      "limits": "Chromium reduced-top max rAF gap57.6ms and control57.2ms exceed predeclared50ms; narrow scope remains UNVERIFIED."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "invariantIds": [
+        "NB-G1",
+        "NB-M5",
+        "NB-L6",
+        "NB-L7"
+      ],
+      "evidence": "Selection root/neighbor stability and fixed-bottom resize envelopes show no sampled violation; NB-F1 breaks horizontal content recovery.",
+      "limits": "Reduced Chromium-top temporal coverage limited; no sub-frame certainty."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "invariantIds": [
+        "NB-I3",
+        "NB-V4",
+        "NB-L6",
+        "NB-L7"
+      ],
+      "evidence": "Named navigation,current-page semantics,single accessible labels,disabled skip and scoped axe zero in3engines; NB-F1 hides labels/focus at2x and constrained width.",
+      "limits": "Physical assistive technology untested; WebKit forced-color-adjust unsupported in native-control comparison."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "invariantIds": [
+        "NB-I3",
+        "NB-L7"
+      ],
+      "evidence": "Actual Tab/Shift+Tab exit,Space/Enter,focus-only and native Enter work ordinarily. Clean overflow control focuses invisible Home; Enter operates without visible label/focus.",
+      "limits": "WebKit bare native Tab preference controlled separately with native inputs/buttons/links and Option+Tab."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "FAIL",
+      "invariantIds": [
+        "NB-I3",
+        "NB-L7"
+      ],
+      "evidence": "Real emulated taps select Saved in3engines at390px; NB-F1 has no visible hit region for leading target in constrained inline geometry.",
+      "limits": "Overflow touch activation not separately replayed; failure is the confirmed input-independent lost hit region. No physical-device claim."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "invariantIds": [
+        "NB-G1",
+        "NB-L6",
+        "NB-L7"
+      ],
+      "evidence": "599/600 boundary,320/390/600/800 widths,short viewport,fixed resize,2x3-short-label growth80px tested;5-short-label2x automatic case fails recoverability.",
+      "limits": "Real browser zoom/OS text settings and hardware safe-area inset untested."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "invariantIds": [
+        "NB-L7",
+        "NB-A8",
+        "NB-R9"
+      ],
+      "evidence": "Nested Dialog NavigationBar/Escape/restored use,hidden parent,sticky/fixed,SSR/RSC and native hidden/ref props tested; constrained inline NB-F1 remains.",
+      "limits": "No recursive audit of Dialog/Rail/Drawer/NavigationItem."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "NB-V4"
+      ],
+      "evidence": "Viewed light/material,dark/forest,default-without-ThemeProvider and standard/expressive motion scopes; ordinary states remain distinguishable.",
+      "limits": "NB-V4 remains partially unverified for WebKit forced-color substitution; no exhaustive palette or Figma parity claim."
+    },
+    {
+      "category": "RTL",
+      "status": "FAIL",
+      "invariantIds": [
+        "NB-G1",
+        "NB-L7"
+      ],
+      "evidence": "Fitting inline RTL icon/label order and dark theme pass; mirrored scroll-origin defect confirmed in3engines.",
+      "limits": "Native scrollLeft differs by1px across engines without changing the large violation."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "invariantIds": [
+        "NB-R9"
+      ],
+      "evidence": "Production Next/navigation HTTP200,styled64px server bar/currentHome withoutJS; hydrated Explore,current state,visible streamed destination and no console errors; settled image viewed.",
+      "limits": "Chromium production scope; no-JS asynchronous Suspense visual replacement requires framework scripts."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "invariantIds": [
+        "NB-R9"
+      ],
+      "evidence": "Actual server-authored production route returns text/x-component200 with server bar/streamed destination; emitted bar/nav files lack use-client while selection boundary preserves it.",
+      "limits": "Scoped real Next evidence,not a standalone Node react-server or full bundle-graph/performance certification."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "invariantIds": [
+        "NB-G1",
+        "NB-S2",
+        "NB-I3",
+        "NB-M5",
+        "NB-L7"
+      ],
+      "evidence": "Actual Chromium156.0.8078.4,Firefox157.0,WebKit27.2 on macOS arm64; NB-F1 reproduced ineach.",
+      "limits": "WebKit is not Safari-on-iOS; other OS/browser versions untested."
+    }
+  ],
+  "findingsCount": 1,
+  "confirmedFindings": 1,
+  "proposedFindings": 0,
+  "methodologyGaps": [
+    "Existing NavigationBar tests do not protect overflow recovery or the600px/2x/five-short-label case; endpoint layout assertions miss the leading scroll-origin loss.",
+    "Existing motion test pauses animation and reads computed transform at assigned times; it lacks actual intermediate native geometry/cadence/paired spatial checks. This independent audit used the shared recorder/analysis instead.",
+    "A broad initial diagnostic axe scan included deliberately red native forced-colors probes and reported their contrast. Product-scoped rerun and built Storybook scans returned zero violations; initial artifact retained.",
+    "Two Chromium reduced-top recordings exceeded the predeclared50ms frame-gap criterion. Native frames did not expose a spatial problem, but they cannot fill that temporal evidence gap.",
+    "Python Pillow is unavailable; contact composition was rerun using local Chromium canvas with retained original frames. No dependency/product changes."
+  ],
+  "unverified": [
+    "Chromium reduced-top temporal coverage(NB-M5):57.6ms initial/57.2ms control; threshold unchanged.",
+    "WebKit real forced-colors UA substitution:CSS.supports(forced-color-adjust,auto)=false and native auto/none controls both remain red despite media match.",
+    "Figma node/pixel parity,canonical Linux visual baselines and human image/diff approval.",
+    "Physical touch,screen-reader sessions,OS text-size settings,actual browser zoom and nonzero hardware safe-area insets.",
+    "Full animation kinetic/reference parity,velocity preservation and production bundle/performance profiling beyond observed built-package integration."
+  ],
+  "notApplicable": [
+    "NavigationBar has no form-control/reset/defaultChecked/native fieldset contract; uncanceled/canceled form reset N/A.",
+    "Root has no polymorphic component/render API; no non-native root activation contract.",
+    "Root is a passive nonmodal surface; dismissal/focus trapping are not root behavior. Dialog integration was exercised separately.",
+    "No root entry/exit trajectory or continuous animation is promised; meaningful selection and responsive/fixed integration motion were tested."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-text2top.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-text2inline.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-longRtl.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-longTop.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-keyboard-focus.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-storybook-flexible.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/overflow-comparison-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-static-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/firefox-static-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/webkit-static-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/firefox-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/webkit-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-reduced-native-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/firefox-reduced-native-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/webkit-reduced-native-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-production-nojs.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-production-hydrated.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/firefox-inline-long-rtl-home-unreachable.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/webkit-auto-five-scaled-home-unreachable.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-standard-resize-native-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/firefox-standard-resize-native-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/webkit-standard-resize-native-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-reduced-gap-control-native-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-production-hydrated-settled.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-disabled-hover-forwarding.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/firefox-disabled-hover-forwarding.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/webkit-disabled-hover-forwarding.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-clean-long-ltr.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-clean-long-rtl.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-clean-short-five-2x-auto600.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/navigation-bar/source-local/ShortNavigationBar.kt",
+    "test-results/ui-review/2026-11-28/navigation-bar/source-local/md3-accessibility.txt",
+    "test-results/ui-review/2026-11-28/navigation-bar/source-local/md3-guidelines.txt",
+    "test-results/ui-review/2026-11-28/navigation-bar/source-local/md3-overview.txt",
+    "test-results/ui-review/2026-11-28/navigation-bar/source-local/md3-specs.txt",
+    "test-results/ui-review/2026-11-28/navigation-bar/source-local/tokens-NavigationBarHorizontalItemTokens.kt",
+    "test-results/ui-review/2026-11-28/navigation-bar/source-local/tokens-NavigationBarVerticalItemTokens.kt"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/navigation-bar/source-access-control.json",
+    "test-results/ui-review/2026-11-28/navigation-bar/additional-source-access-control.json"
+  ],
+  "preferredIssueEvidence": [
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/overflow-comparison-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-clean-long-ltr.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-clean-long-rtl.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-clean-short-five-2x-auto600.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/clean-overflow-results.json",
+    "test-results/ui-review/2026-11-28/navigation-bar/followup-results-v1.json",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/firefox-inline-long-rtl-home-unreachable.png",
+    "test-results/ui-review/2026-11-28/navigation-bar/artifacts/webkit-auto-five-scaled-home-unreachable.png"
+  ],
+  "ownedCommandsClosed": true,
+  "productTestsBaselinesDocumentationChanged": false
+}

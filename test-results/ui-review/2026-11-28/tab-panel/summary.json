@@ -1,0 +1,255 @@
+{
+  "component": "TabPanel",
+  "slug": "tab-panel",
+  "reviewer": "qa_tab_panel",
+  "discoverySavedAt": "2026-11-29T20:56:35.351Z",
+  "firstUiCheckAt": "2026-11-29T20:59:16.171Z",
+  "initialInventoryVersion": "v1 (immutable)",
+  "amendments": [
+    "v2-a",
+    "v2-b",
+    "v2-c",
+    "v2-d"
+  ],
+  "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "overallResult": "FAIL",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "platform": "darwin",
+      "architecture": "arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "platform": "darwin",
+      "architecture": "arm64"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "platform": "darwin",
+      "architecture": "arm64"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab-panel/audit-v1-results.json",
+        "test-results/ui-review/2026-11-28/tab-panel/controls-v2-results.json"
+      ],
+      "limits": "TP-01/02 native selection/null/controlled/retention pass; accepted panel ID cannot preserve component-owned association (TP-03/09). No form participation/reset contract applies to a div panel."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab-panel/audit-v1-results.json",
+        "test-results/ui-review/2026-11-28/tab-panel/final-controls-v1-results.json"
+      ],
+      "limits": "Scoped to actual pointer-first/keyboard-first entry, manual activation, six rapid alternations, keep/unmount state and nested overlay return/close. Parent-owned dismissal not exhaustively audited."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/chromium-static-focus.png",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/chromium-dark-rtl-large.png",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/firefox-dark-rtl-large.png",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/webkit-dark-rtl-large.png",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/custom-panel-id-dom-evidence.png",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/chromium-static-focus-settled.png",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/firefox-static-focus-settled.png",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/webkit-static-focus-settled.png",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/storybook-hotels.png",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/next-nojs-streamed.png",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/touch-rtl-dark.png",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/nested-overlay-return.png"
+      ],
+      "limits": "Actually viewed active static/content/focus, 260px200%RTL dark, touch, Next and Dialog images. No baseline equality or Figma parity claim; intermediate strip indicator is parent-owned."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab-panel/motion-touch-next-v1-results.json",
+        "test-results/ui-review/2026-11-28/tab-panel/controls-v2-results.json",
+        "test-results/ui-review/2026-11-28/tab-panel/motion/native-normal-0800.png",
+        "test-results/ui-review/2026-11-28/tab-panel/motion/native-normal-1000.png",
+        "test-results/ui-review/2026-11-28/tab-panel/motion/native-reduced-0800.png"
+      ],
+      "limits": "Scoped Chromium real-clock normal/reduced panel static selection and coupled parent Dialog entry/exit. Panel owns no carousel; Firefox/WebKit parent motion and sub-frame guarantees UNVERIFIED."
+    },
+    {
+      "category": "Layout stability",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab-panel/motion-touch-next-v1-results.json",
+        "test-results/ui-review/2026-11-28/tab-panel/controls-v2-results.json"
+      ],
+      "limits": "Actual paired rectangles/static offsets, containment, native margin control,3engine constrained/hidden/transformed parents. Legitimate content-height growth allowed. No arbitrary unbreakable-content guarantee."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab-panel/controls-v2-results.json",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/custom-panel-id-dom-evidence.png"
+      ],
+      "limits": "TP-F01 invalid aria-controls under accepted native IDs. Default axe0violations in3engines and hidden retained content excluded from AX. Physical AT UNVERIFIED."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab-panel/audit-v1-results.json",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/chromium-static-focus-settled.png",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/firefox-static-focus-settled.png",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/webkit-static-focus-settled.png"
+      ],
+      "limits": "Actual Tab/Shift+Tab, arrows/manual Enter and fresh pointer-first paths. Static panel stop and exit succeeded ordinarily in all3engines; Option+Tab fallback was not needed here."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab-panel/motion-touch-next-v1-results.json",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/touch-rtl-dark.png"
+      ],
+      "limits": "Chromium emulated real tap events, CSS viewport verified360px, selection/state outcomes. Physical touch/iOS devices UNVERIFIED."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab-panel/audit-v1-results.json",
+        "test-results/ui-review/2026-11-28/tab-panel/controls-v2-results.json",
+        "test-results/ui-review/2026-11-28/tab-panel/motion-touch-next-v1-results.json"
+      ],
+      "limits": "1000->360CSSpx resize,260px parent200%breakable text3engines; Dialog open resized to380x700. OS orientation/zoom beyond inherited200% text UNVERIFIED."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab-panel/controls-v2-results.json",
+        "test-results/ui-review/2026-11-28/tab-panel/final-controls-v1-results.json",
+        "test-results/ui-review/2026-11-28/tab-panel/motion-touch-next-v1-results.json"
+      ],
+      "limits": "ID association defect confirmed. Other scoped parent scrolling/hidden/transform, nested root, Dialog+Popover child editing/Escape and focus restoration pass."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab-panel/final-controls-v1-results.json",
+        "test-results/ui-review/2026-11-28/tab-panel/forced-colors-v2-results.json"
+      ],
+      "limits": "Material light/dark and expressive dark inherited text contrast12.09/15.40/15.31; native forced-color focus verified Chromium/Firefox. WebKit matchMedia true but adjustment unsupported/nativeauto=none; real forced-color substitution UNVERIFIED. Forest and all custom palettes not tested."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab-panel/audit-v1-results.json",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/chromium-dark-rtl-large.png",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/firefox-dark-rtl-large.png",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/webkit-dark-rtl-large.png",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/touch-rtl-dark.png"
+      ],
+      "limits": "Panel content inherits RTL, breakable Arabic text reflows and controls remain reachable in3engines; emulated touch RTL passes. Arrow model belongs to TabList and was not exhaustively repeated."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab-panel/next-tabs-response.html",
+        "test-results/ui-review/2026-11-28/tab-panel/motion-touch-next-v1-results.json",
+        "test-results/ui-review/2026-11-28/tab-panel/artifacts/next-nojs-streamed.png"
+      ],
+      "limits": "Production Next/tabs HTTP200, explicit selected server panel and streamed text without JS, hydrated hotel selection with clean console. Post-registration naming used per documented adaptation."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab-panel/next-tabs-rsc.txt",
+        "test-results/ui-review/2026-11-28/tab-panel/build-consumption.json",
+        "test-results/ui-review/2026-11-28/tab-panel/motion-touch-next-v1-results.json"
+      ],
+      "limits": "Server-authored route composes client TabPanel and Suspense server child; actual text/x-component200 references TabPanel and streamed content; emitted use client preserved. No server-only purity or standalone Node react-server claim."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab-panel/audit-v1-results.json",
+        "test-results/ui-review/2026-11-28/tab-panel/controls-v2-results.json",
+        "test-results/ui-review/2026-11-28/tab-panel/forced-colors-v2-results.json"
+      ],
+      "limits": "Actual Chromium156.0.8078.4,Firefox157.0,WebKit27.2 macOSarm64. ID defect shared by3engines. Other finite core panel scenarios pass; forcedcolorWebKit and parent-motionF/W limits retained."
+    }
+  ],
+  "findingsCount": 1,
+  "findingsBySeverity": {
+    "medium": 1
+  },
+  "methodologyGaps": [
+    "An extra diagnostic zero-gap oracle contradicted the declared native-content-margin exception; preserved failures and corrected to original unchanged-offset contract, with bare-div control and affected rerun.",
+    "Firefox getElementById empty-string warnings came from the probe; clean no-empty-ID controls in3engines resolved attribution.",
+    "Immediate DOM counts during parent exit are not settled-visibility assertions; explicit exit completion restored no-overlay/focus-opener outcome.",
+    "Default axe scans lack custom-ID boundary coverage; assert actual IDREF targets.",
+    "Transient Vite error overlay intercepted a fresh Firefox optional check; source vanished on discrimination. Built static Storybook control completed affected checks."
+  ],
+  "unverified": [
+    "Actual screen readers and physical touch devices.",
+    "Figma parity, baseline equality/candidates and human signoff; none requested/approved.",
+    "Real WebKit forced-color UA adjustment unsupported in this environment despite media match.",
+    "Parent Dialog motion in Firefox/WebKit; arbitrary sub-frame clipping/motion between rAF samples.",
+    "Forest/all custom themes, OS rotation and browser zoom beyond inherited200% text.",
+    "Root cause of transient shared Vite overlay; earlier complete runs and affected built-Storybook rerun retained.",
+    "No fixes were authorized/performed; fix and independent re-verification remain pending."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/tab-panel/artifacts/chromium-static-focus.png",
+    "test-results/ui-review/2026-11-28/tab-panel/artifacts/chromium-dark-rtl-large.png",
+    "test-results/ui-review/2026-11-28/tab-panel/motion/native-normal-0720.png",
+    "test-results/ui-review/2026-11-28/tab-panel/motion/native-normal-0800.png",
+    "test-results/ui-review/2026-11-28/tab-panel/motion/native-normal-1000.png",
+    "test-results/ui-review/2026-11-28/tab-panel/motion/native-reduced-0800.png",
+    "test-results/ui-review/2026-11-28/tab-panel/artifacts/firefox-dark-rtl-large.png",
+    "test-results/ui-review/2026-11-28/tab-panel/artifacts/webkit-dark-rtl-large.png",
+    "test-results/ui-review/2026-11-28/tab-panel/artifacts/custom-panel-id-dom-evidence.png",
+    "test-results/ui-review/2026-11-28/tab-panel/artifacts/chromium-static-focus-settled.png",
+    "test-results/ui-review/2026-11-28/tab-panel/artifacts/firefox-static-focus-settled.png",
+    "test-results/ui-review/2026-11-28/tab-panel/artifacts/webkit-static-focus-settled.png",
+    "test-results/ui-review/2026-11-28/tab-panel/artifacts/storybook-hotels.png",
+    "test-results/ui-review/2026-11-28/tab-panel/artifacts/next-nojs-streamed.png",
+    "test-results/ui-review/2026-11-28/tab-panel/artifacts/touch-rtl-dark.png",
+    "test-results/ui-review/2026-11-28/tab-panel/artifacts/nested-overlay-return.png",
+    "test-results/ui-review/2026-11-28/tab-panel/artifacts/chromium-forced-colors-story-panel-focus.png",
+    "test-results/ui-review/2026-11-28/tab-panel/artifacts/firefox-forced-colors-story-panel-focus.png",
+    "test-results/ui-review/2026-11-28/tab-panel/artifacts/webkit-forced-colors-story-panel-focus.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/tab-panel/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/tab-panel/source-access-control.json"
+  ],
+  "rawEvidence": [
+    "test-results/ui-review/2026-11-28/tab-panel/audit-v1-results.json",
+    "test-results/ui-review/2026-11-28/tab-panel/controls-v2-results.json",
+    "test-results/ui-review/2026-11-28/tab-panel/motion-touch-next-v1-results.json",
+    "test-results/ui-review/2026-11-28/tab-panel/final-controls-v1-results.json",
+    "test-results/ui-review/2026-11-28/tab-panel/forced-colors-v2-results.json",
+    "test-results/ui-review/2026-11-28/tab-panel/id-finding-observed-dom.json",
+    "test-results/ui-review/2026-11-28/tab-panel/native-frame-index.json",
+    "test-results/ui-review/2026-11-28/tab-panel/build-consumption.json"
+  ],
+  "completedAt": "2026-11-29T21:09:47.941Z",
+  "cleanup": "All owned browsers and finite commands closed; shared services untouched."
+}

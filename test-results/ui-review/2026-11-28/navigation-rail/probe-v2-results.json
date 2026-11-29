@@ -1,0 +1,3202 @@
+{
+  "firstUiCheckAt": "2026-11-29T21:06:45.502Z",
+  "engines": [
+    {
+      "name": "chromium",
+      "checks": [],
+      "console": [],
+      "version": "156.0.8078.4",
+      "storybook": {
+        "navName": "Expandable destinations",
+        "width": 220
+      },
+      "viewport": {
+        "inner": 1024,
+        "client": 1024
+      },
+      "collapsed": {
+        "rail": {
+          "x": 0,
+          "y": 97,
+          "width": 96,
+          "height": 560,
+          "right": 96,
+          "bottom": 657
+        },
+        "styles": {
+          "display": "flex",
+          "padding": "44px 0px 8px",
+          "direction": "ltr"
+        },
+        "scroll": {
+          "top": 0,
+          "height": 560,
+          "client": 560
+        },
+        "items": [
+          {
+            "id": "item-0",
+            "x": 0,
+            "y": 229,
+            "width": 96,
+            "height": 64,
+            "right": 96,
+            "bottom": 293,
+            "name": "HomeHome",
+            "current": "page",
+            "surface": {
+              "x": 20,
+              "y": 235,
+              "width": 56,
+              "height": 32,
+              "right": 76,
+              "bottom": 267
+            },
+            "icon": {
+              "x": 36,
+              "y": 239,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 263
+            },
+            "inlineFont": "12px"
+          },
+          {
+            "id": "item-1",
+            "x": 0,
+            "y": 297,
+            "width": 96,
+            "height": 64,
+            "right": 96,
+            "bottom": 361,
+            "name": "Saved3Saved",
+            "current": null,
+            "surface": {
+              "x": 20,
+              "y": 303,
+              "width": 56,
+              "height": 32,
+              "right": 76,
+              "bottom": 335
+            },
+            "icon": {
+              "x": 36,
+              "y": 307,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 331
+            },
+            "inlineFont": "12px"
+          },
+          {
+            "id": "item-2",
+            "x": 0,
+            "y": 365,
+            "width": 96,
+            "height": 64,
+            "right": 96,
+            "bottom": 429,
+            "name": "DisabledDisabled",
+            "current": null,
+            "surface": {
+              "x": 20,
+              "y": 371,
+              "width": 56,
+              "height": 32,
+              "right": 76,
+              "bottom": 403
+            },
+            "icon": {
+              "x": 36,
+              "y": 375,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 399
+            },
+            "inlineFont": "12px"
+          },
+          {
+            "id": "item-3",
+            "x": 0,
+            "y": 433,
+            "width": 96,
+            "height": 64,
+            "right": 96,
+            "bottom": 497,
+            "name": "AccountAccount",
+            "current": null,
+            "surface": {
+              "x": 20,
+              "y": 439,
+              "width": 56,
+              "height": 32,
+              "right": 76,
+              "bottom": 471
+            },
+            "icon": {
+              "x": 36,
+              "y": 443,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 467
+            },
+            "inlineFont": "12px"
+          }
+        ]
+      },
+      "keyboardFirstTabs": [
+        "before",
+        "external-toggle",
+        "cancel",
+        "cancel-close",
+        "hold",
+        "clear",
+        "ref",
+        "toggle",
+        "item-0",
+        "item-1",
+        "item-3"
+      ],
+      "afterArrow": {
+        "focused": "item-0",
+        "current": "item-0"
+      },
+      "afterEndSpace": {
+        "focused": "item-3",
+        "current": "item-3",
+        "events": [
+          {
+            "time": 117,
+            "type": "change",
+            "next": "Account",
+            "prevented": false
+          }
+        ]
+      },
+      "exitTab": "native",
+      "motion": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "anchor",
+            "samples": 64
+          },
+          {
+            "rule": "body-gap",
+            "samples": 64
+          },
+          {
+            "rule": "icon-width",
+            "samples": 64
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.600000023841858,
+        "truncated": false,
+        "samplingAdequate": true,
+        "widths": [
+          96,
+          96,
+          96,
+          96,
+          101.484375,
+          114.46875,
+          130.765625,
+          147.703125,
+          163.75,
+          177.6875,
+          189.609375,
+          199.015625,
+          206.5,
+          211.890625,
+          215.765625,
+          218.4375,
+          220.140625,
+          221.15625,
+          221.671875,
+          221.859375,
+          221.703125,
+          221.5,
+          221.3125,
+          221.109375,
+          220.90625,
+          220.71875,
+          220.515625,
+          220.34375,
+          220.28125,
+          220.21875,
+          220.15625,
+          220.09375,
+          220.03125,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220
+        ],
+        "iconXs": [
+          36,
+          36,
+          36,
+          36,
+          35.984375,
+          35.984375,
+          35.984375,
+          35.984375,
+          35.984375,
+          35.984375,
+          35.984375,
+          35.984375,
+          35.984375,
+          35.984375,
+          35.984375,
+          35.984375,
+          36.015625,
+          36.171875,
+          36.265625,
+          36.296875,
+          36.265625,
+          36.234375,
+          36.203125,
+          36.171875,
+          36.140625,
+          36.109375,
+          36.078125,
+          36.046875,
+          36.03125,
+          36.03125,
+          36.015625,
+          36.015625,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ]
+      },
+      "expanded": {
+        "rail": {
+          "x": 0,
+          "y": 97,
+          "width": 220,
+          "height": 560,
+          "right": 220,
+          "bottom": 657
+        },
+        "styles": {
+          "display": "flex",
+          "padding": "44px 0px 8px",
+          "direction": "ltr"
+        },
+        "scroll": {
+          "top": 0,
+          "height": 560,
+          "client": 560
+        },
+        "items": [
+          {
+            "id": "item-0",
+            "x": 20,
+            "y": 229,
+            "width": 101.984375,
+            "height": 56,
+            "right": 121.984375,
+            "bottom": 285,
+            "name": "HomeHome",
+            "current": null,
+            "surface": {
+              "x": 20,
+              "y": 229,
+              "width": 101.984375,
+              "height": 56,
+              "right": 121.984375,
+              "bottom": 285
+            },
+            "icon": {
+              "x": 36,
+              "y": 245,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 269
+            },
+            "inlineFont": "14px"
+          },
+          {
+            "id": "item-1",
+            "x": 20,
+            "y": 285,
+            "width": 117.4375,
+            "height": 56,
+            "right": 137.4375,
+            "bottom": 341,
+            "name": "Saved3Saved",
+            "current": null,
+            "surface": {
+              "x": 20,
+              "y": 285,
+              "width": 117.4375,
+              "height": 56,
+              "right": 137.4375,
+              "bottom": 341
+            },
+            "icon": {
+              "x": 36,
+              "y": 301,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 325
+            },
+            "inlineFont": "14px"
+          },
+          {
+            "id": "item-2",
+            "x": 20,
+            "y": 341,
+            "width": 119.09375,
+            "height": 56,
+            "right": 139.09375,
+            "bottom": 397,
+            "name": "DisabledDisabled",
+            "current": null,
+            "surface": {
+              "x": 20,
+              "y": 341,
+              "width": 119.09375,
+              "height": 56,
+              "right": 139.09375,
+              "bottom": 397
+            },
+            "icon": {
+              "x": 36,
+              "y": 357,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 381
+            },
+            "inlineFont": "14px"
+          },
+          {
+            "id": "item-3",
+            "x": 20,
+            "y": 397,
+            "width": 116.796875,
+            "height": 56,
+            "right": 136.796875,
+            "bottom": 453,
+            "name": "AccountAccount",
+            "current": "page",
+            "surface": {
+              "x": 20,
+              "y": 397,
+              "width": 116.796875,
+              "height": 56,
+              "right": 136.796875,
+              "bottom": 453
+            },
+            "icon": {
+              "x": 36,
+              "y": 413,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 437
+            },
+            "inlineFont": "14px"
+          }
+        ]
+      },
+      "trailingHit": {
+        "tag": "DIV",
+        "id": null
+      },
+      "afterTrailingClick": "item-3",
+      "afterActualItemClick": "item-1",
+      "axe": [],
+      "aria": "- navigation \"Audit destinations\":\n  - button \"Toggle rail\" [expanded]\n  - button \"Home\"\n  - button \"Saved 3\"\n  - button \"Disabled\" [disabled]\n  - button \"Account\"",
+      "boundary": {
+        "rail": {
+          "x": 804,
+          "y": 95,
+          "width": 220,
+          "height": 240,
+          "right": 1024,
+          "bottom": 335
+        },
+        "styles": {
+          "display": "flex",
+          "padding": "44px 0px 8px",
+          "direction": "rtl"
+        },
+        "scroll": {
+          "top": 0,
+          "height": 1204,
+          "client": 240
+        },
+        "items": [
+          {
+            "id": "item-0",
+            "x": 864.90625,
+            "y": 227,
+            "width": 139.09375,
+            "height": 56,
+            "right": 1004,
+            "bottom": 283,
+            "name": "HomeHome",
+            "current": "page",
+            "surface": {
+              "x": 864.90625,
+              "y": 227,
+              "width": 139.09375,
+              "height": 56,
+              "right": 1004,
+              "bottom": 283
+            },
+            "icon": {
+              "x": 964,
+              "y": 243,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 267
+            },
+            "inlineFont": "28px"
+          },
+          {
+            "id": "item-1",
+            "x": 824,
+            "y": 283,
+            "width": 180,
+            "height": 200,
+            "right": 1004,
+            "bottom": 483,
+            "name": "Saved journeys and reservations3Saved journeys and reservations",
+            "current": null,
+            "surface": {
+              "x": 824,
+              "y": 283,
+              "width": 180,
+              "height": 200,
+              "right": 1004,
+              "bottom": 483
+            },
+            "icon": {
+              "x": 964,
+              "y": 371,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 395
+            },
+            "inlineFont": "28px"
+          },
+          {
+            "id": "item-2",
+            "x": 830.234375,
+            "y": 483,
+            "width": 173.765625,
+            "height": 56,
+            "right": 1004,
+            "bottom": 539,
+            "name": "DisabledDisabled",
+            "current": null,
+            "surface": {
+              "x": 830.234375,
+              "y": 483,
+              "width": 173.765625,
+              "height": 56,
+              "right": 1004,
+              "bottom": 539
+            },
+            "icon": {
+              "x": 964,
+              "y": 499,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 523
+            },
+            "inlineFont": "28px"
+          },
+          {
+            "id": "item-3",
+            "x": 824,
+            "y": 539,
+            "width": 180,
+            "height": 200,
+            "right": 1004,
+            "bottom": 739,
+            "name": "Account settings and preferencesAccount settings and preferences",
+            "current": null,
+            "surface": {
+              "x": 824,
+              "y": 539,
+              "width": 180,
+              "height": 200,
+              "right": 1004,
+              "bottom": 739
+            },
+            "icon": {
+              "x": 964,
+              "y": 627,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 651
+            },
+            "inlineFont": "28px"
+          },
+          {
+            "id": "item-4",
+            "x": 824,
+            "y": 739,
+            "width": 180,
+            "height": 200,
+            "right": 1004,
+            "bottom": 939,
+            "name": "Upcoming trips to distant destinationsUpcoming trips to distant destinations",
+            "current": null,
+            "surface": {
+              "x": 824,
+              "y": 739,
+              "width": 180,
+              "height": 200,
+              "right": 1004,
+              "bottom": 939
+            },
+            "icon": {
+              "x": 964,
+              "y": 827,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 851
+            },
+            "inlineFont": "28px"
+          },
+          {
+            "id": "item-5",
+            "x": 824,
+            "y": 939,
+            "width": 180,
+            "height": 160,
+            "right": 1004,
+            "bottom": 1099,
+            "name": "Messages and notificationsMessages and notifications",
+            "current": null,
+            "surface": {
+              "x": 824,
+              "y": 939,
+              "width": 180,
+              "height": 160,
+              "right": 1004,
+              "bottom": 1099
+            },
+            "icon": {
+              "x": 964,
+              "y": 1007,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 1031
+            },
+            "inlineFont": "28px"
+          },
+          {
+            "id": "item-6",
+            "x": 824,
+            "y": 1099,
+            "width": 180,
+            "height": 120,
+            "right": 1004,
+            "bottom": 1219,
+            "name": "إعدادات الحساب الشخصيإعدادات الحساب الشخصي",
+            "current": null,
+            "surface": {
+              "x": 824,
+              "y": 1099,
+              "width": 180,
+              "height": 120,
+              "right": 1004,
+              "bottom": 1219
+            },
+            "icon": {
+              "x": 964,
+              "y": 1147,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 1171
+            },
+            "inlineFont": "28px"
+          }
+        ],
+        "labels": [
+          {
+            "text": {
+              "x": 880.90625,
+              "y": 239,
+              "right": 956,
+              "bottom": 270,
+              "width": 75.09375,
+              "height": 31
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 864.90625,
+              "y": 227,
+              "right": 1004,
+              "bottom": 283
+            }
+          },
+          {
+            "text": {
+              "x": 861.921875,
+              "y": 287,
+              "right": 956,
+              "bottom": 478,
+              "width": 94.078125,
+              "height": 191
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 824,
+              "y": 283,
+              "right": 1004,
+              "bottom": 483
+            }
+          },
+          {
+            "text": {
+              "x": 846.234375,
+              "y": 495,
+              "right": 956,
+              "bottom": 526,
+              "width": 109.765625,
+              "height": 31
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 830.234375,
+              "y": 483,
+              "right": 1004,
+              "bottom": 539
+            }
+          },
+          {
+            "text": {
+              "x": 850.90625,
+              "y": 543,
+              "right": 956,
+              "bottom": 734,
+              "width": 105.09375,
+              "height": 191
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 824,
+              "y": 539,
+              "right": 1004,
+              "bottom": 739
+            }
+          },
+          {
+            "text": {
+              "x": 844.8125,
+              "y": 743,
+              "right": 956,
+              "bottom": 934,
+              "width": 111.1875,
+              "height": 191
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 824,
+              "y": 739,
+              "right": 1004,
+              "bottom": 939
+            }
+          },
+          {
+            "text": {
+              "x": 841.671875,
+              "y": 943,
+              "right": 956,
+              "bottom": 1094,
+              "width": 114.328125,
+              "height": 151
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 824,
+              "y": 939,
+              "right": 1004,
+              "bottom": 1099
+            }
+          },
+          {
+            "text": {
+              "x": 874.53125,
+              "y": 1103,
+              "right": 956,
+              "bottom": 1214,
+              "width": 81.46875,
+              "height": 111
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 824,
+              "y": 1099,
+              "right": 1004,
+              "bottom": 1219
+            }
+          }
+        ],
+        "afterEnd": {
+          "focus": "item-6",
+          "outer": 0,
+          "rail": 884
+        }
+      },
+      "baseline": {
+        "rail": {
+          "x": 0,
+          "y": 97,
+          "width": 80,
+          "height": 560,
+          "right": 80,
+          "bottom": 657
+        },
+        "styles": {
+          "display": "flex",
+          "padding": "4px 0px",
+          "direction": "ltr"
+        },
+        "scroll": {
+          "top": 0,
+          "height": 560,
+          "client": 560
+        },
+        "items": [
+          {
+            "id": "item-0",
+            "x": 0,
+            "y": 157,
+            "width": 80,
+            "height": 56,
+            "right": 80,
+            "bottom": 213,
+            "name": "HomeHome",
+            "current": "page",
+            "surface": {
+              "x": 12,
+              "y": 157,
+              "width": 56,
+              "height": 32,
+              "right": 68,
+              "bottom": 189
+            },
+            "icon": {
+              "x": 28,
+              "y": 161,
+              "width": 24,
+              "height": 24,
+              "right": 52,
+              "bottom": 185
+            },
+            "inlineFont": "12px"
+          },
+          {
+            "id": "item-1",
+            "x": 0,
+            "y": 217,
+            "width": 80,
+            "height": 56,
+            "right": 80,
+            "bottom": 273,
+            "name": "Saved3Saved",
+            "current": null,
+            "surface": {
+              "x": 12,
+              "y": 217,
+              "width": 56,
+              "height": 32,
+              "right": 68,
+              "bottom": 249
+            },
+            "icon": {
+              "x": 28,
+              "y": 221,
+              "width": 24,
+              "height": 24,
+              "right": 52,
+              "bottom": 245
+            },
+            "inlineFont": "12px"
+          },
+          {
+            "id": "item-2",
+            "x": 0,
+            "y": 277,
+            "width": 80,
+            "height": 56,
+            "right": 80,
+            "bottom": 333,
+            "name": "DisabledDisabled",
+            "current": null,
+            "surface": {
+              "x": 12,
+              "y": 277,
+              "width": 56,
+              "height": 32,
+              "right": 68,
+              "bottom": 309
+            },
+            "icon": {
+              "x": 28,
+              "y": 281,
+              "width": 24,
+              "height": 24,
+              "right": 52,
+              "bottom": 305
+            },
+            "inlineFont": "12px"
+          },
+          {
+            "id": "item-3",
+            "x": 0,
+            "y": 337,
+            "width": 80,
+            "height": 56,
+            "right": 80,
+            "bottom": 393,
+            "name": "AccountAccount",
+            "current": null,
+            "surface": {
+              "x": 12,
+              "y": 337,
+              "width": 56,
+              "height": 32,
+              "right": 68,
+              "bottom": 369
+            },
+            "icon": {
+              "x": 28,
+              "y": 341,
+              "width": 24,
+              "height": 24,
+              "right": 52,
+              "bottom": 365
+            },
+            "inlineFont": "12px"
+          }
+        ]
+      },
+      "hidden": {
+        "rail": false,
+        "bare": false
+      },
+      "ref": [
+        {
+          "time": 59.10000002384186,
+          "type": "ref",
+          "tag": "NAV"
+        }
+      ],
+      "modal": {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 278.28125,
+          "height": 768
+        },
+        "focus": "modal-close",
+        "aria": "- dialog \"Audit destinations\":\n  - navigation \"Audit destinations\":\n    - button \"Close rail\"\n    - button \"Home\"\n    - button \"Saved 3\"\n    - button \"Disabled\" [disabled]\n    - button \"Account\"\n    - textbox \"Rail footer note\": initial\n    - button \"Help\"",
+        "closed": {
+          "visible": false,
+          "focus": "modal-trigger",
+          "events": [
+            {
+              "time": 66.10000002384186,
+              "type": "open",
+              "next": true,
+              "event": "click"
+            },
+            {
+              "time": 590.5,
+              "type": "complete",
+              "next": true
+            },
+            {
+              "time": 1025.6000000238419,
+              "type": "change",
+              "next": "Saved",
+              "prevented": false
+            },
+            {
+              "time": 1030.7000000476837,
+              "type": "close",
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            {
+              "time": 1030.7000000476837,
+              "type": "open",
+              "next": false,
+              "event": "keydown"
+            },
+            {
+              "time": 1540.2000000476837,
+              "type": "complete",
+              "next": false
+            }
+          ]
+        },
+        "reopenedCurrent": "item-1"
+      },
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-rail/artifacts/v2/videos-chromium/page@6d446f94799a30d1536e6831f41facc7.webm"
+    },
+    {
+      "name": "firefox",
+      "checks": [],
+      "console": [],
+      "version": "157.0",
+      "viewport": {
+        "inner": 1024,
+        "client": 1024
+      },
+      "collapsed": {
+        "rail": {
+          "x": 0,
+          "y": 97,
+          "width": 96,
+          "height": 560,
+          "right": 96,
+          "bottom": 657
+        },
+        "styles": {
+          "display": "flex",
+          "padding": "44px 0px 8px",
+          "direction": "ltr"
+        },
+        "scroll": {
+          "top": 0,
+          "height": 560,
+          "client": 560
+        },
+        "items": [
+          {
+            "id": "item-0",
+            "x": 0,
+            "y": 229,
+            "width": 96,
+            "height": 64,
+            "right": 96,
+            "bottom": 293,
+            "name": "HomeHome",
+            "current": "page",
+            "surface": {
+              "x": 20,
+              "y": 235,
+              "width": 56,
+              "height": 32,
+              "right": 76,
+              "bottom": 267
+            },
+            "icon": {
+              "x": 36,
+              "y": 239,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 263
+            },
+            "inlineFont": "12px"
+          },
+          {
+            "id": "item-1",
+            "x": 0,
+            "y": 297,
+            "width": 96,
+            "height": 64,
+            "right": 96,
+            "bottom": 361,
+            "name": "Saved3Saved",
+            "current": null,
+            "surface": {
+              "x": 20,
+              "y": 303,
+              "width": 56,
+              "height": 32,
+              "right": 76,
+              "bottom": 335
+            },
+            "icon": {
+              "x": 36,
+              "y": 307,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 331
+            },
+            "inlineFont": "12px"
+          },
+          {
+            "id": "item-2",
+            "x": 0,
+            "y": 365,
+            "width": 96,
+            "height": 64,
+            "right": 96,
+            "bottom": 429,
+            "name": "DisabledDisabled",
+            "current": null,
+            "surface": {
+              "x": 20,
+              "y": 371,
+              "width": 56,
+              "height": 32,
+              "right": 76,
+              "bottom": 403
+            },
+            "icon": {
+              "x": 36,
+              "y": 375,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 399
+            },
+            "inlineFont": "12px"
+          },
+          {
+            "id": "item-3",
+            "x": 0,
+            "y": 433,
+            "width": 96,
+            "height": 64,
+            "right": 96,
+            "bottom": 497,
+            "name": "AccountAccount",
+            "current": null,
+            "surface": {
+              "x": 20,
+              "y": 439,
+              "width": 56,
+              "height": 32,
+              "right": 76,
+              "bottom": 471
+            },
+            "icon": {
+              "x": 36,
+              "y": 443,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 467
+            },
+            "inlineFont": "12px"
+          }
+        ]
+      },
+      "keyboardFirstTabs": [
+        "before",
+        "external-toggle",
+        "cancel",
+        "cancel-close",
+        "hold",
+        "clear",
+        "ref",
+        "toggle",
+        "item-0",
+        "item-1",
+        "item-3"
+      ],
+      "afterArrow": {
+        "focused": "item-0",
+        "current": "item-0"
+      },
+      "afterEndSpace": {
+        "focused": "item-3",
+        "current": "item-3",
+        "events": [
+          {
+            "time": 302,
+            "type": "change",
+            "next": "Account",
+            "prevented": false
+          }
+        ]
+      },
+      "exitTab": "native",
+      "motion": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "anchor",
+            "samples": 125
+          },
+          {
+            "rule": "body-gap",
+            "samples": 125
+          },
+          {
+            "rule": "icon-width",
+            "samples": 125
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true,
+        "widths": [
+          96,
+          96,
+          96,
+          96,
+          110.75,
+          111.31666564941406,
+          112.66667175292969,
+          115.03334045410156,
+          117.66667175292969,
+          122.41667175292969,
+          130.76666259765625,
+          139.25,
+          147.6666717529297,
+          155.88333129882812,
+          163.68333435058594,
+          170.98333740234375,
+          177.68333435058594,
+          183.88333129882812,
+          189.60000610351562,
+          194.63333129882812,
+          199.01666259765625,
+          203.0500030517578,
+          206.5,
+          209.43333435058594,
+          211.88333129882812,
+          214.03334045410156,
+          215.76666259765625,
+          217.35000610351562,
+          218.4499969482422,
+          219.48333740234375,
+          220.14999389648438,
+          220.81666564941406,
+          221.14999389648438,
+          221.48333740234375,
+          221.6666717529297,
+          221.76666259765625,
+          221.85000610351562,
+          221.8000030517578,
+          221.6999969482422,
+          221.60000610351562,
+          221.5,
+          221.39999389648438,
+          221.31666564941406,
+          221.1999969482422,
+          221.10000610351562,
+          221,
+          220.9166717529297,
+          220.81666564941406,
+          220.71665954589844,
+          220.61666870117188,
+          220.51666259765625,
+          220.4166717529297,
+          220.3333282470703,
+          220.31666564941406,
+          220.28334045410156,
+          220.25,
+          220.21665954589844,
+          220.18333435058594,
+          220.1666717529297,
+          220.13333129882812,
+          220.10000610351562,
+          220.06666564941406,
+          220.03334045410156,
+          220,
+          219.98333740234375,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220
+        ],
+        "iconXs": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36.01666259765625,
+          36.133331298828125,
+          36.18333435058594,
+          36.23333740234375,
+          36.26666259765625,
+          36.28334045410156,
+          36.30000305175781,
+          36.28334045410156,
+          36.28334045410156,
+          36.26666259765625,
+          36.25,
+          36.23333740234375,
+          36.21665954589844,
+          36.19999694824219,
+          36.18333435058594,
+          36.16667175292969,
+          36.149993896484375,
+          36.133331298828125,
+          36.116668701171875,
+          36.100006103515625,
+          36.08332824707031,
+          36.06666564941406,
+          36.05000305175781,
+          36.05000305175781,
+          36.05000305175781,
+          36.03334045410156,
+          36.03334045410156,
+          36.03334045410156,
+          36.03334045410156,
+          36.01666259765625,
+          36.01666259765625,
+          36.01666259765625,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ]
+      },
+      "expanded": {
+        "rail": {
+          "x": 0,
+          "y": 97,
+          "width": 220,
+          "height": 560,
+          "right": 220,
+          "bottom": 657
+        },
+        "styles": {
+          "display": "flex",
+          "padding": "44px 0px 8px",
+          "direction": "ltr"
+        },
+        "scroll": {
+          "top": 0,
+          "height": 560,
+          "client": 560
+        },
+        "items": [
+          {
+            "id": "item-0",
+            "x": 20,
+            "y": 229,
+            "width": 101.98333740234375,
+            "height": 56,
+            "right": 121.98333740234375,
+            "bottom": 285,
+            "name": "HomeHome",
+            "current": null,
+            "surface": {
+              "x": 20,
+              "y": 229,
+              "width": 101.98333740234375,
+              "height": 56,
+              "right": 121.98333740234375,
+              "bottom": 285
+            },
+            "icon": {
+              "x": 36,
+              "y": 245,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 269
+            },
+            "inlineFont": "14px"
+          },
+          {
+            "id": "item-1",
+            "x": 20,
+            "y": 285,
+            "width": 117.41667175292969,
+            "height": 56,
+            "right": 137.4166717529297,
+            "bottom": 341,
+            "name": "Saved3Saved",
+            "current": null,
+            "surface": {
+              "x": 20,
+              "y": 285,
+              "width": 117.41667175292969,
+              "height": 56,
+              "right": 137.4166717529297,
+              "bottom": 341
+            },
+            "icon": {
+              "x": 36,
+              "y": 301,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 325
+            },
+            "inlineFont": "14px"
+          },
+          {
+            "id": "item-2",
+            "x": 20,
+            "y": 341,
+            "width": 119.06666564941406,
+            "height": 56,
+            "right": 139.06666564941406,
+            "bottom": 397,
+            "name": "DisabledDisabled",
+            "current": null,
+            "surface": {
+              "x": 20,
+              "y": 341,
+              "width": 119.06666564941406,
+              "height": 56,
+              "right": 139.06666564941406,
+              "bottom": 397
+            },
+            "icon": {
+              "x": 36,
+              "y": 357,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 381
+            },
+            "inlineFont": "14px"
+          },
+          {
+            "id": "item-3",
+            "x": 20,
+            "y": 397,
+            "width": 116.78334045410156,
+            "height": 56,
+            "right": 136.78334045410156,
+            "bottom": 453,
+            "name": "AccountAccount",
+            "current": "page",
+            "surface": {
+              "x": 20,
+              "y": 397,
+              "width": 116.78334045410156,
+              "height": 56,
+              "right": 136.78334045410156,
+              "bottom": 453
+            },
+            "icon": {
+              "x": 36,
+              "y": 413,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 437
+            },
+            "inlineFont": "14px"
+          }
+        ]
+      },
+      "trailingHit": {
+        "tag": "DIV",
+        "id": null
+      },
+      "afterTrailingClick": "item-3",
+      "afterActualItemClick": "item-1",
+      "axe": [],
+      "aria": "- navigation \"Audit destinations\":\n  - button \"Toggle rail\" [expanded]\n  - button \"Home\"\n  - button \"Saved 3\"\n  - button \"Disabled\" [disabled]\n  - button \"Account\"",
+      "boundary": {
+        "rail": {
+          "x": 804,
+          "y": 98.16667175292969,
+          "width": 220,
+          "height": 240,
+          "right": 1024,
+          "bottom": 338.1666717529297
+        },
+        "styles": {
+          "display": "flex",
+          "padding": "44px 0px 8px",
+          "direction": "rtl"
+        },
+        "scroll": {
+          "top": 0,
+          "height": 1206,
+          "client": 240
+        },
+        "items": [
+          {
+            "id": "item-0",
+            "x": 864.933349609375,
+            "y": 230.1666717529297,
+            "width": 139.06666564941406,
+            "height": 56,
+            "right": 1004.0000152587891,
+            "bottom": 286.1666717529297,
+            "name": "HomeHome",
+            "current": "page",
+            "surface": {
+              "x": 864.933349609375,
+              "y": 230.1666717529297,
+              "width": 139.06666564941406,
+              "height": 56,
+              "right": 1004.0000152587891,
+              "bottom": 286.1666717529297
+            },
+            "icon": {
+              "x": 964,
+              "y": 246.1666717529297,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 270.1666717529297
+            },
+            "inlineFont": "28px"
+          },
+          {
+            "id": "item-1",
+            "x": 824,
+            "y": 286.16668701171875,
+            "width": 180,
+            "height": 200,
+            "right": 1004,
+            "bottom": 486.16668701171875,
+            "name": "Saved journeys and reservations3Saved journeys and reservations",
+            "current": null,
+            "surface": {
+              "x": 824,
+              "y": 286.16668701171875,
+              "width": 180,
+              "height": 200,
+              "right": 1004,
+              "bottom": 486.16668701171875
+            },
+            "icon": {
+              "x": 964,
+              "y": 374.16668701171875,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 398.16668701171875
+            },
+            "inlineFont": "28px"
+          },
+          {
+            "id": "item-2",
+            "x": 830.2833251953125,
+            "y": 486.16668701171875,
+            "width": 173.71665954589844,
+            "height": 56,
+            "right": 1003.9999847412109,
+            "bottom": 542.1666870117188,
+            "name": "DisabledDisabled",
+            "current": null,
+            "surface": {
+              "x": 830.2833251953125,
+              "y": 486.16668701171875,
+              "width": 173.71665954589844,
+              "height": 56,
+              "right": 1003.9999847412109,
+              "bottom": 542.1666870117188
+            },
+            "icon": {
+              "x": 964,
+              "y": 502.16668701171875,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 526.1666870117188
+            },
+            "inlineFont": "28px"
+          },
+          {
+            "id": "item-3",
+            "x": 824,
+            "y": 542.1666870117188,
+            "width": 180,
+            "height": 200,
+            "right": 1004,
+            "bottom": 742.1666870117188,
+            "name": "Account settings and preferencesAccount settings and preferences",
+            "current": null,
+            "surface": {
+              "x": 824,
+              "y": 542.1666870117188,
+              "width": 180,
+              "height": 200,
+              "right": 1004,
+              "bottom": 742.1666870117188
+            },
+            "icon": {
+              "x": 964,
+              "y": 630.1666870117188,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 654.1666870117188
+            },
+            "inlineFont": "28px"
+          },
+          {
+            "id": "item-4",
+            "x": 824,
+            "y": 742.1666870117188,
+            "width": 180,
+            "height": 200,
+            "right": 1004,
+            "bottom": 942.1666870117188,
+            "name": "Upcoming trips to distant destinationsUpcoming trips to distant destinations",
+            "current": null,
+            "surface": {
+              "x": 824,
+              "y": 742.1666870117188,
+              "width": 180,
+              "height": 200,
+              "right": 1004,
+              "bottom": 942.1666870117188
+            },
+            "icon": {
+              "x": 964,
+              "y": 830.1666870117188,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 854.1666870117188
+            },
+            "inlineFont": "28px"
+          },
+          {
+            "id": "item-5",
+            "x": 824,
+            "y": 942.1666870117188,
+            "width": 180,
+            "height": 160,
+            "right": 1004,
+            "bottom": 1102.1666870117188,
+            "name": "Messages and notificationsMessages and notifications",
+            "current": null,
+            "surface": {
+              "x": 824,
+              "y": 942.1666870117188,
+              "width": 180,
+              "height": 160,
+              "right": 1004,
+              "bottom": 1102.1666870117188
+            },
+            "icon": {
+              "x": 964,
+              "y": 1010.1666870117188,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 1034.1666870117188
+            },
+            "inlineFont": "28px"
+          },
+          {
+            "id": "item-6",
+            "x": 824,
+            "y": 1102.1666259765625,
+            "width": 180,
+            "height": 120,
+            "right": 1004,
+            "bottom": 1222.1666259765625,
+            "name": "إعدادات الحساب الشخصيإعدادات الحساب الشخصي",
+            "current": null,
+            "surface": {
+              "x": 824,
+              "y": 1102.1666259765625,
+              "width": 180,
+              "height": 120,
+              "right": 1004,
+              "bottom": 1222.1666259765625
+            },
+            "icon": {
+              "x": 964,
+              "y": 1150.1666259765625,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 1174.1666259765625
+            },
+            "inlineFont": "28px"
+          }
+        ],
+        "labels": [
+          {
+            "text": {
+              "x": 880.933349609375,
+              "y": 242.1666717529297,
+              "right": 956.0000152587891,
+              "bottom": 274.1666717529297,
+              "width": 75.06666564941406,
+              "height": 32
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 864.933349609375,
+              "y": 230.1666717529297,
+              "right": 1004.0000152587891,
+              "bottom": 286.1666717529297
+            }
+          },
+          {
+            "text": {
+              "x": 861.9666748046875,
+              "y": 290.16668701171875,
+              "right": 956.0000152587891,
+              "bottom": 482.16668701171875,
+              "width": 94.03334045410156,
+              "height": 192
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 824,
+              "y": 286.16668701171875,
+              "right": 1004,
+              "bottom": 486.16668701171875
+            }
+          },
+          {
+            "text": {
+              "x": 846.2833251953125,
+              "y": 498.16668701171875,
+              "right": 955.9999847412109,
+              "bottom": 530.1666870117188,
+              "width": 109.71665954589844,
+              "height": 32
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 830.2833251953125,
+              "y": 486.16668701171875,
+              "right": 1003.9999847412109,
+              "bottom": 542.1666870117188
+            }
+          },
+          {
+            "text": {
+              "x": 850.9500122070312,
+              "y": 546.1666870117188,
+              "right": 956.0000152587891,
+              "bottom": 738.1666870117188,
+              "width": 105.05000305175781,
+              "height": 192
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 824,
+              "y": 542.1666870117188,
+              "right": 1004,
+              "bottom": 742.1666870117188
+            }
+          },
+          {
+            "text": {
+              "x": 844.8499755859375,
+              "y": 746.1666870117188,
+              "right": 955.9999694824219,
+              "bottom": 938.1666870117188,
+              "width": 111.14999389648438,
+              "height": 192
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 824,
+              "y": 742.1666870117188,
+              "right": 1004,
+              "bottom": 942.1666870117188
+            }
+          },
+          {
+            "text": {
+              "x": 841.7166748046875,
+              "y": 946.1666870117188,
+              "right": 956.0000152587891,
+              "bottom": 1098.1666870117188,
+              "width": 114.28334045410156,
+              "height": 152
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 824,
+              "y": 942.1666870117188,
+              "right": 1004,
+              "bottom": 1102.1666870117188
+            }
+          },
+          {
+            "text": {
+              "x": 874.5333251953125,
+              "y": 1106.1666259765625,
+              "right": 955.9999847412109,
+              "bottom": 1218.1666259765625,
+              "width": 81.46665954589844,
+              "height": 112
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 824,
+              "y": 1102.1666259765625,
+              "right": 1004,
+              "bottom": 1222.1666259765625
+            }
+          }
+        ],
+        "afterEnd": {
+          "focus": "item-6",
+          "outer": 0,
+          "rail": 884
+        }
+      },
+      "baseline": {
+        "rail": {
+          "x": 0,
+          "y": 97,
+          "width": 80,
+          "height": 560,
+          "right": 80,
+          "bottom": 657
+        },
+        "styles": {
+          "display": "flex",
+          "padding": "4px 0px",
+          "direction": "ltr"
+        },
+        "scroll": {
+          "top": 0,
+          "height": 560,
+          "client": 560
+        },
+        "items": [
+          {
+            "id": "item-0",
+            "x": 0,
+            "y": 157,
+            "width": 80,
+            "height": 56,
+            "right": 80,
+            "bottom": 213,
+            "name": "HomeHome",
+            "current": "page",
+            "surface": {
+              "x": 12,
+              "y": 157,
+              "width": 56,
+              "height": 32,
+              "right": 68,
+              "bottom": 189
+            },
+            "icon": {
+              "x": 28,
+              "y": 161,
+              "width": 24,
+              "height": 24,
+              "right": 52,
+              "bottom": 185
+            },
+            "inlineFont": "12px"
+          },
+          {
+            "id": "item-1",
+            "x": 0,
+            "y": 217,
+            "width": 80,
+            "height": 56,
+            "right": 80,
+            "bottom": 273,
+            "name": "Saved3Saved",
+            "current": null,
+            "surface": {
+              "x": 12,
+              "y": 217,
+              "width": 56,
+              "height": 32,
+              "right": 68,
+              "bottom": 249
+            },
+            "icon": {
+              "x": 28,
+              "y": 221,
+              "width": 24,
+              "height": 24,
+              "right": 52,
+              "bottom": 245
+            },
+            "inlineFont": "12px"
+          },
+          {
+            "id": "item-2",
+            "x": 0,
+            "y": 277,
+            "width": 80,
+            "height": 56,
+            "right": 80,
+            "bottom": 333,
+            "name": "DisabledDisabled",
+            "current": null,
+            "surface": {
+              "x": 12,
+              "y": 277,
+              "width": 56,
+              "height": 32,
+              "right": 68,
+              "bottom": 309
+            },
+            "icon": {
+              "x": 28,
+              "y": 281,
+              "width": 24,
+              "height": 24,
+              "right": 52,
+              "bottom": 305
+            },
+            "inlineFont": "12px"
+          },
+          {
+            "id": "item-3",
+            "x": 0,
+            "y": 337,
+            "width": 80,
+            "height": 56,
+            "right": 80,
+            "bottom": 393,
+            "name": "AccountAccount",
+            "current": null,
+            "surface": {
+              "x": 12,
+              "y": 337,
+              "width": 56,
+              "height": 32,
+              "right": 68,
+              "bottom": 369
+            },
+            "icon": {
+              "x": 28,
+              "y": 341,
+              "width": 24,
+              "height": 24,
+              "right": 52,
+              "bottom": 365
+            },
+            "inlineFont": "12px"
+          }
+        ]
+      },
+      "hidden": {
+        "rail": false,
+        "bare": false
+      },
+      "ref": [
+        {
+          "time": 104,
+          "type": "ref",
+          "tag": "NAV"
+        }
+      ],
+      "modal": {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 303.26666259765625,
+          "height": 768
+        },
+        "focus": "modal-close",
+        "aria": "- dialog \"Audit destinations\":\n  - navigation \"Audit destinations\":\n    - button \"Close rail\"\n    - button \"Home\"\n    - button \"Saved 3\"\n    - button \"Disabled\" [disabled]\n    - button \"Account\"\n    - textbox \"Rail footer note\": initial\n    - button \"Help\"",
+        "closed": {
+          "visible": false,
+          "focus": "modal-trigger",
+          "events": [
+            {
+              "time": 127,
+              "type": "open",
+              "next": true,
+              "event": "click"
+            },
+            {
+              "time": 649,
+              "type": "complete",
+              "next": true
+            },
+            {
+              "time": 1020,
+              "type": "change",
+              "next": "Saved",
+              "prevented": false
+            },
+            {
+              "time": 1024,
+              "type": "close",
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            {
+              "time": 1024,
+              "type": "open",
+              "next": false,
+              "event": "keydown"
+            },
+            {
+              "time": 1530,
+              "type": "complete",
+              "next": false
+            }
+          ]
+        },
+        "reopenedCurrent": "item-1"
+      },
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-rail/artifacts/v2/videos-firefox/page@a1825ba04cb0a9187c93eac9932c05c0.webm"
+    },
+    {
+      "name": "webkit",
+      "checks": [],
+      "console": [],
+      "version": "27.2",
+      "viewport": {
+        "inner": 1024,
+        "client": 1024
+      },
+      "collapsed": {
+        "rail": {
+          "x": 0,
+          "y": 103,
+          "width": 96,
+          "height": 560,
+          "right": 96,
+          "bottom": 663
+        },
+        "styles": {
+          "display": "flex",
+          "padding": "44px 0px 8px",
+          "direction": "ltr"
+        },
+        "scroll": {
+          "top": 0,
+          "height": 560,
+          "client": 560
+        },
+        "items": [
+          {
+            "id": "item-0",
+            "x": 0,
+            "y": 235,
+            "width": 96,
+            "height": 64,
+            "right": 96,
+            "bottom": 299,
+            "name": "HomeHome",
+            "current": "page",
+            "surface": {
+              "x": 20,
+              "y": 241,
+              "width": 56,
+              "height": 32,
+              "right": 76,
+              "bottom": 273
+            },
+            "icon": {
+              "x": 36,
+              "y": 245,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 269
+            },
+            "inlineFont": "12px"
+          },
+          {
+            "id": "item-1",
+            "x": 0,
+            "y": 303,
+            "width": 96,
+            "height": 64,
+            "right": 96,
+            "bottom": 367,
+            "name": "Saved3Saved",
+            "current": null,
+            "surface": {
+              "x": 20,
+              "y": 309,
+              "width": 56,
+              "height": 32,
+              "right": 76,
+              "bottom": 341
+            },
+            "icon": {
+              "x": 36,
+              "y": 313,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 337
+            },
+            "inlineFont": "12px"
+          },
+          {
+            "id": "item-2",
+            "x": 0,
+            "y": 371,
+            "width": 96,
+            "height": 64,
+            "right": 96,
+            "bottom": 435,
+            "name": "DisabledDisabled",
+            "current": null,
+            "surface": {
+              "x": 20,
+              "y": 377,
+              "width": 56,
+              "height": 32,
+              "right": 76,
+              "bottom": 409
+            },
+            "icon": {
+              "x": 36,
+              "y": 381,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 405
+            },
+            "inlineFont": "12px"
+          },
+          {
+            "id": "item-3",
+            "x": 0,
+            "y": 439,
+            "width": 96,
+            "height": 64,
+            "right": 96,
+            "bottom": 503,
+            "name": "AccountAccount",
+            "current": null,
+            "surface": {
+              "x": 20,
+              "y": 445,
+              "width": 56,
+              "height": 32,
+              "right": 76,
+              "bottom": 477
+            },
+            "icon": {
+              "x": 36,
+              "y": 449,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 473
+            },
+            "inlineFont": "12px"
+          }
+        ]
+      },
+      "keyboardFirstTabs": [
+        "before",
+        "toggle",
+        "item-0",
+        "item-1",
+        "item-3"
+      ],
+      "afterArrow": {
+        "focused": "item-0",
+        "current": "item-0"
+      },
+      "afterEndSpace": {
+        "focused": "item-3",
+        "current": "item-3",
+        "events": [
+          {
+            "time": 219,
+            "type": "change",
+            "next": "Account",
+            "prevented": false
+          }
+        ]
+      },
+      "exitTab": "after",
+      "motion": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "anchor",
+            "samples": 66
+          },
+          {
+            "rule": "body-gap",
+            "samples": 66
+          },
+          {
+            "rule": "icon-width",
+            "samples": 66
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 23,
+        "truncated": false,
+        "samplingAdequate": true,
+        "widths": [
+          96,
+          96,
+          96,
+          96,
+          96,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220,
+          220
+        ],
+        "iconXs": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          35.984375,
+          35.984375,
+          35.984375,
+          35.984375,
+          35.984375,
+          35.984375,
+          35.984375,
+          35.984375,
+          35.984375,
+          35.984375,
+          35.984375,
+          35.984375,
+          36.078125,
+          36.171875,
+          36.265625,
+          36.296875,
+          36.265625,
+          36.234375,
+          36.203125,
+          36.171875,
+          36.140625,
+          36.109375,
+          36.078125,
+          36.046875,
+          36.03125,
+          36.03125,
+          36.015625,
+          36.015625,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ]
+      },
+      "expanded": {
+        "rail": {
+          "x": 0,
+          "y": 103,
+          "width": 220,
+          "height": 560,
+          "right": 220,
+          "bottom": 663
+        },
+        "styles": {
+          "display": "flex",
+          "padding": "44px 0px 8px",
+          "direction": "ltr"
+        },
+        "scroll": {
+          "top": 0,
+          "height": 560,
+          "client": 560
+        },
+        "items": [
+          {
+            "id": "item-0",
+            "x": 20,
+            "y": 235,
+            "width": 101.984375,
+            "height": 56,
+            "right": 121.984375,
+            "bottom": 291,
+            "name": "HomeHome",
+            "current": null,
+            "surface": {
+              "x": 20,
+              "y": 235,
+              "width": 101.984375,
+              "height": 56,
+              "right": 121.984375,
+              "bottom": 291
+            },
+            "icon": {
+              "x": 36,
+              "y": 251,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 275
+            },
+            "inlineFont": "14px"
+          },
+          {
+            "id": "item-1",
+            "x": 20,
+            "y": 291,
+            "width": 117.4375,
+            "height": 56,
+            "right": 137.4375,
+            "bottom": 347,
+            "name": "Saved3Saved",
+            "current": null,
+            "surface": {
+              "x": 20,
+              "y": 291,
+              "width": 117.4375,
+              "height": 56,
+              "right": 137.4375,
+              "bottom": 347
+            },
+            "icon": {
+              "x": 36,
+              "y": 307,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 331
+            },
+            "inlineFont": "14px"
+          },
+          {
+            "id": "item-2",
+            "x": 20,
+            "y": 347,
+            "width": 119.09375,
+            "height": 56,
+            "right": 139.09375,
+            "bottom": 403,
+            "name": "DisabledDisabled",
+            "current": null,
+            "surface": {
+              "x": 20,
+              "y": 347,
+              "width": 119.09375,
+              "height": 56,
+              "right": 139.09375,
+              "bottom": 403
+            },
+            "icon": {
+              "x": 36,
+              "y": 363,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 387
+            },
+            "inlineFont": "14px"
+          },
+          {
+            "id": "item-3",
+            "x": 20,
+            "y": 403,
+            "width": 116.796875,
+            "height": 56,
+            "right": 136.796875,
+            "bottom": 459,
+            "name": "AccountAccount",
+            "current": "page",
+            "surface": {
+              "x": 20,
+              "y": 403,
+              "width": 116.796875,
+              "height": 56,
+              "right": 136.796875,
+              "bottom": 459
+            },
+            "icon": {
+              "x": 36,
+              "y": 419,
+              "width": 24,
+              "height": 24,
+              "right": 60,
+              "bottom": 443
+            },
+            "inlineFont": "14px"
+          }
+        ]
+      },
+      "trailingHit": {
+        "tag": "DIV",
+        "id": null
+      },
+      "afterTrailingClick": "item-3",
+      "afterActualItemClick": "item-1",
+      "axe": [],
+      "aria": "- navigation \"Audit destinations\":\n  - button \"Toggle rail\" [expanded]\n  - button \"Home\"\n  - button \"Saved 3\"\n  - button \"Disabled\" [disabled]\n  - button \"Account\"",
+      "boundary": {
+        "rail": {
+          "x": 804,
+          "y": 101,
+          "width": 220,
+          "height": 240,
+          "right": 1024,
+          "bottom": 341
+        },
+        "styles": {
+          "display": "flex",
+          "padding": "44px 0px 8px",
+          "direction": "rtl"
+        },
+        "scroll": {
+          "top": 0,
+          "height": 1210,
+          "client": 240
+        },
+        "items": [
+          {
+            "id": "item-0",
+            "x": 864.90625,
+            "y": 233,
+            "width": 139.09375,
+            "height": 56,
+            "right": 1004,
+            "bottom": 289,
+            "name": "HomeHome",
+            "current": "page",
+            "surface": {
+              "x": 864.90625,
+              "y": 233,
+              "width": 139.09375,
+              "height": 56,
+              "right": 1004,
+              "bottom": 289
+            },
+            "icon": {
+              "x": 964,
+              "y": 249,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 273
+            },
+            "inlineFont": "28px"
+          },
+          {
+            "id": "item-1",
+            "x": 824,
+            "y": 289,
+            "width": 180,
+            "height": 200,
+            "right": 1004,
+            "bottom": 489,
+            "name": "Saved journeys and reservations3Saved journeys and reservations",
+            "current": null,
+            "surface": {
+              "x": 824,
+              "y": 289,
+              "width": 180,
+              "height": 200,
+              "right": 1004,
+              "bottom": 489
+            },
+            "icon": {
+              "x": 964,
+              "y": 377,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 401
+            },
+            "inlineFont": "28px"
+          },
+          {
+            "id": "item-2",
+            "x": 830.234375,
+            "y": 489,
+            "width": 173.765625,
+            "height": 56,
+            "right": 1004,
+            "bottom": 545,
+            "name": "DisabledDisabled",
+            "current": null,
+            "surface": {
+              "x": 830.234375,
+              "y": 489,
+              "width": 173.765625,
+              "height": 56,
+              "right": 1004,
+              "bottom": 545
+            },
+            "icon": {
+              "x": 964,
+              "y": 505,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 529
+            },
+            "inlineFont": "28px"
+          },
+          {
+            "id": "item-3",
+            "x": 824,
+            "y": 545,
+            "width": 180,
+            "height": 200,
+            "right": 1004,
+            "bottom": 745,
+            "name": "Account settings and preferencesAccount settings and preferences",
+            "current": null,
+            "surface": {
+              "x": 824,
+              "y": 545,
+              "width": 180,
+              "height": 200,
+              "right": 1004,
+              "bottom": 745
+            },
+            "icon": {
+              "x": 964,
+              "y": 633,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 657
+            },
+            "inlineFont": "28px"
+          },
+          {
+            "id": "item-4",
+            "x": 824,
+            "y": 745,
+            "width": 180,
+            "height": 200,
+            "right": 1004,
+            "bottom": 945,
+            "name": "Upcoming trips to distant destinationsUpcoming trips to distant destinations",
+            "current": null,
+            "surface": {
+              "x": 824,
+              "y": 745,
+              "width": 180,
+              "height": 200,
+              "right": 1004,
+              "bottom": 945
+            },
+            "icon": {
+              "x": 964,
+              "y": 833,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 857
+            },
+            "inlineFont": "28px"
+          },
+          {
+            "id": "item-5",
+            "x": 824,
+            "y": 945,
+            "width": 180,
+            "height": 160,
+            "right": 1004,
+            "bottom": 1105,
+            "name": "Messages and notificationsMessages and notifications",
+            "current": null,
+            "surface": {
+              "x": 824,
+              "y": 945,
+              "width": 180,
+              "height": 160,
+              "right": 1004,
+              "bottom": 1105
+            },
+            "icon": {
+              "x": 964,
+              "y": 1013,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 1037
+            },
+            "inlineFont": "28px"
+          },
+          {
+            "id": "item-6",
+            "x": 824,
+            "y": 1105,
+            "width": 180,
+            "height": 120,
+            "right": 1004,
+            "bottom": 1225,
+            "name": "إعدادات الحساب الشخصيإعدادات الحساب الشخصي",
+            "current": null,
+            "surface": {
+              "x": 824,
+              "y": 1105,
+              "width": 180,
+              "height": 120,
+              "right": 1004,
+              "bottom": 1225
+            },
+            "icon": {
+              "x": 964,
+              "y": 1153,
+              "width": 24,
+              "height": 24,
+              "right": 988,
+              "bottom": 1177
+            },
+            "inlineFont": "28px"
+          }
+        ],
+        "labels": [
+          {
+            "text": {
+              "x": 880.9105224609375,
+              "y": 245.359375,
+              "right": 956,
+              "bottom": 276.640625,
+              "width": 75.0894775390625,
+              "height": 31.28125
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 864.90625,
+              "y": 233,
+              "right": 1004,
+              "bottom": 289
+            }
+          },
+          {
+            "text": {
+              "x": 861.9347534179688,
+              "y": 293.359375,
+              "right": 956,
+              "bottom": 484.640625,
+              "width": 94.06524658203125,
+              "height": 191.28125
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 824,
+              "y": 289,
+              "right": 1004,
+              "bottom": 489
+            }
+          },
+          {
+            "text": {
+              "x": 846.2488403320312,
+              "y": 501.359375,
+              "right": 956,
+              "bottom": 532.640625,
+              "width": 109.75115966796875,
+              "height": 31.28125
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 830.234375,
+              "y": 489,
+              "right": 1004,
+              "bottom": 545
+            }
+          },
+          {
+            "text": {
+              "x": 850.9109497070312,
+              "y": 549.359375,
+              "right": 956,
+              "bottom": 740.640625,
+              "width": 105.08905029296875,
+              "height": 191.28125
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 824,
+              "y": 545,
+              "right": 1004,
+              "bottom": 745
+            }
+          },
+          {
+            "text": {
+              "x": 844.8175659179688,
+              "y": 749.359375,
+              "right": 956,
+              "bottom": 940.640625,
+              "width": 111.18243408203125,
+              "height": 191.28125
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 824,
+              "y": 745,
+              "right": 1004,
+              "bottom": 945
+            }
+          },
+          {
+            "text": {
+              "x": 841.6867065429688,
+              "y": 949.359375,
+              "right": 956,
+              "bottom": 1100.640625,
+              "width": 114.31329345703125,
+              "height": 151.28125
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 824,
+              "y": 945,
+              "right": 1004,
+              "bottom": 1105
+            }
+          },
+          {
+            "text": {
+              "x": 873.9429931640625,
+              "y": 1109.359375,
+              "right": 956,
+              "bottom": 1220.640625,
+              "width": 82.0570068359375,
+              "height": 111.28125
+            },
+            "whiteSpace": "normal",
+            "overflowWrap": "anywhere",
+            "font": "28px",
+            "surface": {
+              "x": 824,
+              "y": 1105,
+              "right": 1004,
+              "bottom": 1225
+            }
+          }
+        ],
+        "afterEnd": {
+          "focus": "item-6",
+          "outer": 0,
+          "rail": 884
+        }
+      },
+      "baseline": {
+        "rail": {
+          "x": 0,
+          "y": 103,
+          "width": 80,
+          "height": 560,
+          "right": 80,
+          "bottom": 663
+        },
+        "styles": {
+          "display": "flex",
+          "padding": "4px 0px",
+          "direction": "ltr"
+        },
+        "scroll": {
+          "top": 0,
+          "height": 560,
+          "client": 560
+        },
+        "items": [
+          {
+            "id": "item-0",
+            "x": 0,
+            "y": 163,
+            "width": 80,
+            "height": 56,
+            "right": 80,
+            "bottom": 219,
+            "name": "HomeHome",
+            "current": "page",
+            "surface": {
+              "x": 12,
+              "y": 163,
+              "width": 56,
+              "height": 32,
+              "right": 68,
+              "bottom": 195
+            },
+            "icon": {
+              "x": 28,
+              "y": 167,
+              "width": 24,
+              "height": 24,
+              "right": 52,
+              "bottom": 191
+            },
+            "inlineFont": "12px"
+          },
+          {
+            "id": "item-1",
+            "x": 0,
+            "y": 223,
+            "width": 80,
+            "height": 56,
+            "right": 80,
+            "bottom": 279,
+            "name": "Saved3Saved",
+            "current": null,
+            "surface": {
+              "x": 12,
+              "y": 223,
+              "width": 56,
+              "height": 32,
+              "right": 68,
+              "bottom": 255
+            },
+            "icon": {
+              "x": 28,
+              "y": 227,
+              "width": 24,
+              "height": 24,
+              "right": 52,
+              "bottom": 251
+            },
+            "inlineFont": "12px"
+          },
+          {
+            "id": "item-2",
+            "x": 0,
+            "y": 283,
+            "width": 80,
+            "height": 56,
+            "right": 80,
+            "bottom": 339,
+            "name": "DisabledDisabled",
+            "current": null,
+            "surface": {
+              "x": 12,
+              "y": 283,
+              "width": 56,
+              "height": 32,
+              "right": 68,
+              "bottom": 315
+            },
+            "icon": {
+              "x": 28,
+              "y": 287,
+              "width": 24,
+              "height": 24,
+              "right": 52,
+              "bottom": 311
+            },
+            "inlineFont": "12px"
+          },
+          {
+            "id": "item-3",
+            "x": 0,
+            "y": 343,
+            "width": 80,
+            "height": 56,
+            "right": 80,
+            "bottom": 399,
+            "name": "AccountAccount",
+            "current": null,
+            "surface": {
+              "x": 12,
+              "y": 343,
+              "width": 56,
+              "height": 32,
+              "right": 68,
+              "bottom": 375
+            },
+            "icon": {
+              "x": 28,
+              "y": 347,
+              "width": 24,
+              "height": 24,
+              "right": 52,
+              "bottom": 371
+            },
+            "inlineFont": "12px"
+          }
+        ]
+      },
+      "hidden": {
+        "rail": false,
+        "bare": false
+      },
+      "ref": [
+        {
+          "time": 105,
+          "type": "ref",
+          "tag": "NAV"
+        }
+      ],
+      "modal": {
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 300.28125,
+          "height": 768
+        },
+        "focus": "modal-close",
+        "aria": "- dialog \"Audit destinations\":\n  - navigation \"Audit destinations\":\n    - button \"Close rail\"\n    - button \"Home\"\n    - button \"Saved 3\"\n    - button \"Disabled\" [disabled]\n    - button \"Account\"\n    - textbox \"Rail footer note\": initial\n    - button \"Help\"",
+        "closed": {
+          "visible": false,
+          "focus": "modal-trigger",
+          "events": [
+            {
+              "time": 111,
+              "type": "open",
+              "next": true,
+              "event": "click"
+            },
+            {
+              "time": 639,
+              "type": "complete",
+              "next": true
+            },
+            {
+              "time": 1010,
+              "type": "change",
+              "next": "Saved",
+              "prevented": false
+            },
+            {
+              "time": 1014,
+              "type": "close",
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            {
+              "time": 1014,
+              "type": "open",
+              "next": false,
+              "event": "keydown"
+            },
+            {
+              "time": 1540,
+              "type": "complete",
+              "next": false
+            }
+          ]
+        },
+        "reopenedCurrent": "item-1"
+      },
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-rail/artifacts/v2/videos-webkit/page@7dc2b3787fb1f6fda449dcaafa1ecc61.webm"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,18 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('streamed-badge') to be visible[22m
+[2m    63 × locator resolved to hidden <span class="b1bsopgr" data-md3-badge="" data-anchored="false" data-testid="streamed-badge">…</span>[22m
+
+    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/badge/followup-v2.mjs:24:94 {
+  log: [
+    "  - waiting for getByTestId('streamed-badge') to be visible",
+    '    63 × locator resolved to hidden <span class="b1bsopgr" data-md3-badge="" data-anchored="false" data-testid="streamed-badge">…</span>'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.13.1

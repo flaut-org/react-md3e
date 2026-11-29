@@ -1,0 +1,5118 @@
+{
+  "startedAt": "2026-11-29T18:03:31.971Z",
+  "firstUiCheckAt": "2026-11-29T18:03:32.196Z",
+  "checks": [
+    {
+      "browser": "chromium",
+      "name": "built Storybook query and clear",
+      "status": "PASS",
+      "detail": {
+        "storyValue": "Paris",
+        "after": ""
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "default geometry refs and semantics",
+      "status": "PASS",
+      "detail": {
+        "root": {
+          "x": 32,
+          "y": 74,
+          "width": 360,
+          "height": 56,
+          "right": 392,
+          "bottom": 130,
+          "display": "flex",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgb(236, 230, 240)",
+          "boxShadow": "none",
+          "outline": "rgb(52, 49, 58) none 3px",
+          "borderRadius": "9999px"
+        },
+        "input": {
+          "x": 89,
+          "y": 79,
+          "width": 194,
+          "height": 46,
+          "right": 283,
+          "bottom": 125,
+          "display": "block",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "rgb(52, 49, 58) none 3px",
+          "borderRadius": "0px"
+        },
+        "refs": {
+          "root": "DIV",
+          "input": "INPUT"
+        },
+        "attrs": {
+          "role": "searchbox",
+          "type": "text",
+          "label": "Find destinations",
+          "placeholder": "Find destinations",
+          "expanded": null,
+          "haspopup": null
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "fresh keyboard Tab and ShiftTab path",
+      "status": "PASS",
+      "detail": {
+        "first": "main-input",
+        "second": "Erase query",
+        "third": "trail",
+        "fourth": "submit",
+        "backwards": "trail",
+        "webkitPlatformControlRequired": false
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "native Enter submits once and preserves input focus",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 313.19999998807907,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "P",
+          "reason": "input"
+        },
+        {
+          "time": 316.39999997615814,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Po",
+          "reason": "input"
+        },
+        {
+          "time": 317.5999999642372,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Por",
+          "reason": "input"
+        },
+        {
+          "time": 318.7999999523163,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Port",
+          "reason": "input"
+        },
+        {
+          "time": 319.69999998807907,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto",
+          "reason": "input"
+        },
+        {
+          "time": 320.39999997615814,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto ",
+          "reason": "input"
+        },
+        {
+          "time": 321.2999999523163,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto &",
+          "reason": "input"
+        },
+        {
+          "time": 322.5999999642372,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto & ",
+          "reason": "input"
+        },
+        {
+          "time": 332.0999999642372,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto & 東",
+          "reason": "input"
+        },
+        {
+          "time": 333.69999998807907,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto & 東京",
+          "reason": "input"
+        },
+        {
+          "time": 334.7999999523163,
+          "kind": "search",
+          "id": "main",
+          "event": "keydown",
+          "native": true,
+          "value": "Porto & 東京"
+        },
+        {
+          "time": 336.39999997615814,
+          "kind": "submit",
+          "id": "main",
+          "data": [
+            [
+              "query",
+              "Porto & 東京"
+            ]
+          ],
+          "active": "main-input"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "name": "clear callback reason count and focus",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 313.19999998807907,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "P",
+          "reason": "input"
+        },
+        {
+          "time": 316.39999997615814,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Po",
+          "reason": "input"
+        },
+        {
+          "time": 317.5999999642372,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Por",
+          "reason": "input"
+        },
+        {
+          "time": 318.7999999523163,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Port",
+          "reason": "input"
+        },
+        {
+          "time": 319.69999998807907,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto",
+          "reason": "input"
+        },
+        {
+          "time": 320.39999997615814,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto ",
+          "reason": "input"
+        },
+        {
+          "time": 321.2999999523163,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto &",
+          "reason": "input"
+        },
+        {
+          "time": 322.5999999642372,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto & ",
+          "reason": "input"
+        },
+        {
+          "time": 332.0999999642372,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto & 東",
+          "reason": "input"
+        },
+        {
+          "time": 333.69999998807907,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto & 東京",
+          "reason": "input"
+        },
+        {
+          "time": 334.7999999523163,
+          "kind": "search",
+          "id": "main",
+          "event": "keydown",
+          "native": true,
+          "value": "Porto & 東京"
+        },
+        {
+          "time": 336.39999997615814,
+          "kind": "submit",
+          "id": "main",
+          "data": [
+            [
+              "query",
+              "Porto & 東京"
+            ]
+          ],
+          "active": "main-input"
+        },
+        {
+          "time": 374.69999998807907,
+          "kind": "blur",
+          "id": "main"
+        },
+        {
+          "time": 374.89999997615814,
+          "kind": "change",
+          "id": "main",
+          "event": "click",
+          "native": true,
+          "value": "",
+          "reason": "clear"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "name": "controlled updating and frozen values",
+      "status": "PASS",
+      "detail": {
+        "updating": "Updated",
+        "frozen": "Frozen",
+        "logs": [
+          {
+            "time": 313.19999998807907,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "P",
+            "reason": "input"
+          },
+          {
+            "time": 316.39999997615814,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Po",
+            "reason": "input"
+          },
+          {
+            "time": 317.5999999642372,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Por",
+            "reason": "input"
+          },
+          {
+            "time": 318.7999999523163,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Port",
+            "reason": "input"
+          },
+          {
+            "time": 319.69999998807907,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Porto",
+            "reason": "input"
+          },
+          {
+            "time": 320.39999997615814,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Porto ",
+            "reason": "input"
+          },
+          {
+            "time": 321.2999999523163,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Porto &",
+            "reason": "input"
+          },
+          {
+            "time": 322.5999999642372,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Porto & ",
+            "reason": "input"
+          },
+          {
+            "time": 332.0999999642372,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Porto & 東",
+            "reason": "input"
+          },
+          {
+            "time": 333.69999998807907,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Porto & 東京",
+            "reason": "input"
+          },
+          {
+            "time": 334.7999999523163,
+            "kind": "search",
+            "id": "main",
+            "event": "keydown",
+            "native": true,
+            "value": "Porto & 東京"
+          },
+          {
+            "time": 336.39999997615814,
+            "kind": "submit",
+            "id": "main",
+            "data": [
+              [
+                "query",
+                "Porto & 東京"
+              ]
+            ],
+            "active": "main-input"
+          },
+          {
+            "time": 374.69999998807907,
+            "kind": "blur",
+            "id": "main"
+          },
+          {
+            "time": 374.89999997615814,
+            "kind": "change",
+            "id": "main",
+            "event": "click",
+            "native": true,
+            "value": "",
+            "reason": "clear"
+          },
+          {
+            "time": 407.2999999523163,
+            "kind": "blur",
+            "id": "main"
+          },
+          {
+            "time": 409.39999997615814,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "U",
+            "reason": "input"
+          },
+          {
+            "time": 412.89999997615814,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "Up",
+            "reason": "input"
+          },
+          {
+            "time": 416.19999998807907,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "Upd",
+            "reason": "input"
+          },
+          {
+            "time": 419.2999999523163,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "Upda",
+            "reason": "input"
+          },
+          {
+            "time": 422.7999999523163,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "Updat",
+            "reason": "input"
+          },
+          {
+            "time": 425.5,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "Update",
+            "reason": "input"
+          },
+          {
+            "time": 428,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "Updated",
+            "reason": "input"
+          },
+          {
+            "time": 459.39999997615814,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "C",
+            "reason": "input"
+          },
+          {
+            "time": 460.19999998807907,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "Frozenh",
+            "reason": "input"
+          },
+          {
+            "time": 460.7999999523163,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "Frozena",
+            "reason": "input"
+          },
+          {
+            "time": 461.2999999523163,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "Frozenn",
+            "reason": "input"
+          },
+          {
+            "time": 461.7999999523163,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "Frozeng",
+            "reason": "input"
+          },
+          {
+            "time": 462.39999997615814,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "Frozene",
+            "reason": "input"
+          },
+          {
+            "time": 462.7999999523163,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "Frozend",
+            "reason": "input"
+          }
+        ]
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "cancel-false cancels native submission",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 470.0999999642372,
+          "kind": "search",
+          "id": "cancel-false",
+          "event": "keydown",
+          "native": true,
+          "value": "cancel"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "name": "cancel-default cancels native submission",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 474.69999998807907,
+          "kind": "search",
+          "id": "cancel-default",
+          "event": "keydown",
+          "native": true,
+          "value": "cancel"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "name": "cancel-key cancels native submission",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 478.19999998807907,
+          "kind": "cancel-key"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "name": "accepted maxlength and required native constraints",
+      "status": "PASS",
+      "detail": {
+        "component": "abcde",
+        "native": "abcde",
+        "required": true
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "composition-confirmation Enter suppresses search callback",
+      "status": "PASS",
+      "detail": {
+        "logs": [],
+        "limit": "Synthetic composing key probe; real OS IME unverified"
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "Escape preserves native type=text query",
+      "status": "PASS",
+      "detail": {
+        "beforeEscape": "Updated",
+        "after": "Updated"
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "native reset restores initial uncontrolled pair and external owner",
+      "status": "PASS",
+      "detail": {
+        "component": "Initial",
+        "native": "Initial",
+        "external": "Outside",
+        "data": [
+          [
+            "q",
+            "Initial"
+          ],
+          [
+            "bare",
+            "Initial"
+          ],
+          [
+            "readonly",
+            "Read me"
+          ],
+          [
+            "bareReadonly",
+            "Read me"
+          ],
+          [
+            "legend",
+            "Legend"
+          ],
+          [
+            "bareLegend",
+            "Legend"
+          ],
+          [
+            "external",
+            "Outside"
+          ],
+          [
+            "bareExternal",
+            "Outside"
+          ]
+        ],
+        "logs": [
+          {
+            "time": 358.19999998807907,
+            "kind": "reset",
+            "id": "native"
+          }
+        ]
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "fieldset inherited disabled blocks edit clear and serialization",
+      "status": "PASS",
+      "detail": {
+        "disabledData": [
+          [
+            "q",
+            "Initial"
+          ],
+          [
+            "bare",
+            "Initial"
+          ],
+          [
+            "readonly",
+            "Read me"
+          ],
+          [
+            "bareReadonly",
+            "Read me"
+          ],
+          [
+            "legend",
+            "Legend"
+          ],
+          [
+            "bareLegend",
+            "Legend"
+          ],
+          [
+            "external",
+            "Outside"
+          ],
+          [
+            "bareExternal",
+            "Outside"
+          ]
+        ],
+        "logs": [],
+        "active": ""
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "first legend native exception stays editable",
+      "status": "PASS",
+      "detail": {
+        "data": [
+          [
+            "q",
+            "Initial"
+          ],
+          [
+            "bare",
+            "Initial"
+          ],
+          [
+            "readonly",
+            "Read me"
+          ],
+          [
+            "bareReadonly",
+            "Read me"
+          ],
+          [
+            "legend",
+            "Legend edit"
+          ],
+          [
+            "bareLegend",
+            "Legend edit"
+          ],
+          [
+            "external",
+            "Outside"
+          ],
+          [
+            "bareExternal",
+            "Outside"
+          ]
+        ]
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "readOnly focus serialization and no clear",
+      "status": "PASS",
+      "detail": {
+        "data": [
+          [
+            "q",
+            "Initial"
+          ],
+          [
+            "bare",
+            "Initial"
+          ],
+          [
+            "readonly",
+            "Read me"
+          ],
+          [
+            "bareReadonly",
+            "Read me"
+          ],
+          [
+            "legend",
+            "Legend edit"
+          ],
+          [
+            "bareLegend",
+            "Legend edit"
+          ],
+          [
+            "external",
+            "Outside"
+          ],
+          [
+            "bareExternal",
+            "Outside"
+          ]
+        ],
+        "value": "Read me"
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "external native form Enter serializes once",
+      "status": "PASS",
+      "detail": {
+        "logs": [
+          {
+            "time": 538.1999999880791,
+            "kind": "search",
+            "id": "external",
+            "event": "keydown",
+            "native": true,
+            "value": "Outside"
+          },
+          {
+            "time": 538.3999999761581,
+            "kind": "submit",
+            "id": "native",
+            "data": [
+              [
+                "q",
+                "Initial"
+              ],
+              [
+                "bare",
+                "Initial"
+              ],
+              [
+                "readonly",
+                "Read me"
+              ],
+              [
+                "bareReadonly",
+                "Read me"
+              ],
+              [
+                "legend",
+                "Legend edit"
+              ],
+              [
+                "bareLegend",
+                "Legend edit"
+              ],
+              [
+                "external",
+                "Outside"
+              ],
+              [
+                "bareExternal",
+                "Outside"
+              ]
+            ],
+            "active": "external-input"
+          }
+        ],
+        "data": [
+          [
+            "q",
+            "Initial"
+          ],
+          [
+            "bare",
+            "Initial"
+          ],
+          [
+            "readonly",
+            "Read me"
+          ],
+          [
+            "bareReadonly",
+            "Read me"
+          ],
+          [
+            "legend",
+            "Legend edit"
+          ],
+          [
+            "bareLegend",
+            "Legend edit"
+          ],
+          [
+            "external",
+            "Outside"
+          ],
+          [
+            "bareExternal",
+            "Outside"
+          ]
+        ]
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "accepted hidden root and input mirror native visibility",
+      "status": "FAIL",
+      "detail": {
+        "componentVisible": true,
+        "nativeVisible": false,
+        "inputVisible": false,
+        "bareInputVisible": false,
+        "component": {
+          "x": 32,
+          "y": 83,
+          "width": 360,
+          "height": 56,
+          "right": 392,
+          "bottom": 139,
+          "display": "flex",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgb(236, 230, 240)",
+          "boxShadow": "none",
+          "outline": "rgb(52, 49, 58) none 3px",
+          "borderRadius": "9999px"
+        },
+        "native": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "rgb(52, 49, 58) none 3px",
+          "borderRadius": "0px"
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "inert root prevents focus like native",
+      "status": "PASS",
+      "detail": {
+        "active": "after"
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "stress 240 ltr material largefalse",
+      "status": "PASS",
+      "detail": {
+        "variant": {
+          "width": 240,
+          "dir": "ltr",
+          "mode": "light",
+          "brand": "material",
+          "large": false
+        },
+        "stress": {
+          "x": 33,
+          "y": 67,
+          "width": 240,
+          "height": 56,
+          "right": 273,
+          "bottom": 123,
+          "display": "flex",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgb(236, 230, 240)",
+          "boxShadow": "none",
+          "outline": "rgb(52, 49, 58) none 3px",
+          "borderRadius": "9999px"
+        },
+        "parent": {
+          "x": 32,
+          "y": 66,
+          "width": 242,
+          "height": 85,
+          "right": 274,
+          "bottom": 151,
+          "display": "block",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "rgb(52, 49, 58) none 3px",
+          "borderRadius": "0px"
+        },
+        "input": {
+          "x": 90,
+          "y": 72,
+          "width": 74,
+          "height": 46,
+          "right": 164,
+          "bottom": 118,
+          "display": "block",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "rgb(52, 49, 58) none 3px",
+          "borderRadius": "0px"
+        },
+        "actionRects": [
+          {
+            "x": 168,
+            "y": 71,
+            "right": 216,
+            "bottom": 119,
+            "width": 48,
+            "height": 48
+          },
+          {
+            "x": 220,
+            "y": 71,
+            "right": 268,
+            "bottom": 119,
+            "width": 48,
+            "height": 48
+          }
+        ],
+        "overlaps": [
+          0,
+          0
+        ],
+        "overflow": {
+          "root": 0,
+          "body": 0,
+          "font": "16px",
+          "width": 390,
+          "client": 390
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "stress controls operable 240 ltr",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 260.80000001192093,
+          "kind": "change",
+          "id": "stress",
+          "event": "click",
+          "native": true,
+          "value": "",
+          "reason": "clear"
+        },
+        {
+          "time": 295,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "N",
+          "reason": "input"
+        },
+        {
+          "time": 296.5,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "Ne",
+          "reason": "input"
+        },
+        {
+          "time": 297.4000000357628,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New",
+          "reason": "input"
+        },
+        {
+          "time": 298.2000000476837,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New ",
+          "reason": "input"
+        },
+        {
+          "time": 299,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New q",
+          "reason": "input"
+        },
+        {
+          "time": 299.7000000476837,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New qu",
+          "reason": "input"
+        },
+        {
+          "time": 300.4000000357628,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New que",
+          "reason": "input"
+        },
+        {
+          "time": 301.30000001192093,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New quer",
+          "reason": "input"
+        },
+        {
+          "time": 302.10000002384186,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New query",
+          "reason": "input"
+        },
+        {
+          "time": 327.80000001192093,
+          "kind": "voice"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "name": "stress 320 rtl forest largetrue",
+      "status": "PASS",
+      "detail": {
+        "variant": {
+          "width": 320,
+          "dir": "rtl",
+          "mode": "dark",
+          "brand": "forest",
+          "large": true
+        },
+        "stress": {
+          "x": 37,
+          "y": 67,
+          "width": 320,
+          "height": 56,
+          "right": 357,
+          "bottom": 123,
+          "display": "flex",
+          "fontSize": "32px",
+          "lineHeight": "48px",
+          "color": "rgb(226, 231, 217)",
+          "background": "rgb(28, 33, 25)",
+          "boxShadow": "none",
+          "outline": "rgb(226, 231, 217) none 3px",
+          "borderRadius": "9999px"
+        },
+        "parent": {
+          "x": 36,
+          "y": 66,
+          "width": 322,
+          "height": 84,
+          "right": 358,
+          "bottom": 150,
+          "display": "block",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "color": "rgb(226, 231, 217)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "rgb(226, 231, 217) none 3px",
+          "borderRadius": "0px"
+        },
+        "input": {
+          "x": 146,
+          "y": 72,
+          "width": 154,
+          "height": 46,
+          "right": 300,
+          "bottom": 118,
+          "display": "block",
+          "fontSize": "32px",
+          "lineHeight": "48px",
+          "color": "rgb(226, 231, 217)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "rgb(226, 231, 217) none 3px",
+          "borderRadius": "0px"
+        },
+        "actionRects": [
+          {
+            "x": 94,
+            "y": 71,
+            "right": 142,
+            "bottom": 119,
+            "width": 48,
+            "height": 48
+          },
+          {
+            "x": 42,
+            "y": 71,
+            "right": 90,
+            "bottom": 119,
+            "width": 48,
+            "height": 48
+          }
+        ],
+        "overlaps": [
+          0,
+          0
+        ],
+        "overflow": {
+          "root": 0,
+          "body": 0,
+          "font": "32px",
+          "width": 390,
+          "client": 390
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "stress controls operable 320 rtl",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 258.5999999642372,
+          "kind": "change",
+          "id": "stress",
+          "event": "click",
+          "native": true,
+          "value": "",
+          "reason": "clear"
+        },
+        {
+          "time": 292,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "N",
+          "reason": "input"
+        },
+        {
+          "time": 293.5,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "Ne",
+          "reason": "input"
+        },
+        {
+          "time": 294.5,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New",
+          "reason": "input"
+        },
+        {
+          "time": 295.30000001192093,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New ",
+          "reason": "input"
+        },
+        {
+          "time": 296.0999999642372,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New q",
+          "reason": "input"
+        },
+        {
+          "time": 296.80000001192093,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New qu",
+          "reason": "input"
+        },
+        {
+          "time": 297.5999999642372,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New que",
+          "reason": "input"
+        },
+        {
+          "time": 298.30000001192093,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New quer",
+          "reason": "input"
+        },
+        {
+          "time": 299,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New query",
+          "reason": "input"
+        },
+        {
+          "time": 325.89999997615814,
+          "kind": "voice"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "name": "stress 360 rtl expressive largefalse",
+      "status": "PASS",
+      "detail": {
+        "variant": {
+          "width": 360,
+          "dir": "rtl",
+          "mode": "light",
+          "brand": "expressive",
+          "large": false
+        },
+        "stress": {
+          "x": 31,
+          "y": 67,
+          "width": 326,
+          "height": 56,
+          "right": 357,
+          "bottom": 123,
+          "display": "flex",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(79, 36, 57)",
+          "background": "rgb(255, 224, 235)",
+          "boxShadow": "none",
+          "outline": "rgb(79, 36, 57) none 3px",
+          "borderRadius": "9999px"
+        },
+        "parent": {
+          "x": 30,
+          "y": 66,
+          "width": 328,
+          "height": 85,
+          "right": 358,
+          "bottom": 151,
+          "display": "block",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "color": "rgb(79, 36, 57)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "rgb(79, 36, 57) none 3px",
+          "borderRadius": "0px"
+        },
+        "input": {
+          "x": 140,
+          "y": 72,
+          "width": 160,
+          "height": 46,
+          "right": 300,
+          "bottom": 118,
+          "display": "block",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(79, 36, 57)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "rgb(79, 36, 57) none 3px",
+          "borderRadius": "0px"
+        },
+        "actionRects": [
+          {
+            "x": 88,
+            "y": 71,
+            "right": 136,
+            "bottom": 119,
+            "width": 48,
+            "height": 48
+          },
+          {
+            "x": 36,
+            "y": 71,
+            "right": 84,
+            "bottom": 119,
+            "width": 48,
+            "height": 48
+          }
+        ],
+        "overlaps": [
+          0,
+          0
+        ],
+        "overflow": {
+          "root": 0,
+          "body": 0,
+          "font": "16px",
+          "width": 390,
+          "client": 390
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "stress controls operable 360 rtl",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 259,
+          "kind": "change",
+          "id": "stress",
+          "event": "click",
+          "native": true,
+          "value": "",
+          "reason": "clear"
+        },
+        {
+          "time": 292.80000001192093,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "N",
+          "reason": "input"
+        },
+        {
+          "time": 294.2000000476837,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "Ne",
+          "reason": "input"
+        },
+        {
+          "time": 295.2000000476837,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New",
+          "reason": "input"
+        },
+        {
+          "time": 296.10000002384186,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New ",
+          "reason": "input"
+        },
+        {
+          "time": 296.9000000357628,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New q",
+          "reason": "input"
+        },
+        {
+          "time": 297.7000000476837,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New qu",
+          "reason": "input"
+        },
+        {
+          "time": 298.5,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New que",
+          "reason": "input"
+        },
+        {
+          "time": 299.2000000476837,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New quer",
+          "reason": "input"
+        },
+        {
+          "time": 299.9000000357628,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New query",
+          "reason": "input"
+        },
+        {
+          "time": 324.9000000357628,
+          "kind": "voice"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "name": "Dialog integration query clear submit focus",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 1121.0999999642372,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "M",
+          "reason": "input"
+        },
+        {
+          "time": 1124.199999988079,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Ma",
+          "reason": "input"
+        },
+        {
+          "time": 1125.8999999761581,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Mad",
+          "reason": "input"
+        },
+        {
+          "time": 1127.5,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Madr",
+          "reason": "input"
+        },
+        {
+          "time": 1129.199999988079,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Madri",
+          "reason": "input"
+        },
+        {
+          "time": 1130.3999999761581,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Madrid",
+          "reason": "input"
+        },
+        {
+          "time": 1159.199999988079,
+          "kind": "change",
+          "id": "dialog",
+          "event": "click",
+          "native": true,
+          "value": "",
+          "reason": "clear"
+        },
+        {
+          "time": 1162.300000011921,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "P",
+          "reason": "input"
+        },
+        {
+          "time": 1163.699999988079,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Pr",
+          "reason": "input"
+        },
+        {
+          "time": 1164.699999988079,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Pra",
+          "reason": "input"
+        },
+        {
+          "time": 1165.3999999761581,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Prag",
+          "reason": "input"
+        },
+        {
+          "time": 1166.199999988079,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Pragu",
+          "reason": "input"
+        },
+        {
+          "time": 1166.800000011921,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Prague",
+          "reason": "input"
+        },
+        {
+          "time": 1167.800000011921,
+          "kind": "search",
+          "id": "dialog",
+          "event": "keydown",
+          "native": true,
+          "value": "Prague"
+        },
+        {
+          "time": 1168.0999999642372,
+          "kind": "submit",
+          "id": "dialog",
+          "data": [
+            [
+              "dialogQuery",
+              "Prague"
+            ]
+          ],
+          "active": "dialog-bar-input"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "name": "axe main static scan",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "browser": "firefox",
+      "name": "built Storybook query and clear",
+      "status": "PASS",
+      "detail": {
+        "storyValue": "Paris",
+        "after": ""
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "default geometry refs and semantics",
+      "status": "PASS",
+      "detail": {
+        "root": {
+          "x": 32,
+          "y": 74,
+          "width": 360,
+          "height": 56,
+          "right": 392,
+          "bottom": 130,
+          "display": "flex",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgb(236, 230, 240)",
+          "boxShadow": "none",
+          "outline": "rgb(52, 49, 58) 3px",
+          "borderRadius": "9999px"
+        },
+        "input": {
+          "x": 89,
+          "y": 79,
+          "width": 194,
+          "height": 46,
+          "right": 283,
+          "bottom": 125,
+          "display": "block",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "rgb(52, 49, 58) 3px",
+          "borderRadius": "0px"
+        },
+        "refs": {
+          "root": "DIV",
+          "input": "INPUT"
+        },
+        "attrs": {
+          "role": "searchbox",
+          "type": "text",
+          "label": "Find destinations",
+          "placeholder": "Find destinations",
+          "expanded": null,
+          "haspopup": null
+        }
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "fresh keyboard Tab and ShiftTab path",
+      "status": "PASS",
+      "detail": {
+        "first": "main-input",
+        "second": "Erase query",
+        "third": "trail",
+        "fourth": "submit",
+        "backwards": "trail",
+        "webkitPlatformControlRequired": false
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "native Enter submits once and preserves input focus",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 415,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "P",
+          "reason": "input"
+        },
+        {
+          "time": 417,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Po",
+          "reason": "input"
+        },
+        {
+          "time": 419,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Por",
+          "reason": "input"
+        },
+        {
+          "time": 421,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Port",
+          "reason": "input"
+        },
+        {
+          "time": 422,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto",
+          "reason": "input"
+        },
+        {
+          "time": 422,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto ",
+          "reason": "input"
+        },
+        {
+          "time": 424,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto &",
+          "reason": "input"
+        },
+        {
+          "time": 426,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto & ",
+          "reason": "input"
+        },
+        {
+          "time": 432,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto & 東",
+          "reason": "input"
+        },
+        {
+          "time": 433,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto & 東京",
+          "reason": "input"
+        },
+        {
+          "time": 435,
+          "kind": "search",
+          "id": "main",
+          "event": "keydown",
+          "native": true,
+          "value": "Porto & 東京"
+        },
+        {
+          "time": 436,
+          "kind": "submit",
+          "id": "main",
+          "data": [
+            [
+              "query",
+              "Porto & 東京"
+            ]
+          ],
+          "active": "main-input"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "name": "clear callback reason count and focus",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 415,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "P",
+          "reason": "input"
+        },
+        {
+          "time": 417,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Po",
+          "reason": "input"
+        },
+        {
+          "time": 419,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Por",
+          "reason": "input"
+        },
+        {
+          "time": 421,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Port",
+          "reason": "input"
+        },
+        {
+          "time": 422,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto",
+          "reason": "input"
+        },
+        {
+          "time": 422,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto ",
+          "reason": "input"
+        },
+        {
+          "time": 424,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto &",
+          "reason": "input"
+        },
+        {
+          "time": 426,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto & ",
+          "reason": "input"
+        },
+        {
+          "time": 432,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto & 東",
+          "reason": "input"
+        },
+        {
+          "time": 433,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto & 東京",
+          "reason": "input"
+        },
+        {
+          "time": 435,
+          "kind": "search",
+          "id": "main",
+          "event": "keydown",
+          "native": true,
+          "value": "Porto & 東京"
+        },
+        {
+          "time": 436,
+          "kind": "submit",
+          "id": "main",
+          "data": [
+            [
+              "query",
+              "Porto & 東京"
+            ]
+          ],
+          "active": "main-input"
+        },
+        {
+          "time": 484,
+          "kind": "blur",
+          "id": "main"
+        },
+        {
+          "time": 488,
+          "kind": "change",
+          "id": "main",
+          "event": "click",
+          "native": true,
+          "value": "",
+          "reason": "clear"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "name": "controlled updating and frozen values",
+      "status": "PASS",
+      "detail": {
+        "updating": "Updated",
+        "frozen": "Frozen",
+        "logs": [
+          {
+            "time": 415,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "P",
+            "reason": "input"
+          },
+          {
+            "time": 417,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Po",
+            "reason": "input"
+          },
+          {
+            "time": 419,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Por",
+            "reason": "input"
+          },
+          {
+            "time": 421,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Port",
+            "reason": "input"
+          },
+          {
+            "time": 422,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Porto",
+            "reason": "input"
+          },
+          {
+            "time": 422,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Porto ",
+            "reason": "input"
+          },
+          {
+            "time": 424,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Porto &",
+            "reason": "input"
+          },
+          {
+            "time": 426,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Porto & ",
+            "reason": "input"
+          },
+          {
+            "time": 432,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Porto & 東",
+            "reason": "input"
+          },
+          {
+            "time": 433,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Porto & 東京",
+            "reason": "input"
+          },
+          {
+            "time": 435,
+            "kind": "search",
+            "id": "main",
+            "event": "keydown",
+            "native": true,
+            "value": "Porto & 東京"
+          },
+          {
+            "time": 436,
+            "kind": "submit",
+            "id": "main",
+            "data": [
+              [
+                "query",
+                "Porto & 東京"
+              ]
+            ],
+            "active": "main-input"
+          },
+          {
+            "time": 484,
+            "kind": "blur",
+            "id": "main"
+          },
+          {
+            "time": 488,
+            "kind": "change",
+            "id": "main",
+            "event": "click",
+            "native": true,
+            "value": "",
+            "reason": "clear"
+          },
+          {
+            "time": 534,
+            "kind": "blur",
+            "id": "main"
+          },
+          {
+            "time": 543,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "U",
+            "reason": "input"
+          },
+          {
+            "time": 546,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "Up",
+            "reason": "input"
+          },
+          {
+            "time": 552,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "Upd",
+            "reason": "input"
+          },
+          {
+            "time": 555,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "Upda",
+            "reason": "input"
+          },
+          {
+            "time": 558,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "Updat",
+            "reason": "input"
+          },
+          {
+            "time": 562,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "Update",
+            "reason": "input"
+          },
+          {
+            "time": 564,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "Updated",
+            "reason": "input"
+          },
+          {
+            "time": 595,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "C",
+            "reason": "input"
+          },
+          {
+            "time": 595,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "Frozenh",
+            "reason": "input"
+          },
+          {
+            "time": 596,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "Frozena",
+            "reason": "input"
+          },
+          {
+            "time": 596,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "Frozenn",
+            "reason": "input"
+          },
+          {
+            "time": 598,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "Frozeng",
+            "reason": "input"
+          },
+          {
+            "time": 600,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "Frozene",
+            "reason": "input"
+          },
+          {
+            "time": 603,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "Frozend",
+            "reason": "input"
+          }
+        ]
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "cancel-false cancels native submission",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 617,
+          "kind": "search",
+          "id": "cancel-false",
+          "event": "keydown",
+          "native": true,
+          "value": "cancel"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "name": "cancel-default cancels native submission",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 624,
+          "kind": "search",
+          "id": "cancel-default",
+          "event": "keydown",
+          "native": true,
+          "value": "cancel"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "name": "cancel-key cancels native submission",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 630,
+          "kind": "cancel-key"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "name": "accepted maxlength and required native constraints",
+      "status": "PASS",
+      "detail": {
+        "component": "abcde",
+        "native": "abcde",
+        "required": true
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "composition-confirmation Enter suppresses search callback",
+      "status": "PASS",
+      "detail": {
+        "logs": [],
+        "limit": "Synthetic composing key probe; real OS IME unverified"
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "Escape preserves native type=text query",
+      "status": "PASS",
+      "detail": {
+        "beforeEscape": "Updated",
+        "after": "Updated"
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "native reset restores initial uncontrolled pair and external owner",
+      "status": "PASS",
+      "detail": {
+        "component": "Initial",
+        "native": "Initial",
+        "external": "Outside",
+        "data": [
+          [
+            "q",
+            "Initial"
+          ],
+          [
+            "bare",
+            "Initial"
+          ],
+          [
+            "readonly",
+            "Read me"
+          ],
+          [
+            "bareReadonly",
+            "Read me"
+          ],
+          [
+            "legend",
+            "Legend"
+          ],
+          [
+            "bareLegend",
+            "Legend"
+          ],
+          [
+            "external",
+            "Outside"
+          ],
+          [
+            "bareExternal",
+            "Outside"
+          ]
+        ],
+        "logs": [
+          {
+            "time": 518,
+            "kind": "reset",
+            "id": "native"
+          }
+        ]
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "fieldset inherited disabled blocks edit clear and serialization",
+      "status": "PASS",
+      "detail": {
+        "disabledData": [
+          [
+            "q",
+            "Initial"
+          ],
+          [
+            "bare",
+            "Initial"
+          ],
+          [
+            "readonly",
+            "Read me"
+          ],
+          [
+            "bareReadonly",
+            "Read me"
+          ],
+          [
+            "legend",
+            "Legend"
+          ],
+          [
+            "bareLegend",
+            "Legend"
+          ],
+          [
+            "external",
+            "Outside"
+          ],
+          [
+            "bareExternal",
+            "Outside"
+          ]
+        ],
+        "logs": [],
+        "active": ""
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "first legend native exception stays editable",
+      "status": "PASS",
+      "detail": {
+        "data": [
+          [
+            "q",
+            "Initial"
+          ],
+          [
+            "bare",
+            "Initial"
+          ],
+          [
+            "readonly",
+            "Read me"
+          ],
+          [
+            "bareReadonly",
+            "Read me"
+          ],
+          [
+            "legend",
+            "Legend edit"
+          ],
+          [
+            "bareLegend",
+            "Legend edit"
+          ],
+          [
+            "external",
+            "Outside"
+          ],
+          [
+            "bareExternal",
+            "Outside"
+          ]
+        ]
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "readOnly focus serialization and no clear",
+      "status": "PASS",
+      "detail": {
+        "data": [
+          [
+            "q",
+            "Initial"
+          ],
+          [
+            "bare",
+            "Initial"
+          ],
+          [
+            "readonly",
+            "Read me"
+          ],
+          [
+            "bareReadonly",
+            "Read me"
+          ],
+          [
+            "legend",
+            "Legend edit"
+          ],
+          [
+            "bareLegend",
+            "Legend edit"
+          ],
+          [
+            "external",
+            "Outside"
+          ],
+          [
+            "bareExternal",
+            "Outside"
+          ]
+        ],
+        "value": "Read me"
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "external native form Enter serializes once",
+      "status": "PASS",
+      "detail": {
+        "logs": [
+          {
+            "time": 722,
+            "kind": "search",
+            "id": "external",
+            "event": "keydown",
+            "native": true,
+            "value": "Outside"
+          },
+          {
+            "time": 723,
+            "kind": "submit",
+            "id": "native",
+            "data": [
+              [
+                "q",
+                "Initial"
+              ],
+              [
+                "bare",
+                "Initial"
+              ],
+              [
+                "readonly",
+                "Read me"
+              ],
+              [
+                "bareReadonly",
+                "Read me"
+              ],
+              [
+                "legend",
+                "Legend edit"
+              ],
+              [
+                "bareLegend",
+                "Legend edit"
+              ],
+              [
+                "external",
+                "Outside"
+              ],
+              [
+                "bareExternal",
+                "Outside"
+              ]
+            ],
+            "active": "external-input"
+          }
+        ],
+        "data": [
+          [
+            "q",
+            "Initial"
+          ],
+          [
+            "bare",
+            "Initial"
+          ],
+          [
+            "readonly",
+            "Read me"
+          ],
+          [
+            "bareReadonly",
+            "Read me"
+          ],
+          [
+            "legend",
+            "Legend edit"
+          ],
+          [
+            "bareLegend",
+            "Legend edit"
+          ],
+          [
+            "external",
+            "Outside"
+          ],
+          [
+            "bareExternal",
+            "Outside"
+          ]
+        ]
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "accepted hidden root and input mirror native visibility",
+      "status": "FAIL",
+      "detail": {
+        "componentVisible": true,
+        "nativeVisible": false,
+        "inputVisible": false,
+        "bareInputVisible": false,
+        "component": {
+          "x": 32,
+          "y": 83,
+          "width": 360,
+          "height": 56,
+          "right": 392,
+          "bottom": 139,
+          "display": "flex",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgb(236, 230, 240)",
+          "boxShadow": "none",
+          "outline": "rgb(52, 49, 58) 3px",
+          "borderRadius": "9999px"
+        },
+        "native": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "rgb(52, 49, 58) 3px",
+          "borderRadius": "0px"
+        }
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "inert root prevents focus like native",
+      "status": "PASS",
+      "detail": {
+        "active": "after"
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "stress 240 ltr material largefalse",
+      "status": "PASS",
+      "detail": {
+        "variant": {
+          "width": 240,
+          "dir": "ltr",
+          "mode": "light",
+          "brand": "material",
+          "large": false
+        },
+        "stress": {
+          "x": 33,
+          "y": 67,
+          "width": 240,
+          "height": 56,
+          "right": 273,
+          "bottom": 123,
+          "display": "flex",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgb(236, 230, 240)",
+          "boxShadow": "none",
+          "outline": "rgb(52, 49, 58) 3px",
+          "borderRadius": "9999px"
+        },
+        "parent": {
+          "x": 32,
+          "y": 66,
+          "width": 242,
+          "height": 85,
+          "right": 274,
+          "bottom": 151,
+          "display": "block",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "rgb(52, 49, 58) 3px",
+          "borderRadius": "0px"
+        },
+        "input": {
+          "x": 90,
+          "y": 72,
+          "width": 74,
+          "height": 46,
+          "right": 164,
+          "bottom": 118,
+          "display": "block",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "rgb(52, 49, 58) 3px",
+          "borderRadius": "0px"
+        },
+        "actionRects": [
+          {
+            "x": 168,
+            "y": 71,
+            "right": 216,
+            "bottom": 119,
+            "width": 48,
+            "height": 48
+          },
+          {
+            "x": 220,
+            "y": 71,
+            "right": 268,
+            "bottom": 119,
+            "width": 48,
+            "height": 48
+          }
+        ],
+        "overlaps": [
+          0,
+          0
+        ],
+        "overflow": {
+          "root": 0,
+          "body": 0,
+          "font": "16px",
+          "width": 390,
+          "client": 390
+        }
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "stress controls operable 240 ltr",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 439,
+          "kind": "change",
+          "id": "stress",
+          "event": "click",
+          "native": true,
+          "value": "",
+          "reason": "clear"
+        },
+        {
+          "time": 471,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "N",
+          "reason": "input"
+        },
+        {
+          "time": 474,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "Ne",
+          "reason": "input"
+        },
+        {
+          "time": 475,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New",
+          "reason": "input"
+        },
+        {
+          "time": 476,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New ",
+          "reason": "input"
+        },
+        {
+          "time": 478,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New q",
+          "reason": "input"
+        },
+        {
+          "time": 479,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New qu",
+          "reason": "input"
+        },
+        {
+          "time": 481,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New que",
+          "reason": "input"
+        },
+        {
+          "time": 482,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New quer",
+          "reason": "input"
+        },
+        {
+          "time": 483,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New query",
+          "reason": "input"
+        },
+        {
+          "time": 513,
+          "kind": "voice"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "name": "stress 320 rtl forest largetrue",
+      "status": "PASS",
+      "detail": {
+        "variant": {
+          "width": 320,
+          "dir": "rtl",
+          "mode": "dark",
+          "brand": "forest",
+          "large": true
+        },
+        "stress": {
+          "x": 37,
+          "y": 67,
+          "width": 320,
+          "height": 56,
+          "right": 357,
+          "bottom": 123,
+          "display": "flex",
+          "fontSize": "32px",
+          "lineHeight": "48px",
+          "color": "rgb(226, 231, 217)",
+          "background": "color(srgb 0.171922 0.191529 0.158275)",
+          "boxShadow": "none",
+          "outline": "rgb(226, 231, 217) 3px",
+          "borderRadius": "9999px"
+        },
+        "parent": {
+          "x": 36,
+          "y": 66,
+          "width": 322,
+          "height": 85.51666259765625,
+          "right": 358,
+          "bottom": 151.51666259765625,
+          "display": "block",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "color": "rgb(226, 231, 217)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "rgb(226, 231, 217) 3px",
+          "borderRadius": "0px"
+        },
+        "input": {
+          "x": 146,
+          "y": 72,
+          "width": 154,
+          "height": 46,
+          "right": 300,
+          "bottom": 118,
+          "display": "block",
+          "fontSize": "32px",
+          "lineHeight": "48px",
+          "color": "rgb(226, 231, 217)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "rgb(226, 231, 217) 3px",
+          "borderRadius": "0px"
+        },
+        "actionRects": [
+          {
+            "x": 94,
+            "y": 71,
+            "right": 142,
+            "bottom": 119,
+            "width": 48,
+            "height": 48
+          },
+          {
+            "x": 42,
+            "y": 71,
+            "right": 90,
+            "bottom": 119,
+            "width": 48,
+            "height": 48
+          }
+        ],
+        "overlaps": [
+          0,
+          0
+        ],
+        "overflow": {
+          "root": 0,
+          "body": 0,
+          "font": "32px",
+          "width": 390,
+          "client": 390
+        }
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "stress controls operable 320 rtl",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 463,
+          "kind": "change",
+          "id": "stress",
+          "event": "click",
+          "native": true,
+          "value": "",
+          "reason": "clear"
+        },
+        {
+          "time": 497,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "N",
+          "reason": "input"
+        },
+        {
+          "time": 499,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "Ne",
+          "reason": "input"
+        },
+        {
+          "time": 500,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New",
+          "reason": "input"
+        },
+        {
+          "time": 501,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New ",
+          "reason": "input"
+        },
+        {
+          "time": 503,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New q",
+          "reason": "input"
+        },
+        {
+          "time": 504,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New qu",
+          "reason": "input"
+        },
+        {
+          "time": 504,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New que",
+          "reason": "input"
+        },
+        {
+          "time": 506,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New quer",
+          "reason": "input"
+        },
+        {
+          "time": 507,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New query",
+          "reason": "input"
+        },
+        {
+          "time": 538,
+          "kind": "voice"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "name": "stress 360 rtl expressive largefalse",
+      "status": "PASS",
+      "detail": {
+        "variant": {
+          "width": 360,
+          "dir": "rtl",
+          "mode": "light",
+          "brand": "expressive",
+          "large": false
+        },
+        "stress": {
+          "x": 31,
+          "y": 67,
+          "width": 326,
+          "height": 56,
+          "right": 357,
+          "bottom": 123,
+          "display": "flex",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(79, 36, 57)",
+          "background": "color(srgb 0.944784 0.819451 0.865726)",
+          "boxShadow": "none",
+          "outline": "rgb(79, 36, 57) 3px",
+          "borderRadius": "9999px"
+        },
+        "parent": {
+          "x": 30,
+          "y": 66,
+          "width": 328,
+          "height": 85,
+          "right": 358,
+          "bottom": 151,
+          "display": "block",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "color": "rgb(79, 36, 57)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "rgb(79, 36, 57) 3px",
+          "borderRadius": "0px"
+        },
+        "input": {
+          "x": 140,
+          "y": 72,
+          "width": 160,
+          "height": 46,
+          "right": 300,
+          "bottom": 118,
+          "display": "block",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(79, 36, 57)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "rgb(79, 36, 57) 3px",
+          "borderRadius": "0px"
+        },
+        "actionRects": [
+          {
+            "x": 88,
+            "y": 71,
+            "right": 136,
+            "bottom": 119,
+            "width": 48,
+            "height": 48
+          },
+          {
+            "x": 36,
+            "y": 71,
+            "right": 84,
+            "bottom": 119,
+            "width": 48,
+            "height": 48
+          }
+        ],
+        "overlaps": [
+          0,
+          0
+        ],
+        "overflow": {
+          "root": 0,
+          "body": 0,
+          "font": "16px",
+          "width": 390,
+          "client": 390
+        }
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "stress controls operable 360 rtl",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 420,
+          "kind": "change",
+          "id": "stress",
+          "event": "click",
+          "native": true,
+          "value": "",
+          "reason": "clear"
+        },
+        {
+          "time": 452,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "N",
+          "reason": "input"
+        },
+        {
+          "time": 455,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "Ne",
+          "reason": "input"
+        },
+        {
+          "time": 456,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New",
+          "reason": "input"
+        },
+        {
+          "time": 457,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New ",
+          "reason": "input"
+        },
+        {
+          "time": 458,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New q",
+          "reason": "input"
+        },
+        {
+          "time": 460,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New qu",
+          "reason": "input"
+        },
+        {
+          "time": 461,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New que",
+          "reason": "input"
+        },
+        {
+          "time": 463,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New quer",
+          "reason": "input"
+        },
+        {
+          "time": 464,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New query",
+          "reason": "input"
+        },
+        {
+          "time": 493,
+          "kind": "voice"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "name": "Dialog integration query clear submit focus",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 1178,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "M",
+          "reason": "input"
+        },
+        {
+          "time": 1181,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Ma",
+          "reason": "input"
+        },
+        {
+          "time": 1185,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Mad",
+          "reason": "input"
+        },
+        {
+          "time": 1188,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Madr",
+          "reason": "input"
+        },
+        {
+          "time": 1191,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Madri",
+          "reason": "input"
+        },
+        {
+          "time": 1194,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Madrid",
+          "reason": "input"
+        },
+        {
+          "time": 1230,
+          "kind": "change",
+          "id": "dialog",
+          "event": "click",
+          "native": true,
+          "value": "",
+          "reason": "clear"
+        },
+        {
+          "time": 1233,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "P",
+          "reason": "input"
+        },
+        {
+          "time": 1237,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Pr",
+          "reason": "input"
+        },
+        {
+          "time": 1240,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Pra",
+          "reason": "input"
+        },
+        {
+          "time": 1242,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Prag",
+          "reason": "input"
+        },
+        {
+          "time": 1244,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Pragu",
+          "reason": "input"
+        },
+        {
+          "time": 1246,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Prague",
+          "reason": "input"
+        },
+        {
+          "time": 1248,
+          "kind": "search",
+          "id": "dialog",
+          "event": "keydown",
+          "native": true,
+          "value": "Prague"
+        },
+        {
+          "time": 1249,
+          "kind": "submit",
+          "id": "dialog",
+          "data": [
+            [
+              "dialogQuery",
+              "Prague"
+            ]
+          ],
+          "active": "dialog-bar-input"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "name": "axe main static scan",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "browser": "webkit",
+      "name": "built Storybook query and clear",
+      "status": "PASS",
+      "detail": {
+        "storyValue": "Paris",
+        "after": ""
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "default geometry refs and semantics",
+      "status": "PASS",
+      "detail": {
+        "root": {
+          "x": 32,
+          "y": 76,
+          "width": 360,
+          "height": 56,
+          "right": 392,
+          "bottom": 132,
+          "display": "flex",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgb(236, 230, 240)",
+          "boxShadow": "none",
+          "outline": "3px none rgb(52, 49, 58)",
+          "borderRadius": "9999px"
+        },
+        "input": {
+          "x": 89,
+          "y": 81,
+          "width": 194,
+          "height": 46,
+          "right": 283,
+          "bottom": 127,
+          "display": "block",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "3px none rgb(52, 49, 58)",
+          "borderRadius": "0px"
+        },
+        "refs": {
+          "root": "DIV",
+          "input": "INPUT"
+        },
+        "attrs": {
+          "role": "searchbox",
+          "type": "text",
+          "label": "Find destinations",
+          "placeholder": "Find destinations",
+          "expanded": null,
+          "haspopup": null
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "fresh keyboard Tab and ShiftTab path",
+      "status": "PASS",
+      "detail": {
+        "first": "main-input",
+        "second": "Erase query",
+        "third": "trail",
+        "fourth": "after",
+        "backwards": "trail",
+        "webkitPlatformControlRequired": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "native Enter submits once and preserves input focus",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 462,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "P",
+          "reason": "input"
+        },
+        {
+          "time": 464,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Po",
+          "reason": "input"
+        },
+        {
+          "time": 465,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Por",
+          "reason": "input"
+        },
+        {
+          "time": 466,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Port",
+          "reason": "input"
+        },
+        {
+          "time": 467,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto",
+          "reason": "input"
+        },
+        {
+          "time": 467,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto ",
+          "reason": "input"
+        },
+        {
+          "time": 468,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto &",
+          "reason": "input"
+        },
+        {
+          "time": 469,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto & ",
+          "reason": "input"
+        },
+        {
+          "time": 474,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto & 東",
+          "reason": "input"
+        },
+        {
+          "time": 476,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto & 東京",
+          "reason": "input"
+        },
+        {
+          "time": 478,
+          "kind": "search",
+          "id": "main",
+          "event": "keydown",
+          "native": true,
+          "value": "Porto & 東京"
+        },
+        {
+          "time": 479,
+          "kind": "submit",
+          "id": "main",
+          "data": [
+            [
+              "query",
+              "Porto & 東京"
+            ]
+          ],
+          "active": "main-input"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "name": "clear callback reason count and focus",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 462,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "P",
+          "reason": "input"
+        },
+        {
+          "time": 464,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Po",
+          "reason": "input"
+        },
+        {
+          "time": 465,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Por",
+          "reason": "input"
+        },
+        {
+          "time": 466,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Port",
+          "reason": "input"
+        },
+        {
+          "time": 467,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto",
+          "reason": "input"
+        },
+        {
+          "time": 467,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto ",
+          "reason": "input"
+        },
+        {
+          "time": 468,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto &",
+          "reason": "input"
+        },
+        {
+          "time": 469,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto & ",
+          "reason": "input"
+        },
+        {
+          "time": 474,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto & 東",
+          "reason": "input"
+        },
+        {
+          "time": 476,
+          "kind": "change",
+          "id": "main",
+          "event": "input",
+          "native": true,
+          "value": "Porto & 東京",
+          "reason": "input"
+        },
+        {
+          "time": 478,
+          "kind": "search",
+          "id": "main",
+          "event": "keydown",
+          "native": true,
+          "value": "Porto & 東京"
+        },
+        {
+          "time": 479,
+          "kind": "submit",
+          "id": "main",
+          "data": [
+            [
+              "query",
+              "Porto & 東京"
+            ]
+          ],
+          "active": "main-input"
+        },
+        {
+          "time": 507,
+          "kind": "blur",
+          "id": "main"
+        },
+        {
+          "time": 509,
+          "kind": "change",
+          "id": "main",
+          "event": "click",
+          "native": true,
+          "value": "",
+          "reason": "clear"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "name": "controlled updating and frozen values",
+      "status": "PASS",
+      "detail": {
+        "updating": "Updated",
+        "frozen": "Frozen",
+        "logs": [
+          {
+            "time": 462,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "P",
+            "reason": "input"
+          },
+          {
+            "time": 464,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Po",
+            "reason": "input"
+          },
+          {
+            "time": 465,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Por",
+            "reason": "input"
+          },
+          {
+            "time": 466,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Port",
+            "reason": "input"
+          },
+          {
+            "time": 467,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Porto",
+            "reason": "input"
+          },
+          {
+            "time": 467,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Porto ",
+            "reason": "input"
+          },
+          {
+            "time": 468,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Porto &",
+            "reason": "input"
+          },
+          {
+            "time": 469,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Porto & ",
+            "reason": "input"
+          },
+          {
+            "time": 474,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Porto & 東",
+            "reason": "input"
+          },
+          {
+            "time": 476,
+            "kind": "change",
+            "id": "main",
+            "event": "input",
+            "native": true,
+            "value": "Porto & 東京",
+            "reason": "input"
+          },
+          {
+            "time": 478,
+            "kind": "search",
+            "id": "main",
+            "event": "keydown",
+            "native": true,
+            "value": "Porto & 東京"
+          },
+          {
+            "time": 479,
+            "kind": "submit",
+            "id": "main",
+            "data": [
+              [
+                "query",
+                "Porto & 東京"
+              ]
+            ],
+            "active": "main-input"
+          },
+          {
+            "time": 507,
+            "kind": "blur",
+            "id": "main"
+          },
+          {
+            "time": 509,
+            "kind": "change",
+            "id": "main",
+            "event": "click",
+            "native": true,
+            "value": "",
+            "reason": "clear"
+          },
+          {
+            "time": 548,
+            "kind": "blur",
+            "id": "main"
+          },
+          {
+            "time": 550,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "U",
+            "reason": "input"
+          },
+          {
+            "time": 553,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "Up",
+            "reason": "input"
+          },
+          {
+            "time": 557,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "Upd",
+            "reason": "input"
+          },
+          {
+            "time": 559,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "Upda",
+            "reason": "input"
+          },
+          {
+            "time": 561,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "Updat",
+            "reason": "input"
+          },
+          {
+            "time": 562,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "Update",
+            "reason": "input"
+          },
+          {
+            "time": 564,
+            "kind": "change",
+            "id": "controlled",
+            "event": "input",
+            "native": true,
+            "value": "Updated",
+            "reason": "input"
+          },
+          {
+            "time": 599,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "C",
+            "reason": "input"
+          },
+          {
+            "time": 600,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "Frozenh",
+            "reason": "input"
+          },
+          {
+            "time": 600,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "Frozena",
+            "reason": "input"
+          },
+          {
+            "time": 601,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "Frozenn",
+            "reason": "input"
+          },
+          {
+            "time": 601,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "Frozeng",
+            "reason": "input"
+          },
+          {
+            "time": 602,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "Frozene",
+            "reason": "input"
+          },
+          {
+            "time": 603,
+            "kind": "change",
+            "id": "frozen",
+            "event": "input",
+            "native": true,
+            "value": "Frozend",
+            "reason": "input"
+          }
+        ]
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "cancel-false cancels native submission",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 610,
+          "kind": "search",
+          "id": "cancel-false",
+          "event": "keydown",
+          "native": true,
+          "value": "cancel"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "name": "cancel-default cancels native submission",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 613,
+          "kind": "search",
+          "id": "cancel-default",
+          "event": "keydown",
+          "native": true,
+          "value": "cancel"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "name": "cancel-key cancels native submission",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 616,
+          "kind": "cancel-key"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "name": "accepted maxlength and required native constraints",
+      "status": "PASS",
+      "detail": {
+        "component": "abcde",
+        "native": "abcde",
+        "required": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "composition-confirmation Enter suppresses search callback",
+      "status": "PASS",
+      "detail": {
+        "logs": [],
+        "limit": "Synthetic composing key probe; real OS IME unverified"
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "Escape preserves native type=text query",
+      "status": "PASS",
+      "detail": {
+        "beforeEscape": "Updated",
+        "after": "Updated"
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "native reset restores initial uncontrolled pair and external owner",
+      "status": "PASS",
+      "detail": {
+        "component": "Initial",
+        "native": "Initial",
+        "external": "Outside",
+        "data": [
+          [
+            "q",
+            "Initial"
+          ],
+          [
+            "bare",
+            "Initial"
+          ],
+          [
+            "readonly",
+            "Read me"
+          ],
+          [
+            "bareReadonly",
+            "Read me"
+          ],
+          [
+            "legend",
+            "Legend"
+          ],
+          [
+            "bareLegend",
+            "Legend"
+          ],
+          [
+            "external",
+            "Outside"
+          ],
+          [
+            "bareExternal",
+            "Outside"
+          ]
+        ],
+        "logs": [
+          {
+            "time": 540,
+            "kind": "reset",
+            "id": "native"
+          }
+        ]
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "fieldset inherited disabled blocks edit clear and serialization",
+      "status": "PASS",
+      "detail": {
+        "disabledData": [
+          [
+            "q",
+            "Initial"
+          ],
+          [
+            "bare",
+            "Initial"
+          ],
+          [
+            "readonly",
+            "Read me"
+          ],
+          [
+            "bareReadonly",
+            "Read me"
+          ],
+          [
+            "legend",
+            "Legend"
+          ],
+          [
+            "bareLegend",
+            "Legend"
+          ],
+          [
+            "external",
+            "Outside"
+          ],
+          [
+            "bareExternal",
+            "Outside"
+          ]
+        ],
+        "logs": [],
+        "active": ""
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "first legend native exception stays editable",
+      "status": "PASS",
+      "detail": {
+        "data": [
+          [
+            "q",
+            "Initial"
+          ],
+          [
+            "bare",
+            "Initial"
+          ],
+          [
+            "readonly",
+            "Read me"
+          ],
+          [
+            "bareReadonly",
+            "Read me"
+          ],
+          [
+            "legend",
+            "Legend edit"
+          ],
+          [
+            "bareLegend",
+            "Legend edit"
+          ],
+          [
+            "external",
+            "Outside"
+          ],
+          [
+            "bareExternal",
+            "Outside"
+          ]
+        ]
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "readOnly focus serialization and no clear",
+      "status": "PASS",
+      "detail": {
+        "data": [
+          [
+            "q",
+            "Initial"
+          ],
+          [
+            "bare",
+            "Initial"
+          ],
+          [
+            "readonly",
+            "Read me"
+          ],
+          [
+            "bareReadonly",
+            "Read me"
+          ],
+          [
+            "legend",
+            "Legend edit"
+          ],
+          [
+            "bareLegend",
+            "Legend edit"
+          ],
+          [
+            "external",
+            "Outside"
+          ],
+          [
+            "bareExternal",
+            "Outside"
+          ]
+        ],
+        "value": "Read me"
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "external native form Enter serializes once",
+      "status": "PASS",
+      "detail": {
+        "logs": [
+          {
+            "time": 744,
+            "kind": "search",
+            "id": "external",
+            "event": "keydown",
+            "native": true,
+            "value": "Outside"
+          },
+          {
+            "time": 744,
+            "kind": "submit",
+            "id": "native",
+            "data": [
+              [
+                "q",
+                "Initial"
+              ],
+              [
+                "bare",
+                "Initial"
+              ],
+              [
+                "readonly",
+                "Read me"
+              ],
+              [
+                "bareReadonly",
+                "Read me"
+              ],
+              [
+                "legend",
+                "Legend edit"
+              ],
+              [
+                "bareLegend",
+                "Legend edit"
+              ],
+              [
+                "external",
+                "Outside"
+              ],
+              [
+                "bareExternal",
+                "Outside"
+              ]
+            ],
+            "active": "external-input"
+          }
+        ],
+        "data": [
+          [
+            "q",
+            "Initial"
+          ],
+          [
+            "bare",
+            "Initial"
+          ],
+          [
+            "readonly",
+            "Read me"
+          ],
+          [
+            "bareReadonly",
+            "Read me"
+          ],
+          [
+            "legend",
+            "Legend edit"
+          ],
+          [
+            "bareLegend",
+            "Legend edit"
+          ],
+          [
+            "external",
+            "Outside"
+          ],
+          [
+            "bareExternal",
+            "Outside"
+          ]
+        ]
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "accepted hidden root and input mirror native visibility",
+      "status": "FAIL",
+      "detail": {
+        "componentVisible": true,
+        "nativeVisible": false,
+        "inputVisible": false,
+        "bareInputVisible": false,
+        "component": {
+          "x": 32,
+          "y": 83,
+          "width": 360,
+          "height": 56,
+          "right": 392,
+          "bottom": 139,
+          "display": "flex",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgb(236, 230, 240)",
+          "boxShadow": "none",
+          "outline": "3px none rgb(52, 49, 58)",
+          "borderRadius": "9999px"
+        },
+        "native": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "display": "none",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "3px none rgb(52, 49, 58)",
+          "borderRadius": "0px"
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "inert root prevents focus like native",
+      "status": "PASS",
+      "detail": {
+        "active": "after"
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "stress 240 ltr material largefalse",
+      "status": "PASS",
+      "detail": {
+        "variant": {
+          "width": 240,
+          "dir": "ltr",
+          "mode": "light",
+          "brand": "material",
+          "large": false
+        },
+        "stress": {
+          "x": 33,
+          "y": 69,
+          "width": 240,
+          "height": 56,
+          "right": 273,
+          "bottom": 125,
+          "display": "flex",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgb(236, 230, 240)",
+          "boxShadow": "none",
+          "outline": "3px none rgb(52, 49, 58)",
+          "borderRadius": "9999px"
+        },
+        "parent": {
+          "x": 32,
+          "y": 68,
+          "width": 242,
+          "height": 85,
+          "right": 274,
+          "bottom": 153,
+          "display": "block",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "3px none rgb(52, 49, 58)",
+          "borderRadius": "0px"
+        },
+        "input": {
+          "x": 90,
+          "y": 74,
+          "width": 74,
+          "height": 46,
+          "right": 164,
+          "bottom": 120,
+          "display": "block",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "3px none rgb(52, 49, 58)",
+          "borderRadius": "0px"
+        },
+        "actionRects": [
+          {
+            "x": 168,
+            "y": 73,
+            "right": 216,
+            "bottom": 121,
+            "width": 48,
+            "height": 48
+          },
+          {
+            "x": 220,
+            "y": 73,
+            "right": 268,
+            "bottom": 121,
+            "width": 48,
+            "height": 48
+          }
+        ],
+        "overlaps": [
+          0,
+          0
+        ],
+        "overflow": {
+          "root": 0,
+          "body": 0,
+          "font": "16px",
+          "width": 390,
+          "client": 390
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "stress controls operable 240 ltr",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 387,
+          "kind": "change",
+          "id": "stress",
+          "event": "click",
+          "native": true,
+          "value": "",
+          "reason": "clear"
+        },
+        {
+          "time": 420,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "N",
+          "reason": "input"
+        },
+        {
+          "time": 422,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "Ne",
+          "reason": "input"
+        },
+        {
+          "time": 423,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New",
+          "reason": "input"
+        },
+        {
+          "time": 424,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New ",
+          "reason": "input"
+        },
+        {
+          "time": 425,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New q",
+          "reason": "input"
+        },
+        {
+          "time": 426,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New qu",
+          "reason": "input"
+        },
+        {
+          "time": 426,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New que",
+          "reason": "input"
+        },
+        {
+          "time": 427,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New quer",
+          "reason": "input"
+        },
+        {
+          "time": 428,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New query",
+          "reason": "input"
+        },
+        {
+          "time": 455,
+          "kind": "voice"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "name": "stress 320 rtl forest largetrue",
+      "status": "PASS",
+      "detail": {
+        "variant": {
+          "width": 320,
+          "dir": "rtl",
+          "mode": "dark",
+          "brand": "forest",
+          "large": true
+        },
+        "stress": {
+          "x": 37,
+          "y": 69,
+          "width": 320,
+          "height": 56,
+          "right": 357,
+          "bottom": 125,
+          "display": "flex",
+          "fontSize": "32px",
+          "lineHeight": "48px",
+          "color": "rgb(226, 231, 217)",
+          "background": "rgb(28, 33, 25)",
+          "boxShadow": "none",
+          "outline": "3px none rgb(226, 231, 217)",
+          "borderRadius": "9999px"
+        },
+        "parent": {
+          "x": 36,
+          "y": 68,
+          "width": 322,
+          "height": 84,
+          "right": 358,
+          "bottom": 152,
+          "display": "block",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "color": "rgb(226, 231, 217)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "3px none rgb(226, 231, 217)",
+          "borderRadius": "0px"
+        },
+        "input": {
+          "x": 146,
+          "y": 74,
+          "width": 154,
+          "height": 46,
+          "right": 300,
+          "bottom": 120,
+          "display": "block",
+          "fontSize": "32px",
+          "lineHeight": "48px",
+          "color": "rgb(226, 231, 217)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "3px none rgb(226, 231, 217)",
+          "borderRadius": "0px"
+        },
+        "actionRects": [
+          {
+            "x": 94,
+            "y": 73,
+            "right": 142,
+            "bottom": 121,
+            "width": 48,
+            "height": 48
+          },
+          {
+            "x": 42,
+            "y": 73,
+            "right": 90,
+            "bottom": 121,
+            "width": 48,
+            "height": 48
+          }
+        ],
+        "overlaps": [
+          0,
+          0
+        ],
+        "overflow": {
+          "root": 0,
+          "body": 0,
+          "font": "32px",
+          "width": 390,
+          "client": 390
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "stress controls operable 320 rtl",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 413,
+          "kind": "change",
+          "id": "stress",
+          "event": "click",
+          "native": true,
+          "value": "",
+          "reason": "clear"
+        },
+        {
+          "time": 447,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "N",
+          "reason": "input"
+        },
+        {
+          "time": 449,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "Ne",
+          "reason": "input"
+        },
+        {
+          "time": 451,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New",
+          "reason": "input"
+        },
+        {
+          "time": 452,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New ",
+          "reason": "input"
+        },
+        {
+          "time": 453,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New q",
+          "reason": "input"
+        },
+        {
+          "time": 454,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New qu",
+          "reason": "input"
+        },
+        {
+          "time": 454,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New que",
+          "reason": "input"
+        },
+        {
+          "time": 455,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New quer",
+          "reason": "input"
+        },
+        {
+          "time": 459,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New query",
+          "reason": "input"
+        },
+        {
+          "time": 497,
+          "kind": "voice"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "name": "stress 360 rtl expressive largefalse",
+      "status": "PASS",
+      "detail": {
+        "variant": {
+          "width": 360,
+          "dir": "rtl",
+          "mode": "light",
+          "brand": "expressive",
+          "large": false
+        },
+        "stress": {
+          "x": 31,
+          "y": 69,
+          "width": 326,
+          "height": 56,
+          "right": 357,
+          "bottom": 125,
+          "display": "flex",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(79, 36, 57)",
+          "background": "rgb(255, 224, 235)",
+          "boxShadow": "none",
+          "outline": "3px none rgb(79, 36, 57)",
+          "borderRadius": "9999px"
+        },
+        "parent": {
+          "x": 30,
+          "y": 68,
+          "width": 328,
+          "height": 85,
+          "right": 358,
+          "bottom": 153,
+          "display": "block",
+          "fontSize": "16px",
+          "lineHeight": "normal",
+          "color": "rgb(79, 36, 57)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "3px none rgb(79, 36, 57)",
+          "borderRadius": "0px"
+        },
+        "input": {
+          "x": 140,
+          "y": 74,
+          "width": 160,
+          "height": 46,
+          "right": 300,
+          "bottom": 120,
+          "display": "block",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "color": "rgb(79, 36, 57)",
+          "background": "rgba(0, 0, 0, 0)",
+          "boxShadow": "none",
+          "outline": "3px none rgb(79, 36, 57)",
+          "borderRadius": "0px"
+        },
+        "actionRects": [
+          {
+            "x": 88,
+            "y": 73,
+            "right": 136,
+            "bottom": 121,
+            "width": 48,
+            "height": 48
+          },
+          {
+            "x": 36,
+            "y": 73,
+            "right": 84,
+            "bottom": 121,
+            "width": 48,
+            "height": 48
+          }
+        ],
+        "overlaps": [
+          0,
+          0
+        ],
+        "overflow": {
+          "root": 0,
+          "body": 0,
+          "font": "16px",
+          "width": 390,
+          "client": 390
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "stress controls operable 360 rtl",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 384,
+          "kind": "change",
+          "id": "stress",
+          "event": "click",
+          "native": true,
+          "value": "",
+          "reason": "clear"
+        },
+        {
+          "time": 412,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "N",
+          "reason": "input"
+        },
+        {
+          "time": 414,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "Ne",
+          "reason": "input"
+        },
+        {
+          "time": 415,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New",
+          "reason": "input"
+        },
+        {
+          "time": 416,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New ",
+          "reason": "input"
+        },
+        {
+          "time": 417,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New q",
+          "reason": "input"
+        },
+        {
+          "time": 418,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New qu",
+          "reason": "input"
+        },
+        {
+          "time": 419,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New que",
+          "reason": "input"
+        },
+        {
+          "time": 420,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New quer",
+          "reason": "input"
+        },
+        {
+          "time": 427,
+          "kind": "change",
+          "id": "stress",
+          "event": "input",
+          "native": true,
+          "value": "New query",
+          "reason": "input"
+        },
+        {
+          "time": 462,
+          "kind": "voice"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "name": "Dialog integration query clear submit focus",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 1223,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "M",
+          "reason": "input"
+        },
+        {
+          "time": 1232,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Ma",
+          "reason": "input"
+        },
+        {
+          "time": 1235,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Mad",
+          "reason": "input"
+        },
+        {
+          "time": 1236,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Madr",
+          "reason": "input"
+        },
+        {
+          "time": 1238,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Madri",
+          "reason": "input"
+        },
+        {
+          "time": 1240,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Madrid",
+          "reason": "input"
+        },
+        {
+          "time": 1287,
+          "kind": "change",
+          "id": "dialog",
+          "event": "click",
+          "native": true,
+          "value": "",
+          "reason": "clear"
+        },
+        {
+          "time": 1291,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "P",
+          "reason": "input"
+        },
+        {
+          "time": 1294,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Pr",
+          "reason": "input"
+        },
+        {
+          "time": 1295,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Pra",
+          "reason": "input"
+        },
+        {
+          "time": 1297,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Prag",
+          "reason": "input"
+        },
+        {
+          "time": 1298,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Pragu",
+          "reason": "input"
+        },
+        {
+          "time": 1299,
+          "kind": "change",
+          "id": "dialog",
+          "event": "input",
+          "native": true,
+          "value": "Prague",
+          "reason": "input"
+        },
+        {
+          "time": 1300,
+          "kind": "search",
+          "id": "dialog",
+          "event": "keydown",
+          "native": true,
+          "value": "Prague"
+        },
+        {
+          "time": 1301,
+          "kind": "submit",
+          "id": "dialog",
+          "data": [
+            [
+              "dialogQuery",
+              "Prague"
+            ]
+          ],
+          "active": "dialog-bar-input"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "name": "axe main static scan",
+      "status": "PASS",
+      "detail": []
+    }
+  ],
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "console": [],
+  "motion": [],
+  "source": "audit-v1.ts",
+  "finishedAt": "2026-11-29T18:03:52.840Z"
+}

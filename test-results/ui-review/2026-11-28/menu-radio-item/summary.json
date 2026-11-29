@@ -1,0 +1,355 @@
+{
+  "component": "MenuRadioItem",
+  "slug": "menu-radio-item",
+  "overallResult": "FAIL",
+  "status": "FAIL",
+  "discoverySavedAt": "2026-11-29T20:06:27.421Z",
+  "firstUiCheckAt": "2026-11-29T20:09:22.554Z",
+  "completedAt": "2026-11-29T20:32:13.395Z",
+  "worktree": "/Users/abriginets/react-md3e",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "reviewer": "/root/qa_menu_radio_item",
+  "inventory": {
+    "path": "test-results/ui-review/2026-11-28/menu-radio-item/initial-inventory.md",
+    "version": 1,
+    "sha256": "b1088d6fa8fb4bf7c92ddb3438b03750aaf8e61350e4dbbe4cea56eedd56c0ef",
+    "amendments": [
+      "test-results/ui-review/2026-11-28/menu-radio-item/motion-preflight-v1.md",
+      "test-results/ui-review/2026-11-28/menu-radio-item/amendments-v1.md",
+      "test-results/ui-review/2026-11-28/menu-radio-item/focus-invariant-amendment-v3.md",
+      "test-results/ui-review/2026-11-28/menu-radio-item/layout-lead-amendment-v4.md"
+    ]
+  },
+  "browsers": [
+    {
+      "name": "Chromium",
+      "version": "156.0.8078.4",
+      "os": "Darwin arm64"
+    },
+    {
+      "name": "Firefox",
+      "version": "157.0",
+      "os": "Darwin arm64",
+      "environment": "per-owner CFFIXED_USER_HOME control"
+    },
+    {
+      "name": "WebKit",
+      "version": "27.2",
+      "os": "Darwin arm64"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "PASS",
+      "invariantIds": [
+        "MRI-01",
+        "MRI-02",
+        "MRI-03",
+        "MRI-04"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-radio-item/core-results-v1.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/completion-results-v2.json"
+      ],
+      "limits": "Explicit selection, item cancellation and controlled/disabled scope. Group-dismissal policy is a proposal, not a defect. Native form/reset API not applicable."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "MRI-05",
+        "MRI-09",
+        "MRI-11"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-radio-item/rapid-results-v3.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/focus-contrast-v3.json"
+      ],
+      "limits": "Navigation/rapid recovery pass, but mixed-input Firefox focus presentation fails."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "MRI-06",
+        "MRI-11",
+        "MRI-07L"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-radio-item/images/focus-comparison-v4.png",
+        "test-results/ui-review/2026-11-28/menu-radio-item/images/chromium-visual-contact.png",
+        "test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-visual-contact.png",
+        "test-results/ui-review/2026-11-28/menu-radio-item/images/webkit-visual-contact.png",
+        "test-results/ui-review/2026-11-28/menu-radio-item/layout-boundary-results-v5.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/images/layout-controls-contact-v5.png"
+      ],
+      "limits": "Actual vision review; Firefox focus contrast defect. Figma not inspected. Lead-informed Chromium320px default-size200% typography/long-shortcut scene confirms0px label/support column and1176px first row; shared-layout consolidation required."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "MRI-08"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-radio-item/motion-results-v2.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/native-frame-scan-v3.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/native-exit-provenance-v4.json"
+      ],
+      "limits": "Expressive normal sampled spatial passes all engines. Chromium reduced/standard entries have55/53.3ms rAF gaps versus predeclared50ms. Native frames viewed; no implicit PASS."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "invariantIds": [
+        "MRI-07",
+        "MRI-08",
+        "MRI-07L"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-radio-item/boundary-results-v1.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/motion-results-v2.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/layout-boundary-results-v5.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/images/layout-controls-contact-v5.png"
+      ],
+      "limits": "Static resize/wrapping and sampled natural glyph dimensions pass; cadence-limited intermediate claims remain unverified. Lead-informed Chromium320px default-size200% typography/long-shortcut scene confirms0px label/support column and1176px first row; shared-layout consolidation required."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "invariantIds": [
+        "MRI-04",
+        "MRI-06",
+        "MRI-11",
+        "MRI-07L"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-radio-item/focus-contrast-v3.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/completion-results-v2.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/core-results-v1.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/layout-boundary-results-v5.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/images/layout-controls-contact-v5.png"
+      ],
+      "limits": "Manual focus defect despite axe19 passes/0 violations per engine. Axe incomplete color/name checks retained; physical AT unverified. Lead-informed Chromium320px default-size200% typography/long-shortcut scene confirms0px label/support column and1176px first row; shared-layout consolidation required."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "invariantIds": [
+        "MRI-05",
+        "MRI-11"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-radio-item/boundary-results-v1.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/completion-results-v2.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/focus-control-v1.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/focus-contrast-v3.json"
+      ],
+      "limits": "Actual navigation/selection/Tab/Shift+Tab mechanics pass; Firefox mixed-input cue fails."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "invariantIds": [
+        "MRI-02",
+        "MRI-07"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-radio-item/completion-results-v2.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/boundary-results-v1.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/images/chromium-touch.png"
+      ],
+      "limits": "Chromium emulated touch, actual390px CSS viewport and coarse48px target. Physical devices not tested."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "invariantIds": [
+        "MRI-07",
+        "MRI-09",
+        "MRI-07L"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-radio-item/boundary-results-v1.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/completion-results-v2.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/layout-boundary-results-v5.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/images/layout-controls-contact-v5.png"
+      ],
+      "limits": "Declared320x560,500x320, larger text, scrolling and open resize in three engines; finite matrix. Lead-informed Chromium320px default-size200% typography/long-shortcut scene confirms0px label/support column and1176px first row; shared-layout consolidation required."
+    },
+    {
+      "category": "Integration",
+      "status": "PASS",
+      "invariantIds": [
+        "MRI-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-radio-item/core-results-v1.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/completion-results-v2.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/rapid-results-v3.json"
+      ],
+      "limits": "Overflow-hidden/transformed parent, Dialog/submenu, RTL nested selection and activation after native entry interruption. Hosts are not separately audited."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "FAIL",
+      "invariantIds": [
+        "MRI-06",
+        "MRI-11",
+        "MRI-07L"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-radio-item/focus-contrast-v3.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/boundary-results-v1.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-visual-contact.png",
+        "test-results/ui-review/2026-11-28/menu-radio-item/layout-boundary-results-v5.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/images/layout-controls-contact-v5.png"
+      ],
+      "limits": "Light-theme Firefox focus fails. Other light/dark/vibrant states viewed. WebKit real UA forced-color substitution unverified. Lead-informed Chromium320px default-size200% typography/long-shortcut scene confirms0px label/support column and1176px first row; shared-layout consolidation required."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "invariantIds": [
+        "MRI-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-radio-item/boundary-results-v1.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/completion-results-v2.json"
+      ],
+      "limits": "Actual RTL labels/slots, ArrowLeft submenu and radio selection; representative content only."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "MRI-10"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-radio-item/boundary-results-v1.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/images/chromium-production-next.png"
+      ],
+      "limits": "Production hydrated radio selection/reopen has no console errors, HTTP200 and server trigger text; dedicated server-authored item SSR not exercised."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "MRI-10"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-radio-item/report.md"
+      ],
+      "limits": "No actual server-authored MenuRadioItem streaming/RSC proof; no bare Node react-server import used as oracle."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "invariantIds": [
+        "MRI-10",
+        "MRI-11",
+        "MRI-07L"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-radio-item/core-results-v1.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/focus-contrast-v3.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/layout-boundary-results-v5.json",
+        "test-results/ui-review/2026-11-28/menu-radio-item/images/layout-controls-contact-v5.png"
+      ],
+      "limits": "Actual Chromium156.0.8078.4, Firefox157.0, WebKit27.2 on macOS arm64; Firefox focus defect. No iOS/Windows/Linux claims. Lead-informed Chromium320px default-size200% typography/long-shortcut scene confirms0px label/support column and1176px first row; shared-layout consolidation required."
+    }
+  ],
+  "findingsCount": 3,
+  "confirmedFindingsCount": 2,
+  "proposedFindingsCount": 1,
+  "methodologyGaps": [
+    "Initial immediate focus reads raced deferred typeahead and invalidated dependent Space assertions; preserved and rerun with actual focus synchronization.",
+    "Retained closing DOM was prematurely checked at40/100/300ms; source-supported completion controls reran Tab, touch, nested and rapid interaction without weakening duration limits.",
+    "Initial fixed popup-top spatial assumption was corrected to source-derived trigger-edge gap0–4.2px before v2 reruns; all original failures retained.",
+    "Chromium v2 reduced/standard entry rAF gaps55/53.3ms exceed predeclared50ms; native videos reviewed, affected claims remain UNVERIFIED.",
+    "First native decode used cached ffmpeg1011 without a VP9 decoder. Explicit libvpx-vp9 in ffmpeg1013 succeeded; failed original script retained.",
+    "Initial native contact time choices missed some entry intervals; frame scan located native entry and produced meaningful viewed crops, with provenance.",
+    "Existing Menu tests do not assert mixed pointer-to-keyboard focus contrast on radio items in Firefox; outline-width alone is not a painted-outline oracle.",
+    "Axe scan has incomplete color-contrast/name checks; no automated-only accessibility signoff. WebKit forced-colors media match is not real UA adjustment evidence.",
+    "Parent shared-layout lead arrived after initial report; exposure/source amendment saved before one bounded new four-control scene. Original report/findings/summary retained. Fresh void-callback module confirmed identical geometry."
+  ],
+  "unverified": [
+    "Chromium reduced/standard entry complete intermediate geometry guarantee due50ms cadence criterion failures.",
+    "Direct server-authored MenuRadioItem SSR/RSC/streaming.",
+    "Real WebKit UA forced-color adjustment; CSS.supports=false and native controls demonstrate unsupported host behavior.",
+    "Physical touch, real assistive technology and other OS/browser versions.",
+    "Full text-contrast palette/variant sweep; axe incomplete checks retained.",
+    "Figma node/pixel parity; not inspected.",
+    "Exact Google video timing, sub-frame certainty and velocity-preserving physical motion.",
+    "Human baseline approval; no candidates or signoff requested.",
+    "New200% typography/long-shortcut/default-size boundary tested only in Chromium; no new Firefox/WebKit/native zoom claim."
+  ],
+  "notApplicable": [
+    {
+      "category": "Native form/fieldset/reset",
+      "rationale": "MenuRadioItem is a menu role/div API without name/form/checked/defaultChecked or form participation contract."
+    },
+    {
+      "category": "Polymorphic render",
+      "rationale": "No render/component polymorphic item API is public."
+    },
+    {
+      "category": "Continuous animation",
+      "rationale": "Only transient parent unfolding and press/selection effects apply."
+    }
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/chromium-initial.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/chromium-keyboard-focus.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/chromium-rtl-dark-vibrant.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/chromium-visual-contact.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-visual-contact.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/webkit-visual-contact.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/chromium-normal-expressive-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-normal-expressive-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/webkit-normal-expressive-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-focus-control-keyboard.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-focus-control-pointer-then-Home.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/chromium-normal-expressive-native-selected-v3.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-normal-expressive-native-selected-v3.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/webkit-normal-expressive-native-selected-v3.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/chromium-normal-standard-native-selected-v3.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/chromium-reduce-expressive-native-selected-v3.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-reduce-expressive-native-selected-v3.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/webkit-reduce-expressive-native-selected-v3.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/focus-comparison-v4.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/chromium-normal-expressive-native-exit-v4.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-normal-expressive-native-exit-v4.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/webkit-normal-expressive-native-exit-v4.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/chromium-normal-standard-native-exit-v4.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/chromium-storybook-selection.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/chromium-touch.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/chromium-dialog-after-choice.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/chromium-production-next.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/chromium-reduce-expressive-native-exit-v4.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-reduce-expressive-native-exit-v4.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/webkit-reduce-expressive-native-exit-v4.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/layout-controls-contact-v4.png",
+    "test-results/ui-review/2026-11-28/menu-radio-item/images/layout-controls-contact-v5.png"
+  ],
+  "imagesViewedCount": 32,
+  "contactsDescribeCropsOnly": true,
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/menu-radio-item/source-access-control.json"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/menu-radio-item/source-local/"
+  ],
+  "localOnlyDoNotPublishReason": "Whole externally copyrighted MD3 rendered text and unsanitized initial source metadata remain local; exact URLs and paraphrased access metadata are public-safe.",
+  "commandsClosed": true,
+  "browsersClosed": true,
+  "baselineChanges": false,
+  "baselineApproval": false,
+  "productSourceChanges": false,
+  "productTestChanges": false,
+  "issuesCreated": 0,
+  "uploadsPerformed": 0,
+  "handoff": "MRI-F01 medium/P2 confirmed Firefox focus contrast; MRI-F03 medium/P2 confirmed shared layout defect for root consolidation; MRI-F02 low/P3 documentation proposal. No fixes. Independent re-verification needed.",
+  "originalPreLayoutCompletedAt": "2026-11-29T20:28:10.113Z"
+}

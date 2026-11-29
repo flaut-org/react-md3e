@@ -1,0 +1,1106 @@
+{
+  "startedAt": "2026-11-28T19:43:19.957Z",
+  "checks": [
+    {
+      "browser": "chromium",
+      "name": "repair control hit testing after scroll",
+      "status": "PASS",
+      "data": {
+        "before": {
+          "y": 1137.15625,
+          "viewport": 960,
+          "scrollY": 0
+        },
+        "after": {
+          "y": 599.15625,
+          "viewport": 960,
+          "scrollY": 538,
+          "points": [
+            {
+              "fraction": 0.25,
+              "hit": true
+            },
+            {
+              "fraction": 0.5,
+              "hit": true
+            },
+            {
+              "fraction": 0.75,
+              "hit": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "axe repair focusable diagnostic event log",
+      "status": "PASS",
+      "data": {
+        "violations": 0,
+        "passes": 20
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "light role mapping and icon contrast",
+      "status": "PASS",
+      "data": [
+        {
+          "role": "primaryContainer",
+          "fg": "rgb(73, 60, 108)",
+          "bg": "rgb(212, 195, 253)",
+          "ratio": 6.068376798751465,
+          "expectedBg": "light-dark(#d4c3fd, #574d72)"
+        },
+        {
+          "role": "secondaryContainer",
+          "fg": "rgb(85, 79, 99)",
+          "bg": "rgb(232, 222, 248)",
+          "ratio": 6.0470048106025684,
+          "expectedBg": "light-dark(#e8def8, #3e384c)"
+        },
+        {
+          "role": "tertiaryContainer",
+          "fg": "rgb(95, 57, 86)",
+          "bg": "rgb(244, 191, 227)",
+          "ratio": 6.077466100551366,
+          "expectedBg": "light-dark(#f4bfe3, #f4bfe3)"
+        },
+        {
+          "role": "primary",
+          "fg": "rgb(253, 247, 255)",
+          "bg": "rgb(101, 87, 137)",
+          "ratio": 6.0786351164331025,
+          "expectedBg": "light-dark(#655789, #cdc0ec)"
+        },
+        {
+          "role": "secondary",
+          "fg": "rgb(253, 247, 255)",
+          "bg": "rgb(98, 92, 113)",
+          "ratio": 6.058679082427226,
+          "expectedBg": "light-dark(#625c71, #cbc2db)"
+        },
+        {
+          "role": "tertiary",
+          "fg": "rgb(255, 247, 249)",
+          "bg": "rgb(123, 82, 112)",
+          "ratio": 6.068760276936631,
+          "expectedBg": "light-dark(#7b5270, #ffcfef)"
+        },
+        {
+          "role": "surface",
+          "fg": "rgb(101, 87, 137)",
+          "bg": "rgb(236, 230, 240)",
+          "ratio": 5.230126349417333,
+          "expectedBg": "light-dark(#ece6f0, #211e26)"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "name": "dark role mapping and icon contrast",
+      "status": "PASS",
+      "data": [
+        {
+          "role": "primaryContainer",
+          "fg": "rgb(233, 222, 255)",
+          "bg": "rgb(87, 77, 114)",
+          "ratio": 6.0363729211297645,
+          "expectedBg": "light-dark(#d4c3fd, #574d72)"
+        },
+        {
+          "role": "secondaryContainer",
+          "fg": "rgb(196, 187, 212)",
+          "bg": "rgb(62, 56, 76)",
+          "ratio": 6.08365242165844,
+          "expectedBg": "light-dark(#e8def8, #3e384c)"
+        },
+        {
+          "role": "tertiaryContainer",
+          "fg": "rgb(95, 57, 86)",
+          "bg": "rgb(244, 191, 227)",
+          "ratio": 6.077466100551366,
+          "expectedBg": "light-dark(#f4bfe3, #f4bfe3)"
+        },
+        {
+          "role": "primary",
+          "fg": "rgb(68, 58, 95)",
+          "bg": "rgb(205, 192, 236)",
+          "ratio": 6.123681221798695,
+          "expectedBg": "light-dark(#655789, #cdc0ec)"
+        },
+        {
+          "role": "secondary",
+          "fg": "rgb(67, 61, 81)",
+          "bg": "rgb(203, 194, 219)",
+          "ratio": 6.063743825066104,
+          "expectedBg": "light-dark(#625c71, #cbc2db)"
+        },
+        {
+          "role": "tertiary",
+          "fg": "rgb(105, 65, 95)",
+          "bg": "rgb(255, 207, 239)",
+          "ratio": 6.115558051430478,
+          "expectedBg": "light-dark(#7b5270, #ffcfef)"
+        },
+        {
+          "role": "surface",
+          "fg": "rgb(205, 192, 236)",
+          "bg": "rgb(33, 30, 38)",
+          "ratio": 9.658366033228527,
+          "expectedBg": "light-dark(#ece6f0, #211e26)"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "name": "rest hover held and focused elevation compare",
+      "status": "FAIL",
+      "error": "Error: Default held press retains hover elevation instead of resting",
+      "stack": "Error: Default held press retains hover elevation instead of resting\n    at insist (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:13:60)\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:25:1136\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:14:85)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:25:3"
+    },
+    {
+      "browser": "chromium",
+      "name": "disable while held cleanup and remount",
+      "status": "PASS",
+      "data": {
+        "disabled": true,
+        "cleanup": 0,
+        "logs": [
+          {
+            "time": 701.1999999880791,
+            "type": "action",
+            "detail": 1
+          }
+        ],
+        "reMounted": true
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "Tooltip forwarding through Fab",
+      "status": "FAIL",
+      "error": "TimeoutError: locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('tooltip') to be visible\u001b[22m\n",
+      "stack": "locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('tooltip') to be visible\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:27:153\n    at async check (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:14:85)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:27:3"
+    },
+    {
+      "browser": "chromium",
+      "name": "forced colors focus outline",
+      "status": "FAIL",
+      "error": "Error: Focus outline missing",
+      "stack": "Error: Focus outline missing\n    at insist (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:13:60)\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:28:470\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:14:85)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:28:196"
+    },
+    {
+      "browser": "firefox",
+      "name": "repair control hit testing after scroll",
+      "status": "PASS",
+      "data": {
+        "before": {
+          "y": 1146.1666259765625,
+          "viewport": 960,
+          "scrollY": 0
+        },
+        "after": {
+          "y": 597.1666870117188,
+          "viewport": 960,
+          "scrollY": 549,
+          "points": [
+            {
+              "fraction": 0.25,
+              "hit": true
+            },
+            {
+              "fraction": 0.5,
+              "hit": true
+            },
+            {
+              "fraction": 0.75,
+              "hit": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "axe repair focusable diagnostic event log",
+      "status": "PASS",
+      "data": {
+        "violations": 0,
+        "passes": 20
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "light role mapping and icon contrast",
+      "status": "PASS",
+      "data": [
+        {
+          "role": "primaryContainer",
+          "fg": "rgb(73, 60, 108)",
+          "bg": "rgb(212, 195, 253)",
+          "ratio": 6.068376798751465,
+          "expectedBg": "light-dark(#d4c3fd, #574d72)"
+        },
+        {
+          "role": "secondaryContainer",
+          "fg": "rgb(85, 79, 99)",
+          "bg": "rgb(232, 222, 248)",
+          "ratio": 6.0470048106025684,
+          "expectedBg": "light-dark(#e8def8, #3e384c)"
+        },
+        {
+          "role": "tertiaryContainer",
+          "fg": "rgb(95, 57, 86)",
+          "bg": "rgb(244, 191, 227)",
+          "ratio": 6.077466100551366,
+          "expectedBg": "light-dark(#f4bfe3, #f4bfe3)"
+        },
+        {
+          "role": "primary",
+          "fg": "rgb(253, 247, 255)",
+          "bg": "rgb(101, 87, 137)",
+          "ratio": 6.0786351164331025,
+          "expectedBg": "light-dark(#655789, #cdc0ec)"
+        },
+        {
+          "role": "secondary",
+          "fg": "rgb(253, 247, 255)",
+          "bg": "rgb(98, 92, 113)",
+          "ratio": 6.058679082427226,
+          "expectedBg": "light-dark(#625c71, #cbc2db)"
+        },
+        {
+          "role": "tertiary",
+          "fg": "rgb(255, 247, 249)",
+          "bg": "rgb(123, 82, 112)",
+          "ratio": 6.068760276936631,
+          "expectedBg": "light-dark(#7b5270, #ffcfef)"
+        },
+        {
+          "role": "surface",
+          "fg": "rgb(101, 87, 137)",
+          "bg": "rgb(236, 230, 240)",
+          "ratio": 5.230126349417333,
+          "expectedBg": "light-dark(#ece6f0, #211e26)"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "name": "dark role mapping and icon contrast",
+      "status": "PASS",
+      "data": [
+        {
+          "role": "primaryContainer",
+          "fg": "rgb(233, 222, 255)",
+          "bg": "rgb(87, 77, 114)",
+          "ratio": 6.0363729211297645,
+          "expectedBg": "light-dark(#d4c3fd, #574d72)"
+        },
+        {
+          "role": "secondaryContainer",
+          "fg": "rgb(196, 187, 212)",
+          "bg": "rgb(62, 56, 76)",
+          "ratio": 6.08365242165844,
+          "expectedBg": "light-dark(#e8def8, #3e384c)"
+        },
+        {
+          "role": "tertiaryContainer",
+          "fg": "rgb(95, 57, 86)",
+          "bg": "rgb(244, 191, 227)",
+          "ratio": 6.077466100551366,
+          "expectedBg": "light-dark(#f4bfe3, #f4bfe3)"
+        },
+        {
+          "role": "primary",
+          "fg": "rgb(68, 58, 95)",
+          "bg": "rgb(205, 192, 236)",
+          "ratio": 6.123681221798695,
+          "expectedBg": "light-dark(#655789, #cdc0ec)"
+        },
+        {
+          "role": "secondary",
+          "fg": "rgb(67, 61, 81)",
+          "bg": "rgb(203, 194, 219)",
+          "ratio": 6.063743825066104,
+          "expectedBg": "light-dark(#625c71, #cbc2db)"
+        },
+        {
+          "role": "tertiary",
+          "fg": "rgb(105, 65, 95)",
+          "bg": "rgb(255, 207, 239)",
+          "ratio": 6.115558051430478,
+          "expectedBg": "light-dark(#7b5270, #ffcfef)"
+        },
+        {
+          "role": "surface",
+          "fg": "rgb(205, 192, 236)",
+          "bg": "rgb(33, 30, 38)",
+          "ratio": 9.658366033228527,
+          "expectedBg": "light-dark(#ece6f0, #211e26)"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "name": "rest hover held and focused elevation compare",
+      "status": "FAIL",
+      "error": "Error: Default held press retains hover elevation instead of resting",
+      "stack": "Error: Default held press retains hover elevation instead of resting\n    at insist (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:13:60)\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:25:1136\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:14:85)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:25:3"
+    },
+    {
+      "browser": "firefox",
+      "name": "disable while held cleanup and remount",
+      "status": "PASS",
+      "data": {
+        "disabled": true,
+        "cleanup": 0,
+        "logs": [
+          {
+            "time": 749,
+            "type": "action",
+            "detail": 1
+          }
+        ],
+        "reMounted": true
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "Tooltip forwarding through Fab",
+      "status": "FAIL",
+      "error": "TimeoutError: locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('tooltip') to be visible\u001b[22m\n",
+      "stack": "locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('tooltip') to be visible\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:27:153\n    at async check (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:14:85)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:27:3"
+    },
+    {
+      "browser": "firefox",
+      "name": "forced colors focus outline",
+      "status": "FAIL",
+      "error": "Error: Focus outline missing",
+      "stack": "Error: Focus outline missing\n    at insist (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:13:60)\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:28:470\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:14:85)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:28:196"
+    },
+    {
+      "browser": "webkit",
+      "name": "repair control hit testing after scroll",
+      "status": "PASS",
+      "data": {
+        "before": {
+          "y": 1137.15625,
+          "viewport": 960,
+          "scrollY": 0
+        },
+        "after": {
+          "y": 599.15625,
+          "viewport": 960,
+          "scrollY": 538,
+          "points": [
+            {
+              "fraction": 0.25,
+              "hit": true
+            },
+            {
+              "fraction": 0.5,
+              "hit": true
+            },
+            {
+              "fraction": 0.75,
+              "hit": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "axe repair focusable diagnostic event log",
+      "status": "PASS",
+      "data": {
+        "violations": 0,
+        "passes": 20
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "light role mapping and icon contrast",
+      "status": "PASS",
+      "data": [
+        {
+          "role": "primaryContainer",
+          "fg": "rgb(73, 60, 108)",
+          "bg": "rgb(212, 195, 253)",
+          "ratio": 6.068376798751465,
+          "expectedBg": "light-dark(#d4c3fd, #574d72)"
+        },
+        {
+          "role": "secondaryContainer",
+          "fg": "rgb(85, 79, 99)",
+          "bg": "rgb(232, 222, 248)",
+          "ratio": 6.0470048106025684,
+          "expectedBg": "light-dark(#e8def8, #3e384c)"
+        },
+        {
+          "role": "tertiaryContainer",
+          "fg": "rgb(95, 57, 86)",
+          "bg": "rgb(244, 191, 227)",
+          "ratio": 6.077466100551366,
+          "expectedBg": "light-dark(#f4bfe3, #f4bfe3)"
+        },
+        {
+          "role": "primary",
+          "fg": "rgb(253, 247, 255)",
+          "bg": "rgb(101, 87, 137)",
+          "ratio": 6.0786351164331025,
+          "expectedBg": "light-dark(#655789, #cdc0ec)"
+        },
+        {
+          "role": "secondary",
+          "fg": "rgb(253, 247, 255)",
+          "bg": "rgb(98, 92, 113)",
+          "ratio": 6.058679082427226,
+          "expectedBg": "light-dark(#625c71, #cbc2db)"
+        },
+        {
+          "role": "tertiary",
+          "fg": "rgb(255, 247, 249)",
+          "bg": "rgb(123, 82, 112)",
+          "ratio": 6.068760276936631,
+          "expectedBg": "light-dark(#7b5270, #ffcfef)"
+        },
+        {
+          "role": "surface",
+          "fg": "rgb(101, 87, 137)",
+          "bg": "rgb(236, 230, 240)",
+          "ratio": 5.230126349417333,
+          "expectedBg": "light-dark(#ece6f0, #211e26)"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "name": "dark role mapping and icon contrast",
+      "status": "PASS",
+      "data": [
+        {
+          "role": "primaryContainer",
+          "fg": "rgb(233, 222, 255)",
+          "bg": "rgb(87, 77, 114)",
+          "ratio": 6.0363729211297645,
+          "expectedBg": "light-dark(#d4c3fd, #574d72)"
+        },
+        {
+          "role": "secondaryContainer",
+          "fg": "rgb(196, 187, 212)",
+          "bg": "rgb(62, 56, 76)",
+          "ratio": 6.08365242165844,
+          "expectedBg": "light-dark(#e8def8, #3e384c)"
+        },
+        {
+          "role": "tertiaryContainer",
+          "fg": "rgb(95, 57, 86)",
+          "bg": "rgb(244, 191, 227)",
+          "ratio": 6.077466100551366,
+          "expectedBg": "light-dark(#f4bfe3, #f4bfe3)"
+        },
+        {
+          "role": "primary",
+          "fg": "rgb(68, 58, 95)",
+          "bg": "rgb(205, 192, 236)",
+          "ratio": 6.123681221798695,
+          "expectedBg": "light-dark(#655789, #cdc0ec)"
+        },
+        {
+          "role": "secondary",
+          "fg": "rgb(67, 61, 81)",
+          "bg": "rgb(203, 194, 219)",
+          "ratio": 6.063743825066104,
+          "expectedBg": "light-dark(#625c71, #cbc2db)"
+        },
+        {
+          "role": "tertiary",
+          "fg": "rgb(105, 65, 95)",
+          "bg": "rgb(255, 207, 239)",
+          "ratio": 6.115558051430478,
+          "expectedBg": "light-dark(#7b5270, #ffcfef)"
+        },
+        {
+          "role": "surface",
+          "fg": "rgb(205, 192, 236)",
+          "bg": "rgb(33, 30, 38)",
+          "ratio": 9.658366033228527,
+          "expectedBg": "light-dark(#ece6f0, #211e26)"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "name": "rest hover held and focused elevation compare",
+      "status": "FAIL",
+      "error": "Error: Default held press retains hover elevation instead of resting",
+      "stack": "Error: Default held press retains hover elevation instead of resting\n    at insist (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:13:60)\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:25:1136\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:14:85)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:25:3"
+    },
+    {
+      "browser": "webkit",
+      "name": "disable while held cleanup and remount",
+      "status": "PASS",
+      "data": {
+        "disabled": true,
+        "cleanup": 0,
+        "logs": [
+          {
+            "time": 817,
+            "type": "action",
+            "detail": 1
+          }
+        ],
+        "reMounted": true
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "Tooltip forwarding through Fab",
+      "status": "FAIL",
+      "error": "TimeoutError: locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('tooltip') to be visible\u001b[22m\n",
+      "stack": "locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('tooltip') to be visible\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:27:153\n    at async check (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:14:85)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:27:3"
+    },
+    {
+      "browser": "webkit",
+      "name": "forced colors focus outline",
+      "status": "FAIL",
+      "error": "Error: Focus outline missing",
+      "stack": "Error: Focus outline missing\n    at insist (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:13:60)\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:28:470\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:541:9)\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:14:85)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-followup.mts:28:196"
+    },
+    {
+      "browser": "chromium-touch",
+      "name": "emulated touch enabled and disabled activation",
+      "status": "PASS",
+      "data": {
+        "logs": [
+          {
+            "time": 214.89999997615814,
+            "type": "action",
+            "detail": 1
+          },
+          {
+            "time": 257.19999998807907,
+            "type": "action",
+            "detail": 2
+          },
+          {
+            "time": 307.30000001192093,
+            "type": "action",
+            "detail": 3
+          }
+        ]
+      }
+    }
+  ],
+  "motion": [
+    {
+      "name": "motion-expressive-normal-grow",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 26
+          },
+          {
+            "rule": "icon-root",
+            "samples": 26
+          },
+          {
+            "rule": "root-max-width",
+            "samples": 26
+          },
+          {
+            "rule": "root-max-height",
+            "samples": 26
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.099999964237213,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 26,
+      "widthMin": 56,
+      "widthMax": 99.703125,
+      "endpoint": 96,
+      "endpointExpected": 96,
+      "intermediate": 12,
+      "maxSquare": 0,
+      "maxCenterX": 0.0078125,
+      "maxCenterY": 0.0078125
+    },
+    {
+      "name": "motion-expressive-normal-shrink",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 26
+          },
+          {
+            "rule": "icon-root",
+            "samples": 26
+          },
+          {
+            "rule": "root-max-width",
+            "samples": 26
+          },
+          {
+            "rule": "root-max-height",
+            "samples": 26
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.80000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 26,
+      "widthMin": 52.265625,
+      "widthMax": 96,
+      "endpoint": 56,
+      "endpointExpected": 56,
+      "intermediate": 12,
+      "maxSquare": 0,
+      "maxCenterX": 0.0078125,
+      "maxCenterY": 0.0078125
+    },
+    {
+      "name": "motion-expressive-normal-rapid",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 36
+          },
+          {
+            "rule": "icon-root",
+            "samples": 36
+          },
+          {
+            "rule": "root-max-width",
+            "samples": 36
+          },
+          {
+            "rule": "root-max-height",
+            "samples": 36
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.5,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 36,
+      "widthMin": 56,
+      "widthMax": 99.640625,
+      "endpoint": 96,
+      "endpointExpected": 96,
+      "intermediate": 22,
+      "maxSquare": 0,
+      "maxCenterX": 0.0078125,
+      "maxCenterY": 0.0078125
+    },
+    {
+      "name": "press-expressive-normal",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-x",
+            "samples": 45
+          },
+          {
+            "rule": "root-y",
+            "samples": 45
+          },
+          {
+            "rule": "root-width",
+            "samples": 45
+          },
+          {
+            "rule": "root-height",
+            "samples": 45
+          },
+          {
+            "rule": "icon-contained",
+            "samples": 45
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.5,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 45
+    },
+    {
+      "name": "motion-standard-normal-grow",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 26
+          },
+          {
+            "rule": "icon-root",
+            "samples": 26
+          },
+          {
+            "rule": "root-max-width",
+            "samples": 26
+          },
+          {
+            "rule": "root-max-height",
+            "samples": 26
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.5,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 26,
+      "widthMin": 56,
+      "widthMax": 96.046875,
+      "endpoint": 96,
+      "endpointExpected": 96,
+      "intermediate": 8,
+      "maxSquare": 0,
+      "maxCenterX": 0.0078125,
+      "maxCenterY": 0.0078125
+    },
+    {
+      "name": "motion-standard-normal-shrink",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 27
+          },
+          {
+            "rule": "icon-root",
+            "samples": 27
+          },
+          {
+            "rule": "root-max-width",
+            "samples": 27
+          },
+          {
+            "rule": "root-max-height",
+            "samples": 27
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.30000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 27,
+      "widthMin": 55.9375,
+      "widthMax": 96,
+      "endpoint": 56,
+      "endpointExpected": 56,
+      "intermediate": 8,
+      "maxSquare": 0,
+      "maxCenterX": 0.0078125,
+      "maxCenterY": 0.0078125
+    },
+    {
+      "name": "motion-standard-normal-rapid",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 35
+          },
+          {
+            "rule": "icon-root",
+            "samples": 35
+          },
+          {
+            "rule": "root-max-width",
+            "samples": 35
+          },
+          {
+            "rule": "root-max-height",
+            "samples": 35
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.30000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 35,
+      "widthMin": 56,
+      "widthMax": 96.046875,
+      "endpoint": 96,
+      "endpointExpected": 96,
+      "intermediate": 17,
+      "maxSquare": 0,
+      "maxCenterX": 0.0078125,
+      "maxCenterY": 0.0078125
+    },
+    {
+      "name": "press-standard-normal",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-x",
+            "samples": 45
+          },
+          {
+            "rule": "root-y",
+            "samples": 45
+          },
+          {
+            "rule": "root-width",
+            "samples": 45
+          },
+          {
+            "rule": "root-height",
+            "samples": 45
+          },
+          {
+            "rule": "icon-contained",
+            "samples": 45
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.599999964237213,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 45
+    },
+    {
+      "name": "motion-expressive-reduced-grow",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 18
+          },
+          {
+            "rule": "icon-root",
+            "samples": 18
+          },
+          {
+            "rule": "root-max-width",
+            "samples": 18
+          },
+          {
+            "rule": "root-max-height",
+            "samples": 18
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.30000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 18,
+      "widthMin": 56,
+      "widthMax": 96,
+      "endpoint": 96,
+      "endpointExpected": 96,
+      "intermediate": 0,
+      "maxSquare": 0,
+      "maxCenterX": 0,
+      "maxCenterY": 0
+    },
+    {
+      "name": "motion-expressive-reduced-shrink",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 18
+          },
+          {
+            "rule": "icon-root",
+            "samples": 18
+          },
+          {
+            "rule": "root-max-width",
+            "samples": 18
+          },
+          {
+            "rule": "root-max-height",
+            "samples": 18
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 16.80000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 18,
+      "widthMin": 56,
+      "widthMax": 96,
+      "endpoint": 56,
+      "endpointExpected": 56,
+      "intermediate": 0,
+      "maxSquare": 0,
+      "maxCenterX": 0,
+      "maxCenterY": 0
+    },
+    {
+      "name": "motion-expressive-reduced-rapid",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 28
+          },
+          {
+            "rule": "icon-root",
+            "samples": 28
+          },
+          {
+            "rule": "root-max-width",
+            "samples": 28
+          },
+          {
+            "rule": "root-max-height",
+            "samples": 28
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 28,
+      "widthMin": 56,
+      "widthMax": 96,
+      "endpoint": 96,
+      "endpointExpected": 96,
+      "intermediate": 0,
+      "maxSquare": 0,
+      "maxCenterX": 0,
+      "maxCenterY": 0
+    },
+    {
+      "name": "press-expressive-reduced",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-x",
+            "samples": 45
+          },
+          {
+            "rule": "root-y",
+            "samples": 45
+          },
+          {
+            "rule": "root-width",
+            "samples": 45
+          },
+          {
+            "rule": "root-height",
+            "samples": 45
+          },
+          {
+            "rule": "icon-contained",
+            "samples": 45
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.899999976158142,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 45
+    }
+  ],
+  "console": [],
+  "images": [
+    "chromium-light-colors.png",
+    "chromium-dark-colors.png",
+    "chromium-action-held.png",
+    "chromium-lowered-held.png",
+    "chromium-forced-colors.png",
+    "firefox-light-colors.png",
+    "firefox-dark-colors.png",
+    "firefox-action-held.png",
+    "firefox-lowered-held.png",
+    "firefox-forced-colors.png",
+    "webkit-light-colors.png",
+    "webkit-dark-colors.png",
+    "webkit-action-held.png",
+    "webkit-lowered-held.png",
+    "webkit-forced-colors.png",
+    "motion-expressive-normal-grow-0.png",
+    "motion-expressive-normal-grow-1.png",
+    "motion-expressive-normal-grow-2.png",
+    "motion-expressive-normal-grow-3.png",
+    "motion-expressive-normal-shrink-0.png",
+    "motion-expressive-normal-shrink-1.png",
+    "motion-expressive-normal-shrink-2.png",
+    "motion-expressive-normal-shrink-3.png",
+    "motion-expressive-normal-rapid-0.png",
+    "motion-expressive-normal-rapid-1.png",
+    "motion-expressive-normal-rapid-2.png",
+    "motion-expressive-normal-rapid-3.png",
+    "press-expressive-normal-0.png",
+    "press-expressive-normal-1.png",
+    "press-expressive-normal-2.png",
+    "press-expressive-normal-3.png",
+    "motion-standard-normal-grow-0.png",
+    "motion-standard-normal-grow-1.png",
+    "motion-standard-normal-grow-2.png",
+    "motion-standard-normal-grow-3.png",
+    "motion-standard-normal-shrink-0.png",
+    "motion-standard-normal-shrink-1.png",
+    "motion-standard-normal-shrink-2.png",
+    "motion-standard-normal-shrink-3.png",
+    "motion-standard-normal-rapid-0.png",
+    "motion-standard-normal-rapid-1.png",
+    "motion-standard-normal-rapid-2.png",
+    "motion-standard-normal-rapid-3.png",
+    "press-standard-normal-0.png",
+    "press-standard-normal-1.png",
+    "press-standard-normal-2.png",
+    "press-standard-normal-3.png",
+    "motion-expressive-reduced-grow-0.png",
+    "motion-expressive-reduced-grow-1.png",
+    "motion-expressive-reduced-grow-2.png",
+    "motion-expressive-reduced-grow-3.png",
+    "motion-expressive-reduced-shrink-0.png",
+    "motion-expressive-reduced-shrink-1.png",
+    "motion-expressive-reduced-shrink-2.png",
+    "motion-expressive-reduced-shrink-3.png",
+    "motion-expressive-reduced-rapid-0.png",
+    "motion-expressive-reduced-rapid-1.png",
+    "motion-expressive-reduced-rapid-2.png",
+    "motion-expressive-reduced-rapid-3.png",
+    "press-expressive-reduced-0.png",
+    "press-expressive-reduced-1.png",
+    "press-expressive-reduced-2.png",
+    "press-expressive-reduced-3.png",
+    "chromium-touch.png"
+  ],
+  "videos": [
+    "expressive-normal.webm",
+    "standard-normal.webm",
+    "expressive-reduced.webm"
+  ],
+  "finishedAt": "2026-11-28T19:44:07.973Z"
+}

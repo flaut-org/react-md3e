@@ -1,0 +1,62 @@
+{
+  "environment": {
+    "node": "26.13.1",
+    "npm": "11.20.0",
+    "playwright": "1.64.1",
+    "os": "macOS27.2.1(26B131)",
+    "arch": "arm64"
+  },
+  "commands": [
+    {
+      "command": "asdf exec node .../source-probe.mjs",
+      "outcome": "Official pages and pinned AndroidX HTTPS200; source-local payloads retained local-only."
+    },
+    {
+      "command": "asdf exec node .../save-inventory.mjs",
+      "outcome": "Saved immutable v1 at2026-11-29T20:58:05.877Z,before firstUI2026-11-29T21:00:55.575Z."
+    },
+    {
+      "command": "asdf exec node .../audit-v1.mjs",
+      "outcome": "3engines,95 case records,12 motion records,no browser errors; measurements retained in raw-results-v1.json."
+    },
+    {
+      "command": "asdf exec node .../followup-v1.mjs",
+      "outcome": "3engines/3overflow scenarios each,safe-center controls,scoped axe,production HTTP/RSC/noJS/hydration,reduced-gap control; no script failures."
+    },
+    {
+      "command": "ffmpeg -i <retained video> -hide_banner",
+      "exitCode": 1,
+      "outcome": "Requested metadata without output destination; ffmpeg printed25fps4.96s source metadata then no-output error. Not a component check."
+    },
+    {
+      "command": "asdf exec node .../extract-frames.mjs",
+      "exitCode": 0,
+      "outcome": "96 original native frames retained."
+    },
+    {
+      "command": "python3 .../compose-contacts.py",
+      "exitCode": 1,
+      "outcome": "ModuleNotFoundError:No module named PIL. Retained script; used local-browser canvas equivalent."
+    },
+    {
+      "command": "asdf exec node .../compose-contacts.mjs",
+      "exitCode": 0,
+      "outcome": "10 contact sheets saved and actually viewed."
+    },
+    {
+      "command": "asdf exec node .../final-controls.mjs",
+      "exitCode": 0,
+      "outcome": "Fresh immutable v2 marker verified in3engines; forwarded class/style/title/ref,disabled/hover,standard-motion fixed resize/retarget; settled production selection screenshot."
+    },
+    {
+      "command": "asdf exec node .../additional-frame-contacts.mjs",
+      "exitCode": 0,
+      "outcome": "32additional native frames/4contacts retained and actually viewed."
+    },
+    {
+      "command": "asdf exec node .../clean-overflow-control.mjs",
+      "exitCode": 0,
+      "outcome": "All3engines/3cases:zero Vite overlays before/after inputs,correct v2 marker,empty console; original defect reproduced."
+    }
+  ]
+}

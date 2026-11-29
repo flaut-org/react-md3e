@@ -1,0 +1,230 @@
+{
+  "component": "PopoverClose",
+  "slug": "popover-close",
+  "overall": "FAIL",
+  "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "discoverySavedAt": "2026-11-29T17:34:55.029Z",
+  "firstUiCheckAt": "2026-11-29T17:36:55.872Z",
+  "initialInventorySha256": "79a8dec3b22db4827ac66ee41e5f18187f7d5c1b45cd3a97e87a3273603ec04e",
+  "completedAt": "2026-11-29T17:56:33.820Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "os": "macOS",
+      "architecture": "arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "os": "macOS",
+      "architecture": "arm64",
+      "firefoxAppDataControl": "/private/tmp/react-md3e-qa-firefox-popover-close"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "os": "macOS",
+      "architecture": "arm64"
+    }
+  ],
+  "checklist": {
+    "Functional correctness": {
+      "status": "FAIL",
+      "evidence": [
+        "PC-S1",
+        "PC-S2",
+        "PC-N1",
+        "test-results/ui-review/2026-11-28/popover-close/isolated-results.json"
+      ],
+      "limits": "Normal/controlled actions, native types/forms/fieldset pass; consumer cancellation and hidden semantics fail."
+    },
+    "Behavioral correctness": {
+      "status": "FAIL",
+      "evidence": [
+        "PC-S2",
+        "PC-I1",
+        "test-results/ui-review/2026-11-28/popover-close/settled-results.json"
+      ],
+      "limits": "Settled normal/final-focus/repeat/nested cases pass; prevented close commits anyway."
+    },
+    "Visual correctness": {
+      "status": "FAIL",
+      "evidence": [
+        "PC-L1",
+        "PC-N1",
+        "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-label-200.png",
+        "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-hidden.png"
+      ],
+      "limits": "22 images actually viewed; no Figma or canonical baseline parity claim."
+    },
+    "Motion correctness": {
+      "status": "PASS",
+      "evidence": [
+        "PC-M1",
+        "PC-M2",
+        "test-results/ui-review/2026-11-28/popover-close/motion-results.json",
+        "test-results/ui-review/2026-11-28/popover-close/chromium-native-contact.png",
+        "test-results/ui-review/2026-11-28/popover-close/firefox-native-contact.png",
+        "test-results/ui-review/2026-11-28/popover-close/webkit-native-contact.png",
+        "test-results/ui-review/2026-11-28/popover-close/webkit-native-extra.png"
+      ],
+      "limits": "Close-child containment/activation motion only,6bounded recordings per engine; no sub-frame or velocity-preservation claim."
+    },
+    "Layout stability": {
+      "status": "FAIL",
+      "evidence": [
+        "PC-L1",
+        "PC-M1",
+        "test-results/ui-review/2026-11-28/popover-close/isolated-results.json"
+      ],
+      "limits": "Per-frame containment passes; enlarged compact label content is clipped."
+    },
+    "Accessibility": {
+      "status": "FAIL",
+      "evidence": [
+        "PC-N1",
+        "PC-L1",
+        "PC-I1",
+        "test-results/ui-review/2026-11-28/popover-close/final-input-controls.json",
+        "test-results/ui-review/2026-11-28/popover-close/browser-results.json"
+      ],
+      "limits": "Scoped popup axe scans have0violations in3engines; hidden action remains in keyboard/accessible snapshot and enlarged text clips. Physical AT unverified."
+    },
+    "Keyboard interaction": {
+      "status": "FAIL",
+      "evidence": [
+        "PC-I1",
+        "PC-N1",
+        "test-results/ui-review/2026-11-28/popover-close/final-input-controls.json",
+        "test-results/ui-review/2026-11-28/popover-close/webkit-keyboard-focus.png"
+      ],
+      "limits": "Fresh Tab/Shift+Tab, Enter/Space, focus return pass; hidden action remains a real Tab stop. Native WebKit bare-control Option+Tab difference retained."
+    },
+    "Touch interaction": {
+      "status": "FAIL",
+      "evidence": [
+        "PC-S1",
+        "PC-S2",
+        "test-results/ui-review/2026-11-28/popover-close/touch-production-results.json",
+        "test-results/ui-review/2026-11-28/popover-close/final-input-controls.json"
+      ],
+      "limits": "Chromium375x667emulation; ordinary tap/disabled suppression pass, consumer-prevented tap closes. Physical devices/real iOS unverified."
+    },
+    "Responsive behavior": {
+      "status": "FAIL",
+      "evidence": [
+        "PC-L1",
+        "test-results/ui-review/2026-11-28/popover-close/browser-results.json",
+        "test-results/ui-review/2026-11-28/popover-close/isolated-results.json"
+      ],
+      "limits": "320x568/568x320resize and200% root typography tested; label content loss confirmed. No page horizontal overflow observed."
+    },
+    "Integration": {
+      "status": "FAIL",
+      "evidence": [
+        "PC-X1",
+        "PC-N1",
+        "PC-S2",
+        "test-results/ui-review/2026-11-28/popover-close/final-integration-controls.json",
+        "test-results/ui-review/2026-11-28/popover-close/settled-results.json"
+      ],
+      "limits": "Nearest nested owner/Dialog/constrained/scrolling/retained context and props/ref pass; native-hidden and cancellation integration fail."
+    },
+    "Theme compatibility": {
+      "status": "PASS",
+      "evidence": [
+        "PC-V1",
+        "test-results/ui-review/2026-11-28/popover-close/theme-contact.png",
+        "test-results/ui-review/2026-11-28/popover-close/browser-results.json"
+      ],
+      "limits": "Tested Material/Expressive/forest, light/dark and inherited standard/expressive motion. Chromium/Firefox forced-colors substitution exercised; WebKit forced-color-adjust unsupported, real OS palette/AT unverified."
+    },
+    "RTL": {
+      "status": "FAIL",
+      "evidence": [
+        "PC-L1",
+        "test-results/ui-review/2026-11-28/popover-close/isolated-results.json",
+        "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-label-200.png"
+      ],
+      "limits": "Logical direction and activation work; enlarged RTL text cannot be fully recovered by scrolling."
+    },
+    "SSR and hydration": {
+      "status": "PASS",
+      "evidence": [
+        "PC-X2",
+        "test-results/ui-review/2026-11-28/popover-close/touch-production-results.json",
+        "test-results/ui-review/2026-11-28/popover-close/production-server-composed-close.png"
+      ],
+      "limits": "Production Next Chromium/no-JS parsed DOM and hydrated action; no hydration console errors. Firefox/WebKit production hydration not rerun."
+    },
+    "RSC compatibility": {
+      "status": "PASS",
+      "evidence": [
+        "PC-X2",
+        "test-results/ui-review/2026-11-28/popover-close/touch-production-results.json"
+      ],
+      "limits": "Real Next server-authored and streamed composition, text/x-component response and emitted use-client boundary checked. Close legitimately client; no standalone Node-react-server purity claim."
+    },
+    "Browser compatibility": {
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/popover-close/browser-results.json",
+        "test-results/ui-review/2026-11-28/popover-close/settled-results.json",
+        "test-results/ui-review/2026-11-28/popover-close/isolated-results.json"
+      ],
+      "limits": "Chromium156.0.8078.4,Firefox157.0,WebKit27.2 on macOSarm64; all3confirmed findings reproduce. Normal action/integration scopes pass; real iOS/otherOS unverified."
+    }
+  },
+  "findingsCount": 3,
+  "methodologyGaps": [
+    "Initial close/focus probes used220–300ms before the inventory2s settling bound; false outcomes retained and affected cases rerun at1200ms.",
+    "Initial native harness author flex layout caused22px sibling shrink; default-style claims use the clean native/isolation controls.",
+    "Initial Storybook screenshot caught transparent entry; later settled screenshot reviewed.",
+    "Missing JSX brace caused isolated fixture500/version-marker timeout; new immutable module/version controls used.",
+    "Rapid recorder incorrectly required retained popup DOM during interrupted dismissal; original failure retained, optional DOM query used per unchanged immediate-removal exception.",
+    "Native-video seek labels are approximate relative to page recording; additional adjacent WebKit native frames were inspected. rAF timestamps/actual paired boxes are the spatial authority.",
+    "Existing owner tests cover happy-path explicit close and parent vetoes but lack consumer click-veto, hidden/native comparison and enlarged localized label regressions."
+  ],
+  "unverified": [
+    "Figma parity (not requested and not accessed); official Google standalone PopoverClose spec does not exist in the consulted composition contract.",
+    "Physical touch devices, real iOS, screen readers/other assistive technologies and physical keyboards.",
+    "WebKit real forced-color substitution/OS palette: forced-color-adjust unsupported on this engine; media emulation is not proof of platform substitution.",
+    "Production Next hydration was exercised in Chromium; Firefox/WebKit production hydration not separately executed.",
+    "Canonical Linux visual comparisons, baseline candidates and human image/diff signoff were not run/requested; no approval supplied.",
+    "All untested consumers/bundlers, arbitrary author style overrides and sub-frame/physical velocity continuity."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/popover-close/chromium-native-hidden.png",
+    "test-results/ui-review/2026-11-28/popover-close/chromium-compact-rtl-200.png",
+    "test-results/ui-review/2026-11-28/popover-close/storybook-close.png",
+    "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-hidden.png",
+    "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-label-100.png",
+    "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-label-200.png",
+    "test-results/ui-review/2026-11-28/popover-close/webkit-keyboard-focus.png",
+    "test-results/ui-review/2026-11-28/popover-close/chromium-native-contact.png",
+    "test-results/ui-review/2026-11-28/popover-close/firefox-native-contact.png",
+    "test-results/ui-review/2026-11-28/popover-close/webkit-native-contact.png",
+    "test-results/ui-review/2026-11-28/popover-close/theme-contact.png",
+    "test-results/ui-review/2026-11-28/popover-close/webkit-native-extra.png",
+    "test-results/ui-review/2026-11-28/popover-close/storybook-settled-close.png",
+    "test-results/ui-review/2026-11-28/popover-close/production-server-composed-close.png",
+    "test-results/ui-review/2026-11-28/popover-close/touch-open.png",
+    "test-results/ui-review/2026-11-28/popover-close/forwarded-selected-tonal.png",
+    "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-cancel-before.png",
+    "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-cancel-after.png",
+    "test-results/ui-review/2026-11-28/popover-close/firefox-isolated-hidden.png",
+    "test-results/ui-review/2026-11-28/popover-close/webkit-isolated-hidden.png",
+    "test-results/ui-review/2026-11-28/popover-close/firefox-isolated-label-200.png",
+    "test-results/ui-review/2026-11-28/popover-close/webkit-isolated-label-200.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/popover-close/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/popover-close/source-access-control.json"
+  ],
+  "unresolvedAnomalies": [],
+  "baselineReview": "UNVERIFIED; no candidates generated or approved",
+  "fixes": "Audit/backlog only; no implementation or shared tests/docs/baselines changed."
+}

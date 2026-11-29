@@ -1,0 +1,107 @@
+[
+  {
+    "url": "https://m3.material.io/components/cards/specs",
+    "status": 200,
+    "accessedAt": "2026-11-29T00:27:01.666Z",
+    "title": "Cards – Material Design 3",
+    "bodyLength": 3839,
+    "headings": [
+      "Cards",
+      "Tokens & specs",
+      "Elevated card",
+      "Elevated card color",
+      "Elevated card states",
+      "Filled card",
+      "Filled card color",
+      "Filled card states",
+      "Outlined card",
+      "Outlined card color",
+      "Outlined card states",
+      "Measurements"
+    ],
+    "revision": "Unversioned live official web guidance; accessed timestamp recorded",
+    "sourceLocalOnly": "test-results/ui-review/2026-11-28/card-content/source-local/md3-specs.txt"
+  },
+  {
+    "url": "https://m3.material.io/components/cards/guidelines",
+    "status": 200,
+    "accessedAt": "2026-11-29T00:27:07.550Z",
+    "title": "Cards – Material Design 3",
+    "bodyLength": 11825,
+    "headings": [
+      "Cards",
+      "Usage",
+      "Anatomy",
+      "Container",
+      "Content blocks",
+      "Dividers",
+      "Media",
+      "Text",
+      "Actions",
+      "Cards in a collection",
+      "Grid",
+      "Vertical list",
+      "Carousel",
+      "Adaptive design",
+      "Ergonomics",
+      "Visual presentation",
+      "Column-based layouts",
+      "Small screens",
+      "Behavior",
+      "Expanding",
+      "Navigation",
+      "Gestures"
+    ],
+    "revision": "Unversioned live official web guidance; accessed timestamp recorded",
+    "sourceLocalOnly": "test-results/ui-review/2026-11-28/card-content/source-local/md3-guidelines.txt"
+  },
+  {
+    "url": "https://m3.material.io/components/cards/accessibility",
+    "status": 200,
+    "accessedAt": "2026-11-29T00:27:13.574Z",
+    "title": "Cards – Material Design 3",
+    "bodyLength": 4992,
+    "headings": [
+      "Cards",
+      "Use cases",
+      "Interaction & style",
+      "Touch",
+      "Dragging and dismissing",
+      "Cursor",
+      "Keyboard",
+      "Focus",
+      "Keyboard navigation",
+      "Labeling elements"
+    ],
+    "revision": "Unversioned live official web guidance; accessed timestamp recorded",
+    "sourceLocalOnly": "test-results/ui-review/2026-11-28/card-content/source-local/md3-accessibility.txt"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Card.kt",
+    "revision": "89d9aa6a5b9fc6e4847002be42f3c6891b091c9e",
+    "accessedAt": "2026-11-29T00:35:12.772Z",
+    "status": 200,
+    "note": "After-discovery corroboration only. Official AndroidX Card accepts ColumnScope children and uses content Column; no separate CardContent API. Web 16px padded part is package adaptation.",
+    "sourceLocalOnly": "test-results/ui-review/2026-11-28/card-content/source-local/AndroidX-Card.kt"
+  },
+  {
+    "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+    "revision": "Living Standard last updated2026-11-27",
+    "accessedDate": "2026-11-29",
+    "status": "Web text tool accessible",
+    "note": "Ordinary hidden nonrendering and author-CSS preservation; explicit until-found exception."
+  },
+  {
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+    "accessedDate": "2026-11-29",
+    "status": "Web text tool accessible",
+    "note": "Reflow guidance for320CSSpx; derived ordinary-text no-loss criterion with consumer fixed-width exceptions."
+  },
+  {
+    "url": "https://react.dev/reference/rsc/use-client",
+    "revision": "React19.3 documentation",
+    "accessedDate": "2026-11-29",
+    "status": "Web text tool accessible",
+    "note": "After-discovery adjudication: compatible bundlers turn client module imports into server/client boundaries; raw Node is not such bundler."
+  }
+]

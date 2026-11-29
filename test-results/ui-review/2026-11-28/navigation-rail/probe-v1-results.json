@@ -1,0 +1,59 @@
+{
+  "firstUiCheckAt": "2026-11-29T21:05:36.316Z",
+  "engines": [
+    {
+      "name": "chromium",
+      "checks": [],
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+        }
+      ],
+      "version": "156.0.8078.4",
+      "storybook": {
+        "navName": "Expandable destinations",
+        "width": 220
+      },
+      "error": {
+        "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-harness-version=\"v1\"]') to be visible\u001b[22m\n",
+        "stack": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-harness-version=\"v1\"]') to be visible\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-rail/probe-v1.ts:24:91"
+      }
+    },
+    {
+      "name": "firefox",
+      "checks": [],
+      "console": [
+        {
+          "type": "warning",
+          "text": "[JavaScript Warning: \"Loading failed for the module with source “http://127.0.0.1:6206/test-results/ui-review/2026-11-28/navigation-rail/harness-v1.tsx”.\" {file: \"http://127.0.0.1:6206/test-results/ui-review/2026-11-28/navigation-rail/harness-v1.html?footer=false\" line: 3}]"
+        },
+        {
+          "type": "error",
+          "text": "[JavaScript Error: \"Loading module from “http://127.0.0.1:6206/test-results/ui-review/2026-11-28/navigation-rail/harness-v1.tsx” was blocked because of a disallowed MIME type (“”).\" {file: \"http://127.0.0.1:6206/test-results/ui-review/2026-11-28/navigation-rail/harness-v1.html?footer=false\" line: 0}]"
+        }
+      ],
+      "version": "157.0",
+      "error": {
+        "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-harness-version=\"v1\"]') to be visible\u001b[22m\n",
+        "stack": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-harness-version=\"v1\"]') to be visible\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-rail/probe-v1.ts:24:91"
+      }
+    },
+    {
+      "name": "webkit",
+      "checks": [],
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+        }
+      ],
+      "version": "27.2",
+      "error": {
+        "message": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-harness-version=\"v1\"]') to be visible\u001b[22m\n",
+        "stack": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-harness-version=\"v1\"]') to be visible\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-rail/probe-v1.ts:24:91"
+      }
+    }
+  ],
+  "errors": []
+}

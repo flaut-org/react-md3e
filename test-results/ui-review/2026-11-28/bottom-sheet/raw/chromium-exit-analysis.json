@@ -1,0 +1,232 @@
+{
+  "violations": [
+    {
+      "rule": "vertical-envelope",
+      "time": 5477.099999964237,
+      "value": 800.5400390625,
+      "excess": 0.5400390625
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 5494.199999988079,
+      "value": 804.0675048828125,
+      "excess": 4.0675048828125
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 5509.899999976158,
+      "value": 805.90625,
+      "excess": 5.90625
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 5527.5,
+      "value": 806.5530395507812,
+      "excess": 6.55303955078125
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 5544.199999988079,
+      "value": 806.0054931640625,
+      "excess": 6.0054931640625
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 5560.800000011921,
+      "value": 805.312744140625,
+      "excess": 5.312744140625
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 5577.5,
+      "value": 804.6199340820312,
+      "excess": 4.61993408203125
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 5594.099999964237,
+      "value": 803.9229736328125,
+      "excess": 3.9229736328125
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 5610,
+      "value": 803.2260131835938,
+      "excess": 3.22601318359375
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 5627.399999976158,
+      "value": 802.533203125,
+      "excess": 2.533203125
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 5644.099999964237,
+      "value": 801.8363037109375,
+      "excess": 1.8363037109375
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 5660.800000011921,
+      "value": 801.2261352539062,
+      "excess": 1.22613525390625
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 5677.5,
+      "value": 801.0143432617188,
+      "excess": 1.01434326171875
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 5694.199999988079,
+      "value": 800.8012084960938,
+      "excess": 0.80120849609375
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 5710.199999988079,
+      "value": 800.588134765625,
+      "excess": 0.588134765625
+    }
+  ],
+  "coverage": [
+    {
+      "rule": "bottom-attached",
+      "samples": 32
+    },
+    {
+      "rule": "vertical-envelope",
+      "samples": 32
+    },
+    {
+      "rule": "x-fixed",
+      "samples": 32
+    },
+    {
+      "rule": "width-fixed",
+      "samples": 32
+    },
+    {
+      "rule": "scrim-x",
+      "samples": 32
+    },
+    {
+      "rule": "scrim-y",
+      "samples": 32
+    },
+    {
+      "rule": "scrim-width",
+      "samples": 32
+    },
+    {
+      "rule": "scrim-height",
+      "samples": 32
+    },
+    {
+      "rule": "header-coupled",
+      "samples": 32
+    },
+    {
+      "rule": "body-coupled",
+      "samples": 32
+    }
+  ],
+  "insufficient": [],
+  "maxFrameGapMs": 19.5,
+  "truncated": false,
+  "samplingAdequate": true,
+  "frames": 68,
+  "poses": 31,
+  "intermediatePoses": 12,
+  "minY": 364,
+  "maxY": 806.5530395507812,
+  "restY": 364,
+  "minBottom": 800,
+  "viewportHeight": 800,
+  "rules": [
+    {
+      "id": "bottom-attached",
+      "kind": "attachment",
+      "target": "panel",
+      "boundary": "viewport",
+      "edge": "bottom",
+      "allowOutside": true
+    },
+    {
+      "id": "vertical-envelope",
+      "kind": "range",
+      "target": "panel",
+      "metric": "y",
+      "min": 364,
+      "max": 800
+    },
+    {
+      "id": "x-fixed",
+      "kind": "range",
+      "target": "panel",
+      "metric": "x",
+      "min": 56,
+      "max": 56
+    },
+    {
+      "id": "width-fixed",
+      "kind": "range",
+      "target": "panel",
+      "metric": "width",
+      "min": 1088,
+      "max": 1088
+    },
+    {
+      "id": "scrim-x",
+      "kind": "range",
+      "target": "backdrop",
+      "metric": "x",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "id": "scrim-y",
+      "kind": "range",
+      "target": "backdrop",
+      "metric": "y",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "id": "scrim-width",
+      "kind": "range",
+      "target": "backdrop",
+      "metric": "width",
+      "min": 1200,
+      "max": 1200
+    },
+    {
+      "id": "scrim-height",
+      "kind": "range",
+      "target": "backdrop",
+      "metric": "height",
+      "min": 800,
+      "max": 800
+    },
+    {
+      "id": "header-coupled",
+      "kind": "relative",
+      "target": "header",
+      "other": "panel",
+      "metric": "y",
+      "min": 75,
+      "max": 77
+    },
+    {
+      "id": "body-coupled",
+      "kind": "relative",
+      "target": "body",
+      "other": "panel",
+      "metric": "y",
+      "min": 111,
+      "max": 113
+    }
+  ]
+}

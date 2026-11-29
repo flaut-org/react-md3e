@@ -1,0 +1,13 @@
+# Motion contract amendment v2
+
+Saved 2026-11-29T17:47:54.418Z; discovered after observation. Initial inventory remains immutable. Applies to SRCH-08.
+
+The initial wording permits icon rotation and decorative surface overshoot, but the first recorder applied containment to the entire rotating 48px Back button bounding square and to the opaque background shell. These are overbroad geometric oracles: a rotated square can extend beyond its nominal 56px parent without visible glyph or hit-target clipping; permitted surface overshoot is not a universal prohibition on shell bounds outside viewport. The initial failed raw rules and all cadence failures stay retained in raw/motion-v1-*.json and summary. Native sheets were actually viewed before accepting this correction.
+
+Revised contract: native query rectangle remains inside opaque header and viewport within original1px rounding tolerance. Visible Back glyph rectangle remains inside header. Back's nominal decorative button rectangle may rotate; any observed control clipping/unusable hit target would still fail. Surface spring overshoot is permitted wherever native text/actions remain visible and the round surface continues covering their backing. No new numerical overshoot cap is invented. Exact external decorative surface excursion remains unresolved, not PASS. Fullscreen final viewport coverage remains unchanged.
+
+The results surface reports approximately2px negative gap during its translateY(-4px) reveal/fade. Official anatomy requires results below the bar, but rectangles alone cannot determine a visible collision at rounded edges. Preserve the initial failed surface-gap rule as an unconfirmed geometry anomaly pending view/hit/text inspection. Revised meaningful relationship checks readable result content/glyphs against header; do not declare the old assertion PASS.
+
+Source/rationale: original public docs/components/search.md explicitly describes crossfade/rotation and spatial springs; AGENTS/workflow explicitly permits component-specific expressive overshoot. Official Search contained persistent shape and results-below-bar guidance were independently read before observation. Rotated bounding boxes and zero-opacity surfaces are legitimate counterexamples to the original overbroad container rule.
+
+Verification: clean built Storybook/minimal equal-width samples using shared recordMotion/analyzeSpatialConstraints, actual query and glyph rectangles, original1px/50ms/8-sample tolerances, native-video inspection. controls-v2 command began before this file save; record precise per-case action timestamps and do not call any earlier captures pre-amendment re-verification. If needed rerun affected cases or treat them as exploration against corrected contract.

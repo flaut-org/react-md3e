@@ -1,0 +1,169 @@
+[
+  {
+    "engine": "chromium",
+    "version": "156.0.8078.4",
+    "initial": [
+      {
+        "id": "component",
+        "tag": "DIV",
+        "hidden": true,
+        "className": "c1j8mtxe",
+        "display": "flex",
+        "clientRects": 1,
+        "rect": {
+          "x": 8,
+          "y": 203.6875,
+          "width": 884,
+          "height": 53
+        }
+      },
+      {
+        "id": "bare",
+        "tag": "DIV",
+        "hidden": true,
+        "className": "",
+        "display": "none",
+        "clientRects": 0,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      }
+    ],
+    "firstTab": "component-action",
+    "realClickCount": 1,
+    "aria": "- main:\n  - 'heading \"CardActions: native hidden control\" [level=1]'\n  - paragraph: Both rows below receive hidden=true. No consumer display styles are supplied.\n  - text: Focus start\n  - textbox \"Focus start\"\n  - heading \"CardActions hidden=true\" [level=2]\n  - button \"This hidden action remains visible\"\n  - heading \"Native div hidden=true\" [level=2]\n  - text: Focus end\n  - textbox \"Focus end\"\n  - status: \"Expected: neither row renders or receives focus.\"",
+    "control": {
+      "withoutLibraryClass": {
+        "display": "none",
+        "clientRects": 0
+      },
+      "restored": {
+        "display": "flex",
+        "clientRects": 1
+      }
+    },
+    "nativeTabs": [
+      "a",
+      "b",
+      "c",
+      "after"
+    ],
+    "optionTabs": null
+  },
+  {
+    "engine": "firefox",
+    "version": "157.0",
+    "initial": [
+      {
+        "id": "component",
+        "tag": "DIV",
+        "hidden": true,
+        "className": "c1j8mtxe",
+        "display": "flex",
+        "clientRects": 1,
+        "rect": {
+          "x": 8,
+          "y": 208.6999969482422,
+          "width": 884,
+          "height": 54
+        }
+      },
+      {
+        "id": "bare",
+        "tag": "DIV",
+        "hidden": true,
+        "className": "",
+        "display": "none",
+        "clientRects": 0,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      }
+    ],
+    "firstTab": "component-action",
+    "realClickCount": 1,
+    "aria": "- main:\n  - 'heading \"CardActions: native hidden control\" [level=1]'\n  - paragraph: Both rows below receive hidden=true. No consumer display styles are supplied.\n  - text: Focus start\n  - textbox \"Focus start\"\n  - heading \"CardActions hidden=true\" [level=2]\n  - button \"This hidden action remains visible\"\n  - heading \"Native div hidden=true\" [level=2]\n  - text: Focus end\n  - textbox \"Focus end\"\n  - status: \"Expected: neither row renders or receives focus.\"",
+    "control": {
+      "withoutLibraryClass": {
+        "display": "none",
+        "clientRects": 0
+      },
+      "restored": {
+        "display": "flex",
+        "clientRects": 1
+      }
+    },
+    "nativeTabs": [
+      "a",
+      "b",
+      "c",
+      "after"
+    ],
+    "optionTabs": null
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "initial": [
+      {
+        "id": "component",
+        "tag": "DIV",
+        "hidden": true,
+        "className": "c1j8mtxe",
+        "display": "flex",
+        "clientRects": 1,
+        "rect": {
+          "x": 8,
+          "y": 204.078125,
+          "width": 884,
+          "height": 50
+        }
+      },
+      {
+        "id": "bare",
+        "tag": "DIV",
+        "hidden": true,
+        "className": "",
+        "display": "none",
+        "clientRects": 0,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      }
+    ],
+    "firstTab": "component-action",
+    "realClickCount": 1,
+    "aria": "- main:\n  - 'heading \"CardActions: native hidden control\" [level=1]'\n  - paragraph: Both rows below receive hidden=true. No consumer display styles are supplied.\n  - text: Focus start\n  - textbox \"Focus start\"\n  - heading \"CardActions hidden=true\" [level=2]\n  - button \"This hidden action remains visible\"\n  - heading \"Native div hidden=true\" [level=2]\n  - text: Focus end\n  - textbox \"Focus end\"\n  - status: \"Expected: neither row renders or receives focus.\"",
+    "control": {
+      "withoutLibraryClass": {
+        "display": "none",
+        "clientRects": 0
+      },
+      "restored": {
+        "display": "flex",
+        "clientRects": 1
+      }
+    },
+    "nativeTabs": [
+      "after",
+      "",
+      "before",
+      "after"
+    ],
+    "optionTabs": [
+      "a",
+      "b",
+      "c",
+      "after"
+    ]
+  }
+]

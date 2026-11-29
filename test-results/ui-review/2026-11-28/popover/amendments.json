@@ -1,0 +1,30 @@
+{
+  "savedAt": "2026-11-29T00:40:37.182Z",
+  "phase": "after v1 observation, before affected controls",
+  "amendments": [
+    {
+      "id": "oracle-marker",
+      "reason": "Both html and ThemeProvider intentionally own same marker; count===1 was wrong, actual string markers are fresh. Validate both marker values and targeted DOM props."
+    },
+    {
+      "id": "PO-I02-ShiftTab",
+      "reason": "Trigger is part of same interaction. First backward Tab may focus trigger while panel remains open; second backward Tab must leave interaction and close. Preserves original assertion failure."
+    },
+    {
+      "id": "PO-S01-propClose",
+      "reason": "DOM click still reaches outside-press listeners. Use exposed consumer setOpen without any DOM event; no event should then synthesize."
+    },
+    {
+      "id": "PO-I03-modal",
+      "reason": "Focus guard may be observed synchronously before event settlement. Keep transient logs and check after two rAF/100ms for stable focus; no exception allowing persistent guard focus."
+    },
+    {
+      "id": "fixture-late-host",
+      "reason": "Empty attached host is legitimately zero-size before portal content; await attached instead of visible, then actual ancestry/state."
+    },
+    {
+      "id": "PO-I03-dialog",
+      "reason": "Unexpected parent retention all engines needs bare library Dialog, direct Base UI, production accepted fixture, explicit opener focus and callback logs. No relaxed Escape contract."
+    }
+  ]
+}

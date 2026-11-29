@@ -1,0 +1,144 @@
+{
+  "startedAt": "2026-11-29T18:15:47.114Z",
+  "runs": [
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "scheme": "standard",
+      "direction": "open",
+      "H": 156,
+      "actionAt": 653,
+      "actionVideoOffset": 0.878,
+      "frames": 57,
+      "distinctIntermediateHeights": 12,
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 49
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 49
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 49
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 49
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 49
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 57
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 25,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "recording": "raw/motion-webkit-standard-clean-open.json",
+      "video": "videos/webkit-standard-clean.webm"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "scheme": "standard",
+      "direction": "close",
+      "H": 156,
+      "actionAt": 1602,
+      "actionVideoOffset": 1.826,
+      "frames": 54,
+      "distinctIntermediateHeights": 12,
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 36
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 36
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 36
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 36
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 36
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 54
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 29,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "recording": "raw/motion-webkit-standard-clean-close.json",
+      "video": "videos/webkit-standard-clean.webm"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "scheme": "standard",
+      "direction": "interrupt",
+      "H": 156,
+      "actionAt": 2532,
+      "actionVideoOffset": 2.757,
+      "frames": 71,
+      "distinctIntermediateHeights": 26,
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 66
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 66
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 66
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 66
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 66
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 71
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 26,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "recording": "raw/motion-webkit-standard-clean-interrupt.json",
+      "video": "videos/webkit-standard-clean.webm"
+    }
+  ],
+  "finishedAt": "2026-11-29T18:15:51.402Z"
+}

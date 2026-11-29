@@ -1,0 +1,156 @@
+Skip to main content
+search
+material_design
+Home
+apps
+Get started
+code
+Develop
+book
+Foundations
+palette
+Styles
+add_circle
+Components
+pages
+Blog
+play_arrow
+pause
+dark_mode
+light_mode
+Radio button
+Radio buttons let people select one option from a set of options
+Resources
+android
+flutter
++2
+info
+Overview
+style
+Specs
+design_services
+Guidelines
+accessibility_new
+Accessibility
+On this page
+Use cases
+Interaction & style
+Initial focus
+Keyboard navigation
+Labeling elements
+link
+Copy link
+Use cases
+
+People should be able to do the following with assistive technology:
+
+Navigate to a radio button
+
+Select a radio button
+
+Get appropriate feedback based on input type
+
+link
+Copy link
+Interaction & style
+
+A radio button can be either selected or unselected. Selecting one radio button deselects any others. A radio group can start with one radio button selected, or none selected.
+
+Once a radio button is selected, the group can’t be deselected. To let people opt out of their selection, either provide a Not applicable or No option radio button, or provide a separate way to deselect all radio buttons, like Clear selection.
+
+People should be able to select either the text label or the radio button to select an option.
+
+pause
+
+Only one radio button is selected at a time
+
+link
+Copy link
+Avoid applying density by default
+
+Don't apply density to radio buttons by default. This lowers their targets below Material's recommendation of 48x48 CSS pixels. Instead, give people a way to choose a higher density, like selecting a denser layout or changing the theme.
+
+To ensure this density setting can be easily reverted when it's active, keep all targets to change it at a minimum of 48x48 CSS pixels each.
+
+link
+Copy link
+Initial focus
+link
+Copy link
+
+When outside the radio group, Tab moves focus directly to the selected radio button, or the first one if none are selected. 
+
+Shift+Tab instead focuses on the last radio if none are selected. 
+
+Use the arrows to navigate between options.
+
+Tab brings the focus to the initially selected item or the initial radio option 
+
+Arrows move to next element in a list
+
+link
+Copy link
+Keyboard navigation
+link
+Copy link
+Keys	Actions
+Tab	Moves focus into the group to the selected radio button, or the first if none are selected
+Shift + Tab	Moves focus into the group to the selected radio button, or the last if none are selected
+Arrows	Moves focus and selects the previous or next radio button. Wraps focus and selection between the first and last radio buttons.
+Space	Selects a focused radio button. If already selected, does nothing.
+link
+Copy link
+Labeling elements
+link
+Copy link
+
+If the UI text is correctly linked to the radio button, assistive tech such as a screenreader will read the UI text, followed by the component’s role.
+
+The accessibility label for a group of radio buttons is typically the same as its title. The role is Radio group.
+
+Label the radio group based on the category title
+
+link
+Copy link
+
+The accessibility label for an individual radio button is typically the same as its adjacent text label.
+
+Label the radio button based on its label text
+
+arrow_left_alt
+Previous
+Radio button: Guidelines
+Up next
+arrow_right_alt
+Scroll fields: Overview
+vertical_align_top
+material_design
+
+Material Design is an adaptable system of guidelines, components, and tools that support the best practices of user interface design. Backed by open-source code, Material Design streamlines collaboration between designers and developers, and helps teams quickly build beautiful products.
+
+Social
+
+GitHub
+X
+YouTube
+Blog RSS
+
+Libraries
+
+Android
+Compose
+Flutter
+Web
+
+More Google sites
+
+Google Design
+
+Archived versions
+
+Material Design 1
+Material Design 2
+Privacy Policy
+Terms of Service
+Join research studies
+Feedback

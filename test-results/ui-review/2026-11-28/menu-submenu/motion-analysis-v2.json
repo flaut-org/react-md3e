@@ -1,0 +1,351 @@
+[
+  {
+    "reduced": false,
+    "reference": {
+      "child": {
+        "x": 374,
+        "y": 185,
+        "width": 150.15625,
+        "height": 206,
+        "top": 185,
+        "right": 524.15625,
+        "bottom": 391,
+        "left": 374
+      },
+      "trigger": {
+        "x": 188,
+        "y": 185,
+        "width": 181.5,
+        "height": 48,
+        "top": 185,
+        "right": 369.5,
+        "bottom": 233,
+        "left": 188
+      },
+      "parent": {
+        "x": 184,
+        "y": 181,
+        "width": 189.5,
+        "height": 156,
+        "top": 181,
+        "right": 373.5,
+        "bottom": 337,
+        "left": 184
+      },
+      "glyph": {
+        "x": 394,
+        "y": 205,
+        "width": 58.34375,
+        "height": 16,
+        "top": 205,
+        "right": 452.34375,
+        "bottom": 221,
+        "left": 394
+      }
+    },
+    "rules": [
+      {
+        "id": "MS06-height",
+        "target": "child",
+        "kind": "range",
+        "metric": "height",
+        "min": 0,
+        "max": 216.3
+      },
+      {
+        "id": "MS06-child-x",
+        "target": "child",
+        "kind": "range",
+        "metric": "x",
+        "min": 374,
+        "max": 374
+      },
+      {
+        "id": "MS06-child-y",
+        "target": "child",
+        "kind": "range",
+        "metric": "y",
+        "min": 185,
+        "max": 185
+      },
+      {
+        "id": "MS06-child-width",
+        "target": "child",
+        "kind": "range",
+        "metric": "width",
+        "min": 150.15625,
+        "max": 150.15625
+      },
+      {
+        "id": "MS06-parent-x",
+        "target": "parent",
+        "kind": "range",
+        "metric": "x",
+        "min": 184,
+        "max": 184
+      },
+      {
+        "id": "MS06-parent-y",
+        "target": "parent",
+        "kind": "range",
+        "metric": "y",
+        "min": 181,
+        "max": 181
+      },
+      {
+        "id": "MS06-parent-width",
+        "target": "parent",
+        "kind": "range",
+        "metric": "width",
+        "min": 189.5,
+        "max": 189.5
+      },
+      {
+        "id": "MS06-parent-height",
+        "target": "parent",
+        "kind": "range",
+        "metric": "height",
+        "min": 156,
+        "max": 156
+      },
+      {
+        "id": "MS06-gap",
+        "target": "trigger",
+        "other": "child",
+        "kind": "gap",
+        "axis": "x",
+        "min": 4,
+        "max": 4
+      },
+      {
+        "id": "MS06-glyph",
+        "target": "glyph",
+        "kind": "range",
+        "metric": "height",
+        "min": 15.5,
+        "max": 16.5
+      }
+    ],
+    "phases": [
+      {
+        "phase": "enter",
+        "actionAt": 2564.600000023842,
+        "firstTime": 2564,
+        "lastTime": 3331.400000035763,
+        "frames": 48,
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "MS06-height",
+              "samples": 47
+            },
+            {
+              "rule": "MS06-child-x",
+              "samples": 47
+            },
+            {
+              "rule": "MS06-child-y",
+              "samples": 47
+            },
+            {
+              "rule": "MS06-child-width",
+              "samples": 47
+            },
+            {
+              "rule": "MS06-parent-x",
+              "samples": 48
+            },
+            {
+              "rule": "MS06-parent-y",
+              "samples": 48
+            },
+            {
+              "rule": "MS06-parent-width",
+              "samples": 48
+            },
+            {
+              "rule": "MS06-parent-height",
+              "samples": 48
+            },
+            {
+              "rule": "MS06-gap",
+              "samples": 47
+            },
+            {
+              "rule": "MS06-glyph",
+              "samples": 47
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 18,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateCount": 5,
+        "distinctIntermediateHeights": [
+          18.9547119140625,
+          60.8641357421875,
+          108.5902099609375,
+          152.12213134765625,
+          185.63546752929688
+        ],
+        "maxHeight": 216.29998779296875,
+        "maxAnimations": 3,
+        "finalFocus": {
+          "text": "Copy link",
+          "id": "base-ui-_r_o_"
+        },
+        "finalVisible": true
+      },
+      {
+        "phase": "exit",
+        "actionAt": 3402.100000023842,
+        "firstTime": 3401.600000023842,
+        "lastTime": 4160.100000023842,
+        "frames": 49,
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "MS06-height",
+              "samples": 24
+            },
+            {
+              "rule": "MS06-child-x",
+              "samples": 24
+            },
+            {
+              "rule": "MS06-child-y",
+              "samples": 24
+            },
+            {
+              "rule": "MS06-child-width",
+              "samples": 24
+            },
+            {
+              "rule": "MS06-parent-x",
+              "samples": 49
+            },
+            {
+              "rule": "MS06-parent-y",
+              "samples": 49
+            },
+            {
+              "rule": "MS06-parent-width",
+              "samples": 49
+            },
+            {
+              "rule": "MS06-parent-height",
+              "samples": 49
+            },
+            {
+              "rule": "MS06-gap",
+              "samples": 24
+            },
+            {
+              "rule": "MS06-glyph",
+              "samples": 24
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 20.5,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateCount": 10,
+        "distinctIntermediateHeights": [
+          186.84405517578125,
+          144.84991455078125,
+          97.4097900390625,
+          53.87786865234375,
+          20.190155029296875,
+          1.0533294677734375
+        ],
+        "maxHeight": 206,
+        "maxAnimations": 3,
+        "finalFocus": {
+          "text": "Share",
+          "id": "_r_7_"
+        },
+        "finalVisible": false
+      },
+      {
+        "phase": "rapid-reopen",
+        "actionAt": 4204.5,
+        "firstTime": 4204.100000023842,
+        "lastTime": 5055.300000011921,
+        "frames": 54,
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "MS06-height",
+              "samples": 51
+            },
+            {
+              "rule": "MS06-child-x",
+              "samples": 51
+            },
+            {
+              "rule": "MS06-child-y",
+              "samples": 51
+            },
+            {
+              "rule": "MS06-child-width",
+              "samples": 51
+            },
+            {
+              "rule": "MS06-parent-x",
+              "samples": 54
+            },
+            {
+              "rule": "MS06-parent-y",
+              "samples": 54
+            },
+            {
+              "rule": "MS06-parent-width",
+              "samples": 54
+            },
+            {
+              "rule": "MS06-parent-height",
+              "samples": 54
+            },
+            {
+              "rule": "MS06-gap",
+              "samples": 51
+            },
+            {
+              "rule": "MS06-glyph",
+              "samples": 51
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 18.399999976158142,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateCount": 8,
+        "distinctIntermediateHeights": [
+          19.087570190429688,
+          60.767120361328125,
+          23.36431884765625,
+          15.432968139648438,
+          58.019683837890625,
+          106.71563720703125,
+          151.115234375,
+          185.28567504882812
+        ],
+        "maxHeight": 216.29998779296875,
+        "maxAnimations": 3,
+        "finalFocus": {
+          "text": "Copy link",
+          "id": "base-ui-_r_o_"
+        },
+        "finalVisible": true
+      }
+    ],
+    "pageVideoTimeAtReference": 2560,
+    "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-submenu/artifacts/videos/page@482d17e4e4e8b58279ce8964284c97b3.webm"
+  }
+]

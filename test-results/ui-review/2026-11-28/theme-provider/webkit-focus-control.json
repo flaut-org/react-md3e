@@ -1,0 +1,35 @@
+{
+  "browser": "27.2",
+  "cases": [
+    {
+      "container": "native-unscoped",
+      "key": "Tab",
+      "active": "bare-field"
+    },
+    {
+      "container": "native-unscoped",
+      "key": "Alt+Tab",
+      "active": "bare-two"
+    },
+    {
+      "container": "theme-scoped-library-button-to-native",
+      "key": "Tab",
+      "active": "open-popover"
+    },
+    {
+      "container": "theme-scoped-library-button-to-native",
+      "key": "Alt+Tab",
+      "active": "native-child"
+    },
+    {
+      "container": "theme-scoped-native-to-native",
+      "key": "Tab",
+      "active": "open-popover"
+    },
+    {
+      "container": "theme-scoped-native-to-native",
+      "key": "Alt+Tab",
+      "active": "open-popover"
+    }
+  ]
+}

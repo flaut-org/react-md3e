@@ -1,0 +1,40 @@
+{
+  "at": "2026-11-29T18:10:38.637Z",
+  "files": [
+    {
+      "path": "packages/react-md3e/dist/components/menu/menu-divider/menu-divider.component.js",
+      "sha256": "90e39bfbc6eb59bb62124961a340cf59b34edbb5de295f1aaa8f49f7532f51db",
+      "hasUseClient": true,
+      "imports": [
+        "import { jsx } from \"react/jsx-runtime\";",
+        "import { Menu } from \"@base-ui/react/menu\";",
+        "import { menuDivider } from \"../menu.styles.js\";"
+      ],
+      "relevantParaphrase": "Emitted MenuDivider is a client boundary that delegates its div-like separator to BaseUI; class string and native props are passed without a style runtime."
+    },
+    {
+      "path": "packages/react-md3e/dist/components/menu/menu.styles.js",
+      "sha256": "8ad5261f3c87a6c636699c887ecdd713b621d265d9d8f7d51b819c5b68f3ae2f",
+      "hasUseClient": false,
+      "imports": [
+        "import \"../../styles/components/menu/menu.styles.wyw-in-js-B2CKvhw1.css\";"
+      ],
+      "relevantParaphrase": "Emitted style module has static CSS asset import and class strings."
+    },
+    {
+      "path": "apps/next-fixture/app/menus/page.tsx",
+      "sha256": "c8d1bb7c0692bad01a6843e557191b12d3bbabe0512ef8b5a7fa99ee7f64515f",
+      "hasUseClient": false,
+      "imports": [
+        "import {",
+        "import { createTheme } from '@flaut-travel/react-md3e/theme';",
+        "import { MenuDemo } from './menu-demo/menu-demo.component';"
+      ],
+      "relevantParaphrase": "Server-authored Next /menus route imports public MenuDivider inside Server menu children."
+    }
+  ],
+  "rscClientReference": [
+    "2e:I[42336,[\"$2\",\"$24\",\"$25\",\"$26\",\"$27\",\"$28\",\"$29\",\"$2a\"],\"MenuDivider\"]"
+  ],
+  "claims": "Real Next server composition compatibility only; MenuDivider is a client reference, not a pure RSC leaf. No native Node react-server barrel purity oracle used."
+}

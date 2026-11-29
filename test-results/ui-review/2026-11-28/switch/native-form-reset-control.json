@@ -1,0 +1,1850 @@
+{
+  "component": "Switch",
+  "scope": "Native uncontrolled form reset only; controlled reset excluded",
+  "startedAt": "2026-11-29T00:07:16.127Z",
+  "firstUiCheckAt": "2026-11-29T00:07:16.396Z",
+  "publicApi": {
+    "defaultChecked": "explicit boolean false/true, uncontrolled",
+    "name": "switch-false/switch-true",
+    "value": "enabled",
+    "checkedProp": false,
+    "applicationResetStateHandler": false,
+    "applicationRemount": false,
+    "resetEventLogOnly": true,
+    "publicPackage": "@flaut-travel/react-md3e"
+  },
+  "method": {
+    "realUserToggles": "Playwright real pointer click on each Switch and equivalent bare native checkbox",
+    "resetMethods": [
+      "Actual button type=reset click",
+      "DOM HTMLFormElement.reset()"
+    ],
+    "settling": "650ms plus two requestAnimationFrame callbacks after native reset",
+    "criteria": "SW-13 in native-form-reset-inventory.md, saved before this follow-up UI observation",
+    "onChangeOnResetRequired": false,
+    "geometryTolerancePx": 0.5
+  },
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "cases": [
+    {
+      "engine": "chromium",
+      "method": "reset-button",
+      "executionStartedAt": "2026-11-29T00:07:16.251Z",
+      "resetIssuedAt": "2026-11-29T00:07:17.290Z",
+      "completedAt": "2026-11-29T00:07:18.023Z",
+      "status": 200,
+      "initial": {
+        "time": 144.4000000357628,
+        "version": "switch-native-reset-v1",
+        "controls": {
+          "false": {
+            "initial": false,
+            "switch": {
+              "nativeChecked": false,
+              "nativeDefaultChecked": false,
+              "nativeCheckedAttribute": false,
+              "ariaChecked": "false",
+              "dataChecked": false,
+              "dataUnchecked": true,
+              "thumbCenterFromRoot": 16,
+              "thumbWidth": 16,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-false",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": false,
+              "defaultChecked": false,
+              "checkedAttribute": false,
+              "name": "native-false",
+              "value": "enabled"
+            }
+          },
+          "true": {
+            "initial": true,
+            "switch": {
+              "nativeChecked": true,
+              "nativeDefaultChecked": true,
+              "nativeCheckedAttribute": true,
+              "ariaChecked": "true",
+              "dataChecked": true,
+              "dataUnchecked": false,
+              "thumbCenterFromRoot": 36,
+              "thumbWidth": 24,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-true",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": true,
+              "defaultChecked": true,
+              "checkedAttribute": true,
+              "name": "native-true",
+              "value": "enabled"
+            }
+          }
+        },
+        "formData": [
+          [
+            "switch-true",
+            "enabled"
+          ],
+          [
+            "native-true",
+            "enabled"
+          ]
+        ],
+        "logs": [],
+        "activeElement": null
+      },
+      "toggled": {
+        "time": 1008.7000000476837,
+        "version": "switch-native-reset-v1",
+        "controls": {
+          "false": {
+            "initial": false,
+            "switch": {
+              "nativeChecked": true,
+              "nativeDefaultChecked": false,
+              "nativeCheckedAttribute": false,
+              "ariaChecked": "true",
+              "dataChecked": true,
+              "dataUnchecked": false,
+              "thumbCenterFromRoot": 36,
+              "thumbWidth": 24,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-false",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": true,
+              "defaultChecked": false,
+              "checkedAttribute": false,
+              "name": "native-false",
+              "value": "enabled"
+            }
+          },
+          "true": {
+            "initial": true,
+            "switch": {
+              "nativeChecked": false,
+              "nativeDefaultChecked": true,
+              "nativeCheckedAttribute": true,
+              "ariaChecked": "false",
+              "dataChecked": false,
+              "dataUnchecked": true,
+              "thumbCenterFromRoot": 16,
+              "thumbWidth": 16,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-true",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": false,
+              "defaultChecked": true,
+              "checkedAttribute": true,
+              "name": "native-true",
+              "value": "enabled"
+            }
+          }
+        },
+        "formData": [
+          [
+            "switch-false",
+            "enabled"
+          ],
+          [
+            "native-false",
+            "enabled"
+          ]
+        ],
+        "logs": [
+          {
+            "kind": "switch-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 218.70000004768372
+          },
+          {
+            "kind": "native-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 274.9000000357628
+          },
+          {
+            "kind": "switch-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 307.4000000357628
+          },
+          {
+            "kind": "native-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 340.4000000357628
+          }
+        ],
+        "activeElement": "native-true"
+      },
+      "afterReset": {
+        "time": 1741.2000000476837,
+        "version": "switch-native-reset-v1",
+        "controls": {
+          "false": {
+            "initial": false,
+            "switch": {
+              "nativeChecked": false,
+              "nativeDefaultChecked": false,
+              "nativeCheckedAttribute": false,
+              "ariaChecked": "true",
+              "dataChecked": true,
+              "dataUnchecked": false,
+              "thumbCenterFromRoot": 36,
+              "thumbWidth": 24,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-false",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": false,
+              "defaultChecked": false,
+              "checkedAttribute": false,
+              "name": "native-false",
+              "value": "enabled"
+            }
+          },
+          "true": {
+            "initial": true,
+            "switch": {
+              "nativeChecked": true,
+              "nativeDefaultChecked": true,
+              "nativeCheckedAttribute": true,
+              "ariaChecked": "false",
+              "dataChecked": false,
+              "dataUnchecked": true,
+              "thumbCenterFromRoot": 16,
+              "thumbWidth": 16,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-true",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": true,
+              "defaultChecked": true,
+              "checkedAttribute": true,
+              "name": "native-true",
+              "value": "enabled"
+            }
+          }
+        },
+        "formData": [
+          [
+            "switch-true",
+            "enabled"
+          ],
+          [
+            "native-true",
+            "enabled"
+          ]
+        ],
+        "logs": [
+          {
+            "kind": "switch-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 218.70000004768372
+          },
+          {
+            "kind": "native-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 274.9000000357628
+          },
+          {
+            "kind": "switch-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 307.4000000357628
+          },
+          {
+            "kind": "native-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 340.4000000357628
+          },
+          {
+            "kind": "form-reset",
+            "prevented": false,
+            "time": 1073.800000011921
+          }
+        ],
+        "activeElement": "native-reset-button"
+      },
+      "comparison": {
+        "false": {
+          "nativeRestored": true,
+          "bareNativeRestored": true,
+          "ariaMatchesNative": false,
+          "dataMatchesNative": false,
+          "thumbMatchesNative": false,
+          "ariaRestored": false
+        },
+        "true": {
+          "nativeRestored": true,
+          "bareNativeRestored": true,
+          "ariaMatchesNative": false,
+          "dataMatchesNative": false,
+          "thumbMatchesNative": false,
+          "ariaRestored": false
+        }
+      },
+      "resetCallbacks": {
+        "switchBefore": 2,
+        "switchAfter": 2,
+        "nativeBefore": 2,
+        "nativeAfter": 2,
+        "resetEvents": 1
+      },
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/images/native-reset-chromium-reset-button-initial.png",
+        "test-results/ui-review/2026-11-28/switch/images/native-reset-chromium-reset-button-toggled.png",
+        "test-results/ui-review/2026-11-28/switch/images/native-reset-chromium-reset-button-after-reset.png"
+      ]
+    },
+    {
+      "engine": "chromium",
+      "method": "form-reset-api",
+      "executionStartedAt": "2026-11-29T00:07:18.023Z",
+      "resetIssuedAt": "2026-11-29T00:07:18.948Z",
+      "completedAt": "2026-11-29T00:07:19.647Z",
+      "status": 200,
+      "initial": {
+        "time": 87.19999998807907,
+        "version": "switch-native-reset-v1",
+        "controls": {
+          "false": {
+            "initial": false,
+            "switch": {
+              "nativeChecked": false,
+              "nativeDefaultChecked": false,
+              "nativeCheckedAttribute": false,
+              "ariaChecked": "false",
+              "dataChecked": false,
+              "dataUnchecked": true,
+              "thumbCenterFromRoot": 16,
+              "thumbWidth": 16,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-false",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": false,
+              "defaultChecked": false,
+              "checkedAttribute": false,
+              "name": "native-false",
+              "value": "enabled"
+            }
+          },
+          "true": {
+            "initial": true,
+            "switch": {
+              "nativeChecked": true,
+              "nativeDefaultChecked": true,
+              "nativeCheckedAttribute": true,
+              "ariaChecked": "true",
+              "dataChecked": true,
+              "dataUnchecked": false,
+              "thumbCenterFromRoot": 36,
+              "thumbWidth": 24,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-true",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": true,
+              "defaultChecked": true,
+              "checkedAttribute": true,
+              "name": "native-true",
+              "value": "enabled"
+            }
+          }
+        },
+        "formData": [
+          [
+            "switch-true",
+            "enabled"
+          ],
+          [
+            "native-true",
+            "enabled"
+          ]
+        ],
+        "logs": [],
+        "activeElement": null
+      },
+      "toggled": {
+        "time": 895.8999999761581,
+        "version": "switch-native-reset-v1",
+        "controls": {
+          "false": {
+            "initial": false,
+            "switch": {
+              "nativeChecked": true,
+              "nativeDefaultChecked": false,
+              "nativeCheckedAttribute": false,
+              "ariaChecked": "true",
+              "dataChecked": true,
+              "dataUnchecked": false,
+              "thumbCenterFromRoot": 36,
+              "thumbWidth": 24,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-false",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": true,
+              "defaultChecked": false,
+              "checkedAttribute": false,
+              "name": "native-false",
+              "value": "enabled"
+            }
+          },
+          "true": {
+            "initial": true,
+            "switch": {
+              "nativeChecked": false,
+              "nativeDefaultChecked": true,
+              "nativeCheckedAttribute": true,
+              "ariaChecked": "false",
+              "dataChecked": false,
+              "dataUnchecked": true,
+              "thumbCenterFromRoot": 16,
+              "thumbWidth": 16,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-true",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": false,
+              "defaultChecked": true,
+              "checkedAttribute": true,
+              "name": "native-true",
+              "value": "enabled"
+            }
+          }
+        },
+        "formData": [
+          [
+            "switch-false",
+            "enabled"
+          ],
+          [
+            "native-false",
+            "enabled"
+          ]
+        ],
+        "logs": [
+          {
+            "kind": "switch-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 127.60000002384186
+          },
+          {
+            "kind": "native-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 161.10000002384186
+          },
+          {
+            "kind": "switch-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 194.10000002384186
+          },
+          {
+            "kind": "native-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 227.5
+          }
+        ],
+        "activeElement": "native-true"
+      },
+      "afterReset": {
+        "time": 1595,
+        "version": "switch-native-reset-v1",
+        "controls": {
+          "false": {
+            "initial": false,
+            "switch": {
+              "nativeChecked": false,
+              "nativeDefaultChecked": false,
+              "nativeCheckedAttribute": false,
+              "ariaChecked": "true",
+              "dataChecked": true,
+              "dataUnchecked": false,
+              "thumbCenterFromRoot": 36,
+              "thumbWidth": 24,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-false",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": false,
+              "defaultChecked": false,
+              "checkedAttribute": false,
+              "name": "native-false",
+              "value": "enabled"
+            }
+          },
+          "true": {
+            "initial": true,
+            "switch": {
+              "nativeChecked": true,
+              "nativeDefaultChecked": true,
+              "nativeCheckedAttribute": true,
+              "ariaChecked": "false",
+              "dataChecked": false,
+              "dataUnchecked": true,
+              "thumbCenterFromRoot": 16,
+              "thumbWidth": 16,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-true",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": true,
+              "defaultChecked": true,
+              "checkedAttribute": true,
+              "name": "native-true",
+              "value": "enabled"
+            }
+          }
+        },
+        "formData": [
+          [
+            "switch-true",
+            "enabled"
+          ],
+          [
+            "native-true",
+            "enabled"
+          ]
+        ],
+        "logs": [
+          {
+            "kind": "switch-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 127.60000002384186
+          },
+          {
+            "kind": "native-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 161.10000002384186
+          },
+          {
+            "kind": "switch-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 194.10000002384186
+          },
+          {
+            "kind": "native-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 227.5
+          },
+          {
+            "kind": "form-reset",
+            "prevented": false,
+            "time": 924.8000000119209
+          }
+        ],
+        "activeElement": "native-true"
+      },
+      "comparison": {
+        "false": {
+          "nativeRestored": true,
+          "bareNativeRestored": true,
+          "ariaMatchesNative": false,
+          "dataMatchesNative": false,
+          "thumbMatchesNative": false,
+          "ariaRestored": false
+        },
+        "true": {
+          "nativeRestored": true,
+          "bareNativeRestored": true,
+          "ariaMatchesNative": false,
+          "dataMatchesNative": false,
+          "thumbMatchesNative": false,
+          "ariaRestored": false
+        }
+      },
+      "resetCallbacks": {
+        "switchBefore": 2,
+        "switchAfter": 2,
+        "nativeBefore": 2,
+        "nativeAfter": 2,
+        "resetEvents": 1
+      },
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/images/native-reset-chromium-form-reset-api-initial.png",
+        "test-results/ui-review/2026-11-28/switch/images/native-reset-chromium-form-reset-api-toggled.png",
+        "test-results/ui-review/2026-11-28/switch/images/native-reset-chromium-form-reset-api-after-reset.png"
+      ]
+    },
+    {
+      "engine": "firefox",
+      "method": "reset-button",
+      "executionStartedAt": "2026-11-29T00:07:20.564Z",
+      "resetIssuedAt": "2026-11-29T00:07:21.771Z",
+      "completedAt": "2026-11-29T00:07:22.486Z",
+      "status": 200,
+      "initial": {
+        "time": 369,
+        "version": "switch-native-reset-v1",
+        "controls": {
+          "false": {
+            "initial": false,
+            "switch": {
+              "nativeChecked": false,
+              "nativeDefaultChecked": false,
+              "nativeCheckedAttribute": false,
+              "ariaChecked": "false",
+              "dataChecked": false,
+              "dataUnchecked": true,
+              "thumbCenterFromRoot": 16,
+              "thumbWidth": 16,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-false",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": false,
+              "defaultChecked": false,
+              "checkedAttribute": false,
+              "name": "native-false",
+              "value": "enabled"
+            }
+          },
+          "true": {
+            "initial": true,
+            "switch": {
+              "nativeChecked": true,
+              "nativeDefaultChecked": true,
+              "nativeCheckedAttribute": true,
+              "ariaChecked": "true",
+              "dataChecked": true,
+              "dataUnchecked": false,
+              "thumbCenterFromRoot": 36,
+              "thumbWidth": 24,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-true",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": true,
+              "defaultChecked": true,
+              "checkedAttribute": true,
+              "name": "native-true",
+              "value": "enabled"
+            }
+          }
+        },
+        "formData": [
+          [
+            "switch-true",
+            "enabled"
+          ],
+          [
+            "native-true",
+            "enabled"
+          ]
+        ],
+        "logs": [],
+        "activeElement": null
+      },
+      "toggled": {
+        "time": 1176,
+        "version": "switch-native-reset-v1",
+        "controls": {
+          "false": {
+            "initial": false,
+            "switch": {
+              "nativeChecked": true,
+              "nativeDefaultChecked": false,
+              "nativeCheckedAttribute": false,
+              "ariaChecked": "true",
+              "dataChecked": true,
+              "dataUnchecked": false,
+              "thumbCenterFromRoot": 36,
+              "thumbWidth": 24,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-false",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": true,
+              "defaultChecked": false,
+              "checkedAttribute": false,
+              "name": "native-false",
+              "value": "enabled"
+            }
+          },
+          "true": {
+            "initial": true,
+            "switch": {
+              "nativeChecked": false,
+              "nativeDefaultChecked": true,
+              "nativeCheckedAttribute": true,
+              "ariaChecked": "false",
+              "dataChecked": false,
+              "dataUnchecked": true,
+              "thumbCenterFromRoot": 16,
+              "thumbWidth": 16,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-true",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": false,
+              "defaultChecked": true,
+              "checkedAttribute": true,
+              "name": "native-true",
+              "value": "enabled"
+            }
+          }
+        },
+        "formData": [
+          [
+            "switch-false",
+            "enabled"
+          ],
+          [
+            "native-false",
+            "enabled"
+          ]
+        ],
+        "logs": [
+          {
+            "kind": "switch-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 427
+          },
+          {
+            "kind": "native-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 459
+          },
+          {
+            "kind": "switch-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 485
+          },
+          {
+            "kind": "native-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 508
+          }
+        ],
+        "activeElement": "native-true"
+      },
+      "afterReset": {
+        "time": 1894,
+        "version": "switch-native-reset-v1",
+        "controls": {
+          "false": {
+            "initial": false,
+            "switch": {
+              "nativeChecked": false,
+              "nativeDefaultChecked": false,
+              "nativeCheckedAttribute": false,
+              "ariaChecked": "true",
+              "dataChecked": true,
+              "dataUnchecked": false,
+              "thumbCenterFromRoot": 36,
+              "thumbWidth": 24,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-false",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": false,
+              "defaultChecked": false,
+              "checkedAttribute": false,
+              "name": "native-false",
+              "value": "enabled"
+            }
+          },
+          "true": {
+            "initial": true,
+            "switch": {
+              "nativeChecked": true,
+              "nativeDefaultChecked": true,
+              "nativeCheckedAttribute": true,
+              "ariaChecked": "false",
+              "dataChecked": false,
+              "dataUnchecked": true,
+              "thumbCenterFromRoot": 16,
+              "thumbWidth": 16,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-true",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": true,
+              "defaultChecked": true,
+              "checkedAttribute": true,
+              "name": "native-true",
+              "value": "enabled"
+            }
+          }
+        },
+        "formData": [
+          [
+            "switch-true",
+            "enabled"
+          ],
+          [
+            "native-true",
+            "enabled"
+          ]
+        ],
+        "logs": [
+          {
+            "kind": "switch-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 427
+          },
+          {
+            "kind": "native-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 459
+          },
+          {
+            "kind": "switch-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 485
+          },
+          {
+            "kind": "native-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 508
+          },
+          {
+            "kind": "form-reset",
+            "prevented": false,
+            "time": 1227
+          }
+        ],
+        "activeElement": "native-reset-button"
+      },
+      "comparison": {
+        "false": {
+          "nativeRestored": true,
+          "bareNativeRestored": true,
+          "ariaMatchesNative": false,
+          "dataMatchesNative": false,
+          "thumbMatchesNative": false,
+          "ariaRestored": false
+        },
+        "true": {
+          "nativeRestored": true,
+          "bareNativeRestored": true,
+          "ariaMatchesNative": false,
+          "dataMatchesNative": false,
+          "thumbMatchesNative": false,
+          "ariaRestored": false
+        }
+      },
+      "resetCallbacks": {
+        "switchBefore": 2,
+        "switchAfter": 2,
+        "nativeBefore": 2,
+        "nativeAfter": 2,
+        "resetEvents": 1
+      },
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/images/native-reset-firefox-reset-button-initial.png",
+        "test-results/ui-review/2026-11-28/switch/images/native-reset-firefox-reset-button-toggled.png",
+        "test-results/ui-review/2026-11-28/switch/images/native-reset-firefox-reset-button-after-reset.png"
+      ]
+    },
+    {
+      "engine": "firefox",
+      "method": "form-reset-api",
+      "executionStartedAt": "2026-11-29T00:07:22.486Z",
+      "resetIssuedAt": "2026-11-29T00:07:23.526Z",
+      "completedAt": "2026-11-29T00:07:24.216Z",
+      "status": 304,
+      "initial": {
+        "time": 225,
+        "version": "switch-native-reset-v1",
+        "controls": {
+          "false": {
+            "initial": false,
+            "switch": {
+              "nativeChecked": false,
+              "nativeDefaultChecked": false,
+              "nativeCheckedAttribute": false,
+              "ariaChecked": "false",
+              "dataChecked": false,
+              "dataUnchecked": true,
+              "thumbCenterFromRoot": 16,
+              "thumbWidth": 16,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-false",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": false,
+              "defaultChecked": false,
+              "checkedAttribute": false,
+              "name": "native-false",
+              "value": "enabled"
+            }
+          },
+          "true": {
+            "initial": true,
+            "switch": {
+              "nativeChecked": true,
+              "nativeDefaultChecked": true,
+              "nativeCheckedAttribute": true,
+              "ariaChecked": "true",
+              "dataChecked": true,
+              "dataUnchecked": false,
+              "thumbCenterFromRoot": 36,
+              "thumbWidth": 24,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-true",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": true,
+              "defaultChecked": true,
+              "checkedAttribute": true,
+              "name": "native-true",
+              "value": "enabled"
+            }
+          }
+        },
+        "formData": [
+          [
+            "switch-true",
+            "enabled"
+          ],
+          [
+            "native-true",
+            "enabled"
+          ]
+        ],
+        "logs": [],
+        "activeElement": null
+      },
+      "toggled": {
+        "time": 1017,
+        "version": "switch-native-reset-v1",
+        "controls": {
+          "false": {
+            "initial": false,
+            "switch": {
+              "nativeChecked": true,
+              "nativeDefaultChecked": false,
+              "nativeCheckedAttribute": false,
+              "ariaChecked": "true",
+              "dataChecked": true,
+              "dataUnchecked": false,
+              "thumbCenterFromRoot": 36,
+              "thumbWidth": 24,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-false",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": true,
+              "defaultChecked": false,
+              "checkedAttribute": false,
+              "name": "native-false",
+              "value": "enabled"
+            }
+          },
+          "true": {
+            "initial": true,
+            "switch": {
+              "nativeChecked": false,
+              "nativeDefaultChecked": true,
+              "nativeCheckedAttribute": true,
+              "ariaChecked": "false",
+              "dataChecked": false,
+              "dataUnchecked": true,
+              "thumbCenterFromRoot": 16,
+              "thumbWidth": 16,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-true",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": false,
+              "defaultChecked": true,
+              "checkedAttribute": true,
+              "name": "native-true",
+              "value": "enabled"
+            }
+          }
+        },
+        "formData": [
+          [
+            "switch-false",
+            "enabled"
+          ],
+          [
+            "native-false",
+            "enabled"
+          ]
+        ],
+        "logs": [
+          {
+            "kind": "switch-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 267
+          },
+          {
+            "kind": "native-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 300
+          },
+          {
+            "kind": "switch-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 325
+          },
+          {
+            "kind": "native-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 350
+          }
+        ],
+        "activeElement": "native-true"
+      },
+      "afterReset": {
+        "time": 1712,
+        "version": "switch-native-reset-v1",
+        "controls": {
+          "false": {
+            "initial": false,
+            "switch": {
+              "nativeChecked": false,
+              "nativeDefaultChecked": false,
+              "nativeCheckedAttribute": false,
+              "ariaChecked": "true",
+              "dataChecked": true,
+              "dataUnchecked": false,
+              "thumbCenterFromRoot": 36,
+              "thumbWidth": 24,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-false",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": false,
+              "defaultChecked": false,
+              "checkedAttribute": false,
+              "name": "native-false",
+              "value": "enabled"
+            }
+          },
+          "true": {
+            "initial": true,
+            "switch": {
+              "nativeChecked": true,
+              "nativeDefaultChecked": true,
+              "nativeCheckedAttribute": true,
+              "ariaChecked": "false",
+              "dataChecked": false,
+              "dataUnchecked": true,
+              "thumbCenterFromRoot": 16,
+              "thumbWidth": 16,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-true",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": true,
+              "defaultChecked": true,
+              "checkedAttribute": true,
+              "name": "native-true",
+              "value": "enabled"
+            }
+          }
+        },
+        "formData": [
+          [
+            "switch-true",
+            "enabled"
+          ],
+          [
+            "native-true",
+            "enabled"
+          ]
+        ],
+        "logs": [
+          {
+            "kind": "switch-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 267
+          },
+          {
+            "kind": "native-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 300
+          },
+          {
+            "kind": "switch-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 325
+          },
+          {
+            "kind": "native-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 350
+          },
+          {
+            "kind": "form-reset",
+            "prevented": false,
+            "time": 1041
+          }
+        ],
+        "activeElement": "native-true"
+      },
+      "comparison": {
+        "false": {
+          "nativeRestored": true,
+          "bareNativeRestored": true,
+          "ariaMatchesNative": false,
+          "dataMatchesNative": false,
+          "thumbMatchesNative": false,
+          "ariaRestored": false
+        },
+        "true": {
+          "nativeRestored": true,
+          "bareNativeRestored": true,
+          "ariaMatchesNative": false,
+          "dataMatchesNative": false,
+          "thumbMatchesNative": false,
+          "ariaRestored": false
+        }
+      },
+      "resetCallbacks": {
+        "switchBefore": 2,
+        "switchAfter": 2,
+        "nativeBefore": 2,
+        "nativeAfter": 2,
+        "resetEvents": 1
+      },
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/images/native-reset-firefox-form-reset-api-initial.png",
+        "test-results/ui-review/2026-11-28/switch/images/native-reset-firefox-form-reset-api-toggled.png",
+        "test-results/ui-review/2026-11-28/switch/images/native-reset-firefox-form-reset-api-after-reset.png"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "method": "reset-button",
+      "executionStartedAt": "2026-11-29T00:07:25.018Z",
+      "resetIssuedAt": "2026-11-29T00:07:26.236Z",
+      "completedAt": "2026-11-29T00:07:26.967Z",
+      "status": 200,
+      "initial": {
+        "time": 351,
+        "version": "switch-native-reset-v1",
+        "controls": {
+          "false": {
+            "initial": false,
+            "switch": {
+              "nativeChecked": false,
+              "nativeDefaultChecked": false,
+              "nativeCheckedAttribute": false,
+              "ariaChecked": "false",
+              "dataChecked": false,
+              "dataUnchecked": true,
+              "thumbCenterFromRoot": 16,
+              "thumbWidth": 16,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-false",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": false,
+              "defaultChecked": false,
+              "checkedAttribute": false,
+              "name": "native-false",
+              "value": "enabled"
+            }
+          },
+          "true": {
+            "initial": true,
+            "switch": {
+              "nativeChecked": true,
+              "nativeDefaultChecked": true,
+              "nativeCheckedAttribute": true,
+              "ariaChecked": "true",
+              "dataChecked": true,
+              "dataUnchecked": false,
+              "thumbCenterFromRoot": 36,
+              "thumbWidth": 24,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-true",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": true,
+              "defaultChecked": true,
+              "checkedAttribute": true,
+              "name": "native-true",
+              "value": "enabled"
+            }
+          }
+        },
+        "formData": [
+          [
+            "switch-true",
+            "enabled"
+          ],
+          [
+            "native-true",
+            "enabled"
+          ]
+        ],
+        "logs": [],
+        "activeElement": null
+      },
+      "toggled": {
+        "time": 1179,
+        "version": "switch-native-reset-v1",
+        "controls": {
+          "false": {
+            "initial": false,
+            "switch": {
+              "nativeChecked": true,
+              "nativeDefaultChecked": false,
+              "nativeCheckedAttribute": false,
+              "ariaChecked": "true",
+              "dataChecked": true,
+              "dataUnchecked": false,
+              "thumbCenterFromRoot": 36,
+              "thumbWidth": 24,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-false",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": true,
+              "defaultChecked": false,
+              "checkedAttribute": false,
+              "name": "native-false",
+              "value": "enabled"
+            }
+          },
+          "true": {
+            "initial": true,
+            "switch": {
+              "nativeChecked": false,
+              "nativeDefaultChecked": true,
+              "nativeCheckedAttribute": true,
+              "ariaChecked": "false",
+              "dataChecked": false,
+              "dataUnchecked": true,
+              "thumbCenterFromRoot": 16,
+              "thumbWidth": 16,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-true",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": false,
+              "defaultChecked": true,
+              "checkedAttribute": true,
+              "name": "native-true",
+              "value": "enabled"
+            }
+          }
+        },
+        "formData": [
+          [
+            "switch-false",
+            "enabled"
+          ],
+          [
+            "native-false",
+            "enabled"
+          ]
+        ],
+        "logs": [
+          {
+            "kind": "switch-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 420
+          },
+          {
+            "kind": "native-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 451
+          },
+          {
+            "kind": "switch-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 481
+          },
+          {
+            "kind": "native-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 519
+          }
+        ],
+        "activeElement": null
+      },
+      "afterReset": {
+        "time": 1911,
+        "version": "switch-native-reset-v1",
+        "controls": {
+          "false": {
+            "initial": false,
+            "switch": {
+              "nativeChecked": false,
+              "nativeDefaultChecked": false,
+              "nativeCheckedAttribute": false,
+              "ariaChecked": "true",
+              "dataChecked": true,
+              "dataUnchecked": false,
+              "thumbCenterFromRoot": 36,
+              "thumbWidth": 24,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-false",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": false,
+              "defaultChecked": false,
+              "checkedAttribute": false,
+              "name": "native-false",
+              "value": "enabled"
+            }
+          },
+          "true": {
+            "initial": true,
+            "switch": {
+              "nativeChecked": true,
+              "nativeDefaultChecked": true,
+              "nativeCheckedAttribute": true,
+              "ariaChecked": "false",
+              "dataChecked": false,
+              "dataUnchecked": true,
+              "thumbCenterFromRoot": 16,
+              "thumbWidth": 16,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-true",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": true,
+              "defaultChecked": true,
+              "checkedAttribute": true,
+              "name": "native-true",
+              "value": "enabled"
+            }
+          }
+        },
+        "formData": [
+          [
+            "switch-true",
+            "enabled"
+          ],
+          [
+            "native-true",
+            "enabled"
+          ]
+        ],
+        "logs": [
+          {
+            "kind": "switch-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 420
+          },
+          {
+            "kind": "native-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 451
+          },
+          {
+            "kind": "switch-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 481
+          },
+          {
+            "kind": "native-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 519
+          },
+          {
+            "kind": "form-reset",
+            "prevented": false,
+            "time": 1247
+          }
+        ],
+        "activeElement": null
+      },
+      "comparison": {
+        "false": {
+          "nativeRestored": true,
+          "bareNativeRestored": true,
+          "ariaMatchesNative": false,
+          "dataMatchesNative": false,
+          "thumbMatchesNative": false,
+          "ariaRestored": false
+        },
+        "true": {
+          "nativeRestored": true,
+          "bareNativeRestored": true,
+          "ariaMatchesNative": false,
+          "dataMatchesNative": false,
+          "thumbMatchesNative": false,
+          "ariaRestored": false
+        }
+      },
+      "resetCallbacks": {
+        "switchBefore": 2,
+        "switchAfter": 2,
+        "nativeBefore": 2,
+        "nativeAfter": 2,
+        "resetEvents": 1
+      },
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/images/native-reset-webkit-reset-button-initial.png",
+        "test-results/ui-review/2026-11-28/switch/images/native-reset-webkit-reset-button-toggled.png",
+        "test-results/ui-review/2026-11-28/switch/images/native-reset-webkit-reset-button-after-reset.png"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "method": "form-reset-api",
+      "executionStartedAt": "2026-11-29T00:07:26.967Z",
+      "resetIssuedAt": "2026-11-29T00:07:28.028Z",
+      "completedAt": "2026-11-29T00:07:28.723Z",
+      "status": 200,
+      "initial": {
+        "time": 193,
+        "version": "switch-native-reset-v1",
+        "controls": {
+          "false": {
+            "initial": false,
+            "switch": {
+              "nativeChecked": false,
+              "nativeDefaultChecked": false,
+              "nativeCheckedAttribute": false,
+              "ariaChecked": "false",
+              "dataChecked": false,
+              "dataUnchecked": true,
+              "thumbCenterFromRoot": 16,
+              "thumbWidth": 16,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-false",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": false,
+              "defaultChecked": false,
+              "checkedAttribute": false,
+              "name": "native-false",
+              "value": "enabled"
+            }
+          },
+          "true": {
+            "initial": true,
+            "switch": {
+              "nativeChecked": true,
+              "nativeDefaultChecked": true,
+              "nativeCheckedAttribute": true,
+              "ariaChecked": "true",
+              "dataChecked": true,
+              "dataUnchecked": false,
+              "thumbCenterFromRoot": 36,
+              "thumbWidth": 24,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-true",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": true,
+              "defaultChecked": true,
+              "checkedAttribute": true,
+              "name": "native-true",
+              "value": "enabled"
+            }
+          }
+        },
+        "formData": [
+          [
+            "switch-true",
+            "enabled"
+          ],
+          [
+            "native-true",
+            "enabled"
+          ]
+        ],
+        "logs": [],
+        "activeElement": null
+      },
+      "toggled": {
+        "time": 1035,
+        "version": "switch-native-reset-v1",
+        "controls": {
+          "false": {
+            "initial": false,
+            "switch": {
+              "nativeChecked": true,
+              "nativeDefaultChecked": false,
+              "nativeCheckedAttribute": false,
+              "ariaChecked": "true",
+              "dataChecked": true,
+              "dataUnchecked": false,
+              "thumbCenterFromRoot": 36,
+              "thumbWidth": 24,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-false",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": true,
+              "defaultChecked": false,
+              "checkedAttribute": false,
+              "name": "native-false",
+              "value": "enabled"
+            }
+          },
+          "true": {
+            "initial": true,
+            "switch": {
+              "nativeChecked": false,
+              "nativeDefaultChecked": true,
+              "nativeCheckedAttribute": true,
+              "ariaChecked": "false",
+              "dataChecked": false,
+              "dataUnchecked": true,
+              "thumbCenterFromRoot": 16,
+              "thumbWidth": 16,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-true",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": false,
+              "defaultChecked": true,
+              "checkedAttribute": true,
+              "name": "native-true",
+              "value": "enabled"
+            }
+          }
+        },
+        "formData": [
+          [
+            "switch-false",
+            "enabled"
+          ],
+          [
+            "native-false",
+            "enabled"
+          ]
+        ],
+        "logs": [
+          {
+            "kind": "switch-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 256
+          },
+          {
+            "kind": "native-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 291
+          },
+          {
+            "kind": "switch-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 319
+          },
+          {
+            "kind": "native-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 356
+          }
+        ],
+        "activeElement": null
+      },
+      "afterReset": {
+        "time": 1728,
+        "version": "switch-native-reset-v1",
+        "controls": {
+          "false": {
+            "initial": false,
+            "switch": {
+              "nativeChecked": false,
+              "nativeDefaultChecked": false,
+              "nativeCheckedAttribute": false,
+              "ariaChecked": "true",
+              "dataChecked": true,
+              "dataUnchecked": false,
+              "thumbCenterFromRoot": 36,
+              "thumbWidth": 24,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-false",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": false,
+              "defaultChecked": false,
+              "checkedAttribute": false,
+              "name": "native-false",
+              "value": "enabled"
+            }
+          },
+          "true": {
+            "initial": true,
+            "switch": {
+              "nativeChecked": true,
+              "nativeDefaultChecked": true,
+              "nativeCheckedAttribute": true,
+              "ariaChecked": "false",
+              "dataChecked": false,
+              "dataUnchecked": true,
+              "thumbCenterFromRoot": 16,
+              "thumbWidth": 16,
+              "rootWidth": 52,
+              "rootHeight": 48,
+              "name": "switch-true",
+              "value": "enabled"
+            },
+            "bareNative": {
+              "checked": true,
+              "defaultChecked": true,
+              "checkedAttribute": true,
+              "name": "native-true",
+              "value": "enabled"
+            }
+          }
+        },
+        "formData": [
+          [
+            "switch-true",
+            "enabled"
+          ],
+          [
+            "native-true",
+            "enabled"
+          ]
+        ],
+        "logs": [
+          {
+            "kind": "switch-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 256
+          },
+          {
+            "kind": "native-change",
+            "initial": false,
+            "next": true,
+            "type": "click",
+            "time": 291
+          },
+          {
+            "kind": "switch-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 319
+          },
+          {
+            "kind": "native-change",
+            "initial": true,
+            "next": false,
+            "type": "click",
+            "time": 356
+          },
+          {
+            "kind": "form-reset",
+            "prevented": false,
+            "time": 1060
+          }
+        ],
+        "activeElement": null
+      },
+      "comparison": {
+        "false": {
+          "nativeRestored": true,
+          "bareNativeRestored": true,
+          "ariaMatchesNative": false,
+          "dataMatchesNative": false,
+          "thumbMatchesNative": false,
+          "ariaRestored": false
+        },
+        "true": {
+          "nativeRestored": true,
+          "bareNativeRestored": true,
+          "ariaMatchesNative": false,
+          "dataMatchesNative": false,
+          "thumbMatchesNative": false,
+          "ariaRestored": false
+        }
+      },
+      "resetCallbacks": {
+        "switchBefore": 2,
+        "switchAfter": 2,
+        "nativeBefore": 2,
+        "nativeAfter": 2,
+        "resetEvents": 1
+      },
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/images/native-reset-webkit-form-reset-api-initial.png",
+        "test-results/ui-review/2026-11-28/switch/images/native-reset-webkit-form-reset-api-toggled.png",
+        "test-results/ui-review/2026-11-28/switch/images/native-reset-webkit-form-reset-api-after-reset.png"
+      ]
+    }
+  ],
+  "errors": [],
+  "completedAt": "2026-11-29T00:07:28.738Z",
+  "outcome": "FAIL SW-13 derived state consistency: all 6 engine/reset-method cases restore native checked/FormData defaults while visible checked styling, thumb and aria-checked remain edited.",
+  "reviewedAt": "2026-11-29T00:08:56.547Z",
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/switch/images/native-reset-chromium-reset-button-initial.png",
+    "test-results/ui-review/2026-11-28/switch/images/native-reset-chromium-reset-button-toggled.png",
+    "test-results/ui-review/2026-11-28/switch/images/native-reset-chromium-reset-button-after-reset.png",
+    "test-results/ui-review/2026-11-28/switch/images/native-reset-firefox-reset-button-after-reset.png",
+    "test-results/ui-review/2026-11-28/switch/images/native-reset-webkit-reset-button-after-reset.png"
+  ],
+  "disposition": {
+    "classification": "Confirmed documented missing native-reset integration capability",
+    "severity": "medium",
+    "priority": "P2",
+    "findingId": "SW-FIND-04",
+    "documentationException": "docs/components/switch.md explicitly requires remounting uncontrolled controls to restore defaults; this is acknowledged, not relabeled as an existing automatic-restoration guarantee.",
+    "controlledScope": "Consumer-owned and excluded from this follow-up.",
+    "callbacks": "No additional onChange on reset in Switch or bare controls, as expected.",
+    "attribution": "Own fresh immutable built-public-package harness; explicit defaultChecked=false/true; no checked prop or application reset state/remount; native reset event not canceled; equivalent bare controls restore defaults.",
+    "noInferredFamilyBehavior": true
+  }
+}

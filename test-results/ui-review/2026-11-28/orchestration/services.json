@@ -1,0 +1,40 @@
+{
+  "storybook": {
+    "url": "http://127.0.0.1:6106",
+    "status": "stopped",
+    "stoppedAt": "2026-11-29T22:54:59.561Z",
+    "exitCode": 130,
+    "reason": "Parent-owned QA services intentionally stopped after all77 final browser-closed handoffs; canonical suite runs in its own isolated container.",
+    "previousSessionId": 67217,
+    "restartCommand": "asdf exec npm run serve:storybook -- --port 6106",
+    "restartWorkingDirectory": "/Users/abriginets/react-md3e",
+    "sessionId": 78427,
+    "restartedAt": "2026-11-29T17:32:34.863Z"
+  },
+  "diagnosticVite": {
+    "url": "http://127.0.0.1:6206",
+    "config": "test-results/ui-review/2026-11-28/orchestration/harness.vite.config.mjs",
+    "note": "Vite default ignores test-results watcher; use fresh immutable fixture module versions",
+    "status": "stopped",
+    "stoppedAt": "2026-11-29T22:54:59.561Z",
+    "exitCode": 130,
+    "reason": "Parent-owned QA services intentionally stopped after all77 final browser-closed handoffs; canonical suite runs in its own isolated container.",
+    "previousSessionId": 92070,
+    "restartCommand": "asdf exec npm exec -- vite --config test-results/ui-review/2026-11-28/orchestration/harness.vite.config.mjs",
+    "restartWorkingDirectory": "/Users/abriginets/react-md3e",
+    "sessionId": 42089,
+    "restartedAt": "2026-11-29T17:32:34.864Z"
+  },
+  "productionNext": {
+    "url": "http://127.0.0.1:3100",
+    "status": "stopped",
+    "stoppedAt": "2026-11-29T22:54:59.561Z",
+    "exitCode": 130,
+    "reason": "Parent-owned QA services intentionally stopped after all77 final browser-closed handoffs; canonical suite runs in its own isolated container.",
+    "previousSessionId": 19109,
+    "restartCommand": "asdf exec npm run start --workspace=@react-md3e/next-fixture -- --port 3100",
+    "restartWorkingDirectory": "/Users/abriginets/react-md3e",
+    "sessionId": 70201,
+    "restartedAt": "2026-11-29T17:32:34.864Z"
+  }
+}

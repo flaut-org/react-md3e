@@ -1,0 +1,290 @@
+{
+  "component": "SearchBar",
+  "slug": "search-bar",
+  "overall": "FAIL",
+  "discoverySavedAt": "2026-11-29T18:00:19.527Z",
+  "firstUiCheckAt": "2026-11-29T18:03:32.196Z",
+  "auditStartedAt": "2026-11-29T18:03:31.971Z",
+  "completedAt": "2026-11-29T18:20:00.919Z",
+  "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "environment": {
+    "os": "macOS 27.2.1 arm64",
+    "node": "26.13.1",
+    "playwright": "1.64.1",
+    "react": "19.3.1",
+    "browsers": {
+      "chromium": "156.0.8078.4",
+      "firefox": "157.0",
+      "webkit": "27.2"
+    },
+    "viewport": "1000×850 desktop;390×700 responsive/emulated Chromium touch;1100×1000 reset isolation",
+    "headless": true,
+    "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+    "firefoxControl": "CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-search-bar",
+    "fixtures": "built public package; built Storybook6106; isolated Vite6206; production Next3100"
+  },
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "versions": {
+    "node": "26.13.1",
+    "playwright": "1.64.1",
+    "react": "19.3.1",
+    "os": "macOS27.2.1 arm64"
+  },
+  "initialInventorySha256": "bc3e0454c78975e510be3ff614c5a45a38d6fda6b56fea7ad26ed03fd58a309f",
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "scope": "SB-S1/SB-I3/SB-N1; SB-001 hidden and SB-002 cancelled reset. Ordinary value/clear/form constraints passed3engines.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/audit-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/reset-investigation-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/final-controls-v1.json"
+      ]
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "scope": "SB-001/SB-002; frozen/updated controlled values, normal reset, native disabled/readOnly and cancellation of search passed.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/audit-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/followup-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/reset-investigation-v1.json"
+      ]
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "scope": "SB-001 renders a root explicitly hidden by consumer. Default56×360/bodyLarge/round shape and inspected stress/theme images otherwise satisfied scoped checks. WebKit forced colors remains unverified.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-hidden.png",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-stress-320-rtl.png",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/contrast.json"
+      ]
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "scope": "SB-M1: all12 focus/clear/retype recordings adequate, actual intermediate shadow paint verified.11/12 blur recordings meet declared50ms cadence; Firefox reduce/standard blur has56ms gap, retained and native frames viewed. No observed spatial violation.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/motion-native-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/blur-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/native-contact-index.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/blur-contact-index.json"
+      ]
+    },
+    {
+      "category": "Layout stability",
+      "status": "UNVERIFIED",
+      "scope": "SB-G2/SB-L1: zero overflow/nonoverlap failures in9 stress cases; static root/neighbor stable in focus/clear recordings. Firefox reduced-standard blur56ms gap limits continuous spatial claim.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/audit-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/motion-native-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/blur-v1.json"
+      ]
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "scope": "SB-001 hidden root remains searchbox and actual Tab target. All3 static axe main scans had zero violations; names/native constraints/focus/manual contrast exercised. Real AT/OS IME and WebKit forced colors not verified.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/final-controls-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-axe.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/firefox-axe.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/webkit-axe.json"
+      ]
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "scope": "SB-001 enters Tab navigation. Ordinary fresh keyboard and pointer-first paths, Space clear and Tab/ShiftTab exit work. WebKit native ordinaryTab skip controlled by bare/OptionTab comparison.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/audit-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/motion-native-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/followup-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/final-controls-v1.json"
+      ]
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "scope": "Narrow scope: Chromium hasTouch/isMobile390px actual viewport asserted; real tap query/clear/trailing action in RTL dark. Physical devices and other touch engines unverified.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/motion-native-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-touch-rtl.png"
+      ]
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "scope": "Narrow scope SB-G1/G2/L1: desktop1000→390 resize;240/320/360 parents, long mixed script query, omitted leading and200% text; all3 engines no root overflow or action overlap; native query clipping/scroll allowed. Wider900px parent control passes source-amended720px maximum; uncapped initial oracle failure preserved under A3.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/audit-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/followup-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-stress-320-rtl.png",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/firefox-stress-240-ltr.png",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/wide-control-v1.json"
+      ]
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "scope": "SB-N1 reset cancellation fails; native internal/external serialization, disabled fieldset/first legend and Dialog form/focus interaction otherwise pass in all3 engines. Bounded Search shared-hook defect established in Chromium.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/reset-investigation-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/search-reset-comparator-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/audit-v1.json"
+      ]
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "scope": "Material light/dark,forest dark+RTL+200% and Expressive light viewed; default text/hint contrast≥4.5. Chromium/Firefox forced-color native controls show substitution. WebKit CSS.supports(forced-color-adjust:none)=false despite media match; no real forced-color claim.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/contrast.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/motion-native-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/webkit-forced-colors.png"
+      ]
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "scope": "Narrow scope SB-G2/L1/I2: native query and logical leading/trailing/clear arrangement operable at320/360px, long Ukrainian/Japanese/Arabic content, dark/enlarged and touch. All3 desktop engines tested; no text-direction loss.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/audit-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-stress-320-rtl.png",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-touch-rtl.png"
+      ]
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "scope": "SB-N2 scoped Chromium production: actual JS-disabled HTML bar retains initial value and56px CSS, server-authored/streamed bars hydrate for typing and clearing; no page/console error observed. Ordinary Node SSR also passed.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/server-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-next-nojs.png"
+      ]
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "scope": "SB-N2 scoped actual Next: server-authored /search returns text/x-component containing SearchBar client reference and serialized initial query; /streaming delivers shell then bar. Emitted intentional client boundary and passive root checked; no standalone react-server oracle used.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/server-v1.json"
+      ]
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "scope": "Actual Chromium156.0.8078.4,Firefox157.0,WebKit27.2/macOS27.2.1. Both confirmed defects reproduce all3 for SearchBar; no broad untested OS/browser claims.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/audit-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/reset-investigation-v1.json",
+        "test-results/ui-review/2026-11-28/search-bar/artifacts/final-controls-v1.json"
+      ]
+    }
+  ],
+  "findingsCount": 2,
+  "confirmedFindings": [
+    {
+      "id": "SB-001",
+      "title": "SearchBar overrides the native hidden attribute and remains visible and focusable",
+      "severity": "medium",
+      "affectedComponents": [
+        "SearchBar"
+      ]
+    },
+    {
+      "id": "SB-002",
+      "title": "Search query resets even when a trusted reset-button event is cancelled",
+      "severity": "medium",
+      "affectedComponents": [
+        "SearchBar",
+        "Search"
+      ]
+    }
+  ],
+  "methodologyGaps": [
+    "Mandatory design/architecture documents mix API contract with implementation/test coverage descriptions; this required exposure is recorded before observation.",
+    "Approximate context wall-time video seek offsets did not align all engines to focus; corrected by sequential unscaled native-frame contact sheets, preserving original extracts.",
+    "One56ms Firefox reduced blur sampling gap remains unverified, without threshold relaxation or blind retry."
+  ],
+  "unverified": [
+    "Firefox reduced-motion standard blur has one56ms rAF gap against predeclared50ms limit. Native frames viewed show no geometry excursion; continuous sampling claim remains UNVERIFIED.",
+    "WebKit real forced-color substitution unavailable in this host capability control, despite matching media query.",
+    "Physical mobile/touch devices, real OS IME, assistive technology, Figma/pixel parity and untested operating systems.",
+    "Quantified contrast covers default Material light/dark text/hint only; forest/Expressive visual inspection is not a full contrast certification.",
+    "Native video is25fps and rAF samples cannot establish absence of sub-frame artifacts."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-hidden.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-stress-320-rtl.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-main-focus.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/firefox-stress-240-ltr.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/webkit-dialog.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-no-preference-standard-native-before.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-no-preference-standard-native-60.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-no-preference-standard-native-140.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-no-preference-standard-native-280.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-no-preference-expressive-native-60.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/firefox-no-preference-expressive-native-60.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/webkit-no-preference-expressive-native-140.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/firefox-no-preference-standard-native-60.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/webkit-no-preference-standard-native-60.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-reduce-expressive-native-100.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/firefox-reduce-expressive-native-100.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/webkit-reduce-expressive-native-100.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-cancelled-reset-react.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/firefox-cancelled-reset-native.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/webkit-hidden-confirmed.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-touch-rtl.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/firefox-forced-colors.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/webkit-forced-colors.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-no-preference-expressive-native-contact.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/firefox-no-preference-standard-native-contact.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/webkit-no-preference-expressive-native-contact.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-no-preference-standard-native-contact.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/firefox-no-preference-expressive-native-contact.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/webkit-no-preference-standard-native-contact.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-reduce-expressive-native-contact.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/firefox-reduce-expressive-native-contact.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/webkit-reduce-expressive-native-contact.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-no-preference-expressive-blur-native-contact.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/firefox-no-preference-expressive-blur-native-contact.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/firefox-reduce-standard-blur-native-contact.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/webkit-no-preference-expressive-blur-native-contact.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-search-shared-cancelled-reset.png",
+    "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-next-nojs.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/search-bar/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/search-bar/source-access-control.json"
+  ],
+  "motionScope": {
+    "focusAndClearRecordings": 12,
+    "blurRecordings": 12,
+    "focusGeometryAllAdequate": true,
+    "blurGeometryInadequate": [
+      {
+        "label": "firefox-reduce-standard-blur",
+        "maxFrameGapMs": 56
+      }
+    ],
+    "sampledViolations": 0
+  },
+  "fixesApplied": false,
+  "reverification": "No product fixes authorized/applied; original defects remain FAIL.",
+  "browsersClosed": true,
+  "inventoryAmendments": [
+    "A1:irrelevant End/caret exact-string helper corrected with preserved failures",
+    "A2:cancelled native reset criterion made explicit after observation before isolation",
+    "A3:official720px maximum retained for wider fullWidth source-oracle correction"
+  ]
+}

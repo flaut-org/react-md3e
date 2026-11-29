@@ -1,0 +1,3802 @@
+{
+  "startedAt": "2026-11-29T21:19:26.509Z",
+  "cases": [
+    {
+      "label": "chromium-ltr-expressive-normal-1200",
+      "environment": {
+        "rtl": false,
+        "reduced": false,
+        "motion": "expressive",
+        "w": 1200,
+        "h": 800,
+        "browser": "chromium",
+        "version": "156.0.8078.4"
+      },
+      "startedAt": "2026-11-29T21:19:26.878Z",
+      "gate": {
+        "w": 1200,
+        "h": 800,
+        "cssW": 1200,
+        "version": "nd-v2"
+      },
+      "entry": {
+        "label": "entry",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 57
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 57
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 57
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 66.30000001192093,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 12,
+        "distinctIntermediatePoses": 12,
+        "normalInterpolationAdequate": true,
+        "frames": 60,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "exit": {
+        "label": "exit",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 13
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 13
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 13
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 13
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 13
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 13
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 13
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 13
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 13
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 20,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 8,
+        "distinctIntermediatePoses": 8,
+        "normalInterpolationAdequate": true,
+        "frames": 59,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "interrupt": {
+        "label": "interruption/repetition",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 71
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 71
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 71
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 71
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 71
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 71
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 71
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 71
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 71
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 29.400000035762787,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 25,
+        "distinctIntermediatePoses": 24,
+        "normalInterpolationAdequate": true,
+        "frames": 102,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "final": {
+        "dialogs": 0,
+        "active": "opener",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 783.8000000119209
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1354.9000000357628
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1855.1000000238419
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 1855.1000000238419
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2020
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 2837.800000011921
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "backdropClick",
+              "event": "click"
+            },
+            "time": 2924.5
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "click"
+            },
+            "time": 2924.600000023842
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2986.7000000476837
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 3256.900000035763
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 3787
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 4170
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 4170
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 4336.600000023842
+          }
+        ]
+      },
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/motion-v1/videos/page@63e860cbae1c691c3fa747270cdb8a6f.webm"
+    },
+    {
+      "label": "chromium-rtl-standard-normal-390",
+      "environment": {
+        "rtl": true,
+        "reduced": false,
+        "motion": "standard",
+        "w": 390,
+        "h": 700,
+        "browser": "chromium",
+        "version": "156.0.8078.4"
+      },
+      "startedAt": "2026-11-29T21:19:31.610Z",
+      "gate": {
+        "w": 390,
+        "h": 700,
+        "cssW": 390,
+        "version": "nd-v2"
+      },
+      "entry": {
+        "label": "entry",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 58
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 58
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 58
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 58
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 58
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 58
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 58
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 58
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 58
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 48.60000002384186,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 13,
+        "distinctIntermediatePoses": 13,
+        "normalInterpolationAdequate": true,
+        "frames": 62,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "exit": {
+        "label": "exit",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 14
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 14
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 14
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 14
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 14
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 14
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 14
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 14
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 14
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 18.700000047683716,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 8,
+        "distinctIntermediatePoses": 8,
+        "normalInterpolationAdequate": true,
+        "frames": 59,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "interrupt": {
+        "label": "interruption/repetition",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 74
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 74
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 74
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 74
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 74
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 74
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 74
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 74
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 74
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 27.80000001192093,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 28,
+        "distinctIntermediatePoses": 27,
+        "normalInterpolationAdequate": true,
+        "frames": 105,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "final": {
+        "dialogs": 0,
+        "active": "opener",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 724.4000000357628
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1304.800000011921
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1789.4000000357628
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 1789.5
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 1971.699999988079
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 2756.900000035763
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "backdropClick",
+              "event": "click"
+            },
+            "time": 2842.400000035763
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "click"
+            },
+            "time": 2842.400000035763
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2921
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 3195.400000035763
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 3738.100000023842
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 4118
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 4118
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 4287.699999988079
+          }
+        ]
+      },
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/motion-v1/videos/page@dcaa2bdca8f5bb902001b2137b1d879e.webm"
+    },
+    {
+      "label": "chromium-ltr-standard-reduce-390",
+      "environment": {
+        "rtl": false,
+        "reduced": true,
+        "motion": "standard",
+        "w": 390,
+        "h": 700,
+        "browser": "chromium",
+        "version": "156.0.8078.4"
+      },
+      "startedAt": "2026-11-29T21:19:36.203Z",
+      "gate": {
+        "w": 390,
+        "h": 700,
+        "cssW": 390,
+        "version": "nd-v2"
+      },
+      "entry": {
+        "label": "entry",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 58
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 58
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 58
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 58
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 58
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 58
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 58
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 58
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 58
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 46.299999952316284,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 0,
+        "distinctIntermediatePoses": 0,
+        "normalInterpolationAdequate": null,
+        "frames": 62,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "exit": {
+        "label": "exit",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 5
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 5
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 5
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 5
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 5
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 5
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 5
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 5
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 5
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 17.599999964237213,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 0,
+        "distinctIntermediatePoses": 0,
+        "normalInterpolationAdequate": null,
+        "frames": 59,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "interrupt": {
+        "label": "interruption/repetition",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 57
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 57
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 57
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 24.400000035762787,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 0,
+        "distinctIntermediatePoses": 0,
+        "normalInterpolationAdequate": null,
+        "frames": 99,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "final": {
+        "dialogs": 0,
+        "active": "opener",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 690.5999999642372
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 736.0999999642372
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1754.5
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 1754.5
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 1771.199999988079
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 2705.2999999523163
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "backdropClick",
+              "event": "click"
+            },
+            "time": 2713.199999988079
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "click"
+            },
+            "time": 2713.199999988079
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2720.2999999523163
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 3061
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 3078.5
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 3983.7999999523163
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 3983.7999999523163
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 3995.899999976158
+          }
+        ]
+      },
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/motion-v1/videos/page@91fb047a1f382e088a5e2aaf834248da.webm"
+    },
+    {
+      "label": "chromium-rtl-expressive-reduce-1200",
+      "environment": {
+        "rtl": true,
+        "reduced": true,
+        "motion": "expressive",
+        "w": 1200,
+        "h": 800,
+        "browser": "chromium",
+        "version": "156.0.8078.4"
+      },
+      "startedAt": "2026-11-29T21:19:40.644Z",
+      "gate": {
+        "w": 1200,
+        "h": 800,
+        "cssW": 1200,
+        "version": "nd-v2"
+      },
+      "entry": {
+        "label": "entry",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 57
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 57
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 57
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 55.10000002384186,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 0,
+        "distinctIntermediatePoses": 0,
+        "normalInterpolationAdequate": null,
+        "frames": 62,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "exit": {
+        "label": "exit",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 5
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 5
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 5
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 5
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 5
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 5
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 5
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 5
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 5
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 17.600000023841858,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 0,
+        "distinctIntermediatePoses": 0,
+        "normalInterpolationAdequate": null,
+        "frames": 59,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "interrupt": {
+        "label": "interruption/repetition",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 57
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 57
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 57
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 24.599999964237213,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 0,
+        "distinctIntermediatePoses": 0,
+        "normalInterpolationAdequate": null,
+        "frames": 100,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "final": {
+        "dialogs": 0,
+        "active": "opener",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 708.5
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 762.6000000238419
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1788.300000011921
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 1788.300000011921
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 1805.300000011921
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 2756.699999988079
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "backdropClick",
+              "event": "click"
+            },
+            "time": 2771.399999976158
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "click"
+            },
+            "time": 2771.399999976158
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2778.699999988079
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 3109.899999976158
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 3124.199999988079
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 4029
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 4029
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 4044.800000011921
+          }
+        ]
+      },
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/motion-v1/videos/page@7f0a5c39ea068ed2e57c46e43fa77c3c.webm"
+    },
+    {
+      "label": "firefox-ltr-expressive-normal-1200",
+      "environment": {
+        "rtl": false,
+        "reduced": false,
+        "motion": "expressive",
+        "w": 1200,
+        "h": 800,
+        "browser": "firefox",
+        "version": "157.0"
+      },
+      "startedAt": "2026-11-29T21:19:46.129Z",
+      "gate": {
+        "w": 1200,
+        "h": 800,
+        "cssW": 1200,
+        "version": "nd-v2"
+      },
+      "entry": {
+        "label": "entry",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 111
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 111
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 111
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 111
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 111
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 111
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 111
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 111
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 111
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 40,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 25,
+        "distinctIntermediatePoses": 25,
+        "normalInterpolationAdequate": true,
+        "frames": 116,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "exit": {
+        "label": "exit",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 23
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 23
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 23
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 23
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 23
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 23
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 23
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 23
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 23
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 11,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 16,
+        "distinctIntermediatePoses": 16,
+        "normalInterpolationAdequate": true,
+        "frames": 114,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "interrupt": {
+        "label": "interruption/repetition",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 145
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 145
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 145
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 145
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 145
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 145
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 145
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 145
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 145
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 25,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 55,
+        "distinctIntermediatePoses": 55,
+        "normalInterpolationAdequate": true,
+        "frames": 203,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "final": {
+        "dialogs": 0,
+        "active": "opener",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 920
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1464
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 2031
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 2031
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2197
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 3015
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "backdropClick",
+              "event": "click"
+            },
+            "time": 3091
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "click"
+            },
+            "time": 3091
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 3164
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 3424
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 3947
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 4347
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 4347
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 4505
+          }
+        ]
+      },
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/motion-v1/videos/page@8083e8b30474cd0dec713693c15224d5.webm"
+    },
+    {
+      "label": "firefox-rtl-standard-normal-390",
+      "environment": {
+        "rtl": true,
+        "reduced": false,
+        "motion": "standard",
+        "w": 390,
+        "h": 700,
+        "browser": "firefox",
+        "version": "157.0"
+      },
+      "startedAt": "2026-11-29T21:19:51.244Z",
+      "gate": {
+        "w": 390,
+        "h": 700,
+        "cssW": 390,
+        "version": "nd-v2"
+      },
+      "entry": {
+        "label": "entry",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 110
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 110
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 110
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 110
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 110
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 110
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 110
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 110
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 110
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 33,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 27,
+        "distinctIntermediatePoses": 27,
+        "normalInterpolationAdequate": true,
+        "frames": 116,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "exit": {
+        "label": "exit",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 22
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 22
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 22
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 22
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 22
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 22
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 22
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 22
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 22
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 13,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 16,
+        "distinctIntermediatePoses": 16,
+        "normalInterpolationAdequate": true,
+        "frames": 114,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "interrupt": {
+        "label": "interruption/repetition",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 146
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 146
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 146
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 146
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 146
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 146
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 146
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 146
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 146
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 19,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 59,
+        "distinctIntermediatePoses": 58,
+        "normalInterpolationAdequate": true,
+        "frames": 202,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "final": {
+        "dialogs": 0,
+        "active": "opener",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 798
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1339
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1934
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 1934
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2092
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 2901
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "backdropClick",
+              "event": "click"
+            },
+            "time": 2977
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "click"
+            },
+            "time": 2977
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 3066
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 3311
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 3841
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 4235
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 4235
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 4391
+          }
+        ]
+      },
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/motion-v1/videos/page@3af1a42b78132cf9da0f70e69918ac8e.webm"
+    },
+    {
+      "label": "firefox-ltr-standard-reduce-390",
+      "environment": {
+        "rtl": false,
+        "reduced": true,
+        "motion": "standard",
+        "w": 390,
+        "h": 700,
+        "browser": "firefox",
+        "version": "157.0"
+      },
+      "startedAt": "2026-11-29T21:19:56.154Z",
+      "gate": {
+        "w": 390,
+        "h": 700,
+        "cssW": 390,
+        "version": "nd-v2"
+      },
+      "entry": {
+        "label": "entry",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 111
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 111
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 111
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 111
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 111
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 111
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 111
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 111
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 111
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 34,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 0,
+        "distinctIntermediatePoses": 0,
+        "normalInterpolationAdequate": null,
+        "frames": 116,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "exit": {
+        "label": "exit",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 5
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 5
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 5
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 5
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 5
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 5
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 5
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 5
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 5
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 11,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 0,
+        "distinctIntermediatePoses": 0,
+        "normalInterpolationAdequate": null,
+        "frames": 114,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "interrupt": {
+        "label": "interruption/repetition",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 115
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 115
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 115
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 115
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 115
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 115
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 115
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 115
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 115
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 21,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 0,
+        "distinctIntermediatePoses": 0,
+        "normalInterpolationAdequate": null,
+        "frames": 198,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "final": {
+        "dialogs": 0,
+        "active": "opener",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 789
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 819
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1903
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 1903
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 1911
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 2872
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 2892
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "backdropClick",
+              "event": "click"
+            },
+            "time": 2904
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "click"
+            },
+            "time": 2904
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2913
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 3246
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 3263
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 4168
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 4168
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 4182
+          }
+        ]
+      },
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/motion-v1/videos/page@e177b77330bfa66697fd0dbbb854e42a.webm"
+    },
+    {
+      "label": "firefox-rtl-expressive-reduce-1200",
+      "environment": {
+        "rtl": true,
+        "reduced": true,
+        "motion": "expressive",
+        "w": 1200,
+        "h": 800,
+        "browser": "firefox",
+        "version": "157.0"
+      },
+      "startedAt": "2026-11-29T21:20:00.959Z",
+      "gate": {
+        "w": 1200,
+        "h": 800,
+        "cssW": 1200,
+        "version": "nd-v2"
+      },
+      "entry": {
+        "label": "entry",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 111
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 111
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 111
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 111
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 111
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 111
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 111
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 111
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 111
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 33,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 0,
+        "distinctIntermediatePoses": 0,
+        "normalInterpolationAdequate": null,
+        "frames": 116,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "exit": {
+        "label": "exit",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 5
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 5
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 5
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 5
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 5
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 5
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 5
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 5
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 5
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 10,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 0,
+        "distinctIntermediatePoses": 0,
+        "normalInterpolationAdequate": null,
+        "frames": 114,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "interrupt": {
+        "label": "interruption/repetition",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 115
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 115
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 115
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 115
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 115
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 115
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 115
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 115
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 115
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 15,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 0,
+        "distinctIntermediatePoses": 0,
+        "normalInterpolationAdequate": null,
+        "frames": 196,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "final": {
+        "dialogs": 0,
+        "active": "opener",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 797
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 826
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1891
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 1891
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 1898
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 2842
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 2858
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "backdropClick",
+              "event": "click"
+            },
+            "time": 2867
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "click"
+            },
+            "time": 2867
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2874
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 3201
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 3217
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 4120
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 4120
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 4126
+          }
+        ]
+      },
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/motion-v1/videos/page@e5cc20760266c952e2bc0d8904509730.webm"
+    },
+    {
+      "label": "webkit-ltr-expressive-normal-1200",
+      "environment": {
+        "rtl": false,
+        "reduced": false,
+        "motion": "expressive",
+        "w": 1200,
+        "h": 800,
+        "browser": "webkit",
+        "version": "27.2"
+      },
+      "startedAt": "2026-11-29T21:20:06.503Z",
+      "gate": {
+        "w": 1200,
+        "h": 800,
+        "cssW": 1200,
+        "version": "nd-v2"
+      },
+      "entry": {
+        "label": "entry",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 57
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 57
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 57
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 51,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 14,
+        "distinctIntermediatePoses": 14,
+        "normalInterpolationAdequate": true,
+        "frames": 63,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "exit": {
+        "label": "exit",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 13
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 13
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 13
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 13
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 13
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 13
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 13
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 13
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 13
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 21,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 8,
+        "distinctIntermediatePoses": 8,
+        "normalInterpolationAdequate": true,
+        "frames": 59,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "interrupt": {
+        "label": "interruption/repetition",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 73
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 73
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 73
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 73
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 73
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 73
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 73
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 73
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 73
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 27,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 26,
+        "distinctIntermediatePoses": 23,
+        "normalInterpolationAdequate": true,
+        "frames": 105,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "final": {
+        "dialogs": 0,
+        "active": "opener",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 936
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1498
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1986
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 1986
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2148
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 2950
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "backdropClick",
+              "event": "click"
+            },
+            "time": 3037
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "click"
+            },
+            "time": 3037
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 3097
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 3368
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 3910
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 4284
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 4284
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 4460
+          }
+        ]
+      },
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/motion-v1/videos/page@d9e58873bf22645e603dc34700f292ea.webm"
+    },
+    {
+      "label": "webkit-rtl-standard-normal-390",
+      "environment": {
+        "rtl": true,
+        "reduced": false,
+        "motion": "standard",
+        "w": 390,
+        "h": 700,
+        "browser": "webkit",
+        "version": "27.2"
+      },
+      "startedAt": "2026-11-29T21:20:11.448Z",
+      "gate": {
+        "w": 390,
+        "h": 700,
+        "cssW": 390,
+        "version": "nd-v2"
+      },
+      "entry": {
+        "label": "entry",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 57
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 57
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 57
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 42,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 14,
+        "distinctIntermediatePoses": 14,
+        "normalInterpolationAdequate": true,
+        "frames": 62,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "exit": {
+        "label": "exit",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 13
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 13
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 13
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 13
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 13
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 13
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 13
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 13
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 13
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 26,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 8,
+        "distinctIntermediatePoses": 8,
+        "normalInterpolationAdequate": true,
+        "frames": 59,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "interrupt": {
+        "label": "interruption/repetition",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 75
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 75
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 75
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 75
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 75
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 75
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 75
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 75
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 75
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 29,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 29,
+        "distinctIntermediatePoses": 27,
+        "normalInterpolationAdequate": true,
+        "frames": 107,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "final": {
+        "dialogs": 0,
+        "active": "opener",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 847
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1392
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1876
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 1876
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2048
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 2844
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "backdropClick",
+              "event": "click"
+            },
+            "time": 2936
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "click"
+            },
+            "time": 2936
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 3028
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 3286
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 3808
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 4207
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 4207
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 4376
+          }
+        ]
+      },
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/motion-v1/videos/page@8764139589d03dd23a2ead7ff5dc8863.webm"
+    },
+    {
+      "label": "webkit-ltr-standard-reduce-390",
+      "environment": {
+        "rtl": false,
+        "reduced": true,
+        "motion": "standard",
+        "w": 390,
+        "h": 700,
+        "browser": "webkit",
+        "version": "27.2"
+      },
+      "startedAt": "2026-11-29T21:20:16.265Z",
+      "gate": {
+        "w": 390,
+        "h": 700,
+        "cssW": 390,
+        "version": "nd-v2"
+      },
+      "entry": {
+        "label": "entry",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 56
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 56
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 56
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 56
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 56
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 56
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 56
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 56
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 56
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 47,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 0,
+        "distinctIntermediatePoses": 0,
+        "normalInterpolationAdequate": null,
+        "frames": 61,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "exit": {
+        "label": "exit",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 5
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 5
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 5
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 5
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 5
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 5
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 5
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 5
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 5
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 23,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 0,
+        "distinctIntermediatePoses": 0,
+        "normalInterpolationAdequate": null,
+        "frames": 59,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "interrupt": {
+        "label": "interruption/repetition",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 59
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 59
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 59
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 59
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 59
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 59
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 59
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 59
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 59
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 26,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 0,
+        "distinctIntermediatePoses": 0,
+        "normalInterpolationAdequate": null,
+        "frames": 102,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "final": {
+        "dialogs": 0,
+        "active": "opener",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 854
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 890
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1874
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 1874
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 1890
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 2826
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "backdropClick",
+              "event": "click"
+            },
+            "time": 2842
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "click"
+            },
+            "time": 2842
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2860
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 3179
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 3193
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 4109
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 4109
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 4121
+          }
+        ]
+      },
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/motion-v1/videos/page@245c2841f304d95c3235aaa1efd7e128.webm"
+    },
+    {
+      "label": "webkit-rtl-expressive-reduce-1200",
+      "environment": {
+        "rtl": true,
+        "reduced": true,
+        "motion": "expressive",
+        "w": 1200,
+        "h": 800,
+        "browser": "webkit",
+        "version": "27.2"
+      },
+      "startedAt": "2026-11-29T21:20:20.995Z",
+      "gate": {
+        "w": 1200,
+        "h": 800,
+        "cssW": 1200,
+        "version": "nd-v2"
+      },
+      "entry": {
+        "label": "entry",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 57
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 57
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 57
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 57
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 57
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 41,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 0,
+        "distinctIntermediatePoses": 0,
+        "normalInterpolationAdequate": null,
+        "frames": 62,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "exit": {
+        "label": "exit",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 5
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 5
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 5
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 5
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 5
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 5
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 5
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 5
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 5
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 22,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 0,
+        "distinctIntermediatePoses": 0,
+        "normalInterpolationAdequate": null,
+        "frames": 60,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_2_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "interrupt": {
+        "label": "interruption/repetition",
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "start-attachment",
+              "samples": 58
+            },
+            {
+              "rule": "bounded-travel",
+              "samples": 58
+            },
+            {
+              "rule": "top-attachment",
+              "samples": 58
+            },
+            {
+              "rule": "bottom-attachment",
+              "samples": 58
+            },
+            {
+              "rule": "child-x-coupling",
+              "samples": 58
+            },
+            {
+              "rule": "child-width-coupling",
+              "samples": 58
+            },
+            {
+              "rule": "backdrop-contained",
+              "samples": 58
+            },
+            {
+              "rule": "backdrop-width",
+              "samples": 58
+            },
+            {
+              "rule": "backdrop-height",
+              "samples": 58
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 27,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateSamples": 0,
+        "distinctIntermediatePoses": 0,
+        "normalInterpolationAdequate": null,
+        "frames": 104,
+        "ancestorScrollRanges": {
+          "drawer": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "nav": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ],
+          "first": [
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_6_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]",
+            "[{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"qa-drawer\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_0_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"_r_a_\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"DIV\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"root\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"BODY\",\"scrollLeft\":0,\"scrollTop\":0},{\"target\":\"HTML\",\"scrollLeft\":0,\"scrollTop\":0}]"
+          ]
+        }
+      },
+      "final": {
+        "dialogs": 0,
+        "active": "opener",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 874
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 913
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1917
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 1917
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 1927
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 2897
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 2915
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "backdropClick",
+              "event": "click"
+            },
+            "time": 2918
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "click"
+            },
+            "time": 2918
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2927
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 3270
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 3282
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 4185
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 4185
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 4198
+          }
+        ]
+      },
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/motion-v1/videos/page@d97f68d4cbaff21d277f1bc1feb9faea.webm"
+    }
+  ],
+  "console": [],
+  "finishedAt": "2026-11-29T21:20:25.773Z"
+}

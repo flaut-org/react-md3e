@@ -1,0 +1,139 @@
+[
+  {
+    "case": "function-section-option-ref-forwarding",
+    "status": "PASS",
+    "details": [
+      {
+        "fn": false,
+        "before": {
+          "tag": "DIV",
+          "role": "option",
+          "id": "base-ui-_r_1_-0"
+        },
+        "events": [
+          {
+            "type": "open",
+            "at": 176.89999997615814,
+            "eventType": "mousedown"
+          },
+          {
+            "type": "change",
+            "at": 877.3000000119209,
+            "value": "ROM",
+            "reason": "selectOption",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "input",
+            "at": 877.5,
+            "value": "Rome",
+            "reason": "selectOption",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "close",
+            "at": 877.5,
+            "reason": "selectOption",
+            "eventType": "click"
+          }
+        ]
+      },
+      {
+        "fn": true,
+        "before": {
+          "tag": "SECTION",
+          "role": "option",
+          "id": "base-ui-_r_1_-0",
+          "renderer": "function-section"
+        },
+        "events": [
+          {
+            "type": "open",
+            "at": 126.19999998807907,
+            "eventType": "mousedown"
+          },
+          {
+            "type": "change",
+            "at": 797.2999999523163,
+            "value": "ROM",
+            "reason": "selectOption",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "input",
+            "at": 797.2999999523163,
+            "value": "Rome",
+            "reason": "selectOption",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "close",
+            "at": 797.2999999523163,
+            "reason": "selectOption",
+            "eventType": "click"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "case": "scrolling-transformed-parent",
+    "status": "PASS",
+    "details": {
+      "before": {
+        "x": 24,
+        "y": 226,
+        "width": 360,
+        "height": 406
+      },
+      "after": {
+        "popup": {
+          "x": 24,
+          "y": 176,
+          "width": 360,
+          "height": 406,
+          "top": 176,
+          "right": 384,
+          "bottom": 582,
+          "left": 24
+        },
+        "field": {
+          "x": 24,
+          "y": 115.78125,
+          "width": 360,
+          "height": 56,
+          "top": 115.78125,
+          "right": 384,
+          "bottom": 171.78125,
+          "left": 24
+        },
+        "clippedByParent": false,
+        "side": "bottom"
+      }
+    }
+  },
+  {
+    "case": "actual-native-form-submit",
+    "status": "PASS",
+    "details": [
+      {
+        "type": "external-submit",
+        "at": 125.40000003576279,
+        "entries": [
+          [
+            "destination",
+            "PAR"
+          ],
+          [
+            "native-external",
+            "PAR"
+          ]
+        ]
+      }
+    ]
+  }
+]

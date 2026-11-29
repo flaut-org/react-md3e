@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-28T22:53:33.794Z",
+  "html": "<div id=\"server-content\" aria-label=\"Server content\" class=\"dd6j2b1\" data-md3-dialog-content=\"\" data-dividers=\"true\">Server-rendered body</div>",
+  "modulePath": "packages/react-md3e/dist/node/components/dialog/dialog-content/dialog-content.component.js",
+  "hasUseClient": false,
+  "imports": [
+    "react/jsx-runtime",
+    "./dialog-content.styles.js"
+  ],
+  "source": "import { jsx } from \"react/jsx-runtime\";\nimport { dialogContent } from \"./dialog-content.styles.js\";\nfunction DialogContent({ dividers = false, className, ...props }) {\n  return /* @__PURE__ */ jsx(\n    \"div\",\n    {\n      ...props,\n      className: [dialogContent, className].filter(Boolean).join(\" \"),\n      \"data-md3-dialog-content\": \"\",\n      \"data-dividers\": dividers\n    }\n  );\n}\nexport {\n  DialogContent\n};\n//# sourceMappingURL=dialog-content.component.js.map\n"
+}

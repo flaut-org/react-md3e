@@ -1,0 +1,111 @@
+[
+  {
+    "id": "TABS-001",
+    "component": "Tabs",
+    "title": "Tabs retain stale keyboard direction after an inherited dir change",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Changing a mounted ancestor from ltr to rtl, or rtl to ltr, immediately mirrors Tabs visually, but logical arrow navigation retains the direction captured at mount. The same logical-next arrow correctly reaches the second tab in fresh inherited-direction and live explicit-dir controls, while the live inherited tree wraps from its first tab to its third tab. This makes keyboard navigation inconsistent with the visible order after an application locale switch.",
+    "steps": [
+      "Open the isolated built-package harness with case=direction&initialDir=ltr.",
+      "Click Toggle ancestor direction; the ancestor and native control now inherit rtl.",
+      "Click the first tab Alpha in the inherited group, then press ArrowLeft.",
+      "Compare with the explicit-dir group using the same action. Repeat from initialDir=rtl and switch to ltr with ArrowRight."
+    ],
+    "expected": "The logical-next arrow focuses and automatically activates Beta section in both live inherited and explicit-dir groups, matching a fresh static page in that direction.",
+    "actual": "The inherited group focuses and selects Gamma; the explicit-dir control selects Beta section. Both groups have the newly correct computed CSS direction and mirrored geometry. Reproduced in both directions in Chromium, Firefox and WebKit.",
+    "environment": "macOS arm64; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2; built public package at HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; Vite diagnostic 6206; Firefox isolated app-data workaround.",
+    "invariantIds": ["TABS-QA-13"],
+    "sources": [
+      {"url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/", "note": "Horizontal tab composite keyboard model; inherited RTL adaptation is specified by this library's public contract."},
+      {"url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/tabs.md", "note": "Public inherited/explicit HTML direction contract."}
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/tabs/raw/chromium-live-direction.json",
+      "test-results/ui-review/2026-11-28/tabs/raw/firefox-live-direction.json",
+      "test-results/ui-review/2026-11-28/tabs/raw/webkit-live-direction.json",
+      "test-results/ui-review/2026-11-28/tabs/raw/investigation-results.json",
+      "test-results/ui-review/2026-11-28/tabs/images/chromium-live-ltr-to-rtl-settled.png",
+      "test-results/ui-review/2026-11-28/tabs/images/webkit-live-rtl-to-ltr-settled.png"
+    ],
+    "rootCause": "Tabs feeds Base UI DirectionProvider through useInheritedDirection. Its useLayoutEffect reads closest('[dir]') once with an empty dependency array, so subsequent ancestor dir changes do not update the cached inherited value. Explicit props.dir remains reactive.",
+    "suggestedSolution": "Keep the interaction direction synchronized with the current inherited HTML direction, preserving explicit dir precedence and avoiding unnecessary theme-style observation. Consolidate with other independently demonstrated consumers of the same hook.",
+    "acceptanceCriteria": [
+      "Mounted inherited ltr-to-rtl and rtl-to-ltr changes update arrow navigation without remounting or losing selection.",
+      "Fresh static inherited and live explicit-dir controls continue to work.",
+      "Visual order, focus movement and automatic activation agree in Chromium, Firefox and WebKit."
+    ],
+    "regressionRecommendations": ["Test live ancestor direction changes in both directions against fresh/static and explicit-dir controls; assert actual focused/selected tabs and computed visual direction."],
+    "affectedComponents": ["Tabs"]
+  },
+  {
+    "id": "TABS-002",
+    "component": "Tabs",
+    "title": "Secondary tab indicator paints outside its owning row during expressive selection",
+    "category": "visual defect",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "A fixed secondary row uses a full-tab underline. Its expressive translation spring moves the underline roughly 37–38 CSS px beyond the owning row at either end, and the row has visible overflow, so the underline paints in the surrounding region. The predeclared spatial contract allows expressive endpoint overshoot inside the row or behind an owning scrollport mask; it does not globally forbid overshoot. Here the painted selection escapes the group/divider boundary.",
+    "steps": [
+      "Open the built-package harness with case=motion&variant=secondary using normal expressive motion.",
+      "At the 600px fixed row, click Gamma from Alpha, then Alpha from Gamma.",
+      "Inspect native video around the spring peak and paired indicator/list rectangles.",
+      "Compare with primary label-width indicators and reduced-motion secondary controls."
+    ],
+    "expected": "Expressive indicator motion can overshoot its selected-tab endpoint while the active underline remains visually within its owning row, or excess paint is masked without clipping focus/content.",
+    "actual": "For list x=24..624 at 800x460, the 200px underline reaches right≈661.2..661.6 and return x≈-13.2..-13.9. Native frames show paint beyond the divider end. Both row overflow axes are visible. Chromium18, Firefox34 and WebKit17 samples violate the initial envelope; maximum gaps49.3/15/24ms, no truncation. Reduced controls have0 violations.",
+    "environment": "macOS arm64; Chromium156.0.8078.4, Firefox157.0, WebKit27.2; normal expressive scheme; 800x460 viewport; secondary fixed row600px with3 equal200px tabs.",
+    "invariantIds": ["TABS-QA-09"],
+    "sources": [
+      {"url": "https://m3.material.io/components/tabs/specs", "note": "Owning tab container, divider and active-indicator anatomy; current living page rendered HTTPS200 on2026-11-29."},
+      {"url": "https://m3.material.io/components/tabs/guidelines", "note": "Indicator distinguishes the active tab in its related content group. Exact clipping envelope is a derived web UI requirement protecting adjacent content, not a quoted MD3 numeric rule."},
+      {"url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/tabs.md", "note": "Secondary full-tab underline and theme fast spatial springs; overshoot allowed subject to component geometry."}
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/tabs/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/tabs/raw/motion-control-summary.json",
+      "test-results/ui-review/2026-11-28/tabs/raw/secondary-violation-intervals.json",
+      "test-results/ui-review/2026-11-28/tabs/images/native-control-chromium-secondary-no-preference-contact.png",
+      "test-results/ui-review/2026-11-28/tabs/images/native-control-firefox-secondary-no-preference-contact.png",
+      "test-results/ui-review/2026-11-28/tabs/images/native-webkit-secondary-peak-contact.png",
+      "test-results/ui-review/2026-11-28/tabs/videos/control-chromium-secondary-no-preference.webm"
+    ],
+    "rootCause": "The shared indicator transitions its full-tab-width translation with an overshooting spring; fixed TabList has overflow visible and no indicator-only boundary mask.",
+    "suggestedSolution": "Preserve intended expressive motion while containing its painted underline within the owning row; use an indicator-specific mask or another bounded presentation strategy that preserves focus rings and tab content.",
+    "acceptanceCriteria": [
+      "Fixed secondary indicators remain visually inside their owning row during both extreme selections, retargeting and resize.",
+      "Expressive movement and primary indicator behavior remain intact.",
+      "Normal/reduced paired-rectangle checks and viewed native frames cover both directions in3engines."
+    ],
+    "regressionRecommendations": ["Add actual intermediate indicator/list spatial constraints and native painted-overflow evidence for full-width secondary rows; endpoint and CSS spring-token checks alone miss this defect."],
+    "affectedComponents": ["Tabs", "TabList"]
+  },
+  {
+    "id": "TABS-003",
+    "component": "Tabs",
+    "title": "Consider opt-in touch swipe navigation between fixed tab panels",
+    "category": "nice-to-have",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "Official Material guidance describes swiping between fixed tab content as a touch navigation option. The library explicitly documents panel swiping/carousels as outside its current implementation, and its public API has no opt-in gesture contract. A real emulated-touch swipe leaves selection unchanged, as currently documented. This is a capability proposal, not a contract violation or regression.",
+    "steps": ["In the mobile harness at375CSSpx, swipe from x335 to44 across the blank lower portion of the active panel; compare selection and event logs before/after."],
+    "expected": "If an opt-in swipe API is introduced, a recognized horizontal panel swipe navigates to the neighboring enabled tab with synchronized indicator, panel, value and callback state; nested swipeable content can retain its gesture.",
+    "actual": "Current public API intentionally provides no panel-swipe navigation. The emulated touch gesture leaves Alpha selected and emits no onChange request.",
+    "environment": "Chromium156.0.8078.4 on macOS arm64, mobile375x667 CSS viewport, isMobile/hasTouch emulation; physical devices not tested.",
+    "invariantIds": [],
+    "sources": [
+      {"url": "https://m3.material.io/components/tabs/guidelines", "note": "Fixed tabs support tapping or swiping content; guidance also cautions about competing swipeable child content."},
+      {"url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/tabs.md", "note": "Explicit current exclusion of swipe/carousel behavior; no missing-promise allegation."}
+    ],
+    "evidence": ["test-results/ui-review/2026-11-28/tabs/raw/final-checks.json", "test-results/ui-review/2026-11-28/tabs/images/chromium-touch-swipe-unchanged.png"],
+    "rootCause": "Documented optional capability outside current scope.",
+    "suggestedSolution": "Evaluate an explicit optional swipe adapter with a documented gesture-ownership and reduced-motion contract; preserve the current default.",
+    "acceptanceCriteria": ["If adopted, define nested gesture arbitration, RTL direction, disabled/edge behavior, controlled/cancelled selection and accessible non-gesture alternatives before implementation."],
+    "regressionRecommendations": ["Use actual touch sequences and verify value/callback/panel/indicator correspondence, competing horizontal scrollers, reduced motion and RTL."],
+    "affectedComponents": ["Tabs"]
+  }
+]

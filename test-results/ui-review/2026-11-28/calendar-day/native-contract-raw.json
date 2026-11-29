@@ -1,0 +1,726 @@
+{
+  "scope": "CalendarDay native hidden within documented Calendar owner; unsupported element replacement rejected without casts",
+  "criteria": "source-native-closure-plan.md",
+  "startedAt": "2026-11-28T22:32:21.995Z",
+  "invariantIds": [
+    "CD-N1",
+    "CD-N2",
+    "CD-I1",
+    "CD-S1"
+  ],
+  "engines": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "versionMarker": "calendar-day-native-v1",
+      "before": {
+        "library": {
+          "outerHTML": "<button type=\"button\" tabindex=\"-1\" data-native-id=\"library-2024-02-20\" hidden=\"\" data-date=\"2024-02-20\" data-outside=\"false\" aria-label=\"Tuesday, February 20, 2024\" data-selected=\"false\" data-today=\"false\" class=\"ct9olcq\">20</button>",
+          "hidden": true,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 132,
+            "y": 467.6875,
+            "width": 48,
+            "height": 48,
+            "top": 467.6875,
+            "right": 180,
+            "bottom": 515.6875,
+            "left": 132
+          },
+          "clientRects": 1,
+          "cell": {
+            "x": 132,
+            "y": 467.6875,
+            "width": 48,
+            "height": 48,
+            "top": 467.6875,
+            "right": 180,
+            "bottom": 515.6875,
+            "left": 132
+          },
+          "hit": true,
+          "active": false
+        },
+        "bare": {
+          "outerHTML": "<button data-native-id=\"bare-2024-02-20\" hidden=\"\" data-date=\"2024-02-20\" data-outside=\"false\" class=\"\" tabindex=\"-1\" aria-label=\"Tuesday, February 20, 2024\" type=\"button\">20</button>",
+          "hidden": true,
+          "display": "none",
+          "visibility": "visible",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "clientRects": 0,
+          "cell": {
+            "x": 508,
+            "y": 467.6875,
+            "width": 48,
+            "height": 48,
+            "top": 467.6875,
+            "right": 556,
+            "bottom": 515.6875,
+            "left": 508
+          },
+          "hit": false,
+          "active": false
+        },
+        "shown": {
+          "outerHTML": "<button type=\"button\" tabindex=\"-1\" data-native-id=\"shown-2024-02-20\" data-date=\"2024-02-20\" data-outside=\"false\" aria-label=\"Tuesday, February 20, 2024\" data-selected=\"false\" data-today=\"false\" class=\"ct9olcq\">20</button>",
+          "hidden": false,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 884,
+            "y": 467.6875,
+            "width": 48,
+            "height": 48,
+            "top": 467.6875,
+            "right": 932,
+            "bottom": 515.6875,
+            "left": 884
+          },
+          "clientRects": 1,
+          "cell": {
+            "x": 884,
+            "y": 467.6875,
+            "width": 48,
+            "height": 48,
+            "top": 467.6875,
+            "right": 932,
+            "bottom": 515.6875,
+            "left": 884
+          },
+          "hit": true,
+          "active": false
+        },
+        "externalHidden": {
+          "outerHTML": "<button id=\"native-external-hidden\" type=\"button\" hidden=\"\">External hidden native button</button>",
+          "hidden": true,
+          "display": "none",
+          "visibility": "visible",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "clientRects": 0,
+          "cell": {
+            "x": 8,
+            "y": 8,
+            "width": 1264,
+            "height": 832,
+            "top": 8,
+            "right": 1272,
+            "bottom": 840,
+            "left": 8
+          },
+          "hit": false,
+          "active": false
+        }
+      },
+      "console": [],
+      "afterPointer": {
+        "library": {
+          "outerHTML": "<button type=\"button\" tabindex=\"0\" data-native-id=\"library-2024-02-20\" hidden=\"\" data-date=\"2024-02-20\" data-outside=\"false\" aria-label=\"Tuesday, February 20, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">20</button>",
+          "hidden": true,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 132,
+            "y": 467.6875,
+            "width": 48,
+            "height": 48,
+            "top": 467.6875,
+            "right": 180,
+            "bottom": 515.6875,
+            "left": 132
+          },
+          "clientRects": 1,
+          "cell": {
+            "x": 132,
+            "y": 467.6875,
+            "width": 48,
+            "height": 48,
+            "top": 467.6875,
+            "right": 180,
+            "bottom": 515.6875,
+            "left": 132
+          },
+          "hit": true,
+          "active": true
+        },
+        "events": [
+          {
+            "kind": "library-click",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "library-change",
+            "value": "2024-02-20"
+          }
+        ]
+      },
+      "bareProgrammaticFocus": "keyboard-origin",
+      "libraryProgrammaticFocus": "library-2024-02-20",
+      "afterKeyboard": {
+        "library": {
+          "outerHTML": "<button type=\"button\" tabindex=\"0\" data-native-id=\"library-2024-02-20\" hidden=\"\" data-date=\"2024-02-20\" data-outside=\"false\" aria-label=\"Tuesday, February 20, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">20</button>",
+          "hidden": true,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 132,
+            "y": 467.6875,
+            "width": 48,
+            "height": 48,
+            "top": 467.6875,
+            "right": 180,
+            "bottom": 515.6875,
+            "left": 132
+          },
+          "clientRects": 1,
+          "cell": {
+            "x": 132,
+            "y": 467.6875,
+            "width": 48,
+            "height": 48,
+            "top": 467.6875,
+            "right": 180,
+            "bottom": 515.6875,
+            "left": 132
+          },
+          "hit": true,
+          "active": false
+        },
+        "events": [
+          {
+            "kind": "library-click",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "library-change",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "library-click",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "library-change",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "library-click",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "library-change",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "shown-click",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "shown-change",
+            "value": "2024-02-20"
+          }
+        ]
+      },
+      "status": "FAIL",
+      "evidence": [
+        "chromium-native-hidden-owner.png"
+      ]
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "versionMarker": "calendar-day-native-v1",
+      "before": {
+        "library": {
+          "outerHTML": "<button type=\"button\" tabindex=\"-1\" data-native-id=\"library-2024-02-20\" hidden=\"\" data-date=\"2024-02-20\" data-outside=\"false\" aria-label=\"Tuesday, February 20, 2024\" data-selected=\"false\" data-today=\"false\" class=\"ct9olcq\">20</button>",
+          "hidden": true,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 132,
+            "y": 468.70001220703125,
+            "width": 48,
+            "height": 48,
+            "top": 468.70001220703125,
+            "right": 180,
+            "bottom": 516.7000122070312,
+            "left": 132
+          },
+          "clientRects": 1,
+          "cell": {
+            "x": 132,
+            "y": 468.70001220703125,
+            "width": 48,
+            "height": 48,
+            "top": 468.70001220703125,
+            "right": 180,
+            "bottom": 516.7000122070312,
+            "left": 132
+          },
+          "hit": true,
+          "active": false
+        },
+        "bare": {
+          "outerHTML": "<button data-native-id=\"bare-2024-02-20\" hidden=\"\" data-date=\"2024-02-20\" data-outside=\"false\" class=\"\" tabindex=\"-1\" aria-label=\"Tuesday, February 20, 2024\" type=\"button\">20</button>",
+          "hidden": true,
+          "display": "none",
+          "visibility": "visible",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "clientRects": 0,
+          "cell": {
+            "x": 508,
+            "y": 468.70001220703125,
+            "width": 48,
+            "height": 48,
+            "top": 468.70001220703125,
+            "right": 556,
+            "bottom": 516.7000122070312,
+            "left": 508
+          },
+          "hit": false,
+          "active": false
+        },
+        "shown": {
+          "outerHTML": "<button type=\"button\" tabindex=\"-1\" data-native-id=\"shown-2024-02-20\" data-date=\"2024-02-20\" data-outside=\"false\" aria-label=\"Tuesday, February 20, 2024\" data-selected=\"false\" data-today=\"false\" class=\"ct9olcq\">20</button>",
+          "hidden": false,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 884,
+            "y": 468.70001220703125,
+            "width": 48,
+            "height": 48,
+            "top": 468.70001220703125,
+            "right": 932,
+            "bottom": 516.7000122070312,
+            "left": 884
+          },
+          "clientRects": 1,
+          "cell": {
+            "x": 884,
+            "y": 468.70001220703125,
+            "width": 48,
+            "height": 48,
+            "top": 468.70001220703125,
+            "right": 932,
+            "bottom": 516.7000122070312,
+            "left": 884
+          },
+          "hit": true,
+          "active": false
+        },
+        "externalHidden": {
+          "outerHTML": "<button id=\"native-external-hidden\" type=\"button\" hidden=\"\">External hidden native button</button>",
+          "hidden": true,
+          "display": "none",
+          "visibility": "visible",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "clientRects": 0,
+          "cell": {
+            "x": 8,
+            "y": 8,
+            "width": 1264,
+            "height": 832,
+            "top": 8,
+            "right": 1272,
+            "bottom": 840,
+            "left": 8
+          },
+          "hit": false,
+          "active": false
+        }
+      },
+      "console": [],
+      "afterPointer": {
+        "library": {
+          "outerHTML": "<button type=\"button\" tabindex=\"0\" data-native-id=\"library-2024-02-20\" hidden=\"\" data-date=\"2024-02-20\" data-outside=\"false\" aria-label=\"Tuesday, February 20, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">20</button>",
+          "hidden": true,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 132,
+            "y": 468.70001220703125,
+            "width": 48,
+            "height": 48,
+            "top": 468.70001220703125,
+            "right": 180,
+            "bottom": 516.7000122070312,
+            "left": 132
+          },
+          "clientRects": 1,
+          "cell": {
+            "x": 132,
+            "y": 468.70001220703125,
+            "width": 48,
+            "height": 48,
+            "top": 468.70001220703125,
+            "right": 180,
+            "bottom": 516.7000122070312,
+            "left": 132
+          },
+          "hit": true,
+          "active": true
+        },
+        "events": [
+          {
+            "kind": "library-click",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "library-change",
+            "value": "2024-02-20"
+          }
+        ]
+      },
+      "bareProgrammaticFocus": "keyboard-origin",
+      "libraryProgrammaticFocus": "library-2024-02-20",
+      "afterKeyboard": {
+        "library": {
+          "outerHTML": "<button type=\"button\" tabindex=\"0\" data-native-id=\"library-2024-02-20\" hidden=\"\" data-date=\"2024-02-20\" data-outside=\"false\" aria-label=\"Tuesday, February 20, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">20</button>",
+          "hidden": true,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 132,
+            "y": 468.70001220703125,
+            "width": 48,
+            "height": 48,
+            "top": 468.70001220703125,
+            "right": 180,
+            "bottom": 516.7000122070312,
+            "left": 132
+          },
+          "clientRects": 1,
+          "cell": {
+            "x": 132,
+            "y": 468.70001220703125,
+            "width": 48,
+            "height": 48,
+            "top": 468.70001220703125,
+            "right": 180,
+            "bottom": 516.7000122070312,
+            "left": 132
+          },
+          "hit": true,
+          "active": false
+        },
+        "events": [
+          {
+            "kind": "library-click",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "library-change",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "library-click",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "library-change",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "library-click",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "library-change",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "shown-click",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "shown-change",
+            "value": "2024-02-20"
+          }
+        ]
+      },
+      "status": "FAIL",
+      "evidence": [
+        "firefox-native-hidden-owner.png"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "versionMarker": "calendar-day-native-v1",
+      "before": {
+        "library": {
+          "outerHTML": "<button type=\"button\" tabindex=\"-1\" data-native-id=\"library-2024-02-20\" hidden=\"\" data-date=\"2024-02-20\" data-outside=\"false\" aria-label=\"Tuesday, February 20, 2024\" data-selected=\"false\" data-today=\"false\" class=\"ct9olcq\">20</button>",
+          "hidden": true,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 132,
+            "y": 467.6875,
+            "width": 48,
+            "height": 48,
+            "top": 467.6875,
+            "right": 180,
+            "bottom": 515.6875,
+            "left": 132
+          },
+          "clientRects": 1,
+          "cell": {
+            "x": 132,
+            "y": 467.6875,
+            "width": 48,
+            "height": 48,
+            "top": 467.6875,
+            "right": 180,
+            "bottom": 515.6875,
+            "left": 132
+          },
+          "hit": true,
+          "active": false
+        },
+        "bare": {
+          "outerHTML": "<button data-native-id=\"bare-2024-02-20\" hidden=\"\" data-date=\"2024-02-20\" data-outside=\"false\" class=\"\" tabindex=\"-1\" aria-label=\"Tuesday, February 20, 2024\" type=\"button\">20</button>",
+          "hidden": true,
+          "display": "none",
+          "visibility": "visible",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "clientRects": 0,
+          "cell": {
+            "x": 508,
+            "y": 467.6875,
+            "width": 48,
+            "height": 48,
+            "top": 467.6875,
+            "right": 556,
+            "bottom": 515.6875,
+            "left": 508
+          },
+          "hit": false,
+          "active": false
+        },
+        "shown": {
+          "outerHTML": "<button type=\"button\" tabindex=\"-1\" data-native-id=\"shown-2024-02-20\" data-date=\"2024-02-20\" data-outside=\"false\" aria-label=\"Tuesday, February 20, 2024\" data-selected=\"false\" data-today=\"false\" class=\"ct9olcq\">20</button>",
+          "hidden": false,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 884,
+            "y": 467.6875,
+            "width": 48,
+            "height": 48,
+            "top": 467.6875,
+            "right": 932,
+            "bottom": 515.6875,
+            "left": 884
+          },
+          "clientRects": 1,
+          "cell": {
+            "x": 884,
+            "y": 467.6875,
+            "width": 48,
+            "height": 48,
+            "top": 467.6875,
+            "right": 932,
+            "bottom": 515.6875,
+            "left": 884
+          },
+          "hit": true,
+          "active": false
+        },
+        "externalHidden": {
+          "outerHTML": "<button id=\"native-external-hidden\" type=\"button\" hidden=\"\">External hidden native button</button>",
+          "hidden": true,
+          "display": "none",
+          "visibility": "visible",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "clientRects": 0,
+          "cell": {
+            "x": 8,
+            "y": 8,
+            "width": 1264,
+            "height": 832,
+            "top": 8,
+            "right": 1272,
+            "bottom": 840,
+            "left": 8
+          },
+          "hit": false,
+          "active": false
+        }
+      },
+      "console": [],
+      "afterPointer": {
+        "library": {
+          "outerHTML": "<button type=\"button\" tabindex=\"0\" data-native-id=\"library-2024-02-20\" hidden=\"\" data-date=\"2024-02-20\" data-outside=\"false\" aria-label=\"Tuesday, February 20, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">20</button>",
+          "hidden": true,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 132,
+            "y": 467.6875,
+            "width": 48,
+            "height": 48,
+            "top": 467.6875,
+            "right": 180,
+            "bottom": 515.6875,
+            "left": 132
+          },
+          "clientRects": 1,
+          "cell": {
+            "x": 132,
+            "y": 467.6875,
+            "width": 48,
+            "height": 48,
+            "top": 467.6875,
+            "right": 180,
+            "bottom": 515.6875,
+            "left": 132
+          },
+          "hit": true,
+          "active": true
+        },
+        "events": [
+          {
+            "kind": "library-click",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "library-change",
+            "value": "2024-02-20"
+          }
+        ]
+      },
+      "bareProgrammaticFocus": "keyboard-origin",
+      "libraryProgrammaticFocus": "library-2024-02-20",
+      "afterKeyboard": {
+        "library": {
+          "outerHTML": "<button type=\"button\" tabindex=\"0\" data-native-id=\"library-2024-02-20\" hidden=\"\" data-date=\"2024-02-20\" data-outside=\"false\" aria-label=\"Tuesday, February 20, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">20</button>",
+          "hidden": true,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 132,
+            "y": 467.6875,
+            "width": 48,
+            "height": 48,
+            "top": 467.6875,
+            "right": 180,
+            "bottom": 515.6875,
+            "left": 132
+          },
+          "clientRects": 1,
+          "cell": {
+            "x": 132,
+            "y": 467.6875,
+            "width": 48,
+            "height": 48,
+            "top": 467.6875,
+            "right": 180,
+            "bottom": 515.6875,
+            "left": 132
+          },
+          "hit": true,
+          "active": false
+        },
+        "events": [
+          {
+            "kind": "library-click",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "library-change",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "library-click",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "library-change",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "library-click",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "library-change",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "shown-click",
+            "value": "2024-02-20"
+          },
+          {
+            "kind": "shown-change",
+            "value": "2024-02-20"
+          }
+        ]
+      },
+      "status": "FAIL",
+      "evidence": [
+        "webkit-native-hidden-owner.png"
+      ]
+    }
+  ],
+  "replacement": {
+    "status": "NOT APPLICABLE",
+    "reason": "CalendarDay public types expose no render/component/as. Custom day slots must forward supplied props to an actual button, so a function-div slot violates the documented composition contract."
+  },
+  "finishedAt": "2026-11-28T22:32:25.867Z"
+}

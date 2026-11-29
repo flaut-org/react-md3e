@@ -1,0 +1,24 @@
+{
+  "cacheIssue": {
+    "source": "Vite7 resolveChokidarOptions skips **/test-results/**; confirmed by Dialog DOM-vs-source control",
+    "mitigation": "Immutable versioned fixture modules + explicit DOM version/prop verification",
+    "pendingRechecks": [],
+    "resolved": [
+      {
+        "component": "Button",
+        "result": "Both UI defects reproduced unchanged on fresh versioned fixture in all three engines",
+        "evidence": "test-results/ui-review/2026-11-28/button/cache-control-results.json"
+      },
+      {
+        "component": "TextField",
+        "result": "Both variants reconfirmed in9 fresh/versioned desktop/mobile/RTL-large contexts, all three engines;24px icon control clean",
+        "evidence": "test-results/ui-review/2026-11-28/text-field/freshness-control.json"
+      }
+    ]
+  },
+  "firefoxLaunch": {
+    "status": "resolved",
+    "source": "https://github.com/microsoft/playwright/issues/42768",
+    "control": "orchestration/firefox-launch-workaround.json"
+  }
+}

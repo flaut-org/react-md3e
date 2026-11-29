@@ -1,0 +1,261 @@
+{
+  "component": "FabMenu",
+  "slug": "fab-menu",
+  "overall": "FAIL",
+  "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "reviewer": "/root/qa_fab_menu",
+  "discoverySavedAt": "2026-11-28T19:58:29.881Z",
+  "discoveryPreparationAt": "2026-11-28T19:57:01Z",
+  "firstUiCheckAt": "2026-11-28T20:00:03.375Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "os": "macOS 27.2.1 arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "os": "macOS 27.2.1 arm64"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "os": "macOS 27.2.1 arm64"
+    }
+  ],
+  "environment": {
+    "os": "macOS 27.2.1 arm64",
+    "node": "26.13.1",
+    "browsers": {
+      "chromium": "156.0.8078.4",
+      "firefox": "157.0",
+      "webkit": "27.2"
+    },
+    "fixture": "Built public @flaut-travel/react-md3e at HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; Vite 6206, Storybook 6106, production Next 3100",
+    "firefoxWorkaround": "Isolated CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-fab-menu"
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "note": "FM-F02 valid container API ignored; state/native/form checks pass.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab-menu/audit-results.json",
+        "test-results/ui-review/2026-11-28/fab-menu/state-proof.json",
+        "test-results/ui-review/2026-11-28/fab-menu/portal-proof.json"
+      ]
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "PASS",
+      "note": "Controlled/canceled state, disabled commands, focus and interruption exercised; exact two-item sub-frame stagger order unresolved.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab-menu/audit-results.json",
+        "test-results/ui-review/2026-11-28/fab-menu/state-proof.json"
+      ]
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "note": "Native entry clipping and wrong custom-host palette; inspected images.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab-menu/finding-entry-clipping.png",
+        "test-results/ui-review/2026-11-28/fab-menu/finding-portal-container.png"
+      ]
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "note": "FM-F01; isolated reduced/unsupported-engine poses remain UNVERIFIED.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab-menu/investigation-results.json",
+        "test-results/ui-review/2026-11-28/fab-menu/motion-quantification.json"
+      ]
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "note": "Popup trailing position drifts while intrinsic width grows; reserved wrapper and sibling remain stable.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab-menu/state-proof.json",
+        "test-results/ui-review/2026-11-28/fab-menu/control-chromium-6-mouse-normal.json"
+      ]
+    },
+    {
+      "category": "Accessibility",
+      "status": "UNVERIFIED",
+      "note": "Semantics/focus/forced colors checked; raw sentinel axe warnings retained; complete guard and assistive-technology validation not run.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab-menu/axe-open.json",
+        "test-results/ui-review/2026-11-28/fab-menu/axe-scoped.json",
+        "test-results/ui-review/2026-11-28/fab-menu/focus-and-outside.json"
+      ]
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "note": "Three-engine real key navigation/selection/disabled focus/typeahead/Escape/Tab.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab-menu/audit-results.json"
+      ]
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "note": "Chromium emulated tap, real dispatched touch scroll gestures and close; physical devices unverified.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab-menu/boundary-results.json",
+        "test-results/ui-review/2026-11-28/fab-menu/touch-real-gesture-scroll.png"
+      ]
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "note": "Settled short/narrow/large text/resize usable; entry viewport clipping confirmed.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab-menu/boundary-results.json",
+        "test-results/ui-review/2026-11-28/fab-menu/finding-entry-clipping.png"
+      ]
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "note": "Later-sibling custom portal defect; nested overlays, form and default/constrained scopes exercised.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab-menu/portal-proof.json",
+        "test-results/ui-review/2026-11-28/fab-menu/audit-results.json"
+      ]
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "FAIL",
+      "note": "Main light/dark × 3 families inspected; custom-host theme wrongly falls back.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab-menu/theme-contact.png",
+        "test-results/ui-review/2026-11-28/fab-menu/finding-portal-container.png"
+      ]
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "note": "Three-engine RTL short layout/keyboard and Chromium paired corner checks.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab-menu/audit-results.json"
+      ]
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "note": "Production Next /fabs server HTML and hydrated keyboard/close, no errors.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab-menu/next-fabs-server.html",
+        "test-results/ui-review/2026-11-28/fab-menu/audit-results.json"
+      ]
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "UNVERIFIED",
+      "note": "Actual Next server composition works; directives inspected; full package/streaming checks unexecuted, raw Node probe is not a valid client-boundary bundler test.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab-menu/module-boundaries.json"
+      ]
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "note": "Confirmed custom-host defect in Chromium/Firefox/WebKit and Chromium motion defect; other-engine width interpolation is a documented limit.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab-menu/portal-proof.json",
+        "test-results/ui-review/2026-11-28/fab-menu/investigation-results.json"
+      ]
+    }
+  ],
+  "findingsCount": 3,
+  "findingsByConfidence": {
+    "confirmed": 2,
+    "proposal": 1,
+    "investigation": 0
+  },
+  "findingIds": [
+    "FM-F01",
+    "FM-F02",
+    "FM-P01"
+  ],
+  "observations": {
+    "mainAssertions": 159,
+    "passed": 146,
+    "failed": 13,
+    "scenarioRecords": 46,
+    "browserErrors": 0,
+    "portalControls": 9
+  },
+  "methodologyGaps": [
+    "Existing FAB menu tests chiefly stretch/pause/finish motion or inspect endpoints; no default-clock popup trailing-edge/viewport spatial regression.",
+    "No FAB entries found in specification requirement inventory.",
+    "Stable later-sibling callback containers need ancestry/theme assertions; apparent popup usability alone missed wrong placement.",
+    "Native 25fps video cannot resolve every single rAF pose; raw intermediate geometry must be correlated with painted evidence.",
+    "Whole-page axe diagnostic landmarks and redirecting focus sentinels need separate attribution; no blanket green scan claimed."
+  ],
+  "unverified": [
+    "Reduced-motion and non-interpolating-engine one-rAF out-of-bounds pose paint exposure; affected spatial claim remains UNVERIFIED.",
+    "Complete assistive-technology and each-focus-guard redirect behavior; raw axe sentinel findings retained.",
+    "Full RSC/streaming/package validation and native Node server-boundary compatibility; only production Next component composition tested.",
+    "Physical touch devices/keyboards and browsers/platforms beyond listed engine versions on macOS.",
+    "Full engine × theme × motion × size Cartesian matrix; representative coverage only.",
+    "Native browser zoom (200% text token tested instead); exact two-item sub-frame stagger order.",
+    "Figma parity, exact official motion/video timing, baseline human signoff, post-fix independent re-verification."
+  ],
+  "independenceLimitations": [
+    "Public design docs exposed implementation/test claims before inventory; disclosed in immutable inventory and not used as correctness oracle."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/fab-menu/storybook-open.png",
+    "test-results/ui-review/2026-11-28/fab-menu/harness-large-open.png",
+    "test-results/ui-review/2026-11-28/fab-menu/inflow-controlled-open.png",
+    "test-results/ui-review/2026-11-28/fab-menu/chromium-short-rtl-first.png",
+    "test-results/ui-review/2026-11-28/fab-menu/chromium-short-rtl-last.png",
+    "test-results/ui-review/2026-11-28/fab-menu/firefox-short-rtl-last.png",
+    "test-results/ui-review/2026-11-28/fab-menu/webkit-short-rtl-last.png",
+    "test-results/ui-review/2026-11-28/fab-menu/constrained-true.png",
+    "test-results/ui-review/2026-11-28/fab-menu/large-text.png",
+    "test-results/ui-review/2026-11-28/fab-menu/narrow-200percent-text-first.png",
+    "test-results/ui-review/2026-11-28/fab-menu/narrow-200percent-text-last.png",
+    "test-results/ui-review/2026-11-28/fab-menu/theme-contact.png",
+    "test-results/ui-review/2026-11-28/fab-menu/forced-colors-focus.png",
+    "test-results/ui-review/2026-11-28/fab-menu/nested-dialog.png",
+    "test-results/ui-review/2026-11-28/fab-menu/nested-popover.png",
+    "test-results/ui-review/2026-11-28/fab-menu/action-result-dialog.png",
+    "test-results/ui-review/2026-11-28/fab-menu/touch-real-gesture-scroll.png",
+    "test-results/ui-review/2026-11-28/fab-menu/finding-entry-clipping.png",
+    "test-results/ui-review/2026-11-28/fab-menu/finding-portal-container.png",
+    "test-results/ui-review/2026-11-28/fab-menu/portal-chromium-early-0.png",
+    "test-results/ui-review/2026-11-28/fab-menu/portal-chromium-late-1.png",
+    "test-results/ui-review/2026-11-28/fab-menu/control-chromium-6-mouse-normal-native-entry.png",
+    "test-results/ui-review/2026-11-28/fab-menu/control-chromium-6-mouse-normal-native-exit.png",
+    "test-results/ui-review/2026-11-28/fab-menu/control-chromium-6-keyboard-normal-native-entry.png",
+    "test-results/ui-review/2026-11-28/fab-menu/control-chromium-2-mouse-normal-native-entry.png",
+    "test-results/ui-review/2026-11-28/fab-menu/control-chromium-2-mouse-reduce-native-entry.png",
+    "test-results/ui-review/2026-11-28/fab-menu/control-firefox-2-mouse-normal-native-entry.png",
+    "test-results/ui-review/2026-11-28/fab-menu/control-webkit-2-mouse-normal-native-entry.png"
+  ],
+  "artifacts": {
+    "inventory": "test-results/ui-review/2026-11-28/fab-menu/initial-inventory.md",
+    "report": "test-results/ui-review/2026-11-28/fab-menu/report.md",
+    "findings": "test-results/ui-review/2026-11-28/fab-menu/findings.json"
+  },
+  "sourceAccessControl": {
+    "path": "test-results/ui-review/2026-11-28/fab-menu/source-access-control.json",
+    "reviewedAt": "2026-11-28T22:01:49.220Z",
+    "originalAccessReused": true,
+    "originalSourceBundleRecordedAt": "2026-11-28T19:56:48.239Z",
+    "exactOfficialPagesRendered": [
+      "https://m3.material.io/components/fab-menu/specs",
+      "https://m3.material.io/components/fab-menu/guidelines",
+      "https://m3.material.io/components/fab-menu/accessibility"
+    ],
+    "criteriaAmendments": 0,
+    "findingDelta": "NONE: two confirmed medium defects and one low-priority proposal retained; overall FAIL.",
+    "metadataLimits": "Original rendered-navigation HTTP statuses/final URLs and per-page timestamps were not logged; source access is not marked blocked and no status is invented."
+  }
+}

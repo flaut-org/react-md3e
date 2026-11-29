@@ -1,0 +1,61 @@
+
+> react-md3e-workspace@0.0.0 test:unit
+> node --test packages/react-md3e/src/theme/tests/*.test.mjs packages/react-md3e/src/internal/indicators/tests/*.test.mjs packages/react-md3e/src/components/badge/tests/*.test.mjs packages/react-md3e/src/components/tooltip/tests/*.test.mjs packages/react-md3e/src/components/calendar/tests/*.test.mjs packages/react-md3e/src/components/range-calendar/tests/*.test.mjs packages/react-md3e/src/components/slider/tests/*.test.mjs packages/react-md3e/src/components/list/list-item/tests/*.test.mjs packages/react-md3e/src/components/toolbar/tests/*.test.mjs packages/react-md3e/src/components/date-field/tests/*.test.mjs
+
+✔ Badge infers Material variants and handles empty labels and zero without hiding its anchor (4.855583ms)
+✔ counts cap at four characters and invalid limits never produce NaN or oversized labels (0.491ms)
+✔ status labels preserve Unicode graphemes when truncating and escape user text (0.393708ms)
+✔ dates use Temporal, validate ISO inputs, and reject legacy Date and arbitrary objects (2.431042ms)
+✔ only exact instants need zones; zoned dates keep their own date unless a zone is requested (2.3515ms)
+✔ month grids handle leap years, locale week starts and fixed row counts (3.702209ms)
+✔ keyboard date math constrains leap days, moves by weeks and mirrors horizontal arrows (0.113333ms)
+✔ bounds and enabled-day searches respect disabled days and wholly disabled months (0.228375ms)
+✔ Intl formats PlainDate without a zone, independently of the host TZ at DST changes (137.506583ms)
+✔ server markup contains a labeled inline grid, selected day, today, and exactly one tab stop (12.787583ms)
+✔ package imports need no Temporal global until Calendar actually renders (322.488417ms)
+✔ section masks insert locale separators and advance independently without rolling invalid dates (14.025458ms)
+✔ localized numeric entry round-trips leap and DST dates without a Date bridge (4.096ms)
+✔ entry rejects overflow and preserves a distinction between invalid, empty and incomplete dates (0.519834ms)
+✔ field and grid rules share inclusive bounds and endpoint predicates (0.447833ms)
+✔ fields and responsive picker server-render deterministic dates, native form values and no portal (9.736542ms)
+✔ action rows render list, listitem and native action semantics without selection (4.811208ms)
+✔ multi-action SSR places independently named native actions in sibling areas (0.56125ms)
+✔ disabled actions keep their announced role and cannot retain a navigation destination (0.451958ms)
+✔ expansion has deterministic server IDs, controlled precedence and hidden kept content (2.186792ms)
+✔ selection lists reject action and expansion rows at runtime (1.294333ms)
+✔ range arithmetic handles partial ranges, endpoint edits, same-day ranges and reversed clicks (4.631333ms)
+✔ RangeCalendar composes Calendar grids with contiguous ranges and unique headings (30.315ms)
+✔ range calendars validate panel positions and support a centered current month (14.87875ms)
+✔ Slider rejects invalid bounds, increments and missing names before rendering (14.94375ms)
+✔ Slider validates range separation, inset icon configurations and finite bounded marks (5.007958ms)
+✔ Slider server markup contains sorted/clamped native values, decimal stops and stable label associations (2.064833ms)
+✔ server layout preserves native attributes, content, slots and passive group semantics (3.319792ms)
+✔ collapsed server markup makes secondary content inert before hydration (1.278291ms)
+✔ missing labels, unsupported docked orientation and inaccessible collapse configurations fail early (0.632834ms)
+✔ overflow honors priorities, declaration order, always/never and exact fractional boundaries (0.402333ms)
+✔ redistribution supports insertion, removal, changed labels and restoration without stale ids (0.071875ms)
+✔ empty nodes, nested arrays and fragments do not attach a dangling tooltip description (7.809958ms)
+✔ numbers including zero and formatted nodes keep server-rendered trigger semantics (1.095209ms)
+✔ rich tooltips require an explicit name or a nonempty headline without inspecting arbitrary JSX text (1.769292ms)
+✔ disabled tooltips leave their trigger usable and preserve a consumer description (0.397541ms)
+✔ LoadingIndicator server markup has named progress semantics and a clamped finite range (3.995959ms)
+✔ ProgressIndicator server markup has named progress semantics and a clamped finite range (1.067917ms)
+✔ ProgressIndicator validates mode/thickness and explicit indeterminate mode ignores a stale numeric value (0.347583ms)
+✔ motion provides both official six-spring schemes independently of the palette variant (38.534291ms)
+✔ compiled curves preserve spring overshoot, monotonic effects, endpoints, and numerical accuracy (27.81375ms)
+✔ all motion CSS tokens export as static CSS and malformed scheme choices are rejected (7.945625ms)
+✔ themes are immutable, serializable, deterministic, and provide complete light/dark roles (34.453917ms)
+✔ key colors, custom-color harmonization, typography, shape, and exact role overrides are supported (28.530667ms)
+✔ theme export produces scoped static CSS and rejects malformed configuration (26.67775ms)
+✔ Expressive typography provides paired metrics, independent overrides, and canonical CSS tokens (11.499875ms)
+✔ typography rejects invalid roles, metrics and font-family overrides (46.946584ms)
+✔ breakpoints have immutable defaults, scoped CSS tokens, and build-time range queries (11.394791ms)
+✔ breakpoints reject unknown names, malformed widths, and unordered scales (0.208375ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 49
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 572.089083

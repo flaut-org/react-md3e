@@ -1,0 +1,436 @@
+{
+  "startedAt": "2026-11-29T22:08:28.521Z",
+  "cases": [
+    {
+      "id": "reset-discrimination-chromium-none",
+      "status": "PASS",
+      "data": {
+        "before": {
+          "inputs": {
+            "reset": {
+              "value": "03/10/2024",
+              "defaultValue": "03/10/2024"
+            },
+            "bare": {
+              "value": "03/10/2024",
+              "defaultValue": "02/29/2024"
+            }
+          },
+          "form": {
+            "reset": "2024-03-10",
+            "bare": "03/10/2024"
+          },
+          "events": []
+        },
+        "after": {
+          "inputs": {
+            "reset": {
+              "value": "02/29/2024",
+              "defaultValue": "02/29/2024"
+            },
+            "bare": {
+              "value": "02/29/2024",
+              "defaultValue": "02/29/2024"
+            }
+          },
+          "form": {
+            "reset": "2024-02-29",
+            "bare": "02/29/2024"
+          },
+          "events": [
+            {
+              "type": "captureReset",
+              "defaultPrevented": false,
+              "trusted": true
+            },
+            {
+              "type": "nativeReset",
+              "defaultPrevented": false,
+              "trusted": true
+            },
+            {
+              "type": "reactReset",
+              "defaultPrevented": false,
+              "trusted": true
+            },
+            {
+              "type": "finalReset",
+              "defaultPrevented": false,
+              "trusted": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "reset-discrimination-chromium-capture",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '02/29/2024'\n- '03/10/2024'\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/run-followup.mjs:27:10\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/run-followup.mjs:11:43)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/run-followup.mjs:20:47"
+    },
+    {
+      "id": "reset-discrimination-chromium-react",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '02/29/2024'\n- '03/10/2024'\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/run-followup.mjs:27:10\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/run-followup.mjs:11:43)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/run-followup.mjs:20:47"
+    },
+    {
+      "id": "forced-colors-control-chromium",
+      "status": "PASS",
+      "data": {
+        "matches": true,
+        "supports": true,
+        "controls": {
+          "auto": {
+            "background": "rgb(255, 255, 255)",
+            "color": "rgb(0, 0, 0)"
+          },
+          "none": {
+            "background": "rgb(0, 128, 0)",
+            "color": "rgb(255, 0, 0)"
+          }
+        },
+        "fieldOutline": "rgb(0, 0, 0)"
+      }
+    },
+    {
+      "id": "nested-integration-rerun",
+      "status": "PASS",
+      "data": {
+        "closed": true
+      }
+    },
+    {
+      "id": "native-submit-clear-keyboard-controlled-reset",
+      "status": "PASS",
+      "data": {
+        "clear": {
+          "id": "entry",
+          "type": "change",
+          "value": null,
+          "context": {
+            "validationError": null,
+            "source": "clear"
+          },
+          "at": 714.1999999880791
+        },
+        "echo": "03/10/2024"
+      }
+    },
+    {
+      "id": "shared-TextField-presentation-controls",
+      "status": "PASS",
+      "data": {
+        "hidden": {
+          "hidden-date": {
+            "hidden": true,
+            "display": "block",
+            "rect": {
+              "width": 236,
+              "height": 56
+            },
+            "rendered": 1
+          },
+          "hidden-native": {
+            "hidden": true,
+            "display": "none",
+            "rect": {
+              "width": 0,
+              "height": 0
+            },
+            "rendered": 0
+          }
+        },
+        "focused": {
+          "invalid": "true",
+          "focused": true,
+          "error": "true",
+          "label": "rgb(98, 91, 113)",
+          "outline": "rgb(101, 87, 137)"
+        },
+        "blurred": {
+          "invalid": "true",
+          "focused": false,
+          "error": "true",
+          "label": "rgb(168, 54, 75)",
+          "outline": "rgb(168, 54, 75)"
+        },
+        "focusedSettled": {
+          "invalid": "true",
+          "focused": true,
+          "error": "true",
+          "label": "rgb(101, 87, 137)",
+          "outline": "rgb(101, 87, 137)"
+        },
+        "narrow": {
+          "input": {
+            "x": 156,
+            "y": 80.15625,
+            "width": 52,
+            "height": 80,
+            "right": 208,
+            "bottom": 160.15625
+          },
+          "label": {
+            "x": 120,
+            "y": 96.15625,
+            "width": 128,
+            "height": 48,
+            "right": 248,
+            "bottom": 144.15625
+          },
+          "leading": {
+            "x": 220,
+            "y": 96.15625,
+            "width": 64,
+            "height": 48,
+            "right": 284,
+            "bottom": 144.15625
+          },
+          "trailing": {
+            "x": 96,
+            "y": 96.15625,
+            "width": 48,
+            "height": 48,
+            "right": 144,
+            "bottom": 144.15625
+          },
+          "container": {
+            "x": 80,
+            "y": 80.15625,
+            "width": 220,
+            "height": 80,
+            "right": 300,
+            "bottom": 160.15625
+          },
+          "font": "32px"
+        }
+      }
+    },
+    {
+      "id": "RSC-framework-response",
+      "status": "PASS",
+      "data": {
+        "status": 200,
+        "contentType": "text/x-component",
+        "hasServerDate": true,
+        "hasDateFieldClientReference": true,
+        "clientReferenceExcerpt": "f:I[98284,[\"$2\",\"$8\",\"$9\",\"$a\",\"$b\",\"$c\",\"$d\",\"$e\"],\"DateField\"]"
+      }
+    },
+    {
+      "id": "reduced-motion-cadence-control",
+      "status": "PASS",
+      "data": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "container",
+            "samples": 55
+          },
+          {
+            "rule": "label",
+            "samples": 55
+          },
+          {
+            "rule": "neighbor",
+            "samples": 55
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 45.80000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "id": "reset-discrimination-firefox-none",
+      "status": "PASS",
+      "data": {
+        "before": {
+          "inputs": {
+            "reset": {
+              "value": "03/10/2024/29/2024",
+              "defaultValue": "03/10/2024/29/2024"
+            },
+            "bare": {
+              "value": "03/10/2024",
+              "defaultValue": "02/29/2024"
+            }
+          },
+          "form": {
+            "reset": "",
+            "bare": "03/10/2024"
+          },
+          "events": []
+        },
+        "after": {
+          "inputs": {
+            "reset": {
+              "value": "02/29/2024",
+              "defaultValue": "02/29/2024"
+            },
+            "bare": {
+              "value": "02/29/2024",
+              "defaultValue": "02/29/2024"
+            }
+          },
+          "form": {
+            "reset": "2024-02-29",
+            "bare": "02/29/2024"
+          },
+          "events": [
+            {
+              "type": "captureReset",
+              "defaultPrevented": false,
+              "trusted": true
+            },
+            {
+              "type": "nativeReset",
+              "defaultPrevented": false,
+              "trusted": true
+            },
+            {
+              "id": "reset",
+              "type": "error",
+              "value": "2024-02-29",
+              "context": {
+                "error": null
+              },
+              "at": 933
+            },
+            {
+              "type": "reactReset",
+              "defaultPrevented": false,
+              "trusted": true
+            },
+            {
+              "type": "finalReset",
+              "defaultPrevented": false,
+              "trusted": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "reset-discrimination-firefox-capture",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '02/29/2024'\n- '03/10/2024'\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/run-followup.mjs:27:10\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/run-followup.mjs:11:43)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/run-followup.mjs:20:47"
+    },
+    {
+      "id": "reset-discrimination-firefox-react",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '02/29/2024'\n- '03/10/2024'\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/run-followup.mjs:27:10\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/run-followup.mjs:11:43)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/run-followup.mjs:20:47"
+    },
+    {
+      "id": "forced-colors-control-firefox",
+      "status": "PASS",
+      "data": {
+        "matches": true,
+        "supports": true,
+        "controls": {
+          "auto": {
+            "background": "rgb(233, 233, 237)",
+            "color": "rgb(0, 0, 0)"
+          },
+          "none": {
+            "background": "rgb(0, 128, 0)",
+            "color": "rgb(255, 0, 0)"
+          }
+        },
+        "fieldOutline": "rgb(0, 0, 0)"
+      }
+    },
+    {
+      "id": "reset-discrimination-webkit-none",
+      "status": "PASS",
+      "data": {
+        "before": {
+          "inputs": {
+            "reset": {
+              "value": "03/10/2024",
+              "defaultValue": "03/10/2024"
+            },
+            "bare": {
+              "value": "03/10/2024",
+              "defaultValue": "02/29/2024"
+            }
+          },
+          "form": {
+            "reset": "2024-03-10",
+            "bare": "03/10/2024"
+          },
+          "events": []
+        },
+        "after": {
+          "inputs": {
+            "reset": {
+              "value": "02/29/2024",
+              "defaultValue": "02/29/2024"
+            },
+            "bare": {
+              "value": "02/29/2024",
+              "defaultValue": "02/29/2024"
+            }
+          },
+          "form": {
+            "reset": "2024-02-29",
+            "bare": "02/29/2024"
+          },
+          "events": [
+            {
+              "type": "captureReset",
+              "defaultPrevented": false,
+              "trusted": true
+            },
+            {
+              "type": "nativeReset",
+              "defaultPrevented": false,
+              "trusted": true
+            },
+            {
+              "type": "reactReset",
+              "defaultPrevented": false,
+              "trusted": true
+            },
+            {
+              "type": "finalReset",
+              "defaultPrevented": false,
+              "trusted": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "reset-discrimination-webkit-capture",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '02/29/2024'\n- '03/10/2024'\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/run-followup.mjs:27:10\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/run-followup.mjs:11:43)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/run-followup.mjs:20:47"
+    },
+    {
+      "id": "reset-discrimination-webkit-react",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '02/29/2024'\n- '03/10/2024'\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/run-followup.mjs:27:10\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/run-followup.mjs:11:43)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/run-followup.mjs:20:47"
+    },
+    {
+      "id": "forced-colors-control-webkit",
+      "status": "PASS",
+      "data": {
+        "matches": true,
+        "supports": false,
+        "controls": {
+          "auto": {
+            "background": "rgb(0, 128, 0)",
+            "color": "rgb(255, 0, 0)"
+          },
+          "none": {
+            "background": "rgb(0, 128, 0)",
+            "color": "rgb(255, 0, 0)"
+          }
+        },
+        "fieldOutline": "rgb(0, 0, 0)"
+      }
+    }
+  ],
+  "console": [],
+  "finishedAt": "2026-11-29T22:08:47.953Z"
+}

@@ -1,0 +1,10 @@
+import React, {useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import {IconButton} from '@flaut-travel/react-md3e/icon-button';
+import {ThemeProvider} from '@flaut-travel/react-md3e/theme-provider';
+import themes from '/stories/themes.generated.json';
+const d='m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z';
+const star=<svg viewBox="0 0 24 24" focusable="false"><path d={d}/></svg>;
+const outline=<svg viewBox="0 0 24 24" focusable="false" fill="none"><path d={d} fill="none" stroke="currentColor" strokeWidth="1.5"/></svg>;
+function App(){const[selected,setSelected]=useState(false);return <ThemeProvider theme={themes.material as any} colorScheme="system" id="subpath-scope" data-harness-version="subpath-1" style={{fontFamily:'sans-serif',padding:24,color:'var(--md-sys-color-on-surface)',background:'var(--md-sys-color-surface)',minHeight:350}}><h1>Standard toggle icon guidance</h1><h2>Same consumer icon in both states</h2><div style={{display:'flex',gap:16}}><div><IconButton id="same-off" aria-label="Unselected same icon" variant="standard" selected={false}>{star}</IconButton><p>Unselected</p></div><div><IconButton id="same-on" aria-label="Selected same icon" variant="standard" selected>{star}</IconButton><p>Selected</p></div></div><h2>Consumer supplies outline and filled icons</h2><div style={{display:'flex',gap:16}}><div><IconButton id="swap-off" aria-label="Unselected outline icon" variant="standard" selected={false}>{outline}</IconButton><p>Unselected</p></div><div><IconButton id="swap-on" aria-label="Selected filled icon" variant="standard" selected>{star}</IconButton><p>Selected</p></div></div><IconButton id="subpath-action" aria-label="Public subpath action" selected={selected} onClick={()=>setSelected(v=>!v)}>{star}</IconButton></ThemeProvider>};
+createRoot(document.getElementById('root')!).render(<App/>);

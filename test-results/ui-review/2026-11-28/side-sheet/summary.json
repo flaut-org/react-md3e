@@ -1,0 +1,273 @@
+{
+  "component": "SideSheet",
+  "slug": "side-sheet",
+  "result": "FAIL",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "reviewer": "/root/qa_side_sheet",
+  "discoverySavedAt": "2026-11-29T19:07:23.314Z",
+  "firstUiCheckAt": "2026-11-29T19:09:46.728Z",
+  "completedAt": "2026-11-29T19:26:14.898Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "environment": {
+    "os": "macOS 27.2.1 (26B131), arm64",
+    "node": "26.13.1",
+    "playwright": "1.64.1",
+    "react": "19.3.1",
+    "baseUI": "1.9.0",
+    "browsers": [
+      {
+        "name": "chromium",
+        "version": "156.0.8078.4"
+      },
+      {
+        "name": "firefox",
+        "version": "157.0"
+      },
+      {
+        "name": "webkit",
+        "version": "27.2"
+      }
+    ],
+    "viewport": "1280×800 normal motion; representative 320×568 touch, 844×320 short landscape"
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/side-sheet/core-results.json",
+        "test-results/ui-review/2026-11-28/side-sheet/sibling-container.json"
+      ],
+      "limits": "SS-S1/S2 accepted open/close/veto/controlled/retention paths PASS; SS-N2 custom container contract FAIL."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/side-sheet/focus-motion-controls.json",
+        "test-results/ui-review/2026-11-28/side-sheet/motion-results.json"
+      ],
+      "limits": "SS-F1 default focus corrupts entry path; interruption settles and callback sequence stays coherent."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/side-sheet/native-motion-contact.png",
+        "test-results/ui-review/2026-11-28/side-sheet/native-webkit-focus-115.png"
+      ],
+      "limits": "Viewed native frames confirm edge gaps/detachment. Resting light/dark/forest and default geometry are readable. No baseline/Figma signoff."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/side-sheet/motion-results.json",
+        "test-results/ui-review/2026-11-28/side-sheet/focus-motion-controls.json",
+        "test-results/ui-review/2026-11-28/side-sheet/amendment-controls.json"
+      ],
+      "limits": "SS-M1/M2 FAIL with adequate paired sampling. Reduced representative entry/exit constraints PASS all three; extra wholly offscreen outward travel corrected byA3."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/side-sheet/environment-and-static.json",
+        "test-results/ui-review/2026-11-28/side-sheet/motion-results.json"
+      ],
+      "limits": "Resting dimensions and bounded standard scroll PASS; modal intermediate edge coverage FAIL."
+    },
+    {
+      "category": "Accessibility",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/side-sheet/boundary-results.json",
+        "test-results/ui-review/2026-11-28/side-sheet/final-controls.json"
+      ],
+      "limits": "Panel-scoped axe has0 violations/23 passes in all three; color-contrast incomplete. Names/roles/focus observed. Actual screen-reader interpretation of portal guards untested."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/side-sheet/core-results.json",
+        "test-results/ui-review/2026-11-28/side-sheet/final-controls.json"
+      ],
+      "limits": "Normal 80ms keyboard cycles, entry, Enter, Escape, veto, restoration, custom focus and standard-sheet exit passed. Zero-delay guard/outside focus transients return inside after 250ms, but their broader interaction and assistive-technology impact remains unverified."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/side-sheet/final-controls.json",
+        "test-results/ui-review/2026-11-28/side-sheet/touch-reverse-motion.json"
+      ],
+      "limits": "Chromium320×568 actual emulated touch: open/close, swipe dismiss(reason), ignore/disable, reversed gesture state PASS; reverse spring return violates edge coverage. Physical touch and other-engine gestures unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/side-sheet/boundary-results.json",
+        "test-results/ui-review/2026-11-28/side-sheet/environment-and-static.json"
+      ],
+      "limits": "Resting320×568/844×320,32px text, long content and open resize PASS; touch/intermediate coverage FAIL. Standard compact fixture with primary+fixedgap needs consumer layout adaptation, separately controlled."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/side-sheet/boundary-results.json",
+        "test-results/ui-review/2026-11-28/side-sheet/sibling-container.json"
+      ],
+      "limits": "Nested childEscape (Popover/Autocomplete/SideSheet), theme, overflowhidden/transformed ancestor, scroll lock/cleanup PASS; stable container callback FAIL."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/side-sheet/core-results.json",
+        "test-results/ui-review/2026-11-28/side-sheet/boundary-results.json"
+      ],
+      "limits": "Viewed material light and forest dark/RTL inheritance passed in all three engines. Actual forced-color substitution passed Chromium/Firefox; WebKit native substitution is unsupported on this host. Full contrast certification remains incomplete."
+    },
+    {
+      "category": "RTL",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/side-sheet/amendment-controls.json"
+      ],
+      "limits": "Static explicit and initial inherited RTL/start/end PASS; live inherited update FAIL."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/side-sheet/final-controls.json",
+        "test-results/ui-review/2026-11-28/side-sheet/environment-and-static.json"
+      ],
+      "limits": "ProductionNext streamed trigger in serverHTML, portal body absent there, hydrated streamed child visible, ref forwarding and no hydration/page errors; staticCSS0style tags before/after open."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/side-sheet/final-controls.json",
+        "test-results/ui-review/2026-11-28/side-sheet/environment-and-static.json"
+      ],
+      "limits": "Actual server-authored streaming route and text/x-component reference to SideSheet; emitted useclient preserved. Interactiveclient boundary is intended; no claim of a pure servercomponent."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/side-sheet/core-results.json",
+        "test-results/ui-review/2026-11-28/side-sheet/focus-motion-controls.json",
+        "test-results/ui-review/2026-11-28/side-sheet/amendment-controls.json"
+      ],
+      "limits": "Actual Chromium156.0.8078.4/Firefox157.0/WebKit27.2 executed. Common motion/container/RTL defects; ordinary behavior passes in stated scopes."
+    }
+  ],
+  "findingsCount": 4,
+  "findingsBySeverity": {
+    "medium": 3,
+    "low": 1
+  },
+  "methodologyGaps": [
+    "Existing SideSheet tests cover5Next scenarios (happy-path ref/AutocompleteEscape, staticRTL/theme, standardlayout/outside/keyboard and compactparent) but no actual intermediate motion, native pose/cadence, cancellation, stable late sibling callback, dynamicRTL, keepMounted or real touch return.",
+    "Core assertion failures short-circuit a case; later diagnostic controls explicitly retained raw focus/geometry, so failed case labels cannot substitute for full evidence. Observational PASS labels in boundary-results mean successful collection, not automatic invariant acceptance.",
+    "Zero-delay focus samples can expose documented redirect guards before settlement; retain them and use real-clock settled controls. AT treatment remains a separate unresolved question.",
+    "The v1 motion envelope overconstrained wholly offscreen outward travel; A3 preserves original failures and reruns a source/purpose-backed conditional contract rather than inventing a numerical allowance.",
+    "WebKit forced-colors media matching does not establish native system-color adjustment; nativeauto/none comparison prevented a falsePASS.",
+    "Vite test-results watcher cache control requires fresh module versions; this audit used uniquev1-v4 modules and asserted markers. Initial v1 edit occurred before its first request.",
+    "Official MD3 text-tool JS shell was resolved by exact-page real-browser consultation. Full external references stay source-local.",
+    "PIL contact composition unavailable; the failed attempt is retained, then native frames were composed through browsercanvas without changing component styling.",
+    "The initial RSC content probe searched the wrong fixture sentence; rsc-verification.json checks the actual server-authored text and client reference while preserving the false original field."
+  ],
+  "unverified": [
+    "Figma kit/parity and human baseline approval (none requested or performed).",
+    "Physical devices/software keyboards, VoiceOver/TalkBack and screen-reader interpretation of Base UI focus guards.",
+    "WebKit actual forced-colors UA substitution (CSS.supports false and nativeauto/none unchanged).",
+    "Non-Chromium touch gestures and native mobile platforms; Linux pixel baseline parity and every supported browser release.",
+    "Full automated contrast resolution: axe marks color-contrast incomplete for the scoped panel; viewed text is readable, not a full contrast certification.",
+    "No exhaustive prop/theme/cartesian coverage; programmatic/focusOut reason synthesis, every native div prop, showCloseButton=false consumer replacement, and arbitrary custom-container clipping remain beyond executed finite cases.",
+    "Touch-return gap has actual paired rectangle evidence; no dedicated native touch video was captured. Normal-motion native clips independently show the same edge-detachment mechanism."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/side-sheet/storybook-default.png",
+    "test-results/ui-review/2026-11-28/side-sheet/chromium-default-focus.png",
+    "test-results/ui-review/2026-11-28/side-sheet/chromium-standard.png",
+    "test-results/ui-review/2026-11-28/side-sheet/chromium-rtl-dark.png",
+    "test-results/ui-review/2026-11-28/side-sheet/native-webkit-entry-085.png",
+    "test-results/ui-review/2026-11-28/side-sheet/native-motion-contact.png",
+    "test-results/ui-review/2026-11-28/side-sheet/boundary-320x568-large-text.png",
+    "test-results/ui-review/2026-11-28/side-sheet/boundary-844x320-large-text.png",
+    "test-results/ui-review/2026-11-28/side-sheet/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/side-sheet/webkit-forced-colors.png",
+    "test-results/ui-review/2026-11-28/side-sheet/native-chromium-focus-075.png",
+    "test-results/ui-review/2026-11-28/side-sheet/native-webkit-focus-115.png",
+    "test-results/ui-review/2026-11-28/side-sheet/native-webkit-nofocus-075.png",
+    "test-results/ui-review/2026-11-28/side-sheet/firefox-rtl-dark.png",
+    "test-results/ui-review/2026-11-28/side-sheet/webkit-rtl-dark.png",
+    "test-results/ui-review/2026-11-28/side-sheet/next-streamed-sheet.png",
+    "test-results/ui-review/2026-11-28/side-sheet/chromium-dynamic-rtl-control.png",
+    "test-results/ui-review/2026-11-28/side-sheet/standard-bounded-height.png",
+    "test-results/ui-review/2026-11-28/side-sheet/touch-reverse.png"
+  ],
+  "actuallyViewedImages": [
+    "test-results/ui-review/2026-11-28/side-sheet/storybook-default.png",
+    "test-results/ui-review/2026-11-28/side-sheet/chromium-default-focus.png",
+    "test-results/ui-review/2026-11-28/side-sheet/chromium-standard.png",
+    "test-results/ui-review/2026-11-28/side-sheet/chromium-rtl-dark.png",
+    "test-results/ui-review/2026-11-28/side-sheet/native-webkit-entry-085.png",
+    "test-results/ui-review/2026-11-28/side-sheet/native-motion-contact.png",
+    "test-results/ui-review/2026-11-28/side-sheet/boundary-320x568-large-text.png",
+    "test-results/ui-review/2026-11-28/side-sheet/boundary-844x320-large-text.png",
+    "test-results/ui-review/2026-11-28/side-sheet/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/side-sheet/webkit-forced-colors.png",
+    "test-results/ui-review/2026-11-28/side-sheet/native-chromium-focus-075.png",
+    "test-results/ui-review/2026-11-28/side-sheet/native-webkit-focus-115.png",
+    "test-results/ui-review/2026-11-28/side-sheet/native-webkit-nofocus-075.png",
+    "test-results/ui-review/2026-11-28/side-sheet/firefox-rtl-dark.png",
+    "test-results/ui-review/2026-11-28/side-sheet/webkit-rtl-dark.png",
+    "test-results/ui-review/2026-11-28/side-sheet/next-streamed-sheet.png",
+    "test-results/ui-review/2026-11-28/side-sheet/chromium-dynamic-rtl-control.png",
+    "test-results/ui-review/2026-11-28/side-sheet/standard-bounded-height.png",
+    "test-results/ui-review/2026-11-28/side-sheet/touch-reverse.png"
+  ],
+  "nativeFramesViewedViaContact": "test-results/ui-review/2026-11-28/side-sheet/native-frame-manifest.json",
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/side-sheet/source-access-control.json"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/side-sheet/source-local",
+    "test-results/ui-review/2026-11-28/side-sheet/story-index-local.json",
+    "test-results/ui-review/2026-11-28/side-sheet/next-streaming.html",
+    "test-results/ui-review/2026-11-28/side-sheet/next-streaming.rsc.txt"
+  ],
+  "independence": "Initial contract saved before library UI/results; public docs treated as contract. Parent shared cross-owner leads only after initial inventory; own controls establish every reported SideSheet defect.",
+  "baselineApproval": "UNVERIFIED — no candidate generated, no approval submitted",
+  "fixes": "Audit only; no implementation changes; re-verification required after fixes",
+  "closedOwnedBrowsers": true,
+  "actualToolVersions": {
+    "node": "26.13.1",
+    "npm": "11.20.0",
+    "playwright": "1.64.1",
+    "react": "19.3.1",
+    "baseUI": "1.9.0",
+    "axe": "4.14.0"
+  }
+}

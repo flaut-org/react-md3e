@@ -1,0 +1,4 @@
+import sharp from 'sharp';
+const dir='test-results/ui-review/2026-11-28/autocomplete';const layers=[];
+for(const [r,scene] of ['native-reset','nested-dark-open','forced-colors'].entries()){for(const [c,engine] of ['chromium','firefox','webkit'].entries()){const path=scene==='forced-colors'?`${dir}/images/${engine}-${scene}.png`:`${dir}/images/v2-${engine}-${scene}.png`;layers.push({input:await sharp(path).resize({width:600,height:422,fit:'contain',background:'white'}).toBuffer(),left:c*600,top:r*452+30});layers.push({input:Buffer.from(`<svg width="600" height="30"><rect width="600" height="30" fill="white"/><text x="6" y="21" font-family="Arial" font-size="16">${engine}: ${scene}</text></svg>`),left:c*600,top:r*452});}}
+await sharp({create:{width:1800,height:1356,channels:3,background:'white'}}).composite(layers).png().toFile(`${dir}/images/compatibility-contact.png`);

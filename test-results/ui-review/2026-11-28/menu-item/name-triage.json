@@ -1,0 +1,251 @@
+{
+  "observedAt": "2026-11-29T19:40:51.605Z",
+  "violations": [
+    {
+      "id": "aria-hidden-focus",
+      "targets": [
+        [
+          "span[data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(2)"
+        ],
+        [
+          "span[data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(4)"
+        ],
+        [
+          "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(6)"
+        ],
+        [
+          "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(8)"
+        ],
+        [
+          "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(1)"
+        ],
+        [
+          "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(3)"
+        ]
+      ]
+    },
+    {
+      "id": "color-contrast",
+      "targets": [
+        [
+          "#forced-auto"
+        ],
+        [
+          "#forced-none"
+        ]
+      ]
+    },
+    {
+      "id": "label-content-name-mismatch",
+      "targets": [
+        [
+          "#base-ui-_r_c_"
+        ],
+        [
+          "#base-ui-_r_f_"
+        ],
+        [
+          "#base-ui-_r_i_"
+        ],
+        [
+          "#base-ui-_r_l_"
+        ]
+      ]
+    },
+    {
+      "id": "region",
+      "targets": [
+        [
+          "#base-ui-_r_2_"
+        ]
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "primary-only",
+      "ax": [
+        {
+          "name": "New document",
+          "role": "menuitem",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "labelledby",
+              "value": {
+                "type": "nodeList",
+                "relatedNodes": [
+                  {
+                    "backendDOMNodeId": 138,
+                    "idref": "_r_7_",
+                    "text": "New document"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "support-only",
+      "ax": [
+        {
+          "name": "New document",
+          "description": "Create a fresh document",
+          "role": "menuitem",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "describedby",
+              "value": {
+                "type": "idrefList",
+                "value": "_r_b_",
+                "relatedNodes": [
+                  {
+                    "backendDOMNodeId": 143,
+                    "idref": "_r_b_"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "labelledby",
+              "value": {
+                "type": "nodeList",
+                "relatedNodes": [
+                  {
+                    "backendDOMNodeId": 141,
+                    "idref": "_r_a_",
+                    "text": "New document"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shortcut-only",
+      "ax": [
+        {
+          "name": "New document",
+          "role": "menuitem",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "labelledby",
+              "value": {
+                "type": "nodeList",
+                "relatedNodes": [
+                  {
+                    "backendDOMNodeId": 146,
+                    "idref": "_r_d_",
+                    "text": "New document"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "action",
+      "ax": [
+        {
+          "name": "New document",
+          "description": "Create a fresh document",
+          "role": "menuitem",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "describedby",
+              "value": {
+                "type": "idrefList",
+                "value": "_r_h_",
+                "relatedNodes": [
+                  {
+                    "backendDOMNodeId": 155,
+                    "idref": "_r_h_"
+                  }
+                ]
+              }
+            },
+            {
+              "name": "labelledby",
+              "value": {
+                "type": "nodeList",
+                "relatedNodes": [
+                  {
+                    "backendDOMNodeId": 153,
+                    "idref": "_r_g_",
+                    "text": "New document"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "badge",
+      "ax": [
+        {
+          "name": "Document templates",
+          "role": "menuitem",
+          "properties": [
+            {
+              "name": "focusable",
+              "value": {
+                "type": "booleanOrUndefined",
+                "value": true
+              }
+            },
+            {
+              "name": "labelledby",
+              "value": {
+                "type": "nodeList",
+                "relatedNodes": [
+                  {
+                    "backendDOMNodeId": 161,
+                    "idref": "_r_j_",
+                    "text": "Document templates"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "aria": "- menu \"Open commands\":\n  - menuitem \"New document\"\n  - menuitem \"New document\": New document Create a fresh document\n  - menuitem \"New document\": New document Ctrl+N\n  - menuitem \"New document\": New document Create a fresh document Ctrl+N\n  - menuitem \"Document templates\": Document templates New",
+  "classification": "investigation; primary name and supporting description match declared/official anatomy; automated visible-descendant-text mismatch retained without blanket WCAG conclusion"
+}

@@ -1,0 +1,2057 @@
+[
+  {
+    "name": "chromium-plain-expressive-normal",
+    "engine": "chromium",
+    "version": "156.0.8078.4",
+    "reduced": false,
+    "scheme": "expressive",
+    "variant": "plain",
+    "exitStart": 1663.300000011921,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 87
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 87
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 87
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 87
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 87
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 152
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 152
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 87
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 47.30000001192093,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 9,
+    "exitIntermediate": 8,
+    "triggerMaxDelta": 0,
+    "frames": 152,
+    "visibleSamples": 87,
+    "intermediateOpacitySamples": 17,
+    "uniqueWidths": [
+      "124.18",
+      "130.32",
+      "137.31",
+      "143.73",
+      "148.69",
+      "151.99",
+      "153.85",
+      "154.51",
+      "154.43",
+      "153.90",
+      "153.27",
+      "152.63",
+      "152.14",
+      "151.78",
+      "151.53",
+      "151.46",
+      "151.43",
+      "151.48",
+      "151.58",
+      "151.69",
+      "148.87",
+      "142.73",
+      "135.74",
+      "129.29",
+      "124.35",
+      "121.05",
+      "119.19",
+      "118.53"
+    ],
+    "runningSamples": 43,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "chromium-rich-expressive-normal",
+    "engine": "chromium",
+    "version": "156.0.8078.4",
+    "reduced": false,
+    "scheme": "expressive",
+    "variant": "rich",
+    "exitStart": 1660.5999999642372,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 87
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 87
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 87
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 87
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 87
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 152
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 152
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 87
+        },
+        {
+          "rule": "TT-13-action-contained",
+          "samples": 87
+        },
+        {
+          "rule": "TT-13-headline-contained",
+          "samples": 87
+        },
+        {
+          "rule": "TT-13-body-contained",
+          "samples": 87
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 54.80000001192093,
+      "truncated": false,
+      "samplingAdequate": false
+    },
+    "spatialAssertion": "FAIL",
+    "spatialError": "Error: rAF gaps must fit the component sampling contract; inspect video if they do not\n\nexpect(received).toBeLessThanOrEqual(expected)\n\nExpected: <= 50\nReceived:    54.80000001192093\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBeLessThanOrEqual (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at expectSpatialConstraints (/Users/abriginets/react-md3e/packages/react-md3e/tests/browser/ui-quality/spatial.ts:205:5)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tooltip/motion.mts:24:8",
+    "entryIntermediate": 8,
+    "exitIntermediate": 8,
+    "triggerMaxDelta": 0,
+    "frames": 152,
+    "visibleSamples": 87,
+    "intermediateOpacitySamples": 16,
+    "uniqueWidths": [
+      "152.63",
+      "160.18",
+      "168.77",
+      "176.65",
+      "182.73",
+      "186.83",
+      "189.09",
+      "189.90",
+      "189.80",
+      "189.15",
+      "188.37",
+      "187.59",
+      "186.99",
+      "186.55",
+      "186.25",
+      "186.16",
+      "186.12",
+      "186.19",
+      "186.31",
+      "186.43",
+      "186.44",
+      "183.00",
+      "175.42",
+      "166.83",
+      "158.94",
+      "152.80",
+      "148.77",
+      "146.49",
+      "145.68"
+    ],
+    "runningSamples": 44,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "chromium-plain-standard-normal",
+    "engine": "chromium",
+    "version": "156.0.8078.4",
+    "reduced": false,
+    "scheme": "standard",
+    "variant": "plain",
+    "exitStart": 1661,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 153
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 153
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 89
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 50.09999996423721,
+      "truncated": false,
+      "samplingAdequate": false
+    },
+    "spatialAssertion": "FAIL",
+    "spatialError": "Error: rAF gaps must fit the component sampling contract; inspect video if they do not\n\nexpect(received).toBeLessThanOrEqual(expected)\n\nExpected: <= 50\nReceived:    50.09999996423721\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBeLessThanOrEqual (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at expectSpatialConstraints (/Users/abriginets/react-md3e/packages/react-md3e/tests/browser/ui-quality/spatial.ts:205:5)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tooltip/motion.mts:24:8",
+    "entryIntermediate": 9,
+    "exitIntermediate": 9,
+    "triggerMaxDelta": 0,
+    "frames": 153,
+    "visibleSamples": 89,
+    "intermediateOpacitySamples": 18,
+    "uniqueWidths": [
+      "125.43",
+      "132.66",
+      "139.34",
+      "144.29",
+      "147.60",
+      "149.59",
+      "150.68",
+      "151.29",
+      "151.58",
+      "151.69",
+      "151.72",
+      "151.73",
+      "151.71",
+      "151.70",
+      "147.61",
+      "140.37",
+      "133.69",
+      "128.74",
+      "123.44",
+      "122.35",
+      "121.75",
+      "121.46"
+    ],
+    "runningSamples": 45,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "chromium-rich-standard-normal",
+    "engine": "chromium",
+    "version": "156.0.8078.4",
+    "reduced": false,
+    "scheme": "standard",
+    "variant": "rich",
+    "exitStart": 1663.800000011921,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 86
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 86
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 86
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 86
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 86
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 151
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 151
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 86
+        },
+        {
+          "rule": "TT-13-action-contained",
+          "samples": 86
+        },
+        {
+          "rule": "TT-13-headline-contained",
+          "samples": 86
+        },
+        {
+          "rule": "TT-13-body-contained",
+          "samples": 86
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 71.80000001192093,
+      "truncated": false,
+      "samplingAdequate": false
+    },
+    "spatialAssertion": "FAIL",
+    "spatialError": "Error: rAF gaps must fit the component sampling contract; inspect video if they do not\n\nexpect(received).toBeLessThanOrEqual(expected)\n\nExpected: <= 50\nReceived:    71.80000001192093\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBeLessThanOrEqual (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at expectSpatialConstraints (/Users/abriginets/react-md3e/packages/react-md3e/tests/browser/ui-quality/spatial.ts:205:5)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tooltip/motion.mts:24:8",
+    "entryIntermediate": 9,
+    "exitIntermediate": 8,
+    "triggerMaxDelta": 0,
+    "frames": 151,
+    "visibleSamples": 86,
+    "intermediateOpacitySamples": 17,
+    "uniqueWidths": [
+      "154.11",
+      "163.11",
+      "171.26",
+      "177.32",
+      "181.42",
+      "183.86",
+      "185.21",
+      "185.95",
+      "186.30",
+      "186.44",
+      "186.48",
+      "186.49",
+      "186.47",
+      "186.46",
+      "186.45",
+      "181.45",
+      "172.51",
+      "164.35",
+      "158.22",
+      "154.18",
+      "151.72",
+      "150.38",
+      "149.64"
+    ],
+    "runningSamples": 44,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "chromium-plain-expressive-reduced",
+    "engine": "chromium",
+    "version": "156.0.8078.4",
+    "reduced": true,
+    "scheme": "expressive",
+    "variant": "plain",
+    "exitStart": 1660,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 152
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 152
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 67
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 48.19999998807907,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 0,
+    "exitIntermediate": 0,
+    "triggerMaxDelta": 0,
+    "frames": 152,
+    "visibleSamples": 67,
+    "intermediateOpacitySamples": 0,
+    "uniqueWidths": [
+      "151.69"
+    ],
+    "runningSamples": 0,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "chromium-rich-expressive-reduced",
+    "engine": "chromium",
+    "version": "156.0.8078.4",
+    "reduced": true,
+    "scheme": "expressive",
+    "variant": "rich",
+    "exitStart": 1660.699999988079,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 152
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 152
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-action-contained",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-headline-contained",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-body-contained",
+          "samples": 67
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 56.80000001192093,
+      "truncated": false,
+      "samplingAdequate": false
+    },
+    "spatialAssertion": "FAIL",
+    "spatialError": "Error: rAF gaps must fit the component sampling contract; inspect video if they do not\n\nexpect(received).toBeLessThanOrEqual(expected)\n\nExpected: <= 50\nReceived:    56.80000001192093\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBeLessThanOrEqual (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at expectSpatialConstraints (/Users/abriginets/react-md3e/packages/react-md3e/tests/browser/ui-quality/spatial.ts:205:5)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tooltip/motion.mts:24:8",
+    "entryIntermediate": 0,
+    "exitIntermediate": 0,
+    "triggerMaxDelta": 0,
+    "frames": 152,
+    "visibleSamples": 67,
+    "intermediateOpacitySamples": 0,
+    "uniqueWidths": [
+      "186.44"
+    ],
+    "runningSamples": 0,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "chromium-plain-standard-reduced",
+    "engine": "chromium",
+    "version": "156.0.8078.4",
+    "reduced": true,
+    "scheme": "standard",
+    "variant": "plain",
+    "exitStart": 1660,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 68
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 68
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 68
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 68
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 68
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 153
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 153
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 68
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 43.90000003576279,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 0,
+    "exitIntermediate": 0,
+    "triggerMaxDelta": 0,
+    "frames": 153,
+    "visibleSamples": 68,
+    "intermediateOpacitySamples": 0,
+    "uniqueWidths": [
+      "151.69"
+    ],
+    "runningSamples": 0,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "chromium-rich-standard-reduced",
+    "engine": "chromium",
+    "version": "156.0.8078.4",
+    "reduced": true,
+    "scheme": "standard",
+    "variant": "rich",
+    "exitStart": 1661.699999988079,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 152
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 152
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-action-contained",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-headline-contained",
+          "samples": 67
+        },
+        {
+          "rule": "TT-13-body-contained",
+          "samples": 67
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 57,
+      "truncated": false,
+      "samplingAdequate": false
+    },
+    "spatialAssertion": "FAIL",
+    "spatialError": "Error: rAF gaps must fit the component sampling contract; inspect video if they do not\n\nexpect(received).toBeLessThanOrEqual(expected)\n\nExpected: <= 50\nReceived:    57\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBeLessThanOrEqual (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at expectSpatialConstraints (/Users/abriginets/react-md3e/packages/react-md3e/tests/browser/ui-quality/spatial.ts:205:5)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tooltip/motion.mts:24:8",
+    "entryIntermediate": 0,
+    "exitIntermediate": 0,
+    "triggerMaxDelta": 0,
+    "frames": 152,
+    "visibleSamples": 67,
+    "intermediateOpacitySamples": 0,
+    "uniqueWidths": [
+      "186.44"
+    ],
+    "runningSamples": 0,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "firefox-plain-expressive-normal",
+    "engine": "firefox",
+    "version": "157.0",
+    "reduced": false,
+    "scheme": "expressive",
+    "variant": "plain",
+    "exitStart": 1868,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 171
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 171
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 171
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 171
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 171
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 297
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 297
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 171
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 26,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 17,
+    "exitIntermediate": 17,
+    "triggerMaxDelta": 0,
+    "frames": 297,
+    "visibleSamples": 171,
+    "intermediateOpacitySamples": 34,
+    "uniqueWidths": [
+      "122.13",
+      "124.17",
+      "126.97",
+      "130.32",
+      "133.77",
+      "137.35",
+      "140.68",
+      "143.73",
+      "146.42",
+      "148.70",
+      "150.55",
+      "152.00",
+      "153.08",
+      "153.85",
+      "154.28",
+      "154.50",
+      "154.53",
+      "154.42",
+      "154.22",
+      "153.90",
+      "153.58",
+      "153.27",
+      "152.93",
+      "152.62",
+      "152.37",
+      "152.13",
+      "151.92",
+      "151.78",
+      "151.65",
+      "151.53",
+      "151.50",
+      "151.45",
+      "151.42",
+      "151.43",
+      "151.48",
+      "151.55",
+      "151.58",
+      "151.60",
+      "151.68",
+      "150.90",
+      "148.87",
+      "146.05",
+      "142.83",
+      "139.88",
+      "135.55",
+      "132.37",
+      "129.88",
+      "127.07",
+      "124.68",
+      "122.48",
+      "121.08",
+      "119.93",
+      "119.23",
+      "118.80",
+      "118.55",
+      "118.48"
+    ],
+    "runningSamples": 84,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "firefox-rich-expressive-normal",
+    "engine": "firefox",
+    "version": "157.0",
+    "reduced": false,
+    "scheme": "expressive",
+    "variant": "rich",
+    "exitStart": 1740,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 168
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 168
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 168
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 168
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 168
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 295
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 295
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 168
+        },
+        {
+          "rule": "TT-13-action-contained",
+          "samples": 168
+        },
+        {
+          "rule": "TT-13-headline-contained",
+          "samples": 168
+        },
+        {
+          "rule": "TT-13-body-contained",
+          "samples": 168
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 29,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 17,
+    "exitIntermediate": 18,
+    "triggerMaxDelta": 0,
+    "frames": 295,
+    "visibleSamples": 168,
+    "intermediateOpacitySamples": 35,
+    "uniqueWidths": [
+      "150.30",
+      "152.85",
+      "156.40",
+      "160.55",
+      "164.87",
+      "169.18",
+      "173.25",
+      "176.98",
+      "180.22",
+      "182.70",
+      "185.03",
+      "186.98",
+      "188.03",
+      "189.17",
+      "189.67",
+      "189.92",
+      "189.93",
+      "189.78",
+      "189.50",
+      "189.12",
+      "188.73",
+      "188.33",
+      "187.95",
+      "187.57",
+      "187.25",
+      "186.97",
+      "186.70",
+      "186.57",
+      "186.37",
+      "186.23",
+      "186.20",
+      "186.15",
+      "186.12",
+      "186.18",
+      "186.22",
+      "186.25",
+      "186.28",
+      "186.30",
+      "186.33",
+      "186.43",
+      "185.48",
+      "182.98",
+      "179.53",
+      "175.40",
+      "171.32",
+      "166.73",
+      "162.68",
+      "158.92",
+      "156.20",
+      "152.82",
+      "150.55",
+      "148.92",
+      "147.67",
+      "146.48",
+      "145.95",
+      "145.68",
+      "145.63",
+      "145.78"
+    ],
+    "runningSamples": 84,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "firefox-plain-standard-normal",
+    "engine": "firefox",
+    "version": "157.0",
+    "reduced": false,
+    "scheme": "standard",
+    "variant": "plain",
+    "exitStart": 1737,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 172
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 172
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 172
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 172
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 172
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 298
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 298
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 172
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 14,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 17,
+    "exitIntermediate": 17,
+    "triggerMaxDelta": 0,
+    "frames": 298,
+    "visibleSamples": 172,
+    "intermediateOpacitySamples": 34,
+    "uniqueWidths": [
+      "122.58",
+      "125.43",
+      "129.00",
+      "132.68",
+      "136.22",
+      "139.35",
+      "142.07",
+      "144.28",
+      "146.13",
+      "147.60",
+      "148.70",
+      "149.55",
+      "150.22",
+      "150.68",
+      "151.03",
+      "151.28",
+      "151.42",
+      "151.58",
+      "151.63",
+      "151.68",
+      "151.70",
+      "151.72",
+      "151.73",
+      "150.45",
+      "147.62",
+      "144.75",
+      "140.20",
+      "136.87",
+      "133.68",
+      "130.97",
+      "128.73",
+      "126.90",
+      "125.70",
+      "124.27",
+      "123.48",
+      "122.82",
+      "122.42",
+      "121.98",
+      "121.75",
+      "121.58"
+    ],
+    "runningSamples": 85,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "firefox-rich-standard-normal",
+    "engine": "firefox",
+    "version": "157.0",
+    "reduced": false,
+    "scheme": "standard",
+    "variant": "rich",
+    "exitStart": 1745,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 172
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 172
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 172
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 172
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 172
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 297
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 297
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 172
+        },
+        {
+          "rule": "TT-13-action-contained",
+          "samples": 172
+        },
+        {
+          "rule": "TT-13-headline-contained",
+          "samples": 172
+        },
+        {
+          "rule": "TT-13-body-contained",
+          "samples": 172
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 31,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 18,
+    "exitIntermediate": 18,
+    "triggerMaxDelta": 0,
+    "frames": 297,
+    "visibleSamples": 172,
+    "intermediateOpacitySamples": 36,
+    "uniqueWidths": [
+      "150.67",
+      "154.15",
+      "158.57",
+      "163.08",
+      "167.40",
+      "171.27",
+      "174.60",
+      "177.35",
+      "179.40",
+      "181.35",
+      "182.80",
+      "183.85",
+      "184.63",
+      "185.20",
+      "185.63",
+      "185.95",
+      "186.13",
+      "186.30",
+      "186.37",
+      "186.43",
+      "186.47",
+      "186.48",
+      "186.45",
+      "184.95",
+      "181.50",
+      "177.80",
+      "172.35",
+      "168.48",
+      "164.37",
+      "160.98",
+      "158.58",
+      "155.92",
+      "154.25",
+      "152.78",
+      "151.73",
+      "150.95",
+      "150.40",
+      "149.93",
+      "149.63",
+      "149.45",
+      "149.28"
+    ],
+    "runningSamples": 86,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "firefox-plain-expressive-reduced",
+    "engine": "firefox",
+    "version": "157.0",
+    "reduced": true,
+    "scheme": "expressive",
+    "variant": "plain",
+    "exitStart": 1748,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 133
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 133
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 133
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 133
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 133
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 300
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 300
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 133
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 15,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 0,
+    "exitIntermediate": 0,
+    "triggerMaxDelta": 0,
+    "frames": 300,
+    "visibleSamples": 133,
+    "intermediateOpacitySamples": 0,
+    "uniqueWidths": [
+      "151.68"
+    ],
+    "runningSamples": 0,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "firefox-rich-expressive-reduced",
+    "engine": "firefox",
+    "version": "157.0",
+    "reduced": true,
+    "scheme": "expressive",
+    "variant": "rich",
+    "exitStart": 1742,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 130
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 130
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 130
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 130
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 130
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 297
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 297
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 130
+        },
+        {
+          "rule": "TT-13-action-contained",
+          "samples": 130
+        },
+        {
+          "rule": "TT-13-headline-contained",
+          "samples": 130
+        },
+        {
+          "rule": "TT-13-body-contained",
+          "samples": 130
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 23,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 0,
+    "exitIntermediate": 0,
+    "triggerMaxDelta": 0,
+    "frames": 297,
+    "visibleSamples": 130,
+    "intermediateOpacitySamples": 0,
+    "uniqueWidths": [
+      "186.43"
+    ],
+    "runningSamples": 0,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "firefox-plain-standard-reduced",
+    "engine": "firefox",
+    "version": "157.0",
+    "reduced": true,
+    "scheme": "standard",
+    "variant": "plain",
+    "exitStart": 1732,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 129
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 129
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 129
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 129
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 129
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 296
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 296
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 129
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 26,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 0,
+    "exitIntermediate": 0,
+    "triggerMaxDelta": 0,
+    "frames": 296,
+    "visibleSamples": 129,
+    "intermediateOpacitySamples": 0,
+    "uniqueWidths": [
+      "151.68"
+    ],
+    "runningSamples": 0,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "firefox-rich-standard-reduced",
+    "engine": "firefox",
+    "version": "157.0",
+    "reduced": true,
+    "scheme": "standard",
+    "variant": "rich",
+    "exitStart": 1736,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 131
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 131
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 131
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 131
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 131
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 298
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 298
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 131
+        },
+        {
+          "rule": "TT-13-action-contained",
+          "samples": 131
+        },
+        {
+          "rule": "TT-13-headline-contained",
+          "samples": 131
+        },
+        {
+          "rule": "TT-13-body-contained",
+          "samples": 131
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 23,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 0,
+    "exitIntermediate": 0,
+    "triggerMaxDelta": 0,
+    "frames": 298,
+    "visibleSamples": 131,
+    "intermediateOpacitySamples": 0,
+    "uniqueWidths": [
+      "186.43"
+    ],
+    "runningSamples": 0,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "webkit-plain-expressive-normal",
+    "engine": "webkit",
+    "version": "27.2",
+    "reduced": false,
+    "scheme": "expressive",
+    "variant": "plain",
+    "exitStart": 1840,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 155
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 155
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 89
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 28,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 9,
+    "exitIntermediate": 9,
+    "triggerMaxDelta": 0,
+    "frames": 155,
+    "visibleSamples": 89,
+    "intermediateOpacitySamples": 18,
+    "uniqueWidths": [
+      "122.21",
+      "128.10",
+      "134.36",
+      "140.53",
+      "146.39",
+      "150.77",
+      "153.01",
+      "154.23",
+      "154.49",
+      "153.97",
+      "153.51",
+      "152.86",
+      "152.24",
+      "151.87",
+      "151.63",
+      "151.44",
+      "151.39",
+      "151.43",
+      "151.49",
+      "151.53",
+      "151.58",
+      "151.66",
+      "148.16",
+      "142.40",
+      "135.25",
+      "128.81",
+      "124.15",
+      "120.86",
+      "119.22",
+      "118.50",
+      "118.56"
+    ],
+    "runningSamples": 42,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "webkit-rich-expressive-normal",
+    "engine": "webkit",
+    "version": "27.2",
+    "reduced": false,
+    "scheme": "expressive",
+    "variant": "rich",
+    "exitStart": 1802,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 154
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 154
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-action-contained",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-headline-contained",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-body-contained",
+          "samples": 89
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 30,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 9,
+    "exitIntermediate": 9,
+    "triggerMaxDelta": 0,
+    "frames": 154,
+    "visibleSamples": 89,
+    "intermediateOpacitySamples": 18,
+    "uniqueWidths": [
+      "149.66",
+      "154.29",
+      "163.63",
+      "170.81",
+      "178.43",
+      "184.36",
+      "187.82",
+      "189.40",
+      "189.96",
+      "189.62",
+      "188.91",
+      "188.11",
+      "187.37",
+      "186.84",
+      "186.48",
+      "186.22",
+      "186.10",
+      "186.14",
+      "186.21",
+      "186.28",
+      "186.33",
+      "186.44",
+      "184.52",
+      "177.63",
+      "166.27",
+      "160.96",
+      "154.56",
+      "149.33",
+      "146.88",
+      "145.79",
+      "145.70"
+    ],
+    "runningSamples": 43,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "webkit-plain-standard-normal",
+    "engine": "webkit",
+    "version": "27.2",
+    "reduced": false,
+    "scheme": "standard",
+    "variant": "plain",
+    "exitStart": 1818,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 155
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 155
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 89
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 28,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 9,
+    "exitIntermediate": 8,
+    "triggerMaxDelta": 0,
+    "frames": 155,
+    "visibleSamples": 89,
+    "intermediateOpacitySamples": 17,
+    "uniqueWidths": [
+      "121.99",
+      "127.66",
+      "135.91",
+      "140.68",
+      "145.26",
+      "148.36",
+      "149.87",
+      "150.92",
+      "151.34",
+      "151.57",
+      "151.67",
+      "151.70",
+      "151.69",
+      "151.68",
+      "151.66",
+      "147.03",
+      "140.47",
+      "134.37",
+      "129.14",
+      "125.63",
+      "123.52",
+      "122.16",
+      "121.79"
+    ],
+    "runningSamples": 43,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "webkit-rich-standard-normal",
+    "engine": "webkit",
+    "version": "27.2",
+    "reduced": false,
+    "scheme": "standard",
+    "variant": "rich",
+    "exitStart": 1817,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 156
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 156
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-action-contained",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-headline-contained",
+          "samples": 89
+        },
+        {
+          "rule": "TT-13-body-contained",
+          "samples": 89
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 27,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 9,
+    "exitIntermediate": 8,
+    "triggerMaxDelta": 0,
+    "frames": 156,
+    "visibleSamples": 89,
+    "intermediateOpacitySamples": 17,
+    "uniqueWidths": [
+      "150.89",
+      "159.65",
+      "168.05",
+      "174.48",
+      "180.07",
+      "182.70",
+      "184.69",
+      "185.68",
+      "186.13",
+      "186.37",
+      "186.46",
+      "186.49",
+      "186.48",
+      "186.47",
+      "186.45",
+      "186.44",
+      "181.75",
+      "171.62",
+      "164.32",
+      "158.14",
+      "153.52",
+      "151.62",
+      "150.42",
+      "149.52"
+    ],
+    "runningSamples": 42,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "webkit-plain-expressive-reduced",
+    "engine": "webkit",
+    "version": "27.2",
+    "reduced": true,
+    "scheme": "expressive",
+    "variant": "plain",
+    "exitStart": 1815,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 68
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 68
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 68
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 68
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 68
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 155
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 155
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 68
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 25,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 0,
+    "exitIntermediate": 0,
+    "triggerMaxDelta": 0,
+    "frames": 155,
+    "visibleSamples": 68,
+    "intermediateOpacitySamples": 0,
+    "uniqueWidths": [
+      "151.66"
+    ],
+    "runningSamples": 0,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "webkit-rich-expressive-reduced",
+    "engine": "webkit",
+    "version": "27.2",
+    "reduced": true,
+    "scheme": "expressive",
+    "variant": "rich",
+    "exitStart": 1816,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 69
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 69
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 69
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 69
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 69
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 154
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 154
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 69
+        },
+        {
+          "rule": "TT-13-action-contained",
+          "samples": 69
+        },
+        {
+          "rule": "TT-13-headline-contained",
+          "samples": 69
+        },
+        {
+          "rule": "TT-13-body-contained",
+          "samples": 69
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 45,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 0,
+    "exitIntermediate": 0,
+    "triggerMaxDelta": 0,
+    "frames": 154,
+    "visibleSamples": 69,
+    "intermediateOpacitySamples": 0,
+    "uniqueWidths": [
+      "186.44"
+    ],
+    "runningSamples": 0,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "webkit-plain-standard-reduced",
+    "engine": "webkit",
+    "version": "27.2",
+    "reduced": true,
+    "scheme": "standard",
+    "variant": "plain",
+    "exitStart": 1831,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 70
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 70
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 70
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 70
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 70
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 155
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 155
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 70
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 40,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 0,
+    "exitIntermediate": 0,
+    "triggerMaxDelta": 0,
+    "frames": 155,
+    "visibleSamples": 70,
+    "intermediateOpacitySamples": 0,
+    "uniqueWidths": [
+      "151.66"
+    ],
+    "runningSamples": 0,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  },
+  {
+    "name": "webkit-rich-standard-reduced",
+    "engine": "webkit",
+    "version": "27.2",
+    "reduced": true,
+    "scheme": "standard",
+    "variant": "rich",
+    "exitStart": 1846,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "TT-13-viewport",
+          "samples": 70
+        },
+        {
+          "rule": "TT-13-left-gutter",
+          "samples": 70
+        },
+        {
+          "rule": "TT-13-right-gutter",
+          "samples": 70
+        },
+        {
+          "rule": "TT-13-top-gutter",
+          "samples": 70
+        },
+        {
+          "rule": "TT-13-bottom-gutter",
+          "samples": 70
+        },
+        {
+          "rule": "TT-13-anchor-x",
+          "samples": 157
+        },
+        {
+          "rule": "TT-13-anchor-y",
+          "samples": 157
+        },
+        {
+          "rule": "TT-13-gap",
+          "samples": 70
+        },
+        {
+          "rule": "TT-13-action-contained",
+          "samples": 70
+        },
+        {
+          "rule": "TT-13-headline-contained",
+          "samples": 70
+        },
+        {
+          "rule": "TT-13-body-contained",
+          "samples": 70
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 30,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "spatialAssertion": "PASS",
+    "entryIntermediate": 0,
+    "exitIntermediate": 0,
+    "triggerMaxDelta": 0,
+    "frames": 157,
+    "visibleSamples": 70,
+    "intermediateOpacitySamples": 0,
+    "uniqueWidths": [
+      "186.44"
+    ],
+    "runningSamples": 0,
+    "finalPopupCount": 0,
+    "interpolation": "PASS"
+  }
+]

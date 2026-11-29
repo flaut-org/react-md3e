@@ -1,0 +1,6752 @@
+{
+  "startedAt": "2026-11-29T20:09:22.226Z",
+  "runs": [
+    {
+      "browser": "chromium",
+      "checks": [
+        {
+          "id": "MRI-01-initial",
+          "status": "PASS",
+          "actual": [
+            {
+              "testid": "a",
+              "text": "AlphaRecommended order⌘1",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 173,
+                "width": 252,
+                "height": 52,
+                "top": 173,
+                "right": 276,
+                "bottom": 225,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "b",
+              "text": "☆Beta⌘2",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 227,
+                "width": 252,
+                "height": 48,
+                "top": 227,
+                "right": 276,
+                "bottom": 275,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "disabled",
+              "text": "Unavailable",
+              "checked": "false",
+              "disabled": "true",
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 277,
+                "width": 252,
+                "height": 48,
+                "top": 277,
+                "right": 276,
+                "bottom": 325,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "hidden",
+              "text": "Hidden candidate",
+              "checked": "false",
+              "disabled": null,
+              "hidden": true,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "x",
+              "text": "Euro",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 361,
+                "width": 252,
+                "height": 48,
+                "top": 361,
+                "right": 276,
+                "bottom": 409,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "y",
+              "text": "Yen",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 411,
+                "width": 252,
+                "height": 48,
+                "top": 411,
+                "right": 276,
+                "bottom": 459,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "Sort submenu",
+              "checked": null,
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "One",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "nested-two",
+              "text": "Two",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            }
+          ]
+        },
+        {
+          "id": "MRI-04-hidden",
+          "status": "PASS",
+          "actual": {
+            "hiddenAX": false
+          }
+        },
+        {
+          "id": "MRI-07-default-height",
+          "status": "PASS",
+          "actual": {
+            "x": 24,
+            "y": 227,
+            "width": 252,
+            "height": 48
+          }
+        },
+        {
+          "id": "MRI-01-independent",
+          "status": "PASS",
+          "actual": [
+            {
+              "testid": "a",
+              "text": "AlphaRecommended order⌘1",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 173,
+                "width": 252,
+                "height": 52,
+                "top": 173,
+                "right": 276,
+                "bottom": 225,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "b",
+              "text": "☆Beta⌘2",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 227,
+                "width": 252,
+                "height": 48,
+                "top": 227,
+                "right": 276,
+                "bottom": 275,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "disabled",
+              "text": "Unavailable",
+              "checked": "false",
+              "disabled": "true",
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 277,
+                "width": 252,
+                "height": 48,
+                "top": 277,
+                "right": 276,
+                "bottom": 325,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "hidden",
+              "text": "Hidden candidate",
+              "checked": "false",
+              "disabled": null,
+              "hidden": true,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "x",
+              "text": "Euro",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 361,
+                "width": 252,
+                "height": 48,
+                "top": 361,
+                "right": 276,
+                "bottom": 409,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "y",
+              "text": "Yen",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 411,
+                "width": 252,
+                "height": 48,
+                "top": 411,
+                "right": 276,
+                "bottom": 459,
+                "left": 24
+              },
+              "tabIndex": 0
+            },
+            {
+              "text": "Sort submenu",
+              "checked": null,
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "One",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "nested-two",
+              "text": "Two",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            }
+          ]
+        },
+        {
+          "id": "MRI-02-pointer-once-close",
+          "status": "PASS",
+          "actual": [
+            {
+              "time": 216.80000001192093,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            },
+            {
+              "time": 855.8999999761581,
+              "type": "otherChange",
+              "value": "y",
+              "eventType": "click"
+            },
+            {
+              "time": 907.1999999880791,
+              "type": "click",
+              "item": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 907.3000000119209,
+              "type": "change",
+              "value": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 907.3000000119209,
+              "type": "close",
+              "reason": "itemClick",
+              "eventType": "click"
+            },
+            {
+              "time": 907.3000000119209,
+              "type": "open",
+              "open": false,
+              "eventType": "click"
+            }
+          ]
+        },
+        {
+          "id": "MRI-01-persistence",
+          "status": "PASS",
+          "actual": [
+            {
+              "testid": "a",
+              "text": "★AlphaRecommended order⌘1",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 173,
+                "width": 252,
+                "height": 52,
+                "top": 173,
+                "right": 276,
+                "bottom": 225,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "b",
+              "text": "Beta⌘2",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 227,
+                "width": 252,
+                "height": 48,
+                "top": 227,
+                "right": 276,
+                "bottom": 275,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "disabled",
+              "text": "Unavailable",
+              "checked": "false",
+              "disabled": "true",
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 277,
+                "width": 252,
+                "height": 48,
+                "top": 277,
+                "right": 276,
+                "bottom": 325,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "hidden",
+              "text": "Hidden candidate",
+              "checked": "false",
+              "disabled": null,
+              "hidden": true,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "x",
+              "text": "Euro",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 361,
+                "width": 252,
+                "height": 48,
+                "top": 361,
+                "right": 276,
+                "bottom": 409,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "y",
+              "text": "Yen",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 411,
+                "width": 252,
+                "height": 48,
+                "top": 411,
+                "right": 276,
+                "bottom": 459,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "Sort submenu",
+              "checked": null,
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "One",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "nested-two",
+              "text": "Two",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            }
+          ]
+        },
+        {
+          "id": "MRI-05-first-focus",
+          "status": "PASS",
+          "actual": {
+            "id": "a",
+            "text": "AlphaRecommended order⌘1",
+            "role": "menuitemradio"
+          }
+        },
+        {
+          "id": "MRI-04-disabled-key",
+          "status": "PASS",
+          "actual": {
+            "active": {
+              "id": "disabled",
+              "text": "Unavailable",
+              "role": "menuitemradio"
+            },
+            "log": [
+              {
+                "time": 150.69999998807907,
+                "type": "open",
+                "open": true,
+                "eventType": "click"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-05-typeahead",
+          "status": "FAIL",
+          "actual": [
+            {
+              "id": "a",
+              "text": "AlphaRecommended order⌘1",
+              "role": "menuitemradio"
+            },
+            {
+              "id": "b",
+              "text": "☆Beta⌘2",
+              "role": "menuitemradio"
+            },
+            {
+              "id": "disabled",
+              "text": "Unavailable",
+              "role": "menuitemradio"
+            },
+            {
+              "id": "a",
+              "text": "AlphaRecommended order⌘1",
+              "role": "menuitemradio"
+            },
+            {
+              "id": "y",
+              "text": "Yen",
+              "role": "menuitemradio"
+            },
+            {
+              "id": "y",
+              "text": "Yen",
+              "role": "menuitemradio"
+            }
+          ]
+        },
+        {
+          "id": "MRI-02-space",
+          "status": "FAIL",
+          "actual": [
+            {
+              "time": 150.69999998807907,
+              "type": "open",
+              "open": true,
+              "eventType": "click"
+            },
+            {
+              "time": 715.0999999642372,
+              "type": "otherChange",
+              "value": "y",
+              "eventType": "click"
+            }
+          ]
+        },
+        {
+          "id": "MRI-05-restore",
+          "status": "FAIL",
+          "actual": {
+            "id": "a",
+            "text": "AlphaRecommended order⌘1",
+            "role": "menuitemradio"
+          }
+        },
+        {
+          "id": "MRI-05-tab-exit",
+          "status": "PASS",
+          "actual": {
+            "active": {
+              "id": "after",
+              "text": "",
+              "role": null
+            },
+            "visible": false
+          }
+        },
+        {
+          "id": "MRI-05-shift-tab-exit",
+          "status": "PASS",
+          "actual": {
+            "active": {
+              "id": "trigger",
+              "text": "Choose sorting",
+              "role": null
+            },
+            "visible": false
+          }
+        },
+        {
+          "id": "MRI-03-itemFalse",
+          "status": "PASS",
+          "actual": {
+            "visible": true,
+            "checkedA": "true",
+            "checkedB": "false",
+            "log": [
+              {
+                "time": 145.5,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 685.2999999523163,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-03-itemPrevent",
+          "status": "PASS",
+          "actual": {
+            "visible": true,
+            "checkedA": "true",
+            "checkedB": "false",
+            "log": [
+              {
+                "time": 141.60000002384186,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 677.9000000357628,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-03-groupFalse",
+          "status": "FAIL",
+          "actual": {
+            "visible": false,
+            "checkedA": "true",
+            "checkedB": "false",
+            "log": [
+              {
+                "time": 142.5,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 683.1999999880791,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 683.3000000119209,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 683.3999999761581,
+                "type": "close",
+                "reason": "itemClick",
+                "eventType": "click"
+              },
+              {
+                "time": 683.3999999761581,
+                "type": "open",
+                "open": false,
+                "eventType": "click"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-03-groupPrevent",
+          "status": "FAIL",
+          "actual": {
+            "visible": false,
+            "checkedA": "true",
+            "checkedB": "false",
+            "log": [
+              {
+                "time": 146.60000002384186,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 688.9000000357628,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 689,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 689,
+                "type": "close",
+                "reason": "itemClick",
+                "eventType": "click"
+              },
+              {
+                "time": 689,
+                "type": "open",
+                "open": false,
+                "eventType": "click"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-03-fixed",
+          "status": "PASS",
+          "actual": {
+            "state": [
+              {
+                "testid": "a",
+                "text": "AlphaRecommended order⌘1",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 173,
+                  "width": 252,
+                  "height": 52,
+                  "top": 173,
+                  "right": 276,
+                  "bottom": 225,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "b",
+                "text": "☆Beta⌘2",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 227,
+                  "width": 252,
+                  "height": 48,
+                  "top": 227,
+                  "right": 276,
+                  "bottom": 275,
+                  "left": 24
+                },
+                "tabIndex": 0
+              },
+              {
+                "testid": "disabled",
+                "text": "Unavailable",
+                "checked": "false",
+                "disabled": "true",
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 277,
+                  "width": 252,
+                  "height": 48,
+                  "top": 277,
+                  "right": 276,
+                  "bottom": 325,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "hidden",
+                "text": "Hidden candidate",
+                "checked": "false",
+                "disabled": null,
+                "hidden": true,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "x",
+                "text": "Euro",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 361,
+                  "width": 252,
+                  "height": 48,
+                  "top": 361,
+                  "right": 276,
+                  "bottom": 409,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "y",
+                "text": "Yen",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 411,
+                  "width": 252,
+                  "height": 48,
+                  "top": 411,
+                  "right": 276,
+                  "bottom": 459,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "Sort submenu",
+                "checked": null,
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "One",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "nested-two",
+                "text": "Two",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              }
+            ],
+            "log": [
+              {
+                "time": 141.4000000357628,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 681.7000000476837,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 681.7000000476837,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-03-live",
+          "status": "PASS",
+          "actual": {
+            "state": [
+              {
+                "testid": "a",
+                "text": "★AlphaRecommended order⌘1",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 173,
+                  "width": 252,
+                  "height": 52,
+                  "top": 173,
+                  "right": 276,
+                  "bottom": 225,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "b",
+                "text": "Beta⌘2",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 227,
+                  "width": 252,
+                  "height": 48,
+                  "top": 227,
+                  "right": 276,
+                  "bottom": 275,
+                  "left": 24
+                },
+                "tabIndex": 0
+              },
+              {
+                "testid": "disabled",
+                "text": "Unavailable",
+                "checked": "false",
+                "disabled": "true",
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 277,
+                  "width": 252,
+                  "height": 48,
+                  "top": 277,
+                  "right": 276,
+                  "bottom": 325,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "hidden",
+                "text": "Hidden candidate",
+                "checked": "false",
+                "disabled": null,
+                "hidden": true,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "x",
+                "text": "Euro",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 361,
+                  "width": 252,
+                  "height": 48,
+                  "top": 361,
+                  "right": 276,
+                  "bottom": 409,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "y",
+                "text": "Yen",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 411,
+                  "width": 252,
+                  "height": 48,
+                  "top": 411,
+                  "right": 276,
+                  "bottom": 459,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "Sort submenu",
+                "checked": null,
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "One",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "nested-two",
+                "text": "Two",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              }
+            ],
+            "log": [
+              {
+                "time": 138.69999998807907,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 682.8999999761581,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 682.8999999761581,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-06-axe",
+          "status": "PASS",
+          "actual": {
+            "violations": [],
+            "passes": 19,
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "nodes": 3
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "nodes": 2
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-04-disabled-group",
+          "status": "PASS",
+          "actual": {
+            "disabledFocus": {
+              "id": "a",
+              "text": "AlphaRecommended order⌘1",
+              "role": "menuitemradio"
+            },
+            "state": [
+              {
+                "testid": "a",
+                "text": "AlphaRecommended order⌘1",
+                "checked": "true",
+                "disabled": "true",
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 173,
+                  "width": 252,
+                  "height": 52,
+                  "top": 173,
+                  "right": 276,
+                  "bottom": 225,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "b",
+                "text": "☆Beta⌘2",
+                "checked": "false",
+                "disabled": "true",
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 227,
+                  "width": 252,
+                  "height": 48,
+                  "top": 227,
+                  "right": 276,
+                  "bottom": 275,
+                  "left": 24
+                },
+                "tabIndex": 0
+              },
+              {
+                "testid": "disabled",
+                "text": "Unavailable",
+                "checked": "false",
+                "disabled": "true",
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 277,
+                  "width": 252,
+                  "height": 48,
+                  "top": 277,
+                  "right": 276,
+                  "bottom": 325,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "hidden",
+                "text": "Hidden candidate",
+                "checked": "false",
+                "disabled": "true",
+                "hidden": true,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "x",
+                "text": "Euro",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 361,
+                  "width": 252,
+                  "height": 48,
+                  "top": 361,
+                  "right": 276,
+                  "bottom": 409,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "y",
+                "text": "Yen",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 411,
+                  "width": 252,
+                  "height": 48,
+                  "top": 411,
+                  "right": 276,
+                  "bottom": 459,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "Sort submenu",
+                "checked": null,
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "One",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "nested-two",
+                "text": "Two",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              }
+            ],
+            "log": [
+              {
+                "time": 139.5,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-07-density-fine",
+          "status": "PASS",
+          "actual": {
+            "state": [
+              {
+                "testid": "a",
+                "text": "Alpha ترتيب الرحلات حسب الأسعارRecommended order⌘1",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 724,
+                  "y": 173,
+                  "width": 252,
+                  "height": 72,
+                  "top": 173,
+                  "right": 976,
+                  "bottom": 245,
+                  "left": 724
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "b",
+                "text": "☆Beta ترتيب الرحلات حسب الأسعار⌘2",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 724,
+                  "y": 247,
+                  "width": 252,
+                  "height": 56,
+                  "top": 247,
+                  "right": 976,
+                  "bottom": 303,
+                  "left": 724
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "disabled",
+                "text": "Unavailable ترتيب الرحلات حسب الأسعار",
+                "checked": "false",
+                "disabled": "true",
+                "hidden": false,
+                "rect": {
+                  "x": 724,
+                  "y": 305,
+                  "width": 252,
+                  "height": 56,
+                  "top": 305,
+                  "right": 976,
+                  "bottom": 361,
+                  "left": 724
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "hidden",
+                "text": "Hidden candidate",
+                "checked": "false",
+                "disabled": null,
+                "hidden": true,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "x",
+                "text": "Euro",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 724,
+                  "y": 397,
+                  "width": 252,
+                  "height": 36,
+                  "top": 397,
+                  "right": 976,
+                  "bottom": 433,
+                  "left": 724
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "y",
+                "text": "Yen",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 724,
+                  "y": 435,
+                  "width": 252,
+                  "height": 36,
+                  "top": 435,
+                  "right": 976,
+                  "bottom": 471,
+                  "left": 724
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "Sort submenu",
+                "checked": null,
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "One",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "nested-two",
+                "text": "Two",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              }
+            ],
+            "direction": "rtl",
+            "height": 56
+          }
+        },
+        {
+          "id": "MRI-09-rtl-action",
+          "status": "PASS",
+          "actual": [
+            {
+              "time": 143.5999999642372,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            },
+            {
+              "time": 747,
+              "type": "otherChange",
+              "value": "y",
+              "eventType": "click"
+            },
+            {
+              "time": 781.0999999642372,
+              "type": "click",
+              "item": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 781.0999999642372,
+              "type": "change",
+              "value": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 781.1999999880791,
+              "type": "close",
+              "reason": "itemClick",
+              "eventType": "click"
+            },
+            {
+              "time": 781.1999999880791,
+              "type": "open",
+              "open": false,
+              "eventType": "click"
+            }
+          ]
+        },
+        {
+          "id": "MRI-09-clipping-parent",
+          "status": "PASS",
+          "actual": {
+            "popup": {
+              "x": 21,
+              "y": 135,
+              "width": 260,
+              "height": 328
+            },
+            "parent": {
+              "x": 20,
+              "y": 60,
+              "width": 182,
+              "height": 72
+            },
+            "betaHit": true
+          }
+        },
+        {
+          "id": "MRI-09-dialog",
+          "status": "PASS",
+          "actual": {
+            "log": [
+              {
+                "time": 139.10000002384186,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 695.9000000357628,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "eventType": "keydown"
+              },
+              {
+                "time": 695.9000000357628,
+                "type": "open",
+                "open": false,
+                "eventType": "keydown"
+              },
+              {
+                "time": 807,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 1328.7000000476837,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 1328.7000000476837,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 1328.7000000476837,
+                "type": "close",
+                "reason": "itemClick",
+                "eventType": "click"
+              },
+              {
+                "time": 1328.7000000476837,
+                "type": "open",
+                "open": false,
+                "eventType": "click"
+              }
+            ],
+            "active": {
+              "id": "dialog-trigger",
+              "text": "Dialog sorting",
+              "role": null
+            }
+          }
+        }
+      ],
+      "screenshots": [
+        "images/chromium-storybook-selection.png",
+        "images/chromium-initial.png",
+        "images/chromium-keyboard-focus.png",
+        "images/chromium-rtl-dark-vibrant.png",
+        "images/chromium-dialog-after-choice.png"
+      ],
+      "console": [],
+      "scenarios": {
+        "storybook": {
+          "checkedName": "true",
+          "ax": "- menu \"Open menu\":\n  - group \"Formatting\":\n    - menuitemcheckbox \"Bold\" [checked]\n    - menuitemcheckbox \"Italic\"\n  - separator\n  - group \"Sort order\":\n    - menuitemradio \"Date\"\n    - menuitemradio \"Name\" [checked]"
+        },
+        "initial": {
+          "state": [
+            {
+              "testid": "a",
+              "text": "AlphaRecommended order⌘1",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 173,
+                "width": 252,
+                "height": 52,
+                "top": 173,
+                "right": 276,
+                "bottom": 225,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "b",
+              "text": "☆Beta⌘2",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 227,
+                "width": 252,
+                "height": 48,
+                "top": 227,
+                "right": 276,
+                "bottom": 275,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "disabled",
+              "text": "Unavailable",
+              "checked": "false",
+              "disabled": "true",
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 277,
+                "width": 252,
+                "height": 48,
+                "top": 277,
+                "right": 276,
+                "bottom": 325,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "hidden",
+              "text": "Hidden candidate",
+              "checked": "false",
+              "disabled": null,
+              "hidden": true,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "x",
+              "text": "Euro",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 361,
+                "width": 252,
+                "height": 48,
+                "top": 361,
+                "right": 276,
+                "bottom": 409,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "y",
+              "text": "Yen",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 411,
+                "width": 252,
+                "height": 48,
+                "top": 411,
+                "right": 276,
+                "bottom": 459,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "Sort submenu",
+              "checked": null,
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "One",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "nested-two",
+              "text": "Two",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            }
+          ],
+          "ax": "- menu \"Choose sorting\":\n  - group \"Sort order\":\n    - menuitemradio \"Alpha\" [checked]: Alpha Recommended order ⌘1\n    - menuitemradio \"Beta\": Beta ⌘2\n    - menuitemradio \"Unavailable\" [disabled]\n  - group \"Currency\":\n    - menuitemradio \"Euro\" [checked]\n    - menuitemradio \"Yen\"",
+          "pointerFocus": {
+            "id": "menu",
+            "text": "Sort orderAlphaRecommended order⌘1☆Beta⌘2UnavailableHidden candidateCurrencyEuroYen",
+            "role": "menu"
+          },
+          "ref": "true"
+        },
+        "pointerFirstArrow": {
+          "id": "a",
+          "text": "AlphaRecommended order⌘1",
+          "role": "menuitemradio"
+        },
+        "tabEntry": {
+          "id": "trigger",
+          "text": "Choose sorting",
+          "role": null
+        },
+        "keyboardFirst": [
+          {
+            "id": "a",
+            "text": "AlphaRecommended order⌘1",
+            "role": "menuitemradio"
+          },
+          {
+            "id": "b",
+            "text": "☆Beta⌘2",
+            "role": "menuitemradio"
+          },
+          {
+            "id": "disabled",
+            "text": "Unavailable",
+            "role": "menuitemradio"
+          },
+          {
+            "id": "a",
+            "text": "AlphaRecommended order⌘1",
+            "role": "menuitemradio"
+          },
+          {
+            "id": "y",
+            "text": "Yen",
+            "role": "menuitemradio"
+          },
+          {
+            "id": "y",
+            "text": "Yen",
+            "role": "menuitemradio"
+          }
+        ],
+        "tabExit": {
+          "active": {
+            "id": "after",
+            "text": "",
+            "role": null
+          },
+          "visible": false
+        },
+        "shiftTabExit": {
+          "active": {
+            "id": "trigger",
+            "text": "Choose sorting",
+            "role": null
+          },
+          "visible": false
+        },
+        "itemFalse": {
+          "visible": true,
+          "checkedA": "true",
+          "checkedB": "false",
+          "log": [
+            {
+              "time": 145.5,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            },
+            {
+              "time": 685.2999999523163,
+              "type": "click",
+              "item": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            }
+          ]
+        },
+        "itemPrevent": {
+          "visible": true,
+          "checkedA": "true",
+          "checkedB": "false",
+          "log": [
+            {
+              "time": 141.60000002384186,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            },
+            {
+              "time": 677.9000000357628,
+              "type": "click",
+              "item": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            }
+          ]
+        },
+        "groupFalse": {
+          "visible": false,
+          "checkedA": "true",
+          "checkedB": "false",
+          "log": [
+            {
+              "time": 142.5,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            },
+            {
+              "time": 683.1999999880791,
+              "type": "click",
+              "item": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 683.3000000119209,
+              "type": "change",
+              "value": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 683.3999999761581,
+              "type": "close",
+              "reason": "itemClick",
+              "eventType": "click"
+            },
+            {
+              "time": 683.3999999761581,
+              "type": "open",
+              "open": false,
+              "eventType": "click"
+            }
+          ]
+        },
+        "groupPrevent": {
+          "visible": false,
+          "checkedA": "true",
+          "checkedB": "false",
+          "log": [
+            {
+              "time": 146.60000002384186,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            },
+            {
+              "time": 688.9000000357628,
+              "type": "click",
+              "item": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 689,
+              "type": "change",
+              "value": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 689,
+              "type": "close",
+              "reason": "itemClick",
+              "eventType": "click"
+            },
+            {
+              "time": 689,
+              "type": "open",
+              "open": false,
+              "eventType": "click"
+            }
+          ]
+        },
+        "axe": {
+          "violations": [],
+          "passes": 19,
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "nodes": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "nodes": 2
+            }
+          ]
+        },
+        "rtl": {
+          "state": [
+            {
+              "testid": "a",
+              "text": "Alpha ترتيب الرحلات حسب الأسعارRecommended order⌘1",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 724,
+                "y": 173,
+                "width": 252,
+                "height": 72,
+                "top": 173,
+                "right": 976,
+                "bottom": 245,
+                "left": 724
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "b",
+              "text": "☆Beta ترتيب الرحلات حسب الأسعار⌘2",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 724,
+                "y": 247,
+                "width": 252,
+                "height": 56,
+                "top": 247,
+                "right": 976,
+                "bottom": 303,
+                "left": 724
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "disabled",
+              "text": "Unavailable ترتيب الرحلات حسب الأسعار",
+              "checked": "false",
+              "disabled": "true",
+              "hidden": false,
+              "rect": {
+                "x": 724,
+                "y": 305,
+                "width": 252,
+                "height": 56,
+                "top": 305,
+                "right": 976,
+                "bottom": 361,
+                "left": 724
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "hidden",
+              "text": "Hidden candidate",
+              "checked": "false",
+              "disabled": null,
+              "hidden": true,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "x",
+              "text": "Euro",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 724,
+                "y": 397,
+                "width": 252,
+                "height": 36,
+                "top": 397,
+                "right": 976,
+                "bottom": 433,
+                "left": 724
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "y",
+              "text": "Yen",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 724,
+                "y": 435,
+                "width": 252,
+                "height": 36,
+                "top": 435,
+                "right": 976,
+                "bottom": 471,
+                "left": 724
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "Sort submenu",
+              "checked": null,
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "One",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "nested-two",
+              "text": "Two",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            }
+          ],
+          "direction": "rtl",
+          "height": 56
+        },
+        "constrained": {
+          "popup": {
+            "x": 21,
+            "y": 135,
+            "width": 260,
+            "height": 328
+          },
+          "parent": {
+            "x": 20,
+            "y": 60,
+            "width": 182,
+            "height": 72
+          },
+          "betaHit": true
+        }
+      },
+      "version": "156.0.8078.4"
+    },
+    {
+      "browser": "firefox",
+      "checks": [
+        {
+          "id": "MRI-01-initial",
+          "status": "PASS",
+          "actual": [
+            {
+              "testid": "a",
+              "text": "AlphaRecommended order⌘1",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 174,
+                "width": 252,
+                "height": 52,
+                "top": 174,
+                "right": 276,
+                "bottom": 226,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "b",
+              "text": "☆Beta⌘2",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 228,
+                "width": 252,
+                "height": 48,
+                "top": 228,
+                "right": 276,
+                "bottom": 276,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "disabled",
+              "text": "Unavailable",
+              "checked": "false",
+              "disabled": "true",
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 278,
+                "width": 252,
+                "height": 48,
+                "top": 278,
+                "right": 276,
+                "bottom": 326,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "hidden",
+              "text": "Hidden candidate",
+              "checked": "false",
+              "disabled": null,
+              "hidden": true,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "x",
+              "text": "Euro",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 362,
+                "width": 252,
+                "height": 48,
+                "top": 362,
+                "right": 276,
+                "bottom": 410,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "y",
+              "text": "Yen",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 412,
+                "width": 252,
+                "height": 48,
+                "top": 412,
+                "right": 276,
+                "bottom": 460,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "Sort submenu",
+              "checked": null,
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "One",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "nested-two",
+              "text": "Two",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            }
+          ]
+        },
+        {
+          "id": "MRI-04-hidden",
+          "status": "PASS",
+          "actual": {
+            "hiddenAX": false
+          }
+        },
+        {
+          "id": "MRI-07-default-height",
+          "status": "PASS",
+          "actual": {
+            "x": 24,
+            "y": 228,
+            "width": 252,
+            "height": 48
+          }
+        },
+        {
+          "id": "MRI-01-independent",
+          "status": "PASS",
+          "actual": [
+            {
+              "testid": "a",
+              "text": "AlphaRecommended order⌘1",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 174,
+                "width": 252,
+                "height": 52,
+                "top": 174,
+                "right": 276,
+                "bottom": 226,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "b",
+              "text": "☆Beta⌘2",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 228,
+                "width": 252,
+                "height": 48,
+                "top": 228,
+                "right": 276,
+                "bottom": 276,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "disabled",
+              "text": "Unavailable",
+              "checked": "false",
+              "disabled": "true",
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 278,
+                "width": 252,
+                "height": 48,
+                "top": 278,
+                "right": 276,
+                "bottom": 326,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "hidden",
+              "text": "Hidden candidate",
+              "checked": "false",
+              "disabled": null,
+              "hidden": true,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "x",
+              "text": "Euro",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 362,
+                "width": 252,
+                "height": 48,
+                "top": 362,
+                "right": 276,
+                "bottom": 410,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "y",
+              "text": "Yen",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 412,
+                "width": 252,
+                "height": 48,
+                "top": 412,
+                "right": 276,
+                "bottom": 460,
+                "left": 24
+              },
+              "tabIndex": 0
+            },
+            {
+              "text": "Sort submenu",
+              "checked": null,
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "One",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "nested-two",
+              "text": "Two",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            }
+          ]
+        },
+        {
+          "id": "MRI-02-pointer-once-close",
+          "status": "PASS",
+          "actual": [
+            {
+              "time": 420,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            },
+            {
+              "time": 1059,
+              "type": "otherChange",
+              "value": "y",
+              "eventType": "click"
+            },
+            {
+              "time": 1102,
+              "type": "click",
+              "item": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 1102,
+              "type": "change",
+              "value": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 1102,
+              "type": "close",
+              "reason": "itemClick",
+              "eventType": "click"
+            },
+            {
+              "time": 1102,
+              "type": "open",
+              "open": false,
+              "eventType": "click"
+            }
+          ]
+        },
+        {
+          "id": "MRI-01-persistence",
+          "status": "PASS",
+          "actual": [
+            {
+              "testid": "a",
+              "text": "★AlphaRecommended order⌘1",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 174,
+                "width": 252,
+                "height": 52,
+                "top": 174,
+                "right": 276,
+                "bottom": 226,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "b",
+              "text": "Beta⌘2",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 228,
+                "width": 252,
+                "height": 48,
+                "top": 228,
+                "right": 276,
+                "bottom": 276,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "disabled",
+              "text": "Unavailable",
+              "checked": "false",
+              "disabled": "true",
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 278,
+                "width": 252,
+                "height": 48,
+                "top": 278,
+                "right": 276,
+                "bottom": 326,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "hidden",
+              "text": "Hidden candidate",
+              "checked": "false",
+              "disabled": null,
+              "hidden": true,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "x",
+              "text": "Euro",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 362,
+                "width": 252,
+                "height": 48,
+                "top": 362,
+                "right": 276,
+                "bottom": 410,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "y",
+              "text": "Yen",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 412,
+                "width": 252,
+                "height": 48,
+                "top": 412,
+                "right": 276,
+                "bottom": 460,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "Sort submenu",
+              "checked": null,
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "One",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "nested-two",
+              "text": "Two",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            }
+          ]
+        },
+        {
+          "id": "MRI-05-first-focus",
+          "status": "PASS",
+          "actual": {
+            "id": "a",
+            "text": "AlphaRecommended order⌘1",
+            "role": "menuitemradio"
+          }
+        },
+        {
+          "id": "MRI-04-disabled-key",
+          "status": "PASS",
+          "actual": {
+            "active": {
+              "id": "disabled",
+              "text": "Unavailable",
+              "role": "menuitemradio"
+            },
+            "log": [
+              {
+                "time": 284,
+                "type": "open",
+                "open": true,
+                "eventType": "click"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-05-typeahead",
+          "status": "FAIL",
+          "actual": [
+            {
+              "id": "a",
+              "text": "AlphaRecommended order⌘1",
+              "role": "menuitemradio"
+            },
+            {
+              "id": "b",
+              "text": "☆Beta⌘2",
+              "role": "menuitemradio"
+            },
+            {
+              "id": "disabled",
+              "text": "Unavailable",
+              "role": "menuitemradio"
+            },
+            {
+              "id": "a",
+              "text": "AlphaRecommended order⌘1",
+              "role": "menuitemradio"
+            },
+            {
+              "id": "y",
+              "text": "Yen",
+              "role": "menuitemradio"
+            },
+            {
+              "id": "y",
+              "text": "Yen",
+              "role": "menuitemradio"
+            }
+          ]
+        },
+        {
+          "id": "MRI-02-space",
+          "status": "FAIL",
+          "actual": [
+            {
+              "time": 284,
+              "type": "open",
+              "open": true,
+              "eventType": "click"
+            },
+            {
+              "time": 857,
+              "type": "otherChange",
+              "value": "y",
+              "eventType": "click"
+            }
+          ]
+        },
+        {
+          "id": "MRI-05-restore",
+          "status": "FAIL",
+          "actual": {
+            "id": "a",
+            "text": "AlphaRecommended order⌘1",
+            "role": "menuitemradio"
+          }
+        },
+        {
+          "id": "MRI-05-tab-exit",
+          "status": "PASS",
+          "actual": {
+            "active": {
+              "id": "after",
+              "text": "",
+              "role": null
+            },
+            "visible": false
+          }
+        },
+        {
+          "id": "MRI-05-shift-tab-exit",
+          "status": "PASS",
+          "actual": {
+            "active": {
+              "id": "trigger",
+              "text": "Choose sorting",
+              "role": null
+            },
+            "visible": false
+          }
+        },
+        {
+          "id": "MRI-03-itemFalse",
+          "status": "PASS",
+          "actual": {
+            "visible": true,
+            "checkedA": "true",
+            "checkedB": "false",
+            "log": [
+              {
+                "time": 317,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 875,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-03-itemPrevent",
+          "status": "PASS",
+          "actual": {
+            "visible": true,
+            "checkedA": "true",
+            "checkedB": "false",
+            "log": [
+              {
+                "time": 297,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 851,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-03-groupFalse",
+          "status": "FAIL",
+          "actual": {
+            "visible": false,
+            "checkedA": "true",
+            "checkedB": "false",
+            "log": [
+              {
+                "time": 258,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 817,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 817,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 817,
+                "type": "close",
+                "reason": "itemClick",
+                "eventType": "click"
+              },
+              {
+                "time": 817,
+                "type": "open",
+                "open": false,
+                "eventType": "click"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-03-groupPrevent",
+          "status": "FAIL",
+          "actual": {
+            "visible": false,
+            "checkedA": "true",
+            "checkedB": "false",
+            "log": [
+              {
+                "time": 279,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 837,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 837,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 837,
+                "type": "close",
+                "reason": "itemClick",
+                "eventType": "click"
+              },
+              {
+                "time": 837,
+                "type": "open",
+                "open": false,
+                "eventType": "click"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-03-fixed",
+          "status": "PASS",
+          "actual": {
+            "state": [
+              {
+                "testid": "a",
+                "text": "AlphaRecommended order⌘1",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 174,
+                  "width": 252,
+                  "height": 52,
+                  "top": 174,
+                  "right": 276,
+                  "bottom": 226,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "b",
+                "text": "☆Beta⌘2",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 228,
+                  "width": 252,
+                  "height": 48,
+                  "top": 228,
+                  "right": 276,
+                  "bottom": 276,
+                  "left": 24
+                },
+                "tabIndex": 0
+              },
+              {
+                "testid": "disabled",
+                "text": "Unavailable",
+                "checked": "false",
+                "disabled": "true",
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 278,
+                  "width": 252,
+                  "height": 48,
+                  "top": 278,
+                  "right": 276,
+                  "bottom": 326,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "hidden",
+                "text": "Hidden candidate",
+                "checked": "false",
+                "disabled": null,
+                "hidden": true,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "x",
+                "text": "Euro",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 362,
+                  "width": 252,
+                  "height": 48,
+                  "top": 362,
+                  "right": 276,
+                  "bottom": 410,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "y",
+                "text": "Yen",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 412,
+                  "width": 252,
+                  "height": 48,
+                  "top": 412,
+                  "right": 276,
+                  "bottom": 460,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "Sort submenu",
+                "checked": null,
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "One",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "nested-two",
+                "text": "Two",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              }
+            ],
+            "log": [
+              {
+                "time": 289,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 846,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 847,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-03-live",
+          "status": "PASS",
+          "actual": {
+            "state": [
+              {
+                "testid": "a",
+                "text": "★AlphaRecommended order⌘1",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 174,
+                  "width": 252,
+                  "height": 52,
+                  "top": 174,
+                  "right": 276,
+                  "bottom": 226,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "b",
+                "text": "Beta⌘2",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 228,
+                  "width": 252,
+                  "height": 48,
+                  "top": 228,
+                  "right": 276,
+                  "bottom": 276,
+                  "left": 24
+                },
+                "tabIndex": 0
+              },
+              {
+                "testid": "disabled",
+                "text": "Unavailable",
+                "checked": "false",
+                "disabled": "true",
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 278,
+                  "width": 252,
+                  "height": 48,
+                  "top": 278,
+                  "right": 276,
+                  "bottom": 326,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "hidden",
+                "text": "Hidden candidate",
+                "checked": "false",
+                "disabled": null,
+                "hidden": true,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "x",
+                "text": "Euro",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 362,
+                  "width": 252,
+                  "height": 48,
+                  "top": 362,
+                  "right": 276,
+                  "bottom": 410,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "y",
+                "text": "Yen",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 412,
+                  "width": 252,
+                  "height": 48,
+                  "top": 412,
+                  "right": 276,
+                  "bottom": 460,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "Sort submenu",
+                "checked": null,
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "One",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "nested-two",
+                "text": "Two",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              }
+            ],
+            "log": [
+              {
+                "time": 270,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 829,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 829,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-06-axe",
+          "status": "PASS",
+          "actual": {
+            "violations": [],
+            "passes": 19,
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "nodes": 3
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "nodes": 2
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-04-disabled-group",
+          "status": "PASS",
+          "actual": {
+            "disabledFocus": {
+              "id": "a",
+              "text": "AlphaRecommended order⌘1",
+              "role": "menuitemradio"
+            },
+            "state": [
+              {
+                "testid": "a",
+                "text": "AlphaRecommended order⌘1",
+                "checked": "true",
+                "disabled": "true",
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 174,
+                  "width": 252,
+                  "height": 52,
+                  "top": 174,
+                  "right": 276,
+                  "bottom": 226,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "b",
+                "text": "☆Beta⌘2",
+                "checked": "false",
+                "disabled": "true",
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 228,
+                  "width": 252,
+                  "height": 48,
+                  "top": 228,
+                  "right": 276,
+                  "bottom": 276,
+                  "left": 24
+                },
+                "tabIndex": 0
+              },
+              {
+                "testid": "disabled",
+                "text": "Unavailable",
+                "checked": "false",
+                "disabled": "true",
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 278,
+                  "width": 252,
+                  "height": 48,
+                  "top": 278,
+                  "right": 276,
+                  "bottom": 326,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "hidden",
+                "text": "Hidden candidate",
+                "checked": "false",
+                "disabled": "true",
+                "hidden": true,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "x",
+                "text": "Euro",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 362,
+                  "width": 252,
+                  "height": 48,
+                  "top": 362,
+                  "right": 276,
+                  "bottom": 410,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "y",
+                "text": "Yen",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 412,
+                  "width": 252,
+                  "height": 48,
+                  "top": 412,
+                  "right": 276,
+                  "bottom": 460,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "Sort submenu",
+                "checked": null,
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "One",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "nested-two",
+                "text": "Two",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              }
+            ],
+            "log": [
+              {
+                "time": 273,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-07-density-fine",
+          "status": "PASS",
+          "actual": {
+            "state": [
+              {
+                "testid": "a",
+                "text": "Alpha ترتيب الرحلات حسب الأسعارRecommended order⌘1",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 724,
+                  "y": 174,
+                  "width": 252,
+                  "height": 72,
+                  "top": 174,
+                  "right": 976,
+                  "bottom": 246,
+                  "left": 724
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "b",
+                "text": "☆Beta ترتيب الرحلات حسب الأسعار⌘2",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 724,
+                  "y": 248,
+                  "width": 252,
+                  "height": 56,
+                  "top": 248,
+                  "right": 976,
+                  "bottom": 304,
+                  "left": 724
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "disabled",
+                "text": "Unavailable ترتيب الرحلات حسب الأسعار",
+                "checked": "false",
+                "disabled": "true",
+                "hidden": false,
+                "rect": {
+                  "x": 724,
+                  "y": 306,
+                  "width": 252,
+                  "height": 36,
+                  "top": 306,
+                  "right": 976,
+                  "bottom": 342,
+                  "left": 724
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "hidden",
+                "text": "Hidden candidate",
+                "checked": "false",
+                "disabled": null,
+                "hidden": true,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "x",
+                "text": "Euro",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 724,
+                  "y": 378,
+                  "width": 252,
+                  "height": 36,
+                  "top": 378,
+                  "right": 976,
+                  "bottom": 414,
+                  "left": 724
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "y",
+                "text": "Yen",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 724,
+                  "y": 416,
+                  "width": 252,
+                  "height": 36,
+                  "top": 416,
+                  "right": 976,
+                  "bottom": 452,
+                  "left": 724
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "Sort submenu",
+                "checked": null,
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "One",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "nested-two",
+                "text": "Two",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              }
+            ],
+            "direction": "rtl",
+            "height": 56
+          }
+        },
+        {
+          "id": "MRI-09-rtl-action",
+          "status": "PASS",
+          "actual": [
+            {
+              "time": 277,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            },
+            {
+              "time": 873,
+              "type": "otherChange",
+              "value": "y",
+              "eventType": "click"
+            },
+            {
+              "time": 907,
+              "type": "click",
+              "item": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 907,
+              "type": "change",
+              "value": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 907,
+              "type": "close",
+              "reason": "itemClick",
+              "eventType": "click"
+            },
+            {
+              "time": 907,
+              "type": "open",
+              "open": false,
+              "eventType": "click"
+            }
+          ]
+        },
+        {
+          "id": "MRI-09-clipping-parent",
+          "status": "PASS",
+          "actual": {
+            "popup": {
+              "x": 21,
+              "y": 131,
+              "width": 260,
+              "height": 328
+            },
+            "parent": {
+              "x": 20,
+              "y": 60,
+              "width": 182,
+              "height": 72
+            },
+            "betaHit": true
+          }
+        },
+        {
+          "id": "MRI-09-dialog",
+          "status": "PASS",
+          "actual": {
+            "log": [
+              {
+                "time": 255,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 803,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "eventType": "keydown"
+              },
+              {
+                "time": 803,
+                "type": "open",
+                "open": false,
+                "eventType": "keydown"
+              },
+              {
+                "time": 1180,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 1720,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 1720,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 1721,
+                "type": "close",
+                "reason": "itemClick",
+                "eventType": "click"
+              },
+              {
+                "time": 1721,
+                "type": "open",
+                "open": false,
+                "eventType": "click"
+              }
+            ],
+            "active": {
+              "id": "dialog-trigger",
+              "text": "Dialog sorting",
+              "role": null
+            }
+          }
+        }
+      ],
+      "screenshots": [
+        "images/firefox-initial.png",
+        "images/firefox-keyboard-focus.png",
+        "images/firefox-rtl-dark-vibrant.png",
+        "images/firefox-dialog-after-choice.png"
+      ],
+      "console": [],
+      "scenarios": {
+        "initial": {
+          "state": [
+            {
+              "testid": "a",
+              "text": "AlphaRecommended order⌘1",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 174,
+                "width": 252,
+                "height": 52,
+                "top": 174,
+                "right": 276,
+                "bottom": 226,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "b",
+              "text": "☆Beta⌘2",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 228,
+                "width": 252,
+                "height": 48,
+                "top": 228,
+                "right": 276,
+                "bottom": 276,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "disabled",
+              "text": "Unavailable",
+              "checked": "false",
+              "disabled": "true",
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 278,
+                "width": 252,
+                "height": 48,
+                "top": 278,
+                "right": 276,
+                "bottom": 326,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "hidden",
+              "text": "Hidden candidate",
+              "checked": "false",
+              "disabled": null,
+              "hidden": true,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "x",
+              "text": "Euro",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 362,
+                "width": 252,
+                "height": 48,
+                "top": 362,
+                "right": 276,
+                "bottom": 410,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "y",
+              "text": "Yen",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 412,
+                "width": 252,
+                "height": 48,
+                "top": 412,
+                "right": 276,
+                "bottom": 460,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "Sort submenu",
+              "checked": null,
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "One",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "nested-two",
+              "text": "Two",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            }
+          ],
+          "ax": "- menu \"Choose sorting\":\n  - group \"Sort order\":\n    - menuitemradio \"Alpha\" [checked]: Alpha Recommended order ⌘1\n    - menuitemradio \"Beta\": Beta ⌘2\n    - menuitemradio \"Unavailable\" [disabled]\n  - group \"Currency\":\n    - menuitemradio \"Euro\" [checked]\n    - menuitemradio \"Yen\"",
+          "pointerFocus": {
+            "id": "menu",
+            "text": "Sort orderAlphaRecommended order⌘1☆Beta⌘2UnavailableHidden candidateCurrencyEuroYen",
+            "role": "menu"
+          },
+          "ref": "true"
+        },
+        "pointerFirstArrow": {
+          "id": "a",
+          "text": "AlphaRecommended order⌘1",
+          "role": "menuitemradio"
+        },
+        "tabEntry": {
+          "id": "trigger",
+          "text": "Choose sorting",
+          "role": null
+        },
+        "keyboardFirst": [
+          {
+            "id": "a",
+            "text": "AlphaRecommended order⌘1",
+            "role": "menuitemradio"
+          },
+          {
+            "id": "b",
+            "text": "☆Beta⌘2",
+            "role": "menuitemradio"
+          },
+          {
+            "id": "disabled",
+            "text": "Unavailable",
+            "role": "menuitemradio"
+          },
+          {
+            "id": "a",
+            "text": "AlphaRecommended order⌘1",
+            "role": "menuitemradio"
+          },
+          {
+            "id": "y",
+            "text": "Yen",
+            "role": "menuitemradio"
+          },
+          {
+            "id": "y",
+            "text": "Yen",
+            "role": "menuitemradio"
+          }
+        ],
+        "tabExit": {
+          "active": {
+            "id": "after",
+            "text": "",
+            "role": null
+          },
+          "visible": false
+        },
+        "shiftTabExit": {
+          "active": {
+            "id": "trigger",
+            "text": "Choose sorting",
+            "role": null
+          },
+          "visible": false
+        },
+        "itemFalse": {
+          "visible": true,
+          "checkedA": "true",
+          "checkedB": "false",
+          "log": [
+            {
+              "time": 317,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            },
+            {
+              "time": 875,
+              "type": "click",
+              "item": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            }
+          ]
+        },
+        "itemPrevent": {
+          "visible": true,
+          "checkedA": "true",
+          "checkedB": "false",
+          "log": [
+            {
+              "time": 297,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            },
+            {
+              "time": 851,
+              "type": "click",
+              "item": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            }
+          ]
+        },
+        "groupFalse": {
+          "visible": false,
+          "checkedA": "true",
+          "checkedB": "false",
+          "log": [
+            {
+              "time": 258,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            },
+            {
+              "time": 817,
+              "type": "click",
+              "item": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 817,
+              "type": "change",
+              "value": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 817,
+              "type": "close",
+              "reason": "itemClick",
+              "eventType": "click"
+            },
+            {
+              "time": 817,
+              "type": "open",
+              "open": false,
+              "eventType": "click"
+            }
+          ]
+        },
+        "groupPrevent": {
+          "visible": false,
+          "checkedA": "true",
+          "checkedB": "false",
+          "log": [
+            {
+              "time": 279,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            },
+            {
+              "time": 837,
+              "type": "click",
+              "item": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 837,
+              "type": "change",
+              "value": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 837,
+              "type": "close",
+              "reason": "itemClick",
+              "eventType": "click"
+            },
+            {
+              "time": 837,
+              "type": "open",
+              "open": false,
+              "eventType": "click"
+            }
+          ]
+        },
+        "axe": {
+          "violations": [],
+          "passes": 19,
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "nodes": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "nodes": 2
+            }
+          ]
+        },
+        "rtl": {
+          "state": [
+            {
+              "testid": "a",
+              "text": "Alpha ترتيب الرحلات حسب الأسعارRecommended order⌘1",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 724,
+                "y": 174,
+                "width": 252,
+                "height": 72,
+                "top": 174,
+                "right": 976,
+                "bottom": 246,
+                "left": 724
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "b",
+              "text": "☆Beta ترتيب الرحلات حسب الأسعار⌘2",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 724,
+                "y": 248,
+                "width": 252,
+                "height": 56,
+                "top": 248,
+                "right": 976,
+                "bottom": 304,
+                "left": 724
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "disabled",
+              "text": "Unavailable ترتيب الرحلات حسب الأسعار",
+              "checked": "false",
+              "disabled": "true",
+              "hidden": false,
+              "rect": {
+                "x": 724,
+                "y": 306,
+                "width": 252,
+                "height": 36,
+                "top": 306,
+                "right": 976,
+                "bottom": 342,
+                "left": 724
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "hidden",
+              "text": "Hidden candidate",
+              "checked": "false",
+              "disabled": null,
+              "hidden": true,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "x",
+              "text": "Euro",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 724,
+                "y": 378,
+                "width": 252,
+                "height": 36,
+                "top": 378,
+                "right": 976,
+                "bottom": 414,
+                "left": 724
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "y",
+              "text": "Yen",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 724,
+                "y": 416,
+                "width": 252,
+                "height": 36,
+                "top": 416,
+                "right": 976,
+                "bottom": 452,
+                "left": 724
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "Sort submenu",
+              "checked": null,
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "One",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "nested-two",
+              "text": "Two",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            }
+          ],
+          "direction": "rtl",
+          "height": 56
+        },
+        "constrained": {
+          "popup": {
+            "x": 21,
+            "y": 131,
+            "width": 260,
+            "height": 328
+          },
+          "parent": {
+            "x": 20,
+            "y": 60,
+            "width": 182,
+            "height": 72
+          },
+          "betaHit": true
+        }
+      },
+      "version": "157.0"
+    },
+    {
+      "browser": "webkit",
+      "checks": [
+        {
+          "id": "MRI-01-initial",
+          "status": "PASS",
+          "actual": [
+            {
+              "testid": "a",
+              "text": "AlphaRecommended order⌘1",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 173,
+                "width": 252,
+                "height": 52,
+                "top": 173,
+                "right": 276,
+                "bottom": 225,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "b",
+              "text": "☆Beta⌘2",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 227,
+                "width": 252,
+                "height": 48,
+                "top": 227,
+                "right": 276,
+                "bottom": 275,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "disabled",
+              "text": "Unavailable",
+              "checked": "false",
+              "disabled": "true",
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 277,
+                "width": 252,
+                "height": 48,
+                "top": 277,
+                "right": 276,
+                "bottom": 325,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "hidden",
+              "text": "Hidden candidate",
+              "checked": "false",
+              "disabled": null,
+              "hidden": true,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "x",
+              "text": "Euro",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 361,
+                "width": 252,
+                "height": 48,
+                "top": 361,
+                "right": 276,
+                "bottom": 409,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "y",
+              "text": "Yen",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 411,
+                "width": 252,
+                "height": 48,
+                "top": 411,
+                "right": 276,
+                "bottom": 459,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "Sort submenu",
+              "checked": null,
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "One",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "nested-two",
+              "text": "Two",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            }
+          ]
+        },
+        {
+          "id": "MRI-04-hidden",
+          "status": "PASS",
+          "actual": {
+            "hiddenAX": false
+          }
+        },
+        {
+          "id": "MRI-07-default-height",
+          "status": "PASS",
+          "actual": {
+            "x": 24,
+            "y": 227,
+            "width": 252,
+            "height": 48
+          }
+        },
+        {
+          "id": "MRI-01-independent",
+          "status": "PASS",
+          "actual": [
+            {
+              "testid": "a",
+              "text": "AlphaRecommended order⌘1",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 173,
+                "width": 252,
+                "height": 52,
+                "top": 173,
+                "right": 276,
+                "bottom": 225,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "b",
+              "text": "☆Beta⌘2",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 227,
+                "width": 252,
+                "height": 48,
+                "top": 227,
+                "right": 276,
+                "bottom": 275,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "disabled",
+              "text": "Unavailable",
+              "checked": "false",
+              "disabled": "true",
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 277,
+                "width": 252,
+                "height": 48,
+                "top": 277,
+                "right": 276,
+                "bottom": 325,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "hidden",
+              "text": "Hidden candidate",
+              "checked": "false",
+              "disabled": null,
+              "hidden": true,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "x",
+              "text": "Euro",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 361,
+                "width": 252,
+                "height": 48,
+                "top": 361,
+                "right": 276,
+                "bottom": 409,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "y",
+              "text": "Yen",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 411,
+                "width": 252,
+                "height": 48,
+                "top": 411,
+                "right": 276,
+                "bottom": 459,
+                "left": 24
+              },
+              "tabIndex": 0
+            },
+            {
+              "text": "Sort submenu",
+              "checked": null,
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "One",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "nested-two",
+              "text": "Two",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            }
+          ]
+        },
+        {
+          "id": "MRI-02-pointer-once-close",
+          "status": "PASS",
+          "actual": [
+            {
+              "time": 398,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            },
+            {
+              "time": 1021,
+              "type": "otherChange",
+              "value": "y",
+              "eventType": "click"
+            },
+            {
+              "time": 1053,
+              "type": "click",
+              "item": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 1053,
+              "type": "change",
+              "value": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 1053,
+              "type": "close",
+              "reason": "itemClick",
+              "eventType": "click"
+            },
+            {
+              "time": 1053,
+              "type": "open",
+              "open": false,
+              "eventType": "click"
+            }
+          ]
+        },
+        {
+          "id": "MRI-01-persistence",
+          "status": "PASS",
+          "actual": [
+            {
+              "testid": "a",
+              "text": "★AlphaRecommended order⌘1",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 173,
+                "width": 252,
+                "height": 52,
+                "top": 173,
+                "right": 276,
+                "bottom": 225,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "b",
+              "text": "Beta⌘2",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 227,
+                "width": 252,
+                "height": 48,
+                "top": 227,
+                "right": 276,
+                "bottom": 275,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "disabled",
+              "text": "Unavailable",
+              "checked": "false",
+              "disabled": "true",
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 277,
+                "width": 252,
+                "height": 48,
+                "top": 277,
+                "right": 276,
+                "bottom": 325,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "hidden",
+              "text": "Hidden candidate",
+              "checked": "false",
+              "disabled": null,
+              "hidden": true,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "x",
+              "text": "Euro",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 361,
+                "width": 252,
+                "height": 48,
+                "top": 361,
+                "right": 276,
+                "bottom": 409,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "y",
+              "text": "Yen",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 411,
+                "width": 252,
+                "height": 48,
+                "top": 411,
+                "right": 276,
+                "bottom": 459,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "Sort submenu",
+              "checked": null,
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "One",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "nested-two",
+              "text": "Two",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            }
+          ]
+        },
+        {
+          "id": "MRI-05-first-focus",
+          "status": "PASS",
+          "actual": {
+            "id": "a",
+            "text": "AlphaRecommended order⌘1",
+            "role": "menuitemradio"
+          }
+        },
+        {
+          "id": "MRI-04-disabled-key",
+          "status": "PASS",
+          "actual": {
+            "active": {
+              "id": "disabled",
+              "text": "Unavailable",
+              "role": "menuitemradio"
+            },
+            "log": [
+              {
+                "time": 231,
+                "type": "open",
+                "open": true,
+                "eventType": "click"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-05-typeahead",
+          "status": "FAIL",
+          "actual": [
+            {
+              "id": "a",
+              "text": "AlphaRecommended order⌘1",
+              "role": "menuitemradio"
+            },
+            {
+              "id": "b",
+              "text": "☆Beta⌘2",
+              "role": "menuitemradio"
+            },
+            {
+              "id": "disabled",
+              "text": "Unavailable",
+              "role": "menuitemradio"
+            },
+            {
+              "id": "a",
+              "text": "AlphaRecommended order⌘1",
+              "role": "menuitemradio"
+            },
+            {
+              "id": "y",
+              "text": "Yen",
+              "role": "menuitemradio"
+            },
+            {
+              "id": "y",
+              "text": "Yen",
+              "role": "menuitemradio"
+            }
+          ]
+        },
+        {
+          "id": "MRI-02-space",
+          "status": "FAIL",
+          "actual": [
+            {
+              "time": 231,
+              "type": "open",
+              "open": true,
+              "eventType": "click"
+            },
+            {
+              "time": 790,
+              "type": "click",
+              "item": "a",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 790,
+              "type": "change",
+              "value": "a",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 790,
+              "type": "close",
+              "reason": "itemClick",
+              "eventType": "click"
+            },
+            {
+              "time": 790,
+              "type": "open",
+              "open": false,
+              "eventType": "click"
+            }
+          ]
+        },
+        {
+          "id": "MRI-05-restore",
+          "status": "PASS",
+          "actual": {
+            "id": "trigger",
+            "text": "Choose sorting",
+            "role": null
+          }
+        },
+        {
+          "id": "MRI-05-tab-exit",
+          "status": "PASS",
+          "actual": {
+            "active": {
+              "id": "after",
+              "text": "",
+              "role": null
+            },
+            "visible": false
+          }
+        },
+        {
+          "id": "MRI-05-shift-tab-exit",
+          "status": "PASS",
+          "actual": {
+            "active": {
+              "id": "trigger",
+              "text": "Choose sorting",
+              "role": null
+            },
+            "visible": false
+          }
+        },
+        {
+          "id": "MRI-03-itemFalse",
+          "status": "PASS",
+          "actual": {
+            "visible": true,
+            "checkedA": "true",
+            "checkedB": "false",
+            "log": [
+              {
+                "time": 269,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 809,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-03-itemPrevent",
+          "status": "PASS",
+          "actual": {
+            "visible": true,
+            "checkedA": "true",
+            "checkedB": "false",
+            "log": [
+              {
+                "time": 267,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 812,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-03-groupFalse",
+          "status": "FAIL",
+          "actual": {
+            "visible": false,
+            "checkedA": "true",
+            "checkedB": "false",
+            "log": [
+              {
+                "time": 273,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 820,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 820,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 820,
+                "type": "close",
+                "reason": "itemClick",
+                "eventType": "click"
+              },
+              {
+                "time": 820,
+                "type": "open",
+                "open": false,
+                "eventType": "click"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-03-groupPrevent",
+          "status": "FAIL",
+          "actual": {
+            "visible": false,
+            "checkedA": "true",
+            "checkedB": "false",
+            "log": [
+              {
+                "time": 275,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 817,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 817,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 817,
+                "type": "close",
+                "reason": "itemClick",
+                "eventType": "click"
+              },
+              {
+                "time": 817,
+                "type": "open",
+                "open": false,
+                "eventType": "click"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-03-fixed",
+          "status": "PASS",
+          "actual": {
+            "state": [
+              {
+                "testid": "a",
+                "text": "AlphaRecommended order⌘1",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 173,
+                  "width": 252,
+                  "height": 52,
+                  "top": 173,
+                  "right": 276,
+                  "bottom": 225,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "b",
+                "text": "☆Beta⌘2",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 227,
+                  "width": 252,
+                  "height": 48,
+                  "top": 227,
+                  "right": 276,
+                  "bottom": 275,
+                  "left": 24
+                },
+                "tabIndex": 0
+              },
+              {
+                "testid": "disabled",
+                "text": "Unavailable",
+                "checked": "false",
+                "disabled": "true",
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 277,
+                  "width": 252,
+                  "height": 48,
+                  "top": 277,
+                  "right": 276,
+                  "bottom": 325,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "hidden",
+                "text": "Hidden candidate",
+                "checked": "false",
+                "disabled": null,
+                "hidden": true,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "x",
+                "text": "Euro",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 361,
+                  "width": 252,
+                  "height": 48,
+                  "top": 361,
+                  "right": 276,
+                  "bottom": 409,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "y",
+                "text": "Yen",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 411,
+                  "width": 252,
+                  "height": 48,
+                  "top": 411,
+                  "right": 276,
+                  "bottom": 459,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "Sort submenu",
+                "checked": null,
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "One",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "nested-two",
+                "text": "Two",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              }
+            ],
+            "log": [
+              {
+                "time": 283,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 835,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 835,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-03-live",
+          "status": "PASS",
+          "actual": {
+            "state": [
+              {
+                "testid": "a",
+                "text": "★AlphaRecommended order⌘1",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 173,
+                  "width": 252,
+                  "height": 52,
+                  "top": 173,
+                  "right": 276,
+                  "bottom": 225,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "b",
+                "text": "Beta⌘2",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 227,
+                  "width": 252,
+                  "height": 48,
+                  "top": 227,
+                  "right": 276,
+                  "bottom": 275,
+                  "left": 24
+                },
+                "tabIndex": 0
+              },
+              {
+                "testid": "disabled",
+                "text": "Unavailable",
+                "checked": "false",
+                "disabled": "true",
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 277,
+                  "width": 252,
+                  "height": 48,
+                  "top": 277,
+                  "right": 276,
+                  "bottom": 325,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "hidden",
+                "text": "Hidden candidate",
+                "checked": "false",
+                "disabled": null,
+                "hidden": true,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "x",
+                "text": "Euro",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 361,
+                  "width": 252,
+                  "height": 48,
+                  "top": 361,
+                  "right": 276,
+                  "bottom": 409,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "y",
+                "text": "Yen",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 411,
+                  "width": 252,
+                  "height": 48,
+                  "top": 411,
+                  "right": 276,
+                  "bottom": 459,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "Sort submenu",
+                "checked": null,
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "One",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "nested-two",
+                "text": "Two",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              }
+            ],
+            "log": [
+              {
+                "time": 275,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 824,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 824,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-06-axe",
+          "status": "PASS",
+          "actual": {
+            "violations": [],
+            "passes": 19,
+            "incomplete": [
+              {
+                "id": "color-contrast",
+                "nodes": 3
+              },
+              {
+                "id": "label-content-name-mismatch",
+                "nodes": 2
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-04-disabled-group",
+          "status": "PASS",
+          "actual": {
+            "disabledFocus": {
+              "id": "a",
+              "text": "AlphaRecommended order⌘1",
+              "role": "menuitemradio"
+            },
+            "state": [
+              {
+                "testid": "a",
+                "text": "AlphaRecommended order⌘1",
+                "checked": "true",
+                "disabled": "true",
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 173,
+                  "width": 252,
+                  "height": 52,
+                  "top": 173,
+                  "right": 276,
+                  "bottom": 225,
+                  "left": 24
+                },
+                "tabIndex": 0
+              },
+              {
+                "testid": "b",
+                "text": "☆Beta⌘2",
+                "checked": "false",
+                "disabled": "true",
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 227,
+                  "width": 252,
+                  "height": 48,
+                  "top": 227,
+                  "right": 276,
+                  "bottom": 275,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "disabled",
+                "text": "Unavailable",
+                "checked": "false",
+                "disabled": "true",
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 277,
+                  "width": 252,
+                  "height": 48,
+                  "top": 277,
+                  "right": 276,
+                  "bottom": 325,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "hidden",
+                "text": "Hidden candidate",
+                "checked": "false",
+                "disabled": "true",
+                "hidden": true,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "x",
+                "text": "Euro",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 361,
+                  "width": 252,
+                  "height": 48,
+                  "top": 361,
+                  "right": 276,
+                  "bottom": 409,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "y",
+                "text": "Yen",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 24,
+                  "y": 411,
+                  "width": 252,
+                  "height": 48,
+                  "top": 411,
+                  "right": 276,
+                  "bottom": 459,
+                  "left": 24
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "Sort submenu",
+                "checked": null,
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "One",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "nested-two",
+                "text": "Two",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              }
+            ],
+            "log": [
+              {
+                "time": 253,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-07-density-fine",
+          "status": "PASS",
+          "actual": {
+            "state": [
+              {
+                "testid": "a",
+                "text": "Alpha ترتيب الرحلات حسب الأسعارRecommended order⌘1",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 724,
+                  "y": 173,
+                  "width": 252,
+                  "height": 72,
+                  "top": 173,
+                  "right": 976,
+                  "bottom": 245,
+                  "left": 724
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "b",
+                "text": "☆Beta ترتيب الرحلات حسب الأسعار⌘2",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 724,
+                  "y": 247,
+                  "width": 252,
+                  "height": 56,
+                  "top": 247,
+                  "right": 976,
+                  "bottom": 303,
+                  "left": 724
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "disabled",
+                "text": "Unavailable ترتيب الرحلات حسب الأسعار",
+                "checked": "false",
+                "disabled": "true",
+                "hidden": false,
+                "rect": {
+                  "x": 724,
+                  "y": 305,
+                  "width": 252,
+                  "height": 56,
+                  "top": 305,
+                  "right": 976,
+                  "bottom": 361,
+                  "left": 724
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "hidden",
+                "text": "Hidden candidate",
+                "checked": "false",
+                "disabled": null,
+                "hidden": true,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "x",
+                "text": "Euro",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 724,
+                  "y": 397,
+                  "width": 252,
+                  "height": 36,
+                  "top": 397,
+                  "right": 976,
+                  "bottom": 433,
+                  "left": 724
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "y",
+                "text": "Yen",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 724,
+                  "y": 435,
+                  "width": 252,
+                  "height": 36,
+                  "top": 435,
+                  "right": 976,
+                  "bottom": 471,
+                  "left": 724
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "Sort submenu",
+                "checked": null,
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "text": "One",
+                "checked": "true",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              },
+              {
+                "testid": "nested-two",
+                "text": "Two",
+                "checked": "false",
+                "disabled": null,
+                "hidden": false,
+                "rect": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 0,
+                  "height": 0,
+                  "top": 0,
+                  "right": 0,
+                  "bottom": 0,
+                  "left": 0
+                },
+                "tabIndex": -1
+              }
+            ],
+            "direction": "rtl",
+            "height": 56
+          }
+        },
+        {
+          "id": "MRI-09-rtl-action",
+          "status": "PASS",
+          "actual": [
+            {
+              "time": 291,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            },
+            {
+              "time": 932,
+              "type": "otherChange",
+              "value": "y",
+              "eventType": "click"
+            },
+            {
+              "time": 968,
+              "type": "click",
+              "item": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 968,
+              "type": "change",
+              "value": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 968,
+              "type": "close",
+              "reason": "itemClick",
+              "eventType": "click"
+            },
+            {
+              "time": 968,
+              "type": "open",
+              "open": false,
+              "eventType": "click"
+            }
+          ]
+        },
+        {
+          "id": "MRI-09-clipping-parent",
+          "status": "PASS",
+          "actual": {
+            "popup": {
+              "x": 21,
+              "y": 135,
+              "width": 260,
+              "height": 328
+            },
+            "parent": {
+              "x": 20,
+              "y": 60,
+              "width": 182,
+              "height": 72
+            },
+            "betaHit": true
+          }
+        },
+        {
+          "id": "MRI-09-dialog",
+          "status": "PASS",
+          "actual": {
+            "log": [
+              {
+                "time": 259,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 801,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "eventType": "keydown"
+              },
+              {
+                "time": 801,
+                "type": "open",
+                "open": false,
+                "eventType": "keydown"
+              },
+              {
+                "time": 1771,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 2317,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 2317,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 2317,
+                "type": "close",
+                "reason": "itemClick",
+                "eventType": "click"
+              },
+              {
+                "time": 2317,
+                "type": "open",
+                "open": false,
+                "eventType": "click"
+              }
+            ],
+            "active": {
+              "id": "dialog-trigger",
+              "text": "Dialog sorting",
+              "role": null
+            }
+          }
+        }
+      ],
+      "screenshots": [
+        "images/webkit-initial.png",
+        "images/webkit-keyboard-focus.png",
+        "images/webkit-rtl-dark-vibrant.png",
+        "images/webkit-dialog-after-choice.png"
+      ],
+      "console": [],
+      "scenarios": {
+        "initial": {
+          "state": [
+            {
+              "testid": "a",
+              "text": "AlphaRecommended order⌘1",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 173,
+                "width": 252,
+                "height": 52,
+                "top": 173,
+                "right": 276,
+                "bottom": 225,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "b",
+              "text": "☆Beta⌘2",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 227,
+                "width": 252,
+                "height": 48,
+                "top": 227,
+                "right": 276,
+                "bottom": 275,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "disabled",
+              "text": "Unavailable",
+              "checked": "false",
+              "disabled": "true",
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 277,
+                "width": 252,
+                "height": 48,
+                "top": 277,
+                "right": 276,
+                "bottom": 325,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "hidden",
+              "text": "Hidden candidate",
+              "checked": "false",
+              "disabled": null,
+              "hidden": true,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "x",
+              "text": "Euro",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 361,
+                "width": 252,
+                "height": 48,
+                "top": 361,
+                "right": 276,
+                "bottom": 409,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "y",
+              "text": "Yen",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 24,
+                "y": 411,
+                "width": 252,
+                "height": 48,
+                "top": 411,
+                "right": 276,
+                "bottom": 459,
+                "left": 24
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "Sort submenu",
+              "checked": null,
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "One",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "nested-two",
+              "text": "Two",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            }
+          ],
+          "ax": "- menu \"Choose sorting\":\n  - group \"Sort order\":\n    - menuitemradio \"Alpha\" [checked]: Alpha Recommended order ⌘1\n    - menuitemradio \"Beta\": Beta ⌘2\n    - menuitemradio \"Unavailable\" [disabled]\n  - group \"Currency\":\n    - menuitemradio \"Euro\" [checked]\n    - menuitemradio \"Yen\"",
+          "pointerFocus": {
+            "id": "menu",
+            "text": "Sort orderAlphaRecommended order⌘1☆Beta⌘2UnavailableHidden candidateCurrencyEuroYen",
+            "role": "menu"
+          },
+          "ref": "true"
+        },
+        "pointerFirstArrow": {
+          "id": "a",
+          "text": "AlphaRecommended order⌘1",
+          "role": "menuitemradio"
+        },
+        "tabEntry": {
+          "id": "trigger",
+          "text": "Choose sorting",
+          "role": null
+        },
+        "keyboardFirst": [
+          {
+            "id": "a",
+            "text": "AlphaRecommended order⌘1",
+            "role": "menuitemradio"
+          },
+          {
+            "id": "b",
+            "text": "☆Beta⌘2",
+            "role": "menuitemradio"
+          },
+          {
+            "id": "disabled",
+            "text": "Unavailable",
+            "role": "menuitemradio"
+          },
+          {
+            "id": "a",
+            "text": "AlphaRecommended order⌘1",
+            "role": "menuitemradio"
+          },
+          {
+            "id": "y",
+            "text": "Yen",
+            "role": "menuitemradio"
+          },
+          {
+            "id": "y",
+            "text": "Yen",
+            "role": "menuitemradio"
+          }
+        ],
+        "tabExit": {
+          "active": {
+            "id": "after",
+            "text": "",
+            "role": null
+          },
+          "visible": false
+        },
+        "shiftTabExit": {
+          "active": {
+            "id": "trigger",
+            "text": "Choose sorting",
+            "role": null
+          },
+          "visible": false
+        },
+        "itemFalse": {
+          "visible": true,
+          "checkedA": "true",
+          "checkedB": "false",
+          "log": [
+            {
+              "time": 269,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            },
+            {
+              "time": 809,
+              "type": "click",
+              "item": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            }
+          ]
+        },
+        "itemPrevent": {
+          "visible": true,
+          "checkedA": "true",
+          "checkedB": "false",
+          "log": [
+            {
+              "time": 267,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            },
+            {
+              "time": 812,
+              "type": "click",
+              "item": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            }
+          ]
+        },
+        "groupFalse": {
+          "visible": false,
+          "checkedA": "true",
+          "checkedB": "false",
+          "log": [
+            {
+              "time": 273,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            },
+            {
+              "time": 820,
+              "type": "click",
+              "item": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 820,
+              "type": "change",
+              "value": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 820,
+              "type": "close",
+              "reason": "itemClick",
+              "eventType": "click"
+            },
+            {
+              "time": 820,
+              "type": "open",
+              "open": false,
+              "eventType": "click"
+            }
+          ]
+        },
+        "groupPrevent": {
+          "visible": false,
+          "checkedA": "true",
+          "checkedB": "false",
+          "log": [
+            {
+              "time": 275,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            },
+            {
+              "time": 817,
+              "type": "click",
+              "item": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 817,
+              "type": "change",
+              "value": "b",
+              "eventType": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 817,
+              "type": "close",
+              "reason": "itemClick",
+              "eventType": "click"
+            },
+            {
+              "time": 817,
+              "type": "open",
+              "open": false,
+              "eventType": "click"
+            }
+          ]
+        },
+        "axe": {
+          "violations": [],
+          "passes": 19,
+          "incomplete": [
+            {
+              "id": "color-contrast",
+              "nodes": 3
+            },
+            {
+              "id": "label-content-name-mismatch",
+              "nodes": 2
+            }
+          ]
+        },
+        "rtl": {
+          "state": [
+            {
+              "testid": "a",
+              "text": "Alpha ترتيب الرحلات حسب الأسعارRecommended order⌘1",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 724,
+                "y": 173,
+                "width": 252,
+                "height": 72,
+                "top": 173,
+                "right": 976,
+                "bottom": 245,
+                "left": 724
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "b",
+              "text": "☆Beta ترتيب الرحلات حسب الأسعار⌘2",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 724,
+                "y": 247,
+                "width": 252,
+                "height": 56,
+                "top": 247,
+                "right": 976,
+                "bottom": 303,
+                "left": 724
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "disabled",
+              "text": "Unavailable ترتيب الرحلات حسب الأسعار",
+              "checked": "false",
+              "disabled": "true",
+              "hidden": false,
+              "rect": {
+                "x": 724,
+                "y": 305,
+                "width": 252,
+                "height": 56,
+                "top": 305,
+                "right": 976,
+                "bottom": 361,
+                "left": 724
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "hidden",
+              "text": "Hidden candidate",
+              "checked": "false",
+              "disabled": null,
+              "hidden": true,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "x",
+              "text": "Euro",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 724,
+                "y": 397,
+                "width": 252,
+                "height": 36,
+                "top": 397,
+                "right": 976,
+                "bottom": 433,
+                "left": 724
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "y",
+              "text": "Yen",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 724,
+                "y": 435,
+                "width": 252,
+                "height": 36,
+                "top": 435,
+                "right": 976,
+                "bottom": 471,
+                "left": 724
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "Sort submenu",
+              "checked": null,
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "text": "One",
+              "checked": "true",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            },
+            {
+              "testid": "nested-two",
+              "text": "Two",
+              "checked": "false",
+              "disabled": null,
+              "hidden": false,
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "tabIndex": -1
+            }
+          ],
+          "direction": "rtl",
+          "height": 56
+        },
+        "constrained": {
+          "popup": {
+            "x": 21,
+            "y": 135,
+            "width": 260,
+            "height": 328
+          },
+          "parent": {
+            "x": 20,
+            "y": 60,
+            "width": 182,
+            "height": 72
+          },
+          "betaHit": true
+        }
+      },
+      "version": "27.2"
+    }
+  ],
+  "errors": [],
+  "completedAt": "2026-11-29T20:10:21.619Z"
+}

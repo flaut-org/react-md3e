@@ -1,0 +1,31 @@
+{
+  "at": "2026-11-28T22:12:36.464Z",
+  "node": "v26.13.1",
+  "boundaries": {
+    "wrapper": {
+      "file": "packages/react-md3e/dist/components/list/list.component.js",
+      "useClient": false,
+      "hasHook": false,
+      "publicImport": false
+    },
+    "static": {
+      "file": "packages/react-md3e/dist/components/list/static-list/static-list.component.js",
+      "useClient": false,
+      "hasHook": false,
+      "publicImport": false
+    },
+    "selectable": {
+      "file": "packages/react-md3e/dist/components/list/selectable-list/selectable-list.component.js",
+      "useClient": true,
+      "hasHook": false,
+      "publicImport": false
+    },
+    "consumer": {
+      "file": "apps/next-fixture/app/lists/page.tsx",
+      "useClient": false,
+      "hasHook": false,
+      "publicImport": true
+    }
+  },
+  "html": "<ul aria-label=\"Server static\" class=\"l93zhtt\" data-md3-list=\"\" data-variant=\"segmented\" data-selection-mode=\"none\" data-disable-padding=\"false\"><li class=\"l1ghsxcq\" data-md3-list-item=\"\" data-divider=\"false\" data-lines=\"1\" data-selectable=\"false\"><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\">Server label</span></span></li></ul>"
+}

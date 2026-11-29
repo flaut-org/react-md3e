@@ -1,0 +1,29 @@
+[
+  {
+    "source": "storybook",
+    "startedAt": "2026-11-29T20:25:27.422Z",
+    "status": 200,
+    "snapshot": "- menu \"Share\":\n  - menuitem \"Copy link\"\n  - menuitem \"Export\"",
+    "deepFocus": "PDF document",
+    "afterEscape": {
+      "share": true,
+      "focus": "Export"
+    },
+    "console": []
+  },
+  {
+    "source": "next",
+    "startedAt": "2026-11-29T20:25:30.606Z",
+    "httpStatus": 200,
+    "serverEvidence": {
+      "triggerMarkup": true,
+      "rscPayload": true,
+      "submenuLabelInPayload": true,
+      "clientReferences": true
+    },
+    "snapshot": "- menu \"Item 4\":\n  - menuitem \"Send to device\"\n  - menuitem \"Copy cloud link\"",
+    "focus": "Send to device",
+    "closed": true,
+    "console": []
+  }
+]

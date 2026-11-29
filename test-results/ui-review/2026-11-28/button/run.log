@@ -1,0 +1,273 @@
+{
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "runs": [
+    {
+      "name": "chromium",
+      "events": [
+        {
+          "name": "default",
+          "type": "click",
+          "time": 306.5
+        },
+        {
+          "name": "default",
+          "type": "click",
+          "time": 341.5
+        },
+        {
+          "name": "default",
+          "type": "click",
+          "time": 342.89999997615814
+        },
+        {
+          "name": "submit-click",
+          "type": "click",
+          "time": 378.5999999642372
+        },
+        {
+          "name": "submit"
+        },
+        {
+          "name": "frozen",
+          "type": "click",
+          "time": 412.30000001192093
+        },
+        {
+          "name": "frozen",
+          "type": "click",
+          "time": 415.5
+        },
+        {
+          "name": "div",
+          "type": "click",
+          "time": 419.39999997615814
+        },
+        {
+          "name": "div",
+          "type": "click",
+          "time": 420
+        },
+        {
+          "name": "link",
+          "type": "click",
+          "time": 445.39999997615814
+        },
+        {
+          "name": "custom-link",
+          "type": "click",
+          "time": 447.69999998807907
+        }
+      ],
+      "largeText": {
+        "button": {
+          "x": 34,
+          "y": 416.078125,
+          "width": 280,
+          "height": 40,
+          "right": 314
+        },
+        "label": {
+          "x": 26.09375,
+          "y": 416.078125,
+          "width": 295.8125,
+          "height": 40,
+          "right": 321.90625
+        },
+        "viewport": 320,
+        "scrollWidth": 390,
+        "font": "28px"
+      },
+      "axe": [],
+      "motion": [
+        {
+          "mode": "no-preference",
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "BTN-A08-width",
+                "samples": 42
+              },
+              {
+                "rule": "BTN-A08-anchor",
+                "samples": 42
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 17.100000023841858,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "frames": 42,
+          "inks": 0,
+          "transition": "border-radius 0.35s linear(0 0%, 0.0017 0.6%, 0.0079 1.3%, 0.0164 1.9%, 0.0298 2.6%, 0.0665 4%, 0.1178 5.5%, 0.1742 6.9%, 0.2412 8.4%, 0.5471 14.7%, 0.6213 16.3%, 0.6871 17.8%, 0.7523 19.4%, 0.8119 21%, 0.8655 22.6%, 0.9129 24.2%, 0.9564 25.9%, 0.995 27.7%, 1.0264 29.5%, 1.0521 31.4%, 1.071 33.3%, 1.0843 35.3%, 1.0922 37.4%, 1.0948 39.7%, 1.0919 42.3%, 1.0835 45.2%, 1.0299 57.4%, 1.0082 63.9%, 0.9951 71%, 0.991 79.3%, 0.9982 99.9%, 1 100%), box-shadow 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+        },
+        {
+          "mode": "reduce",
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "BTN-A08-width",
+                "samples": 42
+              },
+              {
+                "rule": "BTN-A08-anchor",
+                "samples": 42
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 17.19999998807907,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "frames": 42,
+          "inks": 0,
+          "transition": "none"
+        }
+      ]
+    },
+    {
+      "name": "webkit",
+      "events": [
+        {
+          "name": "default",
+          "type": "click",
+          "time": 486
+        },
+        {
+          "name": "default",
+          "type": "click",
+          "time": 490
+        },
+        {
+          "name": "default",
+          "type": "click",
+          "time": 491
+        },
+        {
+          "name": "submit-click",
+          "type": "click",
+          "time": 531
+        },
+        {
+          "name": "submit"
+        },
+        {
+          "name": "frozen",
+          "type": "click",
+          "time": 565
+        },
+        {
+          "name": "frozen",
+          "type": "click",
+          "time": 568
+        },
+        {
+          "name": "div",
+          "type": "click",
+          "time": 572
+        },
+        {
+          "name": "div",
+          "type": "click",
+          "time": 572
+        },
+        {
+          "name": "link",
+          "type": "click",
+          "time": 598
+        },
+        {
+          "name": "custom-link",
+          "type": "click",
+          "time": 601
+        }
+      ],
+      "largeText": {
+        "button": {
+          "x": 34,
+          "y": 416.828125,
+          "width": 280,
+          "height": 40,
+          "right": 314
+        },
+        "label": {
+          "x": 26.09375,
+          "y": 416.828125,
+          "width": 295.8125,
+          "height": 40,
+          "right": 321.90625
+        },
+        "viewport": 320,
+        "scrollWidth": 390,
+        "font": "28px"
+      },
+      "axe": [],
+      "motion": [
+        {
+          "mode": "no-preference",
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "BTN-A08-width",
+                "samples": 43
+              },
+              {
+                "rule": "BTN-A08-anchor",
+                "samples": 43
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 46,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "frames": 43,
+          "inks": 0,
+          "transition": "border-radius 0.35s linear(0 0%, 0.0017 0.6%, 0.0079 1.3%, 0.0164 1.9%, 0.0298 2.6%, 0.0665 4%, 0.1178 5.5%, 0.1742 6.9%, 0.2412 8.4%, 0.5471 14.7%, 0.6213 16.3%, 0.6871 17.8%, 0.7523 19.4%, 0.8119 21%, 0.8655 22.6%, 0.9129 24.2%, 0.9564 25.9%, 0.995 27.7%, 1.0264 29.5%, 1.0521 31.4%, 1.071 33.3%, 1.0843 35.3%, 1.0922 37.4%, 1.0948 39.7%, 1.0919 42.3%, 1.0835 45.2%, 1.0299 57.4%, 1.0082 63.9%, 0.9951 71%, 0.991 79.3%, 0.9982 99.9%, 1 100%), box-shadow 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+        },
+        {
+          "mode": "reduce",
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "BTN-A08-width",
+                "samples": 43
+              },
+              {
+                "rule": "BTN-A08-anchor",
+                "samples": 43
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 40,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "frames": 43,
+          "inks": 0,
+          "transition": "none"
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "name": "firefox",
+      "error": "Error: browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/abriginets/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/13/kzj_y0dj3zj4y7vy7nf9tpc40000gn/T/playwright_firefoxdev_profile-c2SMKR -juggler-pipe -silent\n<launched> pid=63651\n[pid=63651][err] *** You are running in headless mode.\n[pid=63651][err] Could not find profile folder.\n[pid=63651] <process did exit: exitCode=1, signal=null>\n[pid=63651] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/abriginets/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/13/kzj_y0dj3zj4y7vy7nf9tpc40000gn/T/playwright_firefoxdev_profile-c2SMKR -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=63651\u001b[22m\n\u001b[2m  - [pid=63651][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=63651][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=63651] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=63651] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=63651] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=63651] <kill>\u001b[22m\n\u001b[2m  - [pid=63651] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=63651] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=63651] <gracefully close end>\u001b[22m\n",
+      "stack": "browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/abriginets/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/13/kzj_y0dj3zj4y7vy7nf9tpc40000gn/T/playwright_firefoxdev_profile-c2SMKR -juggler-pipe -silent\n<launched> pid=63651\n[pid=63651][err] *** You are running in headless mode.\n[pid=63651][err] Could not find profile folder.\n[pid=63651] <process did exit: exitCode=1, signal=null>\n[pid=63651] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/abriginets/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/13/kzj_y0dj3zj4y7vy7nf9tpc40000gn/T/playwright_firefoxdev_profile-c2SMKR -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=63651\u001b[22m\n\u001b[2m  - [pid=63651][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=63651][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=63651] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=63651] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=63651] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=63651] <kill>\u001b[22m\n\u001b[2m  - [pid=63651] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=63651] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=63651] <gracefully close end>\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/button/audit.mjs:16:23"
+    }
+  ]
+}

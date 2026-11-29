@@ -1,0 +1,125 @@
+[
+  {
+    "scenario": "original theme without element screenshot",
+    "row": {
+      "rect": {
+        "x": 24,
+        "y": 1178.15625,
+        "width": 1152,
+        "height": 72,
+        "top": 1178.15625,
+        "right": 1176,
+        "bottom": 1250.15625,
+        "left": 24
+      },
+      "background": "rgb(15, 13, 18)",
+      "color": "rgb(234, 227, 239)"
+    }
+  },
+  {
+    "scenario": "reduced indicator computed contract",
+    "data": {
+      "reduced": true,
+      "rowTransition": "none",
+      "indicatorTransition": "none",
+      "dotTransition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+      "dotOpacity": "0",
+      "animations": [
+        {
+          "effect": "<span class=\"s1lwj67w\" data-indicator=\"radio\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"></span>",
+          "pseudo": "::after",
+          "timing": {
+            "delay": 0,
+            "direction": "normal",
+            "duration": 150,
+            "easing": "linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+            "endDelay": 0,
+            "fill": "backwards",
+            "iterationStart": 0,
+            "iterations": 1,
+            "activeDuration": 150,
+            "currentIteration": 0,
+            "endTime": 150,
+            "localTime": 0,
+            "progress": 0
+          }
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "touch multiple",
+    "data": {
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "audit": {
+        "events": [
+          {
+            "type": "value",
+            "next": [
+              "alpha",
+              "cafe",
+              "delta"
+            ],
+            "at": 196.5
+          },
+          {
+            "type": "value",
+            "next": [
+              "cafe",
+              "delta"
+            ],
+            "at": 241
+          }
+        ],
+        "value": [
+          "cafe",
+          "delta"
+        ],
+        "nativeClick": 2,
+        "refTag": "UL",
+        "refInstance": true,
+        "version": "v2",
+        "scheme": "light",
+        "direction": "ltr",
+        "items": [
+          "alpha",
+          "bravo",
+          "cafe",
+          "canada",
+          "delta",
+          "cedar"
+        ]
+      },
+      "selected": [
+        "Café",
+        "Delta"
+      ]
+    }
+  },
+  {
+    "scenario": "touch disabled group",
+    "data": {
+      "audit": {
+        "events": [],
+        "value": "cafe",
+        "nativeClick": 0,
+        "refInstance": false,
+        "version": "v2",
+        "scheme": "light",
+        "direction": "ltr",
+        "items": [
+          "alpha",
+          "bravo",
+          "cafe",
+          "canada",
+          "delta",
+          "cedar"
+        ]
+      },
+      "selected": [
+        "Café"
+      ]
+    }
+  }
+]

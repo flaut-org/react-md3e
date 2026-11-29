@@ -1,0 +1,92 @@
+{
+  "engine": "chromium",
+  "version": "156.0.8078.4",
+  "startedAt": "2026-11-29T17:38:59.444Z",
+  "checks": [
+    {
+      "name": "corrected consumer name description and full axe scan",
+      "status": "PASS",
+      "detail": {
+        "violations": 0,
+        "snapshot": "- button \"Open Mountain escape An alpine lake and a quiet weekend.\":\n  - strong: Mountain escape\n  - text: An alpine lake and a quiet weekend.\n- button \"Save trip\"\n- link \"Read Mountain escape An alpine lake and a quiet weekend.\":\n  - /url: \"#destination\"\n  - strong: Mountain escape\n  - text: An alpine lake and a quiet weekend.\n- button \"Unavailable journey\" [disabled]\n- link \"Unavailable guide\" [disabled]\n- button \"No ripple journey\"\n- button \"Canceled key action\""
+      }
+    },
+    {
+      "name": "actual fresh keyboard and pointer entry native-policy controls",
+      "status": "PASS",
+      "detail": {
+        "pointerThenTab": "save",
+        "bareTab": "native-link",
+        "bareOptionTab": "native-link",
+        "sequence": [
+          "primary",
+          "save",
+          "link",
+          "no-ripple",
+          "cancel"
+        ],
+        "back": "no-ripple",
+        "backLink": "link",
+        "note": null
+      }
+    },
+    {
+      "name": "disabled focused keys and native placeholder-link focus comparison",
+      "status": "PASS",
+      "detail": {
+        "buttonFocus": "",
+        "linkFocus": "disabled-link",
+        "nativeFocus": "native-placeholder-disabled",
+        "events": [
+          {
+            "id": "disabled-link",
+            "type": "focus",
+            "time": 112.20000004768372
+          },
+          {
+            "id": "disabled-link",
+            "type": "keydown",
+            "time": 116.40000003576279,
+            "key": "Enter",
+            "repeat": false
+          },
+          {
+            "id": "disabled-link",
+            "type": "keyup",
+            "time": 116.80000001192093,
+            "key": "Enter"
+          },
+          {
+            "id": "disabled-link",
+            "type": "keydown",
+            "time": 117.40000003576279,
+            "key": " ",
+            "repeat": false
+          },
+          {
+            "id": "disabled-link",
+            "type": "keyup",
+            "time": 118.5,
+            "key": " "
+          },
+          {
+            "id": "disabled-link",
+            "type": "blur",
+            "time": 119.60000002384186
+          }
+        ],
+        "hash": ""
+      }
+    },
+    {
+      "name": "compact enlarged RTL screenshot hit points and resize focus",
+      "status": "FAIL",
+      "error": "Error: Text enlargement or reflow invalid: {\"action\":{\"x\":76,\"y\":186,\"width\":220,\"height\":368,\"top\":186,\"right\":296,\"bottom\":554,\"left\":76},\"fontSize\":\"16px\",\"lineBoxes\":[{\"x\":110.71875,\"y\":204,\"width\":169.28125,\"height\":19,\"top\":204,\"right\":280,\"bottom\":223,\"left\":110.71875},{\"x\":104.609375,\"y\":228,\"width\":175.390625,\"height\":19,\"top\":228,\"right\":280,\"bottom\":247,\"left\":104.609375},{\"x\":92.0625,\"y\":252,\"width\":187.9375,\"height\":19,\"top\":252,\"right\":280,\"bottom\":271,\"left\":92.0625},{\"x\":92.109375,\"y\":276,\"width\":100.65625,\"height\":19,\"top\":276,\"right\":192.765625,\"bottom\":295,\"left\":92.109375},{\"x\":192.765625,\"y\":276,\"width\":87.234375,\"height\":19,\"top\":276,\"right\":280,\"bottom\":295,\"left\":192.765625},{\"x\":121.65625,\"y\":300,\"width\":67.421875,\"height\":19,\"top\":300,\"right\":189.078125,\"bottom\":319,\"left\":121.65625},{\"x\":189.078125,\"y\":300,\"width\":90.921875,\"height\":19,\"top\":300,\"right\":280,\"bottom\":319,\"left\":189.078125},{\"x\":142.609375,\"y\":324,\"width\":137.390625,\"height\":19,\"top\":324,\"right\":280,\"bottom\":343,\"left\":142.609375},{\"x\":97.34375,\"y\":348,\"width\":182.65625,\"height\":19,\"top\":348,\"right\":280,\"bottom\":367,\"left\":97.34375},{\"x\":95.015625,\"y\":372,\"width\":184.984375,\"height\":19,\"top\":372,\"right\":280,\"bottom\":391,\"left\":95.015625},{\"x\":96.703125,\"y\":396,\"width\":139.875,\"height\":19,\"top\":396,\"right\":236.578125,\"bottom\":415,\"left\":96.703125},{\"x\":236.578125,\"y\":396,\"width\":43.421875,\"height\":19,\"top\":396,\"right\":280,\"bottom\":415,\"left\":236.578125},{\"x\":105.625,\"y\":420,\"width\":122.671875,\"height\":19,\"top\":420,\"right\":228.296875,\"bottom\":439,\"left\":105.625},{\"x\":228.296875,\"y\":420,\"width\":51.703125,\"height\":19,\"top\":420,\"right\":280,\"bottom\":439,\"left\":228.296875},{\"x\":130.609375,\"y\":444,\"width\":149.390625,\"height\":19,\"top\":444,\"right\":280,\"bottom\":463,\"left\":130.609375},{\"x\":115.140625,\"y\":468,\"width\":164.859375,\"height\":19,\"top\":468,\"right\":280,\"bottom\":487,\"left\":115.140625},{\"x\":97.09375,\"y\":492,\"width\":182.90625,\"height\":19,\"top\":492,\"right\":280,\"bottom\":511,\"left\":97.09375},{\"x\":92.40625,\"y\":516,\"width\":187.59375,\"height\":19,\"top\":516,\"right\":280,\"bottom\":535,\"left\":92.40625}],\"textWidth\":220,\"textScrollWidth\":220,\"point\":{\"x\":106,\"y\":216},\"hit\":\"layout-filled\",\"pageWidth\":320,\"viewport\":320}"
+    }
+  ],
+  "console": [],
+  "images": [
+    "test-results/ui-review/2026-11-28/card-action-area/chromium/controls-v4/compact-enlarged-rtl-dark.png"
+  ],
+  "finishedAt": "2026-11-29T17:39:00.651Z"
+}

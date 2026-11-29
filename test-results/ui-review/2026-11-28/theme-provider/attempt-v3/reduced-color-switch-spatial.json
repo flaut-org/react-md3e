@@ -1,0 +1,159 @@
+{
+  "start": {
+    "root": {
+      "x": 16,
+      "y": 125.46875,
+      "width": 720,
+      "height": 623
+    },
+    "child": {
+      "x": 16,
+      "y": 125.46875,
+      "width": 180,
+      "height": 30
+    }
+  },
+  "rules": [
+    {
+      "id": "root-x",
+      "kind": "range",
+      "target": "root",
+      "metric": "x",
+      "min": 16,
+      "max": 16
+    },
+    {
+      "id": "root-y",
+      "kind": "range",
+      "target": "root",
+      "metric": "y",
+      "min": 125.46875,
+      "max": 125.46875
+    },
+    {
+      "id": "root-width",
+      "kind": "range",
+      "target": "root",
+      "metric": "width",
+      "min": 720,
+      "max": 720
+    },
+    {
+      "id": "root-height",
+      "kind": "range",
+      "target": "root",
+      "metric": "height",
+      "min": 623,
+      "max": 623
+    },
+    {
+      "id": "child-x",
+      "kind": "range",
+      "target": "child",
+      "metric": "x",
+      "min": 16,
+      "max": 16
+    },
+    {
+      "id": "child-y",
+      "kind": "range",
+      "target": "child",
+      "metric": "y",
+      "min": 125.46875,
+      "max": 125.46875
+    },
+    {
+      "id": "child-width",
+      "kind": "range",
+      "target": "child",
+      "metric": "width",
+      "min": 180,
+      "max": 180
+    },
+    {
+      "id": "child-height",
+      "kind": "range",
+      "target": "child",
+      "metric": "height",
+      "min": 30,
+      "max": 30
+    },
+    {
+      "id": "root-parent-x",
+      "kind": "relative",
+      "target": "root",
+      "other": "parent",
+      "metric": "x",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "id": "root-parent-width",
+      "kind": "relative",
+      "target": "root",
+      "other": "parent",
+      "metric": "width",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "id": "child-contained",
+      "kind": "containment",
+      "target": "child",
+      "boundary": "root"
+    }
+  ],
+  "analysis": {
+    "violations": [],
+    "coverage": [
+      {
+        "rule": "root-x",
+        "samples": 34
+      },
+      {
+        "rule": "root-y",
+        "samples": 34
+      },
+      {
+        "rule": "root-width",
+        "samples": 34
+      },
+      {
+        "rule": "root-height",
+        "samples": 34
+      },
+      {
+        "rule": "child-x",
+        "samples": 34
+      },
+      {
+        "rule": "child-y",
+        "samples": 34
+      },
+      {
+        "rule": "child-width",
+        "samples": 34
+      },
+      {
+        "rule": "child-height",
+        "samples": 34
+      },
+      {
+        "rule": "root-parent-x",
+        "samples": 34
+      },
+      {
+        "rule": "root-parent-width",
+        "samples": 34
+      },
+      {
+        "rule": "child-contained",
+        "samples": 34
+      }
+    ],
+    "insufficient": [],
+    "maxFrameGapMs": 34.40000003576279,
+    "truncated": false,
+    "samplingAdequate": true
+  }
+}

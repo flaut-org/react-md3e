@@ -1,0 +1,84 @@
+{
+  "at": "2026-11-29T18:50:35.684Z",
+  "node": "v26.13.1",
+  "ssr": {
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "hasGroup": true,
+    "hasSelected": true,
+    "length": 43732
+  },
+  "rsc": {
+    "status": 200,
+    "contentType": "text/x-component",
+    "length": 5440,
+    "componentReferenceLines": [
+      "a:I[94672,[\"$2\",\"$8\",\"$9\"],\"SegmentedButton\"]",
+      "b:I[97004,[\"$2\",\"$8\",\"$9\"],\"ButtonSegment\"]",
+      "c:\"SegmentedButtonDemo\"",
+      "7:[[\"children\",{\"s\":\"__PAGE__\",\"h\":512,\"d\":{\"r\":[\"$\",\"$1\",\"c\",{\"children\":[[\"$\",\"div\",null,{\"className\":\"t18l6vzx\",\"data-md3-theme\":\"\",\"data-color-scheme\":\"light\",\"style\":\"$undefined\",\"children\":[\"$\",\"main\",null,{\"children\":[[\"$\",\"h1\",null,{\"children\":\"Segmented buttons\"}],[\"$\",\"section\",null,{\"children\":[[\"$\",\"h2\",null,{\"children\":\"Server composition\"}],[\"$\",\"$La\",null,{\"aria-label\":\"Calendar view\",\"defaultValue\":\"week\",\"data-testid\":\"server-segments\",\"children\":[[\"$\",\"$Lb\",null,{\"value\":\"day\",\"children\":\"Day\"}],[\"$\",\"$Lb\",null,{\"value\":\"week\",\"children\":\"Week\"}],[\"$\",\"$Lb\",null,{\"value\":\"month\",\"children\":\"Month\"}]]}]]}],[\"$\",\"$Ld\",null,{}]]}]}],[[\"$\",\"link\",\"0\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/2mkfeebc5trcr.css\",\"precedence\":\"next\",\"crossOrigin\":\"$undefined\",\"nonce\":\"$undefined\"}],[\"$\",\"link\",\"1\",{\"rel\":\"stylesheet\",\"href\":\"/_next/static/chunks/0xuqfcuvwfj_w.css\",\"prec"
+    ]
+  },
+  "modules": [
+    {
+      "file": "packages/react-md3e/dist/components/segmented-button/segmented-button.component.js",
+      "start": [
+        "\"use client\";",
+        "import { jsx, jsxs } from \"react/jsx-runtime\";",
+        "import { useState, useRef, useEffect } from \"react\";",
+        "import { ToggleGroup } from \"@base-ui/react/toggle-group\";",
+        "import { DirectionProvider } from \"@base-ui/react/direction-provider\";",
+        "import { useInheritedDirection } from \"../../internal/hooks/use-inherited-direction.hook.js\";",
+        "import { SegmentedButtonContext } from \"./contexts/segmented-button.context.js\";",
+        "import { segmentedButtonRoot } from \"./segmented-button.styles.js\";",
+        "const toValues = (value) => typeof value === \"string\" ? [value] : [...value ?? []];",
+        "function SegmentedButton({"
+      ]
+    },
+    {
+      "file": "packages/react-md3e/dist/components/segmented-button/button-segment/button-segment.component.js",
+      "start": [
+        "\"use client\";",
+        "import { jsx, jsxs } from \"react/jsx-runtime\";",
+        "import { useContext } from \"react\";",
+        "import { Toggle } from \"@base-ui/react/toggle\";",
+        "import { mergeProps } from \"@base-ui/react/merge-props\";",
+        "import { useRipple } from \"../../../internal/hooks/use-ripple.hook.js\";",
+        "import { rippleSurface } from \"../../../internal/ripple/ripple.styles.js\";",
+        "import { SegmentedButtonContext } from \"../contexts/segmented-button.context.js\";",
+        "import { buttonSegmentContainer, buttonSegmentContent, buttonSegmentIconSlot, buttonSegmentSelectedIcon, buttonSegmentUnselectedIcon, buttonSegmentIcon, buttonSegmentLabel, buttonSegmentRoot } from \"../segmented-button.styles.js\";",
+        "function ButtonSegment({"
+      ]
+    },
+    {
+      "file": "packages/react-md3e/dist/theme/theme-provider/theme-provider.component.js",
+      "start": [
+        "import { jsx } from \"react/jsx-runtime\";",
+        "import { themeScope } from \"./theme-provider.styles.js\";",
+        "function ThemeProvider({",
+        "  theme,",
+        "  colorScheme = \"system\",",
+        "  className,",
+        "  style,",
+        "  children,",
+        "  ...props",
+        "}) {"
+      ]
+    },
+    {
+      "file": "packages/react-md3e/dist/components/segmented-button/segmented-button.styles.js",
+      "start": [
+        "import \"../../styles/components/segmented-button/segmented-button.styles.wyw-in-js-CbKcHm3k.css\";",
+        "                                                                                                 ",
+        "/* empty css                                      */",
+        "const segmentedButtonRoot = \"s1yoxbjg\";",
+        "const buttonSegmentRoot = \"b168uh4a\";",
+        "const buttonSegmentContainer = \"bepuvmk\";",
+        "const buttonSegmentContent = \"b1mkyv6j\";",
+        "const buttonSegmentIcon = \"b3secic\";",
+        "const buttonSegmentIconSlot = \"b1g2npf0\";",
+        "const buttonSegmentSelectedIcon = \"b15zueql\";"
+      ]
+    }
+  ]
+}

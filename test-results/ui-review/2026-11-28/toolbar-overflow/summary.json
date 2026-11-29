@@ -1,0 +1,232 @@
+{
+  "component": "ToolbarOverflow",
+  "slug": "toolbar-overflow",
+  "reviewer": "/root/qa_toolbar_overflow",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "discoverySavedAt": "2026-11-29T21:51:46.949Z",
+  "firstUiCheckAt": "2026-11-29T21:54:14.563Z",
+  "completedAt": "2026-11-29T22:09:14.389Z",
+  "overallResult": "FAIL",
+  "browsers": [
+    {
+      "name": "Chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "Firefox",
+      "version": "157.0",
+      "environmentControl": "Per-agent CFFIXED_USER_HOME isolated directory"
+    },
+    {
+      "name": "WebKit",
+      "version": "27.2"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/toolbar-overflow/cross-browser-results.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/event-controls-v2-results.json"
+      ],
+      "limits": "TO-F01/02; narrow distribution/shared selection pass."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/toolbar-overflow/cross-browser-results.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/main-results.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/event-controls-v2-results.json"
+      ],
+      "limits": "TO-F02; settled focus/resize/cancel paths pass."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/toolbar-overflow/chromium-hidden.png",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/narrow-open.png",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/vertical-rtl-dark.png"
+      ],
+      "limits": "TO-F01; A5 tiny-reveal quality and Figma parity unverified."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/toolbar-overflow/motion-v3-analysis.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/motion-v4-analysis.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/normal-v3-contact.png",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/normal-parent-contact.png",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/reduced-v4-contact.png"
+      ],
+      "limits": "Paired geometry/native interpolation scopes pass; A5 tiny-reveal legibility unresolved. Retained earlier inadequate runs do not pass."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/toolbar-overflow/cross-browser-results.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/main-results.json"
+      ],
+      "limits": "TO-F01 retains hidden layout. Normal resize/local-scroll contracts pass."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/toolbar-overflow/cross-browser-results.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/hidden-keyboard-results.json"
+      ],
+      "limits": "TO-F01; A3 unfiltered upstream guards remain unresolved; no physical AT."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/toolbar-overflow/cross-browser-results.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/hidden-keyboard-results.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/rtl-keyboard-results.json"
+      ],
+      "limits": "TO-F01 Chromium/Firefox hidden Tab access; ordinary settled menu/Tab paths pass all3."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/toolbar-overflow/cross-browser-results.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/mobile-large-touch.png"
+      ],
+      "limits": "Chromium emulated390px open/item tap only; physical touch unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/toolbar-overflow/main-results.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/investigation-v2-results.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/final-boundaries-results.json"
+      ],
+      "limits": "Declared finite width/fractional/open-resize/200%/long scenarios pass, with stated never-scroll and minimum-size exceptions."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/toolbar-overflow/event-controls-v2-results.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/main-results.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/nested-dialog.png"
+      ],
+      "limits": "TO-F02 shared Menu routing; clipped/nested Dialog/local-scroll scopes pass."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/toolbar-overflow/cross-browser-results.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/final-boundaries-results.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/chromium-forced-colors.png",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/long-200-rtl-standard.png"
+      ],
+      "limits": "Light/dark/forest and actual standard damping0.9 tested. WebKit forced-color adjustment unsupported, real substitution not established."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/toolbar-overflow/rtl-keyboard-results.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/vertical-rtl-dark.png",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/long-200-rtl-standard.png"
+      ],
+      "limits": "Horizontal/vertical logical navigation, menu/open/Escape and large-content visible geometry tested."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/toolbar-overflow/investigation-v2-results.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/production-toolbars.html",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/production-next-overflow.png"
+      ],
+      "limits": "Production HTML200/CSS/ready marker plus real Archive action1/trigger restoration; no captured hydration errors."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/toolbar-overflow/production-toolbars-flight.txt",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/investigation-v2-results.json"
+      ],
+      "limits": "Actual text/x-component/ToolbarDemo reference; direct server-authored Overflow boundary and bundle validation not executed."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/toolbar-overflow/cross-browser-results.json",
+        "test-results/ui-review/2026-11-28/toolbar-overflow/event-controls-v2-results.json"
+      ],
+      "limits": "Both defects reproduce in Chromium156/Firefox157/WebKit27.2. Real Safari/iOS and cross-engine motion interpolation unverified."
+    }
+  ],
+  "findingsCount": 2,
+  "confirmedFindingsCount": 2,
+  "methodologyGaps": [
+    "Prior toolbar design-document validation claims were exposed before discovery; recorded and excluded as oracles.",
+    "No matching ToolbarOverflow requirements in the registry; regression recommendations are diagnostic only.",
+    "First motion run included arbitrary relative-item limits and an opening56.4ms rAF gap; retained as inadequate/invalid, corrected formula/unchanged-threshold runs separate.",
+    "Motion v2 strict-selector and initial production hidden-marker timeout were fixture artifacts preserved and rerun.",
+    "Unfiltered axe focus-guard findings corroborate shared upstream investigation; no rule exclusions or AT harmlessness claim."
+  ],
+  "unverified": [
+    "Figma subtree and pixel parity",
+    "Physical screen readers/VoiceOver, touch devices and iOS/Safari",
+    "A5 tiny initial menu-reveal glyph legibility / exact official animation reference",
+    "WebKit real forced-color substitution (CSS.supports=false)",
+    "Direct server-authored ToolbarOverflow RSC client boundary and standalone package validation",
+    "Cross-engine native motion interpolation; native temporal evidence here is Chromium"
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/toolbar-overflow/storybook-open.png",
+    "test-results/ui-review/2026-11-28/toolbar-overflow/narrow-open.png",
+    "test-results/ui-review/2026-11-28/toolbar-overflow/vertical-rtl-dark.png",
+    "test-results/ui-review/2026-11-28/toolbar-overflow/chromium-hidden.png",
+    "test-results/ui-review/2026-11-28/toolbar-overflow/mobile-large-touch.png",
+    "test-results/ui-review/2026-11-28/toolbar-overflow/nested-dialog.png",
+    "test-results/ui-review/2026-11-28/toolbar-overflow/production-next-overflow.png",
+    "test-results/ui-review/2026-11-28/toolbar-overflow/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/toolbar-overflow/webkit-event-controls-v2.png",
+    "test-results/ui-review/2026-11-28/toolbar-overflow/event-count-summary.png",
+    "test-results/ui-review/2026-11-28/toolbar-overflow/long-200-rtl-standard.png",
+    "test-results/ui-review/2026-11-28/toolbar-overflow/normal-v3-contact.png",
+    "test-results/ui-review/2026-11-28/toolbar-overflow/reduced-v4-contact.png",
+    "test-results/ui-review/2026-11-28/toolbar-overflow/initial-gap-contact.png",
+    "test-results/ui-review/2026-11-28/toolbar-overflow/normal-parent-contact.png",
+    "test-results/ui-review/2026-11-28/toolbar-overflow/native-frames/normal-v3-1.96.png",
+    "test-results/ui-review/2026-11-28/toolbar-overflow/native-frames/normal-v3-2.16.png",
+    "test-results/ui-review/2026-11-28/toolbar-overflow/native-frames/normal-v3-5.84.png",
+    "test-results/ui-review/2026-11-28/toolbar-overflow/source-local/official-overflow-guideline.png"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/toolbar-overflow/source-access-control.json"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/toolbar-overflow/source-local/"
+  ],
+  "consolidation": [
+    {
+      "findingId": "TO-F01",
+      "group": "native-hidden-styling",
+      "note": "Independently confirmed ToolbarOverflow root; merge with parent shared issue."
+    },
+    {
+      "findingId": "TO-F02",
+      "group": "menu-ancestor-click-duplication",
+      "note": "One new shared Menu+ToolbarOverflow finding. Root cause unknown; separate from submenu cancellation policy."
+    }
+  ],
+  "browserCleanup": "All owned contexts/browsers closed by each completed runner; no shared service stopped.",
+  "baselineReview": "No candidates generated or approval submitted; human signoff UNVERIFIED."
+}

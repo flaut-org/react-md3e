@@ -1,0 +1,103 @@
+{
+  "at": "2026-11-28T23:34:29.931Z",
+  "interruptions": [
+    {
+      "reducedMotion": "no-preference",
+      "runningBeforeClick": 2,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 12
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 12
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 12
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 44.299999952316284,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "distinctPoses": 9,
+      "remaining": 0,
+      "events": [
+        {
+          "type": "overlay-cancel"
+        }
+      ]
+    },
+    {
+      "reducedMotion": "reduce",
+      "runningBeforeClick": 0,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 6
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 6
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 6
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 20.30000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "distinctPoses": 2,
+      "remaining": 0,
+      "events": [
+        {
+          "type": "overlay-cancel"
+        }
+      ]
+    }
+  ],
+  "firefoxControl": {
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "actions-in-popup",
+          "samples": 88
+        },
+        {
+          "rule": "cancel-in-actions",
+          "samples": 88
+        },
+        {
+          "rule": "confirm-in-actions",
+          "samples": 88
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 22,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctPoses": 47,
+    "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/dialog-actions/videos/page@af919264749c88c158eddd5ed80f1886.webm"
+  },
+  "touchHidden": {
+    "innerWidth": 360,
+    "clientWidth": 360,
+    "events": [
+      {
+        "type": "hidden-activation"
+      }
+    ]
+  }
+}

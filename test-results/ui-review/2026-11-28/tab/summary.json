@@ -1,0 +1,267 @@
+{
+  "component": "Tab",
+  "slug": "tab",
+  "overallResult": "FAIL",
+  "discoverySavedAt": "2026-11-29T20:40:55.837Z",
+  "firstUiCheckAt": "2026-11-29T20:43:12.028Z",
+  "reportSavedAt": "2026-11-29T20:59:36.488Z",
+  "worktree": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "inventorySha256": "600d3d7a3b99f5319490d9b33fdc182752effa551289779c9ae87238219247e3",
+  "browsers": [
+    {
+      "engine": "Chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "engine": "Firefox",
+      "version": "157.0",
+      "environmentControl": "Isolated CFFIXED_USER_HOME, no real user data modified"
+    },
+    {
+      "engine": "WebKit",
+      "version": "27.2"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab/report.md",
+        "test-results/ui-review/2026-11-28/tab/matrix-summary.json",
+        "test-results/ui-review/2026-11-28/tab/integration-extra.json"
+      ],
+      "limits": "TAB-04/06/07 state/forms/cancellation pass within executed scope; native hidden fails TAB-F01."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab/report.md",
+        "test-results/ui-review/2026-11-28/tab/matrix-summary.json",
+        "test-results/ui-review/2026-11-28/tab/integration-extra.json"
+      ],
+      "limits": "Normal pointer/keyboard behavior works; hidden Tab remains activatable."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab/report.md",
+        "test-results/ui-review/2026-11-28/tab/matrix-summary.json",
+        "test-results/ui-review/2026-11-28/tab/integration-extra.json"
+      ],
+      "limits": "Viewed light/dark/RTL/focus/native evidence; inherited fieldset-disabled styling fails TAB-F02."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab/report.md",
+        "test-results/ui-review/2026-11-28/tab/matrix-summary.json",
+        "test-results/ui-review/2026-11-28/tab/integration-extra.json"
+      ],
+      "limits": "Normal3-engine shared paired-rect/native-frame evidence adequate; Chromium reduced maxgaps51.5/50.9ms exceed50ms. Full standard/secondary motion not swept."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab/report.md",
+        "test-results/ui-review/2026-11-28/tab/matrix-summary.json",
+        "test-results/ui-review/2026-11-28/tab/integration-extra.json"
+      ],
+      "limits": "Motion target/label bounds stable, but hidden Tab consumes layout; precise RTL target edge unresolved."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab/report.md",
+        "test-results/ui-review/2026-11-28/tab/matrix-summary.json",
+        "test-results/ui-review/2026-11-28/tab/integration-extra.json"
+      ],
+      "limits": "Normal axe/names/disabled native checks pass; hidden Tab AX-exposed; custom Panel-ID association defect routed owner. WebKit forced-color substitution unsupported."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab/report.md",
+        "test-results/ui-review/2026-11-28/tab/matrix-summary.json",
+        "test-results/ui-review/2026-11-28/tab/integration-extra.json"
+      ],
+      "limits": "Normal fresh keyboard/pointer-first entry/exit and disabled handling pass3 engines; hidden Tab takes ArrowLeft focus and Space activation."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab/report.md",
+        "test-results/ui-review/2026-11-28/tab/matrix-summary.json",
+        "test-results/ui-review/2026-11-28/tab/integration-extra.json"
+      ],
+      "limits": "Real emulated tap Chromium/WebKit at actual320px viewport and Chromium CDP horizontal swipe; no physical-device/WebKit swipe claim."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab/report.md",
+        "test-results/ui-review/2026-11-28/tab/matrix-summary.json",
+        "test-results/ui-review/2026-11-28/tab/integration-extra.json"
+      ],
+      "limits": "320px,280px parent, large typography, resize/RTL exercised; exact0.53125px target edge exceeds0.5px criterion."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab/report.md",
+        "test-results/ui-review/2026-11-28/tab/matrix-summary.json",
+        "test-results/ui-review/2026-11-28/tab/integration-extra.json"
+      ],
+      "limits": "Forms/fieldset activation/nested overlays/outer state pass; native hidden and routed custom Panel-ID mapping fail."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab/report.md",
+        "test-results/ui-review/2026-11-28/tab/matrix-summary.json",
+        "test-results/ui-review/2026-11-28/tab/integration-extra.json"
+      ],
+      "limits": "Light/material, forest dark, expressive large RTL viewed; inherited disabled state remains visually enabled."
+    },
+    {
+      "category": "RTL",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab/report.md",
+        "test-results/ui-review/2026-11-28/tab/matrix-summary.json",
+        "test-results/ui-review/2026-11-28/tab/integration-extra.json"
+      ],
+      "limits": "Static RTL interactions/local scrolling/resize work all3; exact target edge unresolved. Dynamic inherited direction handled by parent owner, not retaken."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab/report.md",
+        "test-results/ui-review/2026-11-28/tab/matrix-summary.json",
+        "test-results/ui-review/2026-11-28/tab/integration-extra.json"
+      ],
+      "limits": "Actual production Next JS-off server-selected/streamed content and successful hydration/selection/associations/no console errors."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab/report.md",
+        "test-results/ui-review/2026-11-28/tab/matrix-summary.json",
+        "test-results/ui-review/2026-11-28/tab/integration-extra.json"
+      ],
+      "limits": "Server-authored route, actual HTTP200 text/x-component/client reference and emitted interactive client boundary inspected."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab/report.md",
+        "test-results/ui-review/2026-11-28/tab/matrix-summary.json",
+        "test-results/ui-review/2026-11-28/tab/integration-extra.json"
+      ],
+      "limits": "Actual Chromium156.0.8078.4 Firefox157.0 WebKit27.2; both own defects reproduce all3. Retained platform/motion limits."
+    }
+  ],
+  "findingsCount": 2,
+  "findings": [
+    {
+      "id": "TAB-F01",
+      "title": "Tab overrides the native hidden attribute and leaves hidden choices operable",
+      "severity": "medium",
+      "priority": "P2",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "TAB-F02",
+      "title": "Fieldset-disabled Tabs retain enabled colors and hover/press feedback",
+      "severity": "low",
+      "priority": "P3",
+      "confidence": "confirmed"
+    }
+  ],
+  "methodologyGaps": [
+    "Existing Tab tests omit native hidden/fieldset interaction-state controls, custom Panel IDs and fresh pointer-first composite entry.",
+    "Existing endpoint/direct-focus assertions do not certify paired intermediate motion/native interpolation or first-entry keyboard behavior.",
+    "Initial unconditional primary label-center hypothesis challenged by valid official inline-group reference; retained as unresolved rather than fitted to implementation.",
+    "Fractional RTL target geometry challenged predeclared0.5px full-target edge criterion; no silent relaxation.",
+    "Native media extraction needed explicit libvpx-vp9 decoder; out-of-range final control seek retained."
+  ],
+  "unverified": [
+    "Chromium reduced-motion complete temporal coverage: initial51.5ms and clean real-clock control50.9ms maxgap exceed predeclared50ms.",
+    "Exact leading-icon primary indicator label-vs-content-group alignment adaptation.",
+    "Exact Chromium RTL last-target left containment0.53125px outside row against0.5px tolerance; no text obstruction shown.",
+    "WebKit real forced-color adjustment unsupported by native capability control.",
+    "Full standard/secondary motion trajectories, physical devices/keyboards, assistive technologies, Figma/historic focus-video parity, canonical Linux baseline review and performance profiling.",
+    "Fixes and independent fix re-verification pending: audit-only scope."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/tab/storybook-primary.png",
+    "test-results/ui-review/2026-11-28/tab/harness-basic-initial.png",
+    "test-results/ui-review/2026-11-28/tab/chromium-presentation-light.png",
+    "test-results/ui-review/2026-11-28/tab/firefox-presentation-light.png",
+    "test-results/ui-review/2026-11-28/tab/webkit-compact-rtl.png",
+    "test-results/ui-review/2026-11-28/tab/chromium-presentation-forest-dark.png",
+    "test-results/ui-review/2026-11-28/tab/chromium-presentation-rtl-big-narrow.png",
+    "test-results/ui-review/2026-11-28/tab/chromium-native-hidden-fieldset.png",
+    "test-results/ui-review/2026-11-28/tab/chromium-interop-inherited-disabled-press.png",
+    "test-results/ui-review/2026-11-28/tab/chromium-nested-overlay.png",
+    "test-results/ui-review/2026-11-28/tab/chromium-normal-settled.png",
+    "test-results/ui-review/2026-11-28/tab/chromium-secondary-focus.png",
+    "test-results/ui-review/2026-11-28/tab/chromium-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/tab/firefox-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/tab/webkit-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/tab/chromium-reduced-native-contact.png",
+    "test-results/ui-review/2026-11-28/tab/firefox-reduced-native-contact.png",
+    "test-results/ui-review/2026-11-28/tab/webkit-reduced-native-contact.png",
+    "test-results/ui-review/2026-11-28/tab/chromium-reduced-control-native-contact.png",
+    "test-results/ui-review/2026-11-28/tab/chromium-forced-focus.png",
+    "test-results/ui-review/2026-11-28/tab/firefox-forced-focus.png",
+    "test-results/ui-review/2026-11-28/tab/webkit-forced-focus.png",
+    "test-results/ui-review/2026-11-28/tab/next-tabs-before-hydration.png",
+    "test-results/ui-review/2026-11-28/tab/next-tabs-hydrated.png",
+    "test-results/ui-review/2026-11-28/tab/chromium-touch-basic.png",
+    "test-results/ui-review/2026-11-28/tab/chromium-touch-scroll.png",
+    "test-results/ui-review/2026-11-28/tab/chromium-interop-hidden-confirmation.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/tab/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/tab/source-access-control.json",
+    "test-results/ui-review/2026-11-28/tab/source-access-addenda.json"
+  ],
+  "routedObservations": [
+    {
+      "id": "TAB-A03",
+      "owner": "TabPanel / family integration",
+      "status": "FAIL",
+      "note": "Custom Panel id causes nonexistent Tab aria-controls; generated and Tab-only custom ID positive controls pass all3; no duplicate own finding.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab/matrix-summary.json"
+      ]
+    },
+    {
+      "id": "TAB-A06",
+      "owner": "TabList / parent indicator",
+      "status": "UNVERIFIED",
+      "note": "Inline primary label-sized underline centered16px before label; valid official grouped-content alternative challenges oracle, no confirmed defect.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab/anomaly-geometry.json"
+      ]
+    }
+  ],
+  "resourcesClosed": true,
+  "publication": "Do not publish source-local wholesale references; metadata, paraphrased report, own diagnostics and inspected screenshot/native-frame evidence are separate. No Issues/uploads/baseline approvals performed."
+}

@@ -1,0 +1,143 @@
+{
+  "rules": [
+    {
+      "id": "TT-13-viewport",
+      "kind": "containment",
+      "target": "popup",
+      "boundary": "viewport"
+    },
+    {
+      "id": "TT-13-left-gutter",
+      "kind": "range",
+      "target": "popup",
+      "metric": "x",
+      "min": 8,
+      "max": 632
+    },
+    {
+      "id": "TT-13-right-gutter",
+      "kind": "range",
+      "target": "popup",
+      "metric": "right",
+      "min": 8,
+      "max": 632
+    },
+    {
+      "id": "TT-13-top-gutter",
+      "kind": "range",
+      "target": "popup",
+      "metric": "y",
+      "min": 8,
+      "max": 472
+    },
+    {
+      "id": "TT-13-bottom-gutter",
+      "kind": "range",
+      "target": "popup",
+      "metric": "bottom",
+      "min": 8,
+      "max": 472
+    },
+    {
+      "id": "TT-13-anchor-x",
+      "kind": "range",
+      "target": "trigger",
+      "metric": "x",
+      "min": 219.5,
+      "max": 220.5
+    },
+    {
+      "id": "TT-13-anchor-y",
+      "kind": "range",
+      "target": "trigger",
+      "metric": "y",
+      "min": 215.5,
+      "max": 216.5
+    },
+    {
+      "id": "TT-13-gap",
+      "kind": "gap",
+      "target": "trigger",
+      "other": "popup",
+      "axis": "y",
+      "min": 3,
+      "max": 1000
+    },
+    {
+      "id": "TT-13-action-contained",
+      "kind": "containment",
+      "target": "action",
+      "boundary": "popup"
+    },
+    {
+      "id": "TT-13-headline-contained",
+      "kind": "containment",
+      "target": "headline",
+      "boundary": "popup"
+    },
+    {
+      "id": "TT-13-body-contained",
+      "kind": "containment",
+      "target": "body",
+      "boundary": "popup"
+    }
+  ],
+  "options": {
+    "tolerancePx": 1,
+    "maxFrameGapMs": 50,
+    "minSamples": 5
+  },
+  "result": {
+    "violations": [],
+    "coverage": [
+      {
+        "rule": "TT-13-viewport",
+        "samples": 69
+      },
+      {
+        "rule": "TT-13-left-gutter",
+        "samples": 69
+      },
+      {
+        "rule": "TT-13-right-gutter",
+        "samples": 69
+      },
+      {
+        "rule": "TT-13-top-gutter",
+        "samples": 69
+      },
+      {
+        "rule": "TT-13-bottom-gutter",
+        "samples": 69
+      },
+      {
+        "rule": "TT-13-anchor-x",
+        "samples": 154
+      },
+      {
+        "rule": "TT-13-anchor-y",
+        "samples": 154
+      },
+      {
+        "rule": "TT-13-gap",
+        "samples": 69
+      },
+      {
+        "rule": "TT-13-action-contained",
+        "samples": 69
+      },
+      {
+        "rule": "TT-13-headline-contained",
+        "samples": 69
+      },
+      {
+        "rule": "TT-13-body-contained",
+        "samples": 69
+      }
+    ],
+    "insufficient": [],
+    "maxFrameGapMs": 45,
+    "truncated": false,
+    "samplingAdequate": true
+  }
+}

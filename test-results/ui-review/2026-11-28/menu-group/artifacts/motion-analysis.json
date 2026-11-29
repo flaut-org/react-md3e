@@ -1,0 +1,2408 @@
+{
+  "startedAt": "2026-11-29T18:25:51.679Z",
+  "runs": [
+    {
+      "reducedMotion": "no-preference",
+      "errors": [],
+      "openTime": 674.3999999761581,
+      "closeTime": 1374.199999988079,
+      "settled": {
+        "menu": {
+          "x": 24,
+          "y": 190,
+          "width": 240,
+          "height": 232
+        },
+        "caption1": {
+          "x": 44,
+          "y": 202,
+          "width": 200,
+          "height": 16
+        },
+        "caption2": {
+          "x": 44,
+          "y": 344,
+          "width": 200,
+          "height": 16
+        }
+      },
+      "rules": [
+        {
+          "id": "MG-M1-aligned-x",
+          "kind": "relative",
+          "target": "first",
+          "other": "second",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "MG-M1-width",
+          "kind": "relative",
+          "target": "first",
+          "other": "second",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "MG-M1-gap",
+          "kind": "gap",
+          "target": "first",
+          "other": "second",
+          "axis": "y",
+          "min": 0,
+          "max": 2.1
+        },
+        {
+          "id": "MG-M1-caption1-height",
+          "kind": "range",
+          "target": "caption1",
+          "metric": "height",
+          "min": 15.5,
+          "max": 16.5
+        },
+        {
+          "id": "MG-M1-caption2-height",
+          "kind": "range",
+          "target": "caption2",
+          "metric": "height",
+          "min": 15.5,
+          "max": 16.5
+        }
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MG-M1-aligned-x",
+            "samples": 59
+          },
+          {
+            "rule": "MG-M1-width",
+            "samples": 59
+          },
+          {
+            "rule": "MG-M1-gap",
+            "samples": 59
+          },
+          {
+            "rule": "MG-M1-caption1-height",
+            "samples": 59
+          },
+          {
+            "rule": "MG-M1-caption2-height",
+            "samples": 59
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 43.60000002384186,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 83,
+      "paired": 59,
+      "intermediate": 9,
+      "intermediateExamples": [
+        {
+          "time": 805.8999999761581,
+          "activeElement": "qa-menu",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 800,
+            "height": 640
+          },
+          "elements": {
+            "menu": {
+              "x": 24,
+              "y": 186.3722381591797,
+              "width": 240,
+              "height": 21.589614868164062,
+              "opacity": 0.275616,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "matrix(1, 0, 0, 0.0930587, 0, 0)",
+              "fontSize": "14px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": true,
+              "animations": 2
+            },
+            "first": {
+              "x": 24,
+              "y": 186.3722381591797,
+              "width": 240,
+              "height": 13.028213500976562,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "14px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "second": {
+              "x": 24,
+              "y": 199.58657836914062,
+              "width": 240,
+              "height": 8.375274658203125,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "14px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "caption1": {
+              "x": 44,
+              "y": 180.23341369628906,
+              "width": 200,
+              "height": 16,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "matrix(1, 0, 0, 10.7459, 0, 0)",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "base-ui-_r_7_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-one",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [
+                "qa-menu"
+              ],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "caption2": {
+              "x": 44,
+              "y": 193.44773864746094,
+              "width": 200,
+              "height": 16,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "matrix(1, 0, 0, 10.7459, 0, 0)",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "base-ui-_r_e_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-two",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [
+                "qa-menu"
+              ],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "text1": {
+              "x": 44,
+              "y": 180.23341369628906,
+              "width": 105.578125,
+              "height": 16,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "SPAN",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "base-ui-_r_7_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-one",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [
+                "qa-menu"
+              ],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "text2": {
+              "x": 44,
+              "y": 193.44773864746094,
+              "width": 76.296875,
+              "height": 16,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "SPAN",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "base-ui-_r_e_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-two",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [
+                "qa-menu"
+              ],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            }
+          }
+        },
+        {
+          "time": 822.3999999761581,
+          "activeElement": "qa-menu",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 800,
+            "height": 640
+          },
+          "elements": {
+            "menu": {
+              "x": 24,
+              "y": 187.18777465820312,
+              "width": 240,
+              "height": 68.89053344726562,
+              "opacity": 0.609658,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "matrix(1, 0, 0, 0.296942, 0, 0)",
+              "fontSize": "14px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": true,
+              "animations": 2
+            },
+            "first": {
+              "x": 24,
+              "y": 187.18777465820312,
+              "width": 240,
+              "height": 41.571868896484375,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "14px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "second": {
+              "x": 24,
+              "y": 229.35353088378906,
+              "width": 240,
+              "height": 26.724777221679688,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "14px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "caption1": {
+              "x": 44,
+              "y": 185.12660217285156,
+              "width": 200,
+              "height": 16,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "matrix(1, 0, 0, 3.36766, 0, 0)",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "base-ui-_r_7_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-one",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [
+                "qa-menu"
+              ],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "caption2": {
+              "x": 44,
+              "y": 227.29237365722656,
+              "width": 200,
+              "height": 16,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "matrix(1, 0, 0, 3.36766, 0, 0)",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "base-ui-_r_e_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-two",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "text1": {
+              "x": 44,
+              "y": 185.12660217285156,
+              "width": 105.578125,
+              "height": 16,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "SPAN",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "base-ui-_r_7_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-one",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [
+                "qa-menu"
+              ],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "text2": {
+              "x": 44,
+              "y": 227.29237365722656,
+              "width": 76.296875,
+              "height": 16,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "SPAN",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "base-ui-_r_e_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-two",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            }
+          }
+        },
+        {
+          "time": 839,
+          "activeElement": "qa-menu",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 800,
+            "height": 640
+          },
+          "elements": {
+            "menu": {
+              "x": 24,
+              "y": 188.1089324951172,
+              "width": 240,
+              "height": 122.31828308105469,
+              "opacity": 0.812712,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "matrix(1, 0, 0, 0.527234, 0, 0)",
+              "fontSize": "14px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 2
+            },
+            "first": {
+              "x": 24,
+              "y": 188.1089324951172,
+              "width": 240,
+              "height": 73.81275939941406,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "14px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "second": {
+              "x": 24,
+              "y": 262.9761657714844,
+              "width": 240,
+              "height": 47.4510498046875,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "14px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "caption1": {
+              "x": 44,
+              "y": 190.6536102294922,
+              "width": 200,
+              "height": 16.000015258789062,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "matrix(1, 0, 0, 1.89669, 0, 0)",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "base-ui-_r_7_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-one",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "caption2": {
+              "x": 44,
+              "y": 265.5208435058594,
+              "width": 200,
+              "height": 16,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "matrix(1, 0, 0, 1.89669, 0, 0)",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "base-ui-_r_e_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-two",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "text1": {
+              "x": 44,
+              "y": 190.6536102294922,
+              "width": 105.578125,
+              "height": 16.000015258789062,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "SPAN",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "base-ui-_r_7_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-one",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "text2": {
+              "x": 44,
+              "y": 265.5208435058594,
+              "width": 76.296875,
+              "height": 16,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "SPAN",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "base-ui-_r_e_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-two",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            }
+          }
+        },
+        {
+          "time": 855.6000000238419,
+          "activeElement": "qa-menu",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 800,
+            "height": 640
+          },
+          "elements": {
+            "menu": {
+              "x": 24,
+              "y": 188.94949340820312,
+              "width": 240,
+              "height": 171.07077026367188,
+              "opacity": 0.91585,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "matrix(1, 0, 0, 0.737374, 0, 0)",
+              "fontSize": "14px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 2
+            },
+            "first": {
+              "x": 24,
+              "y": 188.94949340820312,
+              "width": 240,
+              "height": 103.23236083984375,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "14px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "second": {
+              "x": 24,
+              "y": 293.6566162109375,
+              "width": 240,
+              "height": 66.3636474609375,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "14px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "caption1": {
+              "x": 44,
+              "y": 195.6969757080078,
+              "width": 200,
+              "height": 16,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "matrix(1, 0, 0, 1.35616, 0, 0)",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "base-ui-_r_7_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-one",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "caption2": {
+              "x": 44,
+              "y": 300.4040832519531,
+              "width": 200,
+              "height": 16,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "matrix(1, 0, 0, 1.35616, 0, 0)",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "base-ui-_r_e_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-two",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "text1": {
+              "x": 44,
+              "y": 195.6969757080078,
+              "width": 105.578125,
+              "height": 16,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "SPAN",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "base-ui-_r_7_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-one",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "text2": {
+              "x": 44,
+              "y": 300.4040832519531,
+              "width": 76.296875,
+              "height": 16,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "SPAN",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "base-ui-_r_e_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-two",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            }
+          }
+        },
+        {
+          "time": 872.3000000119209,
+          "activeElement": "qa-menu",
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 800,
+            "height": 640
+          },
+          "elements": {
+            "menu": {
+              "x": 24,
+              "y": 189.6048126220703,
+              "width": 240,
+              "height": 209.07887268066406,
+              "opacity": 0.962913,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "matrix(1, 0, 0, 0.901202, 0, 0)",
+              "fontSize": "14px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 2
+            },
+            "first": {
+              "x": 24,
+              "y": 189.6048126220703,
+              "width": 240,
+              "height": 126.16825866699219,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "14px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "second": {
+              "x": 24,
+              "y": 317.57550048828125,
+              "width": 240,
+              "height": 81.10818481445312,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "14px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "caption1": {
+              "x": 44,
+              "y": 199.62884521484375,
+              "width": 200,
+              "height": 16,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "matrix(1, 0, 0, 1.10963, 0, 0)",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "base-ui-_r_7_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-one",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "caption2": {
+              "x": 44,
+              "y": 327.59954833984375,
+              "width": 200,
+              "height": 16,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "matrix(1, 0, 0, 1.10963, 0, 0)",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "base-ui-_r_e_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-two",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "text1": {
+              "x": 44,
+              "y": 199.62884521484375,
+              "width": 105.578125,
+              "height": 16,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "SPAN",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "base-ui-_r_7_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-one",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            },
+            "text2": {
+              "x": 44,
+              "y": 327.59954833984375,
+              "width": 76.296875,
+              "height": 16,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "none",
+              "fontSize": "12px",
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "SPAN",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "base-ui-_r_e_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "group-two",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "qa-menu",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_6_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ],
+              "clippedBy": [],
+              "scrollbarX": false,
+              "scrollbarY": false,
+              "animations": 0
+            }
+          }
+        }
+      ],
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-group/artifacts/video/page@fe8902c2d6e2cb50b1d04ba177254250.webm",
+      "nativeClock": true,
+      "screenshotsDuringRecording": false
+    },
+    {
+      "reducedMotion": "reduce",
+      "errors": [],
+      "openTime": 664.3999999761581,
+      "closeTime": 1348.199999988079,
+      "settled": {
+        "menu": {
+          "x": 24,
+          "y": 190,
+          "width": 240,
+          "height": 232
+        },
+        "caption1": {
+          "x": 44,
+          "y": 202,
+          "width": 200,
+          "height": 16
+        },
+        "caption2": {
+          "x": 44,
+          "y": 344,
+          "width": 200,
+          "height": 16
+        }
+      },
+      "rules": [
+        {
+          "id": "MG-M1-aligned-x",
+          "kind": "relative",
+          "target": "first",
+          "other": "second",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "MG-M1-width",
+          "kind": "relative",
+          "target": "first",
+          "other": "second",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "MG-M1-gap",
+          "kind": "gap",
+          "target": "first",
+          "other": "second",
+          "axis": "y",
+          "min": 0,
+          "max": 2.1
+        },
+        {
+          "id": "MG-M1-caption1-height",
+          "kind": "range",
+          "target": "caption1",
+          "metric": "height",
+          "min": 15.5,
+          "max": 16.5
+        },
+        {
+          "id": "MG-M1-caption2-height",
+          "kind": "range",
+          "target": "caption2",
+          "metric": "height",
+          "min": 15.5,
+          "max": 16.5
+        }
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MG-M1-aligned-x",
+            "samples": 39
+          },
+          {
+            "rule": "MG-M1-width",
+            "samples": 39
+          },
+          {
+            "rule": "MG-M1-gap",
+            "samples": 39
+          },
+          {
+            "rule": "MG-M1-caption1-height",
+            "samples": 39
+          },
+          {
+            "rule": "MG-M1-caption2-height",
+            "samples": 39
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 42.69999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 84,
+      "paired": 39,
+      "intermediate": 0,
+      "intermediateExamples": [],
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-group/artifacts/video/page@300af468935ccd733f5d77b0823a0d4e.webm",
+      "nativeClock": true,
+      "screenshotsDuringRecording": false
+    }
+  ],
+  "finishedAt": "2026-11-29T18:25:56.349Z"
+}

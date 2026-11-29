@@ -1,0 +1,83 @@
+{
+  "at": "2026-11-29T18:15:10.475Z",
+  "checks": [
+    {
+      "browser": "chromium",
+      "name": "hidden root participates in actual Tab sequence",
+      "actualFocused": "Hidden root query",
+      "expected": "After visibility tests",
+      "status": "FAIL"
+    },
+    {
+      "browser": "chromium",
+      "name": "empty required input actually blocks Enter submission",
+      "status": "PASS",
+      "validity": {
+        "valid": false,
+        "missing": true
+      },
+      "logs": [
+        {
+          "time": 97,
+          "kind": "search",
+          "id": "required",
+          "event": "keydown",
+          "native": true,
+          "value": ""
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "name": "hidden root participates in actual Tab sequence",
+      "actualFocused": "Hidden root query",
+      "expected": "After visibility tests",
+      "status": "FAIL"
+    },
+    {
+      "browser": "firefox",
+      "name": "empty required input actually blocks Enter submission",
+      "status": "PASS",
+      "validity": {
+        "valid": false,
+        "missing": true
+      },
+      "logs": [
+        {
+          "time": 269,
+          "kind": "search",
+          "id": "required",
+          "event": "keydown",
+          "native": true,
+          "value": ""
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "name": "hidden root participates in actual Tab sequence",
+      "actualFocused": "Hidden root query",
+      "expected": "After visibility tests",
+      "status": "FAIL"
+    },
+    {
+      "browser": "webkit",
+      "name": "empty required input actually blocks Enter submission",
+      "status": "PASS",
+      "validity": {
+        "valid": false,
+        "missing": true
+      },
+      "logs": [
+        {
+          "time": 235,
+          "kind": "search",
+          "id": "required",
+          "event": "keydown",
+          "native": true,
+          "value": ""
+        }
+      ]
+    }
+  ]
+}

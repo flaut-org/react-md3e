@@ -1,0 +1,141 @@
+{
+  "violations": [],
+  "coverage": [
+    {
+      "rule": "bottom-attached",
+      "samples": 3
+    },
+    {
+      "rule": "vertical-envelope",
+      "samples": 3
+    },
+    {
+      "rule": "x-fixed",
+      "samples": 3
+    },
+    {
+      "rule": "width-fixed",
+      "samples": 3
+    },
+    {
+      "rule": "scrim-x",
+      "samples": 3
+    },
+    {
+      "rule": "scrim-y",
+      "samples": 3
+    },
+    {
+      "rule": "scrim-width",
+      "samples": 3
+    },
+    {
+      "rule": "scrim-height",
+      "samples": 3
+    },
+    {
+      "rule": "header-coupled",
+      "samples": 3
+    },
+    {
+      "rule": "body-coupled",
+      "samples": 3
+    }
+  ],
+  "insufficient": [],
+  "maxFrameGapMs": 17.599999964237213,
+  "truncated": false,
+  "samplingAdequate": true,
+  "frames": 69,
+  "poses": 2,
+  "intermediatePoses": 0,
+  "minY": 280,
+  "maxY": 700,
+  "restY": 280,
+  "minBottom": 700,
+  "viewportHeight": 700,
+  "rules": [
+    {
+      "id": "bottom-attached",
+      "kind": "attachment",
+      "target": "panel",
+      "boundary": "viewport",
+      "edge": "bottom",
+      "allowOutside": true
+    },
+    {
+      "id": "vertical-envelope",
+      "kind": "range",
+      "target": "panel",
+      "metric": "y",
+      "min": 280,
+      "max": 700
+    },
+    {
+      "id": "x-fixed",
+      "kind": "range",
+      "target": "panel",
+      "metric": "x",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "id": "width-fixed",
+      "kind": "range",
+      "target": "panel",
+      "metric": "width",
+      "min": 390,
+      "max": 390
+    },
+    {
+      "id": "scrim-x",
+      "kind": "range",
+      "target": "backdrop",
+      "metric": "x",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "id": "scrim-y",
+      "kind": "range",
+      "target": "backdrop",
+      "metric": "y",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "id": "scrim-width",
+      "kind": "range",
+      "target": "backdrop",
+      "metric": "width",
+      "min": 390,
+      "max": 390
+    },
+    {
+      "id": "scrim-height",
+      "kind": "range",
+      "target": "backdrop",
+      "metric": "height",
+      "min": 700,
+      "max": 700
+    },
+    {
+      "id": "header-coupled",
+      "kind": "relative",
+      "target": "header",
+      "other": "panel",
+      "metric": "y",
+      "min": 75,
+      "max": 77
+    },
+    {
+      "id": "body-coupled",
+      "kind": "relative",
+      "target": "body",
+      "other": "panel",
+      "metric": "y",
+      "min": 111,
+      "max": 113
+    }
+  ]
+}

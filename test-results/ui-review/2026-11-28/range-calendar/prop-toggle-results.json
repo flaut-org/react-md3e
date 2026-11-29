@@ -1,0 +1,230 @@
+{
+  "marker": "range-v2",
+  "before": {
+    "x": 28,
+    "y": 189,
+    "width": 336,
+    "height": 288
+  },
+  "computed": [
+    {
+      "reduce": "true",
+      "active": "true",
+      "animation": "none"
+    },
+    {
+      "reduce": "true",
+      "active": "true",
+      "animation": "none"
+    }
+  ],
+  "rules": [
+    {
+      "id": "settled-x",
+      "kind": "range",
+      "target": "incoming",
+      "metric": "x",
+      "min": 28,
+      "max": 28
+    },
+    {
+      "id": "settled-y",
+      "kind": "range",
+      "target": "incoming",
+      "metric": "y",
+      "min": 189,
+      "max": 189
+    },
+    {
+      "id": "settled-width",
+      "kind": "range",
+      "target": "incoming",
+      "metric": "width",
+      "min": 336,
+      "max": 336
+    },
+    {
+      "id": "settled-height",
+      "kind": "range",
+      "target": "incoming",
+      "metric": "height",
+      "min": 288,
+      "max": 288
+    }
+  ],
+  "analysis": {
+    "violations": [
+      {
+        "rule": "settled-x",
+        "time": 1068.0999999642372,
+        "value": 364,
+        "excess": 336
+      },
+      {
+        "rule": "settled-x",
+        "time": 1084.8999999761581,
+        "value": 329.671875,
+        "excess": 301.671875
+      },
+      {
+        "rule": "settled-x",
+        "time": 1101.300000011921,
+        "value": 295.46875,
+        "excess": 267.46875
+      },
+      {
+        "rule": "settled-x",
+        "time": 1117.5,
+        "value": 261.125,
+        "excess": 233.125
+      },
+      {
+        "rule": "settled-x",
+        "time": 1133,
+        "value": 227.984375,
+        "excess": 199.984375
+      },
+      {
+        "rule": "settled-x",
+        "time": 1149.5999999642372,
+        "value": 196.28125,
+        "excess": 168.28125
+      },
+      {
+        "rule": "settled-x",
+        "time": 1166.3999999761581,
+        "value": 166.46875,
+        "excess": 138.46875
+      },
+      {
+        "rule": "settled-x",
+        "time": 1184.800000011921,
+        "value": 140.015625,
+        "excess": 112.015625
+      },
+      {
+        "rule": "settled-x",
+        "time": 1199.5999999642372,
+        "value": 116.90625,
+        "excess": 88.90625
+      },
+      {
+        "rule": "settled-x",
+        "time": 1217.199999988079,
+        "value": 97.625,
+        "excess": 69.625
+      },
+      {
+        "rule": "settled-x",
+        "time": 1232.8999999761581,
+        "value": 81.75,
+        "excess": 53.75
+      },
+      {
+        "rule": "settled-x",
+        "time": 1250,
+        "value": 68.984375,
+        "excess": 40.984375
+      },
+      {
+        "rule": "settled-x",
+        "time": 1266.300000011921,
+        "value": 58.921875,
+        "excess": 30.921875
+      },
+      {
+        "rule": "settled-x",
+        "time": 1283.800000011921,
+        "value": 50.953125,
+        "excess": 22.953125
+      },
+      {
+        "rule": "settled-x",
+        "time": 1300.800000011921,
+        "value": 44.765625,
+        "excess": 16.765625
+      },
+      {
+        "rule": "settled-x",
+        "time": 1316.300000011921,
+        "value": 39.9375,
+        "excess": 11.9375
+      },
+      {
+        "rule": "settled-x",
+        "time": 1332.800000011921,
+        "value": 36.234375,
+        "excess": 8.234375
+      },
+      {
+        "rule": "settled-x",
+        "time": 1349.3999999761581,
+        "value": 33.4375,
+        "excess": 5.4375
+      },
+      {
+        "rule": "settled-x",
+        "time": 1366.300000011921,
+        "value": 31.375,
+        "excess": 3.375
+      },
+      {
+        "rule": "settled-x",
+        "time": 1383.300000011921,
+        "value": 29.890625,
+        "excess": 1.890625
+      },
+      {
+        "rule": "settled-x",
+        "time": 1399.699999988079,
+        "value": 28.890625,
+        "excess": 0.890625
+      }
+    ],
+    "coverage": [
+      {
+        "rule": "settled-x",
+        "samples": 42
+      },
+      {
+        "rule": "settled-y",
+        "samples": 42
+      },
+      {
+        "rule": "settled-width",
+        "samples": 42
+      },
+      {
+        "rule": "settled-height",
+        "samples": 42
+      }
+    ],
+    "insufficient": [],
+    "maxFrameGapMs": 18.899999976158142,
+    "truncated": false,
+    "samplingAdequate": true
+  },
+  "maxExcursion": 336,
+  "final": {
+    "events": [
+      {
+        "type": "focus",
+        "payload": {
+          "view": "day",
+          "focused": true
+        },
+        "at": 283.80000001192093
+      },
+      {
+        "type": "month",
+        "payload": "2024-03-01",
+        "at": 284.69999998807907
+      }
+    ],
+    "previous": 0,
+    "reduce": [
+      "false",
+      "false"
+    ]
+  }
+}

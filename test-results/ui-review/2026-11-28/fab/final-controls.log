@@ -1,0 +1,85 @@
+{
+  "startedAt": "2026-11-28T19:50:03.912Z",
+  "checks": [
+    {
+      "browser": "chromium",
+      "scenario": "native-download",
+      "filename": "fab-note.txt",
+      "content": "Fab native download evidence.\n",
+      "failure": null
+    },
+    {
+      "browser": "chromium",
+      "scenario": "tooltip-settled",
+      "style": {
+        "opacity": "1",
+        "rect": {
+          "x": 382,
+          "y": 571,
+          "width": 134.90625,
+          "height": 24,
+          "top": 571,
+          "right": 516.90625,
+          "bottom": 595,
+          "left": 382
+        },
+        "text": "Create a helpful note"
+      }
+    },
+    {
+      "browser": "firefox",
+      "scenario": "native-download",
+      "filename": "fab-note.txt",
+      "content": "Fab native download evidence.\n",
+      "failure": null
+    },
+    {
+      "browser": "firefox",
+      "scenario": "tooltip-settled",
+      "style": {
+        "opacity": "1",
+        "rect": {
+          "x": 382,
+          "y": 569,
+          "width": 134.96665954589844,
+          "height": 24,
+          "top": 569,
+          "right": 516.9666595458984,
+          "bottom": 593,
+          "left": 382
+        },
+        "text": "Create a helpful note"
+      }
+    },
+    {
+      "browser": "webkit",
+      "scenario": "native-download",
+      "filename": "fab-note.txt",
+      "content": "Fab native download evidence.\n",
+      "failure": null
+    },
+    {
+      "browser": "webkit",
+      "scenario": "tooltip-settled",
+      "style": {
+        "opacity": "1",
+        "rect": {
+          "x": 382,
+          "y": 571,
+          "width": 134.90625,
+          "height": 24,
+          "top": 571,
+          "right": 516.90625,
+          "bottom": 595,
+          "left": 382
+        },
+        "text": "Create a helpful note"
+      }
+    }
+  ],
+  "images": [
+    "chromium-tooltip-settled.png",
+    "firefox-tooltip-settled.png",
+    "webkit-tooltip-settled.png"
+  ]
+}

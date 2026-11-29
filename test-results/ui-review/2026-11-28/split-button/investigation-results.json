@@ -1,0 +1,2799 @@
+{
+  "startedAt": "2026-11-28T20:06:55.641Z",
+  "checks": [
+    {
+      "name": "chromium ready controlled locked/open/close cancellation",
+      "status": "PASS",
+      "detail": [
+        {
+          "q": "?controlled=locked",
+          "events": [
+            {
+              "time": 405.10000002384186,
+              "type": "open",
+              "open": true,
+              "event": "click"
+            }
+          ]
+        },
+        {
+          "q": "?controlled=follow&blockOpen",
+          "events": [
+            {
+              "time": 389.39999997615814,
+              "type": "open",
+              "open": true,
+              "event": "click"
+            }
+          ]
+        },
+        {
+          "q": "?controlled=follow&blockClose",
+          "events": [
+            {
+              "time": 313.60000002384186,
+              "type": "open",
+              "open": true,
+              "event": "click"
+            },
+            {
+              "time": 846.1000000238419,
+              "type": "close",
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            {
+              "time": 855.6999999880791,
+              "type": "close",
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            {
+              "time": 855.6999999880791,
+              "type": "open",
+              "open": false,
+              "event": "keydown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "chromium brief-label constrained control reproduction",
+      "status": "PASS",
+      "detail": [
+        {
+          "q": "?width=180&label=Schedule%20delivery&icon&control",
+          "split": {
+            "button": {
+              "x": 49,
+              "y": 156.46875,
+              "width": 96,
+              "height": 40,
+              "top": 156.46875,
+              "right": 145,
+              "bottom": 196.46875,
+              "left": 49
+            },
+            "label": {
+              "x": 29.109375,
+              "y": 166.46875,
+              "width": 8.53125,
+              "height": 20,
+              "top": 166.46875,
+              "right": 37.640625,
+              "bottom": 186.46875,
+              "left": 29.109375
+            },
+            "text": {
+              "x": 29.109375,
+              "y": 168.46875,
+              "width": 8.53125,
+              "height": 16,
+              "top": 168.46875,
+              "right": 37.640625,
+              "bottom": 184.46875,
+              "left": 29.109375
+            },
+            "scroll": 119,
+            "client": 94,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          },
+          "control": {
+            "button": {
+              "x": 32,
+              "y": 269.734375,
+              "width": 96,
+              "height": 40,
+              "top": 269.734375,
+              "right": 128,
+              "bottom": 309.734375,
+              "left": 32
+            },
+            "label": {
+              "x": 10.109375,
+              "y": 279.734375,
+              "width": 8.53125,
+              "height": 20,
+              "top": 279.734375,
+              "right": 18.640625,
+              "bottom": 299.734375,
+              "left": 10.109375
+            },
+            "text": {
+              "x": 10.109375,
+              "y": 281.734375,
+              "width": 8.53125,
+              "height": 16,
+              "top": 281.734375,
+              "right": 18.640625,
+              "bottom": 297.734375,
+              "left": 10.109375
+            },
+            "scroll": 117,
+            "client": 94,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"true\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          }
+        },
+        {
+          "q": "?width=240&label=Schedule%20delivery&icon&control",
+          "split": {
+            "button": {
+              "x": 49,
+              "y": 156.46875,
+              "width": 156,
+              "height": 40,
+              "top": 156.46875,
+              "right": 205,
+              "bottom": 196.46875,
+              "left": 49
+            },
+            "label": {
+              "x": 59.109375,
+              "y": 166.46875,
+              "width": 8.53125,
+              "height": 20,
+              "top": 166.46875,
+              "right": 67.640625,
+              "bottom": 186.46875,
+              "left": 59.109375
+            },
+            "text": {
+              "x": 59.109375,
+              "y": 168.46875,
+              "width": 8.53125,
+              "height": 16,
+              "top": 168.46875,
+              "right": 67.640625,
+              "bottom": 184.46875,
+              "left": 59.109375
+            },
+            "scroll": 155,
+            "client": 154,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          },
+          "control": {
+            "button": {
+              "x": 32,
+              "y": 269.734375,
+              "width": 156,
+              "height": 40,
+              "top": 269.734375,
+              "right": 188,
+              "bottom": 309.734375,
+              "left": 32
+            },
+            "label": {
+              "x": 40.109375,
+              "y": 279.734375,
+              "width": 8.53125,
+              "height": 20,
+              "top": 279.734375,
+              "right": 48.640625,
+              "bottom": 299.734375,
+              "left": 40.109375
+            },
+            "text": {
+              "x": 40.109375,
+              "y": 281.734375,
+              "width": 8.53125,
+              "height": 16,
+              "top": 281.734375,
+              "right": 48.640625,
+              "bottom": 297.734375,
+              "left": 40.109375
+            },
+            "scroll": 155,
+            "client": 154,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"true\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          }
+        },
+        {
+          "q": "?width=180&label=Send%20now&icon&control",
+          "split": {
+            "button": {
+              "x": 49,
+              "y": 156.46875,
+              "width": 96,
+              "height": 40,
+              "top": 156.46875,
+              "right": 145,
+              "bottom": 196.46875,
+              "left": 49
+            },
+            "label": {
+              "x": 53.96875,
+              "y": 166.46875,
+              "width": 8.53125,
+              "height": 20,
+              "top": 166.46875,
+              "right": 62.5,
+              "bottom": 186.46875,
+              "left": 53.96875
+            },
+            "text": {
+              "x": 53.96875,
+              "y": 168.46875,
+              "width": 8.53125,
+              "height": 16,
+              "top": 168.46875,
+              "right": 62.5,
+              "bottom": 184.46875,
+              "left": 53.96875
+            },
+            "scroll": 95,
+            "client": 94,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Send now</span></button>"
+          },
+          "control": {
+            "button": {
+              "x": 32,
+              "y": 269.734375,
+              "width": 96,
+              "height": 40,
+              "top": 269.734375,
+              "right": 128,
+              "bottom": 309.734375,
+              "left": 32
+            },
+            "label": {
+              "x": 34.96875,
+              "y": 279.734375,
+              "width": 8.53125,
+              "height": 20,
+              "top": 279.734375,
+              "right": 43.5,
+              "bottom": 299.734375,
+              "left": 34.96875
+            },
+            "text": {
+              "x": 34.96875,
+              "y": 281.734375,
+              "width": 8.53125,
+              "height": 16,
+              "top": 281.734375,
+              "right": 43.5,
+              "bottom": 297.734375,
+              "left": 34.96875
+            },
+            "scroll": 95,
+            "client": 94,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"true\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Send now</span></button>"
+          }
+        },
+        {
+          "q": "?width=240&label=Schedule%20delivery&icon&dir=rtl&control",
+          "split": {
+            "button": {
+              "x": 795,
+              "y": 156.46875,
+              "width": 156,
+              "height": 40,
+              "top": 156.46875,
+              "right": 951,
+              "bottom": 196.46875,
+              "left": 795
+            },
+            "label": {
+              "x": 932.359375,
+              "y": 166.46875,
+              "width": 8.53125,
+              "height": 20,
+              "top": 166.46875,
+              "right": 940.890625,
+              "bottom": 186.46875,
+              "left": 932.359375
+            },
+            "text": {
+              "x": 932.359375,
+              "y": 168.46875,
+              "width": 8.53125,
+              "height": 16,
+              "top": 168.46875,
+              "right": 940.890625,
+              "bottom": 184.46875,
+              "left": 932.359375
+            },
+            "scroll": 155,
+            "client": 154,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          },
+          "control": {
+            "button": {
+              "x": 812,
+              "y": 269.734375,
+              "width": 156,
+              "height": 40,
+              "top": 269.734375,
+              "right": 968,
+              "bottom": 309.734375,
+              "left": 812
+            },
+            "label": {
+              "x": 951.359375,
+              "y": 279.734375,
+              "width": 8.53125,
+              "height": 20,
+              "top": 279.734375,
+              "right": 959.890625,
+              "bottom": 299.734375,
+              "left": 951.359375
+            },
+            "text": {
+              "x": 951.359375,
+              "y": 281.734375,
+              "width": 8.53125,
+              "height": 16,
+              "top": 281.734375,
+              "right": 959.890625,
+              "bottom": 297.734375,
+              "left": 951.359375
+            },
+            "scroll": 155,
+            "client": 154,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"true\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          }
+        },
+        {
+          "q": "?width=240&label=Schedule%20delivery&icon&font=2&control",
+          "split": {
+            "button": {
+              "x": 49,
+              "y": 156.46875,
+              "width": 156,
+              "height": 40,
+              "top": 156.46875,
+              "right": 205,
+              "bottom": 196.46875,
+              "left": 49
+            },
+            "label": {
+              "x": 4.0625,
+              "y": 166.46875,
+              "width": 16.96875,
+              "height": 20,
+              "top": 166.46875,
+              "right": 21.03125,
+              "bottom": 186.46875,
+              "left": 4.0625
+            },
+            "text": {
+              "x": 4.0625,
+              "y": 169.46875,
+              "width": 16.96875,
+              "height": 33,
+              "top": 169.46875,
+              "right": 21.03125,
+              "bottom": 202.46875,
+              "left": 4.0625
+            },
+            "scroll": 204,
+            "client": 154,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 28px / 40px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          },
+          "control": {
+            "button": {
+              "x": 32,
+              "y": 269.734375,
+              "width": 156,
+              "height": 40,
+              "top": 269.734375,
+              "right": 188,
+              "bottom": 309.734375,
+              "left": 32
+            },
+            "label": {
+              "x": 40.109375,
+              "y": 279.734375,
+              "width": 8.53125,
+              "height": 20,
+              "top": 279.734375,
+              "right": 48.640625,
+              "bottom": 299.734375,
+              "left": 40.109375
+            },
+            "text": {
+              "x": 40.109375,
+              "y": 281.734375,
+              "width": 8.53125,
+              "height": 16,
+              "top": 281.734375,
+              "right": 48.640625,
+              "bottom": 297.734375,
+              "left": 40.109375
+            },
+            "scroll": 155,
+            "client": 154,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"true\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          }
+        }
+      ]
+    },
+    {
+      "name": "landmark-correct fixture axe",
+      "status": "FAIL",
+      "error": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  -   1\n+ Received  + 710\n\n- Array []\n+ Array [\n+   Object {\n+     \"description\": \"Ensure the main landmark is at top level\",\n+     \"help\": \"Main landmark should not be contained in another landmark\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/landmark-main-is-top-level?application=playwright\",\n+     \"id\": \"landmark-main-is-top-level\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": Object {\n+               \"role\": \"main\",\n+             },\n+             \"id\": \"landmark-is-top-level\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"The main landmark is contained in another landmark.\",\n+             \"relatedNodes\": Array [],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   The main landmark is contained in another landmark.\",\n+         \"html\": \"<main data-harness-version=\\\"split-v3\\\" class=\\\"stage\\\" dir=\\\"ltr\\\">\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \".stage\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.semantics\",\n+       \"best-practice\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure the document has at most one main landmark\",\n+     \"help\": \"Document should not have more than one main landmark\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-main?application=playwright\",\n+     \"id\": \"landmark-no-duplicate-main\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": null,\n+             \"id\": \"page-no-duplicate-main\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"Document has more than one main landmark\",\n+             \"relatedNodes\": Array [\n+               Object {\n+                 \"html\": \"<main data-harness-version=\\\"split-v3\\\" class=\\\"stage\\\" dir=\\\"ltr\\\">\",\n+                 \"target\": Array [\n+                   \".stage\",\n+                 ],\n+               },\n+             ],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   Document has more than one main landmark\",\n+         \"html\": \"<main data-outer-landmark=\\\"true\\\">\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"main[data-outer-landmark=\\\"true\\\"]\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.semantics\",\n+       \"best-practice\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure landmarks are unique\",\n+     \"help\": \"Landmarks should have a unique role or role/label/title (i.e. accessible name) combination\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/landmark-unique?application=playwright\",\n+     \"id\": \"landmark-unique\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": Object {\n+               \"accessibleText\": null,\n+               \"role\": \"main\",\n+             },\n+             \"id\": \"landmark-is-unique\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable\",\n+             \"relatedNodes\": Array [\n+               Object {\n+                 \"html\": \"<main data-harness-version=\\\"split-v3\\\" class=\\\"stage\\\" dir=\\\"ltr\\\">\",\n+                 \"target\": Array [\n+                   \".stage\",\n+                 ],\n+               },\n+             ],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable\",\n+         \"html\": \"<main data-outer-landmark=\\\"true\\\">\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"main[data-outer-landmark=\\\"true\\\"]\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.semantics\",\n+       \"best-practice\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure the main landmark is at top level\",\n+     \"help\": \"Main landmark should not be contained in another landmark\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/landmark-main-is-top-level?application=playwright\",\n+     \"id\": \"landmark-main-is-top-level\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": Object {\n+               \"role\": \"main\",\n+             },\n+             \"id\": \"landmark-is-top-level\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"The main landmark is contained in another landmark.\",\n+             \"relatedNodes\": Array [],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   The main landmark is contained in another landmark.\",\n+         \"html\": \"<main data-harness-version=\\\"split-v3\\\" class=\\\"stage\\\" dir=\\\"ltr\\\" data-base-ui-inert=\\\"\\\">\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \".stage\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.semantics\",\n+       \"best-practice\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure the document has at most one main landmark\",\n+     \"help\": \"Document should not have more than one main landmark\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-main?application=playwright\",\n+     \"id\": \"landmark-no-duplicate-main\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": null,\n+             \"id\": \"page-no-duplicate-main\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"Document has more than one main landmark\",\n+             \"relatedNodes\": Array [\n+               Object {\n+                 \"html\": \"<main data-harness-version=\\\"split-v3\\\" class=\\\"stage\\\" dir=\\\"ltr\\\" data-base-ui-inert=\\\"\\\">\",\n+                 \"target\": Array [\n+                   \".stage\",\n+                 ],\n+               },\n+             ],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   Document has more than one main landmark\",\n+         \"html\": \"<main data-outer-landmark=\\\"true\\\">\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"main[data-outer-landmark=\\\"true\\\"]\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.semantics\",\n+       \"best-practice\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure landmarks are unique\",\n+     \"help\": \"Landmarks should have a unique role or role/label/title (i.e. accessible name) combination\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/landmark-unique?application=playwright\",\n+     \"id\": \"landmark-unique\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": Object {\n+               \"accessibleText\": null,\n+               \"role\": \"main\",\n+             },\n+             \"id\": \"landmark-is-unique\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable\",\n+             \"relatedNodes\": Array [\n+               Object {\n+                 \"html\": \"<main data-harness-version=\\\"split-v3\\\" class=\\\"stage\\\" dir=\\\"ltr\\\" data-base-ui-inert=\\\"\\\">\",\n+                 \"target\": Array [\n+                   \".stage\",\n+                 ],\n+               },\n+             ],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable\",\n+         \"html\": \"<main data-outer-landmark=\\\"true\\\">\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"main[data-outer-landmark=\\\"true\\\"]\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.semantics\",\n+       \"best-practice\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure the main landmark is at top level\",\n+     \"help\": \"Main landmark should not be contained in another landmark\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/landmark-main-is-top-level?application=playwright\",\n+     \"id\": \"landmark-main-is-top-level\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": Object {\n+               \"role\": \"main\",\n+             },\n+             \"id\": \"landmark-is-top-level\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"The main landmark is contained in another landmark.\",\n+             \"relatedNodes\": Array [],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   The main landmark is contained in another landmark.\",\n+         \"html\": \"<main data-harness-version=\\\"split-v3\\\" class=\\\"stage\\\" dir=\\\"ltr\\\">\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \".stage\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.semantics\",\n+       \"best-practice\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure the document has at most one main landmark\",\n+     \"help\": \"Document should not have more than one main landmark\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-main?application=playwright\",\n+     \"id\": \"landmark-no-duplicate-main\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": null,\n+             \"id\": \"page-no-duplicate-main\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"Document has more than one main landmark\",\n+             \"relatedNodes\": Array [\n+               Object {\n+                 \"html\": \"<main data-harness-version=\\\"split-v3\\\" class=\\\"stage\\\" dir=\\\"ltr\\\">\",\n+                 \"target\": Array [\n+                   \".stage\",\n+                 ],\n+               },\n+             ],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   Document has more than one main landmark\",\n+         \"html\": \"<main data-outer-landmark=\\\"true\\\">\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"main[data-outer-landmark=\\\"true\\\"]\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.semantics\",\n+       \"best-practice\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure landmarks are unique\",\n+     \"help\": \"Landmarks should have a unique role or role/label/title (i.e. accessible name) combination\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/landmark-unique?application=playwright\",\n+     \"id\": \"landmark-unique\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": Object {\n+               \"accessibleText\": null,\n+               \"role\": \"main\",\n+             },\n+             \"id\": \"landmark-is-unique\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable\",\n+             \"relatedNodes\": Array [\n+               Object {\n+                 \"html\": \"<main data-harness-version=\\\"split-v3\\\" class=\\\"stage\\\" dir=\\\"ltr\\\">\",\n+                 \"target\": Array [\n+                   \".stage\",\n+                 ],\n+               },\n+             ],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable\",\n+         \"html\": \"<main data-outer-landmark=\\\"true\\\">\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"main[data-outer-landmark=\\\"true\\\"]\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.semantics\",\n+       \"best-practice\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure the main landmark is at top level\",\n+     \"help\": \"Main landmark should not be contained in another landmark\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/landmark-main-is-top-level?application=playwright\",\n+     \"id\": \"landmark-main-is-top-level\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": Object {\n+               \"role\": \"main\",\n+             },\n+             \"id\": \"landmark-is-top-level\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"The main landmark is contained in another landmark.\",\n+             \"relatedNodes\": Array [],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   The main landmark is contained in another landmark.\",\n+         \"html\": \"<main data-harness-version=\\\"split-v3\\\" class=\\\"stage\\\" dir=\\\"ltr\\\" data-base-ui-inert=\\\"\\\">\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \".stage\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.semantics\",\n+       \"best-practice\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure the document has at most one main landmark\",\n+     \"help\": \"Document should not have more than one main landmark\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-main?application=playwright\",\n+     \"id\": \"landmark-no-duplicate-main\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": null,\n+             \"id\": \"page-no-duplicate-main\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"Document has more than one main landmark\",\n+             \"relatedNodes\": Array [\n+               Object {\n+                 \"html\": \"<main data-harness-version=\\\"split-v3\\\" class=\\\"stage\\\" dir=\\\"ltr\\\" data-base-ui-inert=\\\"\\\">\",\n+                 \"target\": Array [\n+                   \".stage\",\n+                 ],\n+               },\n+             ],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   Document has more than one main landmark\",\n+         \"html\": \"<main data-outer-landmark=\\\"true\\\">\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"main[data-outer-landmark=\\\"true\\\"]\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.semantics\",\n+       \"best-practice\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure landmarks are unique\",\n+     \"help\": \"Landmarks should have a unique role or role/label/title (i.e. accessible name) combination\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/landmark-unique?application=playwright\",\n+     \"id\": \"landmark-unique\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": Object {\n+               \"accessibleText\": null,\n+               \"role\": \"main\",\n+             },\n+             \"id\": \"landmark-is-unique\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable\",\n+             \"relatedNodes\": Array [\n+               Object {\n+                 \"html\": \"<main data-harness-version=\\\"split-v3\\\" class=\\\"stage\\\" dir=\\\"ltr\\\" data-base-ui-inert=\\\"\\\">\",\n+                 \"target\": Array [\n+                   \".stage\",\n+                 ],\n+               },\n+             ],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable\",\n+         \"html\": \"<main data-outer-landmark=\\\"true\\\">\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"main[data-outer-landmark=\\\"true\\\"]\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.semantics\",\n+       \"best-practice\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure the main landmark is at top level\",\n+     \"help\": \"Main landmark should not be contained in another landmark\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/landmark-main-is-top-level?application=playwright\",\n+     \"id\": \"landmark-main-is-top-level\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": Object {\n+               \"role\": \"main\",\n+             },\n+             \"id\": \"landmark-is-top-level\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"The main landmark is contained in another landmark.\",\n+             \"relatedNodes\": Array [],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   The main landmark is contained in another landmark.\",\n+         \"html\": \"<main data-harness-version=\\\"split-v3\\\" class=\\\"stage\\\" dir=\\\"ltr\\\">\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \".stage\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.semantics\",\n+       \"best-practice\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure the document has at most one main landmark\",\n+     \"help\": \"Document should not have more than one main landmark\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-main?application=playwright\",\n+     \"id\": \"landmark-no-duplicate-main\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": null,\n+             \"id\": \"page-no-duplicate-main\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"Document has more than one main landmark\",\n+             \"relatedNodes\": Array [\n+               Object {\n+                 \"html\": \"<main data-harness-version=\\\"split-v3\\\" class=\\\"stage\\\" dir=\\\"ltr\\\">\",\n+                 \"target\": Array [\n+                   \".stage\",\n+                 ],\n+               },\n+             ],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   Document has more than one main landmark\",\n+         \"html\": \"<main data-outer-landmark=\\\"true\\\">\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"main[data-outer-landmark=\\\"true\\\"]\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.semantics\",\n+       \"best-practice\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure landmarks are unique\",\n+     \"help\": \"Landmarks should have a unique role or role/label/title (i.e. accessible name) combination\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/landmark-unique?application=playwright\",\n+     \"id\": \"landmark-unique\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": Object {\n+               \"accessibleText\": null,\n+               \"role\": \"main\",\n+             },\n+             \"id\": \"landmark-is-unique\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable\",\n+             \"relatedNodes\": Array [\n+               Object {\n+                 \"html\": \"<main data-harness-version=\\\"split-v3\\\" class=\\\"stage\\\" dir=\\\"ltr\\\">\",\n+                 \"target\": Array [\n+                   \".stage\",\n+                 ],\n+               },\n+             ],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable\",\n+         \"html\": \"<main data-outer-landmark=\\\"true\\\">\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"main[data-outer-landmark=\\\"true\\\"]\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.semantics\",\n+       \"best-practice\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure the main landmark is at top level\",\n+     \"help\": \"Main landmark should not be contained in another landmark\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/landmark-main-is-top-level?application=playwright\",\n+     \"id\": \"landmark-main-is-top-level\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": Object {\n+               \"role\": \"main\",\n+             },\n+             \"id\": \"landmark-is-top-level\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"The main landmark is contained in another landmark.\",\n+             \"relatedNodes\": Array [],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   The main landmark is contained in another landmark.\",\n+         \"html\": \"<main data-harness-version=\\\"split-v3\\\" class=\\\"stage\\\" dir=\\\"ltr\\\" data-base-ui-inert=\\\"\\\">\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \".stage\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.semantics\",\n+       \"best-practice\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure the document has at most one main landmark\",\n+     \"help\": \"Document should not have more than one main landmark\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-main?application=playwright\",\n+     \"id\": \"landmark-no-duplicate-main\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": null,\n+             \"id\": \"page-no-duplicate-main\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"Document has more than one main landmark\",\n+             \"relatedNodes\": Array [\n+               Object {\n+                 \"html\": \"<main data-harness-version=\\\"split-v3\\\" class=\\\"stage\\\" dir=\\\"ltr\\\" data-base-ui-inert=\\\"\\\">\",\n+                 \"target\": Array [\n+                   \".stage\",\n+                 ],\n+               },\n+             ],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   Document has more than one main landmark\",\n+         \"html\": \"<main data-outer-landmark=\\\"true\\\">\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"main[data-outer-landmark=\\\"true\\\"]\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.semantics\",\n+       \"best-practice\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure landmarks are unique\",\n+     \"help\": \"Landmarks should have a unique role or role/label/title (i.e. accessible name) combination\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/landmark-unique?application=playwright\",\n+     \"id\": \"landmark-unique\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": Object {\n+               \"accessibleText\": null,\n+               \"role\": \"main\",\n+             },\n+             \"id\": \"landmark-is-unique\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable\",\n+             \"relatedNodes\": Array [\n+               Object {\n+                 \"html\": \"<main data-harness-version=\\\"split-v3\\\" class=\\\"stage\\\" dir=\\\"ltr\\\" data-base-ui-inert=\\\"\\\">\",\n+                 \"target\": Array [\n+                   \".stage\",\n+                 ],\n+               },\n+             ],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable\",\n+         \"html\": \"<main data-outer-landmark=\\\"true\\\">\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"main[data-outer-landmark=\\\"true\\\"]\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.semantics\",\n+       \"best-practice\",\n+     ],\n+   },\n+ ]\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toEqual (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/investigate.mjs:13:505\n    at async check (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/investigate.mjs:3:81)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/investigate.mjs:13:2"
+    },
+    {
+      "name": "ready reduced-motion real input",
+      "status": "PASS",
+      "detail": {
+        "styles": {
+          "chevron": "0s",
+          "trigger": "0s",
+          "animations": []
+        },
+        "popup": {
+          "duration": "0s",
+          "animations": [],
+          "box": {
+            "x": 337,
+            "y": 200,
+            "width": 171.59375,
+            "height": 206,
+            "top": 200,
+            "right": 508.59375,
+            "bottom": 406,
+            "left": 337
+          }
+        },
+        "events": [
+          {
+            "time": 322.10000002384186,
+            "type": "open",
+            "open": true,
+            "event": "click"
+          },
+          {
+            "time": 368.89999997615814,
+            "type": "close",
+            "reason": "escapeKeyDown",
+            "event": "keydown"
+          },
+          {
+            "time": 368.89999997615814,
+            "type": "open",
+            "open": false,
+            "event": "keydown"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ready rapid interruption",
+      "status": "PASS",
+      "detail": {
+        "data": [
+          {
+            "index": 0,
+            "expanded": "true"
+          },
+          {
+            "index": 1,
+            "expanded": "false"
+          },
+          {
+            "index": 2,
+            "expanded": "true"
+          },
+          {
+            "index": 3,
+            "expanded": "false"
+          },
+          {
+            "index": 4,
+            "expanded": "true"
+          }
+        ],
+        "final": "true",
+        "events": [
+          {
+            "time": 328.60000002384186,
+            "type": "open",
+            "open": true,
+            "event": "mousedown"
+          },
+          {
+            "time": 372.89999997615814,
+            "type": "close",
+            "reason": "triggerClick",
+            "event": "mousedown"
+          },
+          {
+            "time": 372.89999997615814,
+            "type": "open",
+            "open": false,
+            "event": "mousedown"
+          },
+          {
+            "time": 423,
+            "type": "open",
+            "open": true,
+            "event": "mousedown"
+          },
+          {
+            "time": 455.89999997615814,
+            "type": "close",
+            "reason": "triggerClick",
+            "event": "mousedown"
+          },
+          {
+            "time": 455.89999997615814,
+            "type": "open",
+            "open": false,
+            "event": "mousedown"
+          },
+          {
+            "time": 505.60000002384186,
+            "type": "open",
+            "open": true,
+            "event": "mousedown"
+          },
+          {
+            "time": 1172.5,
+            "type": "close",
+            "reason": "escapeKeyDown",
+            "event": "keydown"
+          },
+          {
+            "time": 1172.5,
+            "type": "open",
+            "open": false,
+            "event": "keydown"
+          }
+        ]
+      }
+    },
+    {
+      "name": "firefox ready controlled locked/open/close cancellation",
+      "status": "PASS",
+      "detail": [
+        {
+          "q": "?controlled=locked",
+          "events": [
+            {
+              "time": 587,
+              "type": "open",
+              "open": true,
+              "event": "click"
+            }
+          ]
+        },
+        {
+          "q": "?controlled=follow&blockOpen",
+          "events": [
+            {
+              "time": 507,
+              "type": "open",
+              "open": true,
+              "event": "click"
+            }
+          ]
+        },
+        {
+          "q": "?controlled=follow&blockClose",
+          "events": [
+            {
+              "time": 467,
+              "type": "open",
+              "open": true,
+              "event": "click"
+            },
+            {
+              "time": 1018,
+              "type": "close",
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            {
+              "time": 1033,
+              "type": "close",
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            {
+              "time": 1033,
+              "type": "open",
+              "open": false,
+              "event": "keydown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "firefox brief-label constrained control reproduction",
+      "status": "PASS",
+      "detail": [
+        {
+          "q": "?width=180&label=Schedule%20delivery&icon&control",
+          "split": {
+            "button": {
+              "x": 49,
+              "y": 160.46665954589844,
+              "width": 96,
+              "height": 40,
+              "top": 160.46665954589844,
+              "right": 145,
+              "bottom": 200.46665954589844,
+              "left": 49
+            },
+            "label": {
+              "x": 29.116668701171875,
+              "y": 170.46665954589844,
+              "width": 9.76666259765625,
+              "height": 20,
+              "top": 170.46665954589844,
+              "right": 38.883331298828125,
+              "bottom": 190.46665954589844,
+              "left": 29.116668701171875
+            },
+            "text": {
+              "x": 29.116668701171875,
+              "y": 171.96665954589844,
+              "width": 9.76666259765625,
+              "height": 17,
+              "top": 171.96665954589844,
+              "right": 38.883331298828125,
+              "bottom": 188.96665954589844,
+              "left": 29.116668701171875
+            },
+            "scroll": 130,
+            "client": 94,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          },
+          "control": {
+            "button": {
+              "x": 32,
+              "y": 273.75,
+              "width": 96,
+              "height": 40,
+              "top": 273.75,
+              "right": 128,
+              "bottom": 313.75,
+              "left": 32
+            },
+            "label": {
+              "x": 10.116668701171875,
+              "y": 283.75,
+              "width": 9.76666259765625,
+              "height": 20,
+              "top": 283.75,
+              "right": 19.883331298828125,
+              "bottom": 303.75,
+              "left": 10.116668701171875
+            },
+            "text": {
+              "x": 10.116668701171875,
+              "y": 285.25,
+              "width": 9.76666259765625,
+              "height": 17,
+              "top": 285.25,
+              "right": 19.883331298828125,
+              "bottom": 302.25,
+              "left": 10.116668701171875
+            },
+            "scroll": 133,
+            "client": 94,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"true\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          }
+        },
+        {
+          "q": "?width=240&label=Schedule%20delivery&icon&control",
+          "split": {
+            "button": {
+              "x": 49,
+              "y": 160.46665954589844,
+              "width": 156,
+              "height": 40,
+              "top": 160.46665954589844,
+              "right": 205,
+              "bottom": 200.46665954589844,
+              "left": 49
+            },
+            "label": {
+              "x": 59.116668701171875,
+              "y": 170.46665954589844,
+              "width": 9.76666259765625,
+              "height": 20,
+              "top": 170.46665954589844,
+              "right": 68.88333129882812,
+              "bottom": 190.46665954589844,
+              "left": 59.116668701171875
+            },
+            "text": {
+              "x": 59.116668701171875,
+              "y": 171.96665954589844,
+              "width": 9.76666259765625,
+              "height": 17,
+              "top": 171.96665954589844,
+              "right": 68.88333129882812,
+              "bottom": 188.96665954589844,
+              "left": 59.116668701171875
+            },
+            "scroll": 160,
+            "client": 154,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          },
+          "control": {
+            "button": {
+              "x": 32,
+              "y": 273.75,
+              "width": 156,
+              "height": 40,
+              "top": 273.75,
+              "right": 188,
+              "bottom": 313.75,
+              "left": 32
+            },
+            "label": {
+              "x": 40.116668701171875,
+              "y": 283.75,
+              "width": 9.76666259765625,
+              "height": 20,
+              "top": 283.75,
+              "right": 49.883331298828125,
+              "bottom": 303.75,
+              "left": 40.116668701171875
+            },
+            "text": {
+              "x": 40.116668701171875,
+              "y": 285.25,
+              "width": 9.76666259765625,
+              "height": 17,
+              "top": 285.25,
+              "right": 49.883331298828125,
+              "bottom": 302.25,
+              "left": 40.116668701171875
+            },
+            "scroll": 163,
+            "client": 154,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"true\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          }
+        },
+        {
+          "q": "?width=180&label=Send%20now&icon&control",
+          "split": {
+            "button": {
+              "x": 49,
+              "y": 160.46665954589844,
+              "width": 96,
+              "height": 40,
+              "top": 160.46665954589844,
+              "right": 145,
+              "bottom": 200.46665954589844,
+              "left": 49
+            },
+            "label": {
+              "x": 53.96665954589844,
+              "y": 170.46665954589844,
+              "width": 9.766677856445312,
+              "height": 20,
+              "top": 170.46665954589844,
+              "right": 63.73333740234375,
+              "bottom": 190.46665954589844,
+              "left": 53.96665954589844
+            },
+            "text": {
+              "x": 53.96665954589844,
+              "y": 171.96665954589844,
+              "width": 9.766677856445312,
+              "height": 17,
+              "top": 171.96665954589844,
+              "right": 63.73333740234375,
+              "bottom": 188.96665954589844,
+              "left": 53.96665954589844
+            },
+            "scroll": 105,
+            "client": 94,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Send now</span></button>"
+          },
+          "control": {
+            "button": {
+              "x": 32,
+              "y": 273.75,
+              "width": 96,
+              "height": 40,
+              "top": 273.75,
+              "right": 128,
+              "bottom": 313.75,
+              "left": 32
+            },
+            "label": {
+              "x": 34.96665954589844,
+              "y": 283.75,
+              "width": 9.766677856445312,
+              "height": 20,
+              "top": 283.75,
+              "right": 44.73333740234375,
+              "bottom": 303.75,
+              "left": 34.96665954589844
+            },
+            "text": {
+              "x": 34.96665954589844,
+              "y": 285.25,
+              "width": 9.766677856445312,
+              "height": 17,
+              "top": 285.25,
+              "right": 44.73333740234375,
+              "bottom": 302.25,
+              "left": 34.96665954589844
+            },
+            "scroll": 108,
+            "client": 94,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"true\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Send now</span></button>"
+          }
+        },
+        {
+          "q": "?width=240&label=Schedule%20delivery&icon&dir=rtl&control",
+          "split": {
+            "button": {
+              "x": 795,
+              "y": 160.46665954589844,
+              "width": 156,
+              "height": 40,
+              "top": 160.46665954589844,
+              "right": 951,
+              "bottom": 200.46665954589844,
+              "left": 795
+            },
+            "label": {
+              "x": 931.11669921875,
+              "y": 170.46665954589844,
+              "width": 9.76666259765625,
+              "height": 20,
+              "top": 170.46665954589844,
+              "right": 940.8833618164062,
+              "bottom": 190.46665954589844,
+              "left": 931.11669921875
+            },
+            "text": {
+              "x": 931.11669921875,
+              "y": 171.96665954589844,
+              "width": 9.76666259765625,
+              "height": 17,
+              "top": 171.96665954589844,
+              "right": 940.8833618164062,
+              "bottom": 188.96665954589844,
+              "left": 931.11669921875
+            },
+            "scroll": 160,
+            "client": 154,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          },
+          "control": {
+            "button": {
+              "x": 812,
+              "y": 273.75,
+              "width": 156,
+              "height": 40,
+              "top": 273.75,
+              "right": 968,
+              "bottom": 313.75,
+              "left": 812
+            },
+            "label": {
+              "x": 950.11669921875,
+              "y": 283.75,
+              "width": 9.76666259765625,
+              "height": 20,
+              "top": 283.75,
+              "right": 959.8833618164062,
+              "bottom": 303.75,
+              "left": 950.11669921875
+            },
+            "text": {
+              "x": 950.11669921875,
+              "y": 285.25,
+              "width": 9.76666259765625,
+              "height": 17,
+              "top": 285.25,
+              "right": 959.8833618164062,
+              "bottom": 302.25,
+              "left": 950.11669921875
+            },
+            "scroll": 163,
+            "client": 154,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"true\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          }
+        },
+        {
+          "q": "?width=240&label=Schedule%20delivery&icon&font=2&control",
+          "split": {
+            "button": {
+              "x": 49,
+              "y": 160.46665954589844,
+              "width": 156,
+              "height": 40,
+              "top": 160.46665954589844,
+              "right": 205,
+              "bottom": 200.46665954589844,
+              "left": 49
+            },
+            "label": {
+              "x": 4.0500030517578125,
+              "y": 170.46665954589844,
+              "width": 19.416656494140625,
+              "height": 20,
+              "top": 170.46665954589844,
+              "right": 23.466659545898438,
+              "bottom": 190.46665954589844,
+              "left": 4.0500030517578125
+            },
+            "text": {
+              "x": 4.0500030517578125,
+              "y": 173.96665954589844,
+              "width": 19.416656494140625,
+              "height": 33,
+              "top": 173.96665954589844,
+              "right": 23.466659545898438,
+              "bottom": 206.96665954589844,
+              "left": 4.0500030517578125
+            },
+            "scroll": 215,
+            "client": 154,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 28px / 40px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          },
+          "control": {
+            "button": {
+              "x": 32,
+              "y": 273.75,
+              "width": 156,
+              "height": 40,
+              "top": 273.75,
+              "right": 188,
+              "bottom": 313.75,
+              "left": 32
+            },
+            "label": {
+              "x": 40.116668701171875,
+              "y": 283.75,
+              "width": 9.76666259765625,
+              "height": 20,
+              "top": 283.75,
+              "right": 49.883331298828125,
+              "bottom": 303.75,
+              "left": 40.116668701171875
+            },
+            "text": {
+              "x": 40.116668701171875,
+              "y": 285.25,
+              "width": 9.76666259765625,
+              "height": 17,
+              "top": 285.25,
+              "right": 49.883331298828125,
+              "bottom": 302.25,
+              "left": 40.116668701171875
+            },
+            "scroll": 163,
+            "client": 154,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"true\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          }
+        }
+      ]
+    },
+    {
+      "name": "webkit ready controlled locked/open/close cancellation",
+      "status": "PASS",
+      "detail": [
+        {
+          "q": "?controlled=locked",
+          "events": [
+            {
+              "time": 600,
+              "type": "open",
+              "open": true,
+              "event": "click"
+            }
+          ]
+        },
+        {
+          "q": "?controlled=follow&blockOpen",
+          "events": [
+            {
+              "time": 464,
+              "type": "open",
+              "open": true,
+              "event": "click"
+            }
+          ]
+        },
+        {
+          "q": "?controlled=follow&blockClose",
+          "events": [
+            {
+              "time": 475,
+              "type": "open",
+              "open": true,
+              "event": "click"
+            },
+            {
+              "time": 1020,
+              "type": "close",
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            {
+              "time": 1033,
+              "type": "close",
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            {
+              "time": 1033,
+              "type": "open",
+              "open": false,
+              "event": "keydown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "webkit brief-label constrained control reproduction",
+      "status": "PASS",
+      "detail": [
+        {
+          "q": "?width=180&label=Schedule%20delivery&icon&control",
+          "split": {
+            "button": {
+              "x": 49,
+              "y": 153.46875,
+              "width": 96,
+              "height": 40,
+              "top": 153.46875,
+              "right": 145,
+              "bottom": 193.46875,
+              "left": 49
+            },
+            "label": {
+              "x": 29.109375,
+              "y": 163.46875,
+              "width": 8.53125,
+              "height": 20,
+              "top": 163.46875,
+              "right": 37.640625,
+              "bottom": 183.46875,
+              "left": 29.109375
+            },
+            "text": {
+              "x": 29.110645294189453,
+              "y": 165.265625,
+              "width": 8.528709411621094,
+              "height": 16.40625,
+              "top": 165.265625,
+              "right": 37.63935470581055,
+              "bottom": 181.671875,
+              "left": 29.110645294189453
+            },
+            "scroll": 119,
+            "client": 94,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          },
+          "control": {
+            "button": {
+              "x": 32,
+              "y": 266.734375,
+              "width": 96,
+              "height": 40,
+              "top": 266.734375,
+              "right": 128,
+              "bottom": 306.734375,
+              "left": 32
+            },
+            "label": {
+              "x": 10.109375,
+              "y": 276.734375,
+              "width": 8.53125,
+              "height": 20,
+              "top": 276.734375,
+              "right": 18.640625,
+              "bottom": 296.734375,
+              "left": 10.109375
+            },
+            "text": {
+              "x": 10.110644340515137,
+              "y": 278.53125,
+              "width": 8.52871036529541,
+              "height": 16.40625,
+              "top": 278.53125,
+              "right": 18.639354705810547,
+              "bottom": 294.9375,
+              "left": 10.110644340515137
+            },
+            "scroll": 117,
+            "client": 94,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"true\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          }
+        },
+        {
+          "q": "?width=240&label=Schedule%20delivery&icon&control",
+          "split": {
+            "button": {
+              "x": 49,
+              "y": 153.46875,
+              "width": 156,
+              "height": 40,
+              "top": 153.46875,
+              "right": 205,
+              "bottom": 193.46875,
+              "left": 49
+            },
+            "label": {
+              "x": 59.109375,
+              "y": 163.46875,
+              "width": 8.53125,
+              "height": 20,
+              "top": 163.46875,
+              "right": 67.640625,
+              "bottom": 183.46875,
+              "left": 59.109375
+            },
+            "text": {
+              "x": 59.11064529418945,
+              "y": 165.265625,
+              "width": 8.52871322631836,
+              "height": 16.40625,
+              "top": 165.265625,
+              "right": 67.63935852050781,
+              "bottom": 181.671875,
+              "left": 59.11064529418945
+            },
+            "scroll": 155,
+            "client": 154,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          },
+          "control": {
+            "button": {
+              "x": 32,
+              "y": 266.734375,
+              "width": 156,
+              "height": 40,
+              "top": 266.734375,
+              "right": 188,
+              "bottom": 306.734375,
+              "left": 32
+            },
+            "label": {
+              "x": 40.109375,
+              "y": 276.734375,
+              "width": 8.53125,
+              "height": 20,
+              "top": 276.734375,
+              "right": 48.640625,
+              "bottom": 296.734375,
+              "left": 40.109375
+            },
+            "text": {
+              "x": 40.11064529418945,
+              "y": 278.53125,
+              "width": 8.528709411621094,
+              "height": 16.40625,
+              "top": 278.53125,
+              "right": 48.63935470581055,
+              "bottom": 294.9375,
+              "left": 40.11064529418945
+            },
+            "scroll": 155,
+            "client": 154,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"true\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          }
+        },
+        {
+          "q": "?width=180&label=Send%20now&icon&control",
+          "split": {
+            "button": {
+              "x": 49,
+              "y": 153.46875,
+              "width": 96,
+              "height": 40,
+              "top": 153.46875,
+              "right": 145,
+              "bottom": 193.46875,
+              "left": 49
+            },
+            "label": {
+              "x": 53.96875,
+              "y": 163.46875,
+              "width": 8.53125,
+              "height": 20,
+              "top": 163.46875,
+              "right": 62.5,
+              "bottom": 183.46875,
+              "left": 53.96875
+            },
+            "text": {
+              "x": 53.97002029418945,
+              "y": 165.265625,
+              "width": 8.528709411621094,
+              "height": 16.40625,
+              "top": 165.265625,
+              "right": 62.49872970581055,
+              "bottom": 181.671875,
+              "left": 53.97002029418945
+            },
+            "scroll": 95,
+            "client": 94,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Send now</span></button>"
+          },
+          "control": {
+            "button": {
+              "x": 32,
+              "y": 266.734375,
+              "width": 96,
+              "height": 40,
+              "top": 266.734375,
+              "right": 128,
+              "bottom": 306.734375,
+              "left": 32
+            },
+            "label": {
+              "x": 34.96875,
+              "y": 276.734375,
+              "width": 8.53125,
+              "height": 20,
+              "top": 276.734375,
+              "right": 43.5,
+              "bottom": 296.734375,
+              "left": 34.96875
+            },
+            "text": {
+              "x": 34.97002029418945,
+              "y": 278.53125,
+              "width": 8.528709411621094,
+              "height": 16.40625,
+              "top": 278.53125,
+              "right": 43.49872970581055,
+              "bottom": 294.9375,
+              "left": 34.97002029418945
+            },
+            "scroll": 95,
+            "client": 94,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"true\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Send now</span></button>"
+          }
+        },
+        {
+          "q": "?width=240&label=Schedule%20delivery&icon&dir=rtl&control",
+          "split": {
+            "button": {
+              "x": 795,
+              "y": 153.46875,
+              "width": 156,
+              "height": 40,
+              "top": 153.46875,
+              "right": 951,
+              "bottom": 193.46875,
+              "left": 795
+            },
+            "label": {
+              "x": 932.359375,
+              "y": 163.46875,
+              "width": 8.53125,
+              "height": 20,
+              "top": 163.46875,
+              "right": 940.890625,
+              "bottom": 183.46875,
+              "left": 932.359375
+            },
+            "text": {
+              "x": 932.3606567382812,
+              "y": 165.265625,
+              "width": 8.5286865234375,
+              "height": 16.40625,
+              "top": 165.265625,
+              "right": 940.8893432617188,
+              "bottom": 181.671875,
+              "left": 932.3606567382812
+            },
+            "scroll": 155,
+            "client": 154,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          },
+          "control": {
+            "button": {
+              "x": 812,
+              "y": 266.734375,
+              "width": 156,
+              "height": 40,
+              "top": 266.734375,
+              "right": 968,
+              "bottom": 306.734375,
+              "left": 812
+            },
+            "label": {
+              "x": 951.359375,
+              "y": 276.734375,
+              "width": 8.53125,
+              "height": 20,
+              "top": 276.734375,
+              "right": 959.890625,
+              "bottom": 296.734375,
+              "left": 951.359375
+            },
+            "text": {
+              "x": 951.3606567382812,
+              "y": 278.53125,
+              "width": 8.5286865234375,
+              "height": 16.40625,
+              "top": 278.53125,
+              "right": 959.8893432617188,
+              "bottom": 294.9375,
+              "left": 951.3606567382812
+            },
+            "scroll": 155,
+            "client": 154,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"true\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          }
+        },
+        {
+          "q": "?width=240&label=Schedule%20delivery&icon&font=2&control",
+          "split": {
+            "button": {
+              "x": 49,
+              "y": 153.46875,
+              "width": 156,
+              "height": 40,
+              "top": 153.46875,
+              "right": 205,
+              "bottom": 193.46875,
+              "left": 49
+            },
+            "label": {
+              "x": 4.0625,
+              "y": 163.46875,
+              "width": 16.96875,
+              "height": 20,
+              "top": 163.46875,
+              "right": 21.03125,
+              "bottom": 183.46875,
+              "left": 4.0625
+            },
+            "text": {
+              "x": 4.068163871765137,
+              "y": 167.0625,
+              "width": 16.957420349121094,
+              "height": 32.8125,
+              "top": 167.0625,
+              "right": 21.02558422088623,
+              "bottom": 199.875,
+              "left": 4.068163871765137
+            },
+            "scroll": 204,
+            "client": 154,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 28px / 40px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          },
+          "control": {
+            "button": {
+              "x": 32,
+              "y": 266.734375,
+              "width": 156,
+              "height": 40,
+              "top": 266.734375,
+              "right": 188,
+              "bottom": 306.734375,
+              "left": 32
+            },
+            "label": {
+              "x": 40.109375,
+              "y": 276.734375,
+              "width": 8.53125,
+              "height": 20,
+              "top": 276.734375,
+              "right": 48.640625,
+              "bottom": 296.734375,
+              "left": 40.109375
+            },
+            "text": {
+              "x": 40.11064529418945,
+              "y": 278.53125,
+              "width": 8.528709411621094,
+              "height": 16.40625,
+              "top": 278.53125,
+              "right": 48.63935470581055,
+              "bottom": 294.9375,
+              "left": 40.11064529418945
+            },
+            "scroll": 155,
+            "client": 154,
+            "computed": {
+              "overflow": "visible",
+              "overflowX": "visible",
+              "whiteSpace": "nowrap",
+              "justifyContent": "center",
+              "clipPath": "none",
+              "contain": "none",
+              "font": "500 14px / 20px Roboto, system-ui, sans-serif"
+            },
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"true\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery</span></button>"
+          }
+        }
+      ]
+    }
+  ],
+  "console": [],
+  "motions": [
+    {
+      "q": "?center&motion=expressive",
+      "wallStart": "2026-11-28T20:07:33.804Z",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "primary-x",
+            "samples": 45
+          },
+          {
+            "rule": "trigger-x",
+            "samples": 45
+          },
+          {
+            "rule": "primary-y",
+            "samples": 45
+          },
+          {
+            "rule": "trigger-y",
+            "samples": 45
+          },
+          {
+            "rule": "primary-width",
+            "samples": 45
+          },
+          {
+            "rule": "trigger-width",
+            "samples": 45
+          },
+          {
+            "rule": "primary-height",
+            "samples": 45
+          },
+          {
+            "rule": "trigger-height",
+            "samples": 45
+          },
+          {
+            "rule": "gap",
+            "samples": 45
+          },
+          {
+            "rule": "end-anchor",
+            "samples": 42
+          },
+          {
+            "rule": "non-overlap",
+            "samples": 42
+          },
+          {
+            "rule": "chevron-contained",
+            "samples": 45
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 65,
+        "truncated": false,
+        "samplingAdequate": false
+      },
+      "poses": 18,
+      "gaps": [
+        {
+          "time": 511.30000001192093,
+          "gap": -0.464752197265625,
+          "opacity": 0,
+          "height": 0.2060089111328125,
+          "transformOrigin": null
+        },
+        {
+          "time": 515.1999999880791,
+          "gap": -0.464752197265625,
+          "opacity": 0,
+          "height": 0.2060089111328125,
+          "transformOrigin": null
+        },
+        {
+          "time": 530.1999999880791,
+          "gap": -0.464752197265625,
+          "opacity": 0,
+          "height": 0.2060089111328125,
+          "transformOrigin": null
+        },
+        {
+          "time": 546.8000000119209,
+          "gap": -0.464752197265625,
+          "opacity": 0,
+          "height": 0.2060089111328125,
+          "transformOrigin": null
+        },
+        {
+          "time": 564,
+          "gap": -0.0984649658203125,
+          "opacity": 0.274498,
+          "height": 19.0694580078125,
+          "transformOrigin": null
+        },
+        {
+          "time": 579.8000000119209,
+          "gap": 0.710693359375,
+          "opacity": 0.607264,
+          "height": 60.741363525390625,
+          "transformOrigin": null
+        },
+        {
+          "time": 597.1999999880791,
+          "gap": 1.6374053955078125,
+          "opacity": 0.812262,
+          "height": 108.46723937988281,
+          "transformOrigin": null
+        },
+        {
+          "time": 614,
+          "gap": 2.4830780029296875,
+          "opacity": 0.916043,
+          "height": 152.01893615722656,
+          "transformOrigin": null
+        },
+        {
+          "time": 628.8000000119209,
+          "gap": 3.13775634765625,
+          "opacity": 0.963007,
+          "height": 185.73495483398438,
+          "transformOrigin": null
+        },
+        {
+          "time": 646.1000000238419,
+          "gap": 3.5734100341796875,
+          "opacity": 0.98458,
+          "height": 208.1712188720703,
+          "transformOrigin": null
+        },
+        {
+          "time": 664.1999999880791,
+          "gap": 3.7312469482421875,
+          "opacity": 0.993396,
+          "height": 216.3000030517578,
+          "transformOrigin": null
+        },
+        {
+          "time": 679,
+          "gap": 3.7312469482421875,
+          "opacity": 0.997376,
+          "height": 216.3000030517578,
+          "transformOrigin": null
+        },
+        {
+          "time": 696.6000000238419,
+          "gap": 3.7312469482421875,
+          "opacity": 0.999995,
+          "height": 216.3000030517578,
+          "transformOrigin": null
+        },
+        {
+          "time": 714.3999999761581,
+          "gap": 3.7312469482421875,
+          "opacity": 1,
+          "height": 216.3000030517578,
+          "transformOrigin": null
+        },
+        {
+          "time": 730.1999999880791,
+          "gap": 3.7312469482421875,
+          "opacity": 1,
+          "height": 216.3000030517578,
+          "transformOrigin": null
+        },
+        {
+          "time": 745.6999999880791,
+          "gap": 3.6550140380859375,
+          "opacity": 1,
+          "height": 212.37367248535156,
+          "transformOrigin": null
+        },
+        {
+          "time": 764.1999999880791,
+          "gap": 3.5906829833984375,
+          "opacity": 1,
+          "height": 209.06117248535156,
+          "transformOrigin": null
+        },
+        {
+          "time": 779.1999999880791,
+          "gap": 3.54376220703125,
+          "opacity": 1,
+          "height": 206.644775390625,
+          "transformOrigin": null
+        },
+        {
+          "time": 798.3000000119209,
+          "gap": 3.5108184814453125,
+          "opacity": 1,
+          "height": 204.94798278808594,
+          "transformOrigin": null
+        },
+        {
+          "time": 812.8999999761581,
+          "gap": 3.5013885498046875,
+          "opacity": 1,
+          "height": 204.46241760253906,
+          "transformOrigin": null
+        },
+        {
+          "time": 829.3000000119209,
+          "gap": 3.4975738525390625,
+          "opacity": 1,
+          "height": 204.2656707763672,
+          "transformOrigin": null
+        },
+        {
+          "time": 846.3000000119209,
+          "gap": 3.50421142578125,
+          "opacity": 1,
+          "height": 204.60723876953125,
+          "transformOrigin": null
+        },
+        {
+          "time": 864.3000000119209,
+          "gap": 3.5108795166015625,
+          "opacity": 1,
+          "height": 204.9506378173828,
+          "transformOrigin": null
+        },
+        {
+          "time": 881,
+          "gap": 3.517547607421875,
+          "opacity": 1,
+          "height": 205.29421997070312,
+          "transformOrigin": null
+        },
+        {
+          "time": 896.5,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 912.5,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 929.6000000238419,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 945.8999999761581,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 963.5,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 978.8999999761581,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 995.1999999880791,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1013.6000000238419,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1029,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1045,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1062.6000000238419,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1080.300000011921,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1095.800000011921,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1112.5,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1129.800000011921,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1145.8999999761581,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1163.8999999761581,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1177.3999999761581,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        }
+      ],
+      "endpointGap": 3.53125,
+      "pose": {
+        "side": "bottom",
+        "align": "end",
+        "origin": "171.594px -4px",
+        "originVariable": "100% -4px",
+        "positioner": "<div data-side=\"bottom\" data-align=\"end\" role=\"presentation\" data-md3-menu-layout=\"standard\" class=\"m1uesdww\" style=\"position: fixed; top: 0px; left: 0px; --available-width: 984px; --available-height: 611.53125px; --anchor-width: 48px; --anchor-height: 40px; --transform-origin: 100% -4px; transform: translate(337px, 200px);\" data-open=\"\" data-instant=\"click\"><span data-type=\"inside\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span><div data-side=\"bottom\" data-align=\"end\" tabindex=\"-1\" data-base-ui-focusable=\"\" id=\"base-ui-_r_2_\" role=\"menu\" data-testid=\"target-menu\" aria-label=\"Send actions\" dir=\"ltr\" data-md3-menu=\"\" data-nested=\"false\" data-rootownerid=\"base-ui-_r_1_\" class=\"m1ry8u9i m38ehex\" data-md3-menu-surface=\"\" data-variant=\"standard\" data-density=\"0\" data-layout=\"standard\" data-open=\"\" dat"
+      },
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/native-motion/0/page@9196e99bcdcf4293cf049237a7687f9c.webm"
+    },
+    {
+      "q": "?center&motion=standard",
+      "wallStart": "2026-11-28T20:07:35.604Z",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "primary-x",
+            "samples": 44
+          },
+          {
+            "rule": "trigger-x",
+            "samples": 44
+          },
+          {
+            "rule": "primary-y",
+            "samples": 44
+          },
+          {
+            "rule": "trigger-y",
+            "samples": 44
+          },
+          {
+            "rule": "primary-width",
+            "samples": 44
+          },
+          {
+            "rule": "trigger-width",
+            "samples": 44
+          },
+          {
+            "rule": "primary-height",
+            "samples": 44
+          },
+          {
+            "rule": "trigger-height",
+            "samples": 44
+          },
+          {
+            "rule": "gap",
+            "samples": 44
+          },
+          {
+            "rule": "end-anchor",
+            "samples": 42
+          },
+          {
+            "rule": "non-overlap",
+            "samples": 42
+          },
+          {
+            "rule": "chevron-contained",
+            "samples": 44
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 55.69999998807907,
+        "truncated": false,
+        "samplingAdequate": false
+      },
+      "poses": 21,
+      "gaps": [
+        {
+          "time": 457.89999997615814,
+          "gap": -0.464752197265625,
+          "opacity": 0,
+          "height": 0.2060089111328125,
+          "transformOrigin": null
+        },
+        {
+          "time": 460.5,
+          "gap": -0.464752197265625,
+          "opacity": 0,
+          "height": 0.2060089111328125,
+          "transformOrigin": null
+        },
+        {
+          "time": 473.5,
+          "gap": -0.464752197265625,
+          "opacity": 0,
+          "height": 0.2060089111328125,
+          "transformOrigin": null
+        },
+        {
+          "time": 488.19999998807907,
+          "gap": -0.464752197265625,
+          "opacity": 0,
+          "height": 0.2060089111328125,
+          "transformOrigin": null
+        },
+        {
+          "time": 505.30000001192093,
+          "gap": 0.068145751953125,
+          "opacity": 0.274431,
+          "height": 27.650146484375,
+          "transformOrigin": null
+        },
+        {
+          "time": 521.8000000119209,
+          "gap": 1.0279998779296875,
+          "opacity": 0.608812,
+          "height": 77.08293151855469,
+          "transformOrigin": null
+        },
+        {
+          "time": 538.3000000119209,
+          "gap": 1.9027099609375,
+          "opacity": 0.812235,
+          "height": 122.13040161132812,
+          "transformOrigin": null
+        },
+        {
+          "time": 555.1000000238419,
+          "gap": 2.55596923828125,
+          "opacity": 0.916031,
+          "height": 155.7730712890625,
+          "transformOrigin": null
+        },
+        {
+          "time": 573.3000000119209,
+          "gap": 2.990570068359375,
+          "opacity": 0.962812,
+          "height": 178.15499877929688,
+          "transformOrigin": null
+        },
+        {
+          "time": 588.6000000238419,
+          "gap": 3.2543487548828125,
+          "opacity": 0.984513,
+          "height": 191.73985290527344,
+          "transformOrigin": null
+        },
+        {
+          "time": 606.6000000238419,
+          "gap": 3.399139404296875,
+          "opacity": 0.993395,
+          "height": 199.19622802734375,
+          "transformOrigin": null
+        },
+        {
+          "time": 621.8000000119209,
+          "gap": 3.4793548583984375,
+          "opacity": 0.997375,
+          "height": 203.3273468017578,
+          "transformOrigin": null
+        },
+        {
+          "time": 638.8000000119209,
+          "gap": 3.516998291015625,
+          "opacity": 1,
+          "height": 205.2662353515625,
+          "transformOrigin": null
+        },
+        {
+          "time": 655.1000000238419,
+          "gap": 3.531890869140625,
+          "opacity": 1,
+          "height": 206.032958984375,
+          "transformOrigin": null
+        },
+        {
+          "time": 671.8000000119209,
+          "gap": 3.5355224609375,
+          "opacity": 1,
+          "height": 206.22042846679688,
+          "transformOrigin": null
+        },
+        {
+          "time": 688.6000000238419,
+          "gap": 3.5369720458984375,
+          "opacity": 1,
+          "height": 206.29457092285156,
+          "transformOrigin": null
+        },
+        {
+          "time": 705,
+          "gap": 3.5363311767578125,
+          "opacity": 1,
+          "height": 206.2616424560547,
+          "transformOrigin": null
+        },
+        {
+          "time": 722,
+          "gap": 3.5356903076171875,
+          "opacity": 1,
+          "height": 206.22865295410156,
+          "transformOrigin": null
+        },
+        {
+          "time": 738.8000000119209,
+          "gap": 3.5350494384765625,
+          "opacity": 1,
+          "height": 206.19569396972656,
+          "transformOrigin": null
+        },
+        {
+          "time": 755.5,
+          "gap": 3.5344085693359375,
+          "opacity": 1,
+          "height": 206.16273498535156,
+          "transformOrigin": null
+        },
+        {
+          "time": 772,
+          "gap": 3.5338134765625,
+          "opacity": 1,
+          "height": 206.1318359375,
+          "transformOrigin": null
+        },
+        {
+          "time": 788.5,
+          "gap": 3.533172607421875,
+          "opacity": 1,
+          "height": 206.09890747070312,
+          "transformOrigin": null
+        },
+        {
+          "time": 806.8000000119209,
+          "gap": 3.53253173828125,
+          "opacity": 1,
+          "height": 206.06591796875,
+          "transformOrigin": null
+        },
+        {
+          "time": 822,
+          "gap": 3.531890869140625,
+          "opacity": 1,
+          "height": 206.032958984375,
+          "transformOrigin": null
+        },
+        {
+          "time": 839.8999999761581,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 854.8000000119209,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 872.8999999761581,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 888.1000000238419,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 905,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 921.3000000119209,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 939.6000000238419,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 954.6000000238419,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 972.3999999761581,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 988,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1005.8000000119209,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1021.3999999761581,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1038.3999999761581,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1055.300000011921,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1073.300000011921,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1088.6000000238419,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1106.1000000238419,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1119.5,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        }
+      ],
+      "endpointGap": 3.53125,
+      "pose": {
+        "side": "bottom",
+        "align": "end",
+        "origin": "171.594px -4px",
+        "originVariable": "100% -4px",
+        "positioner": "<div data-side=\"bottom\" data-align=\"end\" role=\"presentation\" data-md3-menu-layout=\"standard\" class=\"m1uesdww\" style=\"position: fixed; top: 0px; left: 0px; --available-width: 984px; --available-height: 611.53125px; --anchor-width: 48px; --anchor-height: 40px; --transform-origin: 100% -4px; transform: translate(337px, 200px);\" data-open=\"\" data-instant=\"click\"><span data-type=\"inside\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span><div data-side=\"bottom\" data-align=\"end\" tabindex=\"-1\" data-base-ui-focusable=\"\" id=\"base-ui-_r_2_\" role=\"menu\" data-testid=\"target-menu\" aria-label=\"Send actions\" dir=\"ltr\" data-md3-menu=\"\" data-nested=\"false\" data-rootownerid=\"base-ui-_r_1_\" class=\"m1ry8u9i m38ehex\" data-md3-menu-surface=\"\" data-variant=\"standard\" data-density=\"0\" data-layout=\"standard\" data-open=\"\" dat"
+      },
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/native-motion/1/page@967450e2a9fc88d120cb46cd22c56c6e.webm"
+    },
+    {
+      "q": "?center&dir=rtl",
+      "wallStart": "2026-11-28T20:07:37.420Z",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "primary-x",
+            "samples": 44
+          },
+          {
+            "rule": "trigger-x",
+            "samples": 44
+          },
+          {
+            "rule": "primary-y",
+            "samples": 44
+          },
+          {
+            "rule": "trigger-y",
+            "samples": 44
+          },
+          {
+            "rule": "primary-width",
+            "samples": 44
+          },
+          {
+            "rule": "trigger-width",
+            "samples": 44
+          },
+          {
+            "rule": "primary-height",
+            "samples": 44
+          },
+          {
+            "rule": "trigger-height",
+            "samples": 44
+          },
+          {
+            "rule": "gap",
+            "samples": 44
+          },
+          {
+            "rule": "end-anchor",
+            "samples": 42
+          },
+          {
+            "rule": "non-overlap",
+            "samples": 42
+          },
+          {
+            "rule": "chevron-contained",
+            "samples": 44
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 52.89999997615814,
+        "truncated": false,
+        "samplingAdequate": false
+      },
+      "poses": 18,
+      "gaps": [
+        {
+          "time": 470.39999997615814,
+          "gap": -0.464752197265625,
+          "opacity": 0,
+          "height": 0.2060089111328125,
+          "transformOrigin": null
+        },
+        {
+          "time": 472.80000001192093,
+          "gap": -0.464752197265625,
+          "opacity": 0,
+          "height": 0.2060089111328125,
+          "transformOrigin": null
+        },
+        {
+          "time": 489.80000001192093,
+          "gap": -0.464752197265625,
+          "opacity": 0,
+          "height": 0.2060089111328125,
+          "transformOrigin": null
+        },
+        {
+          "time": 506.10000002384186,
+          "gap": -0.464752197265625,
+          "opacity": 0,
+          "height": 0.2060089111328125,
+          "transformOrigin": null
+        },
+        {
+          "time": 523.1999999880791,
+          "gap": -0.099365234375,
+          "opacity": 0.273983,
+          "height": 19.023147583007812,
+          "transformOrigin": null
+        },
+        {
+          "time": 538.8999999761581,
+          "gap": 0.7149658203125,
+          "opacity": 0.608493,
+          "height": 60.96136474609375,
+          "transformOrigin": null
+        },
+        {
+          "time": 556.3999999761581,
+          "gap": 1.636138916015625,
+          "opacity": 0.812055,
+          "height": 108.40151977539062,
+          "transformOrigin": null
+        },
+        {
+          "time": 574,
+          "gap": 2.48199462890625,
+          "opacity": 0.915954,
+          "height": 151.9637451171875,
+          "transformOrigin": null
+        },
+        {
+          "time": 589.1000000238419,
+          "gap": 3.1369781494140625,
+          "opacity": 0.962964,
+          "height": 185.69480895996094,
+          "transformOrigin": null
+        },
+        {
+          "time": 605.1000000238419,
+          "gap": 3.5709686279296875,
+          "opacity": 0.9845,
+          "height": 208.0455780029297,
+          "transformOrigin": null
+        },
+        {
+          "time": 623.1000000238419,
+          "gap": 3.7312469482421875,
+          "opacity": 0.993388,
+          "height": 216.3000030517578,
+          "transformOrigin": null
+        },
+        {
+          "time": 639.6999999880791,
+          "gap": 3.7312469482421875,
+          "opacity": 0.997372,
+          "height": 216.3000030517578,
+          "transformOrigin": null
+        },
+        {
+          "time": 656.1999999880791,
+          "gap": 3.7312469482421875,
+          "opacity": 0.999991,
+          "height": 216.3000030517578,
+          "transformOrigin": null
+        },
+        {
+          "time": 673.1000000238419,
+          "gap": 3.7312469482421875,
+          "opacity": 1,
+          "height": 216.3000030517578,
+          "transformOrigin": null
+        },
+        {
+          "time": 688.6999999880791,
+          "gap": 3.7312469482421875,
+          "opacity": 1,
+          "height": 216.3000030517578,
+          "transformOrigin": null
+        },
+        {
+          "time": 706.8999999761581,
+          "gap": 3.6556549072265625,
+          "opacity": 1,
+          "height": 212.40660095214844,
+          "transformOrigin": null
+        },
+        {
+          "time": 723.6999999880791,
+          "gap": 3.5907745361328125,
+          "opacity": 1,
+          "height": 209.0652618408203,
+          "transformOrigin": null
+        },
+        {
+          "time": 738.1000000238419,
+          "gap": 3.543609619140625,
+          "opacity": 1,
+          "height": 206.63656616210938,
+          "transformOrigin": null
+        },
+        {
+          "time": 756.3999999761581,
+          "gap": 3.510833740234375,
+          "opacity": 1,
+          "height": 204.94857788085938,
+          "transformOrigin": null
+        },
+        {
+          "time": 772.6999999880791,
+          "gap": 3.50140380859375,
+          "opacity": 1,
+          "height": 204.4630126953125,
+          "transformOrigin": null
+        },
+        {
+          "time": 788.3999999761581,
+          "gap": 3.49755859375,
+          "opacity": 1,
+          "height": 204.2652587890625,
+          "transformOrigin": null
+        },
+        {
+          "time": 805.8000000119209,
+          "gap": 3.5041961669921875,
+          "opacity": 1,
+          "height": 204.6066131591797,
+          "transformOrigin": null
+        },
+        {
+          "time": 822.3999999761581,
+          "gap": 3.5108642578125,
+          "opacity": 1,
+          "height": 204.95022583007812,
+          "transformOrigin": null
+        },
+        {
+          "time": 839.8999999761581,
+          "gap": 3.5175018310546875,
+          "opacity": 1,
+          "height": 205.29176330566406,
+          "transformOrigin": null
+        },
+        {
+          "time": 856.3999999761581,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 872,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 889.1999999880791,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 905.8000000119209,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 921.3000000119209,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 939.1000000238419,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 955.8000000119209,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 971.3999999761581,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 989.1999999880791,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1004.8999999761581,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1021.3999999761581,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1038.699999988079,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1056.6000000238419,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1072.199999988079,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1089.8999999761581,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1106.3999999761581,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1122.8999999761581,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        },
+        {
+          "time": 1131.699999988079,
+          "gap": 3.53125,
+          "opacity": 1,
+          "height": 206,
+          "transformOrigin": null
+        }
+      ],
+      "endpointGap": 3.53125,
+      "pose": {
+        "side": "bottom",
+        "align": "end",
+        "origin": "0px -4px",
+        "originVariable": "0% -4px",
+        "positioner": "<div data-side=\"bottom\" data-align=\"end\" role=\"presentation\" data-md3-menu-layout=\"standard\" class=\"m1uesdww\" style=\"position: fixed; top: 0px; left: 0px; --available-width: 984px; --available-height: 611.53125px; --anchor-width: 48px; --anchor-height: 40px; --transform-origin: 0% -4px; transform: translate(447px, 200px);\" data-open=\"\" data-instant=\"click\"><span data-type=\"inside\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span><div data-side=\"bottom\" data-align=\"end\" tabindex=\"-1\" data-base-ui-focusable=\"\" id=\"base-ui-_r_2_\" role=\"menu\" data-testid=\"target-menu\" aria-label=\"Send actions\" dir=\"rtl\" data-md3-menu=\"\" data-nested=\"false\" data-rootownerid=\"base-ui-_r_1_\" class=\"m1ry8u9i m38ehex\" data-md3-menu-surface=\"\" data-variant=\"standard\" data-density=\"0\" data-layout=\"standard\" data-open=\"\" data-"
+      },
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/native-motion/2/page@76738b38003917d13eb3b3e95aa4ec92.webm"
+    }
+  ],
+  "completedAt": "2026-11-28T20:07:38.774Z"
+}

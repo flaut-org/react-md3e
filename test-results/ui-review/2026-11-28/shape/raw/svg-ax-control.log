@@ -1,0 +1,180 @@
+{
+  "aria": "- img \"Bare named illustration\":\n  - img\n- img \"Bare explicitly hidden SVG\"",
+  "nodes": {
+    "#bare-named": [
+      {
+        "role": "image",
+        "name": "Bare named illustration",
+        "ignored": false
+      },
+      {
+        "role": "image",
+        "name": "",
+        "ignored": false
+      },
+      {
+        "role": "none",
+        "ignored": true,
+        "reasons": [
+          {
+            "name": "uninteresting",
+            "value": {
+              "type": "boolean",
+              "value": true
+            }
+          }
+        ]
+      },
+      {
+        "role": "none",
+        "ignored": true,
+        "reasons": [
+          {
+            "name": "uninteresting",
+            "value": {
+              "type": "boolean",
+              "value": true
+            }
+          }
+        ]
+      },
+      {
+        "role": "RootWebArea",
+        "name": "",
+        "ignored": false
+      }
+    ],
+    "#bare-named>svg": [
+      {
+        "role": "image",
+        "name": "",
+        "ignored": false
+      },
+      {
+        "role": "image",
+        "name": "Bare named illustration",
+        "ignored": false
+      },
+      {
+        "role": "none",
+        "ignored": true,
+        "reasons": [
+          {
+            "name": "uninteresting",
+            "value": {
+              "type": "boolean",
+              "value": true
+            }
+          }
+        ]
+      },
+      {
+        "role": "none",
+        "ignored": true,
+        "reasons": [
+          {
+            "name": "uninteresting",
+            "value": {
+              "type": "boolean",
+              "value": true
+            }
+          }
+        ]
+      },
+      {
+        "role": "RootWebArea",
+        "name": "",
+        "ignored": false
+      }
+    ],
+    "#bare-hidden": [
+      {
+        "role": "image",
+        "name": "Bare explicitly hidden SVG",
+        "ignored": false
+      },
+      {
+        "role": "none",
+        "ignored": true,
+        "reasons": [
+          {
+            "name": "uninteresting",
+            "value": {
+              "type": "boolean",
+              "value": true
+            }
+          }
+        ]
+      },
+      {
+        "role": "none",
+        "ignored": true,
+        "reasons": [
+          {
+            "name": "uninteresting",
+            "value": {
+              "type": "boolean",
+              "value": true
+            }
+          }
+        ]
+      },
+      {
+        "role": "RootWebArea",
+        "name": "",
+        "ignored": false
+      }
+    ],
+    "#bare-hidden>svg": [
+      {
+        "role": "none",
+        "ignored": true,
+        "reasons": [
+          {
+            "name": "ariaHiddenElement",
+            "value": {
+              "type": "boolean",
+              "value": true
+            }
+          }
+        ]
+      },
+      {
+        "role": "image",
+        "name": "Bare explicitly hidden SVG",
+        "ignored": false
+      },
+      {
+        "role": "none",
+        "ignored": true,
+        "reasons": [
+          {
+            "name": "uninteresting",
+            "value": {
+              "type": "boolean",
+              "value": true
+            }
+          }
+        ]
+      },
+      {
+        "role": "none",
+        "ignored": true,
+        "reasons": [
+          {
+            "name": "uninteresting",
+            "value": {
+              "type": "boolean",
+              "value": true
+            }
+          }
+        ]
+      },
+      {
+        "role": "RootWebArea",
+        "name": "",
+        "ignored": false
+      }
+    ]
+  }
+}

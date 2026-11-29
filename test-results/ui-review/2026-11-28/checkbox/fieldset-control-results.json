@@ -1,0 +1,1688 @@
+{
+  "startedAt": "2026-11-28T22:12:12.873Z",
+  "browsers": {
+    "chromium": {
+      "version": "156.0.8078.4",
+      "before": {
+        "custom": [
+          {
+            "id": "legend-custom",
+            "aria": "false",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "legend-custom",
+                "checked": false,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "inherited-custom",
+            "aria": "false",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "inherited-custom",
+                "checked": false,
+                "disabledProp": false,
+                "disabledSelector": true
+              }
+            ]
+          },
+          {
+            "id": "explicit-disabled",
+            "aria": "false",
+            "ariaDisabled": "true",
+            "tabIndex": -1,
+            "input": [
+              {
+                "name": "explicit-disabled",
+                "checked": false,
+                "disabledProp": true,
+                "disabledSelector": true
+              }
+            ]
+          }
+        ],
+        "native": [
+          {
+            "id": "legend-native",
+            "name": "legend-native",
+            "checked": false,
+            "disabled": false
+          },
+          {
+            "id": "inherited-native",
+            "name": "inherited-native",
+            "checked": false,
+            "disabled": true
+          }
+        ],
+        "data": [],
+        "events": [],
+        "active": ""
+      },
+      "afterPointer": {
+        "custom": [
+          {
+            "id": "legend-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "legend-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "inherited-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "inherited-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": true
+              }
+            ]
+          },
+          {
+            "id": "explicit-disabled",
+            "aria": "false",
+            "ariaDisabled": "true",
+            "tabIndex": -1,
+            "input": [
+              {
+                "name": "explicit-disabled",
+                "checked": false,
+                "disabledProp": true,
+                "disabledSelector": true
+              }
+            ]
+          }
+        ],
+        "native": [
+          {
+            "id": "legend-native",
+            "name": "legend-native",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "id": "inherited-native",
+            "name": "inherited-native",
+            "checked": false,
+            "disabled": true
+          }
+        ],
+        "data": [
+          [
+            "legend-custom",
+            "on"
+          ],
+          [
+            "legend-native",
+            "on"
+          ]
+        ],
+        "events": [
+          {
+            "id": "legend-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          }
+        ],
+        "active": ""
+      },
+      "afterSpace": {
+        "custom": [
+          {
+            "id": "legend-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "legend-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "inherited-custom",
+            "aria": "false",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "inherited-custom",
+                "checked": false,
+                "disabledProp": false,
+                "disabledSelector": true
+              }
+            ]
+          },
+          {
+            "id": "explicit-disabled",
+            "aria": "false",
+            "ariaDisabled": "true",
+            "tabIndex": -1,
+            "input": [
+              {
+                "name": "explicit-disabled",
+                "checked": false,
+                "disabledProp": true,
+                "disabledSelector": true
+              }
+            ]
+          }
+        ],
+        "native": [
+          {
+            "id": "legend-native",
+            "name": "legend-native",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "id": "inherited-native",
+            "name": "inherited-native",
+            "checked": false,
+            "disabled": true
+          }
+        ],
+        "data": [
+          [
+            "legend-custom",
+            "on"
+          ],
+          [
+            "legend-native",
+            "on"
+          ]
+        ],
+        "events": [
+          {
+            "id": "legend-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": false,
+            "type": "click"
+          }
+        ],
+        "active": "inherited-custom"
+      },
+      "tabs": [
+        {
+          "id": "base-ui-_r_0_",
+          "testid": "legend-custom",
+          "tag": "SPAN"
+        },
+        {
+          "id": "legend-native",
+          "testid": null,
+          "tag": "INPUT"
+        },
+        {
+          "id": "base-ui-_r_3_",
+          "testid": "inherited-custom",
+          "tag": "SPAN"
+        },
+        {
+          "id": "enable",
+          "testid": null,
+          "tag": "BUTTON"
+        },
+        {
+          "id": "after",
+          "testid": null,
+          "tag": "BUTTON"
+        },
+        {
+          "id": "",
+          "testid": null,
+          "tag": "BODY"
+        }
+      ],
+      "disabledValue": {
+        "custom": [
+          {
+            "id": "legend-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "legend-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "inherited-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "inherited-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": true
+              }
+            ]
+          },
+          {
+            "id": "explicit-disabled",
+            "aria": "false",
+            "ariaDisabled": "true",
+            "tabIndex": -1,
+            "input": [
+              {
+                "name": "explicit-disabled",
+                "checked": false,
+                "disabledProp": true,
+                "disabledSelector": true
+              }
+            ]
+          }
+        ],
+        "native": [
+          {
+            "id": "legend-native",
+            "name": "legend-native",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "id": "inherited-native",
+            "name": "inherited-native",
+            "checked": false,
+            "disabled": true
+          }
+        ],
+        "data": [
+          [
+            "legend-custom",
+            "on"
+          ],
+          [
+            "legend-native",
+            "on"
+          ]
+        ],
+        "events": [
+          {
+            "id": "legend-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": false,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          }
+        ],
+        "active": "inherited-custom"
+      },
+      "enabledValue": {
+        "custom": [
+          {
+            "id": "legend-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "legend-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "inherited-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "inherited-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "explicit-disabled",
+            "aria": "false",
+            "ariaDisabled": "true",
+            "tabIndex": -1,
+            "input": [
+              {
+                "name": "explicit-disabled",
+                "checked": false,
+                "disabledProp": true,
+                "disabledSelector": true
+              }
+            ]
+          }
+        ],
+        "native": [
+          {
+            "id": "legend-native",
+            "name": "legend-native",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "id": "inherited-native",
+            "name": "inherited-native",
+            "checked": false,
+            "disabled": false
+          }
+        ],
+        "data": [
+          [
+            "legend-custom",
+            "on"
+          ],
+          [
+            "legend-native",
+            "on"
+          ],
+          [
+            "inherited-custom",
+            "on"
+          ]
+        ],
+        "events": [
+          {
+            "id": "legend-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": false,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          }
+        ],
+        "active": "enable"
+      },
+      "enabledAfter": {
+        "custom": [
+          {
+            "id": "legend-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "legend-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "inherited-custom",
+            "aria": "false",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "inherited-custom",
+                "checked": false,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "explicit-disabled",
+            "aria": "false",
+            "ariaDisabled": "true",
+            "tabIndex": -1,
+            "input": [
+              {
+                "name": "explicit-disabled",
+                "checked": false,
+                "disabledProp": true,
+                "disabledSelector": true
+              }
+            ]
+          }
+        ],
+        "native": [
+          {
+            "id": "legend-native",
+            "name": "legend-native",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "id": "inherited-native",
+            "name": "inherited-native",
+            "checked": true,
+            "disabled": false
+          }
+        ],
+        "data": [
+          [
+            "legend-custom",
+            "on"
+          ],
+          [
+            "legend-native",
+            "on"
+          ],
+          [
+            "inherited-native",
+            "on"
+          ]
+        ],
+        "events": [
+          {
+            "id": "legend-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": false,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": false,
+            "type": "click"
+          }
+        ],
+        "active": "inherited-custom"
+      }
+    },
+    "firefox": {
+      "version": "157.0",
+      "before": {
+        "custom": [
+          {
+            "id": "legend-custom",
+            "aria": "false",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "legend-custom",
+                "checked": false,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "inherited-custom",
+            "aria": "false",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "inherited-custom",
+                "checked": false,
+                "disabledProp": false,
+                "disabledSelector": true
+              }
+            ]
+          },
+          {
+            "id": "explicit-disabled",
+            "aria": "false",
+            "ariaDisabled": "true",
+            "tabIndex": -1,
+            "input": [
+              {
+                "name": "explicit-disabled",
+                "checked": false,
+                "disabledProp": true,
+                "disabledSelector": true
+              }
+            ]
+          }
+        ],
+        "native": [
+          {
+            "id": "legend-native",
+            "name": "legend-native",
+            "checked": false,
+            "disabled": false
+          },
+          {
+            "id": "inherited-native",
+            "name": "inherited-native",
+            "checked": false,
+            "disabled": true
+          }
+        ],
+        "data": [],
+        "events": [],
+        "active": ""
+      },
+      "afterPointer": {
+        "custom": [
+          {
+            "id": "legend-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "legend-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "inherited-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "inherited-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": true
+              }
+            ]
+          },
+          {
+            "id": "explicit-disabled",
+            "aria": "false",
+            "ariaDisabled": "true",
+            "tabIndex": -1,
+            "input": [
+              {
+                "name": "explicit-disabled",
+                "checked": false,
+                "disabledProp": true,
+                "disabledSelector": true
+              }
+            ]
+          }
+        ],
+        "native": [
+          {
+            "id": "legend-native",
+            "name": "legend-native",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "id": "inherited-native",
+            "name": "inherited-native",
+            "checked": false,
+            "disabled": true
+          }
+        ],
+        "data": [
+          [
+            "legend-custom",
+            "on"
+          ],
+          [
+            "legend-native",
+            "on"
+          ]
+        ],
+        "events": [
+          {
+            "id": "legend-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          }
+        ],
+        "active": ""
+      },
+      "afterSpace": {
+        "custom": [
+          {
+            "id": "legend-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "legend-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "inherited-custom",
+            "aria": "false",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "inherited-custom",
+                "checked": false,
+                "disabledProp": false,
+                "disabledSelector": true
+              }
+            ]
+          },
+          {
+            "id": "explicit-disabled",
+            "aria": "false",
+            "ariaDisabled": "true",
+            "tabIndex": -1,
+            "input": [
+              {
+                "name": "explicit-disabled",
+                "checked": false,
+                "disabledProp": true,
+                "disabledSelector": true
+              }
+            ]
+          }
+        ],
+        "native": [
+          {
+            "id": "legend-native",
+            "name": "legend-native",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "id": "inherited-native",
+            "name": "inherited-native",
+            "checked": false,
+            "disabled": true
+          }
+        ],
+        "data": [
+          [
+            "legend-custom",
+            "on"
+          ],
+          [
+            "legend-native",
+            "on"
+          ]
+        ],
+        "events": [
+          {
+            "id": "legend-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": false,
+            "type": "click"
+          }
+        ],
+        "active": "inherited-custom"
+      },
+      "tabs": [
+        {
+          "id": "base-ui-_r_0_",
+          "testid": "legend-custom",
+          "tag": "SPAN"
+        },
+        {
+          "id": "legend-native",
+          "testid": null,
+          "tag": "INPUT"
+        },
+        {
+          "id": "base-ui-_r_3_",
+          "testid": "inherited-custom",
+          "tag": "SPAN"
+        },
+        {
+          "id": "enable",
+          "testid": null,
+          "tag": "BUTTON"
+        },
+        {
+          "id": "after",
+          "testid": null,
+          "tag": "BUTTON"
+        },
+        {
+          "id": "after",
+          "testid": null,
+          "tag": "BUTTON"
+        }
+      ],
+      "disabledValue": {
+        "custom": [
+          {
+            "id": "legend-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "legend-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "inherited-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "inherited-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": true
+              }
+            ]
+          },
+          {
+            "id": "explicit-disabled",
+            "aria": "false",
+            "ariaDisabled": "true",
+            "tabIndex": -1,
+            "input": [
+              {
+                "name": "explicit-disabled",
+                "checked": false,
+                "disabledProp": true,
+                "disabledSelector": true
+              }
+            ]
+          }
+        ],
+        "native": [
+          {
+            "id": "legend-native",
+            "name": "legend-native",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "id": "inherited-native",
+            "name": "inherited-native",
+            "checked": false,
+            "disabled": true
+          }
+        ],
+        "data": [
+          [
+            "legend-custom",
+            "on"
+          ],
+          [
+            "legend-native",
+            "on"
+          ]
+        ],
+        "events": [
+          {
+            "id": "legend-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": false,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          }
+        ],
+        "active": "inherited-custom"
+      },
+      "enabledValue": {
+        "custom": [
+          {
+            "id": "legend-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "legend-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "inherited-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "inherited-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "explicit-disabled",
+            "aria": "false",
+            "ariaDisabled": "true",
+            "tabIndex": -1,
+            "input": [
+              {
+                "name": "explicit-disabled",
+                "checked": false,
+                "disabledProp": true,
+                "disabledSelector": true
+              }
+            ]
+          }
+        ],
+        "native": [
+          {
+            "id": "legend-native",
+            "name": "legend-native",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "id": "inherited-native",
+            "name": "inherited-native",
+            "checked": false,
+            "disabled": false
+          }
+        ],
+        "data": [
+          [
+            "legend-custom",
+            "on"
+          ],
+          [
+            "legend-native",
+            "on"
+          ],
+          [
+            "inherited-custom",
+            "on"
+          ]
+        ],
+        "events": [
+          {
+            "id": "legend-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": false,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          }
+        ],
+        "active": "enable"
+      },
+      "enabledAfter": {
+        "custom": [
+          {
+            "id": "legend-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "legend-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "inherited-custom",
+            "aria": "false",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "inherited-custom",
+                "checked": false,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "explicit-disabled",
+            "aria": "false",
+            "ariaDisabled": "true",
+            "tabIndex": -1,
+            "input": [
+              {
+                "name": "explicit-disabled",
+                "checked": false,
+                "disabledProp": true,
+                "disabledSelector": true
+              }
+            ]
+          }
+        ],
+        "native": [
+          {
+            "id": "legend-native",
+            "name": "legend-native",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "id": "inherited-native",
+            "name": "inherited-native",
+            "checked": true,
+            "disabled": false
+          }
+        ],
+        "data": [
+          [
+            "legend-custom",
+            "on"
+          ],
+          [
+            "legend-native",
+            "on"
+          ],
+          [
+            "inherited-native",
+            "on"
+          ]
+        ],
+        "events": [
+          {
+            "id": "legend-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": false,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": false,
+            "type": "click"
+          }
+        ],
+        "active": "inherited-custom"
+      }
+    },
+    "webkit": {
+      "version": "27.2",
+      "before": {
+        "custom": [
+          {
+            "id": "legend-custom",
+            "aria": "false",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "legend-custom",
+                "checked": false,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "inherited-custom",
+            "aria": "false",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "inherited-custom",
+                "checked": false,
+                "disabledProp": false,
+                "disabledSelector": true
+              }
+            ]
+          },
+          {
+            "id": "explicit-disabled",
+            "aria": "false",
+            "ariaDisabled": "true",
+            "tabIndex": -1,
+            "input": [
+              {
+                "name": "explicit-disabled",
+                "checked": false,
+                "disabledProp": true,
+                "disabledSelector": true
+              }
+            ]
+          }
+        ],
+        "native": [
+          {
+            "id": "legend-native",
+            "name": "legend-native",
+            "checked": false,
+            "disabled": false
+          },
+          {
+            "id": "inherited-native",
+            "name": "inherited-native",
+            "checked": false,
+            "disabled": true
+          }
+        ],
+        "data": [],
+        "events": [],
+        "active": ""
+      },
+      "afterPointer": {
+        "custom": [
+          {
+            "id": "legend-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "legend-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "inherited-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "inherited-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": true
+              }
+            ]
+          },
+          {
+            "id": "explicit-disabled",
+            "aria": "false",
+            "ariaDisabled": "true",
+            "tabIndex": -1,
+            "input": [
+              {
+                "name": "explicit-disabled",
+                "checked": false,
+                "disabledProp": true,
+                "disabledSelector": true
+              }
+            ]
+          }
+        ],
+        "native": [
+          {
+            "id": "legend-native",
+            "name": "legend-native",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "id": "inherited-native",
+            "name": "inherited-native",
+            "checked": false,
+            "disabled": true
+          }
+        ],
+        "data": [
+          [
+            "legend-custom",
+            "on"
+          ],
+          [
+            "legend-native",
+            "on"
+          ]
+        ],
+        "events": [
+          {
+            "id": "legend-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          }
+        ],
+        "active": ""
+      },
+      "afterSpace": {
+        "custom": [
+          {
+            "id": "legend-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "legend-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "inherited-custom",
+            "aria": "false",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "inherited-custom",
+                "checked": false,
+                "disabledProp": false,
+                "disabledSelector": true
+              }
+            ]
+          },
+          {
+            "id": "explicit-disabled",
+            "aria": "false",
+            "ariaDisabled": "true",
+            "tabIndex": -1,
+            "input": [
+              {
+                "name": "explicit-disabled",
+                "checked": false,
+                "disabledProp": true,
+                "disabledSelector": true
+              }
+            ]
+          }
+        ],
+        "native": [
+          {
+            "id": "legend-native",
+            "name": "legend-native",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "id": "inherited-native",
+            "name": "inherited-native",
+            "checked": false,
+            "disabled": true
+          }
+        ],
+        "data": [
+          [
+            "legend-custom",
+            "on"
+          ],
+          [
+            "legend-native",
+            "on"
+          ]
+        ],
+        "events": [
+          {
+            "id": "legend-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": false,
+            "type": "click"
+          }
+        ],
+        "active": "inherited-custom"
+      },
+      "tabs": [
+        {
+          "id": "base-ui-_r_0_",
+          "testid": "legend-custom",
+          "tag": "SPAN"
+        },
+        {
+          "id": "base-ui-_r_3_",
+          "testid": "inherited-custom",
+          "tag": "SPAN"
+        },
+        {
+          "id": "",
+          "testid": null,
+          "tag": "BODY"
+        },
+        {
+          "id": "base-ui-_r_0_",
+          "testid": "legend-custom",
+          "tag": "SPAN"
+        },
+        {
+          "id": "base-ui-_r_3_",
+          "testid": "inherited-custom",
+          "tag": "SPAN"
+        },
+        {
+          "id": "",
+          "testid": null,
+          "tag": "BODY"
+        }
+      ],
+      "disabledValue": {
+        "custom": [
+          {
+            "id": "legend-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "legend-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "inherited-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "inherited-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": true
+              }
+            ]
+          },
+          {
+            "id": "explicit-disabled",
+            "aria": "false",
+            "ariaDisabled": "true",
+            "tabIndex": -1,
+            "input": [
+              {
+                "name": "explicit-disabled",
+                "checked": false,
+                "disabledProp": true,
+                "disabledSelector": true
+              }
+            ]
+          }
+        ],
+        "native": [
+          {
+            "id": "legend-native",
+            "name": "legend-native",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "id": "inherited-native",
+            "name": "inherited-native",
+            "checked": false,
+            "disabled": true
+          }
+        ],
+        "data": [
+          [
+            "legend-custom",
+            "on"
+          ],
+          [
+            "legend-native",
+            "on"
+          ]
+        ],
+        "events": [
+          {
+            "id": "legend-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": false,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          }
+        ],
+        "active": "inherited-custom"
+      },
+      "enabledValue": {
+        "custom": [
+          {
+            "id": "legend-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "legend-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "inherited-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "inherited-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "explicit-disabled",
+            "aria": "false",
+            "ariaDisabled": "true",
+            "tabIndex": -1,
+            "input": [
+              {
+                "name": "explicit-disabled",
+                "checked": false,
+                "disabledProp": true,
+                "disabledSelector": true
+              }
+            ]
+          }
+        ],
+        "native": [
+          {
+            "id": "legend-native",
+            "name": "legend-native",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "id": "inherited-native",
+            "name": "inherited-native",
+            "checked": false,
+            "disabled": false
+          }
+        ],
+        "data": [
+          [
+            "legend-custom",
+            "on"
+          ],
+          [
+            "legend-native",
+            "on"
+          ],
+          [
+            "inherited-custom",
+            "on"
+          ]
+        ],
+        "events": [
+          {
+            "id": "legend-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": false,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          }
+        ],
+        "active": ""
+      },
+      "enabledAfter": {
+        "custom": [
+          {
+            "id": "legend-custom",
+            "aria": "true",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "legend-custom",
+                "checked": true,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "inherited-custom",
+            "aria": "false",
+            "ariaDisabled": null,
+            "tabIndex": 0,
+            "input": [
+              {
+                "name": "inherited-custom",
+                "checked": false,
+                "disabledProp": false,
+                "disabledSelector": false
+              }
+            ]
+          },
+          {
+            "id": "explicit-disabled",
+            "aria": "false",
+            "ariaDisabled": "true",
+            "tabIndex": -1,
+            "input": [
+              {
+                "name": "explicit-disabled",
+                "checked": false,
+                "disabledProp": true,
+                "disabledSelector": true
+              }
+            ]
+          }
+        ],
+        "native": [
+          {
+            "id": "legend-native",
+            "name": "legend-native",
+            "checked": true,
+            "disabled": false
+          },
+          {
+            "id": "inherited-native",
+            "name": "inherited-native",
+            "checked": true,
+            "disabled": false
+          }
+        ],
+        "data": [
+          [
+            "legend-custom",
+            "on"
+          ],
+          [
+            "legend-native",
+            "on"
+          ],
+          [
+            "inherited-native",
+            "on"
+          ]
+        ],
+        "events": [
+          {
+            "id": "legend-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": false,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": true,
+            "type": "click"
+          },
+          {
+            "id": "inherited-custom",
+            "next": false,
+            "type": "click"
+          }
+        ],
+        "active": "inherited-custom"
+      }
+    }
+  }
+}

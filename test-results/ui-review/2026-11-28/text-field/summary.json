@@ -1,0 +1,197 @@
+{
+  "component": "TextField",
+  "slug": "text-field",
+  "result": "FAIL",
+  "discoverySavedAt": "2026-11-28T19:27:30.912Z",
+  "firstUiCheckAt": "2026-11-28T19:29:25.760Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "checklist": {
+    "Functional correctness": {
+      "status": "FAIL",
+      "evidence": "Original90 baseline checks remain valid in their scope. TF-F05: actual hidden native input/textarea leaves still accept pointer/keyboard edits and callbacks in3 engines. Disabled-fieldset/first-legend/explicit-disabled/enabling/FormData controls match bare native receivers."
+    },
+    "Behavioral correctness": {
+      "status": "FAIL",
+      "evidence": "TF-F05: hidden leaves remain operable; original visible-field and motion behavior checks retained. No defect inferred from decorated root visibility."
+    },
+    "Visual correctness": {
+      "status": "FAIL",
+      "evidence": "TF-F01/TF-02a: viewed glyph collision in three engines, both variants; light/dark and larger RTL screenshots. Exact Figma/token pixel parity UNVERIFIED. TF-F08 focused-error Primary override is confirmed by fresh3-engine measurements/viewed images. TF-F06 measured icon-frame source conflict is a low-priority reconcile/document proposal, not a functional failure."
+    },
+    "Motion correctness": {
+      "status": "UNVERIFIED",
+      "evidence": "Focus samples 22–35 unique normal label y positions, 2 reduce; Chromium interrupted runs 40/2 unique y, native live frames viewed. Spatial control-size/containment pass, no truncation/gaps >100ms. Complete label/end-action spatial envelope across every variant/theme/direction and all trajectories not measured."
+    },
+    "Layout stability": {
+      "status": "FAIL",
+      "evidence": "Prefix/label geometry violates TF-02a. Sampled native control/container stability PASS in tested focus/reversal. Native textarea grew 104→167px with manual resize, legitimate. All transformed/scrolled-parent cases not tested."
+    },
+    "Accessibility": {
+      "status": "FAIL",
+      "evidence": "TF-F07: focused dynamic error helper lacks specified alert/live semantics; TF-F05 hidden leaves enter focus/edit paths. Original axe scans remain clean but do not cover these contracts. Physical AT announcements remain UNVERIFIED."
+    },
+    "Keyboard interaction": {
+      "status": "FAIL",
+      "evidence": "TF-F05 hidden TextField input/textarea enter actual Tab sequence and accept typing; bare hidden receivers do not. Disabled-fieldset cases correctly reject editing and are omitted from submission, with first-legend exception respected."
+    },
+    "Touch interaction": {
+      "status": "UNVERIFIED",
+      "evidence": "Original visible-field Chromium touch-emulation checks remain PASS for their scope; new hidden/native cases were pointer/keyboard only, physical touch not executed."
+    },
+    "Responsive behavior": {
+      "status": "FAIL",
+      "evidence": "Corrected 320px viewport no horizontal page overflow in five boundary scenarios, but wide-prefix collision persists and worsens at large typography/RTL. Initial 980px mobile fixture is excluded. Fresh immutable control verifies innerWidth/clientWidth/scrollWidth=320 in Chromium/Firefox/WebKit, including RTL 32px root typography; TextField prefix collision remains."
+    },
+    "Integration": {
+      "status": "FAIL",
+      "evidence": "TF-F05 accepted hidden native leaf semantics differ from bare receivers under default library styles. Native disabled-fieldset interaction/submission/first-legend controls PASS in3 engines. Other original hidden/scroll/transformed-parent/ref/streaming limits remain UNVERIFIED."
+    },
+    "Theme compatibility": {
+      "status": "FAIL",
+      "evidence": "TF-F08 default light-theme focused-error label and border/indicator lose Error role to Primary in both variants/all3 engines. Prior light/dark/forest imagery retained; exhaustive custom themes and new dark/forced-color controls UNVERIFIED."
+    },
+    "RTL": {
+      "status": "FAIL",
+      "evidence": "320px RTL/enlarged label+prefix collision in boundary-v2-rtl-large.png. Ordinary RTL labels/text otherwise visible; not every input type tested."
+    },
+    "SSR and hydration": {
+      "status": "PASS",
+      "evidence": "Production /fields HTTP200, JS-disabled 29 native fields with label/helper IDs in server DOM; inspected no-js screenshot; hydrated page no pageerror. Streaming route and transient every-console-message matrix not covered."
+    },
+    "RSC compatibility": {
+      "status": "UNVERIFIED",
+      "evidence": "Production server composition present, expected TextField client boundary; independent complete distributed graph/streaming/package validations not run by this component agent."
+    },
+    "Browser compatibility": {
+      "status": "FAIL",
+      "evidence": "Chromium156.0.8078.4/Firefox157.0/WebKit27.2 each complete normal/reduced baseline with all 15 assertions passing, but each reproduces prefix collision. WebKit macOS is not physical iOS. Three-engine 2026-11-28T19:45Z marker-controlled reproduction independently reconfirms the defect; Firefox compact viewport uses desktop-engine width constraint because Playwright Firefox has no isMobile option."
+    }
+  },
+  "findingsCount": 8,
+  "methodologyGaps": [
+    "Seed TextField requirement TF-001 tests trailing space, not intrinsic leading text adornments. Green assertion set misses overprinted labels.",
+    "Mobile emulation without viewport meta silently uses 980px layout; viewport width must be asserted before responsive PASS. This diagnostic was corrected and initial evidence excluded.",
+    "Motion recorder accepts CSS selectors, not Playwright selectors; invalid target aborted first run. Retain recorder/setup errors and rerun instead of treating them as component defects.",
+    "Host macOS27 Firefox launch requires isolated CFFIXED_USER_HOME; document prerequisite so coverage is not silently dropped.",
+    "Current normal focus spatial metrics protect control dimensions, but do not alone establish complete label/glyph/end-control trajectory correctness.",
+    "Shared Vite7 ignores test-results module changes: repeat controls use immutable new HTML/module filenames, SHA256 source hashes and evaluated DOM/runtime markers rather than assuming reload means current source. The new TextField fixture was never edited after first request.",
+    "Text-tool JavaScript shell and web cache miss are insufficient grounds for declaring an official source unavailable; real Chromium articles and direct pinned-source HTTPS both succeeded. Original oracle access limits are preserved and source-derived changes explicitly post-observation.",
+    "Native prop presence is not semantic equivalence: compare actual input/textarea leaves and real edit/callback/FormData outcomes with bare native controls; decorated root visibility and data-disabled alone are not oracles.",
+    "A green aria-invalid/axe result did not cover focused error color state precedence or dynamic error-alert semantics; source/state combination coverage must be explicit."
+  ],
+  "unverified": [
+    "Full Figma/MD3 visual parity remains unverified; official MD3 articles and pinned AndroidX tokens are NOW accessible and bounded source reconciliation is complete.",
+    "Physical touch devices, assistive technology, IME/composition, password-manager autofill",
+    "Every native input type, controlled reset consumer, React19 callback-ref cleanup",
+    "Exhaustive custom themes, translated content, transformed/hidden/scroll parent matrix",
+    "Full streaming/RSC/distributed package graph and complete all-variant motion envelope",
+    "Canonical Linux visual baseline comparison (no baseline changes/approval)",
+    "Physical AT behavior for dynamically changed errors; source-backed missing alert/live DOM semantics is confirmed separately.",
+    "Official icon12/16 versus explicit documented web16/12 adaptation/conformance decision; current measurements are verified, the design adjudication is not."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/text-field/chromium-normal.png",
+    "test-results/ui-review/2026-11-28/text-field/firefox-normal.png",
+    "test-results/ui-review/2026-11-28/text-field/webkit-normal.png",
+    "test-results/ui-review/2026-11-28/text-field/boundary-large.png",
+    "test-results/ui-review/2026-11-28/text-field/boundary-rtl-large.png",
+    "test-results/ui-review/2026-11-28/text-field/boundary-narrow.png",
+    "test-results/ui-review/2026-11-28/text-field/focus-intermediate-0.png",
+    "test-results/ui-review/2026-11-28/text-field/focus-intermediate-1.png",
+    "test-results/ui-review/2026-11-28/text-field/chromium-wide-start-rest.png",
+    "test-results/ui-review/2026-11-28/text-field/chromium-wide-start-filled-focus.png",
+    "test-results/ui-review/2026-11-28/text-field/firefox-wide-start-rest.png",
+    "test-results/ui-review/2026-11-28/text-field/webkit-wide-start-rest.png",
+    "test-results/ui-review/2026-11-28/text-field/boundary-v2-compact.png",
+    "test-results/ui-review/2026-11-28/text-field/boundary-v2-rtl-large.png",
+    "test-results/ui-review/2026-11-28/text-field/boundary-v2-dark.png",
+    "test-results/ui-review/2026-11-28/text-field/production-fields.png",
+    "test-results/ui-review/2026-11-28/text-field/forced-colors.png",
+    "test-results/ui-review/2026-11-28/text-field/storybook-playground.png",
+    "test-results/ui-review/2026-11-28/text-field/no-preference-entry-frame.png",
+    "test-results/ui-review/2026-11-28/text-field/no-preference-reverse-frame.png",
+    "test-results/ui-review/2026-11-28/text-field/no-preference-repeat-frame.png",
+    "test-results/ui-review/2026-11-28/text-field/reduce-entry-frame.png",
+    "test-results/ui-review/2026-11-28/text-field/reduce-reverse-frame.png",
+    "test-results/ui-review/2026-11-28/text-field/reduce-repeat-frame.png",
+    "test-results/ui-review/2026-11-28/text-field/no-js-server-fields.png",
+    "test-results/ui-review/2026-11-28/text-field/chromium-fresh-desktop.png",
+    "test-results/ui-review/2026-11-28/text-field/chromium-fresh-mobile-320-rtl-large.png",
+    "test-results/ui-review/2026-11-28/text-field/chromium-fresh-desktop-outlined-rest.png",
+    "test-results/ui-review/2026-11-28/text-field/chromium-fresh-desktop-filled-rest.png",
+    "test-results/ui-review/2026-11-28/text-field/firefox-fresh-desktop.png",
+    "test-results/ui-review/2026-11-28/text-field/firefox-fresh-mobile-320-rtl-large.png",
+    "test-results/ui-review/2026-11-28/text-field/firefox-fresh-desktop-outlined-rest.png",
+    "test-results/ui-review/2026-11-28/text-field/firefox-fresh-desktop-filled-rest.png",
+    "test-results/ui-review/2026-11-28/text-field/webkit-fresh-desktop.png",
+    "test-results/ui-review/2026-11-28/text-field/webkit-fresh-mobile-320-rtl-large.png",
+    "test-results/ui-review/2026-11-28/text-field/webkit-fresh-desktop-outlined-rest.png",
+    "test-results/ui-review/2026-11-28/text-field/webkit-fresh-desktop-filled-rest.png",
+    "test-results/ui-review/2026-11-28/text-field/chromium-native-hidden.png",
+    "test-results/ui-review/2026-11-28/text-field/chromium-native-fieldset-disabled.png",
+    "test-results/ui-review/2026-11-28/text-field/firefox-native-hidden.png",
+    "test-results/ui-review/2026-11-28/text-field/firefox-native-fieldset-disabled.png",
+    "test-results/ui-review/2026-11-28/text-field/webkit-native-hidden.png",
+    "test-results/ui-review/2026-11-28/text-field/webkit-native-fieldset-disabled.png",
+    "test-results/ui-review/2026-11-28/text-field/chromium-source-delta.png",
+    "test-results/ui-review/2026-11-28/text-field/firefox-source-delta.png",
+    "test-results/ui-review/2026-11-28/text-field/webkit-source-delta.png",
+    "test-results/ui-review/2026-11-28/text-field/chromium-error-idle.png",
+    "test-results/ui-review/2026-11-28/text-field/chromium-error-focused-outlined.png",
+    "test-results/ui-review/2026-11-28/text-field/chromium-error-focused-filled.png",
+    "test-results/ui-review/2026-11-28/text-field/firefox-error-focused-outlined.png",
+    "test-results/ui-review/2026-11-28/text-field/webkit-error-focused-outlined.png"
+  ],
+  "freshnessControl": {
+    "status": "PASS",
+    "start": "2026-11-28T19:45:06.561Z",
+    "finished": "2026-11-28T19:45:12.365Z",
+    "scope": "Diagnostic freshness and actual evaluated fixture props only; the component defect remains FAIL.",
+    "marker": "TF-CACHE-20261128-01",
+    "sourceHashes": {
+      "freshness-control-20261128.html": "711bb57d4c201999cceb7871db98945a553d125d515b87a20dbe8c8dece9e928",
+      "freshness-control-20261128.tsx": "524daddba43f411a2cc8949a4d3208f4d971769e75fcd41f001154b7413a5d58"
+    },
+    "artifact": "test-results/ui-review/2026-11-28/text-field/freshness-control.json",
+    "cases": 9,
+    "failures": [],
+    "findingDisposition": "TF-F01 remains confirmed in both variants, all three engines, desktop/actual 320px/RTL 200% text; 24px icon controls do not overlap."
+  },
+  "sourceAccessControl": {
+    "status": "AVAILABLE",
+    "artifact": "test-results/ui-review/2026-11-28/text-field/source-access-control.json",
+    "directArticleReads": 4,
+    "realArticleLinkClicks": 3,
+    "pinnedTokenHTTP200": 2,
+    "limits": "Full source snapshots remain local only; no Figma parity inferred."
+  },
+  "nativeContractControl": {
+    "artifact": "test-results/ui-review/2026-11-28/text-field/native-contract-control.json",
+    "hidden": "FAIL",
+    "disabledFieldsetNativeSemantics": "PASS",
+    "actionRootPolymorphism": "NOT APPLICABLE",
+    "firstNativeUiCheckAt": "2026-11-28T22:54:17.134Z"
+  },
+  "sourceDeltaControl": {
+    "artifact": "test-results/ui-review/2026-11-28/text-field/source-delta-control.json",
+    "iconGeometry": "Measured source conflict; low/P3 reconcile-document proposal, adaptation decision UNVERIFIED",
+    "dynamicErrorAlertSemantics": "FAIL",
+    "errorFocusColor": "FAIL",
+    "errorFocusArtifact": "test-results/ui-review/2026-11-28/text-field/error-focus-control.json"
+  },
+  "confirmedFindingsCount": 4,
+  "proposalFindingsCount": 4
+}

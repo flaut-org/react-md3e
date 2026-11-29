@@ -1,0 +1,72 @@
+{
+  "startedAt": "2026-11-29T21:06:48.485Z",
+  "priorAttempt": {
+    "script": "forced-colors-v1.mjs",
+    "outcome": "Chromium screenshot captured; Firefox click timeout because vite-error-overlay intercepted pointer. JSON was not flushed before uncaught timeout; retained command transcript and screenshot. This is fixture evidence, no product claim."
+  },
+  "overlay": [],
+  "checks": [
+    {
+      "browser": "chromium",
+      "match": true,
+      "support": true,
+      "focused": true,
+      "outline": {
+        "color": "rgba(5, 0, 73, 0.8)",
+        "width": "3px",
+        "style": "solid"
+      },
+      "nativeAuto": {
+        "color": "rgb(0, 0, 0)",
+        "background": "rgb(255, 255, 255)",
+        "adjust": "auto"
+      },
+      "nativeNone": {
+        "color": "rgb(100, 20, 170)",
+        "background": "rgb(20, 160, 30)",
+        "adjust": "none"
+      }
+    },
+    {
+      "browser": "firefox",
+      "match": true,
+      "support": true,
+      "focused": true,
+      "outline": {
+        "color": "rgb(51, 153, 255)",
+        "width": "3px",
+        "style": "solid"
+      },
+      "nativeAuto": {
+        "color": "rgb(0, 0, 0)",
+        "background": "rgb(255, 255, 255)",
+        "adjust": "auto"
+      },
+      "nativeNone": {
+        "color": "rgb(100, 20, 170)",
+        "background": "rgb(20, 160, 30)",
+        "adjust": "none"
+      }
+    },
+    {
+      "browser": "webkit",
+      "match": true,
+      "support": false,
+      "focused": true,
+      "outline": {
+        "color": "rgba(128, 188, 254, 0.6)",
+        "width": "3px",
+        "style": "solid"
+      },
+      "nativeAuto": {
+        "color": "rgb(100, 20, 170)",
+        "background": "rgb(20, 160, 30)"
+      },
+      "nativeNone": {
+        "color": "rgb(100, 20, 170)",
+        "background": "rgb(20, 160, 30)"
+      }
+    }
+  ],
+  "finishedAt": "2026-11-29T21:06:54.636Z"
+}

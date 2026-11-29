@@ -1,0 +1,103 @@
+{
+  "at": "2026-11-29T18:59:50.021Z",
+  "starts": [
+    "packages/react-md3e/dist/segmented-button.js",
+    "packages/react-md3e/dist/theme/theme-provider/theme-provider.component.js"
+  ],
+  "scope": "Local emitted segmented-button plus ThemeProvider dependency graphs. External Base UI/React recorded as boundaries; no entire-package bundle/performance claim.",
+  "modules": [
+    {
+      "file": "packages/react-md3e/dist/segmented-button.js",
+      "client": false,
+      "imports": [
+        "./components/segmented-button/segmented-button.component.js",
+        "./components/segmented-button/button-segment/button-segment.component.js"
+      ]
+    },
+    {
+      "file": "packages/react-md3e/dist/theme/theme-provider/theme-provider.component.js",
+      "client": false,
+      "imports": [
+        "react/jsx-runtime",
+        "./theme-provider.styles.js"
+      ]
+    },
+    {
+      "file": "packages/react-md3e/dist/components/segmented-button/segmented-button.component.js",
+      "client": true,
+      "imports": [
+        "react/jsx-runtime",
+        "react",
+        "@base-ui/react/toggle-group",
+        "@base-ui/react/direction-provider",
+        "../../internal/hooks/use-inherited-direction.hook.js",
+        "./contexts/segmented-button.context.js",
+        "./segmented-button.styles.js"
+      ]
+    },
+    {
+      "file": "packages/react-md3e/dist/components/segmented-button/button-segment/button-segment.component.js",
+      "client": true,
+      "imports": [
+        "react/jsx-runtime",
+        "react",
+        "@base-ui/react/toggle",
+        "@base-ui/react/merge-props",
+        "../../../internal/hooks/use-ripple.hook.js",
+        "../../../internal/ripple/ripple.styles.js",
+        "../contexts/segmented-button.context.js",
+        "../segmented-button.styles.js"
+      ]
+    },
+    {
+      "file": "packages/react-md3e/dist/theme/theme-provider/theme-provider.styles.js",
+      "client": false,
+      "imports": [
+        "../../styles/theme/theme-provider/theme-provider.styles.wyw-in-js-EHHsUkxB.css"
+      ]
+    },
+    {
+      "file": "packages/react-md3e/dist/internal/hooks/use-inherited-direction.hook.js",
+      "client": false,
+      "imports": [
+        "react"
+      ]
+    },
+    {
+      "file": "packages/react-md3e/dist/components/segmented-button/contexts/segmented-button.context.js",
+      "client": true,
+      "imports": [
+        "react"
+      ]
+    },
+    {
+      "file": "packages/react-md3e/dist/components/segmented-button/segmented-button.styles.js",
+      "client": false,
+      "imports": [
+        "../../styles/components/segmented-button/segmented-button.styles.wyw-in-js-CbKcHm3k.css"
+      ]
+    },
+    {
+      "file": "packages/react-md3e/dist/internal/hooks/use-ripple.hook.js",
+      "client": true,
+      "imports": [
+        "react",
+        "../ripple/ripple.styles.js",
+        "../ripple/ripple-geometry.js"
+      ]
+    },
+    {
+      "file": "packages/react-md3e/dist/internal/ripple/ripple.styles.js",
+      "client": false,
+      "imports": [
+        "../../styles/internal/ripple/ripple.styles.wyw-in-js-CO7ixb8I.css"
+      ]
+    },
+    {
+      "file": "packages/react-md3e/dist/internal/ripple/ripple-geometry.js",
+      "client": false,
+      "imports": []
+    }
+  ],
+  "suspects": []
+}

@@ -1,0 +1,269 @@
+{
+  "component": "Surface",
+  "scope": "Bounded official-source-access closure only",
+  "startedAt": "2026-11-28T23:29:44.763Z",
+  "completedAt": "2026-11-28T23:33:20.458Z",
+  "worktreeHead": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "priorExposure": "Existing complete Surface audit and findings already observed. This is a post-observation source-access amendment, not a new blind audit.",
+  "originalFirstLibraryUiCheckAt": "2026-11-28T21:05:58.329Z",
+  "newLibraryUiChecksExecuted": 0,
+  "newBrowserSourceConsultations": 6,
+  "correction": "The original web-tool JavaScript shell/source-cache miss was a tool-access limitation, not evidence that the official MD3 or exact pinned source was unavailable. Exact articles now render and pinned HTTPS succeeds.",
+  "originalInventory": {
+    "path": "test-results/ui-review/2026-11-28/surface/initial-inventory.md",
+    "sha256Before": "d8a94f3d13f722baa5fb3f50e6a2c5647ca03059bc4e5590b268345142d76243",
+    "sha256After": "d8a94f3d13f722baa5fb3f50e6a2c5647ca03059bc4e5590b268345142d76243",
+    "unchanged": true
+  },
+  "sources": [
+    {
+      "id": "corner-radius-scale",
+      "exactURL": "https://m3.material.io/styles/shape/corner-radius-scale",
+      "finalURL": "https://m3.material.io/styles/shape/corner-radius-scale",
+      "status": 200,
+      "access": "rendered-guideline-content",
+      "accessedAt": "2026-11-28T23:29:44.886Z",
+      "browser": "156.0.8078.4",
+      "transport": "Real Chromium HTTPS navigation with article/main and substantive-content readiness, followed by actual source reading",
+      "revision": "Unversioned live MD3 article; no immutable revision displayed",
+      "tokenVersion": null,
+      "facts": [
+        "The corner scale has ten styles: 0,4,8,12,16,20,28,32,48dp and a fully rounded style.",
+        "Style-level radius customization changes mapped components; component remapping is also supported.",
+        "Nested rounded objects should account for their padding when choosing inner/outer radii. This is consumer composition guidance for a padding-free primitive."
+      ],
+      "evidenceAdequacy": {
+        "bodyCharacters": 5412,
+        "articleCharacters": null,
+        "substantiveArticleConfirmed": true,
+        "mediaAbortCount": 0
+      },
+      "unknowns": [
+        "No immutable page revision displayed; access date and local snapshot hashes retained.",
+        "Not every illustrative video/image or dynamic sample was separately audited."
+      ]
+    },
+    {
+      "id": "shape-principles",
+      "exactURL": "https://m3.material.io/styles/shape/overview-principles",
+      "finalURL": "https://m3.material.io/styles/shape/overview-principles",
+      "status": 200,
+      "access": "rendered-guideline-content",
+      "accessedAt": "2026-11-28T23:29:47.753Z",
+      "browser": "156.0.8078.4",
+      "transport": "Real Chromium HTTPS navigation with article/main and substantive-content readiness, followed by actual source reading",
+      "revision": "Unversioned live article; contains May2025 Expressive update section",
+      "tokenVersion": null,
+      "facts": [
+        "The May2025 Expressive update added20dp,32dp and48dp corner roles.",
+        "Abstract silhouettes/morphing are separate expressive tools; shape should not compromise content clarity.",
+        "General morph guidance does not require a passive Surface to own an interaction state machine."
+      ],
+      "evidenceAdequacy": {
+        "bodyCharacters": 5702,
+        "articleCharacters": null,
+        "substantiveArticleConfirmed": true,
+        "mediaAbortCount": 1
+      },
+      "unknowns": [
+        "No immutable page revision displayed; access date and local snapshot hashes retained.",
+        "Not every illustrative video/image or dynamic sample was separately audited."
+      ]
+    },
+    {
+      "id": "elevation-overview",
+      "exactURL": "https://m3.material.io/styles/elevation/overview",
+      "finalURL": "https://m3.material.io/styles/elevation/overview",
+      "status": 200,
+      "access": "rendered-guideline-content",
+      "accessedAt": "2026-11-28T23:29:50.161Z",
+      "browser": "156.0.8078.4",
+      "transport": "Real Chromium HTTPS navigation with article/main and substantive-content readiness, followed by actual source reading",
+      "revision": "Unversioned live MD3 article; no immutable revision displayed",
+      "tokenVersion": null,
+      "facts": [
+        "Elevation represents relative z-axis distance; platform rendering determines shadows and values.",
+        "Separation can use tonal surface colors or shadows; shadows need not be automatic for every level.",
+        "This supports the documented web-shadow adaptation, not Android rasterization parity."
+      ],
+      "evidenceAdequacy": {
+        "bodyCharacters": 3905,
+        "articleCharacters": null,
+        "substantiveArticleConfirmed": true,
+        "mediaAbortCount": 2
+      },
+      "unknowns": [
+        "No immutable page revision displayed; access date and local snapshot hashes retained.",
+        "Not every illustrative video/image or dynamic sample was separately audited."
+      ]
+    },
+    {
+      "id": "color-roles",
+      "exactURL": "https://m3.material.io/styles/color/roles",
+      "finalURL": "https://m3.material.io/styles/color/roles",
+      "status": 200,
+      "access": "rendered-guideline-content",
+      "accessedAt": "2026-11-28T23:29:52.758Z",
+      "browser": "156.0.8078.4",
+      "transport": "Real Chromium HTTPS navigation with article/main and substantive-content readiness, followed by actual source reading",
+      "revision": "Unversioned live MD3 article; no immutable revision displayed",
+      "tokenVersion": null,
+      "facts": [
+        "Accent fills and containers pair with their corresponding on-colors.",
+        "On-surface content applies across surface and the five surface-container roles; inverse surface uses inverse on-surface.",
+        "Surface-container roles describe emphasis; mappings should remain consistent across responsive regions.",
+        "Outline-variant is for subordinate boundaries; it is not a universal target-boundary contrast guarantee."
+      ],
+      "evidenceAdequacy": {
+        "bodyCharacters": 15980,
+        "articleCharacters": null,
+        "substantiveArticleConfirmed": true,
+        "mediaAbortCount": 0
+      },
+      "unknowns": [
+        "No immutable page revision displayed; access date and local snapshot hashes retained.",
+        "Not every illustrative video/image or dynamic sample was separately audited."
+      ]
+    },
+    {
+      "id": "pinned-shape-tokens",
+      "exactURL": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ShapeTokens.kt",
+      "finalURL": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ShapeTokens.kt",
+      "status": 200,
+      "access": "source-readable",
+      "accessedAt": "2026-11-28T23:29:56.813Z",
+      "browser": null,
+      "transport": "direct authorized HTTPS fetch",
+      "revision": "89d9aa6a5b9fc6e4847002be42f3c6891b091c9e",
+      "tokenVersion": "14_1_0",
+      "facts": [
+        "ShapeTokens version14_1_0 contains0,4,8,12,16,20,28,32,48dp corner values.",
+        "Full is CircleShape, not a normative9999px value;9999px remains the existing web pill-token adaptation."
+      ],
+      "evidenceAdequacy": {
+        "bytes": 2944,
+        "sha256": "02178111f81c7f03135cc7157040fa903180e212fd52b8f686b4304080efb5a3",
+        "exactRevisionConfirmed": true
+      },
+      "unknowns": [
+        "Android dp values are not a claim of browser/device pixel or shadow rasterization parity."
+      ]
+    },
+    {
+      "id": "elevation-tokens",
+      "exactURL": "https://m3.material.io/styles/elevation/tokens",
+      "finalURL": "https://m3.material.io/styles/elevation/tokens",
+      "status": 200,
+      "access": "rendered-guideline-content",
+      "accessedAt": "2026-11-28T23:30:59.785Z",
+      "browser": "156.0.8078.4",
+      "transport": "Real Chromium HTTPS navigation with article/main and substantive-content readiness, followed by actual source reading",
+      "revision": "Unversioned live MD3 article; no immutable revision displayed",
+      "tokenVersion": null,
+      "facts": [
+        "Elevation uses levels0–5; surface tint is deprecated.",
+        "Nominal heights for levels0–5 are0,1,3,6,8,12dp; tokens do not prescribe platform shadow rasterization."
+      ],
+      "evidenceAdequacy": {
+        "bodyCharacters": null,
+        "articleCharacters": 1392,
+        "substantiveArticleConfirmed": true,
+        "mediaAbortCount": 0
+      },
+      "unknowns": [
+        "No immutable page revision displayed; access date and local snapshot hashes retained.",
+        "Not every illustrative video/image or dynamic sample was separately audited."
+      ]
+    },
+    {
+      "id": "applying-elevation",
+      "exactURL": "https://m3.material.io/styles/elevation/applying-elevation",
+      "finalURL": "https://m3.material.io/styles/elevation/applying-elevation",
+      "status": 200,
+      "access": "rendered-guideline-content",
+      "accessedAt": "2026-11-28T23:31:02.286Z",
+      "browser": "156.0.8078.4",
+      "transport": "Real Chromium HTTPS navigation with article/main and substantive-content readiness, followed by actual source reading",
+      "revision": "Unversioned live MD3 article; no immutable revision displayed",
+      "tokenVersion": null,
+      "facts": [
+        "Surface and surface-container color roles are independent of elevation.",
+        "Shadows, tone differences and scrims can distinguish surfaces.",
+        "Resting component levels usually0–3; levels4–5 serve interaction states. A passive Surface can expose these values for caller-owned composition without synthesizing state."
+      ],
+      "evidenceAdequacy": {
+        "bodyCharacters": null,
+        "articleCharacters": 4465,
+        "substantiveArticleConfirmed": true,
+        "mediaAbortCount": 0
+      },
+      "unknowns": [
+        "No immutable page revision displayed; access date and local snapshot hashes retained.",
+        "Not every illustrative video/image or dynamic sample was separately audited."
+      ]
+    }
+  ],
+  "contractComparison": {
+    "artifact": "test-results/ui-review/2026-11-28/surface/evidence/source-closure-contract-comparison.json",
+    "affectedInvariantIds": [
+      "SF-01",
+      "SF-02",
+      "SF-03"
+    ],
+    "criteriaChanged": false,
+    "newRequirements": [],
+    "productRerunRequired": false,
+    "reason": "Accessible official facts support existing predeclared numeric corners, color pairing and platform-specific elevation adaptation. Retained three-engine observations already cover them; no criterion or tolerance changed."
+  },
+  "findingDelta": {
+    "added": [],
+    "removed": [],
+    "reclassified": [],
+    "changed": [],
+    "total": 4,
+    "confirmed": 1,
+    "proposals": 3,
+    "findingsFileSha256": "f3e347ac60b1ca74b3a4ce26663e2feeec0be237710d531a432643c3e565af69",
+    "webkitRoundedHitTest": "SF-F02 remains a compatibility/contract improvement proposal; these sources do not define browser pointer-hit masking."
+  },
+  "unchangedConformanceLimits": [
+    "Figma parity not assessed.",
+    "No automatic optical-roundness/padding or interactive-elevation state requirement imposed on the passive primitive.",
+    "No full illustrative-media, physical-device or Android rasterization conformance claim."
+  ],
+  "localReferenceImagesViewed": [
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/corner-radius-scale.png",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/elevation-overview.png",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/color-roles.png",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/corner-radius-section.png",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/surface-color-section.png",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/elevation-tokens.png",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/applying-elevation.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/ShapeTokens.kt",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/applying-elevation.body.txt",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/applying-elevation.png",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/browser-access-metadata.json",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/color-roles.body.txt",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/color-roles.png",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/corner-radius-scale.body.txt",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/corner-radius-scale.png",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/corner-radius-section.body.txt",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/corner-radius-section.png",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/elevation-overview.body.txt",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/elevation-overview.png",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/elevation-tokens.body.txt",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/elevation-tokens.png",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/shape-principles.body.txt",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/shape-principles.png",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/supplement-access-metadata.json",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/surface-color-section.body.txt",
+    "test-results/ui-review/2026-11-28/surface/source-access-local-only/surface-color-section.png",
+    "test-results/ui-review/2026-11-28/surface/source-access-closure-run.log",
+    "test-results/ui-review/2026-11-28/surface/source-access-supplement-run.log",
+    "test-results/ui-review/2026-11-28/surface/evidence/source-finalize-syntax-attempt.log"
+  ],
+  "uniqueBrowserReferenceUrls": 6,
+  "actualBrowserReferenceNavigations": 8
+}

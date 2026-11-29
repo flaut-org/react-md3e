@@ -1,0 +1,78 @@
+{
+  "browser": "156.0.8078.4",
+  "records": [
+    {
+      "url": "https://m3.material.io/components/snackbar/overview",
+      "status": 200,
+      "title": "Snackbar - Material Design 3",
+      "accessedAt": "2026-11-29T19:10:29.506Z",
+      "bodyLength": 1830
+    },
+    {
+      "url": "https://m3.material.io/components/snackbar/specs",
+      "status": 200,
+      "title": "Snackbar - Material Design 3",
+      "accessedAt": "2026-11-29T19:10:35.142Z",
+      "bodyLength": 2214
+    },
+    {
+      "url": "https://m3.material.io/components/snackbar/guidelines",
+      "status": 200,
+      "title": "Snackbar - Material Design 3",
+      "accessedAt": "2026-11-29T19:10:41.344Z",
+      "bodyLength": 8830
+    },
+    {
+      "url": "https://m3.material.io/components/snackbar/accessibility",
+      "status": 200,
+      "title": "Snackbar - Material Design 3",
+      "accessedAt": "2026-11-29T19:10:47.143Z",
+      "bodyLength": 4474
+    }
+  ],
+  "notes": [
+    "Official MD3 pages rendered in Chromium with JavaScript. No page revision exposed.",
+    "Overview/guidelines: noninterruptive status, one active notice, persistent actionable notices; specs: inverse colors and one-/two-line action configurations.",
+    "Accessibility: polite announcement without focus theft; Tab and Escape; shortcut recommended.",
+    "AndroidX SnackbarTokens.kt revision 160825094a81825468a95b115bfb1b541e549856, token version v0_103: HTTP 200 on 2026-11-29; platform dimensions are supplemental, not automatic web pixel parity."
+  ],
+  "additionalSources": [
+    {
+      "url": "https://raw.githubusercontent.com/androidx/androidx/160825094a81825468a95b115bfb1b541e549856/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/SnackbarTokens.kt",
+      "status": 200,
+      "accessedAt": "2026-11-29T19:12:17.015Z"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html",
+      "access": "web tool, read 2026-11-29"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+      "access": "web tool, read 2026-11-29"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+      "access": "web tool, read 2026-11-29"
+    },
+    {
+      "url": "https://base-ui.com/react/components/toast",
+      "access": "web tool, read 2026-11-29; underlying primitive guidance only, not public API promise"
+    },
+    {
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+      "access": "web tool 2026-11-29; Living Standard updated2026-11-27, hidden semantics and author CSS responsibility"
+    },
+    {
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/6cfa84/",
+      "access": "web tool 2026-11-29; interaction-changing aria-hidden is outside static rule assumption"
+    },
+    {
+      "url": "https://www.w3.org/TR/wai-aria-1.2/#aria-hidden",
+      "access": "web tool2026-11-29; W3C Recommendation2023-06-06"
+    },
+    {
+      "url": "https://drafts.csswg.org/css-transforms-1/#transform-rendering",
+      "access": "web tool2026-11-29; transformed fixed-position containing block control"
+    }
+  ]
+}

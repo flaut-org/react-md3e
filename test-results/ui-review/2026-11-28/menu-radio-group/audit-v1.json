@@ -1,0 +1,6272 @@
+{
+  "startedAt": "2026-11-29T20:17:32.059Z",
+  "environments": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v26.13.1",
+      "firefoxAppDataControl": null
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v26.13.1",
+      "firefoxAppDataControl": "/private/tmp/react-md3e-qa-firefox-menu-radio-group"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v26.13.1",
+      "firefoxAppDataControl": null
+    }
+  ],
+  "checks": [
+    {
+      "name": "chromium: built Storybook selection",
+      "status": "PASS",
+      "detail": {
+        "group": "- group \"Sort order\":\n  - menuitemradio \"Date\"\n  - menuitemradio \"Name\" [checked]"
+      }
+    },
+    {
+      "name": "chromium: independent groups and persistent uncontrolled values",
+      "status": "FAIL",
+      "error": "Error: expect(received).toHaveLength(expected)\n\nExpected length: 2\nReceived length: 3\nReceived array:  [{\"constructor\": \"PointerEvent\", \"group\": \"a\", \"preventedBefore\": false, \"time\": 797.2999999523163, \"type\": \"click\", \"value\": \"b\"}, {\"constructor\": \"PointerEvent\", \"group\": \"b\", \"preventedBefore\": false, \"time\": 828.3999999761581, \"type\": \"click\", \"value\": \"d\"}, {\"constructor\": \"PointerEvent\", \"group\": \"a\", \"preventedBefore\": false, \"time\": 1461.2999999523163, \"type\": \"click\", \"value\": \"b\"}]",
+      "stack": "Error: expect(received).toHaveLength(expected)\n\nExpected length: 2\nReceived length: 3\nReceived array:  [{\"constructor\": \"PointerEvent\", \"group\": \"a\", \"preventedBefore\": false, \"time\": 797.2999999523163, \"type\": \"click\", \"value\": \"b\"}, {\"constructor\": \"PointerEvent\", \"group\": \"b\", \"preventedBefore\": false, \"time\": 828.3999999761581, \"type\": \"click\", \"value\": \"d\"}, {\"constructor\": \"PointerEvent\", \"group\": \"a\", \"preventedBefore\": false, \"time\": 1461.2999999523163, \"type\": \"click\", \"value\": \"b\"}]\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toHaveLength (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:89:42\n    at async step (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:16:24)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:73:5"
+    },
+    {
+      "name": "chromium: controlled frozen, owner update and missing value",
+      "status": "PASS",
+      "detail": [
+        {
+          "scenario": "frozen",
+          "before": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 146.19999998807907
+              }
+            ],
+            "menuVisible": true
+          },
+          "after": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 146.19999998807907
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 752.6999999880791
+              }
+            ],
+            "menuVisible": true
+          },
+          "updated": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 146.19999998807907
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 752.6999999880791
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 756.9000000357628
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 847.5
+              }
+            ],
+            "menuVisible": true
+          }
+        },
+        {
+          "scenario": "controlled",
+          "before": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 144
+              }
+            ],
+            "menuVisible": true
+          },
+          "after": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 144
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 731.3000000119209
+              }
+            ],
+            "menuVisible": true
+          }
+        },
+        {
+          "scenario": "empty",
+          "before": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 146
+              }
+            ],
+            "menuVisible": true
+          },
+          "after": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 146
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 750.1999999880791
+              }
+            ],
+            "menuVisible": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "chromium: false and event cancellation plus item-veto control",
+      "status": "PASS",
+      "detail": [
+        {
+          "scenario": "cancel-false",
+          "after": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "trigger",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 142.60000002384186
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 728.3000000119209,
+                "returned": false
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "click",
+                "time": 728.4000000357628
+              }
+            ],
+            "menuVisible": false
+          },
+          "reopened": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 142.60000002384186
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 728.3000000119209,
+                "returned": false
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "click",
+                "time": 728.4000000357628
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 1325.9000000357628
+              }
+            ],
+            "menuVisible": true
+          }
+        },
+        {
+          "scenario": "cancel-event",
+          "after": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "trigger",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 192.39999997615814
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 778,
+                "preventedAfter": true
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "click",
+                "time": 778
+              }
+            ],
+            "menuVisible": false
+          },
+          "reopened": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 192.39999997615814
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 778,
+                "preventedAfter": true
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "click",
+                "time": 778
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 1358.7999999523163
+              }
+            ],
+            "menuVisible": true
+          }
+        },
+        {
+          "scenario": "item-veto",
+          "after": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 144.30000001192093
+              }
+            ],
+            "menuVisible": true
+          },
+          "reopened": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 144.30000001192093
+              }
+            ],
+            "menuVisible": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "chromium: disabled group and item input isolation",
+      "status": "FAIL",
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('b')\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"-1\" data-testid=\"b\" data-disabled=\"\" class=\"m1gepkuw\" data-unchecked=\"\" id=\"base-ui-_r_d_\" role=\"menuitemradio\" aria-disabled=\"true\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_b_\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('b')\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"-1\" data-testid=\"b\" data-disabled=\"\" class=\"m1gepkuw\" data-unchecked=\"\" id=\"base-ui-_r_d_\" role=\"menuitemradio\" aria-disabled=\"true\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_b_\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:131:22\n    at async step (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:16:24)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:125:5"
+    },
+    {
+      "name": "chromium: fresh pointer/keyboard entry and composite exits",
+      "status": "PASS",
+      "detail": [
+        {
+          "input": "pointer",
+          "entry": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 144.30000001192093
+              }
+            ],
+            "menuVisible": true
+          },
+          "home": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "a",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 144.30000001192093
+              }
+            ],
+            "menuVisible": true
+          },
+          "down": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 144.30000001192093
+              }
+            ],
+            "menuVisible": true
+          },
+          "cross": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "c",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 144.30000001192093
+              }
+            ],
+            "menuVisible": true
+          },
+          "tab": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "after",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 144.30000001192093
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 735.1000000238419
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "focusin",
+                "time": 738.1000000238419
+              }
+            ],
+            "menuVisible": false
+          },
+          "backTab": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "trigger",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 144.30000001192093
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 735.1000000238419
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "focusin",
+                "time": 738.1000000238419
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 1534.8999999761581
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 2107.100000023842
+              }
+            ],
+            "menuVisible": false
+          },
+          "escape": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "trigger",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 144.30000001192093
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 735.1000000238419
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "focusin",
+                "time": 738.1000000238419
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 1534.8999999761581
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 2107.100000023842
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 2927.5
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 3504.899999976158
+              }
+            ],
+            "menuVisible": false
+          }
+        },
+        {
+          "input": "keyboard",
+          "entry": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "a",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 134
+              }
+            ],
+            "menuVisible": true
+          },
+          "home": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "a",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 134
+              }
+            ],
+            "menuVisible": true
+          },
+          "down": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 134
+              }
+            ],
+            "menuVisible": true
+          },
+          "cross": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "c",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 134
+              }
+            ],
+            "menuVisible": true
+          },
+          "tab": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "after",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 134
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 731.0999999642372
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "focusin",
+                "time": 736.1999999880791
+              }
+            ],
+            "menuVisible": false
+          },
+          "backTab": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "trigger",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 134
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 731.0999999642372
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "focusin",
+                "time": 736.1999999880791
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 1547.199999988079
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 2131.300000011921
+              }
+            ],
+            "menuVisible": false
+          },
+          "escape": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "trigger",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 134
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 731.0999999642372
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "focusin",
+                "time": 736.1999999880791
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 1547.199999988079
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 2131.300000011921
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 2960.699999988079
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 3546.300000011921
+              }
+            ],
+            "menuVisible": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "chromium: names and forwarded div contract",
+      "status": "PASS",
+      "detail": [
+        {
+          "scenario": "default",
+          "metadata": {
+            "role": "group",
+            "id": "native-group",
+            "className": "mfbvg4u native-class",
+            "title": "Native title",
+            "customStyle": "accepted",
+            "refSame": true,
+            "rect": {
+              "x": 24,
+              "y": 148,
+              "width": 156.609375,
+              "height": 140,
+              "top": 148,
+              "right": 180.609375,
+              "bottom": 288,
+              "left": 24
+            }
+          },
+          "ax": "- group \"Sort order\":\n  - menuitemradio \"Alpha\" [checked]\n  - menuitemradio \"Beta\""
+        },
+        {
+          "scenario": "aria",
+          "metadata": {
+            "role": "group",
+            "id": "native-group",
+            "className": "mfbvg4u native-class",
+            "title": "Native title",
+            "customStyle": "accepted",
+            "refSame": true,
+            "rect": {
+              "x": 24,
+              "y": 148,
+              "width": 156.609375,
+              "height": 106,
+              "top": 148,
+              "right": 180.609375,
+              "bottom": 254,
+              "left": 24
+            }
+          },
+          "ax": "- group \"Sort order supplied by ARIA\":\n  - menuitemradio \"Alpha\" [checked]\n  - menuitemradio \"Beta\""
+        },
+        {
+          "scenario": "labelledby",
+          "metadata": {
+            "role": "group",
+            "id": "native-group",
+            "className": "mfbvg4u native-class",
+            "title": "Native title",
+            "customStyle": "accepted",
+            "refSame": true,
+            "rect": {
+              "x": 24,
+              "y": 148,
+              "width": 156.609375,
+              "height": 140,
+              "top": 148,
+              "right": 180.609375,
+              "bottom": 288,
+              "left": 24
+            }
+          },
+          "ax": "- group \"External sort label\":\n  - menuitemradio \"Alpha\" [checked]\n  - menuitemradio \"Beta\""
+        }
+      ]
+    },
+    {
+      "name": "chromium: hidden raw evidence",
+      "status": "OBSERVATION",
+      "detail": {
+        "snapshot": {
+          "group": {
+            "html": "<div role=\"group\" hidden=\"\" data-testid=\"hidden-group\" data-md3-menu-group=\"\" class=\"mfbvg4u\" aria-labelledby=\"base-ui-_r_l_\"><div id=\"base-ui-_r_l_\" aria-hidden=\"true\" class=\"m1sqcpd1\"><span class=\"m1tds7lc\">Hidden setting</span></div><div data-checked=\"\" role=\"menuitemradio\" id=\"base-ui-_r_o_\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_m_\" data-testid=\"secret\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_m_\">Private hidden choice</span></span></span></span></div></div>",
+            "hidden": true,
+            "display": "flex",
+            "rect": {
+              "x": 24,
+              "y": 432,
+              "width": 208.890625,
+              "height": 90,
+              "top": 432,
+              "right": 232.890625,
+              "bottom": 522,
+              "left": 24
+            }
+          },
+          "bare": {
+            "html": "<div hidden=\"\" data-testid=\"bare-hidden\">Native hidden div control</div>",
+            "hidden": true,
+            "display": "none",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          }
+        },
+        "focused": {
+          "options": [
+            {
+              "id": "a",
+              "checked": "true",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "b",
+              "checked": "false",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "c",
+              "checked": "true",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "d",
+              "checked": "false",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "secret",
+              "checked": "true",
+              "disabled": null,
+              "tabindex": "0"
+            }
+          ],
+          "active": "secret",
+          "events": [
+            {
+              "type": "open",
+              "next": true,
+              "event": "mousedown",
+              "time": 125.89999997615814
+            }
+          ],
+          "menuVisible": true
+        },
+        "ax": "- menu \"Choose settings\":\n  - group \"Sort order\":\n    - menuitemradio \"Alpha\" [checked]\n    - menuitemradio \"Beta\"\n  - group \"Independent setting\":\n    - menuitemradio \"Gamma\" [checked]\n    - menuitemradio \"Delta\"\n  - group \"Hidden setting\":\n    - menuitemradio \"Private hidden choice\" [checked]"
+      }
+    },
+    {
+      "name": "chromium: native hidden attribute versus bare div",
+      "status": "FAIL",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 90",
+      "stack": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 90\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBe (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:194:42\n    at async step (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:16:24)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:183:5"
+    },
+    {
+      "name": "chromium: axe light selection group",
+      "status": "PASS",
+      "detail": {
+        "violations": [],
+        "passes": [
+          "aria-allowed-attr",
+          "aria-allowed-role",
+          "aria-conditional-attr",
+          "aria-deprecated-role",
+          "aria-hidden-focus",
+          "aria-prohibited-attr",
+          "aria-required-attr",
+          "aria-required-children",
+          "aria-required-parent",
+          "aria-roles",
+          "aria-toggle-field-name",
+          "aria-valid-attr-value",
+          "aria-valid-attr",
+          "avoid-inline-spacing",
+          "color-contrast",
+          "duplicate-id-aria",
+          "label-content-name-mismatch",
+          "nested-interactive",
+          "tabindex"
+        ]
+      }
+    },
+    {
+      "name": "chromium: group parent-motion normal and reduced",
+      "status": "PASS",
+      "detail": [
+        {
+          "id": "chromium-normal",
+          "reduced": false,
+          "settledBoxes": {
+            "group-a": {
+              "x": 24,
+              "y": 148,
+              "width": 156.609375,
+              "height": 140,
+              "top": 148,
+              "right": 180.609375,
+              "bottom": 288,
+              "left": 24
+            },
+            "group-b": {
+              "x": 24,
+              "y": 290,
+              "width": 156.609375,
+              "height": 140,
+              "top": 290,
+              "right": 180.609375,
+              "bottom": 430,
+              "left": 24
+            },
+            "caption-a": {
+              "x": 44,
+              "y": 160,
+              "width": 58.96875,
+              "height": 16,
+              "top": 160,
+              "right": 102.96875,
+              "bottom": 176,
+              "left": 44
+            },
+            "trigger": {
+              "x": 24,
+              "y": 103.78125,
+              "width": 137.03125,
+              "height": 40,
+              "top": 103.78125,
+              "right": 161.03125,
+              "bottom": 143.78125,
+              "left": 24
+            }
+          },
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "MRG07-a-height",
+                "samples": 57
+              },
+              {
+                "rule": "MRG07-b-height",
+                "samples": 57
+              },
+              {
+                "rule": "MRG07-inline-alignment",
+                "samples": 57
+              },
+              {
+                "rule": "MRG07-width-alignment",
+                "samples": 57
+              },
+              {
+                "rule": "MRG07-scaled-gap",
+                "samples": 57
+              },
+              {
+                "rule": "MRG07-trigger-stable",
+                "samples": 77
+              },
+              {
+                "rule": "MRG07-visible-envelope-a",
+                "samples": 57
+              },
+              {
+                "rule": "MRG07-visible-envelope-b",
+                "samples": 57
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 19.099999964237213,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "frames": 77,
+          "visibleFrames": 57,
+          "intermediateHeights": [
+            "13.01",
+            "41.36",
+            "73.79",
+            "103.38",
+            "126.16",
+            "126.91",
+            "98.53",
+            "66.10",
+            "36.69",
+            "13.78"
+          ],
+          "runningAnimationFrames": 44,
+          "captionErrors": []
+        },
+        {
+          "id": "chromium-reduced",
+          "reduced": true,
+          "settledBoxes": {
+            "group-a": {
+              "x": 24,
+              "y": 148,
+              "width": 156.609375,
+              "height": 140,
+              "top": 148,
+              "right": 180.609375,
+              "bottom": 288,
+              "left": 24
+            },
+            "group-b": {
+              "x": 24,
+              "y": 290,
+              "width": 156.609375,
+              "height": 140,
+              "top": 290,
+              "right": 180.609375,
+              "bottom": 430,
+              "left": 24
+            },
+            "caption-a": {
+              "x": 44,
+              "y": 160,
+              "width": 58.96875,
+              "height": 16,
+              "top": 160,
+              "right": 102.96875,
+              "bottom": 176,
+              "left": 44
+            },
+            "trigger": {
+              "x": 24,
+              "y": 103.78125,
+              "width": 137.03125,
+              "height": 40,
+              "top": 103.78125,
+              "right": 161.03125,
+              "bottom": 143.78125,
+              "left": 24
+            }
+          },
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "MRG07-a-height",
+                "samples": 36
+              },
+              {
+                "rule": "MRG07-b-height",
+                "samples": 36
+              },
+              {
+                "rule": "MRG07-inline-alignment",
+                "samples": 36
+              },
+              {
+                "rule": "MRG07-width-alignment",
+                "samples": 36
+              },
+              {
+                "rule": "MRG07-scaled-gap",
+                "samples": 36
+              },
+              {
+                "rule": "MRG07-trigger-stable",
+                "samples": 78
+              },
+              {
+                "rule": "MRG07-visible-envelope-a",
+                "samples": 36
+              },
+              {
+                "rule": "MRG07-visible-envelope-b",
+                "samples": 36
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 19.30000001192093,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "frames": 78,
+          "visibleFrames": 36,
+          "intermediateHeights": [],
+          "runningAnimationFrames": 0,
+          "captionErrors": []
+        }
+      ]
+    },
+    {
+      "name": "chromium: light/dark vibrant/forest/forced-colors appearance",
+      "status": "PASS",
+      "detail": {
+        "out": [
+          {
+            "query": "theme=dark&variant=vibrant",
+            "group": "- group \"Sort order\":\n  - menuitemradio \"Alpha\" [checked]\n  - menuitemradio \"Beta\""
+          },
+          {
+            "query": "brand=forest&variant=vibrant",
+            "group": "- group \"Sort order\":\n  - menuitemradio \"Alpha\" [checked]\n  - menuitemradio \"Beta\""
+          },
+          {
+            "query": "theme=light",
+            "group": "- group \"Sort order\":\n  - menuitemradio \"Alpha\" [checked]\n  - menuitemradio \"Beta\""
+          }
+        ],
+        "forcedColors": {
+          "active": true,
+          "adjustmentSupported": true,
+          "nativeColor": "rgb(0, 0, 0)",
+          "groupColor": "rgb(0, 0, 0)"
+        }
+      }
+    },
+    {
+      "name": "chromium: constrained parent, nested dialog and rapid interaction",
+      "status": "PASS",
+      "detail": {
+        "out": [
+          {
+            "scenario": "constrained",
+            "state": {
+              "options": [
+                {
+                  "id": "a",
+                  "checked": "false",
+                  "disabled": null,
+                  "tabindex": "-1"
+                },
+                {
+                  "id": "b",
+                  "checked": "true",
+                  "disabled": null,
+                  "tabindex": "-1"
+                },
+                {
+                  "id": "c",
+                  "checked": "true",
+                  "disabled": null,
+                  "tabindex": "-1"
+                },
+                {
+                  "id": "d",
+                  "checked": "false",
+                  "disabled": null,
+                  "tabindex": "-1"
+                }
+              ],
+              "active": "b",
+              "events": [
+                {
+                  "type": "open",
+                  "next": true,
+                  "event": "mousedown",
+                  "time": 145
+                },
+                {
+                  "group": "a",
+                  "value": "b",
+                  "type": "click",
+                  "constructor": "PointerEvent",
+                  "preventedBefore": false,
+                  "time": 732.8000000119209
+                },
+                {
+                  "type": "open",
+                  "next": false,
+                  "event": "keydown",
+                  "time": 760.5999999642372
+                }
+              ],
+              "menuVisible": true
+            }
+          },
+          {
+            "scenario": "nested",
+            "state": {
+              "options": [],
+              "active": "open-dialog",
+              "events": [
+                {
+                  "type": "open",
+                  "next": true,
+                  "event": "mousedown",
+                  "time": 157.39999997615814
+                },
+                {
+                  "group": "a",
+                  "value": "b",
+                  "type": "click",
+                  "constructor": "PointerEvent",
+                  "preventedBefore": false,
+                  "time": 743.3999999761581
+                },
+                {
+                  "type": "open",
+                  "next": false,
+                  "event": "keydown",
+                  "time": 773.0999999642372
+                }
+              ],
+              "menuVisible": false
+            }
+          }
+        ],
+        "rapid": {
+          "options": [
+            {
+              "id": "a",
+              "checked": "false",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "b",
+              "checked": "true",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "c",
+              "checked": "true",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "d",
+              "checked": "false",
+              "disabled": null,
+              "tabindex": "-1"
+            }
+          ],
+          "active": "b",
+          "events": [
+            {
+              "type": "open",
+              "next": true,
+              "event": "mousedown",
+              "time": 128.69999998807907
+            },
+            {
+              "type": "open",
+              "next": false,
+              "event": "keydown",
+              "time": 149.80000001192093
+            },
+            {
+              "type": "open",
+              "next": true,
+              "event": "mousedown",
+              "time": 162.30000001192093
+            },
+            {
+              "type": "open",
+              "next": false,
+              "event": "keydown",
+              "time": 188.30000001192093
+            },
+            {
+              "type": "open",
+              "next": true,
+              "event": "mousedown",
+              "time": 196.69999998807907
+            },
+            {
+              "type": "open",
+              "next": false,
+              "event": "keydown",
+              "time": 226.60000002384186
+            },
+            {
+              "type": "open",
+              "next": true,
+              "event": "mousedown",
+              "time": 279.30000001192093
+            },
+            {
+              "group": "a",
+              "value": "b",
+              "type": "click",
+              "constructor": "PointerEvent",
+              "preventedBefore": false,
+              "time": 867.6000000238419
+            },
+            {
+              "type": "open",
+              "next": false,
+              "event": "keydown",
+              "time": 873.1999999880791
+            }
+          ],
+          "menuVisible": true
+        }
+      }
+    },
+    {
+      "name": "chromium: RTL long text 200% and responsive resize",
+      "status": "PASS",
+      "detail": {
+        "before": {
+          "outer": {
+            "x": 16,
+            "y": 172,
+            "width": 280,
+            "height": 300.21875,
+            "top": 172,
+            "right": 296,
+            "bottom": 472.21875,
+            "left": 16
+          },
+          "scrollWidth": 280,
+          "clientWidth": 280,
+          "scrollHeight": 746,
+          "clientHeight": 300,
+          "direction": "rtl",
+          "captionStyle": "24px"
+        },
+        "after": {
+          "options": [
+            {
+              "id": "a",
+              "checked": "false",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "b",
+              "checked": "true",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "c",
+              "checked": "false",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "d",
+              "checked": "true",
+              "disabled": null,
+              "tabindex": "0"
+            }
+          ],
+          "active": "d",
+          "events": [
+            {
+              "type": "open",
+              "next": true,
+              "event": "mousedown",
+              "time": 126.5
+            },
+            {
+              "group": "a",
+              "value": "b",
+              "type": "click",
+              "constructor": "PointerEvent",
+              "preventedBefore": false,
+              "time": 813.8000000119209
+            },
+            {
+              "group": "b",
+              "value": "d",
+              "type": "click",
+              "constructor": "PointerEvent",
+              "preventedBefore": false,
+              "time": 1181.300000011921
+            }
+          ],
+          "menuVisible": true
+        }
+      }
+    },
+    {
+      "name": "chromium: production Next hydration and menu group value",
+      "status": "PASS",
+      "detail": {
+        "status": 200,
+        "controlled": "false:name",
+        "persistent": "- group \"Order\":\n  - menuitemradio \"First\"\n  - menuitemradio \"Second\" [checked]",
+        "rscLimit": "MenuRadioGroup appears inside client MenuDemo; route has server-authored Menu, but no server-authored MenuRadioGroup specimen."
+      }
+    },
+    {
+      "name": "firefox: built Storybook selection",
+      "status": "PASS",
+      "detail": {
+        "group": "- group \"Sort order\":\n  - menuitemradio \"Date\"\n  - menuitemradio \"Name\" [checked]"
+      }
+    },
+    {
+      "name": "firefox: independent groups and persistent uncontrolled values",
+      "status": "FAIL",
+      "error": "Error: expect(received).toHaveLength(expected)\n\nExpected length: 2\nReceived length: 3\nReceived array:  [{\"constructor\": \"PointerEvent\", \"group\": \"a\", \"preventedBefore\": false, \"time\": 920, \"type\": \"click\", \"value\": \"b\"}, {\"constructor\": \"PointerEvent\", \"group\": \"b\", \"preventedBefore\": false, \"time\": 962, \"type\": \"click\", \"value\": \"d\"}, {\"constructor\": \"PointerEvent\", \"group\": \"a\", \"preventedBefore\": false, \"time\": 1610, \"type\": \"click\", \"value\": \"b\"}]",
+      "stack": "Error: expect(received).toHaveLength(expected)\n\nExpected length: 2\nReceived length: 3\nReceived array:  [{\"constructor\": \"PointerEvent\", \"group\": \"a\", \"preventedBefore\": false, \"time\": 920, \"type\": \"click\", \"value\": \"b\"}, {\"constructor\": \"PointerEvent\", \"group\": \"b\", \"preventedBefore\": false, \"time\": 962, \"type\": \"click\", \"value\": \"d\"}, {\"constructor\": \"PointerEvent\", \"group\": \"a\", \"preventedBefore\": false, \"time\": 1610, \"type\": \"click\", \"value\": \"b\"}]\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toHaveLength (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:89:42\n    at async step (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:16:24)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:73:5"
+    },
+    {
+      "name": "firefox: controlled frozen, owner update and missing value",
+      "status": "PASS",
+      "detail": [
+        {
+          "scenario": "frozen",
+          "before": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 272
+              }
+            ],
+            "menuVisible": true
+          },
+          "after": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 272
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 888
+              }
+            ],
+            "menuVisible": true
+          },
+          "updated": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 272
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 888
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 892
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 972
+              }
+            ],
+            "menuVisible": true
+          }
+        },
+        {
+          "scenario": "controlled",
+          "before": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 294
+              }
+            ],
+            "menuVisible": true
+          },
+          "after": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 294
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 901
+              }
+            ],
+            "menuVisible": true
+          }
+        },
+        {
+          "scenario": "empty",
+          "before": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 272
+              }
+            ],
+            "menuVisible": true
+          },
+          "after": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 272
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 878
+              }
+            ],
+            "menuVisible": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "firefox: false and event cancellation plus item-veto control",
+      "status": "PASS",
+      "detail": [
+        {
+          "scenario": "cancel-false",
+          "after": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "trigger",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 273
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 885,
+                "returned": false
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "click",
+                "time": 885
+              }
+            ],
+            "menuVisible": false
+          },
+          "reopened": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 273
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 885,
+                "returned": false
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "click",
+                "time": 885
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 1491
+              }
+            ],
+            "menuVisible": true
+          }
+        },
+        {
+          "scenario": "cancel-event",
+          "after": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "trigger",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 288
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 896,
+                "preventedAfter": true
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "click",
+                "time": 896
+              }
+            ],
+            "menuVisible": false
+          },
+          "reopened": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 288
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 896,
+                "preventedAfter": true
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "click",
+                "time": 896
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 1494
+              }
+            ],
+            "menuVisible": true
+          }
+        },
+        {
+          "scenario": "item-veto",
+          "after": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 276
+              }
+            ],
+            "menuVisible": true
+          },
+          "reopened": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 276
+              }
+            ],
+            "menuVisible": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "firefox: disabled group and item input isolation",
+      "status": "FAIL",
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('b')\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"-1\" data-testid=\"b\" data-disabled=\"\" class=\"m1gepkuw\" data-unchecked=\"\" id=\"base-ui-_r_d_\" role=\"menuitemradio\" aria-disabled=\"true\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_b_\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('b')\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"-1\" data-testid=\"b\" data-disabled=\"\" class=\"m1gepkuw\" data-unchecked=\"\" id=\"base-ui-_r_d_\" role=\"menuitemradio\" aria-disabled=\"true\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_b_\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:131:22\n    at async step (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:16:24)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:125:5"
+    },
+    {
+      "name": "firefox: fresh pointer/keyboard entry and composite exits",
+      "status": "PASS",
+      "detail": [
+        {
+          "input": "pointer",
+          "entry": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 296
+              }
+            ],
+            "menuVisible": true
+          },
+          "home": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "a",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 296
+              }
+            ],
+            "menuVisible": true
+          },
+          "down": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 296
+              }
+            ],
+            "menuVisible": true
+          },
+          "cross": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "c",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 296
+              }
+            ],
+            "menuVisible": true
+          },
+          "tab": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "after",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 296
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 904
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "focusin",
+                "time": 914
+              }
+            ],
+            "menuVisible": false
+          },
+          "backTab": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "trigger",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 296
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 904
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "focusin",
+                "time": 914
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 1748
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 2340
+              }
+            ],
+            "menuVisible": false
+          },
+          "escape": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "trigger",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 296
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 904
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "focusin",
+                "time": 914
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 1748
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 2340
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 3196
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 3783
+              }
+            ],
+            "menuVisible": false
+          }
+        },
+        {
+          "input": "keyboard",
+          "entry": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "a",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 257
+              }
+            ],
+            "menuVisible": true
+          },
+          "home": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "a",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 257
+              }
+            ],
+            "menuVisible": true
+          },
+          "down": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 257
+              }
+            ],
+            "menuVisible": true
+          },
+          "cross": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "c",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 257
+              }
+            ],
+            "menuVisible": true
+          },
+          "tab": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "after",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 257
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 869
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "focusin",
+                "time": 877
+              }
+            ],
+            "menuVisible": false
+          },
+          "backTab": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "trigger",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 257
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 869
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "focusin",
+                "time": 877
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 1708
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 2295
+              }
+            ],
+            "menuVisible": false
+          },
+          "escape": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "trigger",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 257
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 869
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "focusin",
+                "time": 877
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 1708
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 2295
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 3143
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 3731
+              }
+            ],
+            "menuVisible": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "firefox: names and forwarded div contract",
+      "status": "PASS",
+      "detail": [
+        {
+          "scenario": "default",
+          "metadata": {
+            "role": "group",
+            "id": "native-group",
+            "className": "mfbvg4u native-class",
+            "title": "Native title",
+            "customStyle": "accepted",
+            "refSame": true,
+            "rect": {
+              "x": 24,
+              "y": 149,
+              "width": 156.68333435058594,
+              "height": 140,
+              "top": 149,
+              "right": 180.68333435058594,
+              "bottom": 289,
+              "left": 24
+            }
+          },
+          "ax": "- group \"Sort order\":\n  - menuitemradio \"Alpha\" [checked]\n  - menuitemradio \"Beta\""
+        },
+        {
+          "scenario": "aria",
+          "metadata": {
+            "role": "group",
+            "id": "native-group",
+            "className": "mfbvg4u native-class",
+            "title": "Native title",
+            "customStyle": "accepted",
+            "refSame": true,
+            "rect": {
+              "x": 24,
+              "y": 149,
+              "width": 156.68333435058594,
+              "height": 106,
+              "top": 149,
+              "right": 180.68333435058594,
+              "bottom": 255,
+              "left": 24
+            }
+          },
+          "ax": "- group \"Sort order supplied by ARIA\":\n  - menuitemradio \"Alpha\" [checked]\n  - menuitemradio \"Beta\""
+        },
+        {
+          "scenario": "labelledby",
+          "metadata": {
+            "role": "group",
+            "id": "native-group",
+            "className": "mfbvg4u native-class",
+            "title": "Native title",
+            "customStyle": "accepted",
+            "refSame": true,
+            "rect": {
+              "x": 24,
+              "y": 149,
+              "width": 156.68333435058594,
+              "height": 140,
+              "top": 149,
+              "right": 180.68333435058594,
+              "bottom": 289,
+              "left": 24
+            }
+          },
+          "ax": "- group \"External sort label\":\n  - menuitemradio \"Alpha\" [checked]\n  - menuitemradio \"Beta\""
+        }
+      ]
+    },
+    {
+      "name": "firefox: hidden raw evidence",
+      "status": "OBSERVATION",
+      "detail": {
+        "snapshot": {
+          "group": {
+            "html": "<div role=\"group\" hidden=\"\" data-testid=\"hidden-group\" data-md3-menu-group=\"\" class=\"mfbvg4u\" aria-labelledby=\"base-ui-_r_l_\"><div id=\"base-ui-_r_l_\" aria-hidden=\"true\" class=\"m1sqcpd1\"><span class=\"m1tds7lc\">Hidden setting</span></div><div data-checked=\"\" role=\"menuitemradio\" id=\"base-ui-_r_o_\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_m_\" data-testid=\"secret\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_m_\">Private hidden choice</span></span></span></span></div></div>",
+            "hidden": true,
+            "display": "flex",
+            "rect": {
+              "x": 24,
+              "y": 433,
+              "width": 208.89999389648438,
+              "height": 90,
+              "top": 433,
+              "right": 232.89999389648438,
+              "bottom": 523,
+              "left": 24
+            }
+          },
+          "bare": {
+            "html": "<div hidden=\"\" data-testid=\"bare-hidden\">Native hidden div control</div>",
+            "hidden": true,
+            "display": "none",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          }
+        },
+        "focused": {
+          "options": [
+            {
+              "id": "a",
+              "checked": "true",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "b",
+              "checked": "false",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "c",
+              "checked": "true",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "d",
+              "checked": "false",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "secret",
+              "checked": "true",
+              "disabled": null,
+              "tabindex": "0"
+            }
+          ],
+          "active": "secret",
+          "events": [
+            {
+              "type": "open",
+              "next": true,
+              "event": "mousedown",
+              "time": 257
+            }
+          ],
+          "menuVisible": true
+        },
+        "ax": "- menu \"Choose settings\":\n  - group \"Sort order\":\n    - menuitemradio \"Alpha\" [checked]\n    - menuitemradio \"Beta\"\n  - group \"Independent setting\":\n    - menuitemradio \"Gamma\" [checked]\n    - menuitemradio \"Delta\"\n  - group \"Hidden setting\":\n    - menuitemradio \"Private hidden choice\" [checked]"
+      }
+    },
+    {
+      "name": "firefox: native hidden attribute versus bare div",
+      "status": "FAIL",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 90",
+      "stack": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 90\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBe (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:194:42\n    at async step (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:16:24)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:183:5"
+    },
+    {
+      "name": "firefox: axe light selection group",
+      "status": "PASS",
+      "detail": {
+        "violations": [],
+        "passes": [
+          "aria-allowed-attr",
+          "aria-allowed-role",
+          "aria-conditional-attr",
+          "aria-deprecated-role",
+          "aria-hidden-focus",
+          "aria-prohibited-attr",
+          "aria-required-attr",
+          "aria-required-children",
+          "aria-required-parent",
+          "aria-roles",
+          "aria-toggle-field-name",
+          "aria-valid-attr-value",
+          "aria-valid-attr",
+          "avoid-inline-spacing",
+          "color-contrast",
+          "duplicate-id-aria",
+          "label-content-name-mismatch",
+          "nested-interactive",
+          "tabindex"
+        ]
+      }
+    },
+    {
+      "name": "firefox: group parent-motion normal and reduced",
+      "status": "PASS",
+      "detail": [
+        {
+          "id": "firefox-normal",
+          "reduced": false,
+          "settledBoxes": {
+            "group-a": {
+              "x": 24,
+              "y": 149,
+              "width": 156.68333435058594,
+              "height": 140,
+              "top": 149,
+              "right": 180.68333435058594,
+              "bottom": 289,
+              "left": 24
+            },
+            "group-b": {
+              "x": 24,
+              "y": 291,
+              "width": 156.68333435058594,
+              "height": 140,
+              "top": 291,
+              "right": 180.68333435058594,
+              "bottom": 431,
+              "left": 24
+            },
+            "caption-a": {
+              "x": 44,
+              "y": 161,
+              "width": 59,
+              "height": 16,
+              "top": 161,
+              "right": 103,
+              "bottom": 177,
+              "left": 44
+            },
+            "trigger": {
+              "x": 24,
+              "y": 104.80000305175781,
+              "width": 137.03334045410156,
+              "height": 40,
+              "top": 104.80000305175781,
+              "right": 161.03334045410156,
+              "bottom": 144.8000030517578,
+              "left": 24
+            }
+          },
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "MRG07-a-height",
+                "samples": 115
+              },
+              {
+                "rule": "MRG07-b-height",
+                "samples": 115
+              },
+              {
+                "rule": "MRG07-inline-alignment",
+                "samples": 115
+              },
+              {
+                "rule": "MRG07-width-alignment",
+                "samples": 115
+              },
+              {
+                "rule": "MRG07-scaled-gap",
+                "samples": 115
+              },
+              {
+                "rule": "MRG07-trigger-stable",
+                "samples": 151
+              },
+              {
+                "rule": "MRG07-visible-envelope-a",
+                "samples": 115
+              },
+              {
+                "rule": "MRG07-visible-envelope-b",
+                "samples": 115
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 13,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "frames": 151,
+          "visibleFrames": 115,
+          "intermediateHeights": [
+            "3.58",
+            "12.95",
+            "25.90",
+            "41.40",
+            "57.60",
+            "73.77",
+            "89.23",
+            "103.32",
+            "115.68",
+            "126.18",
+            "134.77",
+            "136.73",
+            "127.47",
+            "117.37",
+            "99.23",
+            "83.05",
+            "70.07",
+            "53.83",
+            "37.23",
+            "24.77",
+            "14.20",
+            "5.52"
+          ],
+          "runningAnimationFrames": 86,
+          "captionErrors": []
+        },
+        {
+          "id": "firefox-reduced",
+          "reduced": true,
+          "settledBoxes": {
+            "group-a": {
+              "x": 24,
+              "y": 149,
+              "width": 156.68333435058594,
+              "height": 140,
+              "top": 149,
+              "right": 180.68333435058594,
+              "bottom": 289,
+              "left": 24
+            },
+            "group-b": {
+              "x": 24,
+              "y": 291,
+              "width": 156.68333435058594,
+              "height": 140,
+              "top": 291,
+              "right": 180.68333435058594,
+              "bottom": 431,
+              "left": 24
+            },
+            "caption-a": {
+              "x": 44,
+              "y": 161,
+              "width": 59,
+              "height": 16,
+              "top": 161,
+              "right": 103,
+              "bottom": 177,
+              "left": 44
+            },
+            "trigger": {
+              "x": 24,
+              "y": 104.80000305175781,
+              "width": 137.03334045410156,
+              "height": 40,
+              "top": 104.80000305175781,
+              "right": 161.03334045410156,
+              "bottom": 144.8000030517578,
+              "left": 24
+            }
+          },
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "MRG07-a-height",
+                "samples": 72
+              },
+              {
+                "rule": "MRG07-b-height",
+                "samples": 72
+              },
+              {
+                "rule": "MRG07-inline-alignment",
+                "samples": 72
+              },
+              {
+                "rule": "MRG07-width-alignment",
+                "samples": 72
+              },
+              {
+                "rule": "MRG07-scaled-gap",
+                "samples": 72
+              },
+              {
+                "rule": "MRG07-trigger-stable",
+                "samples": 152
+              },
+              {
+                "rule": "MRG07-visible-envelope-a",
+                "samples": 72
+              },
+              {
+                "rule": "MRG07-visible-envelope-b",
+                "samples": 72
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 17,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "frames": 152,
+          "visibleFrames": 72,
+          "intermediateHeights": [],
+          "runningAnimationFrames": 0,
+          "captionErrors": []
+        }
+      ]
+    },
+    {
+      "name": "webkit: built Storybook selection",
+      "status": "PASS",
+      "detail": {
+        "group": "- group \"Sort order\":\n  - menuitemradio \"Date\"\n  - menuitemradio \"Name\" [checked]"
+      }
+    },
+    {
+      "name": "webkit: independent groups and persistent uncontrolled values",
+      "status": "FAIL",
+      "error": "Error: expect(received).toHaveLength(expected)\n\nExpected length: 2\nReceived length: 3\nReceived array:  [{\"constructor\": \"PointerEvent\", \"group\": \"a\", \"preventedBefore\": false, \"time\": 942, \"type\": \"click\", \"value\": \"b\"}, {\"constructor\": \"PointerEvent\", \"group\": \"b\", \"preventedBefore\": false, \"time\": 991, \"type\": \"click\", \"value\": \"d\"}, {\"constructor\": \"PointerEvent\", \"group\": \"a\", \"preventedBefore\": false, \"time\": 1621, \"type\": \"click\", \"value\": \"b\"}]",
+      "stack": "Error: expect(received).toHaveLength(expected)\n\nExpected length: 2\nReceived length: 3\nReceived array:  [{\"constructor\": \"PointerEvent\", \"group\": \"a\", \"preventedBefore\": false, \"time\": 942, \"type\": \"click\", \"value\": \"b\"}, {\"constructor\": \"PointerEvent\", \"group\": \"b\", \"preventedBefore\": false, \"time\": 991, \"type\": \"click\", \"value\": \"d\"}, {\"constructor\": \"PointerEvent\", \"group\": \"a\", \"preventedBefore\": false, \"time\": 1621, \"type\": \"click\", \"value\": \"b\"}]\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toHaveLength (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:89:42\n    at async step (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:16:24)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:73:5"
+    },
+    {
+      "name": "webkit: controlled frozen, owner update and missing value",
+      "status": "PASS",
+      "detail": [
+        {
+          "scenario": "frozen",
+          "before": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 269
+              }
+            ],
+            "menuVisible": true
+          },
+          "after": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 269
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 877
+              }
+            ],
+            "menuVisible": true
+          },
+          "updated": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 269
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 877
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 880
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 985
+              }
+            ],
+            "menuVisible": true
+          }
+        },
+        {
+          "scenario": "controlled",
+          "before": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 299
+              }
+            ],
+            "menuVisible": true
+          },
+          "after": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 299
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 916
+              }
+            ],
+            "menuVisible": true
+          }
+        },
+        {
+          "scenario": "empty",
+          "before": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 274
+              }
+            ],
+            "menuVisible": true
+          },
+          "after": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 274
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 864
+              }
+            ],
+            "menuVisible": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "webkit: false and event cancellation plus item-veto control",
+      "status": "PASS",
+      "detail": [
+        {
+          "scenario": "cancel-false",
+          "after": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "trigger",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 257
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 869,
+                "returned": false
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "click",
+                "time": 869
+              }
+            ],
+            "menuVisible": false
+          },
+          "reopened": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 257
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 869,
+                "returned": false
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "click",
+                "time": 869
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 1473
+              }
+            ],
+            "menuVisible": true
+          }
+        },
+        {
+          "scenario": "cancel-event",
+          "after": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "trigger",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 244
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 853,
+                "preventedAfter": true
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "click",
+                "time": 853
+              }
+            ],
+            "menuVisible": false
+          },
+          "reopened": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 244
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 853,
+                "preventedAfter": true
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "click",
+                "time": 853
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 1444
+              }
+            ],
+            "menuVisible": true
+          }
+        },
+        {
+          "scenario": "item-veto",
+          "after": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 236
+              }
+            ],
+            "menuVisible": true
+          },
+          "reopened": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 236
+              }
+            ],
+            "menuVisible": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "webkit: disabled group and item input isolation",
+      "status": "FAIL",
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('b')\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"-1\" data-testid=\"b\" data-disabled=\"\" class=\"m1gepkuw\" data-unchecked=\"\" id=\"base-ui-_r_d_\" role=\"menuitemradio\" aria-disabled=\"true\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_b_\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('b')\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"-1\" data-testid=\"b\" data-disabled=\"\" class=\"m1gepkuw\" data-unchecked=\"\" id=\"base-ui-_r_d_\" role=\"menuitemradio\" aria-disabled=\"true\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_b_\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:131:22\n    at async step (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:16:24)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:125:5"
+    },
+    {
+      "name": "webkit: fresh pointer/keyboard entry and composite exits",
+      "status": "PASS",
+      "detail": [
+        {
+          "input": "pointer",
+          "entry": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "qa-menu",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 259
+              }
+            ],
+            "menuVisible": true
+          },
+          "home": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "a",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 259
+              }
+            ],
+            "menuVisible": true
+          },
+          "down": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 259
+              }
+            ],
+            "menuVisible": true
+          },
+          "cross": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "c",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 259
+              }
+            ],
+            "menuVisible": true
+          },
+          "tab": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "after",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 259
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 855
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "focusin",
+                "time": 861
+              }
+            ],
+            "menuVisible": false
+          },
+          "backTab": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "trigger",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 259
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 855
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "focusin",
+                "time": 861
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 1716
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 2289
+              }
+            ],
+            "menuVisible": false
+          },
+          "escape": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "trigger",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 259
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 855
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "focusin",
+                "time": 861
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 1716
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 2289
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 3121
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 3706
+              }
+            ],
+            "menuVisible": false
+          }
+        },
+        {
+          "input": "keyboard",
+          "entry": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "a",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 212
+              }
+            ],
+            "menuVisible": true
+          },
+          "home": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "a",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 212
+              }
+            ],
+            "menuVisible": true
+          },
+          "down": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "b",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 212
+              }
+            ],
+            "menuVisible": true
+          },
+          "cross": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "c",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 212
+              }
+            ],
+            "menuVisible": true
+          },
+          "tab": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "after",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 212
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 818
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "focusin",
+                "time": 824
+              }
+            ],
+            "menuVisible": false
+          },
+          "backTab": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "trigger",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 212
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 818
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "focusin",
+                "time": 824
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 1647
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 2224
+              }
+            ],
+            "menuVisible": false
+          },
+          "escape": {
+            "options": [
+              {
+                "id": "a",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "b",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "0"
+              },
+              {
+                "id": "c",
+                "checked": "true",
+                "disabled": null,
+                "tabindex": "-1"
+              },
+              {
+                "id": "d",
+                "checked": "false",
+                "disabled": null,
+                "tabindex": "-1"
+              }
+            ],
+            "active": "trigger",
+            "events": [
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 212
+              },
+              {
+                "group": "a",
+                "value": "b",
+                "type": "click",
+                "constructor": "PointerEvent",
+                "preventedBefore": false,
+                "time": 818
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "focusin",
+                "time": 824
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "keydown",
+                "time": 1647
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 2224
+              },
+              {
+                "type": "open",
+                "next": true,
+                "event": "mousedown",
+                "time": 3057
+              },
+              {
+                "type": "open",
+                "next": false,
+                "event": "keydown",
+                "time": 3632
+              }
+            ],
+            "menuVisible": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "webkit: names and forwarded div contract",
+      "status": "PASS",
+      "detail": [
+        {
+          "scenario": "default",
+          "metadata": {
+            "role": "group",
+            "id": "native-group",
+            "className": "mfbvg4u native-class",
+            "title": "Native title",
+            "customStyle": "accepted",
+            "refSame": true,
+            "rect": {
+              "x": 24,
+              "y": 148,
+              "width": 156.609375,
+              "height": 140,
+              "top": 148,
+              "right": 180.609375,
+              "bottom": 288,
+              "left": 24
+            }
+          },
+          "ax": "- group \"Sort order\":\n  - menuitemradio \"Alpha\" [checked]\n  - menuitemradio \"Beta\""
+        },
+        {
+          "scenario": "aria",
+          "metadata": {
+            "role": "group",
+            "id": "native-group",
+            "className": "mfbvg4u native-class",
+            "title": "Native title",
+            "customStyle": "accepted",
+            "refSame": true,
+            "rect": {
+              "x": 24,
+              "y": 148,
+              "width": 156.609375,
+              "height": 106,
+              "top": 148,
+              "right": 180.609375,
+              "bottom": 254,
+              "left": 24
+            }
+          },
+          "ax": "- group \"Sort order supplied by ARIA\":\n  - menuitemradio \"Alpha\" [checked]\n  - menuitemradio \"Beta\""
+        },
+        {
+          "scenario": "labelledby",
+          "metadata": {
+            "role": "group",
+            "id": "native-group",
+            "className": "mfbvg4u native-class",
+            "title": "Native title",
+            "customStyle": "accepted",
+            "refSame": true,
+            "rect": {
+              "x": 24,
+              "y": 148,
+              "width": 156.609375,
+              "height": 140,
+              "top": 148,
+              "right": 180.609375,
+              "bottom": 288,
+              "left": 24
+            }
+          },
+          "ax": "- group \"External sort label\":\n  - menuitemradio \"Alpha\" [checked]\n  - menuitemradio \"Beta\""
+        }
+      ]
+    },
+    {
+      "name": "webkit: hidden raw evidence",
+      "status": "OBSERVATION",
+      "detail": {
+        "snapshot": {
+          "group": {
+            "html": "<div role=\"group\" hidden=\"\" data-testid=\"hidden-group\" data-md3-menu-group=\"\" class=\"mfbvg4u\" aria-labelledby=\"base-ui-_r_l_\"><div id=\"base-ui-_r_l_\" aria-hidden=\"true\" class=\"m1sqcpd1\"><span class=\"m1tds7lc\">Hidden setting</span></div><div data-checked=\"\" role=\"menuitemradio\" id=\"base-ui-_r_o_\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_m_\" data-testid=\"secret\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_m_\">Private hidden choice</span></span></span></span></div></div>",
+            "hidden": true,
+            "display": "flex",
+            "rect": {
+              "x": 24,
+              "y": 432,
+              "width": 208.890625,
+              "height": 90,
+              "top": 432,
+              "right": 232.890625,
+              "bottom": 522,
+              "left": 24
+            }
+          },
+          "bare": {
+            "html": "<div hidden=\"\" data-testid=\"bare-hidden\">Native hidden div control</div>",
+            "hidden": true,
+            "display": "none",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          }
+        },
+        "focused": {
+          "options": [
+            {
+              "id": "a",
+              "checked": "true",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "b",
+              "checked": "false",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "c",
+              "checked": "true",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "d",
+              "checked": "false",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "secret",
+              "checked": "true",
+              "disabled": null,
+              "tabindex": "0"
+            }
+          ],
+          "active": "secret",
+          "events": [
+            {
+              "type": "open",
+              "next": true,
+              "event": "mousedown",
+              "time": 274
+            }
+          ],
+          "menuVisible": true
+        },
+        "ax": "- menu \"Choose settings\":\n  - group \"Sort order\":\n    - menuitemradio \"Alpha\" [checked]\n    - menuitemradio \"Beta\"\n  - group \"Independent setting\":\n    - menuitemradio \"Gamma\" [checked]\n    - menuitemradio \"Delta\"\n  - group \"Hidden setting\":\n    - menuitemradio \"Private hidden choice\" [checked]"
+      }
+    },
+    {
+      "name": "webkit: native hidden attribute versus bare div",
+      "status": "FAIL",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 90",
+      "stack": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 90\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBe (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:194:42\n    at async step (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:16:24)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.mts:183:5"
+    },
+    {
+      "name": "webkit: axe light selection group",
+      "status": "PASS",
+      "detail": {
+        "violations": [],
+        "passes": [
+          "aria-allowed-attr",
+          "aria-allowed-role",
+          "aria-conditional-attr",
+          "aria-deprecated-role",
+          "aria-hidden-focus",
+          "aria-prohibited-attr",
+          "aria-required-attr",
+          "aria-required-children",
+          "aria-required-parent",
+          "aria-roles",
+          "aria-toggle-field-name",
+          "aria-valid-attr-value",
+          "aria-valid-attr",
+          "avoid-inline-spacing",
+          "color-contrast",
+          "duplicate-id-aria",
+          "label-content-name-mismatch",
+          "nested-interactive",
+          "tabindex"
+        ]
+      }
+    },
+    {
+      "name": "webkit: group parent-motion normal and reduced",
+      "status": "PASS",
+      "detail": [
+        {
+          "id": "webkit-normal",
+          "reduced": false,
+          "settledBoxes": {
+            "group-a": {
+              "x": 24,
+              "y": 148,
+              "width": 156.609375,
+              "height": 140,
+              "top": 148,
+              "right": 180.609375,
+              "bottom": 288,
+              "left": 24
+            },
+            "group-b": {
+              "x": 24,
+              "y": 290,
+              "width": 156.609375,
+              "height": 140,
+              "top": 290,
+              "right": 180.609375,
+              "bottom": 430,
+              "left": 24
+            },
+            "caption-a": {
+              "x": 44,
+              "y": 160,
+              "width": 58.96875,
+              "height": 16,
+              "top": 160,
+              "right": 102.96875,
+              "bottom": 176,
+              "left": 44
+            },
+            "trigger": {
+              "x": 24,
+              "y": 104.09375,
+              "width": 137.03125,
+              "height": 40,
+              "top": 104.09375,
+              "right": 161.03125,
+              "bottom": 144.09375,
+              "left": 24
+            }
+          },
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "MRG07-a-height",
+                "samples": 57
+              },
+              {
+                "rule": "MRG07-b-height",
+                "samples": 57
+              },
+              {
+                "rule": "MRG07-inline-alignment",
+                "samples": 57
+              },
+              {
+                "rule": "MRG07-width-alignment",
+                "samples": 57
+              },
+              {
+                "rule": "MRG07-scaled-gap",
+                "samples": 57
+              },
+              {
+                "rule": "MRG07-trigger-stable",
+                "samples": 79
+              },
+              {
+                "rule": "MRG07-visible-envelope-a",
+                "samples": 57
+              },
+              {
+                "rule": "MRG07-visible-envelope-b",
+                "samples": 57
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 26,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "frames": 79,
+          "visibleFrames": 57,
+          "intermediateHeights": [
+            "10.68",
+            "42.70",
+            "73.78",
+            "103.85",
+            "124.61",
+            "134.88",
+            "112.31",
+            "75.93",
+            "51.35",
+            "25.66",
+            "5.80"
+          ],
+          "runningAnimationFrames": 44,
+          "captionErrors": []
+        },
+        {
+          "id": "webkit-reduced",
+          "reduced": true,
+          "settledBoxes": {
+            "group-a": {
+              "x": 24,
+              "y": 148,
+              "width": 156.609375,
+              "height": 140,
+              "top": 148,
+              "right": 180.609375,
+              "bottom": 288,
+              "left": 24
+            },
+            "group-b": {
+              "x": 24,
+              "y": 290,
+              "width": 156.609375,
+              "height": 140,
+              "top": 290,
+              "right": 180.609375,
+              "bottom": 430,
+              "left": 24
+            },
+            "caption-a": {
+              "x": 44,
+              "y": 160,
+              "width": 58.96875,
+              "height": 16,
+              "top": 160,
+              "right": 102.96875,
+              "bottom": 176,
+              "left": 44
+            },
+            "trigger": {
+              "x": 24,
+              "y": 104.09375,
+              "width": 137.03125,
+              "height": 40,
+              "top": 104.09375,
+              "right": 161.03125,
+              "bottom": 144.09375,
+              "left": 24
+            }
+          },
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "MRG07-a-height",
+                "samples": 37
+              },
+              {
+                "rule": "MRG07-b-height",
+                "samples": 37
+              },
+              {
+                "rule": "MRG07-inline-alignment",
+                "samples": 37
+              },
+              {
+                "rule": "MRG07-width-alignment",
+                "samples": 37
+              },
+              {
+                "rule": "MRG07-scaled-gap",
+                "samples": 37
+              },
+              {
+                "rule": "MRG07-trigger-stable",
+                "samples": 80
+              },
+              {
+                "rule": "MRG07-visible-envelope-a",
+                "samples": 37
+              },
+              {
+                "rule": "MRG07-visible-envelope-b",
+                "samples": 37
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 31,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "frames": 80,
+          "visibleFrames": 37,
+          "intermediateHeights": [],
+          "runningAnimationFrames": 0,
+          "captionErrors": []
+        }
+      ]
+    },
+    {
+      "name": "chromium: emulated touch with actual CSS viewport",
+      "status": "PASS",
+      "detail": {
+        "viewport": {
+          "width": 390,
+          "clientWidth": 390,
+          "coarse": true
+        },
+        "height": 48,
+        "state": {
+          "options": [
+            {
+              "id": "a",
+              "checked": "false",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "b",
+              "checked": "true",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "c",
+              "checked": "false",
+              "disabled": null,
+              "tabindex": "-1"
+            },
+            {
+              "id": "d",
+              "checked": "true",
+              "disabled": null,
+              "tabindex": "0"
+            }
+          ],
+          "active": "d",
+          "events": [
+            {
+              "type": "open",
+              "next": true,
+              "event": "mousedown",
+              "time": 222.80000001192093
+            },
+            {
+              "group": "a",
+              "value": "b",
+              "type": "click",
+              "constructor": "PointerEvent",
+              "preventedBefore": false,
+              "time": 843.3000000119209
+            },
+            {
+              "group": "b",
+              "value": "d",
+              "type": "click",
+              "constructor": "PointerEvent",
+              "preventedBefore": false,
+              "time": 892.8000000119209
+            }
+          ],
+          "menuVisible": true
+        }
+      }
+    }
+  ],
+  "images": [
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-storybook-selection.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-hidden-vs-native.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-theme-0.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-theme-1.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-theme-2.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-forced-colors-disabled.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-constrained.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-nested.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-rtl-large-320x480.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-rtl-large-480x320.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-next-production.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/firefox-storybook-selection.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/firefox-hidden-vs-native.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/webkit-storybook-selection.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/webkit-hidden-vs-native.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-touch.png"
+  ],
+  "console": [],
+  "motion": [
+    {
+      "id": "chromium-normal",
+      "reduced": false,
+      "settledBoxes": {
+        "group-a": {
+          "x": 24,
+          "y": 148,
+          "width": 156.609375,
+          "height": 140,
+          "top": 148,
+          "right": 180.609375,
+          "bottom": 288,
+          "left": 24
+        },
+        "group-b": {
+          "x": 24,
+          "y": 290,
+          "width": 156.609375,
+          "height": 140,
+          "top": 290,
+          "right": 180.609375,
+          "bottom": 430,
+          "left": 24
+        },
+        "caption-a": {
+          "x": 44,
+          "y": 160,
+          "width": 58.96875,
+          "height": 16,
+          "top": 160,
+          "right": 102.96875,
+          "bottom": 176,
+          "left": 44
+        },
+        "trigger": {
+          "x": 24,
+          "y": 103.78125,
+          "width": 137.03125,
+          "height": 40,
+          "top": 103.78125,
+          "right": 161.03125,
+          "bottom": 143.78125,
+          "left": 24
+        }
+      },
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MRG07-a-height",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-b-height",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-inline-alignment",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-width-alignment",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-scaled-gap",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-trigger-stable",
+            "samples": 77
+          },
+          {
+            "rule": "MRG07-visible-envelope-a",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-visible-envelope-b",
+            "samples": 57
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 19.099999964237213,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 77,
+      "visibleFrames": 57,
+      "intermediateHeights": [
+        "13.01",
+        "41.36",
+        "73.79",
+        "103.38",
+        "126.16",
+        "126.91",
+        "98.53",
+        "66.10",
+        "36.69",
+        "13.78"
+      ],
+      "runningAnimationFrames": 44,
+      "captionErrors": []
+    },
+    {
+      "id": "chromium-reduced",
+      "reduced": true,
+      "settledBoxes": {
+        "group-a": {
+          "x": 24,
+          "y": 148,
+          "width": 156.609375,
+          "height": 140,
+          "top": 148,
+          "right": 180.609375,
+          "bottom": 288,
+          "left": 24
+        },
+        "group-b": {
+          "x": 24,
+          "y": 290,
+          "width": 156.609375,
+          "height": 140,
+          "top": 290,
+          "right": 180.609375,
+          "bottom": 430,
+          "left": 24
+        },
+        "caption-a": {
+          "x": 44,
+          "y": 160,
+          "width": 58.96875,
+          "height": 16,
+          "top": 160,
+          "right": 102.96875,
+          "bottom": 176,
+          "left": 44
+        },
+        "trigger": {
+          "x": 24,
+          "y": 103.78125,
+          "width": 137.03125,
+          "height": 40,
+          "top": 103.78125,
+          "right": 161.03125,
+          "bottom": 143.78125,
+          "left": 24
+        }
+      },
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MRG07-a-height",
+            "samples": 36
+          },
+          {
+            "rule": "MRG07-b-height",
+            "samples": 36
+          },
+          {
+            "rule": "MRG07-inline-alignment",
+            "samples": 36
+          },
+          {
+            "rule": "MRG07-width-alignment",
+            "samples": 36
+          },
+          {
+            "rule": "MRG07-scaled-gap",
+            "samples": 36
+          },
+          {
+            "rule": "MRG07-trigger-stable",
+            "samples": 78
+          },
+          {
+            "rule": "MRG07-visible-envelope-a",
+            "samples": 36
+          },
+          {
+            "rule": "MRG07-visible-envelope-b",
+            "samples": 36
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 19.30000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 78,
+      "visibleFrames": 36,
+      "intermediateHeights": [],
+      "runningAnimationFrames": 0,
+      "captionErrors": []
+    },
+    {
+      "id": "firefox-normal",
+      "reduced": false,
+      "settledBoxes": {
+        "group-a": {
+          "x": 24,
+          "y": 149,
+          "width": 156.68333435058594,
+          "height": 140,
+          "top": 149,
+          "right": 180.68333435058594,
+          "bottom": 289,
+          "left": 24
+        },
+        "group-b": {
+          "x": 24,
+          "y": 291,
+          "width": 156.68333435058594,
+          "height": 140,
+          "top": 291,
+          "right": 180.68333435058594,
+          "bottom": 431,
+          "left": 24
+        },
+        "caption-a": {
+          "x": 44,
+          "y": 161,
+          "width": 59,
+          "height": 16,
+          "top": 161,
+          "right": 103,
+          "bottom": 177,
+          "left": 44
+        },
+        "trigger": {
+          "x": 24,
+          "y": 104.80000305175781,
+          "width": 137.03334045410156,
+          "height": 40,
+          "top": 104.80000305175781,
+          "right": 161.03334045410156,
+          "bottom": 144.8000030517578,
+          "left": 24
+        }
+      },
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MRG07-a-height",
+            "samples": 115
+          },
+          {
+            "rule": "MRG07-b-height",
+            "samples": 115
+          },
+          {
+            "rule": "MRG07-inline-alignment",
+            "samples": 115
+          },
+          {
+            "rule": "MRG07-width-alignment",
+            "samples": 115
+          },
+          {
+            "rule": "MRG07-scaled-gap",
+            "samples": 115
+          },
+          {
+            "rule": "MRG07-trigger-stable",
+            "samples": 151
+          },
+          {
+            "rule": "MRG07-visible-envelope-a",
+            "samples": 115
+          },
+          {
+            "rule": "MRG07-visible-envelope-b",
+            "samples": 115
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 13,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 151,
+      "visibleFrames": 115,
+      "intermediateHeights": [
+        "3.58",
+        "12.95",
+        "25.90",
+        "41.40",
+        "57.60",
+        "73.77",
+        "89.23",
+        "103.32",
+        "115.68",
+        "126.18",
+        "134.77",
+        "136.73",
+        "127.47",
+        "117.37",
+        "99.23",
+        "83.05",
+        "70.07",
+        "53.83",
+        "37.23",
+        "24.77",
+        "14.20",
+        "5.52"
+      ],
+      "runningAnimationFrames": 86,
+      "captionErrors": []
+    },
+    {
+      "id": "firefox-reduced",
+      "reduced": true,
+      "settledBoxes": {
+        "group-a": {
+          "x": 24,
+          "y": 149,
+          "width": 156.68333435058594,
+          "height": 140,
+          "top": 149,
+          "right": 180.68333435058594,
+          "bottom": 289,
+          "left": 24
+        },
+        "group-b": {
+          "x": 24,
+          "y": 291,
+          "width": 156.68333435058594,
+          "height": 140,
+          "top": 291,
+          "right": 180.68333435058594,
+          "bottom": 431,
+          "left": 24
+        },
+        "caption-a": {
+          "x": 44,
+          "y": 161,
+          "width": 59,
+          "height": 16,
+          "top": 161,
+          "right": 103,
+          "bottom": 177,
+          "left": 44
+        },
+        "trigger": {
+          "x": 24,
+          "y": 104.80000305175781,
+          "width": 137.03334045410156,
+          "height": 40,
+          "top": 104.80000305175781,
+          "right": 161.03334045410156,
+          "bottom": 144.8000030517578,
+          "left": 24
+        }
+      },
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MRG07-a-height",
+            "samples": 72
+          },
+          {
+            "rule": "MRG07-b-height",
+            "samples": 72
+          },
+          {
+            "rule": "MRG07-inline-alignment",
+            "samples": 72
+          },
+          {
+            "rule": "MRG07-width-alignment",
+            "samples": 72
+          },
+          {
+            "rule": "MRG07-scaled-gap",
+            "samples": 72
+          },
+          {
+            "rule": "MRG07-trigger-stable",
+            "samples": 152
+          },
+          {
+            "rule": "MRG07-visible-envelope-a",
+            "samples": 72
+          },
+          {
+            "rule": "MRG07-visible-envelope-b",
+            "samples": 72
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 152,
+      "visibleFrames": 72,
+      "intermediateHeights": [],
+      "runningAnimationFrames": 0,
+      "captionErrors": []
+    },
+    {
+      "id": "webkit-normal",
+      "reduced": false,
+      "settledBoxes": {
+        "group-a": {
+          "x": 24,
+          "y": 148,
+          "width": 156.609375,
+          "height": 140,
+          "top": 148,
+          "right": 180.609375,
+          "bottom": 288,
+          "left": 24
+        },
+        "group-b": {
+          "x": 24,
+          "y": 290,
+          "width": 156.609375,
+          "height": 140,
+          "top": 290,
+          "right": 180.609375,
+          "bottom": 430,
+          "left": 24
+        },
+        "caption-a": {
+          "x": 44,
+          "y": 160,
+          "width": 58.96875,
+          "height": 16,
+          "top": 160,
+          "right": 102.96875,
+          "bottom": 176,
+          "left": 44
+        },
+        "trigger": {
+          "x": 24,
+          "y": 104.09375,
+          "width": 137.03125,
+          "height": 40,
+          "top": 104.09375,
+          "right": 161.03125,
+          "bottom": 144.09375,
+          "left": 24
+        }
+      },
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MRG07-a-height",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-b-height",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-inline-alignment",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-width-alignment",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-scaled-gap",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-trigger-stable",
+            "samples": 79
+          },
+          {
+            "rule": "MRG07-visible-envelope-a",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-visible-envelope-b",
+            "samples": 57
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 26,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 79,
+      "visibleFrames": 57,
+      "intermediateHeights": [
+        "10.68",
+        "42.70",
+        "73.78",
+        "103.85",
+        "124.61",
+        "134.88",
+        "112.31",
+        "75.93",
+        "51.35",
+        "25.66",
+        "5.80"
+      ],
+      "runningAnimationFrames": 44,
+      "captionErrors": []
+    },
+    {
+      "id": "webkit-reduced",
+      "reduced": true,
+      "settledBoxes": {
+        "group-a": {
+          "x": 24,
+          "y": 148,
+          "width": 156.609375,
+          "height": 140,
+          "top": 148,
+          "right": 180.609375,
+          "bottom": 288,
+          "left": 24
+        },
+        "group-b": {
+          "x": 24,
+          "y": 290,
+          "width": 156.609375,
+          "height": 140,
+          "top": 290,
+          "right": 180.609375,
+          "bottom": 430,
+          "left": 24
+        },
+        "caption-a": {
+          "x": 44,
+          "y": 160,
+          "width": 58.96875,
+          "height": 16,
+          "top": 160,
+          "right": 102.96875,
+          "bottom": 176,
+          "left": 44
+        },
+        "trigger": {
+          "x": 24,
+          "y": 104.09375,
+          "width": 137.03125,
+          "height": 40,
+          "top": 104.09375,
+          "right": 161.03125,
+          "bottom": 144.09375,
+          "left": 24
+        }
+      },
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MRG07-a-height",
+            "samples": 37
+          },
+          {
+            "rule": "MRG07-b-height",
+            "samples": 37
+          },
+          {
+            "rule": "MRG07-inline-alignment",
+            "samples": 37
+          },
+          {
+            "rule": "MRG07-width-alignment",
+            "samples": 37
+          },
+          {
+            "rule": "MRG07-scaled-gap",
+            "samples": 37
+          },
+          {
+            "rule": "MRG07-trigger-stable",
+            "samples": 80
+          },
+          {
+            "rule": "MRG07-visible-envelope-a",
+            "samples": 37
+          },
+          {
+            "rule": "MRG07-visible-envelope-b",
+            "samples": 37
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 31,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 80,
+      "visibleFrames": 37,
+      "intermediateHeights": [],
+      "runningAnimationFrames": 0,
+      "captionErrors": []
+    }
+  ],
+  "completedAt": "2026-11-29T20:20:47.314Z"
+}

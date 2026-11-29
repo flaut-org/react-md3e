@@ -1,0 +1,185 @@
+[
+  {
+    "id": "TB-F01",
+    "component": "Toolbar",
+    "title": "Expressive FAB collapse expands the reserved flow frame and shifts following content",
+    "category": "visual defect",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "A static horizontal floating Toolbar documents a reserved maximum cross-axis frame to avoid shifting neighboring content. During the normal expressive 56→80px FAB collapse, the FAB overshoots to about82.2px, the frame grows with it, and the following document block moves about2.2px before returning. Expressive free-edge overshoot is permitted; propagating it to the promised reserved flow size is the defect. This is a layout-stability observation, not a formal CLS or performance claim.",
+    "steps": [
+      "Open the built-package diagnostic harness-v3.html?scene=motion&fab=1 in a1000×800 viewport under normal expressive motion.",
+      "Observe the following Next document block, then activate Toggle toolbar.",
+      "Record actual FAB, outer Toolbar and following-sentinel bounding rectangles together during collapse.",
+      "Compare standard-motion and prefers-reduced-motion controls using the same composition."
+    ],
+    "expected": "The FAB may expressively overshoot within its visual envelope while the reserved flow frame prevents following static content from moving beyond the predeclared0.5px numerical tolerance.",
+    "actual": "Chromium following y233.875→236.09375px, delta2.21875px; Firefox delta2.25px; WebKit delta2.234375px. Chromium FAB/root peak82.21875px against80px reserved size. Standard control delta0.03125px; reduced-motion controls delta0px in all three engines.",
+    "environment": {
+      "os": "macOS 27, darwin arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4",
+          "os": "darwin",
+          "arch": "arm64"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0",
+          "os": "darwin",
+          "arch": "arm64"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2",
+          "os": "darwin",
+          "arch": "arm64"
+        }
+      ],
+      "viewport": "1000×800 CSS px, DPR1; emulated touch390×700",
+      "harnessVersions": [
+        "toolbar-v1",
+        "toolbar-v3",
+        "toolbar-v4"
+      ],
+      "package": "built @flaut-travel/react-md3e",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435"
+    },
+    "invariantIds": [
+      "TB-G3",
+      "TB-M1"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/toolbar.md#scoped-colors-and-tokens",
+        "note": "Public contract states that the outer frame reserves maximum cross-axis size to avoid shifting static neighbors; the collapsed FAB is80px."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/toolbar.md#expansion-scrolling-and-focus",
+        "note": "Fast spatial springs and reduced-motion adaptation; no universal ban on expressive overshoot."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/toolbar/reserved-flow-measurements.png",
+      "test-results/ui-review/2026-11-28/toolbar/fab-expressive-native-contact.png",
+      "test-results/ui-review/2026-11-28/toolbar/reverify-chromium-native-poses.png",
+      "test-results/ui-review/2026-11-28/toolbar/reverify-firefox-native-poses.png",
+      "test-results/ui-review/2026-11-28/toolbar/reverify-webkit-native-poses.png",
+      "test-results/ui-review/2026-11-28/toolbar/fab-expressive-collapse.json",
+      "test-results/ui-review/2026-11-28/toolbar/motion-v2-analysis.json",
+      "test-results/ui-review/2026-11-28/toolbar/reverify-v1-results.json"
+    ],
+    "rootCause": "The horizontal outer frame reserves a min-block-size of80px, so its automatic block size still grows with the FAB’s overshooting physical height. The parent flow consequently moves with the transient intrinsic size.",
+    "suggestedSolution": "Decouple the visual FAB overshoot from the reserved cross-axis flow size, or reserve the documented permitted motion envelope. Retain expressive motion and persistent-action hit testing.",
+    "acceptanceCriteria": [
+      "Following static content remains within0.5CSSpx of its initial cross-axis position across collapse, expansion and interruption in normal expressive and standard motion.",
+      "The56→80px FAB endpoints, intended visual overshoot, visible hit area and reduced-motion behavior remain usable.",
+      "Paired root/FAB/sentinel recordings meet the retained cadence contract with native intermediate-frame review in the affected engines."
+    ],
+    "regressionRecommendations": [
+      "Add an intermediate paired spatial regression; current owner checks assert FAB endpoints and do not observe adjacent flow.",
+      "Exercise normal expressive collapse plus standard/reduced controls; do not solve the failure by weakening thresholds or banning all overshoot."
+    ],
+    "affectedComponents": [
+      "Toolbar"
+    ]
+  },
+  {
+    "id": "TB-F02",
+    "component": "Toolbar",
+    "title": "Constrained vertical floating Toolbar clips focused actions instead of creating a local scrollport",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "A positioned vertical floating Toolbar inside a supported short pane caps its outer frame but leaves the controls/surface at their full intrinsic height. With an overflow-hidden pane, lower actions become clipped and unreachable. End still focuses the invisible last action and the local reveal controller cannot scroll it into view because the inner surface has no overflow of its own.",
+    "steps": [
+      "Open harness-v3.html?scene=layout&width=180&vertical=1&absolute=1&clip=1, which renders a floating Toolbar with four ordinary48px IconButtons in a positioned parent.",
+      "Resize the parent from260px to160px high, e.g. set its height in consumer CSS. This exceeds the minimum needed for a48px target,16px surface padding and48px external margins.",
+      "Activate the visible One action and press End.",
+      "Measure outer frame, surface and pane; inspect last-action focus, local scrolling and center hit testing."
+    ],
+    "expected": "The vertical surface respects its pane’s24px margins and bounds its own scrollport so all enabled actions can be revealed and activated. Keyboard focus must not remain on an action clipped outside the pane.",
+    "actual": "Across Chromium, Firefox and WebKit, the160px content-height pane yields an outer112px frame but a220px surface with clientHeight=scrollHeight=220. In Chromium the pane bottom is283.875px, the surface bottom366.875px and the focused last control spans y310.875–358.875px; center hit testing isfalse. At the original260px parent, the surface already intrudes8px into the required lower24px margin.",
+    "environment": {
+      "os": "macOS 27, darwin arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4",
+          "os": "darwin",
+          "arch": "arm64"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0",
+          "os": "darwin",
+          "arch": "arm64"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2",
+          "os": "darwin",
+          "arch": "arm64"
+        }
+      ],
+      "viewport": "1000×800 CSS px, DPR1; emulated touch390×700",
+      "harnessVersions": [
+        "toolbar-v1",
+        "toolbar-v3",
+        "toolbar-v4"
+      ],
+      "package": "built @flaut-travel/react-md3e",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435"
+    },
+    "invariantIds": [
+      "TB-G2",
+      "TB-L1",
+      "TB-L2",
+      "TB-I1"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/toolbars/guidelines",
+        "note": "Actually loaded in real Chromium: floating surface remains fully visible; vertical toolbars retain minimum24dp margins."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/toolbar.md#api-and-composition",
+        "note": "Explicit editor/panel absolute positioning,24px vertical margins and local scrolling for constrained vertical surfaces."
+      },
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/",
+        "note": "Keyboard navigation must provide operable access to controls; off-pane focus fails the derived usability contract."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/toolbar/vertical-boundary-chromium-160.png",
+      "test-results/ui-review/2026-11-28/toolbar/vertical-boundary-firefox-160.png",
+      "test-results/ui-review/2026-11-28/toolbar/vertical-boundary-webkit-160.png",
+      "test-results/ui-review/2026-11-28/toolbar/vertical-boundary-v1-results.json",
+      "test-results/ui-review/2026-11-28/toolbar/layout-6.png"
+    ],
+    "rootCause": "The resolved max block size constrains the outer frame, while controls/surface retain220px intrinsic height. Their inherited percentage max-block-size does not establish a bounded inner scrollport in this positioned composition. No implementation fix was attempted.",
+    "suggestedSolution": "Propagate a definite available block size to the vertical controls/surface and allow it to shrink into a real local scrollport; keep the outer placement margins and48px action sizes.",
+    "acceptanceCriteria": [
+      "In positioned180×160px and180×260px panes, the actual surface stays within24px external margins (±0.5CSSpx).",
+      "When content exceeds available height, the surface scrollHeight exceeds its bounded clientHeight and End/arrow navigation reveals the focused last action without scrolling page ancestors.",
+      "Focused actions are visible and center-hit-testable; disabled actions remain skipped.",
+      "Repeat constrained-parent resize in Chromium, Firefox and WebKit with overflow-hidden and ordinary parents."
+    ],
+    "regressionRecommendations": [
+      "Assert inner surface bounds and scroll reachability rather than only outer frame dimensions.",
+      "Use ordinary IconButtons without ToolbarOverflow to protect arbitrary supported composition.",
+      "Retain a focus-plus-hit-test assertion after End in a short parent."
+    ],
+    "affectedComponents": [
+      "Toolbar"
+    ]
+  }
+]

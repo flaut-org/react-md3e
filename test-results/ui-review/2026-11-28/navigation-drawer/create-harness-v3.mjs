@@ -1,0 +1,10 @@
+import {readFile,writeFile} from 'node:fs/promises';
+const dir=new URL('./',import.meta.url).pathname;
+let s=await readFile(`${dir}harness-v2.tsx`,'utf8');
+s=s.replace('data-harness-version="nd-v2"','data-harness-version="nd-v3"');
+s=s.replace('#layout{display:flex;gap:16px}','#layout{display:flex;gap:16px;flex-direction:${standard ? "row" : "column"};max-inline-size:100%;min-inline-size:0}#constrained{max-inline-size:100%}input{max-inline-size:100%}');
+await writeFile(`${dir}harness-v3.tsx`,s);
+await writeFile(`${dir}harness-v3.html`,(await readFile(`${dir}harness-v2.html`,'utf8')).replaceAll('v2','v3'));
+let script=await readFile(`${dir}touch-v1.ts`,'utf8');
+script=script.replaceAll('harness-v2','harness-v3').replaceAll('nd-v2','nd-v3').replaceAll('touch-v1','touch-v2');
+await writeFile(`${dir}touch-v2.ts`,script);

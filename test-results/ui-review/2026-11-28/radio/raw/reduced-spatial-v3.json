@@ -1,0 +1,108 @@
+{
+  "reason": "Formal amendment-v3.json saved before this affected reanalysis. Absent ripple under reduced motion: public no-finite-transition policy and observed rendered=false display:none. Original insufficient-coverage result retained; spatial containment N/A for absent optional ink. No geometry/cadence threshold changed. Reanalyzed same retained current recording for rendered elements only.",
+  "rules": [
+    {
+      "id": "R07-root-x",
+      "kind": "range",
+      "target": "b",
+      "metric": "x",
+      "min": 37,
+      "max": 37
+    },
+    {
+      "id": "R07-root-y",
+      "kind": "range",
+      "target": "b",
+      "metric": "y",
+      "min": 269.34375,
+      "max": 269.34375
+    },
+    {
+      "id": "R07-root-width",
+      "kind": "range",
+      "target": "b",
+      "metric": "width",
+      "min": 48,
+      "max": 48
+    },
+    {
+      "id": "R07-root-height",
+      "kind": "range",
+      "target": "b",
+      "metric": "height",
+      "min": 48,
+      "max": 48
+    },
+    {
+      "id": "R07-ring-containment",
+      "kind": "containment",
+      "target": "ringB",
+      "boundary": "b"
+    },
+    {
+      "id": "R07-ring-x",
+      "kind": "range",
+      "target": "ringB",
+      "metric": "x",
+      "min": 51,
+      "max": 51
+    },
+    {
+      "id": "R07-ring-y",
+      "kind": "range",
+      "target": "ringB",
+      "metric": "y",
+      "min": 283.34375,
+      "max": 283.34375
+    },
+    {
+      "id": "R07-neighbor-y",
+      "kind": "range",
+      "target": "neighbor",
+      "metric": "y",
+      "min": 325.34375,
+      "max": 325.34375
+    }
+  ],
+  "result": {
+    "violations": [],
+    "coverage": [
+      {
+        "rule": "R07-root-x",
+        "samples": 63
+      },
+      {
+        "rule": "R07-root-y",
+        "samples": 63
+      },
+      {
+        "rule": "R07-root-width",
+        "samples": 63
+      },
+      {
+        "rule": "R07-root-height",
+        "samples": 63
+      },
+      {
+        "rule": "R07-ring-containment",
+        "samples": 63
+      },
+      {
+        "rule": "R07-ring-x",
+        "samples": 63
+      },
+      {
+        "rule": "R07-ring-y",
+        "samples": 63
+      },
+      {
+        "rule": "R07-neighbor-y",
+        "samples": 63
+      }
+    ],
+    "insufficient": [],
+    "maxFrameGapMs": 40.80000001192093,
+    "truncated": false,
+    "samplingAdequate": true
+  }
+}

@@ -1,0 +1,48 @@
+ffmpeg version n7.0.1-playwright-build-1013 Copyright (c) 2000-2024 the FFmpeg developers
+  built with Apple clang version 17.0.0 (clang-1700.6.4.2)
+  configuration: --pkg-config=pkg-config --pkg-config-flags=--static --extra-cflags=-I//Users/runner/work/playwright-browsers/playwright-browsers/browser_patches/ffmpeg/build/osx_prefix/include --extra-ldflags=-L//Users/runner/work/playwright-browsers/playwright-browsers/browser_patches/ffmpeg/build/osx_prefix/lib --prefix=/Users/runner/work/playwright-browsers/playwright-browsers/browser_patches/ffmpeg/build/osx_prefix --bindir=/Users/runner/work/playwright-browsers/playwright-browsers/browser_patches/ffmpeg/build/ffmpeg/bin --extra-version=playwright-build-1013 --disable-debug --disable-autodetect --disable-everything --enable-ffmpeg --enable-protocol=pipe --enable-protocol=file --enable-parser=mjpeg --enable-decoder=mjpeg --enable-demuxer=image2pipe --enable-filter=pad --enable-filter=crop --enable-filter=scale --enable-muxer=webm --enable-libvpx --enable-static --enable-encoder=libvpx_vp9 --enable-decoder=libvpx_vp9 --enable-bsf=vp9_superframe --enable-demuxer=matroska --enable-encoder=png --enable-zlib --enable-muxer=image2 --disable-iconv --disable-bzlib
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+[libvpx-vp9 @ 0x79e1064000] v1.14.1
+Input #0, matroska,webm, from '/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/shape/video/page@d1284ea28d1f3b5c65156b8b203a9a5c.webm':
+  Metadata:
+    creation_time   : 2026-11-28T21:30:40.466000Z
+    ENCODER         : Lavf61.1.100
+  Duration: 00:00:02.84, start: 0.000000, bitrate: 681 kb/s
+  Stream #0:0(eng): Video: vp9 (libvpx-vp9) (Profile 0), yuv420p(tv, progressive), 1000x900, SAR 1:1 DAR 10:9, 25 fps, 25 tbr, 1k tbn (default)
+      Metadata:
+        ENCODER         : Lavc61.3.100 libvpx-vp9
+        DURATION        : 00:00:02.840000000
+[libvpx-vp9 @ 0x79e1064700] v1.14.1
+Stream mapping:
+  Stream #0:0 -> #0:0 (vp9 (libvpx-vp9) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0x79e05b0000] [swscaler @ 0x79e05c0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x79e05b0000] [swscaler @ 0x79e05d0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x79e05b0000] [swscaler @ 0x79e05e0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x79e05b0000] [swscaler @ 0x79e05f0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x79e05b0000] [swscaler @ 0x79e0600000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x79e05b0000] [swscaler @ 0x79e0610000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x79e05b0000] [swscaler @ 0x79e0620000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x79e05b0000] [swscaler @ 0x79e0630000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x79e05b0000] [swscaler @ 0x79e0640000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x79e05b0000] [swscaler @ 0x79e0650000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x79e05b0000] [swscaler @ 0x79e0660000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x79e05b0000] [swscaler @ 0x79e0670000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x79e05b0000] [swscaler @ 0x79e0680000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x79e05b0000] [swscaler @ 0x79e0690000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x79e05b0000] [swscaler @ 0x79e06a0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to '/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/shape/raw/native-firefox/frame-%03d.png':
+  Metadata:
+    encoder         : Lavf61.1.100
+  Stream #0:0(eng): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 150x170 [SAR 1:1 DAR 15:17], q=2-31, 200 kb/s, 25 fps, 25 tbn (default)
+      Metadata:
+        DURATION        : 00:00:02.840000000
+        encoder         : Lavc61.3.100 png
+[out#0/image2 @ 0x79e1060180] video:612KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   45 fps=0.0 q=-0.0 Lsize=N/A time=00:00:01.80 bitrate=N/A speed=26.3x    

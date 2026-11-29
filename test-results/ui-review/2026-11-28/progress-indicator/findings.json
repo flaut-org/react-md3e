@@ -1,0 +1,281 @@
+[
+  {
+    "id": "PI-F01",
+    "component": "ProgressIndicator",
+    "title": "Native hidden does not hide ProgressIndicator",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The accepted native hidden prop is forwarded, but the component remains visibly rendered and takes layout space. The equivalent unstyled native span is display:none in all three engines. Applications cannot hide inactive progress with the ordinary native prop.",
+    "steps": [
+      "Open harness-v2.html?mode=attributes from diagnosticVite6206.",
+      "Compare #hidden-progress (hidden=true) with #hidden-native.",
+      "Inspect the visible indicator in the bordered hidden comparison zone and its actual rectangle."
+    ],
+    "expected": "Without a deliberate consumer display override, hidden=true removes presentation/layout just as an equivalent native span.",
+    "actual": "ProgressIndicator computes display: inline-block with a nonzero 910 × 4px rectangle in the 1000px viewport comparison zone. The native span computes display: none and 0 × 0. Reproduced in Chromium 156, Firefox 157 and WebKit 27.2.",
+    "environment": {
+      "os": "macOS27.2.1 build26B131 arm64",
+      "node": "26.13.1",
+      "npm": "11.20.0",
+      "playwright": "1.64.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "viewports": [
+        "1440x1000",
+        "1000x800",
+        "900x550",
+        "375x812",
+        "812x375"
+      ],
+      "sources": "Audited HEAD7d51532e4ab8785c9ccca063079a47de7272f435; built public package via Vite/Storybook and productionNext."
+    },
+    "invariantIds": [
+      "PI-06"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/progress-indicator.md",
+        "note": "Root span forwards native DOM props."
+      },
+      {
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/hidden",
+        "note": "Native hidden presentation semantics; actual bare-span control also executed."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/progress-indicator/chromium-hidden-and-range.png",
+      "test-results/ui-review/2026-11-28/progress-indicator/complete-results.json",
+      "test-results/ui-review/2026-11-28/progress-indicator/cross-browser-results.json"
+    ],
+    "rootCause": "The root author rule display:inline-block overrides the user-agent [hidden] display:none rule; no component hidden selector restores that native behavior.",
+    "suggestedSolution": "Preserve ordinary hidden semantics in default root styles, without preventing an explicit consumer CSS override policy.",
+    "acceptanceCriteria": [
+      "hidden=true renders no visible box or layout space under default styling in all supported engines.",
+      "Changing hidden false restores the current value and appearance.",
+      "Equivalent native span control remains part of the regression."
+    ],
+    "regressionRecommendations": [
+      "Add a native hidden comparison in owner browser tests with actual dimensions/paint and a visible sibling sentinel.",
+      "Register an explicit native DOM-prop requirement; do not assert only attribute presence."
+    ],
+    "affectedComponents": [
+      "ProgressIndicator"
+    ]
+  },
+  {
+    "id": "PI-F02",
+    "component": "ProgressIndicator",
+    "title": "Low nonzero linear progress collapses below the MD3 startup dot",
+    "category": "specification deviation",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "At low positive values, linear progress narrows into a subpixel vertical sliver instead of the round startup dot prescribed by MD3. This affects flat and wavy appearances while their start-state wave is intentionally suppressed. Circular progress supplies a visible round cap at the same value.",
+    "steps": [
+      "Open targeted.html in an installed browser.",
+      "Compare flat/wavy0%,0.1%,1% at40px and80px widths with the circular0.1% and4px-dot controls.",
+      "Observe the leading active artwork, not the separate trailing stop indicator."
+    ],
+    "expected": "At small positive values, a rounded active dot remains perceptible; zero alone has no active path. The logical reported value stays accurate.",
+    "actual": "At40px width and0.1%, active width is0.03999px in Chromium/WebKit and0.06667px in Firefox, rather than an approximately4px round dot. The leading active mark is nearly invisible and is not round in viewed images.",
+    "environment": {
+      "os": "macOS27.2.1 build26B131 arm64",
+      "node": "26.13.1",
+      "npm": "11.20.0",
+      "playwright": "1.64.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "viewports": [
+        "1440x1000",
+        "1000x800",
+        "900x550",
+        "375x812",
+        "812x375"
+      ],
+      "sources": "Audited HEAD7d51532e4ab8785c9ccca063079a47de7272f435; built public package via Vite/Storybook and productionNext."
+    },
+    "invariantIds": [
+      "PI-02"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/progress-indicators/guidelines",
+        "note": "Active indicator section prescribes a dot at low percentages where space is limited; exact official startup illustration accessed and viewed locally."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/LinearProgressIndicatorTokens.kt",
+        "note": "v0_7_0 nominal4dp active thickness; public web adaptation uses CSSpx."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/progress-indicator/chromium-targeted.png",
+      "test-results/ui-review/2026-11-28/progress-indicator/targeted-results.json",
+      "test-results/ui-review/2026-11-28/progress-indicator/matrix-first.png"
+    ],
+    "rootCause": "The linear active SVG rect width is the raw percentage, so rx is limited by the extremely narrow rectangle. Circular stroke round caps retain a dot independently of the small arc length.",
+    "suggestedSolution": "Keep a small round active cap for positive progress below the visible stroke extent, preserving accurate ARIA values and the stable empty/complete states.",
+    "acceptanceCriteria": [
+      "At supported40px+ widths, low positive progress visibly differs from zero and has a round startup cap.",
+      "Both thicknesses/appearances, RTL and reduced motion retain the startup cap.",
+      "Zero, near-complete and complete states preserve track gaps and end-stop behavior."
+    ],
+    "regressionRecommendations": [
+      "Add low-value painted-geometry/image checks against a4/8px round-cap control at40/80/320px.",
+      "Keep percent-value semantics separate from rounded-cap visual extent."
+    ],
+    "affectedComponents": [
+      "ProgressIndicator"
+    ]
+  },
+  {
+    "id": "PI-F03",
+    "component": "ProgressIndicator",
+    "title": "Percentage circular sizes resolve width and height against different parent axes",
+    "category": "API inconsistency",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The public size prop accepts CSS width values and means circular diameter. With a percentage size in a rectangular definite parent, the allocated root is not square and the SVG shrinks to the smaller axis. Parent reported the analogous LoadingIndicator lead before this new bounded case; the ProgressIndicator result was independently reproduced.",
+    "steps": [
+      "Open targeted.html.",
+      "Compare type=circular size=\"50%\" in300x120px and300x300px parents.",
+      "Compare size=150px in the same rectangular parent."
+    ],
+    "expected": "A supported CSS-width size resolves a circular diameter:50% of a300px parent inline width allocates150x150px, unless the consumer explicitly overrides the other axis.",
+    "actual": "Both appearances allocate150x60px inside300x120px in all three engines; the preserved-aspect SVG artwork is only60px across and horizontally centered. Square-parent and150px controls allocate150x150px.",
+    "environment": {
+      "os": "macOS27.2.1 build26B131 arm64",
+      "node": "26.13.1",
+      "npm": "11.20.0",
+      "playwright": "1.64.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "viewports": [
+        "1440x1000",
+        "1000x800",
+        "900x550",
+        "375x812",
+        "812x375"
+      ],
+      "sources": "Audited HEAD7d51532e4ab8785c9ccca063079a47de7272f435; built public package via Vite/Storybook and productionNext."
+    },
+    "invariantIds": [
+      "PI-13",
+      "PI-03"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/progress-indicator.md",
+        "note": "size is CSS width and circular diameter; root size accepts CSSProperties[width]."
+      },
+      {
+        "url": "https://m3.material.io/components/progress-indicators/guidelines",
+        "note": "Responsive layout: circular size and waveform proportions; rectangular-parent diameter expectation also follows the public CSS-width size contract."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/progress-indicator/chromium-targeted.png",
+      "test-results/ui-review/2026-11-28/progress-indicator/targeted-results.json",
+      "test-results/ui-review/2026-11-28/progress-indicator/amendments.md"
+    ],
+    "rootCause": "Circular size is assigned to both inlineSize and blockSize. Percentage inline/block sizes resolve against different containing-block dimensions. SVG preserveAspectRatio then fits artwork to the shorter axis.",
+    "suggestedSolution": "Choose and document a single width-based square-sizing policy for circular indicators (for example a resolved inline size with aspect-ratio and an independently controlled block size). Coordinate the analogous module policy after consolidation.",
+    "acceptanceCriteria": [
+      "Supported percentage diameter remains square in rectangular definite parents.",
+      "Pixel sizes and square-parent percentage controls retain their existing dimensions.",
+      "Both appearances and motion keep painted artwork within the allocated circle, including RTL and constrained parents."
+    ],
+    "regressionRecommendations": [
+      "Add rectangular-parent percentage versus square/px controls in each affected component owner.",
+      "Assert actual root dimensions and painted extent; equal CSS token strings are insufficient."
+    ],
+    "affectedComponents": [
+      "ProgressIndicator"
+    ]
+  },
+  {
+    "id": "PI-F04",
+    "component": "ProgressIndicator",
+    "title": "Wavy linear indicators paint solid rectangles in WebKit",
+    "category": "visual defect",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "WebKit27.2 renders the promised wavy linear active path as a solid10/14px tall bar in both determinate and indeterminate modes. The same failure occurs in screenshot-free native recordings. Native controls isolate a CSS mask-image-on-SVG-rect limitation: identical CSS masking works on HTML, and an SVG-native alpha mask works in both engines.",
+    "steps": [
+      "Open built-package matrix or Storybook Wavy Linear Indeterminate in WebKit27.2.",
+      "Inspect appearance=wavy at40% and unknown duration, thickness4/8, normal/reduced.",
+      "Compare webkit-mask-controls-v2.png with its Chromium control."
+    ],
+    "expected": "Wavy linear mid-progress and unknown duration display a periodic wave; native motion shows phase movement when normal motion is enabled. A documented circular d-property fallback is a separate case.",
+    "actual": "Active artwork is a solid taller rectangle with no visible wave in static, reduced and native normal-motion frames. WebKit reports mask/composite support, yet the identical CSS mask on a bare SVG rect is ignored; HTML and SVG-native alpha-mask controls form waves. CSS d support is false and the separate circular flat fallback is documented/intended.",
+    "environment": {
+      "os": "macOS27.2.1 build26B131 arm64",
+      "node": "26.13.1",
+      "npm": "11.20.0",
+      "playwright": "1.64.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "viewports": [
+        "1440x1000",
+        "1000x800",
+        "900x550",
+        "375x812",
+        "812x375"
+      ],
+      "sources": "Audited HEAD7d51532e4ab8785c9ccca063079a47de7272f435; built public package via Vite/Storybook and productionNext."
+    },
+    "invariantIds": [
+      "PI-14",
+      "PI-02",
+      "PI-08"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/progress-indicator.md",
+        "note": "Wavy linear appearance and texture phase are public features; only circular CSS-d fallback is documented."
+      },
+      {
+        "url": "https://m3.material.io/components/progress-indicators/guidelines",
+        "note": "Flat/wavy active shape options and increased overall height."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/progress-indicator/webkit-matrix.png",
+      "test-results/ui-review/2026-11-28/progress-indicator/webkit-native-motion-sheet.png",
+      "test-results/ui-review/2026-11-28/progress-indicator/webkit-motion-reduced.png",
+      "test-results/ui-review/2026-11-28/progress-indicator/webkit-mask-controls-v2.png",
+      "test-results/ui-review/2026-11-28/progress-indicator/chromium-mask-controls-v2.png",
+      "test-results/ui-review/2026-11-28/progress-indicator/mask-controls-v2-results.json",
+      "test-results/ui-review/2026-11-28/progress-indicator/mask-control-correction.json"
+    ],
+    "rootCause": "The implementation applies tiled CSS mask-image to an SVG rect. In this WebKit engine that SVG-target masking does not paint, although CSS support detection succeeds. The same source mask works on an HTML div or via SVG-native alpha masking.",
+    "suggestedSolution": "Use a WebKit-compatible precompiled/native mask path, or explicitly handle this feature limitation with a deliberate supported fallback. Do not treat CSS.supports alone as painted-feature support.",
+    "acceptanceCriteria": [
+      "Determinate/indeterminate wavy linear progress visibly forms waves at both thicknesses in WebKit.",
+      "Normal phase motion and reduced static wave remain visible.",
+      "Existing segment geometry, transparent track gaps and Chromium/Firefox appearance are preserved."
+    ],
+    "regressionRecommendations": [
+      "Add actual painted WebKit checks plus same-feature native SVG/HTML controls.",
+      "Retain a real-clock native recording with intermediate wave poses; computed mask-image and running-animation count do not prove appearance."
+    ],
+    "affectedComponents": [
+      "ProgressIndicator"
+    ]
+  }
+]

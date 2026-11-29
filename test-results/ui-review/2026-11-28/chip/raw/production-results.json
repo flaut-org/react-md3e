@@ -1,0 +1,186 @@
+{
+  "http": [
+    {
+      "path": "/chips",
+      "rsc": false,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "size": 59184,
+      "moduleReferences": [],
+      "file": "raw/production-chips-html.txt"
+    },
+    {
+      "path": "/chips",
+      "rsc": true,
+      "status": 200,
+      "contentType": "text/x-component",
+      "size": 6470,
+      "moduleReferences": [
+        "3:I[39756,[\"$2\"],\"default\"]",
+        "4:I[37457,[\"$2\"],\"default\"]",
+        "a:I[58421,[\"$2\",\"$8\",\"$9\"],\"ChipSet\"]",
+        "b:I[56384,[\"$2\",\"$8\",\"$9\"],\"ChipInteractive\"]",
+        "c:I[17604,[\"$2\",\"$8\",\"$9\"],\"ChipDemo\"]",
+        "d:I[97367,[\"$2\"],\"OutletBoundary\"]",
+        "11:I[97367,[\"$2\"],\"$10\"]",
+        "14:I[97367,[\"$2\"],\"$13\"]",
+        "16:I[68027,[\"$2\"],\"default\",1]"
+      ],
+      "file": "raw/production-chips-flight.txt"
+    },
+    {
+      "path": "/chips/server",
+      "rsc": false,
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "size": 12569,
+      "moduleReferences": [],
+      "file": "raw/production-chips-server-html.txt"
+    },
+    {
+      "path": "/chips/server",
+      "rsc": true,
+      "status": 200,
+      "contentType": "text/x-component",
+      "size": 7497,
+      "moduleReferences": [
+        "3:I[39756,[\"$2\"],\"default\"]",
+        "4:I[37457,[\"$2\"],\"default\"]",
+        "e:I[97367,[\"$2\"],\"$d\"]",
+        "11:I[97367,[\"$2\"],\"$10\"]",
+        "14:I[68027,[\"$2\"],\"default\",1]",
+        "15:I[97367,[\"$2\"],\"OutletBoundary\"]"
+      ],
+      "file": "raw/production-chips-server-flight.txt"
+    }
+  ],
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "noJs": [
+        {
+          "route": "/chips/server",
+          "chips": 3,
+          "passive": {
+            "height": 32,
+            "font": "14px"
+          },
+          "buttons": 0
+        },
+        {
+          "route": "/chips",
+          "chips": 53,
+          "passive": {
+            "height": 32,
+            "font": "14px"
+          },
+          "buttons": 57
+        }
+      ],
+      "hydrationErrors": [],
+      "selected": "true",
+      "changes": "1"
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "noJs": [
+        {
+          "route": "/chips/server",
+          "chips": 3,
+          "passive": {
+            "height": 32,
+            "font": "14px"
+          },
+          "buttons": 0
+        },
+        {
+          "route": "/chips",
+          "chips": 53,
+          "passive": {
+            "height": 32,
+            "font": "14px"
+          },
+          "buttons": 57
+        }
+      ],
+      "hydrationErrors": [],
+      "selected": "true",
+      "changes": "1"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "noJs": [
+        {
+          "route": "/chips/server",
+          "chips": 3,
+          "passive": {
+            "height": 32,
+            "font": "14px"
+          },
+          "buttons": 0
+        },
+        {
+          "route": "/chips",
+          "chips": 53,
+          "passive": {
+            "height": 32,
+            "font": "14px"
+          },
+          "buttons": 57
+        }
+      ],
+      "hydrationErrors": [],
+      "selected": "true",
+      "changes": "1"
+    }
+  ],
+  "emitted": {
+    "chip/chip.component.js": {
+      "clientDirective": false,
+      "imports": [
+        "import { jsxs, jsx } from \"react/jsx-runtime\";",
+        "import { ChipContent } from \"./chip-content/chip-content.component.js\";",
+        "import { ChipDelete } from \"./chip-delete/chip-delete.component.js\";",
+        "import { ChipInteractive } from \"./chip-interactive/chip-interactive.component.js\";",
+        "import { validateChip, chipRootProps } from \"./chip-root-props.js\";",
+        "import { chipAction } from \"./chip.styles.js\";"
+      ],
+      "source": "import { jsxs, jsx } from \"react/jsx-runtime\";\nimport { ChipContent } from \"./chip-content/chip-content.component.js\";\nimport { ChipDelete } from \"./chip-delete/chip-delete.component.js\";\nimport { ChipInteractive } from \"./chip-interactive/chip-interactive.component.js\";\nimport { validateChip, chipRootProps } from \"./chip-root-props.js\";\nimport { chipAction } from \"./chip.styles.js\";\nfunction Chip(props) {\n  const { kind, readOnly, onClick, selected, defaultSelected, onSelectedChange, removable, onDelete, slotProps, type } = props;\n  const primaryAction = onClick || slotProps?.action || type && type !== \"button\" || selected !== void 0 || defaultSelected !== void 0 || onSelectedChange;\n  validateChip(props);\n  if (kind === \"input\" && (readOnly || !primaryAction)) {\n    return /* @__PURE__ */ jsxs(\"div\", { ...chipRootProps(props), children: [\n      /* @__PURE__ */ jsx(\"span\", { className: chipAction, \"data-md3-chip-passive\": \"\", children: /* @__PURE__ */ jsx(ChipContent, { ...props }) }),\n      !readOnly && (removable ?? Boolean(onDelete)) && /* @__PURE__ */ jsx(ChipDelete, { ...props })\n    ] });\n  }\n  return /* @__PURE__ */ jsx(ChipInteractive, { ...props });\n}\nexport {\n  Chip\n};\n//# sourceMappingURL=chip.component.js.map\n"
+    },
+    "chip/chip-interactive/chip-interactive.component.js": {
+      "clientDirective": true,
+      "imports": [
+        "import { jsxs, jsx } from \"react/jsx-runtime\";",
+        "import { useState } from \"react\";",
+        "import { mergeProps } from \"@base-ui/react/merge-props\";",
+        "import { ChipControl } from \"../chip-control/chip-control.component.js\";",
+        "import { deleteChip, ChipDelete } from \"../chip-delete/chip-delete.component.js\";",
+        "import { ChipContent } from \"../chip-content/chip-content.component.js\";",
+        "import { chipAction } from \"../chip.styles.js\";",
+        "import { chipRootProps } from \"../chip-root-props.js\";"
+      ],
+      "source": "\"use client\";\nimport { jsxs, jsx } from \"react/jsx-runtime\";\nimport { useState } from \"react\";\nimport { mergeProps } from \"@base-ui/react/merge-props\";\nimport { ChipControl } from \"../chip-control/chip-control.component.js\";\nimport { deleteChip, ChipDelete } from \"../chip-delete/chip-delete.component.js\";\nimport { ChipContent } from \"../chip-content/chip-content.component.js\";\nimport { chipAction } from \"../chip.styles.js\";\nimport { chipRootProps } from \"../chip-root-props.js\";\nfunction ChipInteractive(props) {\n  const {\n    kind,\n    \"selected\": controlled,\n    defaultSelected,\n    onSelectedChange,\n    onClick,\n    disabled = false,\n    disableRipple,\n    onDelete,\n    removable = Boolean(onDelete),\n    slotProps,\n    type,\n    name,\n    value,\n    form,\n    \"aria-label\": ariaLabel,\n    \"aria-labelledby\": ariaLabelledBy\n  } = props;\n  const [internal, setInternal] = useState(defaultSelected ?? false);\n  const selected = controlled ?? internal;\n  const selectable = kind === \"filter\" || kind === \"input\" && (controlled !== void 0 || defaultSelected !== void 0 || onSelectedChange !== void 0);\n  return /* @__PURE__ */ jsxs(\"div\", { ...chipRootProps(props, selected), children: [\n    /* @__PURE__ */ jsx(\n      ChipControl,\n      {\n        ...mergeProps(\n          {\n            onKeyDown(event) {\n              if (!event.defaultPrevented && removable && onDelete && (event.key === \"Backspace\" || event.key === \"Delete\")) {\n                deleteChip(event, onDelete);\n                event.preventDefault();\n                event.stopPropagation();\n              }\n            }\n          },\n          slotProps?.action ?? {},\n          onClick ? { onClick } : {}\n        ),\n        className: [chipAction, slotProps?.action?.className].filter(Boolean).join(\" \"),\n        \"data-md3-chip-action\": \"\",\n        type: type ?? \"button\",\n        name,\n        value,\n        form,\n        disabled,\n        disableRipple,\n        \"aria-label\": ariaLabel ?? slotProps?.action?.[\"aria-label\"],\n        \"aria-labelledby\": ariaLabelledBy ?? slotProps?.action?.[\"aria-labelledby\"],\n        pressed: selectable ? selected : void 0,\n        onPressedChange: (next, details) => {\n          const prevented = details.event.defaultPrevented;\n          const result = onSelectedChange?.(details.event, next);\n          if (result === false || !prevented && details.event.defaultPrevented) {\n            details.cancel();\n          } else if (controlled === void 0) {\n            setInternal(next);\n          }\n        },\n        children: /* @__PURE__ */ jsx(ChipContent, { ...props })\n      }\n    ),\n    removable && /* @__PURE__ */ jsx(ChipDelete, { ...props })\n  ] });\n}\nexport {\n  ChipInteractive\n};\n//# sourceMappingURL=chip-interactive.component.js.map\n"
+    },
+    "chip/chip-delete/chip-delete.component.js": {
+      "clientDirective": true,
+      "imports": [
+        "import { jsx } from \"react/jsx-runtime\";",
+        "import { mergeProps } from \"@base-ui/react/merge-props\";",
+        "import { ChipControl } from \"../chip-control/chip-control.component.js\";",
+        "import { chipGlyph, chipDelete } from \"../chip.styles.js\";"
+      ],
+      "source": "\"use client\";\nimport { jsx } from \"react/jsx-runtime\";\nimport { mergeProps } from \"@base-ui/react/merge-props\";\nimport { ChipControl } from \"../chip-control/chip-control.component.js\";\nimport { chipGlyph, chipDelete } from \"../chip.styles.js\";\nfunction deleteChip(event, onDelete) {\n  const root = event.currentTarget.closest(\"[data-md3-chip]\");\n  const set = root?.closest(\"[data-md3-chip-set]\");\n  const chips = set ? [...set.querySelectorAll(\"[data-md3-chip]\")] : [];\n  const index = root ? chips.indexOf(root) : -1;\n  const neighbors = [...chips.slice(index + 1), ...chips.slice(0, index).reverse()];\n  onDelete?.(event);\n  if (set && root && !event.defaultPrevented && onDelete) {\n    queueMicrotask(() => {\n      if (!root.isConnected) {\n        const target = neighbors.filter((chip) => chip.isConnected).map((chip) => chip.querySelector('button:not(:disabled):not([aria-disabled=\"true\"]), a[href]')).find(Boolean);\n        if (target) {\n          target.focus();\n        } else {\n          set.tabIndex = -1;\n          set.focus();\n        }\n      }\n    });\n  }\n}\nfunction ChipDelete({\n  label,\n  deleteLabel,\n  deleteIcon,\n  onDelete,\n  slots,\n  slotProps,\n  disabled,\n  disableRipple\n}) {\n  return /* @__PURE__ */ jsx(\n    ChipControl,\n    {\n      ...mergeProps(\n        {\n          onClick(event) {\n            if (!event.defaultPrevented) {\n              event.stopPropagation();\n              deleteChip(event, onDelete);\n            }\n          },\n          onKeyDown(event) {\n            if (!event.defaultPrevented && onDelete && (event.key === \"Delete\" || event.key === \"Backspace\")) {\n              event.stopPropagation();\n              deleteChip(event, onDelete);\n              event.preventDefault();\n            }\n          }\n        },\n        slotProps?.deleteButton ?? {}\n      ),\n      className: [chipDelete, slotProps?.deleteButton?.className].filter(Boolean).join(\" \"),\n      type: \"button\",\n      iconButton: true,\n      control: slots?.deleteButton,\n      disabled,\n      disableRipple,\n      \"aria-label\": deleteLabel ?? slotProps?.deleteButton?.[\"aria-label\"] ?? `Remove ${label}`,\n      \"data-md3-chip-delete\": \"\",\n      children: /* @__PURE__ */ jsx(\"span\", { className: chipGlyph, \"aria-hidden\": \"true\", children: deleteIcon ?? /* @__PURE__ */ jsx(\"svg\", { viewBox: \"0 0 24 24\", focusable: \"false\", children: /* @__PURE__ */ jsx(\"path\", { d: \"m6 6 12 12M6 18 18 6\", fill: \"none\", stroke: \"currentColor\", strokeWidth: \"2\" }) }) })\n    }\n  );\n}\nexport {\n  ChipDelete,\n  deleteChip\n};\n//# sourceMappingURL=chip-delete.component.js.map\n"
+    },
+    "chip/chip-content/chip-content.component.js": {
+      "clientDirective": false,
+      "imports": [
+        "import { jsxs, Fragment, jsx } from \"react/jsx-runtime\";",
+        "import { chipLeading, chipIconFrame, chipAvatar, chipGlyph, chipLabel, chipTrailing } from \"../chip.styles.js\";"
+      ],
+      "source": "import { jsxs, Fragment, jsx } from \"react/jsx-runtime\";\nimport { chipLeading, chipIconFrame, chipAvatar, chipGlyph, chipLabel, chipTrailing } from \"../chip.styles.js\";\nfunction ChipContent({ label, kind, icon, avatar, trailingIcon, selectedIcon }) {\n  return /* @__PURE__ */ jsxs(Fragment, { children: [\n    (icon != null || avatar != null || kind === \"filter\") && /* @__PURE__ */ jsx(\"span\", { className: chipLeading, \"data-md3-chip-leading\": \"\", \"aria-hidden\": \"true\", children: /* @__PURE__ */ jsxs(\"span\", { className: chipIconFrame, children: [\n      /* @__PURE__ */ jsx(\n        \"span\",\n        {\n          className: avatar != null ? chipAvatar : chipGlyph,\n          \"data-md3-chip-original-icon\": \"\",\n          \"data-md3-chip-avatar\": avatar != null ? \"\" : void 0,\n          children: avatar ?? icon\n        }\n      ),\n      kind === \"filter\" && /* @__PURE__ */ jsx(\"span\", { className: chipGlyph, \"data-md3-chip-check\": \"\", children: selectedIcon ?? /* @__PURE__ */ jsx(\"svg\", { viewBox: \"0 0 24 24\", focusable: \"false\", children: /* @__PURE__ */ jsx(\"path\", { d: \"m5 12 4 4L19 6\", fill: \"none\", stroke: \"currentColor\", strokeWidth: \"2.5\" }) }) })\n    ] }) }),\n    /* @__PURE__ */ jsx(\"span\", { className: chipLabel, \"data-md3-chip-label\": \"\", children: label }),\n    trailingIcon != null && /* @__PURE__ */ jsx(\"span\", { className: chipTrailing, \"aria-hidden\": \"true\", children: trailingIcon })\n  ] });\n}\nexport {\n  ChipContent\n};\n//# sourceMappingURL=chip-content.component.js.map\n"
+    }
+  }
+}

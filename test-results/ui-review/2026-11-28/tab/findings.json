@@ -1,0 +1,147 @@
+[
+  {
+    "id": "TAB-F01",
+    "component": "Tab",
+    "title": "Tab overrides the native hidden attribute and leaves hidden choices operable",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Tab accepts native button attributes, but hidden=true does not hide the choice. Its default display rule overrides the native hidden presentation. The Tab remains visible, occupies layout, appears in the accessibility tree, receives arrow-key focus and can be selected by actual mouse or Space input. A bare native button with hidden=true has display:none and no layout box. Reproduced independently in Chromium, Firefox and WebKit.",
+    "steps": [
+      "Render a Tabs/TabList with <Tab value=\"hidden\" hidden>Hidden Tab</Tab> and an initially selected visible sibling; place an equivalent <button type=\"button\" hidden> alongside as a control.",
+      "Use the retained public-package harness-v3.html?scene=interop at the diagnostic Vite service. Verify data-harness-version=tab-v3.",
+      "Observe the Hidden Tab in the row; click its visible target. It selects the hidden value and emits onClick.",
+      "Reload, click Visible Tab, press ArrowLeft then Space. Focus enters the hidden=true Tab and selects it."
+    ],
+    "expected": "With default library styling and no consumer visibility override, hidden=true follows ordinary native-button semantics: no rendered box or accessibility exposure, no real pointer hit target and no user keyboard focus/activation. This does not prevent application-controlled programmatic state changes.",
+    "actual": "All3 engines: hidden attribute true, visible340x48px Tab, computed display:flex, hit-test succeeds, AX contains tab \"Hidden Tab\". Real mouse and ArrowLeft/Space select it; bare hidden native button display:none, rect0x0.",
+    "environment": {
+      "os": "macOS arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "viewport": "1280x900 DPR1; clean interop980x820",
+      "package": "@flaut-travel/react-md3e built1.0.0-alpha.3",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435"
+    },
+    "invariantIds": [
+      "TAB-05",
+      "TAB-06"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/tabs.md",
+        "note": "All parts accept native attributes; Tab always renders a type=button."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Ordinary hidden state is intended not to render; evaluated against an equivalent native control, without consumer CSS overrides."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/tab/chromium-interop-inherited-disabled-press.png",
+      "test-results/ui-review/2026-11-28/tab/chromium-interop-hidden-confirmation.png",
+      "test-results/ui-review/2026-11-28/tab/chromium-interop-investigation.json",
+      "test-results/ui-review/2026-11-28/tab/firefox-interop-investigation.json",
+      "test-results/ui-review/2026-11-28/tab/webkit-interop-investigation.json",
+      "test-results/ui-review/2026-11-28/tab/chromium-extra-geometry.json",
+      "test-results/ui-review/2026-11-28/tab/firefox-extra-geometry.json",
+      "test-results/ui-review/2026-11-28/tab/webkit-extra-geometry.json",
+      "test-results/ui-review/2026-11-28/tab/harness-v3.tsx"
+    ],
+    "rootCause": "packages/react-md3e/src/components/tabs/tabs.styles.ts:66 sets display:inline-flex without a native hidden guard. This overrides UA hidden display; the flex parent blockifies the computed display to flex. The accepted attribute is forwarded, so this is not an attribute-dropping fixture error.",
+    "suggestedSolution": "Honor ordinary native hidden visibility before applying default Tab display, and ensure hidden choices cannot remain operable through roving keyboard registration. Preserve supported explicit application state ownership and distinguish any intentional consumer CSS override.",
+    "acceptanceCriteria": [
+      "A default <Tab hidden> has no client rect, is absent from AX and is not hit-testable, matching an equivalent bare hidden button.",
+      "Arrow navigation and actual sequential/activation keys cannot focus or activate a hidden choice; visible siblings remain usable.",
+      "Visible Tabs retain current geometry, selection/ref/attribute behavior and disabled-focus web adaptation.",
+      "Cover Chromium, Firefox and WebKit; include pointer-first and keyboard-first fresh cases."
+    ],
+    "regressionRecommendations": [
+      "Add a local Tab regression and a corresponding UI requirement ID for native hidden interoperation.",
+      "Assert actual visibility/rect/AX/focus/event outcomes and compare a bare button; checking attribute presence alone would miss this defect.",
+      "Retain public-package consumption and no baseline threshold changes."
+    ],
+    "affectedComponents": [
+      "Tab"
+    ]
+  },
+  {
+    "id": "TAB-F02",
+    "component": "Tab",
+    "title": "Fieldset-disabled Tabs retain enabled colors and hover/press feedback",
+    "category": "visual defect",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "Native fieldset disabled correctly blocks Tab activation and exposes disabled state to AX, but its default visuals still communicate an enabled choice. Inherited-disabled Tabs keep full enabled colors, pointer cursor and hover/pressed state layers. Explicit disabled siblings in the same row use faded text, default cursor and no state layer. Reproduced with a clean valid fieldset/native-button control in all3 engines.",
+    "steps": [
+      "Render Tabs/TabList inside a native <fieldset disabled>, with two Tabs that omit their own disabled prop and an explicit disabled Tab as a visual control.",
+      "Place a bare native button inside the fieldset and another button in the first legend to verify ordinary disabled behavior and its legitimate legend exception.",
+      "Hover and press the inherited-disabled inactive Tab using actual mouse input; observe text/state-layer changes while holding the button.",
+      "Compare with the explicit disabled sibling and an enabled row outside the fieldset."
+    ],
+    "expected": "An actually unavailable native Tab should expose its unavailability visually and suppress enabled hover/press feedback, consistent with its own explicit disabled presentation. Native activation suppression and first-legend exception must remain correct.",
+    "actual": "All3: inherited Tab matches :disabled and AX [disabled], with no click callback or selection change. However aria-disabled=false styling leaves enabled color/cursor:pointer; hover opacity0.08 and pressed opacity≈0.1 appear. Explicit disabled sibling has38% text, cursor:default and opacity0. Native legend button remains usable.",
+    "environment": {
+      "os": "macOS arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "viewport": "1280x900 DPR1; clean interop980x820",
+      "package": "@flaut-travel/react-md3e built1.0.0-alpha.3",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435"
+    },
+    "invariantIds": [
+      "TAB-03",
+      "TAB-06"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/tabs.md",
+        "note": "Public native-button attributes and disabled state; UI invariant derives perceivable unavailable state from the component purpose and its explicit disabled presentation."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/form-elements.html#the-fieldset-element",
+        "note": "Disabled fieldset has native descendant-control disabled semantics and a first-legend exception."
+      },
+      {
+        "url": "https://m3.material.io/components/tabs/accessibility",
+        "note": "Interaction states provide users with perceivable feedback. This finding is a derived UI consistency invariant, not a claim that MD3 prescribes this fieldset implementation."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/tab/chromium-interop-inherited-disabled-press.png",
+      "test-results/ui-review/2026-11-28/tab/chromium-interop-investigation.json",
+      "test-results/ui-review/2026-11-28/tab/firefox-interop-investigation.json",
+      "test-results/ui-review/2026-11-28/tab/webkit-interop-investigation.json",
+      "test-results/ui-review/2026-11-28/tab/harness-v3.tsx"
+    ],
+    "rootCause": "Tab state styling in tabs.styles.ts:108-130 guards only aria-disabled=true. Inherited fieldset disabled is native :disabled while Base UI receives disabled=false and emits aria-disabled=false, so enabled hover/active selectors continue matching. Browser native activation and AX are still correctly disabled.",
+    "suggestedSolution": "Make default disabled visuals and state-layer suppression account for actual native :disabled as well as explicit aria-disabled, preserving the documented focusable explicit-disabled behavior and native first-legend exception.",
+    "acceptanceCriteria": [
+      "Inherited-disabled Tabs use an unavailable visual state and suppress enabled hover/pressed layers.",
+      "Actual pointer and keyboard input remain blocked according to native fieldset behavior; no new callbacks or selection bypass.",
+      "Explicit disabled Tabs retain the documented arrow-focusable/nonactivatable behavior.",
+      "A control in the first legend remains governed by the native exemption; do not indiscriminately disable all descendants through an ancestor selector.",
+      "Validate light/dark, forced-colors where supported and all3 engines with actual held press images."
+    ],
+    "regressionRecommendations": [
+      "Add a local Tab native fieldset regression with a UI requirement ID.",
+      "Verify computed native :disabled plus actual callbacks/selection and viewed hover/pressed images; aria-disabled checks alone miss this path.",
+      "Compare inherited, explicit-disabled, enabled and first-legend controls without altering native or library presentation as the oracle."
+    ],
+    "affectedComponents": [
+      "Tab"
+    ]
+  }
+]

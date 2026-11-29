@@ -1,0 +1,79 @@
+{
+  "cases": [
+    {
+      "label": "pointer-menu-event-count",
+      "events": "outer-click\nDelta\nouter-click\nouter-click",
+      "native": [
+        {
+          "type": "click",
+          "tag": "SPAN",
+          "role": null,
+          "label": "More commands",
+          "text": "",
+          "detail": 1,
+          "trusted": true,
+          "time": 639.6999999880791
+        },
+        {
+          "type": "click",
+          "tag": "SPAN",
+          "role": null,
+          "text": "Delta",
+          "detail": 1,
+          "trusted": true,
+          "time": 1140.5999999642372
+        }
+      ]
+    },
+    {
+      "label": "disabled-key-activation",
+      "events": "outer-click",
+      "disabled": "true",
+      "expanded": "true"
+    },
+    {
+      "label": "resize-open-short",
+      "box": {
+        "x": 71,
+        "y": 40,
+        "width": 113.515625,
+        "height": 306
+      },
+      "viewport": {
+        "width": 320,
+        "height": 400
+      },
+      "hit": true
+    }
+  ],
+  "errors": [],
+  "ssr": {
+    "status": 200,
+    "overflowMarkup": true,
+    "clientReferences": true,
+    "cssLinks": [
+      "/_next/static/chunks/03hncqv3_1xds.css",
+      "/_next/static/chunks/3c465xz-6o8ie.css",
+      "/_next/static/chunks/2mkfeebc5trcr.css",
+      "/_next/static/chunks/1c1bv27bp91hf.css",
+      "/_next/static/chunks/38o46r_nmaw36.css",
+      "/_next/static/chunks/15-6_km6si1q3.css",
+      "/_next/static/chunks/3sfyljvj3ilrc.css",
+      "/_next/static/chunks/3aenm_pj0e1by.css",
+      "/_next/static/chunks/2x9mw90azsktv.css",
+      "/_next/static/chunks/44rl2ziolanwr.css",
+      "/_next/static/chunks/1u3cqb6xnq3t1.css",
+      "/_next/static/chunks/338rn-svmj-e_.css",
+      "/_next/static/chunks/2y09o5wr_ax46.css",
+      "/_next/static/chunks/3jljfyia5_b4f.css",
+      "/_next/static/chunks/3tycnlqth-2f6.css",
+      "/_next/static/chunks/265a98lq3pawb.css",
+      "/_next/static/chunks/27dawje17y3f5.css",
+      "/_next/static/chunks/2uusbnl0d6tzt.css",
+      "/_next/static/chunks/2j-ncnwikin4v.css",
+      "/_next/static/chunks/2m8ex8dk52l5z.css",
+      "/_next/static/chunks/35zxtench27vy.css"
+    ]
+  },
+  "fatal": "TimeoutError: locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('toolbar-demo-ready') to be visible\u001b[22m\n\u001b[2m    - locator resolved to hidden <span hidden=\"\" data-testid=\"toolbar-demo-ready\"></span>\u001b[22m\n\u001b[2m    62 × locator resolved to hidden <span hidden=\"\" data-ready=\"true\" data-testid=\"toolbar-demo-ready\"></span>\u001b[22m\n"
+}

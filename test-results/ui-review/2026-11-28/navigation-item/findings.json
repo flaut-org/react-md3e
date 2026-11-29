@@ -1,0 +1,133 @@
+[
+  {
+    "id": "NAVITEM-F01",
+    "component": "NavigationItem",
+    "title": "Custom non-native NavigationItem components lose button and disabled semantics",
+    "category": "accessibility",
+    "severity": "high",
+    "priority": "P1",
+    "confidence": "confirmed",
+    "description": "A ref/DOM-prop-forwarding component that renders a div is accepted by the polymorphic public API but is treated as a native button. Unlike the equivalent intrinsic div, it has no button role and Enter/Space do not activate its destination. With disabled=true it remains a Tab stop, lacks aria-disabled and looks enabled. Pointer activation works when enabled; disabled pointer callbacks are blocked, which does not repair its missing semantics or focus behavior. Reproduced independently in Chromium, Firefox and WebKit.",
+    "steps": [
+      "Open harness-v1.html?mode=poly&family=bar in the diagnostic built-package consumer.",
+      "Tab from Before through Intrinsic div, Function div and Function button.",
+      "Focus Function div and press Space and Enter; compare with Intrinsic div and Function button.",
+      "Inspect Function disabled in the Tab sequence, accessibility tree and visual comparison with Intrinsic disabled.",
+      "Click enabled Function div as a pointer control; inspect console and event log."
+    ],
+    "expected": "Intrinsic and compatible ref/prop-forwarding function components rendering the same div expose role=button and equivalent native/non-native activation. Disabled non-native items expose aria-disabled=true, leave sequential focus and show disabled presentation. Native function-button and router-anchor controls retain their native semantics.",
+    "actual": "All three engines: intrinsic div role=button, tabIndex=0, Space selects; function div role=null, tabIndex=0, zero changes for Space/Enter, pointer click selects. Disabled function div role=null, aria-disabled=null, tabIndex=0, normal foreground; intrinsic disabled div aria-disabled=true and tabIndex=-1. Function button Space works. Base UI emits a nativeButton mismatch error.",
+    "environment": "macOS arm64; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2; built public package at HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; 960x720 CSS viewport.",
+    "invariantIds": [
+      "NI-05",
+      "NI-03",
+      "NI-09",
+      "NI-15"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/navigation-item/navigation-item.types.ts",
+        "note": "Public generic ElementType accepts div and compatible forwarding components."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/navigation-item/navigation-item.component.tsx",
+        "note": "nativeButton expression treats every non-string component as native."
+      },
+      {
+        "url": "https://base-ui.com/react/components/button",
+        "note": "Primary primitive docs distinguish native buttons from non-native render targets."
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+        "note": "Keyboard operability requires meaningful visible focus; missing role/activation prevents completing the destination task."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-polymorphic.png",
+      "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-poly-disabled-control.png",
+      "test-results/ui-review/2026-11-28/navigation-item/artifacts/visual-core-contact.png",
+      "test-results/ui-review/2026-11-28/navigation-item/run-v1-results.json",
+      "test-results/ui-review/2026-11-28/navigation-item/corrected-v1-results.json",
+      "test-results/ui-review/2026-11-28/navigation-item/harness-v1.tsx"
+    ],
+    "rootCause": "NavigationItem passes nativeButton={!component || component === button || typeof component !== string} to Base UI. Component identity is not the rendered DOM tag. Styling also relies on :disabled or aria-disabled; the incorrectly native div only receives nonfunctional native disabled/data-disabled attributes.",
+    "suggestedSolution": "Make native/non-native semantics follow the actual supported render contract, or expose an explicit typed nativeButton choice that is honored. Preserve native function-button and href/router-link behavior. Do not infer DOM semantics solely from component identity.",
+    "acceptanceCriteria": [
+      "Equivalent intrinsic and forwarding non-native targets expose button role and keyboard Space/Enter activation exactly once.",
+      "Disabled versions expose aria-disabled, leave Tab order, suppress activation and use the same disabled presentation.",
+      "Forwarded refs/native data/title/hidden attributes continue to work.",
+      "Native forwarding buttons and router anchors retain correct keyboard/form/link behavior.",
+      "No Base UI nativeButton mismatch console error remains."
+    ],
+    "regressionRecommendations": [
+      "Add component-family behavior tests with intrinsic div, forwarding div, forwarding button and href/router-anchor controls.",
+      "Assert actual Tab order, role/name, Enter/Space callbacks and disabled presentation/activation, rather than DOM attributes alone.",
+      "Reverify across all three engines; axe alone missed the unroled div."
+    ],
+    "affectedComponents": [
+      "NavigationItem"
+    ]
+  },
+  {
+    "id": "NAVITEM-F02",
+    "component": "NavigationItem",
+    "title": "Expanded rail destination hit areas shrink to the content pill instead of spanning the row",
+    "category": "specification deviation",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Official MD3 rail specs and accessibility guidance require the expanded destination target to span the rail width while its indicator hugs content. The current documented web adaptation deliberately makes the target hug the content too. Actual mouse clicks and emulated taps in unused row space do nothing; the same destination activates from its pill. This is a confirmed specification deviation and documented adaptation, not a surprise regression. Consolidate with the NavigationRail owner finding.",
+    "steps": [
+      "Open harness-v1.html?family=rail&expanded=true and let layout settle.",
+      "Measure the Account content target and the rail rectangle.",
+      "Click 25px inside the rail logical end at the Account row midpoint, verifying this point is outside its short content target.",
+      "Observe current Home remains; click the Account pill and observe Account becomes current.",
+      "Repeat with dir=rtl and with a 360px emulated-touch context."
+    ],
+    "expected": "The row target spans the rail width as specified, so spare row area selects the destination; the visible indicator may remain content-sized. Insets and disabled behavior must be explicitly consistent with the official target contract.",
+    "actual": "At this constrained intrinsic host, rail is about197.7px wide and Account target116.8px wide with20px start margin. LTR point x196.7,y329 is inside rail, outside target (right160.8), hits DIV and leaves Home selected; Account pill selects. RTL mirror and emulated touch reproduce in all three engines.",
+    "environment": "Same macOS/browser/package build; desktop960x720 LTR/RTL and emulated touch360x640 with measured innerWidth360.",
+    "invariantIds": [
+      "NI-11",
+      "NI-15"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/navigation-rail/specs",
+        "note": "Exact official page rendered HTTP200 in Chromium during discovery; States section requires full-width targets independent of content-hugging indicator."
+      },
+      {
+        "url": "https://m3.material.io/components/navigation-rail/accessibility",
+        "note": "Exact official page rendered HTTP200; Interaction & style describes the expanded full-width tap target."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/navigation.md",
+        "note": "Documents the content-target adaptation; source conflict was declared before observing library UI."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-hit-area-ltr.png",
+      "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-hit-area-rtl.png",
+      "test-results/ui-review/2026-11-28/navigation-item/corrected-v1-results.json",
+      "test-results/ui-review/2026-11-28/navigation-item/supplement-v1-results.json",
+      "test-results/ui-review/2026-11-28/navigation-item/source-access-control.json"
+    ],
+    "rootCause": "NavigationRail gives the actual NavigationItem target fit-content width and a20px margin; hit target and content pill share the same short footprint. Parent layout owns this policy; NavigationItem participates in its hit anatomy.",
+    "suggestedSolution": "Decouple the full-row interactive target from the content-hugging surface/indicator, while retaining the intended icon/label insets and current-state presentation.",
+    "acceptanceCriteria": [
+      "Clicks and taps in spare enabled destination row area select that row in LTR and RTL.",
+      "Content-hugging indicator remains content-sized, including hover/focus/current states.",
+      "Disabled rows never activate; keyboard per-item Tab and arrows remain unchanged.",
+      "Retain paired geometry/visual coverage during expansion and under 2x text."
+    ],
+    "regressionRecommendations": [
+      "Replace the existing content-sized-unused-area oracle with a source-traceable full-width target contract when this adaptation is changed.",
+      "Use a short label without a wide badge and prove the test coordinate is outside the pill, inside the permitted row bounds.",
+      "Keep pointer and touch tests plus LTR/RTL controls."
+    ],
+    "affectedComponents": [
+      "NavigationItem",
+      "NavigationRail"
+    ]
+  }
+]

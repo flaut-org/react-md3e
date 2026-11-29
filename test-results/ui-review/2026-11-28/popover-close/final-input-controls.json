@@ -1,0 +1,53 @@
+[
+  {
+    "engine": "chromium",
+    "scenario": "actual-tab-native-hidden",
+    "focus": "hidden-close",
+    "aria": "- button \"Hidden close\""
+  },
+  {
+    "engine": "firefox",
+    "scenario": "actual-tab-native-hidden",
+    "focus": "hidden-close",
+    "aria": "- button \"Hidden close\""
+  },
+  {
+    "engine": "webkit",
+    "scenario": "actual-tab-native-hidden",
+    "focus": "hidden-close",
+    "aria": "- button \"Hidden close\""
+  },
+  {
+    "engine": "chromium",
+    "scenario": "touch-consumer-cancellation",
+    "events": [
+      {
+        "stage": "consumerClick",
+        "prevented": false,
+        "time": 911.5
+      },
+      {
+        "stage": "afterPreventDefault",
+        "prevented": true,
+        "time": 911.5
+      },
+      {
+        "stage": "onClose",
+        "reason": "closeButtonClick",
+        "prevented": true,
+        "time": 911.6999999880791
+      },
+      {
+        "stage": "onOpenChange",
+        "next": false,
+        "prevented": true,
+        "time": 911.6999999880791
+      }
+    ],
+    "popupExists": false,
+    "viewport": {
+      "inner": 375,
+      "client": 375
+    }
+  }
+]

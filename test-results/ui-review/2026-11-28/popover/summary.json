@@ -1,0 +1,185 @@
+{
+  "component": "Popover",
+  "slug": "popover",
+  "overall": "UNVERIFIED",
+  "discoverySavedAt": "2026-11-29T00:31:08.627Z",
+  "firstUiCheckAt": "2026-11-29T00:37:28.401Z",
+  "reportSavedAt": "2026-11-29T00:59:42.459Z",
+  "worktree": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "os": "darwin",
+      "arch": "arm64"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "PASS",
+      "evidence": "PO-S01/S02/S03/I01: uncontrolled, controlled sticky/live, direct prop updates, disabled, native/forwarded triggers, event order/veto, retained browser values; raw/results.json + controls-results.json + contract-completion.json. Popover has no form value/reset API."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "PASS",
+      "evidence": "Tested state/focus/cancellation, repeated/rapid actions, accepted close action, modal cycling and settled plus20ms double-Escape nested dismissal (raw/rapid-layer-final.json, all3 after700ms exit). Initial fixed-delay/guard oracles corrected with retained evidence; unresolved resize/paint attribution is scoped separately."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "UNVERIFIED",
+      "evidence": "36 images/contact sheets actually viewed; static panels readable and shaped correctly. PO-I03 Firefox native paint bands unresolved; no baseline/Figma parity claim."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "evidence": "PO-M01/M02 sampled spatial/interpolation/reduced contracts pass all three engines, both schemes and normal rapid input. Native Firefox paint bands prevent visual-motion signoff; no continuous/subframe or velocity-preserving claim."
+    },
+    {
+      "category": "Layout stability",
+      "status": "UNVERIFIED",
+      "evidence": "PO-G01/G02/L01: paired anchor/sentinel, viewport, scrolling and resize checks pass. PO-I01 WebKit observer warning and PO-I03 native paint anomaly remain unresolved."
+    },
+    {
+      "category": "Accessibility",
+      "status": "UNVERIFIED",
+      "evidence": "Closed axe clean all3; open axe clean Chromium/Firefox. Named dialog/trigger/focus checks pass all3. WebKit unnamed guards reproduce upstream intended workaround, actual VoiceOver unverified (PO-I02)."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "evidence": "Fresh keyboard-first Enter/Space, Tab exit, backward trigger then exit, Escape, modal cycle, explicit/false focus and nested accepted close. WebKit native ordinary-Tab/click preferences compared with bare controls and Option+Tab/keyboard opener."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": "Chromium emulated touch 320×640 and 640×320; actual CSS viewport verified, popup initial focus, editing, close and RTL bounds. Physical touch/OS keyboard unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": "All3: 1000×800, 240×240 enlarged long text + 600×380 resize open; four edge placements, width cap/match; Chromium mobile orientation. Impossible viewport/consumer CSS overrides outside scope."
+    },
+    {
+      "category": "Integration",
+      "status": "UNVERIFIED",
+      "evidence": "Static custom host/theme, transformed absolute scroll, separate anchor, nested Popover and production Dialog/SSR passed. Delayed callback resolution remains proposed/under-specified (PO-P01), dynamic WebKit runtime warning unresolved."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "evidence": "Exact material-light/forest-dark/expressive-light role pairs pass all3; portal host scope and standard/expressive motion checked. Chromium/Firefox real forced-color substitution verified by auto/none controls; WebKit forced-color-adjust unsupported despite media match, so full UA substitution unverified."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": "All3 logical start-edge alignment and explicit popup dir override; inherited RTL touch case. Arbitrary application language/content localization is consumer-owned."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "All3 production no-JS trigger HTML, absent server portal, hydrated/streamed content; additional defaultOpen+keepMounted renderToString→hydrateRoot opens without errors. raw/server-boundary.json + contract-completion.json."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": "Scoped server composition/streaming and preserved emitted client entries/root barrel verified; browser styles module statically imports CSS, Node counterpart CSS-free and compiler-free. No catalog-wide package/tree-shaking performance validation claimed."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "UNVERIFIED",
+      "evidence": "All3 actual engines executed; unresolved WebKit observer/AT and Firefox native paint/capture questions prevent complete cross-browser signoff. macOS only; emulation does not prove iOS/Linux/other engines."
+    }
+  ],
+  "findingsCount": 4,
+  "confirmedDefects": 0,
+  "proposals": 1,
+  "investigations": 3,
+  "methodologyGaps": [
+    "Initial diagnostic marker count incorrectly assumed one owner; both HTML and ThemeProvider intentionally held same explicit version. Fresh strings/props verified, corrected v2 assertions retained.",
+    "An outside DOM click remains an outside-press event even when synthetic; direct consumer state setter was necessary to test no synthesized callbacks.",
+    "Synchronous activeElement reads can catch transient Base UI guards; stable focus needs post-event settlement, with transient logs retained.",
+    "A generic 450ms delay did not finish the parent Dialog 500ms exit. At450 native animations still ran and opacity was0; at700 all parent overlays closed. No Escape defect concluded.",
+    "Native macOS WebKit pointer click blurs bare button before opening; keyboard-only opener and actual active-at-open trace plus production Button control avoid false restoration failures.",
+    "Empty portal hosts should be awaited for attachment, not visibility. Prior timeout retained and corrected.",
+    "Existing Popover browser tests exercise many endpoints, reduced transition duration and Chromium axe, but do not record normal intermediate paired spatial/cadence/native paint or delayed stable callback hosts.",
+    "Native rectangle PASS does not establish painted-frame correctness, as Firefox video bands demonstrate. One no-recorder popup and bare native control bounded investigation; root attribution stays unknown.",
+    "Direct component JS lacks literal CSS import because its styles module owns the static import; following the emitted dependency resolves this diagnostic graph-check gap."
+  ],
+  "unverified": [
+    "Firefox native paint bands: actual displayed compositor versus native recording attribution unknown; spatial/intermediate bounds alone cannot resolve it.",
+    "WebKit dynamic-content ResizeObserver error source and performance/user impact unknown after bounded public-vs-bare repeat.",
+    "WebKit upstream unnamed focus guards: native VoiceOver interaction was not executed; automated conflict not treated as established AT harm.",
+    "Full WebKit UA forced-color substitution unavailable (CSS.supports false and auto/none native controls unchanged); media/CSS branch alone not parity.",
+    "Delayed stable callback resolution timing is not an explicit Popover public guarantee; proposal, not a confirmed public-contract defect.",
+    "Physical touch/native mobile keyboard and screen readers; Figma parity; Linux canonical baseline/pixel diffs; untested OS/browser versions; consumer style factories; full distribution/tree-shaking/performance/global suites not executed.",
+    "Native clips/contact sheets inspect selected frames, not every frame or subframe; rapid input has paired rAF bounds and retained native videos, but not full frame-by-frame rapid visual review."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/popover/images/chromium-basic-focus.png",
+    "test-results/ui-review/2026-11-28/popover/images/chromium-storybook-dark.png",
+    "test-results/ui-review/2026-11-28/popover/images/chromium-modal-focus-close.png",
+    "test-results/ui-review/2026-11-28/popover/images/chromium-small-enlarged-long.png",
+    "test-results/ui-review/2026-11-28/popover/images/chromium-native-motion-contact.png",
+    "test-results/ui-review/2026-11-28/popover/images/firefox-native-motion-contact.png",
+    "test-results/ui-review/2026-11-28/popover/images/webkit-native-motion-contact.png",
+    "test-results/ui-review/2026-11-28/popover/images/webkit-no-preference-native-detail.png",
+    "test-results/ui-review/2026-11-28/popover/images/webkit-reduce-native-detail.png",
+    "test-results/ui-review/2026-11-28/popover/images/firefox-no-preference-native-detail.png",
+    "test-results/ui-review/2026-11-28/popover/images/chromium-standard-edge-native-contact.png",
+    "test-results/ui-review/2026-11-28/popover/images/firefox-standard-edge-native-contact.png",
+    "test-results/ui-review/2026-11-28/popover/images/webkit-standard-edge-native-contact.png",
+    "test-results/ui-review/2026-11-28/popover/native-frames/firefox-standard-edge-1.08-sequential.png",
+    "test-results/ui-review/2026-11-28/popover/images/firefox-basic-focus.png",
+    "test-results/ui-review/2026-11-28/popover/images/webkit-basic-focus.png",
+    "test-results/ui-review/2026-11-28/popover/images/chromium-storybook-dark-settled.png",
+    "test-results/ui-review/2026-11-28/popover/images/webkit-storybook-dark-settled.png",
+    "test-results/ui-review/2026-11-28/popover/images/chromium-rtl-dark.png",
+    "test-results/ui-review/2026-11-28/popover/images/firefox-rtl-dark.png",
+    "test-results/ui-review/2026-11-28/popover/images/webkit-rtl-dark.png",
+    "test-results/ui-review/2026-11-28/popover/images/firefox-small-enlarged-long.png",
+    "test-results/ui-review/2026-11-28/popover/images/webkit-small-enlarged-long.png",
+    "test-results/ui-review/2026-11-28/popover/images/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/popover/images/firefox-forced-colors.png",
+    "test-results/ui-review/2026-11-28/popover/images/webkit-forced-colors.png",
+    "test-results/ui-review/2026-11-28/popover/images/firefox-popover-no-recorder-contact.png",
+    "test-results/ui-review/2026-11-28/popover/images/firefox-bare-no-recorder-contact.png",
+    "test-results/ui-review/2026-11-28/popover/images/chromium-touch-rtl.png",
+    "test-results/ui-review/2026-11-28/popover/images/webkit-default-open-hydration.png",
+    "test-results/ui-review/2026-11-28/popover/images/chromium-late-stable-host.png",
+    "test-results/ui-review/2026-11-28/popover/images/chromium-late-refreshed-host.png",
+    "test-results/ui-review/2026-11-28/popover/images/firefox-absolute-scrolled.png",
+    "test-results/ui-review/2026-11-28/popover/images/webkit-custom-dark-host.png",
+    "test-results/ui-review/2026-11-28/popover/images/webkit-public-grow-repeat.png",
+    "test-results/ui-review/2026-11-28/popover/images/webkit-bare-native-grow-repeat.png"
+  ],
+  "initialInventorySha256": "f662548ac9010852cfc3d8c1d997089871a7f1883749afa6cd9d84322b80b03e",
+  "initialInventoryMtime": "2026-11-29T00:31:08.567Z",
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/popover/source-access-control.json"
+  ],
+  "localOnlyDoNotPublish": [],
+  "evidenceLimits": "No fixes/Issues/baseline changes/approvals/global builds. Selected native frames actually viewed; video existence alone is not complete visual review.",
+  "executionInventory": {
+    "mainCases": 121,
+    "controlCases": 34,
+    "extraHydrationColorEngineCases": 3,
+    "note": "Counts include preserved invalid-oracle and observation rows; they are not passed-test counts.",
+    "rapidLayerCases": 3
+  },
+  "additionalEvidence": [
+    "test-results/ui-review/2026-11-28/popover/raw/rapid-layer-final.json"
+  ]
+}

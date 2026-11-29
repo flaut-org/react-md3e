@@ -1,0 +1,26 @@
+{
+  "savedAt": "2026-11-29T19:47:05.463Z",
+  "amendments": [
+    {
+      "id": "AM-01",
+      "affected": [
+        "MCI-09"
+      ],
+      "timing": "after observations; before revised control run",
+      "reason": "The initial inventory defines label CENTER travel. Diagnostic motion script accidentally constrained label TOP to the center envelope. Preserve original failures; convert allowed center bound to top by subtracting half settled text height. No product criterion or numeric tolerance changed."
+    },
+    {
+      "id": "AM-02",
+      "affected": [
+        "MCI-02"
+      ],
+      "timing": "after first state scenario stopped",
+      "reason": "onChange cancellation explicitly protects selection; docs say onClick cancellation protects activation and dismissal. closeOnClick=true specifically requests dismissal on click. Whether an onChange veto also prevents explicit close is not explicitly promised; evaluate separately as an open API hypothesis rather than treating it as a confirmed defect. Default stay-open cancellation remains required. Fresh isolated cases avoid dependency on an unproved dismissal oracle."
+    },
+    {
+      "id": "EX-01",
+      "timing": "after discovery, before long-content run",
+      "reason": "Parent disclosed MenuItem long-shortcut width-degeneration and possible axe label mismatch leads. MCI-07 and MCI-08 already planned independently. Own analogous evidence is required; do not infer shared failure from that disclosure."
+    }
+  ]
+}

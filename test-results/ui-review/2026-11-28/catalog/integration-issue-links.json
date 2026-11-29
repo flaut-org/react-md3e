@@ -1,0 +1,31 @@
+{
+  "DialogContentText": {
+    "sourceFindings": [
+      "DialogContent:DC-F01"
+    ],
+    "rationale": "The independent paragraph audit reproduces its scrolling parent's default keyboard-scroll failure. It confirms no unique DialogContentText defect and routes the integration failure to the existing DialogContent issue.",
+    "evidence": [
+      "test-results/ui-review/2026-11-28/dialog-content-text/report.md"
+    ]
+  },
+  "Menu": {
+    "sourceFindings": [
+      "MenuItem:MENUITEM-02"
+    ],
+    "reason": "Independent MenuItem triage resolves the Menu owner handoff by a linked investigation, without treating automated label-name mismatch as a confirmed normative defect."
+  },
+  "TabList": {
+    "sourceFindings": [
+      "Tabs:TABS-001",
+      "Tabs:TABS-002",
+      "TabPanel:TP-F01"
+    ],
+    "reason": "Independent component integration observations routed to their actual shared/root or Panel owner; no duplicate local finding."
+  },
+  "Tab": {
+    "sourceFindings": [
+      "TabPanel:TP-F01"
+    ],
+    "reason": "Independent component integration observations routed to their actual shared/root or Panel owner; no duplicate local finding."
+  }
+}

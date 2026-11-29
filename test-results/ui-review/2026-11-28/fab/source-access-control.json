@@ -1,0 +1,145 @@
+{
+  "component": "Fab",
+  "scope": "Focused official-source reconciliation; completed component audit preserved.",
+  "accessDate": "2026-11-28",
+  "browser": {
+    "name": "Chromium",
+    "version": "156.0.8078.4",
+    "platform": "macOS arm64"
+  },
+  "priorLimitationCorrection": "The pre-test web extraction returned a JavaScript shell; it did not establish lack of real-browser access. The audit had already rendered Specs and Accessibility at19:44 UTC. This focused control again rendered those pages and added Guidelines, with full-resolution state and measurement images inspected. The immutable pre-test inventory remains unchanged.",
+  "pages": [
+    {
+      "url": "https://m3.material.io/components/floating-action-button/specs",
+      "status": "RENDERED",
+      "httpStatus": 200,
+      "finalURL": "https://m3.material.io/components/floating-action-button/specs",
+      "accessedAt": "2026-11-28T21:46:20.147Z",
+      "revision": "Live official page; no immutable revision exposed",
+      "facts": [
+        "Current regular, medium and large variants plus legacy small status; explicit container-role vs tone-role color naming.",
+        "Viewed full-resolution illustrations: bodies56/80/96px, icons24/28/36px, corners16/20/28px.",
+        "State descriptions give hovered8% layer and elevation4; focused/pressed10% layers. State illustration viewed in light/dark."
+      ]
+    },
+    {
+      "url": "https://m3.material.io/components/floating-action-button/guidelines",
+      "status": "RENDERED",
+      "httpStatus": 200,
+      "finalURL": "https://m3.material.io/components/floating-action-button/guidelines",
+      "accessedAt": "2026-11-28T21:46:23.787Z",
+      "revision": "Live official page; no immutable revision exposed",
+      "facts": [
+        "A single important constructive action should remain recognizable; medium is generally recommended.",
+        "Clear filled icon and a tooltip on web hover are advised; positioning adapts to the surrounding application.",
+        "Appearance, expansion, scroll and navigation transitions are application integration guidance; public Fab delegates that choreography."
+      ]
+    },
+    {
+      "url": "https://m3.material.io/components/floating-action-button/accessibility",
+      "status": "RENDERED",
+      "httpStatus": 200,
+      "finalURL": "https://m3.material.io/components/floating-action-button/accessibility",
+      "accessedAt": "2026-11-28T21:46:29.354Z",
+      "revision": "Live official page; no immutable revision exposed",
+      "facts": [
+        "Action-descriptive accessible naming, Tab focus and Space/Enter activation.",
+        "Icon-to-container contrast at least3:1; optional focus tooltip and visible neighboring focus indicators.",
+        "Unavailable actions are recommended to be omitted; public native disabled support is a capability distinction, not proof of official disabled-state parity."
+      ]
+    }
+  ],
+  "measurements": {
+    "regular": {
+      "bodyPx": 56,
+      "iconPx": 24,
+      "cornerPx": 16
+    },
+    "medium": {
+      "bodyPx": 80,
+      "iconPx": 28,
+      "cornerPx": 20
+    },
+    "large": {
+      "bodyPx": 96,
+      "iconPx": 36,
+      "cornerPx": 28
+    },
+    "result": "Official full-resolution measurement illustrations corroborate FAB-G01 and previously measured default-theme cases. Reference padding illustrations show16px surrounding placement margins; placement remains consumer-owned."
+  },
+  "reconciliation": [
+    {
+      "invariantIds": [
+        "FAB-G01",
+        "FAB-G02"
+      ],
+      "outcome": "Core sizes, icons and radii corroborated. Existing passing geometry checks need no changed criteria or rerun."
+    },
+    {
+      "invariantIds": [
+        "FAB-L01",
+        "FAB-V01"
+      ],
+      "findingId": "FAB-QA-001",
+      "outcome": "Retain confirmed medium/P2 text-icon clipping. Clear, recognizable primary-action icons remain required; enlarged-root glyph clipping is not authorized by official guidance."
+    },
+    {
+      "invariantIds": [
+        "FAB-V01"
+      ],
+      "findingId": "FAB-QA-002",
+      "outcome": "Retain confirmed low/P3 held-hover elevation deviation. Official source labels hover as level4 and depicts distinct states; expected resting3/default and1/lowered during press remains the explicit package contract. Full selectable token sets were not exhaustively inspected; no broader official token parity claimed."
+    },
+    {
+      "invariantIds": [
+        "FAB-I01",
+        "FAB-N01"
+      ],
+      "outcome": "Official keyboard, actionable names, icon contrast and tooltip guidance corroborate existing checks. Tooltip is intentionally composed separately in the public web contract."
+    },
+    {
+      "invariantIds": [
+        "FAB-S01",
+        "FAB-L01",
+        "FAB-N01"
+      ],
+      "outcome": "Official use guidance recommends omitting unavailable actions and describes application placement/scroll/navigation choreography. Public Fab exposes native disabled behavior and delegates layout/lifecycle choreography to the application. Supporting these capabilities does not force consumer misuse; no automatic-hide/positioning defect inferred, and rendered disabled presentation is not called official visual parity."
+    }
+  ],
+  "newInvariants": [],
+  "componentRerun": "No new/changing component criterion emerged; no whole UI matrix repeated.",
+  "findingChanges": {
+    "added": [],
+    "removed": [],
+    "reclassified": [],
+    "retained": [
+      "FAB-QA-001",
+      "FAB-QA-002"
+    ],
+    "overall": "FAIL"
+  },
+  "imagesActuallyViewed": [
+    "test-results/ui-review/2026-11-28/fab/source-reconcile-specs-states.png",
+    "test-results/ui-review/2026-11-28/fab/source-reconcile-specs-measurements.png",
+    "test-results/ui-review/2026-11-28/fab/source-reconcile-measurement-9.png",
+    "test-results/ui-review/2026-11-28/fab/source-reconcile-measurement-10.png",
+    "test-results/ui-review/2026-11-28/fab/source-reconcile-measurement-11.png",
+    "test-results/ui-review/2026-11-28/fab/source-reconcile-guidelines-usage.png",
+    "test-results/ui-review/2026-11-28/fab/source-reconcile-accessibility-interaction-style.png",
+    "test-results/ui-review/2026-11-28/fab/source-reconcile-accessibility-keyboard-navigation.png",
+    "test-results/ui-review/2026-11-28/fab/source-full-0-4-states-of-a-fab-shown-in-light-and-dark-themes-.png",
+    "test-results/ui-review/2026-11-28/fab/source-full-1-fab-size-measurements-.png",
+    "test-results/ui-review/2026-11-28/fab/source-full-2-fab-padding-measurements-.png",
+    "test-results/ui-review/2026-11-28/fab/source-full-3-medium-fab-size-measurements-.png",
+    "test-results/ui-review/2026-11-28/fab/source-full-4-medium-fab-padding-measurements-.png",
+    "test-results/ui-review/2026-11-28/fab/source-full-5-large-fab-size-measurements-.png",
+    "test-results/ui-review/2026-11-28/fab/source-full-6-large-fab-padding-measurements-.png"
+  ],
+  "sourceImageAdequacy": "First state/measurement captures included blurred lazy-loading placeholders and were not used for numeric decisions. Follow-up waited for complete>=500px natural-width sources with no blur, then actually viewed all seven state/measurement crops. No placeholder observation is treated as a component defect.",
+  "privacyAndEvidence": "Sanitized facts/URLs/status only. No cookies, feedback RPC tokens, DOM dumps or wholesale official text are included. Full local source captures remain diagnostic-local and are not direct finding evidence.",
+  "limits": [
+    "Live official pages have no immutable revision; access time recorded.",
+    "Figma not accessed; exact Figma/video/full selectable token parity and pinned AndroidX source remain unverified.",
+    "Original Firefox55ms motion gap and concurrent screenshot/video artifact limits are unchanged."
+  ]
+}

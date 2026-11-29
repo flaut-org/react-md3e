@@ -1,0 +1,656 @@
+[
+  {
+    "browser": "chromium",
+    "probes": {
+      "direct-defect": {
+        "rect": {
+          "x": 73,
+          "y": 366.67498779296875,
+          "width": 220,
+          "height": 10.4000244140625
+        },
+        "clientRects": 1,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "16px",
+        "transform": "matrix(1, 0, 0, 0.65, 0, 0)",
+        "text": "Hidden placeholder text",
+        "inlineStyle": null
+      },
+      "wrapped-control": {
+        "rect": {
+          "x": 309,
+          "y": 367.20001220703125,
+          "width": 220,
+          "height": 12.3499755859375
+        },
+        "clientRects": 1,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "19px",
+        "transform": "matrix(1, 0, 0, 0.65, 0, 0)",
+        "text": "Hidden placeholder text",
+        "inlineStyle": null
+      },
+      "multiline-direct": {
+        "rect": {
+          "x": 73,
+          "y": 410.875,
+          "width": 180,
+          "height": 16
+        },
+        "clientRects": 1,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "16px",
+        "transform": "none",
+        "text": "Text must remain hidden and preserve the intrinsic content height when loading a multiline summary.",
+        "inlineStyle": null
+      },
+      "multiline-bare": {
+        "rect": {
+          "x": 269,
+          "y": 410.875,
+          "width": 180,
+          "height": 95
+        },
+        "clientRects": 1,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "95px",
+        "transform": "none",
+        "text": "Text must remain hidden and preserve the intrinsic content height when loading a multiline summary.",
+        "inlineStyle": "display: block;"
+      },
+      "multiline-wrapped": {
+        "rect": {
+          "x": 465,
+          "y": 410.875,
+          "width": 180,
+          "height": 95
+        },
+        "clientRects": 1,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "95px",
+        "transform": "none",
+        "text": "Text must remain hidden and preserve the intrinsic content height when loading a multiline summary.",
+        "inlineStyle": null
+      },
+      "hidden-defect": {
+        "rect": {
+          "x": 73,
+          "y": 575.75,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "hidden": true,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "40px",
+        "transform": "none",
+        "text": "",
+        "inlineStyle": "width: 160px; height: 40px;"
+      },
+      "hidden-bare-control": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "clientRects": 0,
+        "hidden": true,
+        "display": "none",
+        "visibility": "visible",
+        "blockSize": "40px",
+        "transform": "none",
+        "text": "Equivalent bare hidden span",
+        "inlineStyle": "width: 160px; height: 40px;"
+      },
+      "hidden-marker": {
+        "rect": {
+          "x": 73,
+          "y": 615.75,
+          "width": 854,
+          "height": 19
+        },
+        "clientRects": 1,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "19px",
+        "transform": "none",
+        "text": "Marker immediately after both hidden elements",
+        "inlineStyle": null
+      }
+    },
+    "focus": {
+      "Tab": [
+        {
+          "id": "bare-link",
+          "tag": "A"
+        },
+        {
+          "id": "bare-tail",
+          "tag": "INPUT"
+        },
+        {
+          "id": "",
+          "tag": "BODY"
+        },
+        {
+          "id": "before",
+          "tag": "BUTTON"
+        }
+      ],
+      "Shift+Tab": [
+        {
+          "id": "bare-link",
+          "tag": "A"
+        },
+        {
+          "id": "bare-input",
+          "tag": "INPUT"
+        },
+        {
+          "id": "after",
+          "tag": "BUTTON"
+        },
+        {
+          "id": "change-animation",
+          "tag": "BUTTON"
+        }
+      ],
+      "Alt+Tab": [
+        {
+          "id": "bare-link",
+          "tag": "A"
+        },
+        {
+          "id": "bare-tail",
+          "tag": "INPUT"
+        },
+        {
+          "id": "",
+          "tag": "BODY"
+        },
+        {
+          "id": "before",
+          "tag": "BUTTON"
+        }
+      ]
+    },
+    "normalReplacement": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "SK-08-marker-normal",
+          "samples": 79
+        },
+        {
+          "rule": "SK-08-placeholder-normal",
+          "samples": 59
+        },
+        {
+          "rule": "SK-08-loaded-normal",
+          "samples": 20
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 19.30000001192093,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "modal": {
+      "width": 220,
+      "parentWidth": 220,
+      "animation": "md3-skeleton-wave-saf487k",
+      "inert": true,
+      "active": "close-dialog"
+    },
+    "errors": []
+  },
+  {
+    "browser": "firefox",
+    "probes": {
+      "direct-defect": {
+        "rect": {
+          "x": 73,
+          "y": 373.683349609375,
+          "width": 220,
+          "height": 10.399993896484375
+        },
+        "clientRects": 1,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "16px",
+        "transform": "matrix(1, 0, 0, 0.65, 0, 0)",
+        "text": "Hidden placeholder text",
+        "inlineStyle": null
+      },
+      "wrapped-control": {
+        "rect": {
+          "x": 309,
+          "y": 374.2166748046875,
+          "width": 220,
+          "height": 12.350006103515625
+        },
+        "clientRects": 1,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "19px",
+        "transform": "matrix(1, 0, 0, 0.65, 0, 0)",
+        "text": "Hidden placeholder text",
+        "inlineStyle": null
+      },
+      "multiline-direct": {
+        "rect": {
+          "x": 73,
+          "y": 418.8833312988281,
+          "width": 180,
+          "height": 16
+        },
+        "clientRects": 1,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "16px",
+        "transform": "none",
+        "text": "Text must remain hidden and preserve the intrinsic content height when loading a multiline summary.",
+        "inlineStyle": null
+      },
+      "multiline-bare": {
+        "rect": {
+          "x": 269,
+          "y": 418.8833312988281,
+          "width": 180,
+          "height": 95
+        },
+        "clientRects": 1,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "95px",
+        "transform": "none",
+        "text": "Text must remain hidden and preserve the intrinsic content height when loading a multiline summary.",
+        "inlineStyle": "display: block;"
+      },
+      "multiline-wrapped": {
+        "rect": {
+          "x": 465,
+          "y": 418.8833312988281,
+          "width": 180,
+          "height": 95
+        },
+        "clientRects": 1,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "95px",
+        "transform": "none",
+        "text": "Text must remain hidden and preserve the intrinsic content height when loading a multiline summary.",
+        "inlineStyle": null
+      },
+      "hidden-defect": {
+        "rect": {
+          "x": 73,
+          "y": 584.75,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "hidden": true,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "40px",
+        "transform": "none",
+        "text": "",
+        "inlineStyle": "width: 160px; height: 40px;"
+      },
+      "hidden-bare-control": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "clientRects": 0,
+        "hidden": true,
+        "display": "none",
+        "visibility": "visible",
+        "blockSize": "40px",
+        "transform": "none",
+        "text": "Equivalent bare hidden span",
+        "inlineStyle": "width: 160px; height: 40px;"
+      },
+      "hidden-marker": {
+        "rect": {
+          "x": 73,
+          "y": 624.75,
+          "width": 854,
+          "height": 19
+        },
+        "clientRects": 1,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "19px",
+        "transform": "none",
+        "text": "Marker immediately after both hidden elements",
+        "inlineStyle": null
+      }
+    },
+    "focus": {
+      "Tab": [
+        {
+          "id": "bare-link",
+          "tag": "A"
+        },
+        {
+          "id": "bare-tail",
+          "tag": "INPUT"
+        },
+        {
+          "id": "bare-tail",
+          "tag": "INPUT"
+        },
+        {
+          "id": "bare-tail",
+          "tag": "INPUT"
+        }
+      ],
+      "Shift+Tab": [
+        {
+          "id": "bare-link",
+          "tag": "A"
+        },
+        {
+          "id": "bare-input",
+          "tag": "INPUT"
+        },
+        {
+          "id": "after",
+          "tag": "BUTTON"
+        },
+        {
+          "id": "change-animation",
+          "tag": "BUTTON"
+        }
+      ],
+      "Alt+Tab": [
+        {
+          "id": "bare-input",
+          "tag": "INPUT"
+        },
+        {
+          "id": "bare-input",
+          "tag": "INPUT"
+        },
+        {
+          "id": "bare-input",
+          "tag": "INPUT"
+        },
+        {
+          "id": "bare-input",
+          "tag": "INPUT"
+        }
+      ]
+    },
+    "normalReplacement": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "SK-08-marker-normal",
+          "samples": 156
+        },
+        {
+          "rule": "SK-08-placeholder-normal",
+          "samples": 116
+        },
+        {
+          "rule": "SK-08-loaded-normal",
+          "samples": 40
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 12,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "modal": {
+      "width": 220,
+      "parentWidth": 220,
+      "animation": "md3-skeleton-wave-saf487k",
+      "inert": true,
+      "active": "close-dialog"
+    },
+    "errors": []
+  },
+  {
+    "browser": "webkit",
+    "probes": {
+      "direct-defect": {
+        "rect": {
+          "x": 73,
+          "y": 366.67498779296875,
+          "width": 220,
+          "height": 10.4000244140625
+        },
+        "clientRects": 1,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "16px",
+        "transform": "matrix(1, 0, 0, 0.65, 0, 0)",
+        "text": "Hidden placeholder text",
+        "inlineStyle": null
+      },
+      "wrapped-control": {
+        "rect": {
+          "x": 309,
+          "y": 367.20001220703125,
+          "width": 220,
+          "height": 12.3499755859375
+        },
+        "clientRects": 1,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "19px",
+        "transform": "matrix(1, 0, 0, 0.65, 0, 0)",
+        "text": "Hidden placeholder text",
+        "inlineStyle": null
+      },
+      "multiline-direct": {
+        "rect": {
+          "x": 73,
+          "y": 410.875,
+          "width": 180,
+          "height": 16
+        },
+        "clientRects": 1,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "16px",
+        "transform": "none",
+        "text": "Text must remain hidden and preserve the intrinsic content height when loading a multiline summary.",
+        "inlineStyle": null
+      },
+      "multiline-bare": {
+        "rect": {
+          "x": 269,
+          "y": 410.875,
+          "width": 180,
+          "height": 95
+        },
+        "clientRects": 1,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "95px",
+        "transform": "none",
+        "text": "Text must remain hidden and preserve the intrinsic content height when loading a multiline summary.",
+        "inlineStyle": "display: block;"
+      },
+      "multiline-wrapped": {
+        "rect": {
+          "x": 465,
+          "y": 410.875,
+          "width": 180,
+          "height": 95
+        },
+        "clientRects": 1,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "95px",
+        "transform": "none",
+        "text": "Text must remain hidden and preserve the intrinsic content height when loading a multiline summary.",
+        "inlineStyle": null
+      },
+      "hidden-defect": {
+        "rect": {
+          "x": 73,
+          "y": 575.75,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "hidden": true,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "40px",
+        "transform": "none",
+        "text": "",
+        "inlineStyle": "width: 160px; height: 40px;"
+      },
+      "hidden-bare-control": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "clientRects": 0,
+        "hidden": true,
+        "display": "none",
+        "visibility": "visible",
+        "blockSize": "40px",
+        "transform": "none",
+        "text": "Equivalent bare hidden span",
+        "inlineStyle": "width: 160px; height: 40px;"
+      },
+      "hidden-marker": {
+        "rect": {
+          "x": 73,
+          "y": 615.75,
+          "width": 854,
+          "height": 19
+        },
+        "clientRects": 1,
+        "hidden": false,
+        "display": "block",
+        "visibility": "visible",
+        "blockSize": "19px",
+        "transform": "none",
+        "text": "Marker immediately after both hidden elements",
+        "inlineStyle": null
+      }
+    },
+    "focus": {
+      "Tab": [
+        {
+          "id": "bare-tail",
+          "tag": "INPUT"
+        },
+        {
+          "id": "",
+          "tag": "BODY"
+        },
+        {
+          "id": "bare-input",
+          "tag": "INPUT"
+        },
+        {
+          "id": "bare-tail",
+          "tag": "INPUT"
+        }
+      ],
+      "Shift+Tab": [
+        {
+          "id": "bare-input",
+          "tag": "INPUT"
+        },
+        {
+          "id": "",
+          "tag": "BODY"
+        },
+        {
+          "id": "bare-tail",
+          "tag": "INPUT"
+        },
+        {
+          "id": "bare-input",
+          "tag": "INPUT"
+        }
+      ],
+      "Alt+Tab": [
+        {
+          "id": "bare-link",
+          "tag": "A"
+        },
+        {
+          "id": "bare-tail",
+          "tag": "INPUT"
+        },
+        {
+          "id": "",
+          "tag": "BODY"
+        },
+        {
+          "id": "before",
+          "tag": "BUTTON"
+        }
+      ]
+    },
+    "normalReplacement": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "SK-08-marker-normal",
+          "samples": 80
+        },
+        {
+          "rule": "SK-08-placeholder-normal",
+          "samples": 58
+        },
+        {
+          "rule": "SK-08-loaded-normal",
+          "samples": 22
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 19,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "modal": {
+      "width": 220,
+      "parentWidth": 220,
+      "animation": "md3-skeleton-wave-saf487k",
+      "inert": true,
+      "active": "close-dialog"
+    },
+    "errors": []
+  }
+]

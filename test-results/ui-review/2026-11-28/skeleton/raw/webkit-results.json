@@ -1,0 +1,3440 @@
+{
+  "name": "webkit",
+  "console": [
+    {
+      "type": "debug",
+      "text": "[vite] connecting..."
+    },
+    {
+      "type": "debug",
+      "text": "[vite] connected."
+    },
+    {
+      "type": "debug",
+      "text": "[vite] connecting..."
+    },
+    {
+      "type": "debug",
+      "text": "[vite] connected."
+    }
+  ],
+  "pageErrors": [],
+  "checks": {
+    "size-rectangular": true,
+    "size-rounded": true,
+    "size-circular": true,
+    "hiddenMatchesBare": false,
+    "zeroSize": true
+  },
+  "screenshots": [
+    "images/webkit-initial.png",
+    "images/webkit-forced.png",
+    "images/webkit-narrow-rtl-dark-large.png"
+  ],
+  "version": "27.2",
+  "initial": {
+    "version": "skeleton-v1",
+    "viewport": {
+      "innerWidth": 1000,
+      "clientWidth": 1000,
+      "scrollWidth": 1000,
+      "devicePixelRatio": 1
+    },
+    "reducedMotion": false,
+    "forcedColors": false,
+    "refTag": "SPAN",
+    "events": [],
+    "active": "",
+    "elements": {
+      "variant-text": {
+        "rect": {
+          "x": 60,
+          "y": 148,
+          "width": 160,
+          "height": 26
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "variant-rectangular": {
+        "rect": {
+          "x": 236,
+          "y": 141,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "variant-rounded": {
+        "rect": {
+          "x": 412,
+          "y": 141,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "variant-circular": {
+        "rect": {
+          "x": 588,
+          "y": 141,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "50%",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "square-circle": {
+        "rect": {
+          "x": 764,
+          "y": 141,
+          "width": 48,
+          "height": 48
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "50%",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "subpath": {
+        "rect": {
+          "x": 60,
+          "y": 221,
+          "width": 100,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "pulse": {
+        "rect": {
+          "x": 60,
+          "y": 297,
+          "width": 700,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "0.999315",
+        "animation": "md3-skeleton-pulse-saf487k",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "wave": {
+        "rect": {
+          "x": 60,
+          "y": 345,
+          "width": 700,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "md3-skeleton-wave-saf487k",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "static": {
+        "rect": {
+          "x": 60,
+          "y": 393,
+          "width": 700,
+          "height": 24
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "plain-text": {
+        "rect": {
+          "x": 60,
+          "y": 455.79998779296875,
+          "width": 880,
+          "height": 10.4000244140625
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "PRIVATE PLACEHOLDER TEXT",
+        "children": []
+      },
+      "wrapped-text": {
+        "rect": {
+          "x": 60,
+          "y": 472.32501220703125,
+          "width": 880,
+          "height": 12.3499755859375
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "PRIVATE WRAPPED TEXT",
+        "children": [
+          {
+            "tag": "SPAN",
+            "visibility": "hidden"
+          }
+        ]
+      },
+      "interactive": {
+        "rect": {
+          "x": 60,
+          "y": 491.67498779296875,
+          "width": 880,
+          "height": 13.8531494140625
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "Hidden child buttonHidden child link",
+        "children": [
+          {
+            "tag": "BUTTON",
+            "visibility": "hidden"
+          },
+          {
+            "tag": "A",
+            "visibility": "hidden"
+          },
+          {
+            "tag": "INPUT",
+            "visibility": "hidden"
+          }
+        ]
+      },
+      "long-plain-text": {
+        "rect": {
+          "x": 60,
+          "y": 512.1124877929688,
+          "width": 180,
+          "height": 10.4000244140625
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "Multiline intrinsic loading content that should never become visible while sizing this placeholder.",
+        "children": []
+      },
+      "native-hidden": {
+        "rect": {
+          "x": 60,
+          "y": 561.3125,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": true,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "bare-hidden": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "clientRects": 0,
+        "display": "none",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": true,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "SPAN",
+        "textContent": "BARE HIDDEN CONTROL",
+        "children": []
+      },
+      "native-visible": {
+        "rect": {
+          "x": 60,
+          "y": 617.3125,
+          "width": 160,
+          "height": 8
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "native-marker": {
+        "rect": {
+          "x": 60,
+          "y": 601.3125,
+          "width": 880,
+          "height": 16
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "Visible marker after hidden placeholders",
+        "children": []
+      },
+      "constrained": {
+        "rect": {
+          "x": 60,
+          "y": 645.3125,
+          "width": 182,
+          "height": 54
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "",
+        "children": [
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          },
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          },
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "percent-size": {
+        "rect": {
+          "x": 61,
+          "y": 646.3125,
+          "width": 180,
+          "height": 20
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "calc-size": {
+        "rect": {
+          "x": 61,
+          "y": 666.3125,
+          "width": 160,
+          "height": 32
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "zero-size": {
+        "rect": {
+          "x": 61,
+          "y": 698.3125,
+          "width": 0,
+          "height": 0
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "replacement-parent": {
+        "rect": {
+          "x": 60,
+          "y": 738.3125,
+          "width": 180,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "",
+        "children": [
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "replacement-marker": {
+        "rect": {
+          "x": 60,
+          "y": 778.3125,
+          "width": 880,
+          "height": 12
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "Marker after region",
+        "children": []
+      },
+      "nested-skeleton": {
+        "rect": {
+          "x": 72,
+          "y": 838.3125,
+          "width": 856,
+          "height": 32
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      }
+    }
+  },
+  "aria": "- main:\n  - heading \"Skeleton independent consumer\" [level=1]\n  - paragraph: Built public package. Labels sit outside decorative placeholders.\n  - button \"Before\"\n  - button \"Toggle loaded content\"\n  - button \"Cycle animation\"\n  - button \"After\"\n  - region \"Variant gallery\": text rectangular rounded circular square circle subpath\n  - region \"Animation gallery\": Pulse / wave / static, fixed flow geometry\n  - region \"Intrinsic child probes\": Plain-text child / wrapped text / interactive child\n  - region \"Native hidden probes\": hidden=true Skeleton (should occupy no space) / bare span control Visible marker after hidden placeholders\n  - region \"Boundary sizing probes\"\n  - region \"Loading region\":\n    - status: Loading content\n    - text: Marker after region\n  - region \"Nested opposite theme\"",
+  "axe": {
+    "violations": [],
+    "incomplete": [],
+    "passes": 19
+  },
+  "tabOrder": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "focusAfterHiddenAttempt": "after",
+  "eventsAfterHiddenClick": [],
+  "hiddenHit": "children-zone",
+  "normalMotion": {
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "SK-04-pulse-contain",
+          "samples": 156
+        },
+        {
+          "rule": "SK-04-pulse-x",
+          "samples": 156
+        },
+        {
+          "rule": "SK-04-pulse-y",
+          "samples": 156
+        },
+        {
+          "rule": "SK-04-pulse-width",
+          "samples": 156
+        },
+        {
+          "rule": "SK-04-pulse-height",
+          "samples": 156
+        },
+        {
+          "rule": "SK-04-pulse-marker-gap",
+          "samples": 156
+        },
+        {
+          "rule": "SK-04-wave-contain",
+          "samples": 156
+        },
+        {
+          "rule": "SK-04-wave-x",
+          "samples": 156
+        },
+        {
+          "rule": "SK-04-wave-y",
+          "samples": 156
+        },
+        {
+          "rule": "SK-04-wave-width",
+          "samples": 156
+        },
+        {
+          "rule": "SK-04-wave-height",
+          "samples": 156
+        },
+        {
+          "rule": "SK-04-wave-marker-gap",
+          "samples": 156
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 23,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "assertion": "PASS",
+    "frameCount": 156,
+    "firstTime": 694,
+    "lastTime": 3197,
+    "pulseRange": [
+      0.400035,
+      0.999978
+    ],
+    "nativeFrames": [
+      {
+        "file": "images/webkit-normal-native-0.png",
+        "pose": {
+          "now": 1099,
+          "pulse": "0.417499",
+          "waveTransform": "matrix(1, 0, 0, 1, -84.777771, 0)",
+          "animations": [
+            {
+              "time": 787,
+              "state": "running"
+            }
+          ]
+        }
+      },
+      {
+        "file": "images/webkit-normal-native-1.png",
+        "pose": {
+          "now": 1554,
+          "pulse": "0.584408",
+          "waveTransform": "matrix(1, 0, 0, 1, 269.111084, 0)",
+          "animations": [
+            {
+              "time": 1237,
+              "state": "running"
+            }
+          ]
+        }
+      },
+      {
+        "file": "images/webkit-normal-native-2.png",
+        "pose": {
+          "now": 2008,
+          "pulse": "0.985327",
+          "waveTransform": "matrix(1, 0, 0, 1, 622.222168, 0)",
+          "animations": [
+            {
+              "time": 1688,
+              "state": "running"
+            }
+          ]
+        }
+      },
+      {
+        "file": "images/webkit-normal-native-3.png",
+        "pose": {
+          "now": 2457,
+          "pulse": "0.812469",
+          "waveTransform": "matrix(1, 0, 0, 1, -428.555542, 0)",
+          "animations": [
+            {
+              "time": 2137,
+              "state": "running"
+            }
+          ]
+        }
+      },
+      {
+        "file": "images/webkit-normal-native-4.png",
+        "pose": {
+          "now": 2905,
+          "pulse": "0.415586",
+          "waveTransform": "matrix(1, 0, 0, 1, -80.111115, 0)",
+          "animations": [
+            {
+              "time": 2589,
+              "state": "running"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "reduced": {
+    "version": "skeleton-v1",
+    "viewport": {
+      "innerWidth": 1000,
+      "clientWidth": 1000,
+      "scrollWidth": 1000,
+      "devicePixelRatio": 1
+    },
+    "reducedMotion": true,
+    "forcedColors": false,
+    "refTag": "SPAN",
+    "events": [],
+    "active": "",
+    "elements": {
+      "variant-text": {
+        "rect": {
+          "x": 60,
+          "y": 148,
+          "width": 160,
+          "height": 26
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "variant-rectangular": {
+        "rect": {
+          "x": 236,
+          "y": 141,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "variant-rounded": {
+        "rect": {
+          "x": 412,
+          "y": 141,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "variant-circular": {
+        "rect": {
+          "x": 588,
+          "y": 141,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "50%",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "square-circle": {
+        "rect": {
+          "x": 764,
+          "y": 141,
+          "width": 48,
+          "height": 48
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "50%",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "subpath": {
+        "rect": {
+          "x": 60,
+          "y": 221,
+          "width": 100,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "pulse": {
+        "rect": {
+          "x": 60,
+          "y": 297,
+          "width": 700,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "wave": {
+        "rect": {
+          "x": 60,
+          "y": 345,
+          "width": 700,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "static": {
+        "rect": {
+          "x": 60,
+          "y": 393,
+          "width": 700,
+          "height": 24
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "plain-text": {
+        "rect": {
+          "x": 60,
+          "y": 455.79998779296875,
+          "width": 880,
+          "height": 10.4000244140625
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "PRIVATE PLACEHOLDER TEXT",
+        "children": []
+      },
+      "wrapped-text": {
+        "rect": {
+          "x": 60,
+          "y": 472.32501220703125,
+          "width": 880,
+          "height": 12.3499755859375
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "PRIVATE WRAPPED TEXT",
+        "children": [
+          {
+            "tag": "SPAN",
+            "visibility": "hidden"
+          }
+        ]
+      },
+      "interactive": {
+        "rect": {
+          "x": 60,
+          "y": 491.67498779296875,
+          "width": 880,
+          "height": 13.8531494140625
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "Hidden child buttonHidden child link",
+        "children": [
+          {
+            "tag": "BUTTON",
+            "visibility": "hidden"
+          },
+          {
+            "tag": "A",
+            "visibility": "hidden"
+          },
+          {
+            "tag": "INPUT",
+            "visibility": "hidden"
+          }
+        ]
+      },
+      "long-plain-text": {
+        "rect": {
+          "x": 60,
+          "y": 512.1124877929688,
+          "width": 180,
+          "height": 10.4000244140625
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "Multiline intrinsic loading content that should never become visible while sizing this placeholder.",
+        "children": []
+      },
+      "native-hidden": {
+        "rect": {
+          "x": 60,
+          "y": 561.3125,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": true,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "bare-hidden": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "clientRects": 0,
+        "display": "none",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": true,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "SPAN",
+        "textContent": "BARE HIDDEN CONTROL",
+        "children": []
+      },
+      "native-visible": {
+        "rect": {
+          "x": 60,
+          "y": 617.3125,
+          "width": 160,
+          "height": 8
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "native-marker": {
+        "rect": {
+          "x": 60,
+          "y": 601.3125,
+          "width": 880,
+          "height": 16
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "Visible marker after hidden placeholders",
+        "children": []
+      },
+      "constrained": {
+        "rect": {
+          "x": 60,
+          "y": 645.3125,
+          "width": 182,
+          "height": 54
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "",
+        "children": [
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          },
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          },
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "percent-size": {
+        "rect": {
+          "x": 61,
+          "y": 646.3125,
+          "width": 180,
+          "height": 20
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "calc-size": {
+        "rect": {
+          "x": 61,
+          "y": 666.3125,
+          "width": 160,
+          "height": 32
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "zero-size": {
+        "rect": {
+          "x": 61,
+          "y": 698.3125,
+          "width": 0,
+          "height": 0
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "replacement-parent": {
+        "rect": {
+          "x": 60,
+          "y": 738.3125,
+          "width": 180,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "",
+        "children": [
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "replacement-marker": {
+        "rect": {
+          "x": 60,
+          "y": 778.3125,
+          "width": 880,
+          "height": 12
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "Marker after region",
+        "children": []
+      },
+      "nested-skeleton": {
+        "rect": {
+          "x": 72,
+          "y": 838.3125,
+          "width": 856,
+          "height": 32
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      }
+    }
+  },
+  "reducedMotion": {
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "SK-04-pulse-contain",
+          "samples": 79
+        },
+        {
+          "rule": "SK-04-pulse-x",
+          "samples": 79
+        },
+        {
+          "rule": "SK-04-pulse-y",
+          "samples": 79
+        },
+        {
+          "rule": "SK-04-pulse-width",
+          "samples": 79
+        },
+        {
+          "rule": "SK-04-pulse-height",
+          "samples": 79
+        },
+        {
+          "rule": "SK-04-pulse-marker-gap",
+          "samples": 79
+        },
+        {
+          "rule": "SK-04-wave-contain",
+          "samples": 79
+        },
+        {
+          "rule": "SK-04-wave-x",
+          "samples": 79
+        },
+        {
+          "rule": "SK-04-wave-y",
+          "samples": 79
+        },
+        {
+          "rule": "SK-04-wave-width",
+          "samples": 79
+        },
+        {
+          "rule": "SK-04-wave-height",
+          "samples": 79
+        },
+        {
+          "rule": "SK-04-wave-marker-gap",
+          "samples": 79
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 24,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "assertion": "PASS",
+    "frameCount": 79,
+    "firstTime": 3365,
+    "lastTime": 4623,
+    "pulseRange": [
+      1,
+      1
+    ],
+    "nativeFrames": [
+      {
+        "file": "images/webkit-reduced-native-0.png",
+        "pose": {
+          "now": 3719,
+          "pulse": "1",
+          "waveTransform": "none",
+          "animations": []
+        }
+      },
+      {
+        "file": "images/webkit-reduced-native-1.png",
+        "pose": {
+          "now": 4124,
+          "pulse": "1",
+          "waveTransform": "none",
+          "animations": []
+        }
+      }
+    ]
+  },
+  "replacement": {
+    "violations": [],
+    "coverage": [
+      {
+        "rule": "SK-08-marker-y",
+        "samples": 81
+      },
+      {
+        "rule": "SK-08-placeholder-parent",
+        "samples": 60
+      },
+      {
+        "rule": "SK-08-loaded-parent",
+        "samples": 21
+      }
+    ],
+    "insufficient": [],
+    "maxFrameGapMs": 20,
+    "truncated": false,
+    "samplingAdequate": true
+  },
+  "animationAfterCycle": "wave",
+  "forced": {
+    "version": "skeleton-v1",
+    "viewport": {
+      "innerWidth": 1000,
+      "clientWidth": 1000,
+      "scrollWidth": 1000,
+      "devicePixelRatio": 1
+    },
+    "reducedMotion": true,
+    "forcedColors": true,
+    "refTag": "SPAN",
+    "events": [],
+    "active": "",
+    "elements": {
+      "variant-text": {
+        "rect": {
+          "x": 60,
+          "y": 148,
+          "width": 160,
+          "height": 26
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "radius": "4px",
+        "outline": "1px solid rgba(0, 0, 0, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "variant-rectangular": {
+        "rect": {
+          "x": 236,
+          "y": 141,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "radius": "0px",
+        "outline": "1px solid rgba(0, 0, 0, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "variant-rounded": {
+        "rect": {
+          "x": 412,
+          "y": 141,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "outline": "1px solid rgba(0, 0, 0, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "variant-circular": {
+        "rect": {
+          "x": 588,
+          "y": 141,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "radius": "50%",
+        "outline": "1px solid rgba(0, 0, 0, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "square-circle": {
+        "rect": {
+          "x": 764,
+          "y": 141,
+          "width": 48,
+          "height": 48
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "radius": "50%",
+        "outline": "1px solid rgba(0, 0, 0, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "subpath": {
+        "rect": {
+          "x": 60,
+          "y": 221,
+          "width": 100,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "outline": "1px solid rgba(0, 0, 0, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "pulse": {
+        "rect": {
+          "x": 60,
+          "y": 297,
+          "width": 700,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "outline": "1px solid rgba(0, 0, 0, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "wave": {
+        "rect": {
+          "x": 60,
+          "y": 345,
+          "width": 700,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "outline": "1px solid rgba(0, 0, 0, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "static": {
+        "rect": {
+          "x": 60,
+          "y": 393,
+          "width": 700,
+          "height": 24
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "outline": "1px solid rgba(0, 0, 0, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "plain-text": {
+        "rect": {
+          "x": 60,
+          "y": 455.79998779296875,
+          "width": 880,
+          "height": 10.4000244140625
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "radius": "4px",
+        "outline": "1px solid rgba(0, 0, 0, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "PRIVATE PLACEHOLDER TEXT",
+        "children": []
+      },
+      "wrapped-text": {
+        "rect": {
+          "x": 60,
+          "y": 472.32501220703125,
+          "width": 880,
+          "height": 12.3499755859375
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "radius": "4px",
+        "outline": "1px solid rgba(0, 0, 0, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "PRIVATE WRAPPED TEXT",
+        "children": [
+          {
+            "tag": "SPAN",
+            "visibility": "hidden"
+          }
+        ]
+      },
+      "interactive": {
+        "rect": {
+          "x": 60,
+          "y": 491.67498779296875,
+          "width": 880,
+          "height": 13.8531494140625
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "radius": "4px",
+        "outline": "1px solid rgba(0, 0, 0, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "Hidden child buttonHidden child link",
+        "children": [
+          {
+            "tag": "BUTTON",
+            "visibility": "hidden"
+          },
+          {
+            "tag": "A",
+            "visibility": "hidden"
+          },
+          {
+            "tag": "INPUT",
+            "visibility": "hidden"
+          }
+        ]
+      },
+      "long-plain-text": {
+        "rect": {
+          "x": 60,
+          "y": 512.1124877929688,
+          "width": 180,
+          "height": 10.4000244140625
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "radius": "4px",
+        "outline": "1px solid rgba(0, 0, 0, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "Multiline intrinsic loading content that should never become visible while sizing this placeholder.",
+        "children": []
+      },
+      "native-hidden": {
+        "rect": {
+          "x": 60,
+          "y": 561.3125,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "radius": "12px",
+        "outline": "1px solid rgba(0, 0, 0, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": true,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "bare-hidden": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "clientRects": 0,
+        "display": "none",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": true,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "SPAN",
+        "textContent": "BARE HIDDEN CONTROL",
+        "children": []
+      },
+      "native-visible": {
+        "rect": {
+          "x": 60,
+          "y": 617.3125,
+          "width": 160,
+          "height": 8
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "radius": "0px",
+        "outline": "1px solid rgba(0, 0, 0, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "native-marker": {
+        "rect": {
+          "x": 60,
+          "y": 601.3125,
+          "width": 880,
+          "height": 16
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "Visible marker after hidden placeholders",
+        "children": []
+      },
+      "constrained": {
+        "rect": {
+          "x": 60,
+          "y": 645.3125,
+          "width": 182,
+          "height": 54
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "",
+        "children": [
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          },
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          },
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "percent-size": {
+        "rect": {
+          "x": 61,
+          "y": 646.3125,
+          "width": 180,
+          "height": 20
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "radius": "0px",
+        "outline": "1px solid rgba(0, 0, 0, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "calc-size": {
+        "rect": {
+          "x": 61,
+          "y": 666.3125,
+          "width": 160,
+          "height": 32
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "radius": "0px",
+        "outline": "1px solid rgba(0, 0, 0, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "zero-size": {
+        "rect": {
+          "x": 61,
+          "y": 698.3125,
+          "width": 0,
+          "height": 0
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "radius": "0px",
+        "outline": "1px solid rgba(0, 0, 0, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "replacement-parent": {
+        "rect": {
+          "x": 60,
+          "y": 738.3125,
+          "width": 180,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "",
+        "children": [
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "replacement-marker": {
+        "rect": {
+          "x": 60,
+          "y": 778.3125,
+          "width": 880,
+          "height": 12
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "Marker after region",
+        "children": []
+      },
+      "nested-skeleton": {
+        "rect": {
+          "x": 72,
+          "y": 838.3125,
+          "width": 856,
+          "height": 32
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "rgb(30, 30, 30)",
+        "radius": "12px",
+        "outline": "1px solid rgba(255, 255, 255, 0.247)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      }
+    }
+  },
+  "narrow": {
+    "version": "skeleton-v1",
+    "viewport": {
+      "innerWidth": 320,
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "devicePixelRatio": 1
+    },
+    "reducedMotion": false,
+    "forcedColors": false,
+    "refTag": "SPAN",
+    "events": [],
+    "active": "",
+    "elements": {
+      "variant-text": {
+        "rect": {
+          "x": 140,
+          "y": 338.015625,
+          "width": 160,
+          "height": 26
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "variant-rectangular": {
+        "rect": {
+          "x": 140,
+          "y": 403.015625,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "variant-rounded": {
+        "rect": {
+          "x": 140,
+          "y": 475.015625,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "variant-circular": {
+        "rect": {
+          "x": 140,
+          "y": 547.015625,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "50%",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "square-circle": {
+        "rect": {
+          "x": 76,
+          "y": 547.015625,
+          "width": 48,
+          "height": 48
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "50%",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "subpath": {
+        "rect": {
+          "x": 200,
+          "y": 627.015625,
+          "width": 100,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "pulse": {
+        "rect": {
+          "x": 20,
+          "y": 703.015625,
+          "width": 280,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "0.999886",
+        "animation": "md3-skeleton-pulse-saf487k",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "wave": {
+        "rect": {
+          "x": 20,
+          "y": 751.015625,
+          "width": 280,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "md3-skeleton-wave-saf487k",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "static": {
+        "rect": {
+          "x": 20,
+          "y": 799.015625,
+          "width": 280,
+          "height": 24
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "plain-text": {
+        "rect": {
+          "x": 20,
+          "y": 880.6156005859375,
+          "width": 280,
+          "height": 20.800048828125
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "PRIVATE PLACEHOLDER TEXT",
+        "children": []
+      },
+      "wrapped-text": {
+        "rect": {
+          "x": 20,
+          "y": 920.3156127929688,
+          "width": 280,
+          "height": 49.4000244140625
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "PRIVATE WRAPPED TEXT",
+        "children": [
+          {
+            "tag": "SPAN",
+            "visibility": "hidden"
+          }
+        ]
+      },
+      "interactive": {
+        "rect": {
+          "x": 20,
+          "y": 996.3156127929688,
+          "width": 280,
+          "height": 49.39996337890625
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "Hidden child buttonHidden child link",
+        "children": [
+          {
+            "tag": "BUTTON",
+            "visibility": "hidden"
+          },
+          {
+            "tag": "A",
+            "visibility": "hidden"
+          },
+          {
+            "tag": "INPUT",
+            "visibility": "hidden"
+          }
+        ]
+      },
+      "long-plain-text": {
+        "rect": {
+          "x": 120,
+          "y": 1064.6156005859375,
+          "width": 180,
+          "height": 20.800048828125
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "Multiline intrinsic loading content that should never become visible while sizing this placeholder.",
+        "children": []
+      },
+      "native-hidden": {
+        "rect": {
+          "x": 140,
+          "y": 1143.015625,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": true,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "bare-hidden": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "clientRects": 0,
+        "display": "none",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": true,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "SPAN",
+        "textContent": "BARE HIDDEN CONTROL",
+        "children": []
+      },
+      "native-visible": {
+        "rect": {
+          "x": 140,
+          "y": 1199.015625,
+          "width": 160,
+          "height": 8
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "native-marker": {
+        "rect": {
+          "x": 20,
+          "y": 1183.015625,
+          "width": 280,
+          "height": 16
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "Visible marker after hidden placeholders",
+        "children": []
+      },
+      "constrained": {
+        "rect": {
+          "x": 118,
+          "y": 1227.015625,
+          "width": 182,
+          "height": 54
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "",
+        "children": [
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          },
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          },
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "percent-size": {
+        "rect": {
+          "x": 119,
+          "y": 1228.015625,
+          "width": 180,
+          "height": 20
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "calc-size": {
+        "rect": {
+          "x": 139,
+          "y": 1248.015625,
+          "width": 160,
+          "height": 32
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "zero-size": {
+        "rect": {
+          "x": 299,
+          "y": 1280.015625,
+          "width": 0,
+          "height": 0
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "replacement-parent": {
+        "rect": {
+          "x": 120,
+          "y": 1339.015625,
+          "width": 180,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "",
+        "children": [
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "replacement-marker": {
+        "rect": {
+          "x": 20,
+          "y": 1379.015625,
+          "width": 280,
+          "height": 12
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "Marker after region",
+        "children": []
+      },
+      "nested-skeleton": {
+        "rect": {
+          "x": 32,
+          "y": 1439.015625,
+          "width": 256,
+          "height": 32
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      }
+    }
+  },
+  "resized": {
+    "version": "skeleton-v1",
+    "viewport": {
+      "innerWidth": 1200,
+      "clientWidth": 1200,
+      "scrollWidth": 1200,
+      "devicePixelRatio": 1
+    },
+    "reducedMotion": false,
+    "forcedColors": false,
+    "refTag": "SPAN",
+    "events": [],
+    "active": "",
+    "elements": {
+      "variant-text": {
+        "rect": {
+          "x": 880,
+          "y": 190.015625,
+          "width": 160,
+          "height": 26
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "variant-rectangular": {
+        "rect": {
+          "x": 704,
+          "y": 183.015625,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "variant-rounded": {
+        "rect": {
+          "x": 528,
+          "y": 183.015625,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "variant-circular": {
+        "rect": {
+          "x": 352,
+          "y": 183.015625,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "50%",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "square-circle": {
+        "rect": {
+          "x": 288,
+          "y": 183.015625,
+          "width": 48,
+          "height": 48
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "50%",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "subpath": {
+        "rect": {
+          "x": 940,
+          "y": 263.015625,
+          "width": 100,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "pulse": {
+        "rect": {
+          "x": 340,
+          "y": 339.015625,
+          "width": 700,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "0.999041",
+        "animation": "md3-skeleton-pulse-saf487k",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "wave": {
+        "rect": {
+          "x": 340,
+          "y": 387.015625,
+          "width": 700,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "md3-skeleton-wave-saf487k",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "static": {
+        "rect": {
+          "x": 340,
+          "y": 435.015625,
+          "width": 700,
+          "height": 24
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "plain-text": {
+        "rect": {
+          "x": 160,
+          "y": 500.6156311035156,
+          "width": 880,
+          "height": 20.800018310546875
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "PRIVATE PLACEHOLDER TEXT",
+        "children": []
+      },
+      "wrapped-text": {
+        "rect": {
+          "x": 160,
+          "y": 533.6656494140625,
+          "width": 880,
+          "height": 24.699951171875
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "PRIVATE WRAPPED TEXT",
+        "children": [
+          {
+            "tag": "SPAN",
+            "visibility": "hidden"
+          }
+        ]
+      },
+      "interactive": {
+        "rect": {
+          "x": 160,
+          "y": 571.6656494140625,
+          "width": 880,
+          "height": 24.699951171875
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "Hidden child buttonHidden child link",
+        "children": [
+          {
+            "tag": "BUTTON",
+            "visibility": "hidden"
+          },
+          {
+            "tag": "A",
+            "visibility": "hidden"
+          },
+          {
+            "tag": "INPUT",
+            "visibility": "hidden"
+          }
+        ]
+      },
+      "long-plain-text": {
+        "rect": {
+          "x": 860,
+          "y": 608.6156005859375,
+          "width": 180,
+          "height": 20.800048828125
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "4px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "Multiline intrinsic loading content that should never become visible while sizing this placeholder.",
+        "children": []
+      },
+      "native-hidden": {
+        "rect": {
+          "x": 880,
+          "y": 671.015625,
+          "width": 160,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": true,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "bare-hidden": {
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "clientRects": 0,
+        "display": "none",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": true,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "SPAN",
+        "textContent": "BARE HIDDEN CONTROL",
+        "children": []
+      },
+      "native-visible": {
+        "rect": {
+          "x": 880,
+          "y": 727.015625,
+          "width": 160,
+          "height": 8
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "native-marker": {
+        "rect": {
+          "x": 160,
+          "y": 711.015625,
+          "width": 880,
+          "height": 16
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "Visible marker after hidden placeholders",
+        "children": []
+      },
+      "constrained": {
+        "rect": {
+          "x": 858,
+          "y": 755.015625,
+          "width": 182,
+          "height": 54
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "",
+        "children": [
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          },
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          },
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "percent-size": {
+        "rect": {
+          "x": 859,
+          "y": 756.015625,
+          "width": 180,
+          "height": 20
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "calc-size": {
+        "rect": {
+          "x": 879,
+          "y": 776.015625,
+          "width": 160,
+          "height": 32
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "zero-size": {
+        "rect": {
+          "x": 1039,
+          "y": 808.015625,
+          "width": 0,
+          "height": 0
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "color(srgb 0.917647 0.890196 0.937255 / 0.12)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      },
+      "replacement-parent": {
+        "rect": {
+          "x": 860,
+          "y": 867.015625,
+          "width": 180,
+          "height": 40
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "",
+        "children": [
+          {
+            "tag": "SPAN",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "replacement-marker": {
+        "rect": {
+          "x": 160,
+          "y": 907.015625,
+          "width": 880,
+          "height": 12
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(234, 227, 239)",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "radius": "0px",
+        "outline": "3px none rgb(234, 227, 239)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": null,
+        "inert": false,
+        "tagName": "DIV",
+        "textContent": "Marker after region",
+        "children": []
+      },
+      "nested-skeleton": {
+        "rect": {
+          "x": 172,
+          "y": 967.015625,
+          "width": 856,
+          "height": 32
+        },
+        "clientRects": 1,
+        "display": "block",
+        "visibility": "visible",
+        "color": "rgb(52, 49, 58)",
+        "backgroundColor": "color(srgb 0.203922 0.192157 0.227451 / 0.12)",
+        "radius": "12px",
+        "outline": "3px none rgb(52, 49, 58)",
+        "opacity": "1",
+        "animation": "none",
+        "pseudoAnimation": "none",
+        "hidden": false,
+        "ariaHidden": "true",
+        "inert": true,
+        "tagName": "SPAN",
+        "textContent": "",
+        "children": []
+      }
+    }
+  }
+}

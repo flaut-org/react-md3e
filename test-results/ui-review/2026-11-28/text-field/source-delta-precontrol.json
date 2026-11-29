@@ -1,0 +1,24 @@
+{
+  "savedAt": "2026-11-28T22:55:43.754Z",
+  "exposure": "Observed original measured icon positions and error helper DOM before newly accessible official guidance; these source-derived criteria are explicitly post-observation amendments, not blind discovery.",
+  "invariants": [
+    {
+      "id": "TF-SOURCE-ICON-01",
+      "source": "https://m3.material.io/components/text-fields/specs",
+      "type": "explicit current official measurement; repository generic16px/12px remains a conflicting documented web implementation contract, not silently changed",
+      "scenario": "Default single-line filled/outlined fields, leading/trailing24px decorative icons, no caller CSS override",
+      "expected": "Official geometry is12dp icon-side inset and16dp icon-to-text gap. For web comparison use1dp→1CSSpx adaptation already used for56px/24px,1px rounding tolerance. Keep conflicting original web-contract expectations visible; absence of a documented adaptation rationale means report source deviation, not pretend both are equal.",
+      "exceptions": "Consumer CSS/density overrides and deliberately justified platform adaptation are separate scope; not inferred from current output.",
+      "method": "Remeasure actual icon/input/container rectangles in each engine with immutable fresh fixture and marker, view useful images; no full matrix rerun."
+    },
+    {
+      "id": "TF-SOURCE-ERROR-01",
+      "source": "https://m3.material.io/components/text-fields/accessibility",
+      "type": "explicit official error-alert semantics plus public doc error roles claim",
+      "scenario": "External validation changes a focused field to error=true and replaces supporting text with a new error helper",
+      "expected": "Error message exposes alert/live semantics or a documented equivalent notification path; aria-invalid describes input validity but is not itself a live-region attribute. Do not claim real AT silence from DOM alone.",
+      "exceptions": "Do not require automatic initial validation or alert every keystroke; application owns when errors are set.",
+      "method": "Actual toggle while field focused via pointerdown prevention, inspect helper/input/ancestor role and live attrs; three engines; plain native TextField optional props only; AT announcement remains UNVERIFIED."
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "component": "CardMedia",
+  "slug": "card-media",
+  "overall": "FAIL",
+  "discoverySavedAt": "2026-11-29T00:46:22.854Z",
+  "firstUiCheckAt": "2026-11-29T00:49:53.166Z",
+  "completedAt": "2026-11-29T01:00:03.219Z",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "os": "macOS arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "os": "macOS arm64"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "os": "macOS arm64"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "CM-01",
+        "CM-02",
+        "CM-03-v2",
+        "CM-04",
+        "CM-08",
+        "CM-F01"
+      ],
+      "limits": "CM-01/02/03-v2/04 pass native image sizing, source states and props. CM-08 fails ordinary native hidden semantics in all three engines."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": [
+        "CM-03",
+        "CM-05",
+        "CM-08",
+        "CM-F01"
+      ],
+      "limits": "Real click, Tab and rapid source replacement agree with native controls. Toggling hidden back to true leaves the media visible (CM-08)."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "CM-02",
+        "CM-06",
+        "CM-08",
+        "CM-F01",
+        "A-CM-05"
+      ],
+      "limits": "Intrinsic, portrait, crop, error, theme and nested-overlay images were viewed. The hidden image remains painted (CM-08). A-CM-05 also limits Firefox continuous paint."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "NOT APPLICABLE",
+      "evidence": [
+        "CM-07"
+      ],
+      "limits": "CardMedia is a static native img with no owned animation or transition. Caller-owned resize has separate geometry and native-frame evidence; this does not approve parent motion."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": [
+        "CM-01",
+        "CM-03-v2",
+        "CM-07",
+        "CM-08",
+        "CM-F01"
+      ],
+      "limits": "CM-01/03-v2/07 sampled layout and reserved load space pass. CM-08 fails: a hidden image still occupies 244 × 122 CSS px."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "CM-05",
+        "CM-06",
+        "CM-08",
+        "CM-F01"
+      ],
+      "limits": "CM-05/06: informative/decorative/long alt names pass; corrected fixture axe scans have zero violations in three engines. CM-08 exposes a hidden image. Physical assistive technology was not tested."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "evidence": [
+        "CM-05"
+      ],
+      "limits": "CM-05: actual Tab skips passive img, enters caller tabIndex img and exits to a text input in all three engines. No button, arrow or dismissal model belongs to native img."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": [
+        "CM-05",
+        "raw/touch.json"
+      ],
+      "limits": "CM-05: Chromium emulated touch at an actual 390 × 700 CSS-pixel viewport gives one supplied click and one parent action. Physical touch and iOS were not tested."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": [
+        "CM-01",
+        "CM-02",
+        "CM-07"
+      ],
+      "limits": "CM-01/02/07: desktop to 390 px resize, 160 px parents, 200% RTL text, natural proportions and explicit crops were exercised. Explicit caller height remains fixed as native CSS requires."
+    },
+    {
+      "category": "Integration",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "CM-04",
+        "CM-06",
+        "CM-07",
+        "CM-09",
+        "A-CM-05"
+      ],
+      "limits": "CM-04/06/09 and resting CM-07 composition pass. One Firefox native frame omits media and content during caller-owned resize; attribution is unresolved after a native comparison (A-CM-05)."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidence": [
+        "CM-02",
+        "CM-06",
+        "CM-07"
+      ],
+      "limits": "CM-02/06/07: viewed light, dark, RTL and enlarged-text compositions; production forest scope also verified. Media has no own color tokens or guarantee for arbitrary caller-authored image contrast."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": [
+        "CM-06",
+        "CM-07"
+      ],
+      "limits": "CM-06/07: full width and native names retained with RTL and enlarged Arabic text. Directional image mirroring is not promised."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "CM-09",
+        "raw/*-followup.json"
+      ],
+      "limits": "CM-09: production Next server HTML has three styled images in all three engines, with JavaScript enabled and disabled. No unexpected hydration page errors observed. A media streaming fixture is absent."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "CM-09",
+        "raw/distribution-boundary.json",
+        "raw/*-next-rsc.txt"
+      ],
+      "limits": "CM-09: real Flight output contains native IMG host output and no CardMedia client reference. Emitted Media modules have no own client directive or hooks; automatic CSS and CSS-free Node variants were inspected. Media streaming remains unverified."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "CM-01",
+        "CM-08",
+        "CM-F01",
+        "A-CM-05"
+      ],
+      "limits": "Actual Chromium 156.0.8078.4, Firefox 157.0 and WebKit 27.2 on macOS arm64. CM-08 fails all three. WebKit corner hits match native controls; Firefox has the A-CM-05 recording limit."
+    }
+  ],
+  "findingsCount": 1,
+  "confirmedFindings": 1,
+  "proposedFindings": 0,
+  "methodologyGaps": [
+    "Existing Card browser tests check object-fit, but omit direct Media hidden, native load/error/recovery, dimension reservation and ref checks. No CardMedia requirement is registered in ui-requirements.json.",
+    "Native image dimensions plus full-width CSS need a native-control oracle. The initial proportional-height expectation was wrong for an explicitly supplied numeric height; the original failures are retained with a sourced amendment.",
+    "The initial axe failure belonged to the harness scrolling region. An immutable v2 fixture corrected its native focusability and naming; all three engine scans were rerun without disabling rules.",
+    "Complete paired rAF geometry cannot establish continuous painting. The unexplained Firefox native-frame omission remains a verification limit despite passing spatial assertions."
+  ],
+  "unverified": [
+    "A-CM-05: continuous Firefox painting during caller-owned resize. One original frame omitted media/content; a bounded three-toggle bare-native comparison did not reproduce it. Recorder, platform and paint attribution remain unresolved.",
+    "Physical touch, physical keyboard hardware, screen readers, actual forced-colors UA substitution and non-macOS platforms were not tested.",
+    "Media-specific streamed Suspense output is absent from the existing fixture; ordinary SSR and real framework RSC were independently verified.",
+    "Figma parity, baseline comparison and human baseline signoff are unverified. No baseline candidates were produced.",
+    "Video, iframe, CSS background alias, custom render component and Next Image APIs are explicitly outside the public image-only contract: NOT APPLICABLE, not missing supported behavior."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/card-media/images/chromium-sizing.png",
+    "test-results/ui-review/2026-11-28/card-media/images/chromium-hidden.png",
+    "test-results/ui-review/2026-11-28/card-media/images/chromium-failed.png",
+    "test-results/ui-review/2026-11-28/card-media/images/chromium-dark-rtl-large-text.png",
+    "test-results/ui-review/2026-11-28/card-media/images/firefox-hidden-confirmation.png",
+    "test-results/ui-review/2026-11-28/card-media/images/webkit-hidden-confirmation.png",
+    "test-results/ui-review/2026-11-28/card-media/images/webkit-sizing.png",
+    "test-results/ui-review/2026-11-28/card-media/images/firefox-narrow-error.png",
+    "test-results/ui-review/2026-11-28/card-media/images/webkit-narrow-error.png",
+    "test-results/ui-review/2026-11-28/card-media/images/chromium-next-server-media.png",
+    "test-results/ui-review/2026-11-28/card-media/images/webkit-nested.png",
+    "test-results/ui-review/2026-11-28/card-media/images/webkit-corner-native-control.png",
+    "test-results/ui-review/2026-11-28/card-media/images/chromium-native-0.4.png",
+    "test-results/ui-review/2026-11-28/card-media/images/chromium-native-0.5.png",
+    "test-results/ui-review/2026-11-28/card-media/images/chromium-native-0.6.png",
+    "test-results/ui-review/2026-11-28/card-media/images/chromium-native-0.7.png",
+    "test-results/ui-review/2026-11-28/card-media/images/chromium-native-1.3.png",
+    "test-results/ui-review/2026-11-28/card-media/images/chromium-native-1.4.png",
+    "test-results/ui-review/2026-11-28/card-media/images/firefox-native-0.5.png",
+    "test-results/ui-review/2026-11-28/card-media/images/firefox-native-0.6.png",
+    "test-results/ui-review/2026-11-28/card-media/images/firefox-native-0.7.png",
+    "test-results/ui-review/2026-11-28/card-media/images/firefox-native-0.8.png",
+    "test-results/ui-review/2026-11-28/card-media/images/firefox-native-1.4.png",
+    "test-results/ui-review/2026-11-28/card-media/images/webkit-native-0.5.png",
+    "test-results/ui-review/2026-11-28/card-media/images/webkit-native-0.6.png",
+    "test-results/ui-review/2026-11-28/card-media/images/webkit-native-0.7.png",
+    "test-results/ui-review/2026-11-28/card-media/images/webkit-native-0.8.png",
+    "test-results/ui-review/2026-11-28/card-media/images/webkit-native-1.4.png",
+    "test-results/ui-review/2026-11-28/card-media/images/firefox-paint-control-0.6.png",
+    "test-results/ui-review/2026-11-28/card-media/images/firefox-paint-control-0.7.png",
+    "test-results/ui-review/2026-11-28/card-media/images/firefox-paint-control-0.8.png",
+    "test-results/ui-review/2026-11-28/card-media/images/firefox-paint-control-0.9.png",
+    "test-results/ui-review/2026-11-28/card-media/images/firefox-paint-control-1.0.png",
+    "test-results/ui-review/2026-11-28/card-media/images/firefox-paint-control-1.3.png",
+    "test-results/ui-review/2026-11-28/card-media/images/firefox-paint-control-1.4.png",
+    "test-results/ui-review/2026-11-28/card-media/images/firefox-paint-control-1.8.png",
+    "test-results/ui-review/2026-11-28/card-media/images/firefox-native-1.7.png",
+    "test-results/ui-review/2026-11-28/card-media/images/webkit-native-1.7.png",
+    "test-results/ui-review/2026-11-28/card-media/images/chromium-storybook.png",
+    "test-results/ui-review/2026-11-28/card-media/images/firefox-storybook.png",
+    "test-results/ui-review/2026-11-28/card-media/images/webkit-storybook.png",
+    "test-results/ui-review/2026-11-28/card-media/images/firefox-sizing.png",
+    "test-results/ui-review/2026-11-28/card-media/images/chromium-hidden-confirmation.png",
+    "test-results/ui-review/2026-11-28/card-media/images/chromium-touch-constraints.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/card-media/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/card-media/source-access-control.json"
+  ],
+  "initialInventory": "test-results/ui-review/2026-11-28/card-media/initial-inventory.md",
+  "amendments": "test-results/ui-review/2026-11-28/card-media/raw/amendments.json",
+  "reportFinalizedAt": "2026-11-29T01:03:13.168Z",
+  "executionState": "complete; all owned browser contexts and browsers closed by scripts; no background diagnostic sessions remain"
+}

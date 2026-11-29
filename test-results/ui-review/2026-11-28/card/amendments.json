@@ -1,0 +1,50 @@
+[
+  {
+    "revision": "v1.1",
+    "at": "2026-11-29T00:21:11.096Z",
+    "timing": "after observation",
+    "ids": [
+      "CAR-04",
+      "CAR-07",
+      "CAR-08",
+      "CAR-09",
+      "CAR-05"
+    ],
+    "reason": "Preserve first run. Correct diagnostic JSON output overflow (418px document), set Card child text explicitly32px to exercise actual200% enlargement because Surface typography sets16px, use readable high-contrast native forced-color control, wait for overlay dismissal completion rather than immediate focus snapshot. Focus/press state failures require fresh real Tab and pointer-first checks; Shift alone was inadequate to establish focus-visible on Firefox/WebKit. No product criterion relaxed.",
+    "rerun": "affected three-engine layout/enlargement/axe/native-hidden/overlay/focus/press/touch; source initial CAR-05 resting-press criterion unchanged."
+  },
+  {
+    "revision": "v1.2",
+    "at": "2026-11-29T00:24:49.072Z",
+    "timing": "after observation",
+    "ids": [
+      "CAR-10"
+    ],
+    "reason": "Original no-JavaScript streaming visibility wait timed out on React hidden streamed boundary. React streaming requires inline script to reveal Suspense replacement; without hydration does not mean without JavaScript. Preserve timeout and discriminate shared native/server siblings against Card; static production /surfaces no-JS SSR already passes. Verify JS-enabled streaming, raw streamed HTML presence and pure Card graph instead.",
+    "source": "https://react.dev/reference/react-dom/server/renderToPipeableStream#streaming-more-content-as-it-loads",
+    "previousFailure": "run-discrimination.mts: streamed-card visible timeout30000ms; locator found Card inside hidden boundary",
+    "rerun": "touch result persistence, native server control comparison, JS-enabled Card streaming plus static noJS control"
+  },
+  {
+    "revision": "v1.3",
+    "at": "2026-11-29T00:28:12.131Z",
+    "timing": "after image review",
+    "ids": [
+      "CAR-06"
+    ],
+    "reason": "Native video clock zero is not precisely aligned with Date.now since newPage, especially Firefox. Preserve v1 contact and index; labels indicating offsets from hover were approximate and must not be interpreted as actual event timestamps. Revised native-frame contact labels use exact video seek time, include visible entry/exit intermediate poses, without changing the0.5px/100ms geometry contract. Real-clock rAF records remain separate paired evidence.",
+    "evidence": "native-frame-calibration.json; images/native-motion-contact-v2.png",
+    "limit": "No exact cross-stream event/frame timestamp correlation or subframe trajectory claim."
+  },
+  {
+    "revision": "v1.4",
+    "at": "2026-11-29T00:30:19.752Z",
+    "timing": "after v2 image review",
+    "ids": [
+      "CAR-06"
+    ],
+    "reason": "FF fast input-seek (-ss before -i) extracted temporally inconsistent frames. Sequential output seeking (-i before -ss) yields stable chronological control; preserve v1/v2 contacts and source frames. v3 contact uses output-seek frames and video-time labels. Native-source and DOM-rectangle cadence criteria unchanged.",
+    "evidence": "native-outputseek-control.json; native-frame-index-v3.json; images/native-motion-contact-v3.png",
+    "limit": "Exact native frame/event correlation remains approximate; all geometry is separately real-clock paired rAF data."
+  }
+]

@@ -1,0 +1,4283 @@
+{
+  "results": [
+    {
+      "browser": "chromium",
+      "scenario": "environment",
+      "pass": true,
+      "details": {
+        "version": "156.0.8078.4",
+        "os": "darwin",
+        "arch": "arm64"
+      },
+      "at": "2026-11-29T17:39:03.842Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "activation-pointer",
+      "pass": false,
+      "details": {
+        "before": {
+          "tag": "BUTTON",
+          "type": "button",
+          "role": null,
+          "nested": 0,
+          "id": "main-close",
+          "title": "Finish editing",
+          "custom": "forwarded",
+          "desc": "close-description",
+          "ref": true,
+          "connected": "true",
+          "rect": {
+            "x": 40,
+            "y": 296,
+            "width": 66.78125,
+            "height": 40,
+            "top": 296,
+            "right": 106.78125,
+            "bottom": 336,
+            "left": 40
+          },
+          "hit": true
+        },
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 662
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 662.0999999642372
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 662.0999999642372
+          }
+        ],
+        "focus": "main-close",
+        "visible": true
+      },
+      "at": "2026-11-29T17:39:04.818Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "activation-Enter",
+      "pass": false,
+      "details": {
+        "before": {
+          "tag": "BUTTON",
+          "type": "button",
+          "role": null,
+          "nested": 0,
+          "id": "main-close",
+          "title": "Finish editing",
+          "custom": "forwarded",
+          "desc": "close-description",
+          "ref": true,
+          "connected": "true",
+          "rect": {
+            "x": 40,
+            "y": 296,
+            "width": 66.78125,
+            "height": 40,
+            "top": 296,
+            "right": 106.78125,
+            "bottom": 336,
+            "left": 40
+          },
+          "hit": true
+        },
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 0,
+            "target": "main-close",
+            "time": 529.1999999880791
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 529.1999999880791
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 529.1999999880791
+          }
+        ],
+        "focus": "main-close",
+        "visible": true
+      },
+      "at": "2026-11-29T17:39:05.655Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "activation-Space",
+      "pass": false,
+      "details": {
+        "before": {
+          "tag": "BUTTON",
+          "type": "button",
+          "role": null,
+          "nested": 0,
+          "id": "main-close",
+          "title": "Finish editing",
+          "custom": "forwarded",
+          "desc": "close-description",
+          "ref": true,
+          "connected": "true",
+          "rect": {
+            "x": 40,
+            "y": 296,
+            "width": 66.78125,
+            "height": 40,
+            "top": 296,
+            "right": 106.78125,
+            "bottom": 336,
+            "left": 40
+          },
+          "hit": true
+        },
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 0,
+            "target": "main-close",
+            "time": 510.5
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 510.5
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 510.5
+          }
+        ],
+        "focus": "main-close",
+        "visible": true
+      },
+      "at": "2026-11-29T17:39:06.473Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "fresh-keyboard-entry-and-exit",
+      "pass": true,
+      "details": {
+        "firstTab": "opener",
+        "bareTab": "native-focus-control",
+        "bareOptionTab": "native-focus-control",
+        "focusTrace": [
+          {
+            "step": "firstTab",
+            "focus": "opener"
+          },
+          {
+            "step": "afterOpen",
+            "focus": "note"
+          },
+          {
+            "step": "tabFromNote",
+            "focus": "main-close"
+          },
+          {
+            "step": "shiftTabFromClose",
+            "focus": "note"
+          },
+          {
+            "step": "exit",
+            "focus": "after",
+            "popup": false
+          }
+        ],
+        "platformException": false
+      },
+      "at": "2026-11-29T17:39:07.084Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "cancel-click",
+      "pass": false,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 578.7000000476837
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": true,
+            "time": 578.7000000476837
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": true,
+            "time": 578.7000000476837
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:39:07.926Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "cancel-close",
+      "pass": true,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 524.2999999523163
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 524.2999999523163
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:39:08.708Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "cancel-change",
+      "pass": true,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 525.1000000238419
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 525.1000000238419
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 525.1000000238419
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:39:09.490Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "prevent-close",
+      "pass": true,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 526.7999999523163
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 526.7999999523163
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:39:10.276Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "prevent-change",
+      "pass": true,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 593.1000000238419
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 593.1000000238419
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 593.1000000238419
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:39:11.129Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "retain",
+      "pass": true,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 524.6999999880791
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 524.6999999880791
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 524.6999999880791
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:39:11.914Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "controlled",
+      "pass": false,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 524.6000000238419
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 524.6999999880791
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 524.6999999880791
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:39:12.702Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "disabled",
+      "pass": true,
+      "details": {
+        "prior": "note",
+        "focused": "note",
+        "attrs": {
+          "disabled": true,
+          "busy": null,
+          "name": "Done",
+          "rect": {
+            "x": 40,
+            "y": 296,
+            "width": 66.78125,
+            "height": 40,
+            "top": 296,
+            "right": 106.78125,
+            "bottom": 336,
+            "left": 40
+          }
+        },
+        "events": []
+      },
+      "at": "2026-11-29T17:39:13.345Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "loading",
+      "pass": true,
+      "details": {
+        "prior": "note",
+        "focused": "note",
+        "attrs": {
+          "disabled": true,
+          "busy": "true",
+          "name": "Done",
+          "rect": {
+            "x": 40,
+            "y": 296,
+            "width": 66.78125,
+            "height": 40,
+            "top": 296,
+            "right": 106.78125,
+            "bottom": 336,
+            "left": 40
+          }
+        },
+        "events": []
+      },
+      "at": "2026-11-29T17:39:14.015Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "repeat-and-final-focus",
+      "pass": false,
+      "details": {
+        "rounds": [
+          {
+            "visible": true,
+            "focus": "main-close",
+            "events": [
+              {
+                "stage": "consumerClick",
+                "type": "click",
+                "detail": 1,
+                "target": "main-close",
+                "time": 525.8999999761581
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 525.8999999761581
+              },
+              {
+                "stage": "onOpenChange",
+                "next": false,
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 525.8999999761581
+              }
+            ]
+          },
+          {
+            "visible": true,
+            "focus": "main-close",
+            "events": [
+              {
+                "stage": "consumerClick",
+                "type": "click",
+                "detail": 1,
+                "target": "main-close",
+                "time": 1192.199999988079
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 1192.300000011921
+              },
+              {
+                "stage": "onOpenChange",
+                "next": false,
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 1192.300000011921
+              }
+            ]
+          },
+          {
+            "visible": true,
+            "focus": "main-close",
+            "events": [
+              {
+                "stage": "consumerClick",
+                "type": "click",
+                "detail": 1,
+                "target": "main-close",
+                "time": 1859.8999999761581
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 1859.8999999761581
+              },
+              {
+                "stage": "onOpenChange",
+                "next": false,
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 1859.8999999761581
+              }
+            ]
+          }
+        ]
+      },
+      "at": "2026-11-29T17:39:16.133Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "native-form-fieldset-hidden",
+      "pass": false,
+      "details": {
+        "formsPass": true,
+        "samples": [
+          {
+            "id": "form-default",
+            "input": "Edited",
+            "events": [
+              {
+                "stage": "formDefault",
+                "time": 565.3000000119209
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 565.3000000119209
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "form-submit",
+            "input": "Edited",
+            "events": [
+              {
+                "stage": "formSubmitClick",
+                "time": 697.8000000119209
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 697.8999999761581
+              },
+              {
+                "stage": "submit",
+                "submitter": "form-submit",
+                "data": [
+                  [
+                    "note",
+                    "Edited"
+                  ],
+                  [
+                    "action",
+                    "close"
+                  ]
+                ],
+                "time": 699
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "bare-submit",
+            "input": "Edited",
+            "events": [
+              {
+                "stage": "bareSubmitClick",
+                "time": 830.3000000119209
+              },
+              {
+                "stage": "submit",
+                "submitter": "bare-submit",
+                "data": [
+                  [
+                    "note",
+                    "Edited"
+                  ],
+                  [
+                    "action",
+                    "close"
+                  ]
+                ],
+                "time": 830.3999999761581
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "form-reset",
+            "input": "Default",
+            "events": [
+              {
+                "stage": "formResetClick",
+                "time": 964
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 964.0999999642372
+              },
+              {
+                "stage": "reset",
+                "time": 964.0999999642372
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "bare-reset",
+            "input": "Default",
+            "events": [
+              {
+                "stage": "bareResetClick",
+                "time": 1097.5
+              },
+              {
+                "stage": "reset",
+                "time": 1097.5
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "fieldset-close",
+            "input": "Edited",
+            "events": [],
+            "visible": true,
+            "disabled": true
+          },
+          {
+            "id": "fieldset-bare",
+            "input": "Edited",
+            "events": [],
+            "visible": true,
+            "disabled": true
+          },
+          {
+            "id": "legend-close",
+            "input": "Edited",
+            "events": [
+              {
+                "stage": "legendClose",
+                "time": 1501.8999999761581
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 1501.8999999761581
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "legend-bare",
+            "input": "Edited",
+            "events": [
+              {
+                "stage": "legendBare",
+                "time": 1630.5999999642372
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "external-submit",
+            "input": "Edited",
+            "events": [
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 1763.5999999642372
+              },
+              {
+                "stage": "externalSubmit",
+                "submitter": "external-submit",
+                "data": [
+                  [
+                    "external",
+                    "Outside"
+                  ],
+                  [
+                    "action",
+                    "external"
+                  ]
+                ],
+                "time": 1763.699999988079
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          }
+        ],
+        "hidden": [
+          {
+            "id": "hidden-close",
+            "hidden": true,
+            "display": "flex",
+            "rect": {
+              "x": 166,
+              "y": 770.1875,
+              "width": 288,
+              "height": 40,
+              "top": 770.1875,
+              "right": 454,
+              "bottom": 810.1875,
+              "left": 166
+            },
+            "rendered": true,
+            "ariaHidden": null
+          },
+          {
+            "id": "hidden-bare",
+            "hidden": true,
+            "display": "none",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "rendered": false,
+            "ariaHidden": null
+          }
+        ],
+        "hiddenVisible": true,
+        "hiddenEvents": [
+          {
+            "stage": "hiddenClose",
+            "time": 1932.199999988079
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 1932.199999988079
+          }
+        ],
+        "hiddenFocus": "hidden-close"
+      },
+      "at": "2026-11-29T17:39:18.100Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "nested-owner",
+      "pass": false,
+      "details": {
+        "intermediate": {
+          "inner": true,
+          "outer": true,
+          "focus": "inner-close",
+          "events": [
+            {
+              "stage": "innerConsumer",
+              "time": 996.1000000238419
+            },
+            {
+              "stage": "innerClose",
+              "reason": "closeButtonClick",
+              "time": 996.2000000476837
+            }
+          ]
+        },
+        "finalEvents": [
+          {
+            "stage": "innerConsumer",
+            "time": 996.1000000238419
+          },
+          {
+            "stage": "innerClose",
+            "reason": "closeButtonClick",
+            "time": 996.2000000476837
+          },
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 1259.5
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 1259.5
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 1259.5
+          }
+        ],
+        "finalFocus": "main-close"
+      },
+      "at": "2026-11-29T17:39:19.589Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "dialog-composition",
+      "pass": false,
+      "details": {
+        "host": true,
+        "focus": "main-close",
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 612.1999999880791
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 612.1999999880791
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 612.1999999880791
+          }
+        ]
+      },
+      "at": "2026-11-29T17:39:20.468Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "modal-close-and-tab-containment",
+      "pass": false,
+      "details": {
+        "after": "",
+        "finalFocus": "main-close",
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 0,
+            "target": "main-close",
+            "time": 525.4000000357628
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 525.4000000357628
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 525.4000000357628
+          }
+        ]
+      },
+      "at": "2026-11-29T17:39:21.259Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "appearance-pairs",
+      "pass": true,
+      "details": {
+        "pairs": [
+          {
+            "variant": "filled",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 40,
+              "top": 320,
+              "right": 328,
+              "bottom": 360,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 372,
+              "width": 288,
+              "height": 40,
+              "top": 372,
+              "right": 328,
+              "bottom": 412,
+              "left": 40
+            },
+            "closeText": "Done",
+            "buttonText": "Done",
+            "role": null,
+            "name": null
+          },
+          {
+            "variant": "tonal",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 40,
+              "top": 320,
+              "right": 328,
+              "bottom": 360,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 372,
+              "width": 288,
+              "height": 40,
+              "top": 372,
+              "right": 328,
+              "bottom": 412,
+              "left": 40
+            },
+            "closeText": "Done",
+            "buttonText": "Done",
+            "role": null,
+            "name": null
+          },
+          {
+            "variant": "outlined",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 40,
+              "top": 320,
+              "right": 328,
+              "bottom": 360,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 372,
+              "width": 288,
+              "height": 40,
+              "top": 372,
+              "right": 328,
+              "bottom": 412,
+              "left": 40
+            },
+            "closeText": "Done",
+            "buttonText": "Done",
+            "role": null,
+            "name": null
+          },
+          {
+            "variant": "text",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 40,
+              "top": 320,
+              "right": 328,
+              "bottom": 360,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 372,
+              "width": 288,
+              "height": 40,
+              "top": 372,
+              "right": 328,
+              "bottom": 412,
+              "left": 40
+            },
+            "closeText": "Done",
+            "buttonText": "Done",
+            "role": null,
+            "name": null
+          },
+          {
+            "variant": "elevated",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 40,
+              "top": 320,
+              "right": 328,
+              "bottom": 360,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 372,
+              "width": 288,
+              "height": 40,
+              "top": 372,
+              "right": 328,
+              "bottom": 412,
+              "left": 40
+            },
+            "closeText": "Done",
+            "buttonText": "Done",
+            "role": null,
+            "name": null
+          },
+          {
+            "size": "extraSmall",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 32,
+              "top": 320,
+              "right": 328,
+              "bottom": 352,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 364,
+              "width": 288,
+              "height": 32,
+              "top": 364,
+              "right": 328,
+              "bottom": 396,
+              "left": 40
+            }
+          },
+          {
+            "size": "small",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 40,
+              "top": 320,
+              "right": 328,
+              "bottom": 360,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 372,
+              "width": 288,
+              "height": 40,
+              "top": 372,
+              "right": 328,
+              "bottom": 412,
+              "left": 40
+            }
+          },
+          {
+            "size": "medium",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 56,
+              "top": 320,
+              "right": 328,
+              "bottom": 376,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 388,
+              "width": 288,
+              "height": 56,
+              "top": 388,
+              "right": 328,
+              "bottom": 444,
+              "left": 40
+            }
+          },
+          {
+            "size": "large",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 96,
+              "top": 320,
+              "right": 328,
+              "bottom": 416,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 428,
+              "width": 288,
+              "height": 96,
+              "top": 428,
+              "right": 328,
+              "bottom": 524,
+              "left": 40
+            }
+          },
+          {
+            "size": "extraLarge",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 136,
+              "top": 320,
+              "right": 328,
+              "bottom": 456,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 468,
+              "width": 288,
+              "height": 136,
+              "top": 468,
+              "right": 328,
+              "bottom": 604,
+              "left": 40
+            }
+          }
+        ]
+      },
+      "at": "2026-11-29T17:39:26.510Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "compact-rtl-enlarged-resize",
+      "pass": false,
+      "details": {
+        "compact": {
+          "innerWidth": 320,
+          "clientWidth": 320,
+          "pageScrollWidth": 320,
+          "popup": {
+            "x": 8,
+            "y": 8,
+            "width": 304,
+            "height": 287.453125,
+            "top": 8,
+            "right": 312,
+            "bottom": 295.453125,
+            "left": 8
+          },
+          "close": {
+            "x": 24,
+            "y": 255,
+            "width": 272,
+            "height": 40,
+            "top": 255,
+            "right": 296,
+            "bottom": 295,
+            "left": 24
+          },
+          "scrollWidth": 400,
+          "clientWidthButton": 270,
+          "scrollHeight": 43,
+          "clientHeight": 38,
+          "hit": true,
+          "dir": "rtl",
+          "text": "Зберегти зміни й закрити налаштування",
+          "font": "28px"
+        },
+        "short": {
+          "innerWidth": 568,
+          "clientWidth": 568,
+          "pageScrollWidth": 568,
+          "popup": {
+            "x": 222,
+            "y": 39,
+            "width": 320,
+            "height": 256,
+            "top": 39,
+            "right": 542,
+            "bottom": 295,
+            "left": 222
+          },
+          "close": {
+            "x": 238,
+            "y": 255,
+            "width": 288,
+            "height": 40,
+            "top": 255,
+            "right": 526,
+            "bottom": 295,
+            "left": 238
+          },
+          "scrollWidth": 408,
+          "clientWidthButton": 286,
+          "scrollHeight": 43,
+          "clientHeight": 38,
+          "hit": true,
+          "dir": "rtl",
+          "text": "Зберегти зміни й закрити налаштування",
+          "font": "28px"
+        },
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 964
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 964
+          }
+        ]
+      },
+      "at": "2026-11-29T17:39:27.481Z"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "themes-accessibility-forced-colors",
+      "pass": true,
+      "details": {
+        "scans": [
+          {
+            "scheme": "light",
+            "styles": {
+              "color": "rgb(255, 247, 248)",
+              "background": "rgb(150, 65, 109)",
+              "font": "Roboto, system-ui, sans-serif",
+              "name": "Done",
+              "busy": null,
+              "focusVisible": false,
+              "pseudoOutline": "rgb(255, 247, 248) none 3px"
+            },
+            "violations": []
+          },
+          {
+            "scheme": "dark",
+            "styles": {
+              "color": "rgb(110, 52, 81)",
+              "background": "rgb(255, 192, 218)",
+              "font": "Roboto, system-ui, sans-serif",
+              "name": "Done",
+              "busy": null,
+              "focusVisible": false,
+              "pseudoOutline": "rgb(110, 52, 81) none 3px"
+            },
+            "violations": []
+          }
+        ],
+        "forced": {
+          "matches": true,
+          "supports": true,
+          "close": {
+            "color": "rgb(0, 0, 0)",
+            "bg": "rgb(255, 255, 255)",
+            "outline": "rgb(0, 0, 0) none 3px"
+          },
+          "native": {
+            "color": "rgb(0, 0, 0)",
+            "bg": "rgb(255, 255, 255)"
+          }
+        }
+      },
+      "at": "2026-11-29T17:39:29.553Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "environment",
+      "pass": true,
+      "details": {
+        "version": "157.0",
+        "os": "darwin",
+        "arch": "arm64"
+      },
+      "at": "2026-11-29T17:39:30.569Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "activation-pointer",
+      "pass": false,
+      "details": {
+        "before": {
+          "tag": "BUTTON",
+          "type": "button",
+          "role": null,
+          "nested": 0,
+          "id": "main-close",
+          "title": "Finish editing",
+          "custom": "forwarded",
+          "desc": "close-description",
+          "ref": true,
+          "connected": "true",
+          "rect": {
+            "x": 40,
+            "y": 296,
+            "width": 66.78334045410156,
+            "height": 40,
+            "top": 296,
+            "right": 106.78334045410156,
+            "bottom": 336,
+            "left": 40
+          },
+          "hit": true
+        },
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 853
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 853
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 853
+          }
+        ],
+        "focus": "main-close",
+        "visible": true
+      },
+      "at": "2026-11-29T17:39:31.746Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "activation-Enter",
+      "pass": false,
+      "details": {
+        "before": {
+          "tag": "BUTTON",
+          "type": "button",
+          "role": null,
+          "nested": 0,
+          "id": "main-close",
+          "title": "Finish editing",
+          "custom": "forwarded",
+          "desc": "close-description",
+          "ref": true,
+          "connected": "true",
+          "rect": {
+            "x": 40,
+            "y": 296,
+            "width": 66.78334045410156,
+            "height": 40,
+            "top": 296,
+            "right": 106.78334045410156,
+            "bottom": 336,
+            "left": 40
+          },
+          "hit": true
+        },
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 0,
+            "target": "main-close",
+            "time": 697
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 697
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 697
+          }
+        ],
+        "focus": "main-close",
+        "visible": true
+      },
+      "at": "2026-11-29T17:39:32.771Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "activation-Space",
+      "pass": false,
+      "details": {
+        "before": {
+          "tag": "BUTTON",
+          "type": "button",
+          "role": null,
+          "nested": 0,
+          "id": "main-close",
+          "title": "Finish editing",
+          "custom": "forwarded",
+          "desc": "close-description",
+          "ref": true,
+          "connected": "true",
+          "rect": {
+            "x": 40,
+            "y": 296,
+            "width": 66.78334045410156,
+            "height": 40,
+            "top": 296,
+            "right": 106.78334045410156,
+            "bottom": 336,
+            "left": 40
+          },
+          "hit": true
+        },
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 0,
+            "target": "main-close",
+            "time": 708
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 708
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 708
+          }
+        ],
+        "focus": "main-close",
+        "visible": true
+      },
+      "at": "2026-11-29T17:39:33.796Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "fresh-keyboard-entry-and-exit",
+      "pass": true,
+      "details": {
+        "firstTab": "opener",
+        "bareTab": "native-focus-control",
+        "bareOptionTab": "",
+        "focusTrace": [
+          {
+            "step": "firstTab",
+            "focus": "opener"
+          },
+          {
+            "step": "afterOpen",
+            "focus": "note"
+          },
+          {
+            "step": "tabFromNote",
+            "focus": "main-close"
+          },
+          {
+            "step": "shiftTabFromClose",
+            "focus": "note"
+          },
+          {
+            "step": "exit",
+            "focus": "after",
+            "popup": false
+          }
+        ],
+        "platformException": false
+      },
+      "at": "2026-11-29T17:39:34.618Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "cancel-click",
+      "pass": false,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 693
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": true,
+            "time": 693
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": true,
+            "time": 693
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:39:35.587Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "cancel-close",
+      "pass": true,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 682
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 682
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:39:36.534Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "cancel-change",
+      "pass": true,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 680
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 680
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 680
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:39:37.480Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "prevent-close",
+      "pass": true,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 676
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 676
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:39:38.554Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "prevent-change",
+      "pass": true,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 651
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 651
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 651
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:39:39.473Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "retain",
+      "pass": true,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 668
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 668
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 668
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:39:40.408Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "controlled",
+      "pass": false,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 690
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 690
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 690
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:39:41.369Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "disabled",
+      "pass": true,
+      "details": {
+        "prior": "note",
+        "focused": "note",
+        "attrs": {
+          "disabled": true,
+          "busy": null,
+          "name": "Done",
+          "rect": {
+            "x": 40,
+            "y": 296,
+            "width": 66.78334045410156,
+            "height": 40,
+            "top": 296,
+            "right": 106.78334045410156,
+            "bottom": 336,
+            "left": 40
+          }
+        },
+        "events": []
+      },
+      "at": "2026-11-29T17:39:42.174Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "loading",
+      "pass": true,
+      "details": {
+        "prior": "note",
+        "focused": "note",
+        "attrs": {
+          "disabled": true,
+          "busy": "true",
+          "name": "Done",
+          "rect": {
+            "x": 40,
+            "y": 296,
+            "width": 66.78334045410156,
+            "height": 40,
+            "top": 296,
+            "right": 106.78334045410156,
+            "bottom": 336,
+            "left": 40
+          }
+        },
+        "events": []
+      },
+      "at": "2026-11-29T17:39:43.032Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "repeat-and-final-focus",
+      "pass": false,
+      "details": {
+        "rounds": [
+          {
+            "visible": true,
+            "focus": "main-close",
+            "events": [
+              {
+                "stage": "consumerClick",
+                "type": "click",
+                "detail": 1,
+                "target": "main-close",
+                "time": 663
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 664
+              },
+              {
+                "stage": "onOpenChange",
+                "next": false,
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 664
+              }
+            ]
+          },
+          {
+            "visible": true,
+            "focus": "main-close",
+            "events": [
+              {
+                "stage": "consumerClick",
+                "type": "click",
+                "detail": 1,
+                "target": "main-close",
+                "time": 1367
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 1367
+              },
+              {
+                "stage": "onOpenChange",
+                "next": false,
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 1367
+              }
+            ]
+          },
+          {
+            "visible": true,
+            "focus": "main-close",
+            "events": [
+              {
+                "stage": "consumerClick",
+                "type": "click",
+                "detail": 1,
+                "target": "main-close",
+                "time": 2200
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 2200
+              },
+              {
+                "stage": "onOpenChange",
+                "next": false,
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 2200
+              }
+            ]
+          }
+        ]
+      },
+      "at": "2026-11-29T17:39:45.494Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "native-form-fieldset-hidden",
+      "pass": false,
+      "details": {
+        "formsPass": true,
+        "samples": [
+          {
+            "id": "form-default",
+            "input": "Edited",
+            "events": [
+              {
+                "stage": "formDefault",
+                "time": 691
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 691
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "form-submit",
+            "input": "Edited",
+            "events": [
+              {
+                "stage": "formSubmitClick",
+                "time": 826
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 826
+              },
+              {
+                "stage": "submit",
+                "submitter": "form-submit",
+                "data": [
+                  [
+                    "note",
+                    "Edited"
+                  ],
+                  [
+                    "action",
+                    "close"
+                  ]
+                ],
+                "time": 827
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "bare-submit",
+            "input": "Edited",
+            "events": [
+              {
+                "stage": "bareSubmitClick",
+                "time": 957
+              },
+              {
+                "stage": "submit",
+                "submitter": "bare-submit",
+                "data": [
+                  [
+                    "note",
+                    "Edited"
+                  ],
+                  [
+                    "action",
+                    "close"
+                  ]
+                ],
+                "time": 957
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "form-reset",
+            "input": "Default",
+            "events": [
+              {
+                "stage": "formResetClick",
+                "time": 1082
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 1082
+              },
+              {
+                "stage": "reset",
+                "time": 1082
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "bare-reset",
+            "input": "Default",
+            "events": [
+              {
+                "stage": "bareResetClick",
+                "time": 1208
+              },
+              {
+                "stage": "reset",
+                "time": 1208
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "fieldset-close",
+            "input": "Edited",
+            "events": [],
+            "visible": true,
+            "disabled": true
+          },
+          {
+            "id": "fieldset-bare",
+            "input": "Edited",
+            "events": [],
+            "visible": true,
+            "disabled": true
+          },
+          {
+            "id": "legend-close",
+            "input": "Edited",
+            "events": [
+              {
+                "stage": "legendClose",
+                "time": 1591
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 1591
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "legend-bare",
+            "input": "Edited",
+            "events": [
+              {
+                "stage": "legendBare",
+                "time": 1718
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "external-submit",
+            "input": "Edited",
+            "events": [
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 1845
+              },
+              {
+                "stage": "externalSubmit",
+                "submitter": "external-submit",
+                "data": [
+                  [
+                    "external",
+                    "Outside"
+                  ],
+                  [
+                    "action",
+                    "external"
+                  ]
+                ],
+                "time": 1845
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          }
+        ],
+        "hidden": [
+          {
+            "id": "hidden-close",
+            "hidden": true,
+            "display": "flex",
+            "rect": {
+              "x": 167,
+              "y": 724.2000122070312,
+              "width": 288,
+              "height": 40,
+              "top": 724.2000122070312,
+              "right": 455,
+              "bottom": 764.2000122070312,
+              "left": 167
+            },
+            "rendered": true,
+            "ariaHidden": null
+          },
+          {
+            "id": "hidden-bare",
+            "hidden": true,
+            "display": "none",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "rendered": false,
+            "ariaHidden": null
+          }
+        ],
+        "hiddenVisible": true,
+        "hiddenEvents": [
+          {
+            "stage": "hiddenClose",
+            "time": 1996
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 1996
+          }
+        ],
+        "hiddenFocus": "hidden-close"
+      },
+      "at": "2026-11-29T17:39:47.520Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "nested-owner",
+      "pass": false,
+      "details": {
+        "intermediate": {
+          "inner": true,
+          "outer": true,
+          "focus": "inner-close",
+          "events": [
+            {
+              "stage": "innerConsumer",
+              "time": 1061
+            },
+            {
+              "stage": "innerClose",
+              "reason": "closeButtonClick",
+              "time": 1062
+            }
+          ]
+        },
+        "finalEvents": [
+          {
+            "stage": "innerConsumer",
+            "time": 1061
+          },
+          {
+            "stage": "innerClose",
+            "reason": "closeButtonClick",
+            "time": 1062
+          },
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 1339
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 1339
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 1339
+          }
+        ],
+        "finalFocus": "main-close"
+      },
+      "at": "2026-11-29T17:39:49.101Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "dialog-composition",
+      "pass": false,
+      "details": {
+        "host": true,
+        "focus": "main-close",
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 1564
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 1564
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 1564
+          }
+        ]
+      },
+      "at": "2026-11-29T17:39:50.935Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "modal-close-and-tab-containment",
+      "pass": false,
+      "details": {
+        "after": "",
+        "finalFocus": "main-close",
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 0,
+            "target": "main-close",
+            "time": 711
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 711
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 711
+          }
+        ]
+      },
+      "at": "2026-11-29T17:39:51.919Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "appearance-pairs",
+      "pass": true,
+      "details": {
+        "pairs": [
+          {
+            "variant": "filled",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 40,
+              "top": 320,
+              "right": 328,
+              "bottom": 360,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 372,
+              "width": 288,
+              "height": 40,
+              "top": 372,
+              "right": 328,
+              "bottom": 412,
+              "left": 40
+            },
+            "closeText": "Done",
+            "buttonText": "Done",
+            "role": null,
+            "name": null
+          },
+          {
+            "variant": "tonal",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 40,
+              "top": 320,
+              "right": 328,
+              "bottom": 360,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 372,
+              "width": 288,
+              "height": 40,
+              "top": 372,
+              "right": 328,
+              "bottom": 412,
+              "left": 40
+            },
+            "closeText": "Done",
+            "buttonText": "Done",
+            "role": null,
+            "name": null
+          },
+          {
+            "variant": "outlined",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 40,
+              "top": 320,
+              "right": 328,
+              "bottom": 360,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 372,
+              "width": 288,
+              "height": 40,
+              "top": 372,
+              "right": 328,
+              "bottom": 412,
+              "left": 40
+            },
+            "closeText": "Done",
+            "buttonText": "Done",
+            "role": null,
+            "name": null
+          },
+          {
+            "variant": "text",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 40,
+              "top": 320,
+              "right": 328,
+              "bottom": 360,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 372,
+              "width": 288,
+              "height": 40,
+              "top": 372,
+              "right": 328,
+              "bottom": 412,
+              "left": 40
+            },
+            "closeText": "Done",
+            "buttonText": "Done",
+            "role": null,
+            "name": null
+          },
+          {
+            "variant": "elevated",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 40,
+              "top": 320,
+              "right": 328,
+              "bottom": 360,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 372,
+              "width": 288,
+              "height": 40,
+              "top": 372,
+              "right": 328,
+              "bottom": 412,
+              "left": 40
+            },
+            "closeText": "Done",
+            "buttonText": "Done",
+            "role": null,
+            "name": null
+          },
+          {
+            "size": "extraSmall",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 32,
+              "top": 320,
+              "right": 328,
+              "bottom": 352,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 364,
+              "width": 288,
+              "height": 32,
+              "top": 364,
+              "right": 328,
+              "bottom": 396,
+              "left": 40
+            }
+          },
+          {
+            "size": "small",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 40,
+              "top": 320,
+              "right": 328,
+              "bottom": 360,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 372,
+              "width": 288,
+              "height": 40,
+              "top": 372,
+              "right": 328,
+              "bottom": 412,
+              "left": 40
+            }
+          },
+          {
+            "size": "medium",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 56,
+              "top": 320,
+              "right": 328,
+              "bottom": 376,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 388,
+              "width": 288,
+              "height": 56,
+              "top": 388,
+              "right": 328,
+              "bottom": 444,
+              "left": 40
+            }
+          },
+          {
+            "size": "large",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 96,
+              "top": 320,
+              "right": 328,
+              "bottom": 416,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 428,
+              "width": 288,
+              "height": 96,
+              "top": 428,
+              "right": 328,
+              "bottom": 524,
+              "left": 40
+            }
+          },
+          {
+            "size": "extraLarge",
+            "close": {
+              "x": 40,
+              "y": 320,
+              "width": 288,
+              "height": 136,
+              "top": 320,
+              "right": 328,
+              "bottom": 456,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 468,
+              "width": 288,
+              "height": 136,
+              "top": 468,
+              "right": 328,
+              "bottom": 604,
+              "left": 40
+            }
+          }
+        ]
+      },
+      "at": "2026-11-29T17:39:58.753Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "compact-rtl-enlarged-resize",
+      "pass": false,
+      "details": {
+        "compact": {
+          "innerWidth": 320,
+          "clientWidth": 320,
+          "pageScrollWidth": 320,
+          "popup": {
+            "x": 8,
+            "y": 8,
+            "width": 304,
+            "height": 288.23333740234375,
+            "top": 8,
+            "right": 312,
+            "bottom": 296.23333740234375,
+            "left": 8
+          },
+          "close": {
+            "x": 24,
+            "y": 132,
+            "width": 272,
+            "height": 40,
+            "top": 132,
+            "right": 296,
+            "bottom": 172,
+            "left": 24
+          },
+          "scrollWidth": 416,
+          "clientWidthButton": 270,
+          "scrollHeight": 43,
+          "clientHeight": 38,
+          "hit": true,
+          "dir": "rtl",
+          "text": "Зберегти зміни й закрити налаштування",
+          "font": "28px"
+        },
+        "short": {
+          "innerWidth": 568,
+          "clientWidth": 568,
+          "pageScrollWidth": 568,
+          "popup": {
+            "x": 222,
+            "y": 40,
+            "width": 320,
+            "height": 256,
+            "top": 40,
+            "right": 542,
+            "bottom": 296,
+            "left": 222
+          },
+          "close": {
+            "x": 238,
+            "y": 164,
+            "width": 288,
+            "height": 40,
+            "top": 164,
+            "right": 526,
+            "bottom": 204,
+            "left": 238
+          },
+          "scrollWidth": 424,
+          "clientWidthButton": 286,
+          "scrollHeight": 43,
+          "clientHeight": 38,
+          "hit": true,
+          "dir": "rtl",
+          "text": "Зберегти зміни й закрити налаштування",
+          "font": "28px"
+        },
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 1135
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 1135
+          }
+        ]
+      },
+      "at": "2026-11-29T17:39:59.913Z"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "themes-accessibility-forced-colors",
+      "pass": true,
+      "details": {
+        "scans": [
+          {
+            "scheme": "light",
+            "styles": {
+              "color": "rgb(255, 247, 248)",
+              "background": "rgb(150, 65, 109)",
+              "font": "Roboto, system-ui, sans-serif",
+              "name": "Done",
+              "busy": null,
+              "focusVisible": false,
+              "pseudoOutline": "rgb(255, 247, 248) 3px"
+            },
+            "violations": []
+          },
+          {
+            "scheme": "dark",
+            "styles": {
+              "color": "rgb(110, 52, 81)",
+              "background": "rgb(255, 192, 218)",
+              "font": "Roboto, system-ui, sans-serif",
+              "name": "Done",
+              "busy": null,
+              "focusVisible": false,
+              "pseudoOutline": "rgb(110, 52, 81) 3px"
+            },
+            "violations": []
+          }
+        ],
+        "forced": {
+          "matches": true,
+          "supports": true,
+          "close": {
+            "color": "rgb(0, 0, 0)",
+            "bg": "rgb(233, 233, 237)",
+            "outline": "rgb(0, 0, 0) 3px"
+          },
+          "native": {
+            "color": "rgb(0, 0, 0)",
+            "bg": "rgb(233, 233, 237)"
+          }
+        }
+      },
+      "at": "2026-11-29T17:40:02.666Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "environment",
+      "pass": true,
+      "details": {
+        "version": "27.2",
+        "os": "darwin",
+        "arch": "arm64"
+      },
+      "at": "2026-11-29T17:40:03.448Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "activation-pointer",
+      "pass": false,
+      "details": {
+        "before": {
+          "tag": "BUTTON",
+          "type": "button",
+          "role": null,
+          "nested": 0,
+          "id": "main-close",
+          "title": "Finish editing",
+          "custom": "forwarded",
+          "desc": "close-description",
+          "ref": true,
+          "connected": "true",
+          "rect": {
+            "x": 40,
+            "y": 308,
+            "width": 66.78125,
+            "height": 40,
+            "top": 308,
+            "right": 106.78125,
+            "bottom": 348,
+            "left": 40
+          },
+          "hit": true
+        },
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 839
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 839
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 839
+          }
+        ],
+        "focus": "main-close",
+        "visible": true
+      },
+      "at": "2026-11-29T17:40:04.613Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "activation-Enter",
+      "pass": false,
+      "details": {
+        "before": {
+          "tag": "BUTTON",
+          "type": "button",
+          "role": null,
+          "nested": 0,
+          "id": "main-close",
+          "title": "Finish editing",
+          "custom": "forwarded",
+          "desc": "close-description",
+          "ref": true,
+          "connected": "true",
+          "rect": {
+            "x": 40,
+            "y": 308,
+            "width": 66.78125,
+            "height": 40,
+            "top": 308,
+            "right": 106.78125,
+            "bottom": 348,
+            "left": 40
+          },
+          "hit": true
+        },
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 0,
+            "target": "main-close",
+            "time": 680
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 680
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 680
+          }
+        ],
+        "focus": "main-close",
+        "visible": true
+      },
+      "at": "2026-11-29T17:40:05.617Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "activation-Space",
+      "pass": false,
+      "details": {
+        "before": {
+          "tag": "BUTTON",
+          "type": "button",
+          "role": null,
+          "nested": 0,
+          "id": "main-close",
+          "title": "Finish editing",
+          "custom": "forwarded",
+          "desc": "close-description",
+          "ref": true,
+          "connected": "true",
+          "rect": {
+            "x": 40,
+            "y": 308,
+            "width": 66.78125,
+            "height": 40,
+            "top": 308,
+            "right": 106.78125,
+            "bottom": 348,
+            "left": 40
+          },
+          "hit": true
+        },
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 0,
+            "target": "main-close",
+            "time": 659
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 659
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 659
+          }
+        ],
+        "focus": "main-close",
+        "visible": true
+      },
+      "at": "2026-11-29T17:40:06.594Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "fresh-keyboard-entry-and-exit",
+      "pass": true,
+      "details": {
+        "firstTab": "opener",
+        "bareTab": "",
+        "bareOptionTab": "native-focus-control",
+        "focusTrace": [
+          {
+            "step": "firstTab",
+            "focus": "opener"
+          },
+          {
+            "step": "afterOpen",
+            "focus": "note"
+          },
+          {
+            "step": "tabFromNote",
+            "focus": "main-close"
+          },
+          {
+            "step": "shiftTabFromClose",
+            "focus": "note"
+          },
+          {
+            "step": "exit",
+            "focus": "after",
+            "popup": false
+          }
+        ],
+        "platformException": false
+      },
+      "at": "2026-11-29T17:40:07.384Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "cancel-click",
+      "pass": false,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 693
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": true,
+            "time": 694
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": true,
+            "time": 694
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:40:08.349Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "cancel-close",
+      "pass": true,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 662
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 662
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:40:09.283Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "cancel-change",
+      "pass": true,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 701
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 701
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 701
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:40:10.253Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "prevent-close",
+      "pass": true,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 647
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 647
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:40:11.158Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "prevent-change",
+      "pass": true,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 664
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 664
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 664
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:40:12.100Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "retain",
+      "pass": true,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 662
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 662
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 662
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:40:13.033Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "controlled",
+      "pass": false,
+      "details": {
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 711
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 711
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 711
+          }
+        ],
+        "visible": true,
+        "focus": "note"
+      },
+      "at": "2026-11-29T17:40:14.023Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "disabled",
+      "pass": true,
+      "details": {
+        "prior": "note",
+        "focused": "note",
+        "attrs": {
+          "disabled": true,
+          "busy": null,
+          "name": "Done",
+          "rect": {
+            "x": 40,
+            "y": 308,
+            "width": 66.78125,
+            "height": 40,
+            "top": 308,
+            "right": 106.78125,
+            "bottom": 348,
+            "left": 40
+          }
+        },
+        "events": []
+      },
+      "at": "2026-11-29T17:40:14.864Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "loading",
+      "pass": true,
+      "details": {
+        "prior": "note",
+        "focused": "note",
+        "attrs": {
+          "disabled": true,
+          "busy": "true",
+          "name": "Done",
+          "rect": {
+            "x": 40,
+            "y": 308,
+            "width": 66.78125,
+            "height": 40,
+            "top": 308,
+            "right": 106.78125,
+            "bottom": 348,
+            "left": 40
+          }
+        },
+        "events": []
+      },
+      "at": "2026-11-29T17:40:15.709Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "repeat-and-final-focus",
+      "pass": false,
+      "details": {
+        "rounds": [
+          {
+            "visible": true,
+            "focus": "main-close",
+            "events": [
+              {
+                "stage": "consumerClick",
+                "type": "click",
+                "detail": 1,
+                "target": "main-close",
+                "time": 709
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 709
+              },
+              {
+                "stage": "onOpenChange",
+                "next": false,
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 709
+              }
+            ]
+          },
+          {
+            "visible": true,
+            "focus": "main-close",
+            "events": [
+              {
+                "stage": "consumerClick",
+                "type": "click",
+                "detail": 1,
+                "target": "main-close",
+                "time": 1421
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 1421
+              },
+              {
+                "stage": "onOpenChange",
+                "next": false,
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 1421
+              }
+            ]
+          },
+          {
+            "visible": true,
+            "focus": "main-close",
+            "events": [
+              {
+                "stage": "consumerClick",
+                "type": "click",
+                "detail": 1,
+                "target": "main-close",
+                "time": 2108
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 2108
+              },
+              {
+                "stage": "onOpenChange",
+                "next": false,
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 2108
+              }
+            ]
+          }
+        ]
+      },
+      "at": "2026-11-29T17:40:18.088Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "native-form-fieldset-hidden",
+      "pass": false,
+      "details": {
+        "formsPass": true,
+        "samples": [
+          {
+            "id": "form-default",
+            "input": "Edited",
+            "events": [
+              {
+                "stage": "formDefault",
+                "time": 701
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 701
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "form-submit",
+            "input": "Edited",
+            "events": [
+              {
+                "stage": "formSubmitClick",
+                "time": 835
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 835
+              },
+              {
+                "stage": "submit",
+                "submitter": "form-submit",
+                "data": [
+                  [
+                    "note",
+                    "Edited"
+                  ],
+                  [
+                    "action",
+                    "close"
+                  ]
+                ],
+                "time": 835
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "bare-submit",
+            "input": "Edited",
+            "events": [
+              {
+                "stage": "bareSubmitClick",
+                "time": 970
+              },
+              {
+                "stage": "submit",
+                "submitter": "bare-submit",
+                "data": [
+                  [
+                    "note",
+                    "Edited"
+                  ],
+                  [
+                    "action",
+                    "close"
+                  ]
+                ],
+                "time": 970
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "form-reset",
+            "input": "Default",
+            "events": [
+              {
+                "stage": "formResetClick",
+                "time": 1136
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 1136
+              },
+              {
+                "stage": "reset",
+                "time": 1136
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "bare-reset",
+            "input": "Default",
+            "events": [
+              {
+                "stage": "bareResetClick",
+                "time": 1266
+              },
+              {
+                "stage": "reset",
+                "time": 1266
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "fieldset-close",
+            "input": "Edited",
+            "events": [],
+            "visible": true,
+            "disabled": true
+          },
+          {
+            "id": "fieldset-bare",
+            "input": "Edited",
+            "events": [],
+            "visible": true,
+            "disabled": true
+          },
+          {
+            "id": "legend-close",
+            "input": "Edited",
+            "events": [
+              {
+                "stage": "legendClose",
+                "time": 1701
+              },
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 1702
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "legend-bare",
+            "input": "Edited",
+            "events": [
+              {
+                "stage": "legendBare",
+                "time": 1829
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          },
+          {
+            "id": "external-submit",
+            "input": "Edited",
+            "events": [
+              {
+                "stage": "onClose",
+                "reason": "closeButtonClick",
+                "type": "click",
+                "native": true,
+                "constructor": "PointerEvent",
+                "prevented": false,
+                "time": 1967
+              },
+              {
+                "stage": "externalSubmit",
+                "submitter": "external-submit",
+                "data": [
+                  [
+                    "external",
+                    "Outside"
+                  ],
+                  [
+                    "action",
+                    "external"
+                  ]
+                ],
+                "time": 1968
+              }
+            ],
+            "visible": true,
+            "disabled": false
+          }
+        ],
+        "hidden": [
+          {
+            "id": "hidden-close",
+            "hidden": true,
+            "display": "flex",
+            "rect": {
+              "x": 166,
+              "y": 775.1875,
+              "width": 288,
+              "height": 40,
+              "top": 775.1875,
+              "right": 454,
+              "bottom": 815.1875,
+              "left": 166
+            },
+            "rendered": true,
+            "ariaHidden": null
+          },
+          {
+            "id": "hidden-bare",
+            "hidden": true,
+            "display": "none",
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "rendered": false,
+            "ariaHidden": null
+          }
+        ],
+        "hiddenVisible": true,
+        "hiddenEvents": [
+          {
+            "stage": "hiddenClose",
+            "time": 2134
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 2134
+          }
+        ],
+        "hiddenFocus": "hidden-close"
+      },
+      "at": "2026-11-29T17:40:20.271Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "nested-owner",
+      "pass": false,
+      "details": {
+        "intermediate": {
+          "inner": true,
+          "outer": true,
+          "focus": "inner-close",
+          "events": [
+            {
+              "stage": "innerConsumer",
+              "time": 1088
+            },
+            {
+              "stage": "innerClose",
+              "reason": "closeButtonClick",
+              "time": 1088
+            }
+          ]
+        },
+        "finalEvents": [
+          {
+            "stage": "innerConsumer",
+            "time": 1088
+          },
+          {
+            "stage": "innerClose",
+            "reason": "closeButtonClick",
+            "time": 1088
+          },
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 1349
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 1349
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 1349
+          }
+        ],
+        "finalFocus": "main-close"
+      },
+      "at": "2026-11-29T17:40:21.855Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "dialog-composition",
+      "pass": false,
+      "details": {
+        "host": true,
+        "focus": "main-close",
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 1603
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 1603
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 1603
+          }
+        ]
+      },
+      "at": "2026-11-29T17:40:23.736Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "modal-close-and-tab-containment",
+      "pass": false,
+      "details": {
+        "after": "",
+        "finalFocus": "main-close",
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 0,
+            "target": "main-close",
+            "time": 688
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 688
+          },
+          {
+            "stage": "onOpenChange",
+            "next": false,
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 688
+          }
+        ]
+      },
+      "at": "2026-11-29T17:40:24.696Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "appearance-pairs",
+      "pass": true,
+      "details": {
+        "pairs": [
+          {
+            "variant": "filled",
+            "close": {
+              "x": 40,
+              "y": 332,
+              "width": 288,
+              "height": 40,
+              "top": 332,
+              "right": 328,
+              "bottom": 372,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 384,
+              "width": 288,
+              "height": 40,
+              "top": 384,
+              "right": 328,
+              "bottom": 424,
+              "left": 40
+            },
+            "closeText": "Done",
+            "buttonText": "Done",
+            "role": null,
+            "name": null
+          },
+          {
+            "variant": "tonal",
+            "close": {
+              "x": 40,
+              "y": 332,
+              "width": 288,
+              "height": 40,
+              "top": 332,
+              "right": 328,
+              "bottom": 372,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 384,
+              "width": 288,
+              "height": 40,
+              "top": 384,
+              "right": 328,
+              "bottom": 424,
+              "left": 40
+            },
+            "closeText": "Done",
+            "buttonText": "Done",
+            "role": null,
+            "name": null
+          },
+          {
+            "variant": "outlined",
+            "close": {
+              "x": 40,
+              "y": 332,
+              "width": 288,
+              "height": 40,
+              "top": 332,
+              "right": 328,
+              "bottom": 372,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 384,
+              "width": 288,
+              "height": 40,
+              "top": 384,
+              "right": 328,
+              "bottom": 424,
+              "left": 40
+            },
+            "closeText": "Done",
+            "buttonText": "Done",
+            "role": null,
+            "name": null
+          },
+          {
+            "variant": "text",
+            "close": {
+              "x": 40,
+              "y": 332,
+              "width": 288,
+              "height": 40,
+              "top": 332,
+              "right": 328,
+              "bottom": 372,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 384,
+              "width": 288,
+              "height": 40,
+              "top": 384,
+              "right": 328,
+              "bottom": 424,
+              "left": 40
+            },
+            "closeText": "Done",
+            "buttonText": "Done",
+            "role": null,
+            "name": null
+          },
+          {
+            "variant": "elevated",
+            "close": {
+              "x": 40,
+              "y": 332,
+              "width": 288,
+              "height": 40,
+              "top": 332,
+              "right": 328,
+              "bottom": 372,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 384,
+              "width": 288,
+              "height": 40,
+              "top": 384,
+              "right": 328,
+              "bottom": 424,
+              "left": 40
+            },
+            "closeText": "Done",
+            "buttonText": "Done",
+            "role": null,
+            "name": null
+          },
+          {
+            "size": "extraSmall",
+            "close": {
+              "x": 40,
+              "y": 332,
+              "width": 288,
+              "height": 32,
+              "top": 332,
+              "right": 328,
+              "bottom": 364,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 376,
+              "width": 288,
+              "height": 32,
+              "top": 376,
+              "right": 328,
+              "bottom": 408,
+              "left": 40
+            }
+          },
+          {
+            "size": "small",
+            "close": {
+              "x": 40,
+              "y": 332,
+              "width": 288,
+              "height": 40,
+              "top": 332,
+              "right": 328,
+              "bottom": 372,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 384,
+              "width": 288,
+              "height": 40,
+              "top": 384,
+              "right": 328,
+              "bottom": 424,
+              "left": 40
+            }
+          },
+          {
+            "size": "medium",
+            "close": {
+              "x": 40,
+              "y": 332,
+              "width": 288,
+              "height": 56,
+              "top": 332,
+              "right": 328,
+              "bottom": 388,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 400,
+              "width": 288,
+              "height": 56,
+              "top": 400,
+              "right": 328,
+              "bottom": 456,
+              "left": 40
+            }
+          },
+          {
+            "size": "large",
+            "close": {
+              "x": 40,
+              "y": 332,
+              "width": 288,
+              "height": 96,
+              "top": 332,
+              "right": 328,
+              "bottom": 428,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 440,
+              "width": 288,
+              "height": 96,
+              "top": 440,
+              "right": 328,
+              "bottom": 536,
+              "left": 40
+            }
+          },
+          {
+            "size": "extraLarge",
+            "close": {
+              "x": 40,
+              "y": 332,
+              "width": 288,
+              "height": 136,
+              "top": 332,
+              "right": 328,
+              "bottom": 468,
+              "left": 40
+            },
+            "button": {
+              "x": 40,
+              "y": 480,
+              "width": 288,
+              "height": 136,
+              "top": 480,
+              "right": 328,
+              "bottom": 616,
+              "left": 40
+            }
+          }
+        ]
+      },
+      "at": "2026-11-29T17:40:31.181Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "compact-rtl-enlarged-resize",
+      "pass": false,
+      "details": {
+        "compact": {
+          "innerWidth": 320,
+          "clientWidth": 320,
+          "pageScrollWidth": 320,
+          "popup": {
+            "x": 8,
+            "y": 8,
+            "width": 304,
+            "height": 302.046875,
+            "top": 8,
+            "right": 312,
+            "bottom": 310.046875,
+            "left": 8
+          },
+          "close": {
+            "x": 24,
+            "y": 270,
+            "width": 272,
+            "height": 40,
+            "top": 270,
+            "right": 296,
+            "bottom": 310,
+            "left": 24
+          },
+          "scrollWidth": 400,
+          "clientWidthButton": 270,
+          "scrollHeight": 43,
+          "clientHeight": 38,
+          "hit": true,
+          "dir": "rtl",
+          "text": "Зберегти зміни й закрити налаштування",
+          "font": "28px"
+        },
+        "short": {
+          "innerWidth": 568,
+          "clientWidth": 568,
+          "pageScrollWidth": 568,
+          "popup": {
+            "x": 222,
+            "y": 54,
+            "width": 320,
+            "height": 256,
+            "top": 54,
+            "right": 542,
+            "bottom": 310,
+            "left": 222
+          },
+          "close": {
+            "x": 238,
+            "y": 162,
+            "width": 288,
+            "height": 40,
+            "top": 162,
+            "right": 526,
+            "bottom": 202,
+            "left": 238
+          },
+          "scrollWidth": 408,
+          "clientWidthButton": 286,
+          "scrollHeight": 43,
+          "clientHeight": 38,
+          "hit": true,
+          "dir": "rtl",
+          "text": "Зберегти зміни й закрити налаштування",
+          "font": "28px"
+        },
+        "events": [
+          {
+            "stage": "consumerClick",
+            "type": "click",
+            "detail": 1,
+            "target": "main-close",
+            "time": 1113
+          },
+          {
+            "stage": "onClose",
+            "reason": "closeButtonClick",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "prevented": false,
+            "time": 1113
+          }
+        ]
+      },
+      "at": "2026-11-29T17:40:32.303Z"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "themes-accessibility-forced-colors",
+      "pass": true,
+      "details": {
+        "scans": [
+          {
+            "scheme": "light",
+            "styles": {
+              "color": "rgb(255, 247, 248)",
+              "background": "rgb(150, 65, 109)",
+              "font": "Roboto, system-ui, sans-serif",
+              "name": "Done",
+              "busy": null,
+              "focusVisible": false,
+              "pseudoOutline": "3px none rgb(255, 247, 248)"
+            },
+            "violations": []
+          },
+          {
+            "scheme": "dark",
+            "styles": {
+              "color": "rgb(110, 52, 81)",
+              "background": "rgb(255, 192, 218)",
+              "font": "Roboto, system-ui, sans-serif",
+              "name": "Done",
+              "busy": null,
+              "focusVisible": false,
+              "pseudoOutline": "3px none rgb(110, 52, 81)"
+            },
+            "violations": []
+          }
+        ],
+        "forced": {
+          "matches": true,
+          "supports": false,
+          "close": {
+            "color": "rgba(0, 0, 0, 0.847)",
+            "bg": "rgb(192, 192, 192)",
+            "outline": "3px none rgba(0, 0, 0, 0.847)"
+          },
+          "native": {
+            "color": "rgba(0, 0, 0, 0.847)",
+            "bg": "rgb(192, 192, 192)"
+          }
+        }
+      },
+      "at": "2026-11-29T17:40:34.898Z"
+    }
+  ],
+  "consoles": []
+}

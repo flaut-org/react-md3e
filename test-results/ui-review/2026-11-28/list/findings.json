@@ -1,0 +1,203 @@
+[
+  {
+    "id": "LIST-001",
+    "component": "List",
+    "title": "List overrides the native hidden attribute and leaves hidden content visible and operable",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Both static and selectable List roots accept and forward hidden=true, but their default flex styling overrides the browser hidden presentation. The roots have rendered boxes, appear in accessibility snapshots, and allow real keyboard/click interaction. An equivalent bare ul hidden has no rendered box. No consumer display override is present.",
+    "steps": [
+      "Render a bare <ul hidden> control beside <List hidden> containing an action ListItem and <List hidden selectionMode=\"single\" aria-label=\"Hidden choices\"> containing two valued ListItems.",
+      "Load the built package with its automatically imported CSS in Chromium, Firefox or WebKit.",
+      "Observe the library lists, Tab from the preceding control into the action list, click its action, then click an alternative option in the selectable hidden list.",
+      "Replay: isolated harness-v2.html?case=native; static-hidden and selection-hidden are the library roots and native-hidden is the bare control."
+    ],
+    "expected": "Ordinary hidden=true roots should match native ul behavior: no visible rendered box, no accessibility exposure, and no operable descendant focus/click targets until hidden is removed.",
+    "actual": "Bare ul display:none/0 client rects; both List roots display:flex/1 client rect. Tab enters the static hidden action, a real click emits its callback, and the hidden selection alternative becomes aria-selected=true.",
+    "environment": {
+      "os": "macOS arm64",
+      "node": "26.13.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "consumer": "built public @flaut-travel/react-md3e via isolated Vite harness v1/v2",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435"
+    },
+    "invariantIds": [
+      "LST-11"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/list.md",
+        "note": "Local audited HEAD: native ul props apply to root; static and selectable modes both accepted."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Accessible Living Standard updated 2026-11-27; ordinary hidden state should not render; author CSS must preserve it."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/list/images/chromium-hidden-isolated.png",
+      "test-results/ui-review/2026-11-28/list/images/firefox-hidden-isolated.png",
+      "test-results/ui-review/2026-11-28/list/images/webkit-hidden-isolated.png",
+      "test-results/ui-review/2026-11-28/list/raw/followup-results.json",
+      "test-results/ui-review/2026-11-28/list/raw/behavior-results.json",
+      "test-results/ui-review/2026-11-28/list/harness-v2.tsx"
+    ],
+    "rootCause": "The List root author class in list.styles.ts unconditionally sets display:flex, overriding the user-agent hidden display:none rule without an author hidden-state rule.",
+    "suggestedSolution": "Preserve native hidden-state presentation at the List root while retaining default flex layout for visible roots; handle ordinary hidden independently of any supported hidden-until-found behavior.",
+    "acceptanceCriteria": [
+      "Static and selectable List with ordinary hidden=true render no visible box and expose no interactive descendants in all three engines.",
+      "Equivalent bare ul controls and library roots agree on actual visibility and focus/hit behavior without consumer display overrides.",
+      "Removing hidden restores the existing List layout and selection behavior.",
+      "Native inert/ref/class/style/events and documented disabled/readOnly semantics continue to work."
+    ],
+    "regressionRecommendations": [
+      "Add a List native-hidden regression linked to LST-11/new registry requirement, with a bare ul control.",
+      "Use actual geometry, accessibility snapshots and real focus/click checks rather than attribute presence alone.",
+      "Consolidate only components independently shown to have the same author-display mechanism."
+    ],
+    "affectedComponents": [
+      "List"
+    ]
+  },
+  {
+    "id": "LIST-002",
+    "component": "List",
+    "title": "Mouse-first selection leaves a stale List tab stop and prevents immediate Tab exit",
+    "category": "accessibility",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The selected-entry adapter and roving focus diverge when the first interaction is a mouse selection. With initial Café selected, clicking earlier Alpha leaves Café as the tab stop although Alpha is selected/focused; Tab enters Café instead of leaving the list. Clicking later Delta can leave two enabled stops and Shift+Tab revisits Café in Chromium/Firefox. A healthy control that enters once via keyboard before clicking exits correctly.",
+    "steps": [
+      "Render a single-selection List with initial value Café and enabled Alpha before Café plus Delta after it. Put ordinary explicitly tabbable native boundaries before and after the group.",
+      "Reload and, before ever entering the List with a keyboard, click Alpha. Wait for animations to settle.",
+      "Press Tab: observe focus moving to the old unselected Café instead of the following external control.",
+      "In a fresh load, click Delta first and press Shift+Tab in Chromium/Firefox: focus also moves to stale Café.",
+      "Control: enter by Tab before clicking the same option; the direct exit then works. Replay harness-v2.html; full cases are in scripts/final-probes.ts."
+    ],
+    "expected": "Selection and roving focus should stay synchronized after pointer input. A composite List has one enabled entry stop; Tab/Shift+Tab should leave from the current option according to ordinary native traversal, and later reentry should reach the enabled selected option.",
+    "actual": "All three engines reproduce Alpha selected/focused with only Café tabindex=0; forward Tab focuses Café. Later Delta has both Café and Delta tabindex=0; reverse path reproduces Chromium/Firefox. State/callback values remain correct. Waiting 500ms does not resolve it.",
+    "environment": {
+      "os": "macOS arm64",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "scope": "forward Alpha path all three engines; reverse Delta path Chromium/Firefox only",
+      "consumer": "immutable public-package harness v2, fixed controlled initial Café",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435"
+    },
+    "invariantIds": [
+      "LST-04",
+      "LST-06"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/list.md",
+        "note": "Local audited HEAD promises selected/first-enabled entry, one external stop, native Tab exit and separate focus/selection."
+      },
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/listbox/",
+        "note": "Accessible APG focus/selection and selected-entry composite contract; arrow navigation and selection are distinct."
+      },
+      {
+        "url": "https://m3.material.io/components/lists/accessibility",
+        "note": "Rendered in real Chromium before component UI: list entry selected/first item and internal arrow navigation."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/list/images/focus-defect-webkit-alpha-mouse-first.png",
+      "test-results/ui-review/2026-11-28/list/images/focus-defect-chromium-delta-mouse-first.png",
+      "test-results/ui-review/2026-11-28/list/raw/final-probes.json",
+      "test-results/ui-review/2026-11-28/list/raw/followup-results.json",
+      "test-results/ui-review/2026-11-28/list/raw/webkit-reverse-native-control.json",
+      "test-results/ui-review/2026-11-28/list/scripts/final-probes.ts"
+    ],
+    "rootCause": "The public behavior is confirmed. Inspection identifies direct tabindex mutation by useListEntryFocus outside the group while Base UI retains its own roving state; stale entries are not synchronized while focus is inside. Exact implementation correction needs review.",
+    "suggestedSolution": "Synchronize selected-entry focus with the interaction primitive’s roving focus after pointer-first activation without retaining stale manual tab indices. Preserve existing programmatic value/filter/reentry behavior and avoid adding extra stops.",
+    "acceptanceCriteria": [
+      "On a fresh load, mouse-selecting an earlier enabled item followed by Tab leaves directly to the next external control in Chromium, Firefox and WebKit.",
+      "Mouse-selecting a later item followed by Shift+Tab leaves directly where equivalent native traversal supports that path; retain a native WebKit control for its mouse-origin reverse behavior.",
+      "After exit, reentry focuses the current enabled selected option and exposes one enabled external stop.",
+      "Existing keyboard-first navigation, selected-entry, filtering, programmatic changes and disabled/readOnly behavior still pass."
+    ],
+    "regressionRecommendations": [
+      "Add mouse-first tests with initial selected value different from the primitive’s first enabled item; do not first enter the group by keyboard.",
+      "Cover pointer choice on both sides of the selected value and compare native Tab boundaries.",
+      "Record actual activeElement and enabled tab stops; include a keyboard-entered healthy control and frozen controlled-state control."
+    ],
+    "affectedComponents": [
+      "List"
+    ]
+  },
+  {
+    "id": "LIST-003",
+    "component": "List",
+    "title": "Default List radio indicator still fades when reduced motion is enabled",
+    "category": "specification deviation",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "Under prefers-reduced-motion: reduce, the List row and indicator element report transition:none, but the default single-select radio indicator’s ::after still has an opacity transition of 150ms. Native animation effects and intermediate opacity are recorded. This is a discrepancy with the library’s documented transition-disable behavior, not a claim that an opacity-only fade itself violates WCAG.",
+    "steps": [
+      "Emulate prefers-reduced-motion: reduce in Chromium.",
+      "Render a default single-selection List and click a different enabled option.",
+      "Inspect the selected radio indicator’s ::after computed transition and native getAnimations({subtree:true}) effect while it changes.",
+      "Compare row/indicator-element transition:none against pseudo-element opacity0.15s and duration150ms. Replay scripts/last-controls.ts and scripts/final-probes.ts."
+    ],
+    "expected": "Under the documented reduced-motion contract and LST-10, decorative List transitions should be disabled consistently, including the default radio dot pseudo-element.",
+    "actual": "The reduced query matches; row transition:none and indicator transition:none, but radio ::after computes opacity0.15s with a running 150ms CSS transition from opacity0 to1. Root/row geometry is stable and ripple is absent.",
+    "environment": {
+      "os": "macOS arm64",
+      "browser": "Chromium 156.0.8078.4",
+      "reducedMotion": "reduce",
+      "indicator": "default single-selection radio",
+      "consumer": "built public-package harness v2",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435"
+    },
+    "invariantIds": [
+      "LST-10"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/list.md",
+        "note": "Local audited HEAD Appearance and interaction: reduced motion disables ripple/transitions; exact source of the scoped requirement."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/selection-indicator/selection-indicator.styles.ts",
+        "note": "Local source inspection after initial discovery: radio pseudo selector has greater specificity than generic reduced pseudo override. Source explains mechanism, not correctness oracle."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/list/raw/last-controls.json",
+      "test-results/ui-review/2026-11-28/list/raw/final-probes.json",
+      "test-results/ui-review/2026-11-28/list/raw/poses-reduce-outbound.json",
+      "test-results/ui-review/2026-11-28/list/images/native-motion-reduced-contact.png",
+      "test-results/ui-review/2026-11-28/list/images/chromium-touch.png",
+      "test-results/ui-review/2026-11-28/list/raw/motion-reduce.webm"
+    ],
+    "rootCause": "SelectionIndicator’s [data-indicator=\"radio\"]::after transition selector is more specific than the generic reduced-motion ::after override, so opacity retains its normal transition.",
+    "suggestedSolution": "Make the reduced-motion policy and pseudo-element behavior agree. If transitions remain disabled as documented, ensure the reduced radio pseudo rule overrides the normal selector. Keep any deliberate effects exception explicit in the contract rather than silently relying on specificity.",
+    "acceptanceCriteria": [
+      "Under the current documented policy, the radio dot pseudo-element has no running opacity transition in reduced mode.",
+      "Normal mode retains the intended indicator/row presentation and the stationary List spatial contract.",
+      "Row/ripple/indicator behavior and actual accessibility states remain correct after selection.",
+      "Any intentional opacity-only reduced-motion exception is explicitly specified and independently reviewed before changing the oracle."
+    ],
+    "regressionRecommendations": [
+      "Measure actual pseudo-element transition/native animation effects, not only the row transition-duration.",
+      "Check shared SelectionIndicator consumers through their own independently derived component contracts before consolidating cross-component impact.",
+      "Retain normal/reduced native-frame and actual state evidence."
+    ],
+    "affectedComponents": [
+      "List"
+    ]
+  }
+]

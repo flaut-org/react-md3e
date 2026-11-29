@@ -1,0 +1,909 @@
+{
+  "time": "2026-11-28T21:12:04.816Z",
+  "assertions": [
+    {
+      "name": "chromium SF-01 default corners",
+      "status": "PASS",
+      "detail": [
+        "0px",
+        "4px",
+        "8px",
+        "12px",
+        "16px",
+        "20px",
+        "28px",
+        "32px",
+        "48px",
+        "9999px"
+      ]
+    },
+    {
+      "name": "chromium SF-01 custom corners",
+      "status": "PASS",
+      "detail": [
+        "0px",
+        "4px",
+        "8px",
+        "18px",
+        "16px",
+        "23px",
+        "28px",
+        "37px",
+        "53px",
+        "9999px"
+      ]
+    },
+    {
+      "name": "chromium SF-02 paired role colors",
+      "status": "PASS",
+      "detail": {
+        "samples": 85,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "chromium SF-03 elevation",
+      "status": "PASS",
+      "detail": {
+        "shadowCount": 6
+      }
+    },
+    {
+      "name": "chromium SF-03 outline",
+      "status": "PASS",
+      "detail": {
+        "rect": {
+          "x": 24,
+          "y": 724,
+          "width": 250,
+          "height": 72,
+          "right": 274,
+          "bottom": 796
+        },
+        "background": "rgb(232, 222, 248)",
+        "color": "rgb(85, 79, 99)",
+        "radius": "12px",
+        "border": "1px solid rgb(181, 176, 187)",
+        "borderColor": "rgb(181, 176, 187)",
+        "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+        "display": "block",
+        "overflow": "visible",
+        "padding": "16px",
+        "fontSize": "16px",
+        "boxSizing": "border-box",
+        "animation": "none",
+        "transition": "all",
+        "transitionDuration": "0s",
+        "expectedBorder": "rgb(181, 176, 187)"
+      }
+    },
+    {
+      "name": "chromium SF-05 constrained growth",
+      "status": "PASS",
+      "detail": {
+        "viewport": {
+          "innerWidth": 320,
+          "clientWidth": 320,
+          "scrollWidth": 320,
+          "innerHeight": 640
+        },
+        "growth": [
+          {
+            "id": "growth-parent",
+            "rect": {
+              "x": 84,
+              "y": -610,
+              "width": 220,
+              "height": 997,
+              "right": 304,
+              "bottom": 387
+            },
+            "clientWidth": 220,
+            "scrollWidth": 220,
+            "clientHeight": 997,
+            "scrollHeight": 997,
+            "fontSize": "16px"
+          },
+          {
+            "id": "growth",
+            "rect": {
+              "x": 84,
+              "y": -610,
+              "width": 220,
+              "height": 962,
+              "right": 304,
+              "bottom": 352
+            },
+            "clientWidth": 220,
+            "scrollWidth": 220,
+            "clientHeight": 962,
+            "scrollHeight": 962,
+            "fontSize": "32px"
+          },
+          {
+            "id": "growth-text",
+            "rect": {
+              "x": 96,
+              "y": -494,
+              "width": 196,
+              "height": 720,
+              "right": 292,
+              "bottom": 226
+            },
+            "clientWidth": 196,
+            "scrollWidth": 196,
+            "clientHeight": 720,
+            "scrollHeight": 720,
+            "fontSize": "32px"
+          },
+          {
+            "id": "growth-sibling",
+            "rect": {
+              "x": 84,
+              "y": 352,
+              "width": 220,
+              "height": 35,
+              "right": 304,
+              "bottom": 387
+            },
+            "clientWidth": 220,
+            "scrollWidth": 220,
+            "clientHeight": 35,
+            "scrollHeight": 35,
+            "fontSize": "16px"
+          }
+        ]
+      }
+    },
+    {
+      "name": "chromium SF-06 native hidden",
+      "status": "FAIL",
+      "detail": [
+        {
+          "id": "minimal-hidden-surface",
+          "attr": true,
+          "display": "block",
+          "clientRects": 1,
+          "width": 936,
+          "height": 24
+        },
+        {
+          "id": "minimal-hidden-div",
+          "attr": true,
+          "display": "none",
+          "clientRects": 0,
+          "width": 0,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "name": "chromium SF-04 rounded hit clipping",
+      "status": "PASS",
+      "detail": {
+        "id": "minimal-clip-surface",
+        "point": {
+          "x": 34,
+          "y": 326.6875
+        },
+        "hit": "",
+        "background": {
+          "radius": "28px",
+          "overflow": "hidden"
+        },
+        "events": [
+          "hidden-action"
+        ]
+      }
+    },
+    {
+      "name": "chromium SF-06 native tags/refs",
+      "status": "PASS",
+      "detail": {
+        "natives": [
+          {
+            "id": "tag-div",
+            "tag": "DIV"
+          },
+          {
+            "id": "tag-span",
+            "tag": "SPAN"
+          },
+          {
+            "id": "tag-article",
+            "tag": "ARTICLE"
+          },
+          {
+            "id": "tag-section",
+            "tag": "SECTION"
+          },
+          {
+            "id": "tag-aside",
+            "tag": "ASIDE"
+          },
+          {
+            "id": "tag-figure",
+            "tag": "FIGURE"
+          },
+          {
+            "id": "tag-header",
+            "tag": "HEADER"
+          },
+          {
+            "id": "tag-footer",
+            "tag": "FOOTER"
+          },
+          {
+            "id": "tag-main",
+            "tag": "MAIN"
+          }
+        ],
+        "refs": {
+          "div": "DIV:tag-div",
+          "span": "SPAN:tag-span",
+          "article": "ARTICLE:tag-article",
+          "section": "SECTION:tag-section",
+          "aside": "ASIDE:tag-aside",
+          "figure": "FIGURE:tag-figure",
+          "header": "HEADER:tag-header",
+          "footer": "FOOTER:tag-footer",
+          "main": "MAIN:tag-main"
+        }
+      }
+    },
+    {
+      "name": "chromium SF-07 explicit native keyboard",
+      "status": "PASS",
+      "detail": {
+        "id": "surface-button",
+        "focus": "surface-button",
+        "events": [
+          "hidden-action",
+          "plain-button",
+          "plain-button",
+          "surface-button",
+          "surface-button"
+        ]
+      }
+    },
+    {
+      "name": "firefox SF-01 default corners",
+      "status": "PASS",
+      "detail": [
+        "0px",
+        "4px",
+        "8px",
+        "12px",
+        "16px",
+        "20px",
+        "28px",
+        "32px",
+        "48px",
+        "9999px"
+      ]
+    },
+    {
+      "name": "firefox SF-01 custom corners",
+      "status": "PASS",
+      "detail": [
+        "0px",
+        "4px",
+        "8px",
+        "18px",
+        "16px",
+        "23px",
+        "28px",
+        "37px",
+        "53px",
+        "9999px"
+      ]
+    },
+    {
+      "name": "firefox SF-02 paired role colors",
+      "status": "PASS",
+      "detail": {
+        "samples": 85,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "firefox SF-03 elevation",
+      "status": "PASS",
+      "detail": {
+        "shadowCount": 6
+      }
+    },
+    {
+      "name": "firefox SF-03 outline",
+      "status": "PASS",
+      "detail": {
+        "rect": {
+          "x": 24,
+          "y": 727,
+          "width": 250,
+          "height": 72,
+          "right": 274,
+          "bottom": 799
+        },
+        "background": "rgb(232, 222, 248)",
+        "color": "rgb(85, 79, 99)",
+        "radius": "12px",
+        "border": "1px solid rgb(181, 176, 187)",
+        "borderColor": "rgb(181, 176, 187)",
+        "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+        "display": "block",
+        "overflow": "visible",
+        "padding": "16px",
+        "fontSize": "16px",
+        "boxSizing": "border-box",
+        "animation": "none",
+        "transition": "all",
+        "transitionDuration": "0s",
+        "expectedBorder": "rgb(181, 176, 187)"
+      }
+    },
+    {
+      "name": "firefox SF-05 constrained growth",
+      "status": "PASS",
+      "detail": {
+        "viewport": {
+          "innerWidth": 320,
+          "clientWidth": 320,
+          "scrollWidth": 320,
+          "innerHeight": 640
+        },
+        "growth": [
+          {
+            "id": "growth-parent",
+            "rect": {
+              "x": 84,
+              "y": -612,
+              "width": 220,
+              "height": 997,
+              "right": 304,
+              "bottom": 385
+            },
+            "clientWidth": 220,
+            "scrollWidth": 220,
+            "clientHeight": 997,
+            "scrollHeight": 997,
+            "fontSize": "16px"
+          },
+          {
+            "id": "growth",
+            "rect": {
+              "x": 84,
+              "y": -612,
+              "width": 220,
+              "height": 962,
+              "right": 304,
+              "bottom": 350
+            },
+            "clientWidth": 220,
+            "scrollWidth": 220,
+            "clientHeight": 962,
+            "scrollHeight": 962,
+            "fontSize": "32px"
+          },
+          {
+            "id": "growth-text",
+            "rect": {
+              "x": 96,
+              "y": -496,
+              "width": 196,
+              "height": 720,
+              "right": 292,
+              "bottom": 224
+            },
+            "clientWidth": 196,
+            "scrollWidth": 196,
+            "clientHeight": 720,
+            "scrollHeight": 720,
+            "fontSize": "32px"
+          },
+          {
+            "id": "growth-sibling",
+            "rect": {
+              "x": 84,
+              "y": 350,
+              "width": 220,
+              "height": 35,
+              "right": 304,
+              "bottom": 385
+            },
+            "clientWidth": 220,
+            "scrollWidth": 220,
+            "clientHeight": 35,
+            "scrollHeight": 35,
+            "fontSize": "16px"
+          }
+        ]
+      }
+    },
+    {
+      "name": "firefox SF-06 native hidden",
+      "status": "FAIL",
+      "detail": [
+        {
+          "id": "minimal-hidden-surface",
+          "attr": true,
+          "display": "block",
+          "clientRects": 1,
+          "width": 936,
+          "height": 24
+        },
+        {
+          "id": "minimal-hidden-div",
+          "attr": true,
+          "display": "none",
+          "clientRects": 0,
+          "width": 0,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "name": "firefox SF-04 rounded hit clipping",
+      "status": "PASS",
+      "detail": {
+        "id": "minimal-clip-surface",
+        "point": {
+          "x": 34,
+          "y": 331.5666809082031
+        },
+        "hit": "",
+        "background": {
+          "radius": "28px",
+          "overflow": "hidden"
+        },
+        "events": [
+          "hidden-action"
+        ]
+      }
+    },
+    {
+      "name": "firefox SF-06 native tags/refs",
+      "status": "PASS",
+      "detail": {
+        "natives": [
+          {
+            "id": "tag-div",
+            "tag": "DIV"
+          },
+          {
+            "id": "tag-span",
+            "tag": "SPAN"
+          },
+          {
+            "id": "tag-article",
+            "tag": "ARTICLE"
+          },
+          {
+            "id": "tag-section",
+            "tag": "SECTION"
+          },
+          {
+            "id": "tag-aside",
+            "tag": "ASIDE"
+          },
+          {
+            "id": "tag-figure",
+            "tag": "FIGURE"
+          },
+          {
+            "id": "tag-header",
+            "tag": "HEADER"
+          },
+          {
+            "id": "tag-footer",
+            "tag": "FOOTER"
+          },
+          {
+            "id": "tag-main",
+            "tag": "MAIN"
+          }
+        ],
+        "refs": {
+          "div": "DIV:tag-div",
+          "span": "SPAN:tag-span",
+          "article": "ARTICLE:tag-article",
+          "section": "SECTION:tag-section",
+          "aside": "ASIDE:tag-aside",
+          "figure": "FIGURE:tag-figure",
+          "header": "HEADER:tag-header",
+          "footer": "FOOTER:tag-footer",
+          "main": "MAIN:tag-main"
+        }
+      }
+    },
+    {
+      "name": "firefox SF-07 explicit native keyboard",
+      "status": "PASS",
+      "detail": {
+        "id": "surface-button",
+        "focus": "surface-button",
+        "events": [
+          "hidden-action",
+          "plain-button",
+          "plain-button",
+          "surface-button",
+          "surface-button"
+        ]
+      }
+    },
+    {
+      "name": "webkit SF-01 default corners",
+      "status": "PASS",
+      "detail": [
+        "0px",
+        "4px",
+        "8px",
+        "12px",
+        "16px",
+        "20px",
+        "28px",
+        "32px",
+        "48px",
+        "9999px"
+      ]
+    },
+    {
+      "name": "webkit SF-01 custom corners",
+      "status": "PASS",
+      "detail": [
+        "0px",
+        "4px",
+        "8px",
+        "18px",
+        "16px",
+        "23px",
+        "28px",
+        "37px",
+        "53px",
+        "9999px"
+      ]
+    },
+    {
+      "name": "webkit SF-02 paired role colors",
+      "status": "PASS",
+      "detail": {
+        "samples": 85,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "webkit SF-03 elevation",
+      "status": "PASS",
+      "detail": {
+        "shadowCount": 6
+      }
+    },
+    {
+      "name": "webkit SF-03 outline",
+      "status": "PASS",
+      "detail": {
+        "rect": {
+          "x": 24,
+          "y": 724,
+          "width": 250,
+          "height": 72,
+          "right": 274,
+          "bottom": 796
+        },
+        "background": "rgb(232, 222, 248)",
+        "color": "rgb(85, 79, 99)",
+        "radius": "12px",
+        "border": "1px solid rgb(181, 176, 187)",
+        "borderColor": "rgb(181, 176, 187)",
+        "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+        "display": "block",
+        "overflow": "visible",
+        "padding": "16px",
+        "fontSize": "16px",
+        "boxSizing": "border-box",
+        "animation": "none",
+        "transition": "all",
+        "transitionDuration": "0s",
+        "expectedBorder": "rgb(181, 176, 187)"
+      }
+    },
+    {
+      "name": "webkit SF-05 constrained growth",
+      "status": "PASS",
+      "detail": {
+        "viewport": {
+          "innerWidth": 320,
+          "clientWidth": 320,
+          "scrollWidth": 320,
+          "innerHeight": 640
+        },
+        "growth": [
+          {
+            "id": "growth-parent",
+            "rect": {
+              "x": 84,
+              "y": -621,
+              "width": 220,
+              "height": 996,
+              "right": 304,
+              "bottom": 375
+            },
+            "clientWidth": 220,
+            "scrollWidth": 220,
+            "clientHeight": 996,
+            "scrollHeight": 996,
+            "fontSize": "16px"
+          },
+          {
+            "id": "growth",
+            "rect": {
+              "x": 84,
+              "y": -621,
+              "width": 220,
+              "height": 961,
+              "right": 304,
+              "bottom": 340
+            },
+            "clientWidth": 220,
+            "scrollWidth": 220,
+            "clientHeight": 961,
+            "scrollHeight": 961,
+            "fontSize": "32px"
+          },
+          {
+            "id": "growth-text",
+            "rect": {
+              "x": 96,
+              "y": -505,
+              "width": 196,
+              "height": 720,
+              "right": 292,
+              "bottom": 215
+            },
+            "clientWidth": 196,
+            "scrollWidth": 196,
+            "clientHeight": 720,
+            "scrollHeight": 720,
+            "fontSize": "32px"
+          },
+          {
+            "id": "growth-sibling",
+            "rect": {
+              "x": 84,
+              "y": 340,
+              "width": 220,
+              "height": 35,
+              "right": 304,
+              "bottom": 375
+            },
+            "clientWidth": 220,
+            "scrollWidth": 220,
+            "clientHeight": 35,
+            "scrollHeight": 35,
+            "fontSize": "16px"
+          }
+        ]
+      }
+    },
+    {
+      "name": "webkit SF-06 native hidden",
+      "status": "FAIL",
+      "detail": [
+        {
+          "id": "minimal-hidden-surface",
+          "attr": true,
+          "display": "block",
+          "clientRects": 1,
+          "width": 936,
+          "height": 24
+        },
+        {
+          "id": "minimal-hidden-div",
+          "attr": true,
+          "display": "none",
+          "clientRects": 0,
+          "width": 0,
+          "height": 0
+        }
+      ]
+    },
+    {
+      "name": "webkit SF-04 rounded hit clipping",
+      "status": "FAIL",
+      "detail": {
+        "id": "minimal-clip-surface",
+        "point": {
+          "x": 34,
+          "y": 325.578125
+        },
+        "hit": "minimal-surface-child",
+        "background": {
+          "radius": "28px",
+          "overflow": "hidden"
+        },
+        "events": [
+          "hidden-action",
+          "surface-corner"
+        ]
+      }
+    },
+    {
+      "name": "webkit SF-06 native tags/refs",
+      "status": "PASS",
+      "detail": {
+        "natives": [
+          {
+            "id": "tag-div",
+            "tag": "DIV"
+          },
+          {
+            "id": "tag-span",
+            "tag": "SPAN"
+          },
+          {
+            "id": "tag-article",
+            "tag": "ARTICLE"
+          },
+          {
+            "id": "tag-section",
+            "tag": "SECTION"
+          },
+          {
+            "id": "tag-aside",
+            "tag": "ASIDE"
+          },
+          {
+            "id": "tag-figure",
+            "tag": "FIGURE"
+          },
+          {
+            "id": "tag-header",
+            "tag": "HEADER"
+          },
+          {
+            "id": "tag-footer",
+            "tag": "FOOTER"
+          },
+          {
+            "id": "tag-main",
+            "tag": "MAIN"
+          }
+        ],
+        "refs": {
+          "div": "DIV:tag-div",
+          "span": "SPAN:tag-span",
+          "article": "ARTICLE:tag-article",
+          "section": "SECTION:tag-section",
+          "aside": "ASIDE:tag-aside",
+          "figure": "FIGURE:tag-figure",
+          "header": "HEADER:tag-header",
+          "footer": "FOOTER:tag-footer",
+          "main": "MAIN:tag-main"
+        }
+      }
+    },
+    {
+      "name": "webkit SF-07 explicit native keyboard",
+      "status": "PASS",
+      "detail": {
+        "id": "surface-button",
+        "focus": "surface-button",
+        "events": [
+          "hidden-action",
+          "surface-corner",
+          "native-corner",
+          "plain-button",
+          "plain-button",
+          "surface-button",
+          "surface-button"
+        ]
+      }
+    },
+    {
+      "name": "chromium SF-08 no-preference spatial stability",
+      "status": "PASS",
+      "detail": {
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "root-x",
+              "samples": 37
+            },
+            {
+              "rule": "root-y",
+              "samples": 37
+            },
+            {
+              "rule": "root-width",
+              "samples": 37
+            },
+            {
+              "rule": "root-height",
+              "samples": 37
+            },
+            {
+              "rule": "root-parent-x",
+              "samples": 37
+            },
+            {
+              "rule": "root-parent-y",
+              "samples": 37
+            },
+            {
+              "rule": "marker-root-x",
+              "samples": 37
+            },
+            {
+              "rule": "marker-root-y",
+              "samples": 37
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 18.69999998807907,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "frames": 37,
+        "animationCounts": [
+          0
+        ],
+        "final": "medium",
+        "step": "12"
+      }
+    },
+    {
+      "name": "chromium SF-08 reduce spatial stability",
+      "status": "PASS",
+      "detail": {
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "root-x",
+              "samples": 37
+            },
+            {
+              "rule": "root-y",
+              "samples": 37
+            },
+            {
+              "rule": "root-width",
+              "samples": 37
+            },
+            {
+              "rule": "root-height",
+              "samples": 37
+            },
+            {
+              "rule": "root-parent-x",
+              "samples": 37
+            },
+            {
+              "rule": "root-parent-y",
+              "samples": 37
+            },
+            {
+              "rule": "marker-root-x",
+              "samples": 37
+            },
+            {
+              "rule": "marker-root-y",
+              "samples": 37
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 18.600000023841858,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "frames": 37,
+        "animationCounts": [
+          0
+        ],
+        "final": "medium",
+        "step": "24"
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "component": "ExtendedFab",
+  "recordedAt": "2026-11-28T21:58:26.777Z",
+  "status": "COMPLETE",
+  "scope": "Focused official-source reconciliation and metadata closure, not a repeat audit.",
+  "initialInventorySavedAt": "2026-11-28T19:38:15.749Z",
+  "initialInventoryPreserved": true,
+  "priorExposure": [
+    "Original required design-document prose was recorded before the initial audit; original actual official Specs/Guidelines source reading predated the inventory.",
+    "Parent later supplied the catalog homepage access control and asked for reconciliation. No other owner audit artifacts were read for this closure."
+  ],
+  "pages": [
+    {
+      "url": "https://m3.material.io/components/extended-fab/specs",
+      "finalURL": "https://m3.material.io/components/extended-fab/specs",
+      "status": 200,
+      "statusMeaning": "Current HTTP GET metadata; rendered access is separately evidenced below, not inferred from this status.",
+      "httpCheckedAt": "2026-11-28T21:56:21.541Z",
+      "accessDate": "2026-11-28",
+      "renderedStatus": "RENDERED_AND_READ",
+      "renderedRead": {
+        "method": "Original actual installed Chromium browser, JavaScript rendered DOM; retained successful read reused without repeating component checks.",
+        "readCompletedNoLaterThan": "2026-11-28T19:36:36.710Z",
+        "beforeOriginalInventory": true,
+        "originalHttpStatusRecorded": false,
+        "visibleBodyCharacters": 5380
+      },
+      "revision": "Unversioned live MD3 site; no meaningful content revision exposed. The generic Last-Modified1980 response is not treated as a source revision.",
+      "facts": [
+        "Current Expressive sizes are small, medium and large; the baseline variant is superseded.",
+        "Container/icon/label anatomy and color-role/state guidance agree with EF-01/02/04.",
+        "Original visual measurement illustration independently inspected confirms the published size/inset/gap values."
+      ],
+      "reconciliation": "Reuse the original actual rendered Specs read before the inventory. No new dimensional criterion or component rerun; EF-F01 remains grounded in the public pressed-elevation contract and pinned AndroidX source."
+    },
+    {
+      "url": "https://m3.material.io/components/extended-fab/guidelines",
+      "finalURL": "https://m3.material.io/components/extended-fab/guidelines",
+      "status": 200,
+      "statusMeaning": "Current HTTP GET metadata; rendered access is separately evidenced below, not inferred from this status.",
+      "httpCheckedAt": "2026-11-28T21:56:21.559Z",
+      "accessDate": "2026-11-28",
+      "renderedStatus": "RENDERED_AND_READ",
+      "renderedRead": {
+        "method": "Original actual installed Chromium browser, JavaScript rendered DOM; retained successful read reused without repeating component checks.",
+        "readCompletedNoLaterThan": "2026-11-28T19:36:36.710Z",
+        "beforeOriginalInventory": true,
+        "originalHttpStatusRecorded": false,
+        "visibleBodyCharacters": 6924
+      },
+      "revision": "Unversioned live MD3 site; no meaningful content revision exposed. The generic Last-Modified1980 response is not treated as a source revision.",
+      "facts": [
+        "Container hugs short label content; an icon is optional while extended.",
+        "RTL mirrors icon/label anatomy; available-space and scroll-driven transformations are application composition decisions.",
+        "Transforming to FAB moves the icon and fades label content; the guidance does not prescribe a CSS intrinsic-size fallback."
+      ],
+      "reconciliation": "Matches EF-01/02/03/09/12 and the recorded web adaptations. EF-F02 remains a proposed enhancement for an honestly documented browser support gap, not newly promoted to a confirmed MD3 regression."
+    },
+    {
+      "url": "https://m3.material.io/components/extended-fab/accessibility",
+      "finalURL": "https://m3.material.io/components/extended-fab/accessibility",
+      "status": 200,
+      "statusMeaning": "Current HTTP GET metadata; rendered access is separately evidenced below, not inferred from this status.",
+      "httpCheckedAt": "2026-11-28T21:56:21.559Z",
+      "accessDate": "2026-11-28",
+      "renderedStatus": "RENDERED_AND_READ",
+      "renderedRead": {
+        "method": "Actual browser; followed the component Specs page Accessibility link; stable rendered DOM; no component implementation loaded.",
+        "startedAt": "2026-11-28T21:54:16.727Z",
+        "completedAt": "2026-11-28T21:54:21.036Z",
+        "engine": "Chromium 156.0.8078.4",
+        "viaActualLinkFrom": "https://m3.material.io/components/extended-fab/specs",
+        "actualResolvedLink": "https://m3.material.io/components/extended-fab/accessibility",
+        "visibleBodyCharacters": 3213,
+        "failedRequests": 0
+      },
+      "revision": "Unversioned live MD3 site; no meaningful content revision exposed. The generic Last-Modified1980 response is not treated as a source revision.",
+      "facts": [
+        "The action must be navigable and activatable through assistive technology.",
+        "Icon plus visible label form one focus target; a tooltip is unnecessary for an already visible label.",
+        "Tab focuses the action button; Space or Enter activates it.",
+        "Accessible wording includes the visible label's first word; placement and focus-order priority depend on the application layout."
+      ],
+      "reconciliation": "Directly supports existing EF-06/08/12. Prior real native-input, names, decorative icon and sequential focus observations are adequate for that tested scope. Caller-supplied ARIA wording remains caller responsibility; actual VoiceOver and complete page focus order remain UNVERIFIED. Native href keeps the separately documented web link semantics."
+    }
+  ],
+  "sourceFindingDelta": {
+    "added": [],
+    "removed": [],
+    "reclassified": [],
+    "note": "No new official-source conflict; original EF-F01 and EF-F02 dispositions are unchanged."
+  },
+  "separateNativeFollowupFindingDelta": {
+    "added": [
+      "EF-F03"
+    ],
+    "reason": "Accepted ordinary native hidden prop violated in independently derived EF-15 controls; not an MD3-source reconciliation delta."
+  },
+  "amendments": [
+    "A8 official-source access/timing reconciliation",
+    "A9 EF-15 bounded native contract; prepared separately before checks"
+  ],
+  "sourceCropsActuallyViewed": [
+    "test-results/ui-review/2026-11-28/extended-fab/official-accessibility-crop.png"
+  ],
+  "limitations": [
+    "Figma was not accessed and no Figma parity is claimed.",
+    "Original Specs/Guidelines final HTTP metadata was not saved at first read; current HTTP200/finalURL checks supplement the already successful actual rendered content read rather than retroactively inventing original response metadata.",
+    "Actual screen-reader behavior, full application placement/focus order and smooth unsupported intrinsic CSS animation remain outside new claims.",
+    "Full third-party text/source payloads stay local in official-* files and are not attachment evidence links."
+  ],
+  "publicEvidencePolicy": "This control contains only brief facts/access metadata. No wholesale official payload is embedded or referenced as a public evidence attachment.",
+  "checkedAt": "2026-11-28T21:58:26.777Z"
+}

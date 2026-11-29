@@ -1,0 +1,25 @@
+[
+  {
+    "attempt": 1,
+    "command": "asdf exec node test-results/ui-review/2026-11-28/menu-divider/audit.ts",
+    "outcome": "ERR_MODULE_NOT_FOUND before script evaluation or library UI observation",
+    "cause": "QA diagnostic used five rather than four parent-directory traversals for shared tooling imports.",
+    "correction": "Corrected diagnostic imports to ../../../../packages/...; initial inventory and product untouched.",
+    "disposition": "Recorder setup artifact; firstUiCheckAt still null before corrected run."
+  },
+  {
+    "at": "2026-11-29T18:04:30.362Z",
+    "attempt": 2,
+    "command": "python3 Pillow capability probe",
+    "outcome": "ModuleNotFoundError: PIL",
+    "disposition": "Image-tool capability probe; used installed sharp for unscaled evidence contact composition."
+  },
+  {
+    "at": "2026-11-29T18:04:30.362Z",
+    "attempt": 3,
+    "command": "Playwright cached ffmpeg-1011 native VP9 decode",
+    "outcome": "No decoder found for vp9; extraction failed before output PNG.",
+    "correction": "Retained VP9 source videos; decoded actual frames through real Chromium native HTMLMediaElement/canvas at declared times. No motion rerun or criterion change.",
+    "disposition": "Decoder capability artifact; native review uses equivalent real browser decoder."
+  }
+]

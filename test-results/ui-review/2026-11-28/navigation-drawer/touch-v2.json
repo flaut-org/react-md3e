@@ -1,0 +1,554 @@
+{
+  "startedAt": "2026-11-29T21:23:34.882Z",
+  "cases": [
+    {
+      "label": "chromium emulated tap",
+      "pass": true,
+      "viewport": {
+        "innerWidth": 390,
+        "innerHeight": 844
+      }
+    },
+    {
+      "label": "firefox emulated tap",
+      "pass": true,
+      "viewport": {
+        "innerWidth": 390,
+        "innerHeight": 844
+      }
+    },
+    {
+      "label": "webkit emulated tap",
+      "pass": true,
+      "viewport": {
+        "innerWidth": 390,
+        "innerHeight": 844
+      }
+    },
+    {
+      "label": "chromium-ltr-normal-swipe",
+      "beforeRelease": {
+        "x": -228,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "shortSwipeRetained": true,
+      "shortSwipeRest": {
+        "x": 0,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "shortSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "swipe-attachment",
+            "samples": 92
+          },
+          {
+            "rule": "swipe-travel",
+            "samples": 92
+          },
+          {
+            "rule": "swipe-child-coupling",
+            "samples": 92
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 32,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "longSwipeVisible": false,
+      "events": [
+        {
+          "type": "openChange",
+          "data": {
+            "next": true,
+            "event": "click"
+          },
+          "time": 694.3999999761581
+        },
+        {
+          "type": "complete",
+          "data": true,
+          "time": 1238.8999999761581
+        },
+        {
+          "type": "close",
+          "data": {
+            "reason": "swipe",
+            "event": "touchend"
+          },
+          "time": 3390.800000011921
+        },
+        {
+          "type": "openChange",
+          "data": {
+            "next": false,
+            "event": "touchend"
+          },
+          "time": 3390.800000011921
+        },
+        {
+          "type": "complete",
+          "data": false,
+          "time": 3554.699999988079
+        }
+      ],
+      "pass": true,
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/touch-v2/videos/page@62ebeb036855b6e8a3af67a3348beb42.webm"
+    },
+    {
+      "label": "chromium-ltr-normal-disable-swipe",
+      "beforeRelease": {
+        "x": 0,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "shortSwipeRetained": true,
+      "shortSwipeRest": {
+        "x": 0,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "shortSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "swipe-attachment",
+            "samples": 91
+          },
+          {
+            "rule": "swipe-travel",
+            "samples": 91
+          },
+          {
+            "rule": "swipe-child-coupling",
+            "samples": 91
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 34,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "longSwipeVisible": true,
+      "events": [
+        {
+          "type": "openChange",
+          "data": {
+            "next": true,
+            "event": "click"
+          },
+          "time": 724.2000000476837
+        },
+        {
+          "type": "complete",
+          "data": true,
+          "time": 1271.9000000357628
+        }
+      ],
+      "pass": true,
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/touch-v2/videos/page@47e8f7e8f74ddaee0c90693b8ef79f1f.webm"
+    },
+    {
+      "label": "chromium-ltr-reduce-swipe",
+      "beforeRelease": {
+        "x": -228,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "shortSwipeRetained": true,
+      "shortSwipeRest": {
+        "x": 0,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "shortSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "swipe-attachment",
+            "samples": 91
+          },
+          {
+            "rule": "swipe-travel",
+            "samples": 91
+          },
+          {
+            "rule": "swipe-child-coupling",
+            "samples": 91
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 32.69999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "longSwipeVisible": false,
+      "events": [
+        {
+          "type": "openChange",
+          "data": {
+            "next": true,
+            "event": "click"
+          },
+          "time": 708.3000000119209
+        },
+        {
+          "type": "complete",
+          "data": true,
+          "time": 734.3000000119209
+        },
+        {
+          "type": "close",
+          "data": {
+            "reason": "swipe",
+            "event": "touchend"
+          },
+          "time": 3390.900000035763
+        },
+        {
+          "type": "openChange",
+          "data": {
+            "next": false,
+            "event": "touchend"
+          },
+          "time": 3390.900000035763
+        },
+        {
+          "type": "complete",
+          "data": false,
+          "time": 3405.900000035763
+        }
+      ],
+      "pass": true,
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/touch-v2/videos/page@f6567e89d67a40136328ea0e0162eeb5.webm"
+    },
+    {
+      "label": "chromium-ltr-reduce-disable-swipe",
+      "beforeRelease": {
+        "x": 0,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "shortSwipeRetained": true,
+      "shortSwipeRest": {
+        "x": 0,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "shortSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "swipe-attachment",
+            "samples": 90
+          },
+          {
+            "rule": "swipe-travel",
+            "samples": 90
+          },
+          {
+            "rule": "swipe-child-coupling",
+            "samples": 90
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 32.90000003576279,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "longSwipeVisible": true,
+      "events": [
+        {
+          "type": "openChange",
+          "data": {
+            "next": true,
+            "event": "click"
+          },
+          "time": 709.6000000238419
+        },
+        {
+          "type": "complete",
+          "data": true,
+          "time": 740.2000000476837
+        }
+      ],
+      "pass": true,
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/touch-v2/videos/page@a5d460f2a9d01464523a53e1afa15c44.webm"
+    },
+    {
+      "label": "chromium-rtl-normal-swipe",
+      "beforeRelease": {
+        "x": 284,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "shortSwipeRetained": true,
+      "shortSwipeRest": {
+        "x": 56,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "shortSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "swipe-attachment",
+            "samples": 91
+          },
+          {
+            "rule": "swipe-travel",
+            "samples": 91
+          },
+          {
+            "rule": "swipe-child-coupling",
+            "samples": 91
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 32.60000002384186,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "longSwipeVisible": false,
+      "events": [
+        {
+          "type": "openChange",
+          "data": {
+            "next": true,
+            "event": "click"
+          },
+          "time": 709.0999999642372
+        },
+        {
+          "type": "complete",
+          "data": true,
+          "time": 1255.0999999642372
+        },
+        {
+          "type": "close",
+          "data": {
+            "reason": "swipe",
+            "event": "touchend"
+          },
+          "time": 3391.800000011921
+        },
+        {
+          "type": "openChange",
+          "data": {
+            "next": false,
+            "event": "touchend"
+          },
+          "time": 3391.800000011921
+        },
+        {
+          "type": "complete",
+          "data": false,
+          "time": 3571.399999976158
+        }
+      ],
+      "pass": true,
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/touch-v2/videos/page@fa509d63d890effffa5adf2fe09b6457.webm"
+    },
+    {
+      "label": "chromium-rtl-normal-disable-swipe",
+      "beforeRelease": {
+        "x": 56,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "shortSwipeRetained": true,
+      "shortSwipeRest": {
+        "x": 56,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "shortSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "swipe-attachment",
+            "samples": 90
+          },
+          {
+            "rule": "swipe-travel",
+            "samples": 90
+          },
+          {
+            "rule": "swipe-child-coupling",
+            "samples": 90
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 32.80000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "longSwipeVisible": true,
+      "events": [
+        {
+          "type": "openChange",
+          "data": {
+            "next": true,
+            "event": "click"
+          },
+          "time": 707.1000000238419
+        },
+        {
+          "type": "complete",
+          "data": true,
+          "time": 1239.199999988079
+        }
+      ],
+      "pass": true,
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/touch-v2/videos/page@8a373ee565e2b75132eef7b3b07c6aae.webm"
+    },
+    {
+      "label": "chromium-rtl-reduce-swipe",
+      "beforeRelease": {
+        "x": 284,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "shortSwipeRetained": true,
+      "shortSwipeRest": {
+        "x": 56,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "shortSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "swipe-attachment",
+            "samples": 91
+          },
+          {
+            "rule": "swipe-travel",
+            "samples": 91
+          },
+          {
+            "rule": "swipe-child-coupling",
+            "samples": 91
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 32.19999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "longSwipeVisible": false,
+      "events": [
+        {
+          "type": "openChange",
+          "data": {
+            "next": true,
+            "event": "click"
+          },
+          "time": 707.5999999642372
+        },
+        {
+          "type": "complete",
+          "data": true,
+          "time": 729.3999999761581
+        },
+        {
+          "type": "close",
+          "data": {
+            "reason": "swipe",
+            "event": "touchend"
+          },
+          "time": 3373.199999988079
+        },
+        {
+          "type": "openChange",
+          "data": {
+            "next": false,
+            "event": "touchend"
+          },
+          "time": 3373.2999999523163
+        },
+        {
+          "type": "complete",
+          "data": false,
+          "time": 3388.5
+        }
+      ],
+      "pass": true,
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/touch-v2/videos/page@517ac8a4ef4c36f78a9f0b0663c3b37e.webm"
+    },
+    {
+      "label": "chromium-rtl-reduce-disable-swipe",
+      "beforeRelease": {
+        "x": 56,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "shortSwipeRetained": true,
+      "shortSwipeRest": {
+        "x": 56,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "shortSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "swipe-attachment",
+            "samples": 90
+          },
+          {
+            "rule": "swipe-travel",
+            "samples": 90
+          },
+          {
+            "rule": "swipe-child-coupling",
+            "samples": 90
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 32.69999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "longSwipeVisible": true,
+      "events": [
+        {
+          "type": "openChange",
+          "data": {
+            "next": true,
+            "event": "click"
+          },
+          "time": 706.1999999880791
+        },
+        {
+          "type": "complete",
+          "data": true,
+          "time": 726.8000000119209
+        }
+      ],
+      "pass": true,
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-drawer/touch-v2/videos/page@10d8b39d0e4de087b908e65bc18cde49.webm"
+    }
+  ],
+  "finishedAt": "2026-11-29T21:24:16.347Z"
+}

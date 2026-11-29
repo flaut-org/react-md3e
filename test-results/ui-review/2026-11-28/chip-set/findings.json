@@ -1,0 +1,157 @@
+[
+  {
+    "id": "CS-F01",
+    "component": "ChipSet",
+    "title": "ChipSet ignores the native hidden state and remains visible and focusable",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The accepted native div hidden prop reaches the toolbar, but the default extracted display:flex rule overrides the browser hidden presentation. With no consumer display override, the set and its action remain rendered, exposed in the accessibility tree and focusable. The equivalent bare hidden div is absent from layout.",
+    "steps": [
+      "Render a named ChipSet with hidden and one assist Chip, beside an equivalent bare div hidden.",
+      "Open harness-v2.html?case=hidden without consumer display overrides.",
+      "Observe the visible48px toolbar, locate Hidden action through accessible role, and click it."
+    ],
+    "expected": "Native hidden state suppresses the set and its descendants from rendered layout and ordinary focus/accessibility navigation, as the bare div control does.",
+    "actual": "All three engines render the hidden toolbar with display:flex and height48px; the native control is display:none. The Hidden action is exposed as a button and receives focus from a real click.",
+    "environment": {
+      "os": "macOS arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "viewports": [
+        "1000x780 desktop",
+        "700x360 short/resized overlay",
+        "320x740 emulated touch"
+      ],
+      "fixture": "Built public package; built Storybook6106, diagnostic Vite6206, production Next3100"
+    },
+    "invariantIds": [
+      "CS-01"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/chip.md",
+        "note": "Native div public attributes and ChipSet grouping contract at audited HEAD."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Living Standard updated2026-11-27; authors must avoid canceling hidden presentation through component CSS."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/chip-set/artifacts/chromium-hidden.png",
+      "test-results/ui-review/2026-11-28/chip-set/artifacts/firefox-hidden.png",
+      "test-results/ui-review/2026-11-28/chip-set/artifacts/webkit-hidden.png",
+      "test-results/ui-review/2026-11-28/chip-set/results-v1.json",
+      "test-results/ui-review/2026-11-28/chip-set/results-v2.json",
+      "test-results/ui-review/2026-11-28/chip-set/harness-v2.tsx"
+    ],
+    "rootCause": "chip.styles.ts setStyles unconditionally applies display:flex without a hidden-state rule; ChipSet forwards hidden to Toolbar.Root. Corroborated only after independent browser reproduction.",
+    "suggestedSolution": "Preserve the ordinary hidden presentation in the compiled ChipSet CSS while retaining default flex layout for visible sets.",
+    "acceptanceCriteria": [
+      "hidden=true produces no set layout box, accessible action or ordinary focus target in Chromium, Firefox and WebKit.",
+      "Removing hidden restores wrapping, spacing and roving focus.",
+      "Default visible styles and deliberate consumer overrides retain documented behavior."
+    ],
+    "regressionRecommendations": [
+      "Add a requirement ID for ChipSet native hidden semantics and compare with a bare div.",
+      "Test hidden on initial render and a live toggle; assert geometry, accessible role absence and keyboard/pointer operability after reveal."
+    ],
+    "affectedComponents": [
+      "ChipSet"
+    ]
+  },
+  {
+    "id": "CS-F02",
+    "component": "ChipSet",
+    "title": "ChipSet arrow navigation keeps the old direction after an ancestor dir change",
+    "category": "accessibility",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Changing an ancestor from LTR to RTL updates the ChipSet visual order but not its directional keyboard navigation. Reciprocal RTL to LTR changes fail as well. Fresh inherited-direction and explicit-direction controls behave correctly. This can make arrow navigation move to the wrong end of a live localized interface.",
+    "steps": [
+      "Render horizontal ChipSet under an ancestor with dir=ltr, containing Alpha, disabled Beta, Gamma and Delta.",
+      "Change the ancestor to dir=rtl without remounting ChipSet; focus Alpha.",
+      "Press ArrowLeft. Compare with a fresh inherited RTL set and an explicit dir=rtl set.",
+      "Repeat from initial inherited RTL by changing ancestor to LTR and pressing ArrowRight."
+    ],
+    "expected": "The arrow pointing toward the next visual enabled chip moves Alpha to Gamma, skipping disabled Beta; CSS order and focus order follow the current inherited direction.",
+    "actual": "All three engines visually reverse the set, but ArrowLeft after LTR→RTL wraps Alpha to Delta. RTL→LTR ArrowRight also wraps incorrectly. Returning to the mount-time direction restores correct movement. Static inherited and explicit-dir controls pass.",
+    "environment": {
+      "os": "macOS arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "viewports": [
+        "1000x780 desktop",
+        "700x360 short/resized overlay",
+        "320x740 emulated touch"
+      ],
+      "fixture": "Built public package; built Storybook6106, diagnostic Vite6206, production Next3100"
+    },
+    "invariantIds": [
+      "CS-03"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/chip.md",
+        "note": "Horizontal sets explicitly promise inherited and explicit RTL support."
+      },
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/",
+        "note": "Toolbar arrow navigation and orientation; live visual/focus agreement is a derived operability invariant."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/chip-set/artifacts/chromium-live-inherited-rtl.png",
+      "test-results/ui-review/2026-11-28/chip-set/artifacts/firefox-live-inherited-rtl.png",
+      "test-results/ui-review/2026-11-28/chip-set/artifacts/webkit-live-inherited-rtl.png",
+      "test-results/ui-review/2026-11-28/chip-set/results-v2.json",
+      "test-results/ui-review/2026-11-28/chip-set/harness-v2.tsx",
+      "test-results/ui-review/2026-11-28/chip-set/report.md"
+    ],
+    "rootCause": "useInheritedDirection reads closest[dir] once in a useLayoutEffect with empty dependencies; ChipSet passes that cached value to DirectionProvider while CSS inheritance responds to the changed ancestor. Source corroboration followed independent controls.",
+    "suggestedSolution": "Keep the effective inherited direction current for interaction behavior, or derive navigation direction from the active DOM at input time. Preserve explicit dir precedence and server/client boundaries.",
+    "acceptanceCriteria": [
+      "LTR→RTL and RTL→LTR ancestor changes update arrow navigation without remount in all three engines.",
+      "CSS order and arrow focus agree while skipping disabled children.",
+      "Fresh inherited RTL, explicit dir and vertical navigation remain correct; arrows do not select."
+    ],
+    "regressionRecommendations": [
+      "Add a local ChipSet requirement ID for live inherited direction.",
+      "Test both directions with actual visual geometry and actual keys after a real consumer direction toggle; include static inherited, explicit-dir and native CSS-order controls."
+    ],
+    "affectedComponents": [
+      "ChipSet"
+    ]
+  }
+]

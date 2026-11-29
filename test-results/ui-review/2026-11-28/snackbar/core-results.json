@@ -1,0 +1,2871 @@
+{
+  "browser": "156.0.8078.4",
+  "startedAt": "2026-11-29T19:14:35.544Z",
+  "observations": [
+    {
+      "name": "built-storybook",
+      "at": "2026-11-29T19:14:36.267Z",
+      "pass": true,
+      "focus": "Show notification",
+      "aria": "- group \"Travel preferences saved\":\n  - heading \"Travel preferences saved\" [level=2]\n  - button \"Undo\"\n  - button \"Close notification\""
+    },
+    {
+      "name": "default-closed-and-action",
+      "at": "2026-11-29T19:14:36.963Z",
+      "pass": true,
+      "closed": true,
+      "focus": "opener",
+      "events": [
+        {
+          "type": "open",
+          "time": 224.39999997615814
+        },
+        {
+          "type": "pointerEnter",
+          "time": 689.6000000238419
+        },
+        {
+          "type": "focus",
+          "time": 691.5
+        },
+        {
+          "type": "action",
+          "time": 691.6999999880791
+        }
+      ],
+      "geometry": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "root": {
+          "x": 442.578125,
+          "y": 701.15625,
+          "width": 394.828125,
+          "height": 82.84375,
+          "right": 837.40625,
+          "bottom": 784,
+          "scrollWidth": 395,
+          "clientWidth": 395,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 458.578125,
+          "y": 718.578125,
+          "width": 239.640625,
+          "height": 48,
+          "right": 698.21875,
+          "bottom": 766.578125,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 706.21875,
+          "y": 722.578125,
+          "width": 67.1875,
+          "height": 40,
+          "right": 773.40625,
+          "bottom": 762.578125,
+          "scrollWidth": 66,
+          "clientWidth": 65,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(212, 195, 253)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 781.40625,
+          "y": 718.578125,
+          "width": 48,
+          "height": 48,
+          "right": 829.40625,
+          "bottom": 766.578125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" data-expanded=\"\" style=\"--toast-frontmost-height: 83px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_6_\" data-expanded=\"\"><h2 id=\"_r_6_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 78.04465323982399px; --_ripple-start-x: -5.524822077760831px; --_ripple-start-y: -19.030444295693243px;\"></span></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Undo",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      }
+    },
+    {
+      "name": "close-callback-order-focus",
+      "at": "2026-11-29T19:14:37.450Z",
+      "pass": true,
+      "events": [
+        {
+          "type": "open",
+          "time": 224.39999997615814
+        },
+        {
+          "type": "pointerEnter",
+          "time": 689.6000000238419
+        },
+        {
+          "type": "focus",
+          "time": 691.5
+        },
+        {
+          "type": "action",
+          "time": 691.6999999880791
+        },
+        {
+          "type": "blur",
+          "time": 723.6999999880791
+        },
+        {
+          "type": "focus",
+          "time": 723.8000000119209
+        },
+        {
+          "type": "close",
+          "time": 724,
+          "reason": "closeButtonClick",
+          "eventType": "click",
+          "defaultPrevented": false
+        },
+        {
+          "type": "change",
+          "time": 724,
+          "open": false,
+          "eventType": "click",
+          "defaultPrevented": false
+        }
+      ],
+      "active": {
+        "tag": "BODY",
+        "id": "",
+        "text": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboar"
+      }
+    },
+    {
+      "name": "veto-closeFalse",
+      "at": "2026-11-29T19:14:38.900Z",
+      "pass": true,
+      "events": [
+        {
+          "type": "open",
+          "time": 1257.699999988079
+        },
+        {
+          "type": "pointerEnter",
+          "time": 1722.699999988079
+        },
+        {
+          "type": "focus",
+          "time": 1724
+        },
+        {
+          "type": "close",
+          "time": 1724.199999988079,
+          "reason": "closeButtonClick",
+          "eventType": "click",
+          "defaultPrevented": false
+        },
+        {
+          "type": "keydown",
+          "time": 2177.699999988079,
+          "key": "Escape"
+        },
+        {
+          "type": "close",
+          "time": 2177.699999988079,
+          "reason": "escapeKeyDown",
+          "eventType": "keydown",
+          "defaultPrevented": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "name": "veto-changeFalse",
+      "at": "2026-11-29T19:14:40.349Z",
+      "pass": true,
+      "events": [
+        {
+          "type": "open",
+          "time": 2706.5
+        },
+        {
+          "type": "pointerEnter",
+          "time": 3172.5
+        },
+        {
+          "type": "focus",
+          "time": 3173.800000011921
+        },
+        {
+          "type": "close",
+          "time": 3174,
+          "reason": "closeButtonClick",
+          "eventType": "click",
+          "defaultPrevented": false
+        },
+        {
+          "type": "change",
+          "time": 3174,
+          "open": false,
+          "eventType": "click",
+          "defaultPrevented": false
+        },
+        {
+          "type": "keydown",
+          "time": 3627.199999988079,
+          "key": "Escape"
+        },
+        {
+          "type": "close",
+          "time": 3627.199999988079,
+          "reason": "escapeKeyDown",
+          "eventType": "keydown",
+          "defaultPrevented": false
+        },
+        {
+          "type": "change",
+          "time": 3627.199999988079,
+          "open": false,
+          "eventType": "keydown",
+          "defaultPrevented": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "name": "veto-closePrevent",
+      "at": "2026-11-29T19:14:41.799Z",
+      "pass": true,
+      "events": [
+        {
+          "type": "open",
+          "time": 4156.100000023842
+        },
+        {
+          "type": "pointerEnter",
+          "time": 4622.399999976158
+        },
+        {
+          "type": "focus",
+          "time": 4623.600000023842
+        },
+        {
+          "type": "close",
+          "time": 4623.699999988079,
+          "reason": "closeButtonClick",
+          "eventType": "click",
+          "defaultPrevented": false
+        },
+        {
+          "type": "keydown",
+          "time": 5076.800000011921,
+          "key": "Escape"
+        },
+        {
+          "type": "close",
+          "time": 5076.800000011921,
+          "reason": "escapeKeyDown",
+          "eventType": "keydown",
+          "defaultPrevented": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "name": "veto-changePrevent",
+      "at": "2026-11-29T19:14:43.251Z",
+      "pass": true,
+      "events": [
+        {
+          "type": "open",
+          "time": 5606.399999976158
+        },
+        {
+          "type": "pointerEnter",
+          "time": 6073.100000023842
+        },
+        {
+          "type": "focus",
+          "time": 6075.199999988079
+        },
+        {
+          "type": "close",
+          "time": 6075.300000011921,
+          "reason": "closeButtonClick",
+          "eventType": "click",
+          "defaultPrevented": false
+        },
+        {
+          "type": "change",
+          "time": 6075.300000011921,
+          "open": false,
+          "eventType": "click",
+          "defaultPrevented": false
+        },
+        {
+          "type": "keydown",
+          "time": 6528,
+          "key": "Escape"
+        },
+        {
+          "type": "close",
+          "time": 6528,
+          "reason": "escapeKeyDown",
+          "eventType": "keydown",
+          "defaultPrevented": false
+        },
+        {
+          "type": "change",
+          "time": 6528,
+          "open": false,
+          "eventType": "keydown",
+          "defaultPrevented": false
+        }
+      ],
+      "visible": true
+    },
+    {
+      "name": "controlled-held",
+      "at": "2026-11-29T19:14:44.246Z",
+      "pass": true,
+      "events": [
+        {
+          "type": "open",
+          "time": 7056.800000011921
+        },
+        {
+          "type": "pointerEnter",
+          "time": 7522.5
+        },
+        {
+          "type": "focus",
+          "time": 7524.300000011921
+        },
+        {
+          "type": "close",
+          "time": 7524.399999976158,
+          "reason": "closeButtonClick",
+          "eventType": "click",
+          "defaultPrevented": false
+        },
+        {
+          "type": "change",
+          "time": 7524.399999976158,
+          "open": false,
+          "eventType": "click",
+          "defaultPrevented": false
+        }
+      ]
+    },
+    {
+      "name": "uncontrolled-close",
+      "at": "2026-11-29T19:14:45.240Z",
+      "pass": true,
+      "events": [
+        {
+          "type": "focus",
+          "time": 8509.899999976158
+        },
+        {
+          "type": "close",
+          "time": 8510.199999988079,
+          "reason": "closeButtonClick",
+          "eventType": "click",
+          "defaultPrevented": false
+        },
+        {
+          "type": "change",
+          "time": 8510.199999988079,
+          "open": false,
+          "eventType": "click",
+          "defaultPrevented": false
+        }
+      ]
+    },
+    {
+      "name": "keyboard-f6-tab-escape",
+      "at": "2026-11-29T19:14:46.371Z",
+      "outsideStays": true,
+      "sequence": [
+        {
+          "key": "Tab",
+          "active": {
+            "tag": "DIV",
+            "id": "notice",
+            "testid": "notice",
+            "label": null
+          }
+        },
+        {
+          "key": "Tab",
+          "active": {
+            "tag": "BUTTON",
+            "id": "",
+            "testid": "action",
+            "label": null
+          }
+        },
+        {
+          "key": "Tab",
+          "active": {
+            "tag": "BUTTON",
+            "id": "",
+            "label": "Close notification test"
+          }
+        },
+        {
+          "key": "Shift+Tab",
+          "active": {
+            "tag": "BUTTON",
+            "id": "",
+            "testid": "action",
+            "label": null
+          }
+        },
+        {
+          "key": "Shift+Tab",
+          "active": {
+            "tag": "DIV",
+            "id": "notice",
+            "testid": "notice",
+            "label": null
+          }
+        },
+        {
+          "key": "Shift+Tab",
+          "active": {
+            "tag": "BUTTON",
+            "id": "",
+            "testid": "opener",
+            "label": null
+          }
+        }
+      ],
+      "beforeEsc": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" data-expanded=\"\" style=\"--toast-frontmost-height: 83px;\"><span aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_12_\" data-expanded=\"\"><h2 id=\"_r_12_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div><span aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span></div>",
+      "visible": true,
+      "events": [
+        {
+          "type": "open",
+          "time": 9062.199999988079
+        },
+        {
+          "type": "focus",
+          "time": 9589.800000011921
+        },
+        {
+          "type": "keydown",
+          "time": 9595.899999976158,
+          "key": "Tab"
+        },
+        {
+          "type": "blur",
+          "time": 9596
+        },
+        {
+          "type": "focus",
+          "time": 9596.600000023842
+        },
+        {
+          "type": "keydown",
+          "time": 9598.600000023842,
+          "key": "Tab"
+        },
+        {
+          "type": "blur",
+          "time": 9598.699999988079
+        },
+        {
+          "type": "focus",
+          "time": 9598.899999976158
+        },
+        {
+          "type": "keydown",
+          "time": 9600.300000011921,
+          "key": "Shift"
+        },
+        {
+          "type": "keydown",
+          "time": 9600.699999988079,
+          "key": "Tab"
+        },
+        {
+          "type": "blur",
+          "time": 9600.699999988079
+        },
+        {
+          "type": "focus",
+          "time": 9601
+        },
+        {
+          "type": "keydown",
+          "time": 9602.399999976158,
+          "key": "Shift"
+        },
+        {
+          "type": "keydown",
+          "time": 9602.5,
+          "key": "Tab"
+        },
+        {
+          "type": "blur",
+          "time": 9602.600000023842
+        },
+        {
+          "type": "focus",
+          "time": 9602.899999976158
+        },
+        {
+          "type": "keydown",
+          "time": 9604.199999988079,
+          "key": "Shift"
+        },
+        {
+          "type": "keydown",
+          "time": 9604.399999976158,
+          "key": "Tab"
+        },
+        {
+          "type": "blur",
+          "time": 9604.5
+        }
+      ]
+    },
+    {
+      "name": "focused-escape",
+      "at": "2026-11-29T19:14:47.425Z",
+      "pass": true,
+      "events": [
+        {
+          "type": "open",
+          "time": 10211.100000023842
+        },
+        {
+          "type": "pointerEnter",
+          "time": 10691.5
+        },
+        {
+          "type": "focus",
+          "time": 10694.5
+        },
+        {
+          "type": "action",
+          "time": 10694.800000011921
+        },
+        {
+          "type": "keydown",
+          "time": 10696.399999976158,
+          "key": "Escape"
+        },
+        {
+          "type": "close",
+          "time": 10696.399999976158,
+          "reason": "escapeKeyDown",
+          "eventType": "keydown",
+          "defaultPrevented": false
+        },
+        {
+          "type": "change",
+          "time": 10696.399999976158,
+          "open": false,
+          "eventType": "keydown",
+          "defaultPrevented": false
+        }
+      ],
+      "active": "<body><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v1\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" style=\"--md-sys-motion-spring-fast-spatial-damping: 0.6; --md-sys-motion-spring-fast-spatial-stiffness: 800; --md-sys-motion-spring-fast-spatial-duration: 350ms; --md-sys-motion-spring-fast-spatial-easi"
+    },
+    {
+      "name": "labels-assertive-axe",
+      "at": "2026-11-29T19:14:48.248Z",
+      "axeViolations": [
+        {
+          "id": "aria-hidden-focus",
+          "impact": "serious",
+          "tags": [
+            "cat.name-role-value",
+            "wcag2a",
+            "wcag412",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.4.1.2",
+            "RGAAv4",
+            "RGAA-10.8.1"
+          ],
+          "description": "Ensure aria-hidden elements are not focusable nor contain focusable elements",
+          "help": "ARIA hidden element must not be focusable or contain focusable elements",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-hidden-focus?application=playwright",
+          "nodes": [
+            {
+              "any": [],
+              "all": [
+                {
+                  "id": "focusable-disabled",
+                  "data": null,
+                  "relatedNodes": [
+                    {
+                      "html": "<button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\">",
+                      "target": [
+                        "button[data-testid=\"action\"]"
+                      ]
+                    },
+                    {
+                      "html": "<button type=\"button\" tabindex=\"0\" aria-label=\"Nachricht schließen\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\">",
+                      "target": [
+                        ".ivw5oqd"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden"
+                },
+                {
+                  "id": "focusable-not-tabbable",
+                  "data": null,
+                  "relatedNodes": [
+                    {
+                      "html": "<div role=\"group\" tabindex=\"0\" aria-hidden=\"true\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-moveme...\" aria-labelledby=\"_r_1a_\">",
+                      "target": [
+                        "#notice"
+                      ]
+                    }
+                  ],
+                  "impact": "serious",
+                  "message": "Focusable content should have tabindex=\"-1\", be removed from the DOM, or not be hidden with aria-hidden"
+                }
+              ],
+              "none": [],
+              "impact": "serious",
+              "html": "<div role=\"group\" tabindex=\"0\" aria-hidden=\"true\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-moveme...\" aria-labelledby=\"_r_1a_\">",
+              "target": [
+                "#notice"
+              ],
+              "failureSummary": "Fix all of the following:\n  Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden\n  Focusable content should have tabindex=\"-1\", be removed from the DOM, or not be hidden with aria-hidden"
+            }
+          ]
+        }
+      ],
+      "aria": "- main:\n  - heading \"Snackbar independent audit\" [level=1]\n  - text: Before\n  - textbox \"Before\"\n  - button \"Open notification\"\n  - button \"Hide notification\"\n  - button \"Native keyboard control\"\n  - text: After\n  - textbox \"After\"\n  - text: Bare hidden notification Auto colors No color adjustment\n  - paragraph: Current task remains available while feedback is shown.\n  - button \"Open dialog\"\n- region \"Reisebenachrichtigungen\"\n- alert: Travel preferences saved",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "root": {
+          "x": 442.578125,
+          "y": 701.15625,
+          "width": 394.828125,
+          "height": 82.84375,
+          "right": 837.40625,
+          "bottom": 784,
+          "scrollWidth": 395,
+          "clientWidth": 395,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 458.578125,
+          "y": 718.578125,
+          "width": 239.640625,
+          "height": 48,
+          "right": 698.21875,
+          "bottom": 766.578125,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 706.21875,
+          "y": 722.578125,
+          "width": 67.1875,
+          "height": 40,
+          "right": 773.40625,
+          "bottom": 762.578125,
+          "scrollWidth": 66,
+          "clientWidth": 65,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(212, 195, 253)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 781.40625,
+          "y": 718.578125,
+          "width": 48,
+          "height": 48,
+          "right": 829.40625,
+          "bottom": 766.578125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Reisebenachrichtigungen\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 83px;\"><div role=\"group\" tabindex=\"0\" aria-hidden=\"true\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_1a_\"><h2 id=\"_r_1a_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Nachricht schließen\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogTravel preferences savedUndoTravel preferences saved\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      }
+    },
+    {
+      "name": "anchor-top-left",
+      "at": "2026-11-29T19:14:48.765Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "root": {
+          "x": 16,
+          "y": 16,
+          "width": 394.828125,
+          "height": 82.84375,
+          "right": 410.828125,
+          "bottom": 98.84375,
+          "scrollWidth": 395,
+          "clientWidth": 395,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 32,
+          "y": 33.421875,
+          "width": 239.640625,
+          "height": 48,
+          "right": 271.640625,
+          "bottom": 81.421875,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 279.640625,
+          "y": 37.421875,
+          "width": 67.1875,
+          "height": 40,
+          "right": 346.828125,
+          "bottom": 77.421875,
+          "scrollWidth": 66,
+          "clientWidth": 65,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(212, 195, 253)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 354.828125,
+          "y": 33.421875,
+          "width": 48,
+          "height": 48,
+          "right": 402.828125,
+          "bottom": 81.421875,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"top\" data-horizontal=\"left\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 83px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_1e_\"><h2 id=\"_r_1e_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogTravel preferences savedUndo\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      }
+    },
+    {
+      "name": "anchor-top-center",
+      "at": "2026-11-29T19:14:49.285Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "root": {
+          "x": 442.578125,
+          "y": 16,
+          "width": 394.828125,
+          "height": 82.84375,
+          "right": 837.40625,
+          "bottom": 98.84375,
+          "scrollWidth": 395,
+          "clientWidth": 395,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 458.578125,
+          "y": 33.421875,
+          "width": 239.640625,
+          "height": 48,
+          "right": 698.21875,
+          "bottom": 81.421875,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 706.21875,
+          "y": 37.421875,
+          "width": 67.1875,
+          "height": 40,
+          "right": 773.40625,
+          "bottom": 77.421875,
+          "scrollWidth": 66,
+          "clientWidth": 65,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(212, 195, 253)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 781.40625,
+          "y": 33.421875,
+          "width": 48,
+          "height": 48,
+          "right": 829.40625,
+          "bottom": 81.421875,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"top\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 83px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_1i_\"><h2 id=\"_r_1i_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogTravel preferences savedUndo\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      }
+    },
+    {
+      "name": "anchor-top-right",
+      "at": "2026-11-29T19:14:49.811Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "root": {
+          "x": 869.171875,
+          "y": 16,
+          "width": 394.828125,
+          "height": 82.84375,
+          "right": 1264,
+          "bottom": 98.84375,
+          "scrollWidth": 395,
+          "clientWidth": 395,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 885.171875,
+          "y": 33.421875,
+          "width": 239.640625,
+          "height": 48,
+          "right": 1124.8125,
+          "bottom": 81.421875,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 1132.8125,
+          "y": 37.421875,
+          "width": 67.1875,
+          "height": 40,
+          "right": 1200,
+          "bottom": 77.421875,
+          "scrollWidth": 66,
+          "clientWidth": 65,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(212, 195, 253)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 1208,
+          "y": 33.421875,
+          "width": 48,
+          "height": 48,
+          "right": 1256,
+          "bottom": 81.421875,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"top\" data-horizontal=\"right\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 83px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_1m_\"><h2 id=\"_r_1m_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogTravel preferences savedUndo\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      }
+    },
+    {
+      "name": "anchor-bottom-left",
+      "at": "2026-11-29T19:14:50.335Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "root": {
+          "x": 16,
+          "y": 701.15625,
+          "width": 394.828125,
+          "height": 82.84375,
+          "right": 410.828125,
+          "bottom": 784,
+          "scrollWidth": 395,
+          "clientWidth": 395,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 32,
+          "y": 718.578125,
+          "width": 239.640625,
+          "height": 48,
+          "right": 271.640625,
+          "bottom": 766.578125,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 279.640625,
+          "y": 722.578125,
+          "width": 67.1875,
+          "height": 40,
+          "right": 346.828125,
+          "bottom": 762.578125,
+          "scrollWidth": 66,
+          "clientWidth": 65,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(212, 195, 253)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 354.828125,
+          "y": 718.578125,
+          "width": 48,
+          "height": 48,
+          "right": 402.828125,
+          "bottom": 766.578125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"left\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 83px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_1q_\"><h2 id=\"_r_1q_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogTravel preferences savedUndo\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      }
+    },
+    {
+      "name": "anchor-bottom-center",
+      "at": "2026-11-29T19:14:50.853Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "root": {
+          "x": 442.578125,
+          "y": 701.15625,
+          "width": 394.828125,
+          "height": 82.84375,
+          "right": 837.40625,
+          "bottom": 784,
+          "scrollWidth": 395,
+          "clientWidth": 395,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 458.578125,
+          "y": 718.578125,
+          "width": 239.640625,
+          "height": 48,
+          "right": 698.21875,
+          "bottom": 766.578125,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 706.21875,
+          "y": 722.578125,
+          "width": 67.1875,
+          "height": 40,
+          "right": 773.40625,
+          "bottom": 762.578125,
+          "scrollWidth": 66,
+          "clientWidth": 65,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(212, 195, 253)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 781.40625,
+          "y": 718.578125,
+          "width": 48,
+          "height": 48,
+          "right": 829.40625,
+          "bottom": 766.578125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 83px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_1u_\"><h2 id=\"_r_1u_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogTravel preferences savedUndo\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      }
+    },
+    {
+      "name": "anchor-bottom-right",
+      "at": "2026-11-29T19:14:51.372Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "root": {
+          "x": 869.171875,
+          "y": 701.15625,
+          "width": 394.828125,
+          "height": 82.84375,
+          "right": 1264,
+          "bottom": 784,
+          "scrollWidth": 395,
+          "clientWidth": 395,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 885.171875,
+          "y": 718.578125,
+          "width": 239.640625,
+          "height": 48,
+          "right": 1124.8125,
+          "bottom": 766.578125,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 1132.8125,
+          "y": 722.578125,
+          "width": 67.1875,
+          "height": 40,
+          "right": 1200,
+          "bottom": 762.578125,
+          "scrollWidth": 66,
+          "clientWidth": 65,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(212, 195, 253)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 1208,
+          "y": 718.578125,
+          "width": 48,
+          "height": 48,
+          "right": 1256,
+          "bottom": 766.578125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"right\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 83px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_22_\"><h2 id=\"_r_22_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogTravel preferences savedUndo\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      }
+    },
+    {
+      "name": "theme-light-material",
+      "at": "2026-11-29T19:14:51.930Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "root": {
+          "x": 442.578125,
+          "y": 701.15625,
+          "width": 394.828125,
+          "height": 82.84375,
+          "right": 837.40625,
+          "bottom": 784,
+          "scrollWidth": 395,
+          "clientWidth": 395,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 458.578125,
+          "y": 718.578125,
+          "width": 239.640625,
+          "height": 48,
+          "right": 698.21875,
+          "bottom": 766.578125,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 706.21875,
+          "y": 722.578125,
+          "width": 67.1875,
+          "height": 40,
+          "right": 773.40625,
+          "bottom": 762.578125,
+          "scrollWidth": 66,
+          "clientWidth": 65,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(212, 195, 253)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 781.40625,
+          "y": 718.578125,
+          "width": 48,
+          "height": 48,
+          "right": 829.40625,
+          "bottom": 766.578125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 83px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_26_\"><h2 id=\"_r_26_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogTravel preferences savedUndo\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      }
+    },
+    {
+      "name": "theme-dark-material",
+      "at": "2026-11-29T19:14:52.477Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "root": {
+          "x": 442.578125,
+          "y": 701.15625,
+          "width": 394.828125,
+          "height": 82.84375,
+          "right": 837.40625,
+          "bottom": 784,
+          "scrollWidth": 395,
+          "clientWidth": 395,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(253, 247, 254)",
+          "color": "rgb(87, 84, 89)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 458.578125,
+          "y": 718.578125,
+          "width": 239.640625,
+          "height": 48,
+          "right": 698.21875,
+          "bottom": 766.578125,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(87, 84, 89)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 706.21875,
+          "y": 722.578125,
+          "width": 67.1875,
+          "height": 40,
+          "right": 773.40625,
+          "bottom": 762.578125,
+          "scrollWidth": 66,
+          "clientWidth": 65,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(100, 89, 128)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 781.40625,
+          "y": 718.578125,
+          "width": 48,
+          "height": 48,
+          "right": 829.40625,
+          "bottom": 766.578125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(87, 84, 89)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 83px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_2a_\"><h2 id=\"_r_2a_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogTravel preferences savedUndo\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      }
+    },
+    {
+      "name": "theme-light-forest",
+      "at": "2026-11-29T19:14:53.029Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "root": {
+          "x": 434.15625,
+          "y": 701.15625,
+          "width": 411.671875,
+          "height": 82.84375,
+          "right": 845.828125,
+          "bottom": 784,
+          "scrollWidth": 412,
+          "clientWidth": 412,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(12, 15, 10)",
+          "color": "rgb(156, 158, 150)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 450.15625,
+          "y": 718.578125,
+          "width": 255.796875,
+          "height": 48,
+          "right": 705.953125,
+          "bottom": 766.578125,
+          "scrollWidth": 256,
+          "clientWidth": 256,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(156, 158, 150)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 713.953125,
+          "y": 722.578125,
+          "width": 67.875,
+          "height": 40,
+          "right": 781.828125,
+          "bottom": 762.578125,
+          "scrollWidth": 67,
+          "clientWidth": 66,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(218, 255, 194)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 789.828125,
+          "y": 718.578125,
+          "width": 48,
+          "height": 48,
+          "right": 837.828125,
+          "bottom": 766.578125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(156, 158, 150)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 83px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_2e_\"><h2 id=\"_r_2e_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogTravel preferences savedUndo\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      }
+    },
+    {
+      "name": "theme-dark-expressive",
+      "at": "2026-11-29T19:14:53.575Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "root": {
+          "x": 442.578125,
+          "y": 701.15625,
+          "width": 394.828125,
+          "height": 82.84375,
+          "right": 837.40625,
+          "bottom": 784,
+          "scrollWidth": 395,
+          "clientWidth": 395,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(255, 248, 248)",
+          "color": "rgb(102, 79, 88)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 458.578125,
+          "y": 718.578125,
+          "width": 239.640625,
+          "height": 48,
+          "right": 698.21875,
+          "bottom": 766.578125,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(102, 79, 88)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 706.21875,
+          "y": 722.578125,
+          "width": 67.1875,
+          "height": 40,
+          "right": 773.40625,
+          "bottom": 762.578125,
+          "scrollWidth": 66,
+          "clientWidth": 65,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(138, 75, 105)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 781.40625,
+          "y": 718.578125,
+          "width": 48,
+          "height": 48,
+          "right": 829.40625,
+          "bottom": 766.578125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(102, 79, 88)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 83px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_2i_\"><h2 id=\"_r_2i_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogTravel preferences savedUndo\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      }
+    },
+    {
+      "name": "boundary-long-prose",
+      "at": "2026-11-29T19:14:54.117Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 320,
+          "innerHeight": 640,
+          "clientWidth": 320,
+          "scrollWidth": 320
+        },
+        "root": {
+          "x": 16,
+          "y": 301.15625,
+          "width": 288,
+          "height": 322.84375,
+          "right": 304,
+          "bottom": 624,
+          "scrollWidth": 288,
+          "clientWidth": 288,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 32,
+          "y": 318.578125,
+          "width": 132.8125,
+          "height": 288,
+          "right": 164.8125,
+          "bottom": 606.578125,
+          "scrollWidth": 133,
+          "clientWidth": 133,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 172.8125,
+          "y": 442.578125,
+          "width": 67.1875,
+          "height": 40,
+          "right": 240,
+          "bottom": 482.578125,
+          "scrollWidth": 66,
+          "clientWidth": 65,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(212, 195, 253)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 248,
+          "y": 438.578125,
+          "width": 48,
+          "height": 48,
+          "right": 296,
+          "bottom": 486.578125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 323px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 323px;\" aria-labelledby=\"_r_2m_\"><h2 id=\"_r_2m_\" class=\"s13edsl8\">Your travel preferences have been saved. You can continue comparing destinations while these settings are applied to every available result.</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogYour travel preferences have been saved. You can continue comparing destinations while these settings are applied to every available result.Undo\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      }
+    },
+    {
+      "name": "boundary-long-action",
+      "at": "2026-11-29T19:14:54.644Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 320,
+          "innerHeight": 640,
+          "clientWidth": 320,
+          "scrollWidth": 320
+        },
+        "root": {
+          "x": 16,
+          "y": -138.84375,
+          "width": 288,
+          "height": 762.84375,
+          "right": 304,
+          "bottom": 624,
+          "scrollWidth": 430,
+          "clientWidth": 288,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 32,
+          "y": -121.421875,
+          "width": 0,
+          "height": 728,
+          "right": 32,
+          "bottom": 606.578125,
+          "scrollWidth": 13,
+          "clientWidth": 0,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 40,
+          "y": 222.578125,
+          "width": 349.578125,
+          "height": 40,
+          "right": 389.578125,
+          "bottom": 262.578125,
+          "scrollWidth": 349,
+          "clientWidth": 348,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(212, 195, 253)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 397.578125,
+          "y": 218.578125,
+          "width": 48,
+          "height": 48,
+          "right": 445.578125,
+          "bottom": 266.578125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 763px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 763px;\" aria-labelledby=\"_r_2q_\"><h2 id=\"_r_2q_\" class=\"s13edsl8\">Your travel preferences have been saved.</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Review and restore all previous travel preferences</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogYour travel preferences have been saved.Review and restore all previous travel preferences\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": false
+      }
+    },
+    {
+      "name": "boundary-enlarged",
+      "at": "2026-11-29T19:14:55.183Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 320,
+          "innerHeight": 640,
+          "clientWidth": 320,
+          "scrollWidth": 320
+        },
+        "root": {
+          "x": 16,
+          "y": 46.28125,
+          "width": 288,
+          "height": 577.71875,
+          "right": 304,
+          "bottom": 624,
+          "scrollWidth": 288,
+          "clientWidth": 288,
+          "fontSize": "28px",
+          "lineHeight": "40px",
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 32,
+          "y": 81.140625,
+          "width": 100.015625,
+          "height": 508,
+          "right": 132.015625,
+          "bottom": 589.140625,
+          "scrollWidth": 100,
+          "clientWidth": 100,
+          "fontSize": "42px",
+          "lineHeight": "40px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 140.015625,
+          "y": 315.140625,
+          "width": 99.984375,
+          "height": 40,
+          "right": 240,
+          "bottom": 355.140625,
+          "scrollWidth": 99,
+          "clientWidth": 98,
+          "fontSize": "28px",
+          "lineHeight": "40px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(212, 195, 253)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 248,
+          "y": 311.140625,
+          "width": 48,
+          "height": 48,
+          "right": 296,
+          "bottom": 359.140625,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 578px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 578px;\" aria-labelledby=\"_r_2u_\"><h2 id=\"_r_2u_\" class=\"s13edsl8\">Your settings were saved. You can undo this change.</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogYour settings were saved. You can undo this change.Undo\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      }
+    },
+    {
+      "name": "boundary-rtl",
+      "at": "2026-11-29T19:14:55.734Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 320,
+          "innerHeight": 640,
+          "clientWidth": 320,
+          "scrollWidth": 320
+        },
+        "root": {
+          "x": 16,
+          "y": 361.15625,
+          "width": 288,
+          "height": 262.84375,
+          "right": 304,
+          "bottom": 624,
+          "scrollWidth": 288,
+          "clientWidth": 288,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "rtl"
+        },
+        "message": {
+          "x": 247.6875,
+          "y": 378.578125,
+          "width": 48.3125,
+          "height": 228,
+          "right": 296,
+          "bottom": 606.578125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "rtl"
+        },
+        "action": {
+          "x": 88,
+          "y": 472.578125,
+          "width": 151.6875,
+          "height": 40,
+          "right": 239.6875,
+          "bottom": 512.578125,
+          "scrollWidth": 151,
+          "clientWidth": 150,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(212, 195, 253)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "rtl"
+        },
+        "close": {
+          "x": 32,
+          "y": 468.578125,
+          "width": 48,
+          "height": 48,
+          "right": 80,
+          "bottom": 516.578125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "rtl"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"rtl\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 263px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"rtl\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 263px;\" aria-labelledby=\"_r_32_\"><h2 id=\"_r_32_\" class=\"s13edsl8\">تم حفظ تفضيلات السفر الخاصة بك بنجاح</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">التراجع عن التغييرات</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogتم حفظ تفضيلات السفر الخاصة بك بنجاحالتراجع عن التغييرات\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      }
+    },
+    {
+      "name": "resize-short",
+      "at": "2026-11-29T19:14:56.543Z",
+      "sequence": [
+        {
+          "viewport": {
+            "innerWidth": 320,
+            "innerHeight": 640,
+            "clientWidth": 320,
+            "scrollWidth": 320
+          },
+          "root": {
+            "x": 16,
+            "y": 421.15625,
+            "width": 288,
+            "height": 202.84375,
+            "right": 304,
+            "bottom": 624,
+            "scrollWidth": 288,
+            "clientWidth": 288,
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(160, 155, 161)",
+            "display": "flex",
+            "radius": "4px",
+            "hidden": false,
+            "dir": "ltr"
+          },
+          "message": {
+            "x": 32,
+            "y": 438.578125,
+            "width": 132.8125,
+            "height": 168,
+            "right": 164.8125,
+            "bottom": 606.578125,
+            "scrollWidth": 133,
+            "clientWidth": 133,
+            "fontSize": "21px",
+            "lineHeight": "20px",
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(160, 155, 161)",
+            "display": "block",
+            "radius": "0px",
+            "hidden": false,
+            "dir": "ltr"
+          },
+          "action": {
+            "x": 172.8125,
+            "y": 502.578125,
+            "width": 67.1875,
+            "height": 40,
+            "right": 240,
+            "bottom": 542.578125,
+            "scrollWidth": 66,
+            "clientWidth": 65,
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(212, 195, 253)",
+            "display": "flex",
+            "radius": "20px",
+            "hidden": false,
+            "dir": "ltr"
+          },
+          "close": {
+            "x": 248,
+            "y": 498.578125,
+            "width": 48,
+            "height": 48,
+            "right": 296,
+            "bottom": 546.578125,
+            "scrollWidth": 48,
+            "clientWidth": 48,
+            "fontSize": "13.3333px",
+            "lineHeight": "normal",
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(160, 155, 161)",
+            "display": "flex",
+            "radius": "0px",
+            "hidden": false,
+            "dir": "ltr"
+          },
+          "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 103px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 103px;\" aria-labelledby=\"_r_36_\"><h2 id=\"_r_36_\" class=\"s13edsl8\">Your preferences have been saved. Continue comparing your trips.</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+          "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogYour preferences have been saved. Continue comparing your trips.Undo\n",
+          "refMatches": true,
+          "hitAction": true,
+          "hitClose": true
+        },
+        {
+          "viewport": {
+            "innerWidth": 640,
+            "innerHeight": 256,
+            "clientWidth": 640,
+            "scrollWidth": 640
+          },
+          "root": {
+            "x": 40,
+            "y": 137.15625,
+            "width": 560,
+            "height": 102.84375,
+            "right": 600,
+            "bottom": 240,
+            "scrollWidth": 560,
+            "clientWidth": 560,
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(160, 155, 161)",
+            "display": "flex",
+            "radius": "4px",
+            "hidden": false,
+            "dir": "ltr"
+          },
+          "message": {
+            "x": 56,
+            "y": 154.578125,
+            "width": 404.8125,
+            "height": 68,
+            "right": 460.8125,
+            "bottom": 222.578125,
+            "scrollWidth": 405,
+            "clientWidth": 405,
+            "fontSize": "21px",
+            "lineHeight": "20px",
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(160, 155, 161)",
+            "display": "block",
+            "radius": "0px",
+            "hidden": false,
+            "dir": "ltr"
+          },
+          "action": {
+            "x": 468.8125,
+            "y": 168.578125,
+            "width": 67.1875,
+            "height": 40,
+            "right": 536,
+            "bottom": 208.578125,
+            "scrollWidth": 66,
+            "clientWidth": 65,
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(212, 195, 253)",
+            "display": "flex",
+            "radius": "20px",
+            "hidden": false,
+            "dir": "ltr"
+          },
+          "close": {
+            "x": 544,
+            "y": 164.578125,
+            "width": 48,
+            "height": 48,
+            "right": 592,
+            "bottom": 212.578125,
+            "scrollWidth": 48,
+            "clientWidth": 48,
+            "fontSize": "13.3333px",
+            "lineHeight": "normal",
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(160, 155, 161)",
+            "display": "flex",
+            "radius": "0px",
+            "hidden": false,
+            "dir": "ltr"
+          },
+          "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 103px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 103px;\" aria-labelledby=\"_r_36_\"><h2 id=\"_r_36_\" class=\"s13edsl8\">Your preferences have been saved. Continue comparing your trips.</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+          "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogYour preferences have been saved. Continue comparing your trips.Undo\n",
+          "refMatches": true,
+          "hitAction": true,
+          "hitClose": true
+        },
+        {
+          "viewport": {
+            "innerWidth": 1280,
+            "innerHeight": 800,
+            "clientWidth": 1280,
+            "scrollWidth": 1280
+          },
+          "root": {
+            "x": 360,
+            "y": 681.15625,
+            "width": 560,
+            "height": 102.84375,
+            "right": 920,
+            "bottom": 784,
+            "scrollWidth": 560,
+            "clientWidth": 560,
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(160, 155, 161)",
+            "display": "flex",
+            "radius": "4px",
+            "hidden": false,
+            "dir": "ltr"
+          },
+          "message": {
+            "x": 376,
+            "y": 698.578125,
+            "width": 404.8125,
+            "height": 68,
+            "right": 780.8125,
+            "bottom": 766.578125,
+            "scrollWidth": 405,
+            "clientWidth": 405,
+            "fontSize": "21px",
+            "lineHeight": "20px",
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(160, 155, 161)",
+            "display": "block",
+            "radius": "0px",
+            "hidden": false,
+            "dir": "ltr"
+          },
+          "action": {
+            "x": 788.8125,
+            "y": 712.578125,
+            "width": 67.1875,
+            "height": 40,
+            "right": 856,
+            "bottom": 752.578125,
+            "scrollWidth": 66,
+            "clientWidth": 65,
+            "fontSize": "14px",
+            "lineHeight": "20px",
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(212, 195, 253)",
+            "display": "flex",
+            "radius": "20px",
+            "hidden": false,
+            "dir": "ltr"
+          },
+          "close": {
+            "x": 864,
+            "y": 708.578125,
+            "width": 48,
+            "height": 48,
+            "right": 912,
+            "bottom": 756.578125,
+            "scrollWidth": 48,
+            "clientWidth": 48,
+            "fontSize": "13.3333px",
+            "lineHeight": "normal",
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(160, 155, 161)",
+            "display": "flex",
+            "radius": "0px",
+            "hidden": false,
+            "dir": "ltr"
+          },
+          "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 103px;\" data-expanded=\"\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 103px;\" aria-labelledby=\"_r_36_\" data-expanded=\"\"><h2 id=\"_r_36_\" class=\"s13edsl8\">Your preferences have been saved. Continue comparing your trips.</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+          "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogYour preferences have been saved. Continue comparing your trips.Undo\n",
+          "refMatches": true,
+          "hitAction": true,
+          "hitClose": true
+        }
+      ]
+    },
+    {
+      "name": "native-hidden",
+      "at": "2026-11-29T19:14:57.099Z",
+      "visible": true,
+      "bareVisible": false,
+      "geometry": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "root": {
+          "x": 442.578125,
+          "y": 701.15625,
+          "width": 394.828125,
+          "height": 82.84375,
+          "right": 837.40625,
+          "bottom": 784,
+          "scrollWidth": 395,
+          "clientWidth": 395,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": true,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 458.578125,
+          "y": 718.578125,
+          "width": 239.640625,
+          "height": 48,
+          "right": 698.21875,
+          "bottom": 766.578125,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 706.21875,
+          "y": 722.578125,
+          "width": 67.1875,
+          "height": 40,
+          "right": 773.40625,
+          "bottom": 762.578125,
+          "scrollWidth": 66,
+          "clientWidth": 65,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(212, 195, 253)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 781.40625,
+          "y": 718.578125,
+          "width": 48,
+          "height": 48,
+          "right": 829.40625,
+          "bottom": 766.578125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 83px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" hidden=\"\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_3a_\"><h2 id=\"_r_3a_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogTravel preferences savedUndo\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      },
+      "dom": "<div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" hidden=\"\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_3a_\"><h2 id=\"_r_3a_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div>"
+    },
+    {
+      "name": "constrained-parent",
+      "at": "2026-11-29T19:14:57.624Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "root": {
+          "x": 442.578125,
+          "y": 701.15625,
+          "width": 394.828125,
+          "height": 82.84375,
+          "right": 837.40625,
+          "bottom": 784,
+          "scrollWidth": 395,
+          "clientWidth": 395,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 458.578125,
+          "y": 718.578125,
+          "width": 239.640625,
+          "height": 48,
+          "right": 698.21875,
+          "bottom": 766.578125,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 706.21875,
+          "y": 722.578125,
+          "width": 67.1875,
+          "height": 40,
+          "right": 773.40625,
+          "bottom": 762.578125,
+          "scrollWidth": 66,
+          "clientWidth": 65,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(212, 195, 253)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 781.40625,
+          "y": 718.578125,
+          "width": 48,
+          "height": 48,
+          "right": 829.40625,
+          "bottom": 766.578125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 83px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_3e_\"><h2 id=\"_r_3e_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogTravel preferences savedUndo\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      },
+      "portalParent": "theme-root"
+    },
+    {
+      "name": "custom-transformed-host",
+      "at": "2026-11-29T19:14:58.185Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "root": {
+          "x": -34,
+          "y": 316.03125,
+          "width": 344,
+          "height": 102.84375,
+          "right": 310,
+          "bottom": 418.875,
+          "scrollWidth": 344,
+          "clientWidth": 344,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": -18,
+          "y": 333.453125,
+          "width": 188.8125,
+          "height": 68,
+          "right": 170.8125,
+          "bottom": 401.453125,
+          "scrollWidth": 189,
+          "clientWidth": 189,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 178.8125,
+          "y": 347.453125,
+          "width": 67.1875,
+          "height": 40,
+          "right": 246,
+          "bottom": 387.453125,
+          "scrollWidth": 66,
+          "clientWidth": 65,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(212, 195, 253)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 254,
+          "y": 343.453125,
+          "width": 48,
+          "height": 48,
+          "right": 302,
+          "bottom": 391.453125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 103px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 103px;\" aria-labelledby=\"_r_3i_\"><h2 id=\"_r_3i_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Travel preferences savedUndoOpen dialog\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": false
+      },
+      "host": {
+        "x": 16,
+        "y": 252.875,
+        "width": 244,
+        "height": 184
+      }
+    },
+    {
+      "name": "nested-dialog",
+      "at": "2026-11-29T19:14:59.245Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "root": {
+          "x": 442.578125,
+          "y": 701.15625,
+          "width": 394.828125,
+          "height": 82.84375,
+          "right": 837.40625,
+          "bottom": 784,
+          "scrollWidth": 395,
+          "clientWidth": 395,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 458.578125,
+          "y": 718.578125,
+          "width": 239.640625,
+          "height": 48,
+          "right": 698.21875,
+          "bottom": 766.578125,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 706.21875,
+          "y": 722.578125,
+          "width": 67.1875,
+          "height": 40,
+          "right": 773.40625,
+          "bottom": 762.578125,
+          "scrollWidth": 66,
+          "clientWidth": 65,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(212, 195, 253)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 781.40625,
+          "y": 718.578125,
+          "width": 48,
+          "height": 48,
+          "right": 829.40625,
+          "bottom": 766.578125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 83px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_3o_\"><h2 id=\"_r_3o_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Notify in dialog",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      },
+      "visible": false,
+      "dialogVisible": true,
+      "events": [
+        {
+          "type": "pointerEnter",
+          "time": 22474.30000001192
+        },
+        {
+          "type": "focus",
+          "time": 22477.30000001192
+        },
+        {
+          "type": "action",
+          "time": 22477.600000023842
+        },
+        {
+          "type": "keydown",
+          "time": 22510.600000023842,
+          "key": "Escape"
+        },
+        {
+          "type": "close",
+          "time": 22510.600000023842,
+          "reason": "escapeKeyDown",
+          "eventType": "keydown",
+          "defaultPrevented": false
+        },
+        {
+          "type": "change",
+          "time": 22510.600000023842,
+          "open": false,
+          "eventType": "keydown",
+          "defaultPrevented": false
+        }
+      ],
+      "active": "<body style=\"overflow: hidden;\"><div id=\"root\"><div dir=\"ltr\" data-harness-version=\"snackbar-v1\" id=\"theme-root\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" style=\"--md-sys-motion-spring-fast-spatial-damping: 0.6; --md-sys-motion-spring-fast-spatial-stiffness: 800; --md-sys-motion-spring-fast-spatial-duration: 350ms; --md-sys-motio"
+    },
+    {
+      "name": "footer-overlap",
+      "at": "2026-11-29T19:14:59.796Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "root": {
+          "x": 442.578125,
+          "y": 701.15625,
+          "width": 394.828125,
+          "height": 82.84375,
+          "right": 837.40625,
+          "bottom": 784,
+          "scrollWidth": 395,
+          "clientWidth": 395,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 458.578125,
+          "y": 718.578125,
+          "width": 239.640625,
+          "height": 48,
+          "right": 698.21875,
+          "bottom": 766.578125,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 706.21875,
+          "y": 722.578125,
+          "width": 67.1875,
+          "height": 40,
+          "right": 773.40625,
+          "bottom": 762.578125,
+          "scrollWidth": 66,
+          "clientWidth": 65,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(212, 195, 253)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 781.40625,
+          "y": 718.578125,
+          "width": 48,
+          "height": 48,
+          "right": 829.40625,
+          "bottom": 766.578125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(160, 155, 161)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 83px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_3s_\"><h2 id=\"_r_3s_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "footer-target",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      },
+      "footer": {
+        "x": 545.671875,
+        "y": 757.5,
+        "width": 188.65625,
+        "height": 21
+      },
+      "focusHit": false
+    },
+    {
+      "name": "forced-colors",
+      "at": "2026-11-29T19:15:00.345Z",
+      "geometry": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "root": {
+          "x": 441.578125,
+          "y": 699.15625,
+          "width": 396.828125,
+          "height": 84.84375,
+          "right": 838.40625,
+          "bottom": 784,
+          "scrollWidth": 395,
+          "clientWidth": 395,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)",
+          "display": "flex",
+          "radius": "4px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "message": {
+          "x": 458.578125,
+          "y": 717.578125,
+          "width": 239.640625,
+          "height": 48,
+          "right": 698.21875,
+          "bottom": 765.578125,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "fontSize": "21px",
+          "lineHeight": "20px",
+          "background": "rgba(255, 255, 255, 0)",
+          "color": "rgb(0, 0, 0)",
+          "display": "block",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "action": {
+          "x": 706.21875,
+          "y": 721.578125,
+          "width": 67.1875,
+          "height": 40,
+          "right": 773.40625,
+          "bottom": 761.578125,
+          "scrollWidth": 66,
+          "clientWidth": 65,
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "background": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 159)",
+          "display": "flex",
+          "radius": "20px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "close": {
+          "x": 781.40625,
+          "y": 717.578125,
+          "width": 48,
+          "height": 48,
+          "right": 829.40625,
+          "bottom": 765.578125,
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "fontSize": "13.3333px",
+          "lineHeight": "normal",
+          "background": "rgba(255, 255, 255, 0)",
+          "color": "rgb(0, 0, 0)",
+          "display": "flex",
+          "radius": "0px",
+          "hidden": false,
+          "dir": "ltr"
+        },
+        "region": "<div tabindex=\"-1\" role=\"region\" aria-live=\"polite\" aria-atomic=\"false\" aria-relevant=\"additions text\" aria-label=\"Notifications test\" data-vertical=\"bottom\" data-horizontal=\"center\" dir=\"ltr\" class=\"sd2fw1i\" style=\"--toast-frontmost-height: 85px;\"><div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 85px;\" aria-labelledby=\"_r_40_\"><h2 id=\"_r_40_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div></div>",
+        "active": "Snackbar independent auditBeforeOpen notificationHide notificationNative keyboard controlAfterBare hidden notificationAuto colorsNo color adjustmentCurrent task remains available while feedback is shown.Open dialogTravel preferences savedUndo\n",
+        "refMatches": true,
+        "hitAction": true,
+        "hitClose": true
+      },
+      "controls": {
+        "matches": true,
+        "supports": true,
+        "auto": {
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(0, 0, 0)"
+        },
+        "none": {
+          "bg": "rgb(255, 0, 0)",
+          "color": "rgb(255, 255, 0)"
+        }
+      }
+    }
+  ],
+  "errors": []
+}

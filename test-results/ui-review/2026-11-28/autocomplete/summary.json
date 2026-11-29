@@ -1,0 +1,141 @@
+{
+  "component": "Autocomplete",
+  "slug": "autocomplete",
+  "overall": "FAIL",
+  "discoverySavedAt": "2026-11-29T00:07:14.894Z",
+  "firstUiCheckAt": "2026-11-29T00:08:50.904Z",
+  "completedAt": "2026-11-29T00:27:18.013Z",
+  "worktree": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": "ACQ-01/02/04/05; selection/callbacks/required/external forms pass finite cases; native reset F01 fails all3."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": "ACQ-03/04/05/10; cancel/nested Escape/controlled close/disabled/readOnly pass; reset and hidden focus F01/F02 fail."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": "ACQ-06/09;20 actually viewed images/contact sheets; hidden F02 and focused error F04 fail; transient overlap P01 remains proposal/UNVERIFIED. No Figma/baseline parity."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "evidence": "ACQ-08; actual native poses and amended geometry pass sampled relationships; whole entry max rAF gaps76.5/80.5ms exceed50ms. Exit/interruption narrow sampling passes; early text relationship unresolved."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": "ACQ-06/07/08/11; field/sentinel ranges0px during recorded transitions; hidden root incorrectly occupies layout F02. Entry sampling and unrecorded resize/scroll interpolation remain UNVERIFIED."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": "ACQ-13/F02/F04; closed axe0; open scoped popup0; full open axe retained aria-hidden-focus plus best-practice results. Actual Tab restores outside accessibility; real AT and WebKit forced-color adjustment UNVERIFIED."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": "ACQ-03/F03 and F02; all3 real navigation/select/Escape/Tab paths, disabled activation blocked. Documented skip promise fails. Chromium fresh pointer Tab/ShiftTab passes. Trusted OS IME UNVERIFIED."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": "ACQ-14; Chromium390x700 actual CSS viewport verified; RTL tap input/Rome/Clear values correct. Emulation only, physical devices UNVERIFIED."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": "ACQ-06/07/14; finite320/380/390/700/900/1280 viewports,220px parent,150% token typography, bottom flip, resize-open last-option hit/selection. Continuous resize interpolation not claimed."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": "ACQ-05/10/11/12; themed nested Dialog/custom portal/hidden+transformed parent/forms/refs pass finite controls; reset F01 and shared TextField error F04 fail."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "FAIL",
+      "evidence": "ACQ-09/10; light/dark/nested and inherited production forest CSS demonstrated; focus-error F04 fails Chromium. Forced colors Chromium/Firefox usable; WebKit adjustment unsupported. Custom motion themes UNVERIFIED."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": "ACQ-06/10/14; all3 long narrow RTL static/core, Chromium touchRTL, logical trailing controls and selectable popup. Physical bidi-IME UNVERIFIED."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "ACQ-12; production noJS styled named selected input,56px field, hydrated selection and streamed selection, no hydration errors. Chromium finite routes only."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": "ACQ-12; production server route instantiates serializable Autocomplete and streamed default; built client directive preserved. No independent packed/export-graph suite was run."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": "ACQ-14; Chromium156.0.8078.4, Firefox157.0, WebKit27.2 core matrix+controlled query+external forms; F01/F02/F03 reproduced. Precise error palette/motion/touch scopes narrower."
+    }
+  ],
+  "findingsCount": 5,
+  "confirmedFindings": 4,
+  "proposalFindings": 1,
+  "sharedConsolidation": {
+    "ACQ-F04": "TextField:TF-F08"
+  },
+  "methodologyGaps": [
+    "Design documentation mixes public contract with implementation/test claims; exposure recorded before UI, no claim of blindness to prose.",
+    "AC-001 checks flex CSS and a visible removal action, not actual long-label/chip geometry; seed inventory alone misses forms/reset/hidden/docs-policy conflicts.",
+    "Existing disabled-option test verifies aria-disabled/style but does not assert the documented skip policy.",
+    "Existing unfolding browser test stretches fast-spatial duration to5s and finishes animations; useful geometry sampling does not establish default native choreography/cadence/overlap.",
+    "Diagnostic harness control positions and aria-hidden role queries caused invalid attempts; immutable versions and actual hit testing are necessary.",
+    "The extra diagnostic wrapper labels observation-only hidden case PASS despite contractMismatch=true; report explicitly uses the raw mismatch and core failures as FAIL.",
+    "A36th ArrowDown in35 options wrapped highlight to input; initial null-hit failure was wrong count, corrected35-arrow last-option hit/selection passes.",
+    "Native video extraction succeeded; initial Pillow contact composition failed (module absent); sharp composition succeeded."
+  ],
+  "unverified": [
+    "Whole-entry motion cadence under predeclared50ms limit; native25fps frames cannot establish subframe absence.",
+    "Whether brief early label overlap is intended; no normative opacity threshold, P01 is proposal only.",
+    "Trusted OS IME/composition, screen readers and physical touch/keyboard devices.",
+    "WebKit forced-color-adjust unsupported on this host; media matching alone is not conformance.",
+    "Figma parity, Linux canonical visual comparisons/human baselines, custom motion schemes, production bundle/performance and huge/virtualized lists.",
+    "Rerun after product fixes has not occurred; audit/backlog scope prohibits fixes."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/autocomplete/images/story-playground-open.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/v2-chromium-native-reset.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/v2-chromium-multiple-long-rtl.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/v2-chromium-multiple-long-rtl-open.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/short-resize-keyboard-scroll.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/hidden-native-control.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/filled-error-selected-open.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/native-no-preference-contact.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/native-reduce-contact.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/native-no-preference-0.60.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/native-no-preference-1.40.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/native-reset-comparison.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/disabled-option-highlight.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/compatibility-contact.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/production-nojs-fields.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/error-outlined-focused.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/error-filled-focused.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/emulated-touch-rtl.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/short-resize-last-option.png",
+    "test-results/ui-review/2026-11-28/autocomplete/images/webkit-forced-colors.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/autocomplete/source-local/**"
+  ],
+  "initialInventorySha256": "5a4261aa8dd5bc72736abe761901a53a77a9a8ad08c82297721d1a5ce6aca67b"
+}

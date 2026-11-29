@@ -1,0 +1,45 @@
+[
+  {
+    "at": "2026-11-28T23:47:54.862Z",
+    "id": "REC-01",
+    "classification": "fixture/recorder artifact",
+    "description": "Initial harness used Radio id as visible root ID. Actual id is native input; visible focusable root has generated ID. Preserve invalid-v1 log and script; immutable v3 adds explicit data-radio-id and runner translates actual root focus/selection by that attribute. Invariant criteria unchanged; rerun all affected checks."
+  },
+  {
+    "at": "2026-11-28T23:56:30.639Z",
+    "id": "REC-02",
+    "affected": [
+      "RG-06"
+    ],
+    "timing": "after observation; before discriminating reread/report",
+    "classification": "invalid external-button oracle under native WebKit/macOS policy",
+    "description": "Original WebKit assertions expected Tab to reach native buttons. Bare generic tabindex span and native controls reproduce skipped buttons/radios. Immutable v4 text sentinels are actual eligible previous/next controls. Criterion refined to next eligible external control. Original button failures preserved in results-all.json; v4 actual pointer b→after→b→before passes all3. Readonly reentry remains FAIL with v4."
+  },
+  {
+    "at": "2026-11-28T23:56:30.639Z",
+    "id": "RG-14",
+    "affected": [
+      "RG-09",
+      "RG-14"
+    ],
+    "timing": "discovered after observing retained reduced-effect result, saved before formal affected rerun",
+    "category": "motion",
+    "related": [
+      "integration",
+      "visual"
+    ],
+    "requirement": "Explicit docs/motion.md: prefers-reduced-motion reduce disables finite transitions; AGENTS.md finite transitions honor prefers-reduced-motion. No universal WCAG opacity ban inferred.",
+    "scenario": "Normal/reduced selection through RadioGroup, expressive and standard, actual Chromium/Firefox/WebKit.",
+    "expected": "Under reduce, choice commits without intermediate finite opacity samples for the selection dot; actual opacity should reach endpoint at first painted selection update. Browser media query true and equivalent CSS finite-opacity control with media transition:none proves preference honored in same context. Group/target spatial criteria remain RG-09.",
+    "exceptions": "None for these finite effects; continuous timers not in scope.",
+    "decision": "Actual rAF pseudo opacity samples+native frame evidence, compare equivalent preference-aware control; computed durations alone insufficient. Preserve earlier exploratory reduced-effect failures and rerun all3/two schemes.",
+    "reason": "Initial RG-09 spelled reduced geometry/input but omitted explicit zero-finite-effects criterion although source was available. New local requirement closes that discovery gap without silently fitting a rule."
+  },
+  {
+    "at": "2026-11-28T23:56:30.639Z",
+    "id": "REC-03",
+    "timing": "after observation",
+    "classification": "diagnostic tool failures",
+    "description": "Bundled ffmpeg lacks fps/tile filters; PNG decoding with supported crop/scale succeeded. System python lacks PIL; local installed sharp composed native contact sheets. No criteria changed. First Chromium expressive normal recording max rAF gap50.7ms exceeds fixed50ms, no geometric violations; native frames viewed, affected unsampled spatial interval remains UNVERIFIED."
+  }
+]

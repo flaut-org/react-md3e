@@ -1,0 +1,282 @@
+{
+  "component": "DateField",
+  "slug": "date-field",
+  "overallResult": "FAIL",
+  "reviewer": "/root/qa_date_field",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "discoverySavedAt": "2026-11-29T22:02:05.037Z",
+  "firstUiCheckAt": "2026-11-29T22:06:00.902Z",
+  "inventorySha256": "f33e396d35a4ff6f6e33ecc6cc02facd9614698d38e370d74421880469e6d865",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "os": "macOS arm64",
+  "checklist": {
+    "Functional correctness": {
+      "status": "FAIL",
+      "evidence": "DF-01–06; section edits, boundary validation, native submit, clear, controlled ownership and normal reset pass; canceled reset DateField-F01 loses canonical/visible data."
+    },
+    "Behavioral correctness": {
+      "status": "FAIL",
+      "evidence": "DF-03/04/05/07; normal focus/clear/repeat pass; canceled reset and native-hidden integration violate caller/native expectations."
+    },
+    "Visual correctness": {
+      "status": "FAIL",
+      "evidence": "DF-08/13;44 actually viewed images include focused invalid normal palette and28px resting-label/prefix overlap. No baseline or Figma approval."
+    },
+    "Motion correctness": {
+      "status": "UNVERIFIED",
+      "evidence": "DF-09 outlined normal/reduced control adequate47.2/45.8ms, intermediate native poses viewed; filled normal/reduced gaps54.9/50.8ms exceed50ms. Zero sampled violations is insufficient."
+    },
+    "Layout stability": {
+      "status": "FAIL",
+      "evidence": "DF-08/09/13; input/neighbor stable in adequately sampled outlined motion; resting label overlaps64px prefix in220px RTL parent. Filled trajectory remains cadence-limited."
+    },
+    "Accessibility": {
+      "status": "FAIL",
+      "evidence": "DF-07/14: axe0 violations for#dates and names/helpers/focus pass; accepted hidden textbox remains rendered and in actual Tab order. No physical AT test."
+    },
+    "Keyboard interaction": {
+      "status": "FAIL",
+      "evidence": "DF-01/07/14; keyboard-first entry, section arrows, delete, Tab/Shift+Tab and Space Clear work; native-hidden textbox unexpectedly receives Tab focus (hidden-tab-control.json)."
+    },
+    "Touch interaction": {
+      "status": "PASS",
+      "evidence": "DF-07 narrow scope: emulated Chromium390CSSpx with viewport meta/effective widths asserted; tap entry, real digits and tap Clear update ISO empty and focus. Physical keyboard/device unverified."
+    },
+    "Responsive behavior": {
+      "status": "FAIL",
+      "evidence": "DF-08/11/13;320px/220px parent and focused resize600x320 remain editable, page does not overflow; wide leading prefix/resting label collide at200% theme type."
+    },
+    "Integration": {
+      "status": "FAIL",
+      "evidence": "DF-05/06/10/14; external form, disabled fieldset/legend exception and nested Dialog+Popover edit/dismiss pass; canceled reset/native-hidden fail."
+    },
+    "Theme compatibility": {
+      "status": "FAIL",
+      "evidence": "DF-08/13; viewed light/dark forest and doubled typography; focused invalid palette and wide-prefix collision fail. Chromium/Firefox forced-color native controls prove real substitution; WebKit emulation lacks support."
+    },
+    "RTL": {
+      "status": "FAIL",
+      "evidence": "DF-11/13 Arabic and Ukrainian/ISO values pass; mirrored Clear works; long resting RTL label overlaps leading prefix. Localized action locator correction retained."
+    },
+    "SSR and hydration": {
+      "status": "PASS",
+      "evidence": "DF-10 narrowly verified production /date-pickers: existing server-authored Server date has accessible name/value and native textbox semantics; JavaScript-disabled Chromium shows styled 280x56 container, Roboto 16px/24px text, 12px/16px floating label, 1px solid/4px-radius outline and 12 loaded HTTP200 CSS sheets; screenshot actually viewed. Earlier hydrated input/console result reused unchanged. Late streamed public DateField visual remains separately UNVERIFIED because existing /streaming has no DateField."
+    },
+    "RSC compatibility": {
+      "status": "PASS",
+      "evidence": "DF-10 narrow scope: actual Next server-authored DateField plus RSC:1 response200text/x-component includes DateField client reference. DateField is intentionally client; pure-server status/standalone react-server import not claimed."
+    },
+    "Browser compatibility": {
+      "status": "FAIL",
+      "evidence": "Chromium156.0.8078.4, Firefox157.0, WebKit27.2 all run real digit entry/Clear and normal/canceled reset. Cancelled reset fails all3; exhaustive per-engine visuals/AT not covered."
+    }
+  },
+  "findingsCount": 2,
+  "confirmedFindings": 1,
+  "proposals": 1,
+  "sharedCorroborationCount": 3,
+  "sharedFindingsOutsideOwner": [
+    {
+      "canonicalGroup": "native-hidden-styling",
+      "owner": "TextField",
+      "component": "DateField",
+      "status": "FAIL",
+      "invariantIds": [
+        "DF-06",
+        "DF-14"
+      ],
+      "supportedPropPath": "<DateField hidden label=\"Hidden date\" /> (inherited native input attribute; this evidence concerns the actual textbox, not root-widget visibility)",
+      "observation": "hidden=true textbox remains display:block236x56, renders and receives pointer and actual Tab focus; equivalent native hidden input is display:none0x0 and cannot receive focus. Tab from legend-native enters hidden-date.",
+      "rawEvidence": [
+        "test-results/ui-review/2026-11-28/date-field/shared-presentation-controls.json",
+        "test-results/ui-review/2026-11-28/date-field/amendment-verification.json",
+        "test-results/ui-review/2026-11-28/date-field/hidden-tab-control.json"
+      ],
+      "imagesViewed": [
+        "test-results/ui-review/2026-11-28/date-field/native-hidden-rendered.png",
+        "test-results/ui-review/2026-11-28/date-field/amended-DF14-hidden-input-visible.png"
+      ],
+      "amendment": "test-results/ui-review/2026-11-28/date-field/amendments.md",
+      "attribution": "Shared TextField input style display:block overrides native hidden rendering. Public DateField forwarding reproduces this mechanism; no claim that arbitrary surrounding wrappers must disappear."
+    },
+    {
+      "canonicalGroup": "field-focused-error-palette",
+      "owner": "TextField",
+      "component": "DateField",
+      "status": "FAIL",
+      "invariantIds": [
+        "DF-02",
+        "DF-08"
+      ],
+      "supportedPropPath": "<DateField minDate=\"2024-02-10\" maxDate=\"2024-03-20\" /> then real input02/31/2024 and focus/blur",
+      "observation": "aria-invalid and data-error remain true, but settled focused label/outline are primary rgb101,87,137; after blur both are error rgb168,54,75. Error helper remains red. Pinned AndroidX ErrorFocusLabel/Outline use Error, and local docs promise the error palette.",
+      "rawEvidence": [
+        "test-results/ui-review/2026-11-28/date-field/shared-presentation-controls.json"
+      ],
+      "imagesViewed": [
+        "test-results/ui-review/2026-11-28/date-field/focused-invalid-palette.png",
+        "test-results/ui-review/2026-11-28/date-field/amended-DF08-focused-invalid.png",
+        "test-results/ui-review/2026-11-28/date-field/amended-DF08-blurred-invalid.png"
+      ],
+      "attribution": "Shared TextField focused selector precedence; forward to parent canonical finding, not a separate DateField raw Issue."
+    },
+    {
+      "canonicalGroup": "TextField:TF-F01",
+      "owner": "TextField",
+      "component": "DateField",
+      "status": "FAIL",
+      "invariantIds": [
+        "DF-08",
+        "DF-13"
+      ],
+      "supportedPropPath": "<DateField clearable fullWidth locale=\"uk-UA\" InputProps={{startAdornment:<span style={{width:64}}>DATE</span>}} />; long label;220px parent; inheritedRTL; bodyLarge32px/bodySmall24px",
+      "observation": "After650ms settlement, resting label rect156..248 overlaps leading text rect220..284 by28x48CSSpx. Screenshot shows painted text collision. Floating label is vertically disjoint after focus; intentional truncation itself is allowed.",
+      "rawEvidence": [
+        "test-results/ui-review/2026-11-28/date-field/narrow-settled-discrimination.json",
+        "test-results/ui-review/2026-11-28/date-field/amendment-verification.json"
+      ],
+      "imagesViewed": [
+        "test-results/ui-review/2026-11-28/date-field/narrow-resting-settled.png",
+        "test-results/ui-review/2026-11-28/date-field/narrow-focused-settled.png",
+        "test-results/ui-review/2026-11-28/date-field/amended-DF13-resting-overlap.png"
+      ],
+      "amendment": "test-results/ui-review/2026-11-28/date-field/amendments.md",
+      "attribution": "Shared TextField assumes36px leading offset for any adornment (24px icon+12pxgap), despite supported arbitrary leading content. Canonical group supplied by parent."
+    }
+  ],
+  "methodologyGaps": [
+    "Existing DateField browser tests cover ordinary reset but omit canceled native reset, first-legend/external form native controls, accepted hidden keyboard behavior, focused invalid palette and arbitrary-width leading content.",
+    "An axe0 result and DOM geometry did not reveal shared visual collisions; mandatory image review and competing-state controls did.",
+    "50ms declared rAF adequacy threshold was exceeded by near-boundary recordings; retained failures/native frames are not converted into motion PASS. No clock fixtures or thresholds were changed.",
+    "Diagnostic v1 nested gate required an input before opening Dialog; corrected gate and actual integration passed. Ukrainian Clear English locator timed out; localized-button rerun passed. resetFinal microtask was not final propagation; later macrotask control corrected evidence, not product criteria."
+  ],
+  "unverified": [
+    "Filled normal/reduced per-frame spatial continuity (cadence gaps54.9/50.8ms)",
+    "Physical touch keyboards/IME, screen readers and real mobile keyboards",
+    "Exhaustive locales/format combinations/timezone and supported-Temporal input matrix",
+    "Late streamed public DateField visual: existing /streaming has no public DateField (DatePicker composition is a separate owner); pre-JS production styling gap closed in DF10-pre-JS-style-closure.",
+    "Full Figma parity, human baseline signoff, CI/Linux image baselines",
+    "WebKit forced-color UA substitution unsupported in this host emulation; media match alone not considered proof"
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/date-field/storybook-entry.png",
+    "test-results/ui-review/2026-11-28/date-field/main-initial.png",
+    "test-results/ui-review/2026-11-28/date-field/canceled-reset-actual.png",
+    "test-results/ui-review/2026-11-28/date-field/narrow-dark-forest.png",
+    "test-results/ui-review/2026-11-28/date-field/narrow-large-text.png",
+    "test-results/ui-review/2026-11-28/date-field/reset-discrimination-before.png",
+    "test-results/ui-review/2026-11-28/date-field/reset-discrimination-after.png",
+    "test-results/ui-review/2026-11-28/date-field/focused-invalid-palette.png",
+    "test-results/ui-review/2026-11-28/date-field/nested-popover.png",
+    "test-results/ui-review/2026-11-28/date-field/forced-colors.png",
+    "test-results/ui-review/2026-11-28/date-field/narrow-overlap-controls.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/normal-088.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/normal-096.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/normal-104.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/normal-112.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/normal-128.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/normal-176.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/reduce-088.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/reduce-096.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/reduce-112.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/control-088.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/control-104.png",
+    "test-results/ui-review/2026-11-28/date-field/narrow-resting-settled.png",
+    "test-results/ui-review/2026-11-28/date-field/narrow-focused-settled.png",
+    "test-results/ui-review/2026-11-28/date-field/native-hidden-rendered.png",
+    "test-results/ui-review/2026-11-28/date-field/forced-colors-settled.png",
+    "test-results/ui-review/2026-11-28/date-field/cross-firefox.png",
+    "test-results/ui-review/2026-11-28/date-field/cross-webkit.png",
+    "test-results/ui-review/2026-11-28/date-field/validation-focused.png",
+    "test-results/ui-review/2026-11-28/date-field/locales.png",
+    "test-results/ui-review/2026-11-28/date-field/touch-390.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/normal-exit-156.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/normal-exit-160.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/normal-exit-164.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/filled-normal-080.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/filled-normal-088.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/filled-normal-104.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/filled-reduce-080.png",
+    "test-results/ui-review/2026-11-28/date-field/native-frames/filled-reduce-096.png",
+    "test-results/ui-review/2026-11-28/date-field/amended-DF13-resting-overlap.png",
+    "test-results/ui-review/2026-11-28/date-field/amended-DF14-hidden-input-visible.png",
+    "test-results/ui-review/2026-11-28/date-field/amended-DF08-focused-invalid.png",
+    "test-results/ui-review/2026-11-28/date-field/amended-DF08-blurred-invalid.png",
+    "test-results/ui-review/2026-11-28/date-field/df10-pre-js-server-date.png"
+  ],
+  "imagesActuallyViewedCount": 44,
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/date-field/source-access-control.json"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/date-field/source-local"
+  ],
+  "runCounts": {
+    "execution.json": {
+      "cases": 25,
+      "assertionPass": 18,
+      "retainedFailures": 7
+    },
+    "followup.json": {
+      "cases": 17,
+      "assertionPass": 11,
+      "retainedFailures": 6
+    },
+    "final-checks.json": {
+      "cases": 5,
+      "assertionPass": 2,
+      "retainedFailures": 3
+    },
+    "narrow-rerun.json": {
+      "cases": 3,
+      "assertionPass": 3,
+      "retainedFailures": 0
+    },
+    "df10-pre-js-server-date.json": {
+      "cases": 1,
+      "assertionPass": 1,
+      "retainedFailures": 0
+    }
+  },
+  "generatedAt": "2026-11-29T22:17:33.996Z",
+  "resourceCleanup": "All assigned Playwright browsers and bounded script sessions, including the single DF10 JavaScript-disabled follow-up browser, closed; shared services left running. No package/source/test/baseline/shared-config edits or approvals.",
+  "coverageFollowups": [
+    {
+      "id": "DF10-pre-JS-style-closure",
+      "recordedAt": "2026-11-29T22:30:13.733Z",
+      "executedAt": "2026-11-29T22:28:40.770Z",
+      "finishedAt": "2026-11-29T22:28:41.535Z",
+      "sourceRevision": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "invariantIds": [
+        "DF-10"
+      ],
+      "status": "PASS",
+      "scope": "One JS-disabled Chromium production /date-pickers Server date field check; existing hydrated/RSC outcomes reused, no reruns.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/date-field/df10-pre-js-server-date.json",
+        "test-results/ui-review/2026-11-28/date-field/df10-pre-js-server-date.png"
+      ],
+      "imageActuallyViewed": true,
+      "imageViewedRecordedAt": "2026-11-29T22:30:13.733Z",
+      "previousChecklistRow": {
+        "status": "UNVERIFIED",
+        "evidence": "DF-10 production/date-pickers HTML contains server date+value; hydrated Server date accepts input and console has no runtime/hydration error. Pre-JS styled screenshot/late streamed DateField visual was not captured."
+      },
+      "currentChecklistRow": {
+        "status": "PASS",
+        "evidence": "DF-10 narrowly verified production /date-pickers: existing server-authored Server date has accessible name/value and native textbox semantics; JavaScript-disabled Chromium shows styled 280x56 container, Roboto 16px/24px text, 12px/16px floating label, 1px solid/4px-radius outline and 12 loaded HTTP200 CSS sheets; screenshot actually viewed. Earlier hydrated input/console result reused unchanged. Late streamed public DateField visual remains separately UNVERIFIED because existing /streaming has no DateField."
+      },
+      "lateStreaming": {
+        "status": "UNVERIFIED",
+        "reason": "Read apps/next-fixture/app/streaming/page.tsx and request-time-content/request-time-content.component.tsx; existing route renders DatePicker/DateRangePicker but no public DateField. No streaming browser run or new fixture/route edit was performed."
+      },
+      "observationLimit": "One script request reported csp in the JavaScript-disabled context; retained raw. No pageerror/console warnings/errors; this run makes no hydrated-runtime claim.",
+      "browserClosed": true
+    }
+  ],
+  "updatedAt": "2026-11-29T22:30:13.733Z"
+}

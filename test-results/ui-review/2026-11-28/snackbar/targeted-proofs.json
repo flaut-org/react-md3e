@@ -1,0 +1,67 @@
+{
+  "at": "2026-11-29T19:23:33.548Z",
+  "browser": "156.0.8078.4",
+  "cases": [
+    {
+      "name": "focused-duration-change-visual-proof",
+      "changedAt": 668.5,
+      "events": [
+        {
+          "type": "focus",
+          "time": 618.8999999761581
+        },
+        {
+          "type": "close",
+          "time": 1274.300000011921,
+          "reason": "timeout",
+          "eventType": null,
+          "defaultPrevented": null
+        },
+        {
+          "type": "change",
+          "time": 1274.3999999761581,
+          "open": false,
+          "eventType": null,
+          "defaultPrevented": null
+        }
+      ],
+      "visible": false,
+      "active": "BODY"
+    },
+    {
+      "name": "tall-layout-diagnostic-normalized-title",
+      "before": {
+        "x": 16,
+        "y": -217.71875,
+        "width": 288,
+        "height": 457.71875
+      },
+      "after": {
+        "x": 16,
+        "y": -28,
+        "width": 288,
+        "height": 268
+      },
+      "titleStyle": {
+        "font": "28px / 40px Roboto, system-ui, sans-serif",
+        "margin": "0px"
+      },
+      "control": "Consumer DOM-only typography override to distinguish title-UA sizing from absent height/scroll bounds; not a product fix or correctness oracle."
+    },
+    {
+      "name": "narrow-touch-close",
+      "viewport": {
+        "innerWidth": 320,
+        "clientWidth": 320
+      },
+      "box": {
+        "x": 397.578125,
+        "y": 218.578125,
+        "width": 48,
+        "height": 48
+      },
+      "tapError": "TimeoutError: locator.tap: Timeout 2000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Close notification test', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button tabindex=\"0\" type=\"button\" class=\"ivw5oqd\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" data-md3-icon-button=\"\" data-variant=\"standard\" aria-label=\"Close notification test\">…</button>\u001b[22m\n\u001b[2m  - attempting tap action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - element is outside of the viewport\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - element is outside of the viewport\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    4 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - element is outside of the viewport\u001b[22m\n\u001b[2m    - retrying tap action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n",
+      "events": []
+    }
+  ]
+}

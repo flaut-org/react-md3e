@@ -1,0 +1,981 @@
+{
+  "startedAt": "2026-11-29T21:20:51.392Z",
+  "cases": [
+    {
+      "label": "chromium corrected default geometry",
+      "pass": true,
+      "data": {
+        "nav": 360,
+        "surface": 336,
+        "item": 56
+      },
+      "time": "2026-11-29T21:20:52.401Z"
+    },
+    {
+      "label": "chromium settled Tab containment",
+      "pass": true,
+      "data": {
+        "before": {
+          "active": "close-app",
+          "scrollY": 0,
+          "drawerScroll": 0,
+          "log": [
+            {
+              "type": "openChange",
+              "data": {
+                "next": true,
+                "event": "click"
+              },
+              "time": 655.6000000238419
+            },
+            {
+              "type": "complete",
+              "data": true,
+              "time": 1241.199999988079
+            }
+          ]
+        },
+        "after": {
+          "active": "item-0",
+          "scrollY": 0,
+          "drawerScroll": 0,
+          "log": [
+            {
+              "type": "openChange",
+              "data": {
+                "next": true,
+                "event": "click"
+              },
+              "time": 655.6000000238419
+            },
+            {
+              "type": "complete",
+              "data": true,
+              "time": 1241.199999988079
+            }
+          ]
+        }
+      },
+      "time": "2026-11-29T21:20:53.892Z"
+    },
+    {
+      "label": "chromium backdrop blocks underlying action",
+      "pass": true,
+      "data": {
+        "active": "opener",
+        "scrollY": 0,
+        "drawerScroll": 0,
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 655.6000000238419
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1241.199999988079
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "backdropClick",
+              "event": "click"
+            },
+            "time": 1494
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "click"
+            },
+            "time": 1494.1000000238419
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 1674.699999988079
+          }
+        ]
+      },
+      "time": "2026-11-29T21:20:54.261Z"
+    },
+    {
+      "label": "chromium long single-line official contract",
+      "pass": false,
+      "data": {
+        "label": "International journeys and travel reservations across the entire worldInternational journeys and travel reservations across the entire world",
+        "name": null,
+        "font": "14px",
+        "lineHeight": "20px",
+        "labelRect": {
+          "x": 64,
+          "y": 132,
+          "width": 268,
+          "height": 40
+        },
+        "rowHeight": 56,
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "overflow": "hidden"
+      },
+      "time": "2026-11-29T21:20:55.667Z"
+    },
+    {
+      "label": "chromium long accessible text",
+      "data": "- button \"International journeys and travel reservations across the entire world\""
+    },
+    {
+      "label": "chromium variant=standard&long single-line official contract",
+      "pass": false,
+      "data": {
+        "label": "International journeys and travel reservations across the entire worldInternational journeys and travel reservations across the entire world",
+        "name": null,
+        "font": "14px",
+        "lineHeight": "20px",
+        "labelRect": {
+          "x": 84,
+          "y": 257.875,
+          "width": 268,
+          "height": 40
+        },
+        "rowHeight": 56,
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "overflow": "hidden"
+      },
+      "time": "2026-11-29T21:20:56.343Z"
+    },
+    {
+      "label": "chromium variant=standard&long accessible text",
+      "data": "- button \"International journeys and travel reservations across the entire world\""
+    },
+    {
+      "label": "chromium long&large single-line official contract",
+      "pass": false,
+      "data": {
+        "label": "International journeys and travel reservations across the entire worldInternational journeys and travel reservations across the entire world",
+        "name": null,
+        "font": "28px",
+        "lineHeight": "40px",
+        "labelRect": {
+          "x": 64,
+          "y": 124,
+          "width": 268,
+          "height": 160
+        },
+        "rowHeight": 160,
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "overflow": "hidden"
+      },
+      "time": "2026-11-29T21:20:57.747Z"
+    },
+    {
+      "label": "chromium long&large accessible text",
+      "data": "- button \"International journeys and travel reservations across the entire world\""
+    },
+    {
+      "label": "chromium End scroll delta",
+      "pass": true,
+      "data": {
+        "pre": {
+          "active": "item-0",
+          "scrollY": 59,
+          "drawerScroll": 0,
+          "log": [
+            {
+              "type": "openChange",
+              "data": {
+                "next": true,
+                "event": "click"
+              },
+              "time": 627.6000000238419
+            },
+            {
+              "type": "complete",
+              "data": true,
+              "time": 1173.9000000357628
+            }
+          ]
+        },
+        "post": {
+          "active": "item-23",
+          "scrollY": 59,
+          "drawerScroll": 1388,
+          "log": [
+            {
+              "type": "openChange",
+              "data": {
+                "next": true,
+                "event": "click"
+              },
+              "time": 627.6000000238419
+            },
+            {
+              "type": "complete",
+              "data": true,
+              "time": 1173.9000000357628
+            }
+          ]
+        }
+      },
+      "time": "2026-11-29T21:20:59.167Z"
+    },
+    {
+      "label": "chromium wheel independent scroll",
+      "pass": true,
+      "data": {
+        "post": {
+          "active": "item-23",
+          "scrollY": 59,
+          "drawerScroll": 1388,
+          "log": [
+            {
+              "type": "openChange",
+              "data": {
+                "next": true,
+                "event": "click"
+              },
+              "time": 627.6000000238419
+            },
+            {
+              "type": "complete",
+              "data": true,
+              "time": 1173.9000000357628
+            }
+          ]
+        },
+        "wheel": {
+          "active": "item-23",
+          "scrollY": 59,
+          "drawerScroll": 1188,
+          "log": [
+            {
+              "type": "openChange",
+              "data": {
+                "next": true,
+                "event": "click"
+              },
+              "time": 627.6000000238419
+            },
+            {
+              "type": "complete",
+              "data": true,
+              "time": 1173.9000000357628
+            }
+          ]
+        }
+      },
+      "time": "2026-11-29T21:20:59.389Z"
+    },
+    {
+      "label": "chromium early corrected custom host",
+      "pass": true,
+      "data": {
+        "hostReady": 1,
+        "inRequestedHost": true,
+        "ancestry": [
+          "_r_0_",
+          "DIV",
+          "_r_2_",
+          "late-host",
+          "MAIN",
+          "DIV",
+          "root",
+          "BODY",
+          "HTML"
+        ]
+      },
+      "time": "2026-11-29T21:21:00.780Z"
+    },
+    {
+      "label": "chromium late corrected custom host",
+      "pass": false,
+      "data": {
+        "hostReady": 1,
+        "inRequestedHost": false,
+        "ancestry": [
+          "_r_0_",
+          "DIV",
+          "_r_2_",
+          "DIV",
+          "root",
+          "BODY",
+          "HTML"
+        ]
+      },
+      "time": "2026-11-29T21:21:02.179Z"
+    },
+    {
+      "label": "chromium late host reopen",
+      "pass": false,
+      "data": {
+        "inRequestedHost": false
+      },
+      "time": "2026-11-29T21:21:03.238Z"
+    },
+    {
+      "label": "firefox corrected default geometry",
+      "pass": true,
+      "data": {
+        "nav": 360,
+        "surface": 336,
+        "item": 56
+      },
+      "time": "2026-11-29T21:21:05.099Z"
+    },
+    {
+      "label": "firefox settled Tab containment",
+      "pass": true,
+      "data": {
+        "before": {
+          "active": "close-app",
+          "scrollY": 0,
+          "drawerScroll": 0,
+          "log": [
+            {
+              "type": "openChange",
+              "data": {
+                "next": true,
+                "event": "click"
+              },
+              "time": 763
+            },
+            {
+              "type": "complete",
+              "data": true,
+              "time": 1294
+            }
+          ]
+        },
+        "after": {
+          "active": "item-0",
+          "scrollY": 0,
+          "drawerScroll": 0,
+          "log": [
+            {
+              "type": "openChange",
+              "data": {
+                "next": true,
+                "event": "click"
+              },
+              "time": 763
+            },
+            {
+              "type": "complete",
+              "data": true,
+              "time": 1294
+            }
+          ]
+        }
+      },
+      "time": "2026-11-29T21:21:06.614Z"
+    },
+    {
+      "label": "firefox backdrop blocks underlying action",
+      "pass": true,
+      "data": {
+        "active": "opener",
+        "scrollY": 0,
+        "drawerScroll": 0,
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 763
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1294
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "backdropClick",
+              "event": "click"
+            },
+            "time": 1524
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "click"
+            },
+            "time": 1524
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 1679
+          }
+        ]
+      },
+      "time": "2026-11-29T21:21:06.990Z"
+    },
+    {
+      "label": "firefox long single-line official contract",
+      "pass": false,
+      "data": {
+        "label": "International journeys and travel reservations across the entire worldInternational journeys and travel reservations across the entire world",
+        "name": null,
+        "font": "14px",
+        "lineHeight": "20px",
+        "labelRect": {
+          "x": 64,
+          "y": 132,
+          "width": 268,
+          "height": 40
+        },
+        "rowHeight": 56,
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "overflow": "hidden"
+      },
+      "time": "2026-11-29T21:21:08.511Z"
+    },
+    {
+      "label": "firefox long accessible text",
+      "data": "- button \"International journeys and travel reservations across the entire world\""
+    },
+    {
+      "label": "firefox variant=standard&long single-line official contract",
+      "pass": false,
+      "data": {
+        "label": "International journeys and travel reservations across the entire worldInternational journeys and travel reservations across the entire world",
+        "name": null,
+        "font": "14px",
+        "lineHeight": "20px",
+        "labelRect": {
+          "x": 84,
+          "y": 257.8666687011719,
+          "width": 268,
+          "height": 40
+        },
+        "rowHeight": 56,
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "overflow": "hidden"
+      },
+      "time": "2026-11-29T21:21:09.295Z"
+    },
+    {
+      "label": "firefox variant=standard&long accessible text",
+      "data": "- button \"International journeys and travel reservations across the entire world\""
+    },
+    {
+      "label": "firefox long&large single-line official contract",
+      "pass": false,
+      "data": {
+        "label": "International journeys and travel reservations across the entire worldInternational journeys and travel reservations across the entire world",
+        "name": null,
+        "font": "28px",
+        "lineHeight": "40px",
+        "labelRect": {
+          "x": 64,
+          "y": 124,
+          "width": 268,
+          "height": 160
+        },
+        "rowHeight": 160,
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "overflow": "hidden"
+      },
+      "time": "2026-11-29T21:21:10.835Z"
+    },
+    {
+      "label": "firefox long&large accessible text",
+      "data": "- button \"International journeys and travel reservations across the entire world\""
+    },
+    {
+      "label": "firefox End scroll delta",
+      "pass": true,
+      "data": {
+        "pre": {
+          "active": "item-0",
+          "scrollY": 305,
+          "drawerScroll": 0,
+          "log": [
+            {
+              "type": "openChange",
+              "data": {
+                "next": true,
+                "event": "click"
+              },
+              "time": 755
+            },
+            {
+              "type": "complete",
+              "data": true,
+              "time": 1286
+            }
+          ]
+        },
+        "post": {
+          "active": "item-23",
+          "scrollY": 305,
+          "drawerScroll": 1388,
+          "log": [
+            {
+              "type": "openChange",
+              "data": {
+                "next": true,
+                "event": "click"
+              },
+              "time": 755
+            },
+            {
+              "type": "complete",
+              "data": true,
+              "time": 1286
+            }
+          ]
+        }
+      },
+      "time": "2026-11-29T21:21:12.421Z"
+    },
+    {
+      "label": "firefox wheel independent scroll",
+      "pass": true,
+      "data": {
+        "post": {
+          "active": "item-23",
+          "scrollY": 305,
+          "drawerScroll": 1388,
+          "log": [
+            {
+              "type": "openChange",
+              "data": {
+                "next": true,
+                "event": "click"
+              },
+              "time": 755
+            },
+            {
+              "type": "complete",
+              "data": true,
+              "time": 1286
+            }
+          ]
+        },
+        "wheel": {
+          "active": "item-23",
+          "scrollY": 305,
+          "drawerScroll": 1188,
+          "log": [
+            {
+              "type": "openChange",
+              "data": {
+                "next": true,
+                "event": "click"
+              },
+              "time": 755
+            },
+            {
+              "type": "complete",
+              "data": true,
+              "time": 1286
+            }
+          ]
+        }
+      },
+      "time": "2026-11-29T21:21:12.617Z"
+    },
+    {
+      "label": "firefox early corrected custom host",
+      "pass": true,
+      "data": {
+        "hostReady": 1,
+        "inRequestedHost": true,
+        "ancestry": [
+          "_r_0_",
+          "DIV",
+          "_r_2_",
+          "late-host",
+          "MAIN",
+          "DIV",
+          "root",
+          "BODY",
+          "HTML"
+        ]
+      },
+      "time": "2026-11-29T21:21:14.140Z"
+    },
+    {
+      "label": "firefox late corrected custom host",
+      "pass": false,
+      "data": {
+        "hostReady": 1,
+        "inRequestedHost": false,
+        "ancestry": [
+          "_r_0_",
+          "DIV",
+          "_r_2_",
+          "DIV",
+          "root",
+          "BODY",
+          "HTML"
+        ]
+      },
+      "time": "2026-11-29T21:21:15.709Z"
+    },
+    {
+      "label": "firefox late host reopen",
+      "pass": false,
+      "data": {
+        "inRequestedHost": false
+      },
+      "time": "2026-11-29T21:21:16.790Z"
+    },
+    {
+      "label": "webkit corrected default geometry",
+      "pass": true,
+      "data": {
+        "nav": 360,
+        "surface": 336,
+        "item": 56
+      },
+      "time": "2026-11-29T21:21:18.571Z"
+    },
+    {
+      "label": "webkit settled Tab containment",
+      "pass": true,
+      "data": {
+        "before": {
+          "active": "close-app",
+          "scrollY": 0,
+          "drawerScroll": 0,
+          "log": [
+            {
+              "type": "openChange",
+              "data": {
+                "next": true,
+                "event": "click"
+              },
+              "time": 746
+            },
+            {
+              "type": "complete",
+              "data": true,
+              "time": 1284
+            }
+          ]
+        },
+        "after": {
+          "active": "item-0",
+          "scrollY": 0,
+          "drawerScroll": 0,
+          "log": [
+            {
+              "type": "openChange",
+              "data": {
+                "next": true,
+                "event": "click"
+              },
+              "time": 746
+            },
+            {
+              "type": "complete",
+              "data": true,
+              "time": 1284
+            }
+          ]
+        }
+      },
+      "time": "2026-11-29T21:21:20.069Z"
+    },
+    {
+      "label": "webkit backdrop blocks underlying action",
+      "pass": true,
+      "data": {
+        "active": "opener",
+        "scrollY": 0,
+        "drawerScroll": 0,
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 746
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1284
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "backdropClick",
+              "event": "click"
+            },
+            "time": 1500
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "click"
+            },
+            "time": 1500
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 1661
+          }
+        ]
+      },
+      "time": "2026-11-29T21:21:20.434Z"
+    },
+    {
+      "label": "webkit long single-line official contract",
+      "pass": false,
+      "data": {
+        "label": "International journeys and travel reservations across the entire worldInternational journeys and travel reservations across the entire world",
+        "name": null,
+        "font": "14px",
+        "lineHeight": "20px",
+        "labelRect": {
+          "x": 64,
+          "y": 132,
+          "width": 268,
+          "height": 40
+        },
+        "rowHeight": 56,
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "overflow": "hidden"
+      },
+      "time": "2026-11-29T21:21:21.958Z"
+    },
+    {
+      "label": "webkit long accessible text",
+      "data": "- button \"International journeys and travel reservations across the entire world\""
+    },
+    {
+      "label": "webkit variant=standard&long single-line official contract",
+      "pass": false,
+      "data": {
+        "label": "International journeys and travel reservations across the entire worldInternational journeys and travel reservations across the entire world",
+        "name": null,
+        "font": "14px",
+        "lineHeight": "20px",
+        "labelRect": {
+          "x": 84,
+          "y": 263.875,
+          "width": 268,
+          "height": 40
+        },
+        "rowHeight": 56,
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "overflow": "hidden"
+      },
+      "time": "2026-11-29T21:21:22.746Z"
+    },
+    {
+      "label": "webkit variant=standard&long accessible text",
+      "data": "- button \"International journeys and travel reservations across the entire world\""
+    },
+    {
+      "label": "webkit long&large single-line official contract",
+      "pass": false,
+      "data": {
+        "label": "International journeys and travel reservations across the entire worldInternational journeys and travel reservations across the entire world",
+        "name": null,
+        "font": "28px",
+        "lineHeight": "40px",
+        "labelRect": {
+          "x": 64,
+          "y": 124,
+          "width": 268,
+          "height": 160
+        },
+        "rowHeight": 160,
+        "whiteSpace": "normal",
+        "textOverflow": "clip",
+        "overflow": "hidden"
+      },
+      "time": "2026-11-29T21:21:24.259Z"
+    },
+    {
+      "label": "webkit long&large accessible text",
+      "data": "- button \"International journeys and travel reservations across the entire world\""
+    },
+    {
+      "label": "webkit End scroll delta",
+      "pass": true,
+      "data": {
+        "pre": {
+          "active": "item-0",
+          "scrollY": 327,
+          "drawerScroll": 0,
+          "log": [
+            {
+              "type": "openChange",
+              "data": {
+                "next": true,
+                "event": "click"
+              },
+              "time": 741
+            },
+            {
+              "type": "complete",
+              "data": true,
+              "time": 1285
+            }
+          ]
+        },
+        "post": {
+          "active": "item-23",
+          "scrollY": 327,
+          "drawerScroll": 1388,
+          "log": [
+            {
+              "type": "openChange",
+              "data": {
+                "next": true,
+                "event": "click"
+              },
+              "time": 741
+            },
+            {
+              "type": "complete",
+              "data": true,
+              "time": 1285
+            }
+          ]
+        }
+      },
+      "time": "2026-11-29T21:21:25.787Z"
+    },
+    {
+      "label": "webkit wheel independent scroll",
+      "pass": true,
+      "data": {
+        "post": {
+          "active": "item-23",
+          "scrollY": 327,
+          "drawerScroll": 1388,
+          "log": [
+            {
+              "type": "openChange",
+              "data": {
+                "next": true,
+                "event": "click"
+              },
+              "time": 741
+            },
+            {
+              "type": "complete",
+              "data": true,
+              "time": 1285
+            }
+          ]
+        },
+        "wheel": {
+          "active": "item-23",
+          "scrollY": 327,
+          "drawerScroll": 1188,
+          "log": [
+            {
+              "type": "openChange",
+              "data": {
+                "next": true,
+                "event": "click"
+              },
+              "time": 741
+            },
+            {
+              "type": "complete",
+              "data": true,
+              "time": 1285
+            }
+          ]
+        }
+      },
+      "time": "2026-11-29T21:21:26.006Z"
+    },
+    {
+      "label": "webkit early corrected custom host",
+      "pass": true,
+      "data": {
+        "hostReady": 1,
+        "inRequestedHost": true,
+        "ancestry": [
+          "_r_0_",
+          "DIV",
+          "_r_2_",
+          "late-host",
+          "MAIN",
+          "DIV",
+          "root",
+          "BODY",
+          "HTML"
+        ]
+      },
+      "time": "2026-11-29T21:21:27.478Z"
+    },
+    {
+      "label": "webkit late corrected custom host",
+      "pass": false,
+      "data": {
+        "hostReady": 1,
+        "inRequestedHost": false,
+        "ancestry": [
+          "_r_0_",
+          "DIV",
+          "_r_2_",
+          "DIV",
+          "root",
+          "BODY",
+          "HTML"
+        ]
+      },
+      "time": "2026-11-29T21:21:29.005Z"
+    },
+    {
+      "label": "webkit late host reopen",
+      "pass": false,
+      "data": {
+        "inRequestedHost": false
+      },
+      "time": "2026-11-29T21:21:30.062Z"
+    }
+  ],
+  "console": [],
+  "nextNoJS": {
+    "status": 200,
+    "ax": "- navigation \"Server drawer\":\n  - text: Mail\n  - button \"Inbox 24\"\n  - button \"Outbox\"",
+    "rect": {
+      "x": 392,
+      "y": 304.78125,
+      "width": 360,
+      "height": 420
+    }
+  },
+  "nextHydrated": {
+    "ax": "- dialog \"Modal destinations\":\n  - navigation \"Modal destinations\":\n    - text: Mail\n    - button \"Inbox\"\n    - button \"Saved mail\"\n    - button \"Disabled destination\" [disabled]\n    - textbox \"Kept drawer input\": saved\n    - button \"Close navigation drawer\""
+  },
+  "nextRSC": {
+    "status": 200,
+    "contentType": "text/x-component",
+    "containsServerDrawer": true,
+    "containsNav": true,
+    "containsNavigationSelection": true
+  },
+  "finishedAt": "2026-11-29T21:21:32.384Z"
+}

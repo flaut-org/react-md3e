@@ -1,0 +1,453 @@
+{
+  "component": "Fab",
+  "scope": "Final bounded native hidden=true button/href vs bare controls; disabled-fieldset button with first-legend and anchor exemptions; default component styles and no caller display override. Public built imports only. No complete UI/source matrix repeated.",
+  "dateUTC": "2026-11-28",
+  "dateEuropeKyiv": "2026-11-29",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "inventory": {
+    "path": "test-results/ui-review/2026-11-28/fab/native-contract-inventory.md",
+    "savedAt": "2026-11-28T23:05:16.169Z",
+    "firstCheckAt": "2026-11-28T23:07:01.660Z",
+    "ids": [
+      "FAB-NC01",
+      "FAB-NC02"
+    ]
+  },
+  "amendment": {
+    "path": "test-results/ui-review/2026-11-28/fab/native-contract-amendment.md",
+    "reason": "After held-ink anomaly, source-supported no-disabled-ripple criterion clarified before the discriminating comparison. Initial findings were not inferred from ink DOM alone.",
+    "savedAt": "2026-11-28T23:08:41.610Z",
+    "targetedRunStartedAt": "2026-11-28T23:08:44.672Z",
+    "printedMinuteLabel": "23:09UTC is approximate; precise filesystem savedAt23:08:41.610Z precedes run23:08:44.672Z."
+  },
+  "publicApi": {
+    "nativeButtonProps": true,
+    "nativeHrefProps": true,
+    "hiddenAccepted": true,
+    "componentRenderAsPublic": false,
+    "functionDivLead": {
+      "status": "NOT APPLICABLE",
+      "rationale": "FabProps/FabLinkProps offer native button/href roots; arbitrary component/render/as is not public. No cast-based unsupported action-root fixture was used."
+    }
+  },
+  "sources": [
+    {
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+      "revision": "Living Standard last updated2026-11-27, accessed2026-11-28",
+      "fact": "Ordinary hidden should suppress rendering; CSS can override it, so component default styles are compared without a caller display override."
+    },
+    {
+      "url": "https://html.spec.whatwg.org/multipage/form-elements.html#the-fieldset-element",
+      "revision": "Living Standard last updated2026-11-27, accessed2026-11-28",
+      "fact": "Disabled fieldset disables form controls outside its first legend. Native href anchors are not form controls."
+    },
+    {
+      "file": "packages/react-md3e/src/components/fab/fab.types.ts",
+      "revision": "HEAD7d51532",
+      "fact": "Accepted native button and href props include hidden; no action-root polymorphism."
+    },
+    {
+      "file": "docs/components/button.md",
+      "revision": "HEAD7d51532",
+      "fact": "Inherited Fab ripple contract suppresses ripple for disabled buttons."
+    }
+  ],
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "os": "darwin",
+      "arch": "arm64"
+    }
+  ],
+  "outcomes": [
+    {
+      "browser": "chromium",
+      "FAB-NC01": {
+        "status": "FAIL",
+        "finding": "FAB-QA-003",
+        "hiddenFabButton": {
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 50,
+            "y": 246.03125,
+            "width": 56,
+            "height": 56
+          },
+          "hidden": true,
+          "tabIndex": 0
+        },
+        "hiddenFabLink": {
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 514,
+            "y": 246.03125,
+            "width": 56,
+            "height": 56
+          },
+          "hidden": true,
+          "tabIndex": 0
+        },
+        "bareControls": "Both display:none,0clientRects and0x0; cannot receive focus/activate and absent from ordinary role queries.",
+        "roleAvailability": [
+          {
+            "role": "button",
+            "label": "Hidden Fab button",
+            "available": 1,
+            "includingHidden": 1
+          },
+          {
+            "role": "button",
+            "label": "Hidden bare button",
+            "available": 0,
+            "includingHidden": 1
+          },
+          {
+            "role": "link",
+            "label": "Hidden Fab link",
+            "available": 1,
+            "includingHidden": 1
+          },
+          {
+            "role": "link",
+            "label": "Hidden bare link",
+            "available": 0,
+            "includingHidden": 1
+          }
+        ],
+        "tab": {
+          "start": "before-hidden",
+          "end": "after-hidden",
+          "actual": [
+            "hidden-fab-button",
+            "hidden-fab-link",
+            "visible-fab-button",
+            "visible-fab-link",
+            "after-hidden"
+          ]
+        },
+        "trustedInput": "Hidden Fab button:pointer1+Enter1+Space1; hidden href:pointer1+Enter1. Bare hidden0; exact events retained."
+      },
+      "FAB-NC02": {
+        "status": "FAIL",
+        "activationSubcontract": "PASS: both disabled native buttons outside first legend cannot focus or activate; ownDisabled=false/effectiveDisabled=true is expected.",
+        "firstLegendAndAnchorSubcontract": "PASS: exemption buttons and native href anchors remain enabled; trusted actions recorded.",
+        "feedbackSubcontract": "FAIL: fieldset-effective-disabled Fab has1visible ink atopacity0.1 and running expansion; explicit disabled0; action count remains0.",
+        "finding": "FAB-QA-004",
+        "fieldsetInk": [
+          {
+            "opacity": "0.1",
+            "color": "color(srgb 0.203922 0.192157 0.227451 / 0.38)",
+            "display": "block",
+            "visibility": "visible",
+            "filter": "blur(20px)",
+            "transform": "matrix(0.740693, 0, 0, 0.740693, 0, 0)",
+            "rect": {
+              "x": 66.67317199707031,
+              "y": 680.5794067382812,
+              "width": 58.653656005859375,
+              "height": 58.6536865234375,
+              "top": 680.5794067382812,
+              "right": 125.32682800292969,
+              "bottom": 739.2330932617188,
+              "left": 66.67317199707031
+            },
+            "animations": [
+              {
+                "playState": "running",
+                "time": 83.32800003164637
+              }
+            ]
+          }
+        ],
+        "explicitDisabledInk": [],
+        "cleanup": "0ink after release in all cases"
+      },
+      "functionDivLead": {
+        "status": "NOT APPLICABLE",
+        "rationale": "Not a public Fab root API."
+      }
+    },
+    {
+      "browser": "firefox",
+      "FAB-NC01": {
+        "status": "FAIL",
+        "finding": "FAB-QA-003",
+        "hiddenFabButton": {
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 50,
+            "y": 251.03334045410156,
+            "width": 56,
+            "height": 56
+          },
+          "hidden": true,
+          "tabIndex": 0
+        },
+        "hiddenFabLink": {
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 514,
+            "y": 251.03334045410156,
+            "width": 56,
+            "height": 56
+          },
+          "hidden": true,
+          "tabIndex": 0
+        },
+        "bareControls": "Both display:none,0clientRects and0x0; cannot receive focus/activate and absent from ordinary role queries.",
+        "roleAvailability": [
+          {
+            "role": "button",
+            "label": "Hidden Fab button",
+            "available": 1,
+            "includingHidden": 1
+          },
+          {
+            "role": "button",
+            "label": "Hidden bare button",
+            "available": 0,
+            "includingHidden": 1
+          },
+          {
+            "role": "link",
+            "label": "Hidden Fab link",
+            "available": 1,
+            "includingHidden": 1
+          },
+          {
+            "role": "link",
+            "label": "Hidden bare link",
+            "available": 0,
+            "includingHidden": 1
+          }
+        ],
+        "tab": {
+          "start": "before-hidden",
+          "end": "after-hidden",
+          "actual": [
+            "hidden-fab-button",
+            "hidden-fab-link",
+            "visible-fab-button",
+            "visible-fab-link",
+            "after-hidden"
+          ]
+        },
+        "trustedInput": "Hidden Fab button:pointer1+Enter1+Space1; hidden href:pointer1+Enter1. Bare hidden0; exact events retained."
+      },
+      "FAB-NC02": {
+        "status": "FAIL",
+        "activationSubcontract": "PASS: both disabled native buttons outside first legend cannot focus or activate; ownDisabled=false/effectiveDisabled=true is expected.",
+        "firstLegendAndAnchorSubcontract": "PASS: exemption buttons and native href anchors remain enabled; trusted actions recorded.",
+        "feedbackSubcontract": "FAIL: fieldset-effective-disabled Fab has1visible ink atopacity0.1 and running expansion; explicit disabled0; action count remains0.",
+        "finding": "FAB-QA-004",
+        "fieldsetInk": [
+          {
+            "opacity": "0.1",
+            "color": "color(srgb 0.203922 0.192157 0.227451 / 0.38)",
+            "display": "block",
+            "visibility": "visible",
+            "filter": "blur(20px)",
+            "transform": "matrix(1.01497, 0, 0, 1.01497, 0, 0)",
+            "rect": {
+              "x": 55.16667175292969,
+              "y": 677.1666870117188,
+              "width": 81.68333435058594,
+              "height": 81.68333435058594,
+              "top": 677.1666870117188,
+              "right": 136.85000610351562,
+              "bottom": 758.8500213623047,
+              "left": 55.16667175292969
+            },
+            "animations": [
+              {
+                "playState": "running",
+                "time": 114.18
+              }
+            ]
+          }
+        ],
+        "explicitDisabledInk": [],
+        "cleanup": "0ink after release in all cases"
+      },
+      "functionDivLead": {
+        "status": "NOT APPLICABLE",
+        "rationale": "Not a public Fab root API."
+      }
+    },
+    {
+      "browser": "webkit",
+      "FAB-NC01": {
+        "status": "FAIL",
+        "finding": "FAB-QA-003",
+        "hiddenFabButton": {
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 50,
+            "y": 245.34375,
+            "width": 56,
+            "height": 56
+          },
+          "hidden": true,
+          "tabIndex": 0
+        },
+        "hiddenFabLink": {
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 514,
+            "y": 245.34375,
+            "width": 56,
+            "height": 56
+          },
+          "hidden": true,
+          "tabIndex": 0
+        },
+        "bareControls": "Both display:none,0clientRects and0x0; cannot receive focus/activate and absent from ordinary role queries.",
+        "roleAvailability": [
+          {
+            "role": "button",
+            "label": "Hidden Fab button",
+            "available": 1,
+            "includingHidden": 1
+          },
+          {
+            "role": "button",
+            "label": "Hidden bare button",
+            "available": 0,
+            "includingHidden": 1
+          },
+          {
+            "role": "link",
+            "label": "Hidden Fab link",
+            "available": 1,
+            "includingHidden": 1
+          },
+          {
+            "role": "link",
+            "label": "Hidden bare link",
+            "available": 0,
+            "includingHidden": 1
+          }
+        ],
+        "tab": {
+          "start": "before-hidden",
+          "end": "after-hidden",
+          "actual": [
+            "hidden-fab-button",
+            "visible-fab-button",
+            "legend-fab-button",
+            "BODY",
+            "hidden-fab-button",
+            "visible-fab-button",
+            "legend-fab-button",
+            "BODY",
+            "hidden-fab-button",
+            "visible-fab-button",
+            "legend-fab-button",
+            "BODY",
+            "hidden-fab-button",
+            "visible-fab-button",
+            "legend-fab-button",
+            "BODY"
+          ]
+        },
+        "trustedInput": "Hidden Fab button:pointer1+Enter1+Space1; hidden href:pointer1+Enter1. Bare hidden0; exact events retained."
+      },
+      "FAB-NC02": {
+        "status": "FAIL",
+        "activationSubcontract": "PASS: both disabled native buttons outside first legend cannot focus or activate; ownDisabled=false/effectiveDisabled=true is expected.",
+        "firstLegendAndAnchorSubcontract": "PASS: exemption buttons and native href anchors remain enabled; trusted actions recorded.",
+        "feedbackSubcontract": "FAIL: fieldset-effective-disabled Fab has1visible ink atopacity0.1 and running expansion; explicit disabled0; action count remains0.",
+        "finding": "FAB-QA-004",
+        "fieldsetInk": [
+          {
+            "opacity": "0.1",
+            "color": "color(srgb 0.203922 0.192157 0.227451 / 0.38)",
+            "display": "block",
+            "visibility": "visible",
+            "filter": "blur(20px)",
+            "transform": "matrix(1.048889, 0, 0, 1.048889, 0, 0)",
+            "rect": {
+              "x": 54.431251525878906,
+              "y": 666.4312744140625,
+              "width": 83.13500213623047,
+              "height": 83.13494873046875,
+              "top": 666.4312744140625,
+              "right": 137.56625366210938,
+              "bottom": 749.5662231445312,
+              "left": 54.431251525878906
+            },
+            "animations": [
+              {
+                "playState": "running",
+                "time": 117
+              }
+            ]
+          }
+        ],
+        "explicitDisabledInk": [],
+        "cleanup": "0ink after release in all cases"
+      },
+      "functionDivLead": {
+        "status": "NOT APPLICABLE",
+        "rationale": "Not a public Fab root API."
+      }
+    }
+  ],
+  "rawEvidence": [
+    "test-results/ui-review/2026-11-28/fab/native-contract-raw.json",
+    "test-results/ui-review/2026-11-28/fab/native-fieldset-feedback-raw.json",
+    "test-results/ui-review/2026-11-28/fab/native-fieldset-pixel-control.json"
+  ],
+  "imagesActuallyViewed": [
+    "test-results/ui-review/2026-11-28/fab/native-contract-chromium.png",
+    "test-results/ui-review/2026-11-28/fab/native-contract-firefox.png",
+    "test-results/ui-review/2026-11-28/fab/native-contract-webkit.png",
+    "test-results/ui-review/2026-11-28/fab/native-fieldset-chromium-fieldset-fab-button-rest.png",
+    "test-results/ui-review/2026-11-28/fab/native-fieldset-chromium-fieldset-fab-button-held.png",
+    "test-results/ui-review/2026-11-28/fab/native-fieldset-chromium-explicit-disabled-held.png",
+    "test-results/ui-review/2026-11-28/fab/native-fieldset-firefox-fieldset-fab-button-held.png",
+    "test-results/ui-review/2026-11-28/fab/native-fieldset-firefox-explicit-disabled-held.png",
+    "test-results/ui-review/2026-11-28/fab/native-fieldset-webkit-fieldset-fab-button-held.png",
+    "test-results/ui-review/2026-11-28/fab/native-fieldset-webkit-explicit-disabled-held.png",
+    "test-results/ui-review/2026-11-28/fab/native-fieldset-contact.png"
+  ],
+  "findingDelta": {
+    "added": [
+      "FAB-QA-003",
+      "FAB-QA-004"
+    ],
+    "retained": [
+      "FAB-QA-001",
+      "FAB-QA-002"
+    ],
+    "removed": [],
+    "newCount": 4,
+    "overall": "FAIL"
+  },
+  "limits": [
+    "Ordinary hidden=true only; hidden-until-found and caller display overrides excluded.",
+    "WebKit default macOS Tab traversal visited library tabindex controls and skipped bare buttons/anchors; hidden Fab button still entered Tab order. Native programmatic focus and trusted key/pointer controls independently cover hidden anchor availability. No blanket Tab order equality claimed. Exact OS keyboard-preference cause was not independently inspected; the observed native-control traversal difference is not classified as a Fab defect.",
+    "Fieldset-disabled native focus/activation blocking passes. Only animated feedback fails; first-legend and href controls are intentionally enabled.",
+    "No physical AT/device matrix, SSR-hidden scenario or full motion trajectory rerun. Existing source/motion limits retained."
+  ],
+  "sourceClosure": "Completed official-source closure reused unchanged."
+}

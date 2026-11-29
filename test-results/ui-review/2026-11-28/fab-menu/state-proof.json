@@ -1,0 +1,150 @@
+{
+  "before": {
+    "wrapper": {
+      "x": 0,
+      "y": 389,
+      "width": 96,
+      "height": 96
+    },
+    "toggle": {
+      "x": 0,
+      "y": 389,
+      "width": 96,
+      "height": 96
+    },
+    "sibling": {
+      "x": 96,
+      "y": 427.5,
+      "width": 89,
+      "height": 19
+    },
+    "expanded": "false",
+    "events": [],
+    "guardEvents": []
+  },
+  "opened": {
+    "wrapper": {
+      "x": 0,
+      "y": 389,
+      "width": 96,
+      "height": 96
+    },
+    "toggle": {
+      "x": 40,
+      "y": 389,
+      "width": 56,
+      "height": 56
+    },
+    "sibling": {
+      "x": 96,
+      "y": 427.5,
+      "width": 89,
+      "height": 19
+    },
+    "expanded": "true",
+    "events": [],
+    "guardEvents": [
+      {
+        "target": "DIV",
+        "activeAfter": "base-ui-_r_2_"
+      }
+    ]
+  },
+  "closed": {
+    "wrapper": {
+      "x": 0,
+      "y": 389,
+      "width": 96,
+      "height": 96
+    },
+    "toggle": {
+      "x": 0,
+      "y": 389,
+      "width": 96,
+      "height": 96
+    },
+    "sibling": {
+      "x": 96,
+      "y": 427.5,
+      "width": 89,
+      "height": 19
+    },
+    "expanded": "false",
+    "events": [],
+    "guardEvents": [
+      {
+        "target": "DIV",
+        "activeAfter": "base-ui-_r_2_"
+      },
+      {
+        "target": "BUTTON",
+        "activeAfter": "fab-toggle"
+      }
+    ]
+  },
+  "focus": {
+    "wrapper": {
+      "x": 0,
+      "y": 389,
+      "width": 96,
+      "height": 96
+    },
+    "toggle": {
+      "x": 0,
+      "y": 389,
+      "width": 96,
+      "height": 98.90625
+    },
+    "sibling": {
+      "x": 96,
+      "y": 427.5,
+      "width": 89,
+      "height": 19
+    },
+    "expanded": "false",
+    "events": [
+      {
+        "kind": "open-change",
+        "next": true,
+        "type": "keydown",
+        "constructor": "KeyboardEvent",
+        "defaultPrevented": true,
+        "time": 2000.699999988079
+      },
+      {
+        "kind": "close",
+        "reason": "focusOut",
+        "type": "keydown",
+        "constructor": "KeyboardEvent",
+        "defaultPrevented": true,
+        "time": 2870.599999964237
+      },
+      {
+        "kind": "open-change",
+        "next": false,
+        "type": "keydown",
+        "constructor": "KeyboardEvent",
+        "defaultPrevented": true,
+        "time": 2870.599999964237
+      }
+    ],
+    "guardEvents": [
+      {
+        "target": "DIV",
+        "activeAfter": "base-ui-_r_2_"
+      },
+      {
+        "target": "BUTTON",
+        "activeAfter": "fab-toggle"
+      },
+      {
+        "target": "DIV",
+        "activeAfter": "base-ui-_r_a_"
+      },
+      {
+        "target": "BUTTON",
+        "activeAfter": "fab-toggle"
+      }
+    ]
+  }
+}

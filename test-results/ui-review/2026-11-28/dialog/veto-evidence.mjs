@@ -1,0 +1,24 @@
+import { writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { chromium, expect } from '@playwright/test';
+import { waitForOverlayEntry } from '../../../../packages/react-md3e/tests/browser/ui-quality/assertions.ts';
+
+const out = resolve('test-results/ui-review/2026-11-28/dialog');
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1000, height: 720 } });
+await page.goto('http://127.0.0.1:6206/test-results/ui-review/2026-11-28/dialog/large-harness.html?veto=true');
+await page.getByTestId('opener').click();
+await waitForOverlayEntry(page.getByTestId('popup'));
+await page.getByTestId('field').fill('Collection under edit');
+await page.screenshot({ path: resolve(out, 'veto-before-outside-click.png') });
+await page.mouse.click(5, 5);
+await page.waitForTimeout(200);
+const afterOutside = await page.evaluate(() => ({ active: document.activeElement?.tagName, inside: document.querySelector('[data-testid="popup"]').contains(document.activeElement), events: window.qaEvents }));
+await page.screenshot({ path: resolve(out, 'veto-after-outside-click.png') });
+await page.keyboard.type('Z');
+const afterTyping = await page.getByTestId('field').inputValue();
+await page.keyboard.press('Tab');
+await page.waitForTimeout(200);
+const afterTab = await page.evaluate(() => ({ active: document.activeElement?.getAttribute('data-testid') || document.activeElement?.tagName, inside: document.querySelector('[data-testid="popup"]').contains(document.activeElement) }));
+await writeFile(resolve(out, 'veto-impact.json'), JSON.stringify({ afterOutside, afterTyping, afterTab }, null, 2));
+await browser.close();

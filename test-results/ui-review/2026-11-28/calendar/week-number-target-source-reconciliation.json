@@ -1,0 +1,106 @@
+{
+  "invariant": "CAL-19",
+  "method": "Reuses original adequate actual-browser rectangles; no repeated successful matrix.",
+  "artifact": "test-results/ui-review/2026-11-28/calendar/audit-v3-results.json",
+  "cases": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "root": {
+        "x": 16,
+        "y": 129.875,
+        "width": 360,
+        "height": 416
+      },
+      "days": 42,
+      "uniqueWidths": [
+        42
+      ],
+      "uniqueHeights": [
+        48
+      ],
+      "weekHeaders": 8,
+      "weekLabel": "Week",
+      "sample": {
+        "date": "2020-12-28",
+        "disabled": false,
+        "tab": -1,
+        "selected": "false",
+        "today": null,
+        "name": "понеділок, 28 грудня 2020 р.",
+        "rect": {
+          "x": 70,
+          "y": 245.875,
+          "width": 42,
+          "height": 48
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "root": {
+        "x": 16,
+        "y": 129.86666870117188,
+        "width": 360,
+        "height": 416
+      },
+      "days": 42,
+      "uniqueWidths": [
+        42
+      ],
+      "uniqueHeights": [
+        48
+      ],
+      "weekHeaders": 8,
+      "weekLabel": "Week",
+      "sample": {
+        "date": "2020-12-28",
+        "disabled": false,
+        "tab": -1,
+        "selected": "false",
+        "today": null,
+        "name": "понеділок, 28 грудня 2020 р.",
+        "rect": {
+          "x": 70,
+          "y": 245.86666870117188,
+          "width": 42,
+          "height": 48
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "root": {
+        "x": 16,
+        "y": 128.875,
+        "width": 360,
+        "height": 416
+      },
+      "days": 42,
+      "uniqueWidths": [
+        42
+      ],
+      "uniqueHeights": [
+        48
+      ],
+      "weekHeaders": 8,
+      "weekLabel": "Week",
+      "sample": {
+        "date": "2020-12-28",
+        "disabled": false,
+        "tab": -1,
+        "selected": "false",
+        "today": null,
+        "name": "понеділок, 28 грудня 2020 р.",
+        "rect": {
+          "x": 70,
+          "y": 244.875,
+          "width": 42,
+          "height": 48
+        }
+      }
+    }
+  ]
+}

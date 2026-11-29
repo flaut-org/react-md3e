@@ -1,0 +1,318 @@
+[
+  {
+    "component": "Radio",
+    "confidence": "confirmed",
+    "environment": {
+      "os": "macOS arm64",
+      "chromium": "156.0.8078.4",
+      "firefox": "157.0",
+      "webkit": "27.2",
+      "node": "26.13.1 via asdf exec",
+      "packageHead": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "fixture": "built public package through diagnostic Vite6206; built Storybook6106; production Next3100",
+      "firefoxWorkaround": "CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-radio for spawned browser only"
+    },
+    "id": "RADIO-001",
+    "title": "Radio remains interactive inside a native disabled fieldset",
+    "category": "bug",
+    "severity": "high",
+    "priority": "P1",
+    "description": "A disabled native fieldset disables Radio hidden inputs and excludes their values from FormData, but its visible Radio spans remain focusable and accept pointer/keyboard selection. Selecting Bravo changes aria-checked and calls the group callback, while equivalent native descendants remain inert. First-legend exceptions and reenabled fieldsets behave normally.",
+    "steps": [
+      "Open harness-v2.html?case=fieldset; both fieldsets initially disabled.",
+      "Click ordinary descendant fieldset Bravo or Tab into the library descendant group and use ArrowDown/Space.",
+      "Compare checked state/callbacks and native :disabled/FormData with bare native radios; activate the first-legend group as exception control."
+    ],
+    "expected": "Ordinary descendant Radio controls inherit effective native disabled behavior: no selection/callback/Tab stop, while the first legend remains usable. Form exclusion and visible interaction agree.",
+    "actual": "All three engines select disabled-fieldset Bravo, emit one native click Event callback, and expose aria-checked=true. Hidden inputs match :disabled and remain omitted from FormData; bare native descendant Bravo stays unchecked. Actual Tab traversal reaches fieldset-a.",
+    "invariantIds": [
+      "R-03",
+      "R-04",
+      "R-05",
+      "R-09"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/radio.md",
+        "note": "Exact public native-form, group state and focus contract at audited HEAD."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#enabling-and-disabling-form-controls:-the-disabled-attribute",
+        "note": "Native fieldset disabled inheritance and first-legend exception; derived adapter interoperation requirement."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/radio/images/fieldset-disabled-settled.png",
+      "test-results/ui-review/2026-11-28/radio/images/fieldset-disabled-pointer.png",
+      "test-results/ui-review/2026-11-28/radio/raw/results-v1.json",
+      "test-results/ui-review/2026-11-28/radio/raw/targeted-v1.json",
+      "test-results/ui-review/2026-11-28/radio/harness-v2.tsx"
+    ],
+    "rootCause": "Exact repair point unknown. Effective native disabled state reaches the hidden input but not the visible custom activation/focus surface.",
+    "suggestedSolution": "Keep effective native fieldset disabled behavior, visible state and event gating synchronized, including dynamic toggling and the first-legend exception.",
+    "acceptanceCriteria": [
+      "Disabled fieldset ordinary descendants cannot change value or emit change callback through pointer, label, touch or keyboard.",
+      "Visible disabled semantics and focusability reflect effective state; native inputs stay excluded from FormData.",
+      "First legend remains operable; removing disabled restores ordinary interaction."
+    ],
+    "regressionRecommendations": [
+      "Use equivalent native controls and actual Tab, ArrowDown, Space, pointer and label inputs in Chromium/Firefox/WebKit.",
+      "Assert callbacks plus visible/native checked states and FormData, not merely input.disabled."
+    ],
+    "affectedComponents": [
+      "Radio",
+      "RadioGroup"
+    ]
+  },
+  {
+    "component": "Radio",
+    "confidence": "confirmed",
+    "environment": {
+      "os": "macOS arm64",
+      "chromium": "156.0.8078.4",
+      "firefox": "157.0",
+      "webkit": "27.2",
+      "node": "26.13.1 via asdf exec",
+      "packageHead": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "fixture": "built public package through diagnostic Vite6206; built Storybook6106; production Next3100",
+      "firefoxWorkaround": "CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-radio for spawned browser only"
+    },
+    "id": "RADIO-002",
+    "title": "Radio ignores the accepted native hidden prop and stays selectable",
+    "category": "API inconsistency",
+    "severity": "medium",
+    "priority": "P2",
+    "description": "RadioProps accepts native span hidden. With no consumer display override, the forwarded hidden root still renders48×48 and accepts selection. Equivalent bare hidden span and input have no bounding box.",
+    "steps": [
+      "Open harness-v2.html?case=hidden.",
+      "Inspect the hidden Radio root and bare hidden span/input.",
+      "Click the visible hidden Radio icon and observe its selected state and callback."
+    ],
+    "expected": "A Radio with hidden=true follows ordinary native hidden presentation: no rendered control or pointer/keyboard target until revealed. This does not require excluding any already selected native hidden value from form submission.",
+    "actual": "All three engines retain hidden=true on a displayed flex root48×48; direct pointer activation selects it and emits callback. Bare span and bare input bounding boxes are null.",
+    "invariantIds": [
+      "R-11",
+      "R-08",
+      "R-09"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/radio/radio.types.ts",
+        "note": "RadioProps extends native span props; hidden is accepted."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Hidden state presentation; authors must preserve expected hidden styling. CSS override capability does not justify an accidental default override."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/radio/images/hidden-native-comparison.png",
+      "test-results/ui-review/2026-11-28/radio/raw/results-v1.json",
+      "test-results/ui-review/2026-11-28/radio/harness-v1.tsx"
+    ],
+    "rootCause": "The library selection-control display rule overrides the browser hidden display rule. The attribute itself is forwarded.",
+    "suggestedSolution": "Preserve native hidden presentation for the default styled root, with reveal restoring normal geometry and activation.",
+    "acceptanceCriteria": [
+      "Default Radio hidden=true produces no rendered pointer/focus target.",
+      "hidden=false restores normal48px target and selection.",
+      "Equivalent native controls retain expected presentation; no blanket form-value exclusion is introduced for hidden controls."
+    ],
+    "regressionRecommendations": [
+      "Assert actual geometry/hit testing and activation alongside a bare span/input.",
+      "Cover false→true→false and initial hidden in all3 engines."
+    ],
+    "affectedComponents": [
+      "Radio"
+    ]
+  },
+  {
+    "component": "Radio",
+    "confidence": "confirmed",
+    "environment": {
+      "os": "macOS arm64",
+      "chromium": "156.0.8078.4",
+      "firefox": "157.0",
+      "webkit": "27.2",
+      "node": "26.13.1 via asdf exec",
+      "packageHead": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "fixture": "built public package through diagnostic Vite6206; built Storybook6106; production Next3100",
+      "firefoxWorkaround": "CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-radio for spawned browser only"
+    },
+    "id": "RADIO-003",
+    "title": "Uncontrolled Radio form reset leaves the displayed choice different from the submitted value",
+    "category": "bug",
+    "severity": "high",
+    "priority": "P1",
+    "description": "After selecting Bravo and resetting an uncontrolled RadioGroup form, native hidden inputs reset to Alpha but Radio still exposes and displays Bravo selected. The discrepancy persists 350ms and a real submit sends Alpha. A bare native radio reset control restores Alpha correctly.",
+    "steps": [
+      "Open harness-v2.html?case=forms; form-choice defaults to Alpha.",
+      "Select form-choice Bravo and Required Bravo.",
+      "Activate Reset; wait350ms.",
+      "Select Required Bravo to satisfy validation, then Submit."
+    ],
+    "expected": "Uncontrolled reset restores default choice Alpha consistently across visible dot, aria-checked, hidden native checked state and submitted value. Controlled reset remains consumer-owned. No fabricated change callback is required by native reset semantics.",
+    "actual": "All three engines retain form-choice Bravo aria-checked=true and Alpha=false, while native Alpha checked=true. Real submitted entry is [\"form-choice\",\"a\"]. Native reset comparison passes.",
+    "invariantIds": [
+      "R-02",
+      "R-04",
+      "R-09"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/radio.md",
+        "note": "Exact public native-form, group state and focus contract at audited HEAD."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#resetting-a-form",
+        "note": "Native form reset/default checked semantics; no input/change callback obligation imposed."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/radio/images/reset-submits-alpha.png",
+      "test-results/ui-review/2026-11-28/radio/raw/targeted-v1.json",
+      "test-results/ui-review/2026-11-28/radio/raw/final-controls-v1.json",
+      "test-results/ui-review/2026-11-28/radio/harness-v2.tsx"
+    ],
+    "rootCause": "Unknown exact repair point. Native form reset changes hidden inputs while group-owned checked presentation retains its prior value.",
+    "suggestedSolution": "Synchronize uncontrolled group/Radio display with native reset and its defaults while preserving controlled ownership and native no-change-callback semantics.",
+    "acceptanceCriteria": [
+      "After uncontrolled reset, visible/ARIA/native checked state and real submitted value all match defaultValue.",
+      "Reset from an initially empty group restores empty state and required validation.",
+      "Controlled reset remains consumer-managed; do not fabricate onChange merely to update uncontrolled UI."
+    ],
+    "regressionRecommendations": [
+      "Select nondefault choice, reset through actual reset button, then compare all state channels and submit in all3 engines.",
+      "Include controlled reset and no-default/required cases in the owning RadioGroup regression."
+    ],
+    "affectedComponents": [
+      "Radio",
+      "RadioGroup"
+    ]
+  },
+  {
+    "component": "Radio",
+    "confidence": "confirmed",
+    "environment": {
+      "os": "macOS arm64",
+      "chromium": "156.0.8078.4",
+      "firefox": "157.0",
+      "webkit": "27.2",
+      "node": "26.13.1 via asdf exec",
+      "packageHead": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "fixture": "built public package through diagnostic Vite6206; built Storybook6106; production Next3100",
+      "firefoxWorkaround": "CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-radio for spawned browser only"
+    },
+    "id": "RADIO-004",
+    "title": "Radio keyboard reentry focuses an unselected read-only choice instead of the checked choice",
+    "category": "accessibility",
+    "severity": "medium",
+    "priority": "P2",
+    "description": "In a group with checked Bravo and an unselected readOnly option after it, ArrowDown focuses the readOnly option without changing checked state as intended. After Tab out and Shift+Tab back in, the unselected readOnly option remains the group entry rather than checked Bravo. This contradicts the documented selected-item entry rule.",
+    "steps": [
+      "Open harness-v2.html?case=baseline.",
+      "Click Primary Bravo, then ArrowDown (skips disabled and focuses read-only choice).",
+      "Press Tab to exit and Shift+Tab to reenter."
+    ],
+    "expected": "Read-only choice does not change selection; reentering a nonempty radio group via Tab/Shift+Tab focuses its checked item Bravo, as documented. Allow readOnly to be focusable within the group without changing this entry rule.",
+    "actual": "All three engines reenter primary-ro (unchecked) while primary-b remains checked. Chromium/Firefox exit to the after button; WebKit exits to the next group under its native button-skipping setting, then returns to the same unchecked readOnly item.",
+    "invariantIds": [
+      "R-05"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/radio.md",
+        "note": "Exact public native-form, group state and focus contract at audited HEAD."
+      },
+      {
+        "url": "https://m3.material.io/components/radio-button/accessibility",
+        "note": "Actual loaded official page: group entry focuses checked radio, arrows navigate, Space does not clear."
+      },
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/",
+        "note": "Checked-item entry model outside toolbars; empty-group backward-entry exception does not apply."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/radio/images/readonly-keyboard-reentry-settled.png",
+      "test-results/ui-review/2026-11-28/radio/raw/targeted-v1.json",
+      "test-results/ui-review/2026-11-28/radio/harness-v2.tsx"
+    ],
+    "rootCause": "Unknown. The last focused unselected readOnly radio remains the roving entry after focus leaves the group.",
+    "suggestedSolution": "Restore checked-item entry on group reentry while retaining readOnly selection prevention and any documented internal focus behavior.",
+    "acceptanceCriteria": [
+      "After visiting unselected readOnly choice and leaving, forward/backward entry selects focus on the existing checked item.",
+      "No readOnly activation callback or checked-state change is introduced.",
+      "Fresh pointer-first and keyboard-first entry/exit remain one group entry in all3 engines."
+    ],
+    "regressionRecommendations": [
+      "Test actual Tab/Shift+Tab after ArrowDown onto readOnly, inspecting activeElement and checked value.",
+      "Use native-equivalent focus destinations for WebKit so platform button skipping does not create a false assertion."
+    ],
+    "affectedComponents": [
+      "Radio",
+      "RadioGroup"
+    ]
+  },
+  {
+    "component": "Radio",
+    "confidence": "confirmed",
+    "environment": {
+      "os": "macOS arm64",
+      "chromium": "156.0.8078.4",
+      "firefox": "157.0",
+      "webkit": "27.2",
+      "node": "26.13.1 via asdf exec",
+      "packageHead": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "fixture": "built public package through diagnostic Vite6206; built Storybook6106; production Next3100",
+      "firefoxWorkaround": "CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-radio for spawned browser only"
+    },
+    "id": "RADIO-005",
+    "title": "Radio selected-dot fade remains animated under prefers-reduced-motion",
+    "category": "specification deviation",
+    "severity": "low",
+    "priority": "P3",
+    "description": "With reduced motion active, the Radio selected-dot ::after still has a150ms opacity transition and observed intermediate opacity in Chromium, Firefox and WebKit. The project motion contract explicitly disables finite transitions. This finding concerns that stated adaptation, not a universal accessibility prohibition on opacity.",
+    "steps": [
+      "Emulate prefers-reduced-motion: reduce before loading harness-v2.html?case=baseline.",
+      "Select Primary Bravo.",
+      "Observe per-rAF dot opacity and compare normal/reduced native frames."
+    ],
+    "expected": "Reduced-motion Radio dot selection changes immediately with finite transition disabled, while normal motion retains the intended effect and checked/focus behavior.",
+    "actual": "All three retain opacity0.15s CSS transition with actual opacity strictly between0 and1 after selection. Independent samples count7/13/10 intermediate frames respectively; native reduced contact sheet also shows the fade. Root/ring geometry remains stable.",
+    "invariantIds": [
+      "R-07b",
+      "R-07"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/motion.md",
+        "note": "Project Component mapping explicitly disables finite transitions under reduce."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/radio.md",
+        "note": "Radio reduced-motion presentation contract."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/radio/raw/targeted-v1.json",
+      "test-results/ui-review/2026-11-28/radio/images/native-reduced-contact.png",
+      "test-results/ui-review/2026-11-28/radio/images/native-normal-contact.png",
+      "test-results/ui-review/2026-11-28/radio/videos/motion-reduce.webm",
+      "test-results/ui-review/2026-11-28/radio/raw/motion-reduce.json"
+    ],
+    "rootCause": "SelectionIndicator [data-indicator=radio]::after transition has higher selector specificity than the generic reduced-motion ::after override.",
+    "suggestedSolution": "Ensure Radio pseudo-element reduced-motion override wins specificity, preserving normal-motion fade and system-color/focus behavior.",
+    "acceptanceCriteria": [
+      "Reduced-motion selected dot has no finite transition or intermediate opacity after the checked state update.",
+      "Normal-motion fade still has actual intermediate native poses within its allowed envelope.",
+      "Both directions and rapid retarget remain spatially stable; no persistent ink."
+    ],
+    "regressionRecommendations": [
+      "Measure actual pseudo opacity after real input under normal/reduced in all3 engines.",
+      "Add shared SelectionIndicator reduced-motion coverage without weakening ordinary motion thresholds."
+    ],
+    "affectedComponents": [
+      "Radio"
+    ]
+  }
+]

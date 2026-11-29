@@ -1,0 +1,956 @@
+[
+  {
+    "engine": "chromium",
+    "version": "156.0.8078.4",
+    "scenario": "isolated-native-hidden",
+    "hidden": [
+      {
+        "id": "hidden-close",
+        "hidden": true,
+        "display": "inline-flex",
+        "rendered": true,
+        "rect": {
+          "x": 40,
+          "y": 282,
+          "width": 116.78125,
+          "height": 40,
+          "top": 282,
+          "right": 156.78125,
+          "bottom": 322,
+          "left": 40
+        },
+        "hit": true
+      },
+      {
+        "id": "hidden-button",
+        "hidden": true,
+        "display": "inline-flex",
+        "rendered": true,
+        "rect": {
+          "x": 156.78125,
+          "y": 282,
+          "width": 124.875,
+          "height": 40,
+          "top": 282,
+          "right": 281.65625,
+          "bottom": 322,
+          "left": 156.78125
+        },
+        "hit": true
+      },
+      {
+        "id": "hidden-bare",
+        "hidden": true,
+        "display": "none",
+        "rendered": false,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "hit": false
+      }
+    ],
+    "hiddenAction": {
+      "events": [
+        {
+          "stage": "hiddenClose",
+          "time": 894.3999999761581
+        },
+        {
+          "stage": "onClose",
+          "reason": "closeButtonClick",
+          "prevented": false,
+          "time": 894.5
+        }
+      ],
+      "focus": "hidden-close"
+    },
+    "confirmed": true
+  },
+  {
+    "engine": "chromium",
+    "version": "156.0.8078.4",
+    "scenario": "isolated-consumer-preventDefault",
+    "cancellation": {
+      "events": [
+        {
+          "stage": "consumerClick",
+          "prevented": false,
+          "time": 861.1999999880791
+        },
+        {
+          "stage": "afterPreventDefault",
+          "prevented": true,
+          "time": 861.1999999880791
+        },
+        {
+          "stage": "onClose",
+          "reason": "closeButtonClick",
+          "prevented": true,
+          "time": 861.1999999880791
+        },
+        {
+          "stage": "onOpenChange",
+          "next": false,
+          "prevented": true,
+          "time": 861.1999999880791
+        }
+      ],
+      "popupExists": false,
+      "focus": "opener"
+    },
+    "confirmed": true
+  },
+  {
+    "engine": "chromium",
+    "version": "156.0.8078.4",
+    "scenario": "isolated-resize-text",
+    "font": 100,
+    "layout": {
+      "font": "16px",
+      "viewport": 320,
+      "pageScroll": 320,
+      "popup": {
+        "x": 8,
+        "y": 191,
+        "width": 304,
+        "height": 308,
+        "top": 191,
+        "right": 312,
+        "bottom": 499,
+        "left": 8
+      },
+      "popupScroll": {
+        "left": 0,
+        "width": 304,
+        "client": 304
+      },
+      "buttons": [
+        {
+          "id": "close",
+          "box": {
+            "x": 24,
+            "y": 317,
+            "width": 272,
+            "height": 40,
+            "top": 317,
+            "right": 296,
+            "bottom": 357,
+            "left": 24
+          },
+          "label": {
+            "x": 27.3125,
+            "y": 329,
+            "width": 265.359375,
+            "height": 16,
+            "top": 329,
+            "right": 292.671875,
+            "bottom": 345,
+            "left": 27.3125
+          },
+          "scrollWidth": 271,
+          "clientWidth": 270,
+          "overflow": "visible",
+          "hit": true
+        },
+        {
+          "id": "paired-button",
+          "box": {
+            "x": 24,
+            "y": 413,
+            "width": 272,
+            "height": 40,
+            "top": 413,
+            "right": 296,
+            "bottom": 453,
+            "left": 24
+          },
+          "label": {
+            "x": 27.3125,
+            "y": 425,
+            "width": 265.359375,
+            "height": 16,
+            "top": 425,
+            "right": 292.671875,
+            "bottom": 441,
+            "left": 27.3125
+          },
+          "scrollWidth": 271,
+          "clientWidth": 270,
+          "overflow": "visible",
+          "hit": true
+        }
+      ]
+    },
+    "edgeChecks": [
+      {
+        "scroll": 0,
+        "left": 27.3125,
+        "right": 292.671875,
+        "popupLeft": 8,
+        "popupRight": 312
+      },
+      {
+        "scroll": 0,
+        "left": 27.3125,
+        "right": 292.671875,
+        "popupLeft": 8,
+        "popupRight": 312
+      },
+      {
+        "scroll": 0,
+        "left": 27.3125,
+        "right": 292.671875,
+        "popupLeft": 8,
+        "popupRight": 312
+      }
+    ]
+  },
+  {
+    "engine": "chromium",
+    "version": "156.0.8078.4",
+    "scenario": "isolated-resize-text",
+    "font": 200,
+    "layout": {
+      "font": "32px",
+      "viewport": 320,
+      "pageScroll": 320,
+      "popup": {
+        "x": 8,
+        "y": 8,
+        "width": 304,
+        "height": 335.453125,
+        "top": 8,
+        "right": 312,
+        "bottom": 343.453125,
+        "left": 8
+      },
+      "popupScroll": {
+        "left": 0,
+        "width": 417,
+        "client": 304
+      },
+      "buttons": [
+        {
+          "id": "close",
+          "box": {
+            "x": 24,
+            "y": 292.703125,
+            "width": 272,
+            "height": 40,
+            "top": 292.703125,
+            "right": 296,
+            "bottom": 332.703125,
+            "left": 24
+          },
+          "label": {
+            "x": -105.359375,
+            "y": 296.703125,
+            "width": 530.71875,
+            "height": 31,
+            "top": 296.703125,
+            "right": 425.359375,
+            "bottom": 327.703125,
+            "left": -105.359375
+          },
+          "scrollWidth": 400,
+          "clientWidth": 270,
+          "overflow": "visible",
+          "hit": true
+        },
+        {
+          "id": "paired-button",
+          "box": {
+            "x": 24,
+            "y": 500.703125,
+            "width": 272,
+            "height": 40,
+            "top": 500.703125,
+            "right": 296,
+            "bottom": 540.703125,
+            "left": 24
+          },
+          "label": {
+            "x": -105.359375,
+            "y": 504.703125,
+            "width": 530.71875,
+            "height": 31,
+            "top": 504.703125,
+            "right": 425.359375,
+            "bottom": 535.703125,
+            "left": -105.359375
+          },
+          "scrollWidth": 400,
+          "clientWidth": 270,
+          "overflow": "visible",
+          "hit": false
+        }
+      ]
+    },
+    "edgeChecks": [
+      {
+        "scroll": 0,
+        "left": -105.359375,
+        "right": 425.359375,
+        "popupLeft": 8,
+        "popupRight": 312
+      },
+      {
+        "scroll": 0,
+        "left": -105.359375,
+        "right": 425.359375,
+        "popupLeft": 8,
+        "popupRight": 312
+      },
+      {
+        "scroll": -113,
+        "left": 7.640625,
+        "right": 538.359375,
+        "popupLeft": 8,
+        "popupRight": 312
+      }
+    ]
+  },
+  {
+    "engine": "firefox",
+    "version": "157.0",
+    "scenario": "isolated-native-hidden",
+    "hidden": [
+      {
+        "id": "hidden-close",
+        "hidden": true,
+        "display": "inline-flex",
+        "rendered": true,
+        "rect": {
+          "x": 40,
+          "y": 282,
+          "width": 116.76666259765625,
+          "height": 40,
+          "top": 282,
+          "right": 156.76666259765625,
+          "bottom": 322,
+          "left": 40
+        },
+        "hit": true
+      },
+      {
+        "id": "hidden-button",
+        "hidden": true,
+        "display": "inline-flex",
+        "rendered": true,
+        "rect": {
+          "x": 156.76666259765625,
+          "y": 282,
+          "width": 124.88333129882812,
+          "height": 40,
+          "top": 282,
+          "right": 281.6499938964844,
+          "bottom": 322,
+          "left": 156.76666259765625
+        },
+        "hit": true
+      },
+      {
+        "id": "hidden-bare",
+        "hidden": true,
+        "display": "none",
+        "rendered": false,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "hit": false
+      }
+    ],
+    "hiddenAction": {
+      "events": [
+        {
+          "stage": "hiddenClose",
+          "time": 1108
+        },
+        {
+          "stage": "onClose",
+          "reason": "closeButtonClick",
+          "prevented": false,
+          "time": 1108
+        }
+      ],
+      "focus": "hidden-close"
+    },
+    "confirmed": true
+  },
+  {
+    "engine": "firefox",
+    "version": "157.0",
+    "scenario": "isolated-consumer-preventDefault",
+    "cancellation": {
+      "events": [
+        {
+          "stage": "consumerClick",
+          "prevented": false,
+          "time": 973
+        },
+        {
+          "stage": "afterPreventDefault",
+          "prevented": true,
+          "time": 973
+        },
+        {
+          "stage": "onClose",
+          "reason": "closeButtonClick",
+          "prevented": true,
+          "time": 973
+        },
+        {
+          "stage": "onOpenChange",
+          "next": false,
+          "prevented": true,
+          "time": 973
+        }
+      ],
+      "popupExists": false,
+      "focus": "opener"
+    },
+    "confirmed": true
+  },
+  {
+    "engine": "firefox",
+    "version": "157.0",
+    "scenario": "isolated-resize-text",
+    "font": 100,
+    "layout": {
+      "font": "16px",
+      "viewport": 320,
+      "pageScroll": 320,
+      "popup": {
+        "x": 8,
+        "y": 193,
+        "width": 304,
+        "height": 308,
+        "top": 193,
+        "right": 312,
+        "bottom": 501,
+        "left": 8
+      },
+      "popupScroll": {
+        "left": 0,
+        "width": 304,
+        "client": 304
+      },
+      "buttons": [
+        {
+          "id": "close",
+          "box": {
+            "x": 24,
+            "y": 319,
+            "width": 272,
+            "height": 40,
+            "top": 319,
+            "right": 296,
+            "bottom": 359,
+            "left": 24
+          },
+          "label": {
+            "x": 27.333328247070312,
+            "y": 331,
+            "width": 265.316650390625,
+            "height": 16,
+            "top": 331,
+            "right": 292.6499786376953,
+            "bottom": 347,
+            "left": 27.333328247070312
+          },
+          "scrollWidth": 284,
+          "clientWidth": 270,
+          "overflow": "visible",
+          "hit": true
+        },
+        {
+          "id": "paired-button",
+          "box": {
+            "x": 24,
+            "y": 415,
+            "width": 272,
+            "height": 40,
+            "top": 415,
+            "right": 296,
+            "bottom": 455,
+            "left": 24
+          },
+          "label": {
+            "x": 27.333328247070312,
+            "y": 427,
+            "width": 265.316650390625,
+            "height": 16,
+            "top": 427,
+            "right": 292.6499786376953,
+            "bottom": 443,
+            "left": 27.333328247070312
+          },
+          "scrollWidth": 284,
+          "clientWidth": 270,
+          "overflow": "visible",
+          "hit": true
+        }
+      ]
+    },
+    "edgeChecks": [
+      {
+        "scroll": 0,
+        "left": 27.333328247070312,
+        "right": 292.6499786376953,
+        "popupLeft": 8,
+        "popupRight": 312
+      },
+      {
+        "scroll": 0,
+        "left": 27.333328247070312,
+        "right": 292.6499786376953,
+        "popupLeft": 8,
+        "popupRight": 312
+      },
+      {
+        "scroll": 0,
+        "left": 27.333328247070312,
+        "right": 292.6499786376953,
+        "popupLeft": 8,
+        "popupRight": 312
+      }
+    ]
+  },
+  {
+    "engine": "firefox",
+    "version": "157.0",
+    "scenario": "isolated-resize-text",
+    "font": 200,
+    "layout": {
+      "font": "32px",
+      "viewport": 320,
+      "pageScroll": 320,
+      "popup": {
+        "x": 8,
+        "y": 8,
+        "width": 304,
+        "height": 336.33331298828125,
+        "top": 8,
+        "right": 312,
+        "bottom": 344.33331298828125,
+        "left": 8
+      },
+      "popupScroll": {
+        "left": 0,
+        "width": 417,
+        "client": 304
+      },
+      "buttons": [
+        {
+          "id": "close",
+          "box": {
+            "x": 24,
+            "y": 292.70001220703125,
+            "width": 272,
+            "height": 40,
+            "top": 292.70001220703125,
+            "right": 296,
+            "bottom": 332.70001220703125,
+            "left": 24
+          },
+          "label": {
+            "x": -105.31666564941406,
+            "y": 296.70001220703125,
+            "width": 530.63330078125,
+            "height": 32,
+            "top": 296.70001220703125,
+            "right": 425.31663513183594,
+            "bottom": 328.70001220703125,
+            "left": -105.31666564941406
+          },
+          "scrollWidth": 416,
+          "clientWidth": 270,
+          "overflow": "visible",
+          "hit": true
+        },
+        {
+          "id": "paired-button",
+          "box": {
+            "x": 24,
+            "y": 500.70001220703125,
+            "width": 272,
+            "height": 40,
+            "top": 500.70001220703125,
+            "right": 296,
+            "bottom": 540.7000122070312,
+            "left": 24
+          },
+          "label": {
+            "x": -105.31666564941406,
+            "y": 504.70001220703125,
+            "width": 530.63330078125,
+            "height": 32,
+            "top": 504.70001220703125,
+            "right": 425.31663513183594,
+            "bottom": 536.7000122070312,
+            "left": -105.31666564941406
+          },
+          "scrollWidth": 416,
+          "clientWidth": 270,
+          "overflow": "visible",
+          "hit": false
+        }
+      ]
+    },
+    "edgeChecks": [
+      {
+        "scroll": 0,
+        "left": -105.31666564941406,
+        "right": 425.31663513183594,
+        "popupLeft": 8,
+        "popupRight": 312
+      },
+      {
+        "scroll": 0,
+        "left": -105.31666564941406,
+        "right": 425.31663513183594,
+        "popupLeft": 8,
+        "popupRight": 312
+      },
+      {
+        "scroll": -113,
+        "left": 7.6833343505859375,
+        "right": 538.3166351318359,
+        "popupLeft": 8,
+        "popupRight": 312
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "scenario": "isolated-native-hidden",
+    "hidden": [
+      {
+        "id": "hidden-close",
+        "hidden": true,
+        "display": "inline-flex",
+        "rendered": true,
+        "rect": {
+          "x": 40,
+          "y": 294,
+          "width": 116.78125,
+          "height": 40,
+          "top": 294,
+          "right": 156.78125,
+          "bottom": 334,
+          "left": 40
+        },
+        "hit": true
+      },
+      {
+        "id": "hidden-button",
+        "hidden": true,
+        "display": "inline-flex",
+        "rendered": true,
+        "rect": {
+          "x": 156.78125,
+          "y": 294,
+          "width": 124.875,
+          "height": 40,
+          "top": 294,
+          "right": 281.65625,
+          "bottom": 334,
+          "left": 156.78125
+        },
+        "hit": true
+      },
+      {
+        "id": "hidden-bare",
+        "hidden": true,
+        "display": "none",
+        "rendered": false,
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "hit": false
+      }
+    ],
+    "hiddenAction": {
+      "events": [
+        {
+          "stage": "hiddenClose",
+          "time": 1080
+        },
+        {
+          "stage": "onClose",
+          "reason": "closeButtonClick",
+          "prevented": false,
+          "time": 1080
+        }
+      ],
+      "focus": "hidden-close"
+    },
+    "confirmed": true
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "scenario": "isolated-consumer-preventDefault",
+    "cancellation": {
+      "events": [
+        {
+          "stage": "consumerClick",
+          "prevented": false,
+          "time": 976
+        },
+        {
+          "stage": "afterPreventDefault",
+          "prevented": true,
+          "time": 976
+        },
+        {
+          "stage": "onClose",
+          "reason": "closeButtonClick",
+          "prevented": true,
+          "time": 976
+        },
+        {
+          "stage": "onOpenChange",
+          "next": false,
+          "prevented": true,
+          "time": 976
+        }
+      ],
+      "popupExists": false,
+      "focus": "opener"
+    },
+    "confirmed": true
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "scenario": "isolated-resize-text",
+    "font": 100,
+    "layout": {
+      "font": "16px",
+      "viewport": 320,
+      "pageScroll": 320,
+      "popup": {
+        "x": 8,
+        "y": 197,
+        "width": 304,
+        "height": 320,
+        "top": 197,
+        "right": 312,
+        "bottom": 517,
+        "left": 8
+      },
+      "popupScroll": {
+        "left": 0,
+        "width": 304,
+        "client": 304
+      },
+      "buttons": [
+        {
+          "id": "close",
+          "box": {
+            "x": 24,
+            "y": 329,
+            "width": 272,
+            "height": 40,
+            "top": 329,
+            "right": 296,
+            "bottom": 369,
+            "left": 24
+          },
+          "label": {
+            "x": 27.3160400390625,
+            "y": 341.1796875,
+            "width": 265.352294921875,
+            "height": 15.640625,
+            "top": 341.1796875,
+            "right": 292.6683349609375,
+            "bottom": 356.8203125,
+            "left": 27.3160400390625
+          },
+          "scrollWidth": 271,
+          "clientWidth": 270,
+          "overflow": "visible",
+          "hit": true
+        },
+        {
+          "id": "paired-button",
+          "box": {
+            "x": 24,
+            "y": 425,
+            "width": 272,
+            "height": 40,
+            "top": 425,
+            "right": 296,
+            "bottom": 465,
+            "left": 24
+          },
+          "label": {
+            "x": 27.3160400390625,
+            "y": 437.1796875,
+            "width": 265.352294921875,
+            "height": 15.640625,
+            "top": 437.1796875,
+            "right": 292.6683349609375,
+            "bottom": 452.8203125,
+            "left": 27.3160400390625
+          },
+          "scrollWidth": 271,
+          "clientWidth": 270,
+          "overflow": "visible",
+          "hit": true
+        }
+      ]
+    },
+    "edgeChecks": [
+      {
+        "scroll": 0,
+        "left": 27.3125,
+        "right": 292.671875,
+        "popupLeft": 8,
+        "popupRight": 312
+      },
+      {
+        "scroll": 0,
+        "left": 27.3125,
+        "right": 292.671875,
+        "popupLeft": 8,
+        "popupRight": 312
+      },
+      {
+        "scroll": 0,
+        "left": 27.3125,
+        "right": 292.671875,
+        "popupLeft": 8,
+        "popupRight": 312
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "scenario": "isolated-resize-text",
+    "font": 200,
+    "layout": {
+      "font": "32px",
+      "viewport": 320,
+      "pageScroll": 320,
+      "popup": {
+        "x": 8,
+        "y": 8,
+        "width": 304,
+        "height": 350.046875,
+        "top": 8,
+        "right": 312,
+        "bottom": 358.046875,
+        "left": 8
+      },
+      "popupScroll": {
+        "left": 0,
+        "width": 417,
+        "client": 304
+      },
+      "buttons": [
+        {
+          "id": "close",
+          "box": {
+            "x": 24,
+            "y": 306.796875,
+            "width": 272,
+            "height": 40,
+            "top": 306.796875,
+            "right": 296,
+            "bottom": 346.796875,
+            "left": 24
+          },
+          "label": {
+            "x": -105.352294921875,
+            "y": 311.15625,
+            "width": 530.70458984375,
+            "height": 31.28125,
+            "top": 311.15625,
+            "right": 425.352294921875,
+            "bottom": 342.4375,
+            "left": -105.352294921875
+          },
+          "scrollWidth": 400,
+          "clientWidth": 270,
+          "overflow": "visible",
+          "hit": true
+        },
+        {
+          "id": "paired-button",
+          "box": {
+            "x": 24,
+            "y": 514.796875,
+            "width": 272,
+            "height": 40,
+            "top": 514.796875,
+            "right": 296,
+            "bottom": 554.796875,
+            "left": 24
+          },
+          "label": {
+            "x": -105.352294921875,
+            "y": 519.15625,
+            "width": 530.70458984375,
+            "height": 31.28125,
+            "top": 519.15625,
+            "right": 425.352294921875,
+            "bottom": 550.4375,
+            "left": -105.352294921875
+          },
+          "scrollWidth": 400,
+          "clientWidth": 270,
+          "overflow": "visible",
+          "hit": false
+        }
+      ]
+    },
+    "edgeChecks": [
+      {
+        "scroll": 0,
+        "left": -105.359375,
+        "right": 425.359375,
+        "popupLeft": 8,
+        "popupRight": 312
+      },
+      {
+        "scroll": 0,
+        "left": -105.359375,
+        "right": 425.359375,
+        "popupLeft": 8,
+        "popupRight": 312
+      },
+      {
+        "scroll": -113,
+        "left": 7.640625,
+        "right": 538.359375,
+        "popupLeft": 8,
+        "popupRight": 312
+      }
+    ]
+  }
+]

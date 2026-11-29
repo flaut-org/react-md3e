@@ -1,0 +1,13 @@
+{
+  "savedAt": "2026-11-28T23:46:33.319Z",
+  "revision": "R07-recording-applicability-v3",
+  "timing": "After observation and prior to the v3 affected reanalysis",
+  "ids": [
+    "R-07"
+  ],
+  "before": "Original all-rule reduced spatial analysis correctly reports insufficient coverage for an unrendered optional ripple surface (0 samples).",
+  "amendment": "Apply spatial rules to rendered required geometry; optional press ripple containment is NOT APPLICABLE when reduced-motion policy suppresses that ripple. Do not require creating reduced-motion ink merely to supply recorder geometry. Root/ring/neighbor and all thresholds unchanged; reduced dot fade failure remains.",
+  "source": "Public Radio reduced-motion and disableRipple contract; docs/motion.md finite-transition disable policy; actual optional ripple rendered=false/display:none under reduce. Source inspection internal/ripple/ripple.styles.ts explains this policy, not a general exception for missing required rectangles.",
+  "preserved": "raw/motion-analysis-v1.json remains unchanged; v2 exploratory reanalysis preserved. v3 formalizes applicability before an independent affected reanalysis.",
+  "rerun": "reduced-spatial-v3.mts on the existing actual raw/motion-reduce.json; no synthetic/changed geometry or browser CSS."
+}

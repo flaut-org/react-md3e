@@ -1,0 +1,437 @@
+{
+  "component": "Typography",
+  "slug": "typography",
+  "status": "UNVERIFIED",
+  "discoverySavedAt": "2026-11-28T21:08:16.046Z",
+  "firstUiCheckAt": "2026-11-28T21:12:24.879Z",
+  "completedAt": "2026-11-28T23:40:37.907Z",
+  "worktree": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "os": "darwin",
+      "arch": "arm64",
+      "firefoxAppData": "/private/tmp/react-md3e-qa-firefox-typography"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "os": "darwin",
+      "arch": "arm64"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "PASS",
+      "invariantIds": [
+        "TYP-01",
+        "TYP-02",
+        "TYP-05",
+        "TYP-06",
+        "TYP-13"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/typography/raw-results.json",
+        "test-results/ui-review/2026-11-28/typography/controls-results.json",
+        "test-results/ui-review/2026-11-28/typography/server-results.json"
+      ],
+      "limits": "All 30 visual roles, native tags/attrs/ref/custom forwarding, noWrap and all 46 named colors; no owned value/validation/form state."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "PASS",
+      "invariantIds": [
+        "TYP-01",
+        "TYP-08",
+        "TYP-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/typography/raw-results.json",
+        "test-results/ui-review/2026-11-28/typography/tab-control-results.json"
+      ],
+      "limits": "30 consumer prop changes, exactly-once native activation, disabled control and static presentation. No owned cancellation/dismissal lifecycle."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "TYP-02",
+        "TYP-03",
+        "TYP-04",
+        "TYP-05",
+        "TYP-06",
+        "TYP-12"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/typography/chromium-scale.png",
+        "test-results/ui-review/2026-11-28/typography/firefox-scale.png",
+        "test-results/ui-review/2026-11-28/typography/webkit-scale.png",
+        "test-results/ui-review/2026-11-28/typography/chromium-320-200percent.png",
+        "test-results/ui-review/2026-11-28/typography/chromium-corrected-forced.png",
+        "test-results/ui-review/2026-11-28/typography/source-access-control.json",
+        "test-results/ui-review/2026-11-28/typography/language-height-chromium.png"
+      ],
+      "limits": "Viewed three-engine role sheets and original boundary images; pinned numeric scope reused. Exact official MD3 Typography articles now rendered/read and reconciled. WebKit forced-color appearance and unrequested Figma/latest-live-token pixel parity remain outside signoff."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "NOT APPLICABLE",
+      "invariantIds": [
+        "TYP-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/typography/chromium-static-no-preference-analysis.json",
+        "test-results/ui-review/2026-11-28/typography/chromium-static-reduce-analysis.json",
+        "test-results/ui-review/2026-11-28/typography/decoded-native-3.5s.png"
+      ],
+      "limits": "Typography owns no animation or finite transition. Normal/reduced real-clock static rectangle stability checked; no interpolation/overshoot/retargeting claim for other components."
+    },
+    {
+      "category": "Layout stability",
+      "status": "PASS",
+      "invariantIds": [
+        "TYP-04",
+        "TYP-05",
+        "TYP-09",
+        "TYP-13"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/typography/raw-results.json",
+        "test-results/ui-review/2026-11-28/typography/chromium-static-no-preference-analysis.json",
+        "test-results/ui-review/2026-11-28/typography/firefox-static-no-preference-analysis.json",
+        "test-results/ui-review/2026-11-28/typography/webkit-static-no-preference-analysis.json"
+      ],
+      "limits": "Paired text/parent/sibling geometry, containment and 8px sibling gap stable in normal/reduced. Resize/root-size reflow allowed; no zero-CLS claim during intended changes."
+    },
+    {
+      "category": "Accessibility",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "TYP-01",
+        "TYP-08",
+        "TYP-12",
+        "TYP-13"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/typography/chromium-corrected-axe.json",
+        "test-results/ui-review/2026-11-28/typography/firefox-corrected-axe.json",
+        "test-results/ui-review/2026-11-28/typography/webkit-corrected-axe.json",
+        "test-results/ui-review/2026-11-28/typography/controls-results.json"
+      ],
+      "limits": "Corrected axe scans clear; native roles, label/focus, full DOM text and hidden AX omission checked. Chromium/Firefox forced colors visible; WebKit lacks forced-color-adjust support. Screen reader/OS high-contrast not executed."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "invariantIds": [
+        "TYP-08"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/typography/raw-results.json",
+        "test-results/ui-review/2026-11-28/typography/tab-control-results.json",
+        "test-results/ui-review/2026-11-28/typography/chromium-corrected-detail.png",
+        "test-results/ui-review/2026-11-28/typography/webkit-corrected-detail.png"
+      ],
+      "limits": "Real Enter/Space, Tab and focus. Equivalent native chain resolves WebKit native Tab policy; passive Typography adds no stop. Physical keyboard not separately tested."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "invariantIds": [
+        "TYP-08"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/typography/raw-results.json",
+        "test-results/ui-review/2026-11-28/typography/chromium-touch.png"
+      ],
+      "limits": "Chromium emulated touch: actual 390px CSS viewport, label focuses input, native button/link each activate once. No physical-device claim."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "invariantIds": [
+        "TYP-04",
+        "TYP-07"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/typography/raw-results.json",
+        "test-results/ui-review/2026-11-28/typography/chromium-320-200percent.png",
+        "test-results/ui-review/2026-11-28/typography/firefox-320-200percent.png",
+        "test-results/ui-review/2026-11-28/typography/webkit-320-200percent.png",
+        "test-results/ui-review/2026-11-28/typography/source-access-control.json",
+        "test-results/ui-review/2026-11-28/typography/language-height-chromium.png"
+      ],
+      "limits": "320/768/1280 resizing and 200% root text reflow tested in all engines; constrained breakable text stays readable. Native inline noWrap/long unbreakable consumer exceptions retained."
+    },
+    {
+      "category": "Integration",
+      "status": "PASS",
+      "invariantIds": [
+        "TYP-03",
+        "TYP-06",
+        "TYP-10",
+        "TYP-11",
+        "TYP-13"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/typography/overlay-control-results.json",
+        "test-results/ui-review/2026-11-28/typography/chromium-custom-dark-overlay.png",
+        "test-results/ui-review/2026-11-28/typography/raw-results.json",
+        "test-results/ui-review/2026-11-28/typography/controls-results.json"
+      ],
+      "limits": "Default and custom dark typography inherit through Dialog/nested Popover; native link usable. Scrolling/transformed/hidden parents and public root/subpath consumers exercised. Parent-widget mechanics and open-overlay resize trajectories not signed off."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "TYP-06",
+        "TYP-12"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/typography/controls-results.json",
+        "test-results/ui-review/2026-11-28/typography/overlay-control-results.json",
+        "test-results/ui-review/2026-11-28/typography/chromium-dark-detail.png"
+      ],
+      "limits": "Default/custom light/dark, nested reset/reapplied custom scope, 46 named role selectors and contrast pairs pass. WebKit forced-color rendering remains unsupported/unverified."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "invariantIds": [
+        "TYP-07"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/typography/raw-results.json",
+        "test-results/ui-review/2026-11-28/typography/controls-results.json",
+        "test-results/ui-review/2026-11-28/typography/chromium-rtl-boundary.png"
+      ],
+      "limits": "Actual short-line edges verify start/end vs physical left/right in RTL and LTR; Arabic/Ukrainian/Latin content viewed. Native bidi rendering retained."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "invariantIds": [
+        "TYP-11"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/typography/raw-results.json",
+        "test-results/ui-review/2026-11-28/typography/server-results.json",
+        "test-results/ui-review/2026-11-28/typography/chromium-production-nojs.png",
+        "test-results/ui-review/2026-11-28/typography/firefox-production-nojs.png",
+        "test-results/ui-review/2026-11-28/typography/webkit-production-nojs.png"
+      ],
+      "limits": "Production Next /typography styled with JS disabled in all three engines; hydrated native refs/events and streamed Typography verified; no console errors."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "invariantIds": [
+        "TYP-11"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/typography/react-server-subpath.json",
+        "test-results/ui-review/2026-11-28/typography/server-results.json",
+        "test-results/ui-review/2026-11-28/typography/raw-root-react-server-attempt.json",
+        "test-results/ui-review/2026-11-28/typography/raw-results.json"
+      ],
+      "limits": "Pure subpath imported/evaluated under react-server; emitted Typography has no hooks/client directive/generator. Production Next root import and streamed text verified. Raw Node whole-barrel attempt retained as incompatible client-boundary oracle, not an RSC bundler result."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "TYP-01",
+        "TYP-02",
+        "TYP-04",
+        "TYP-06",
+        "TYP-08",
+        "TYP-11",
+        "TYP-12"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/typography/raw-results.json",
+        "test-results/ui-review/2026-11-28/typography/controls-results.json",
+        "test-results/ui-review/2026-11-28/typography/tab-control-results.json"
+      ],
+      "limits": "Core cases pass in actual Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2 on macOS arm64; WebKit forced-color adjustment unsupported. Real Safari/iOS, physical touch, other OS/browser revisions unexecuted."
+    }
+  ],
+  "findingsCount": 0,
+  "confirmedFindingsCount": 0,
+  "proposedFindingsCount": 0,
+  "methodologyGaps": [
+    "Existing Typography browser metric oracle derives expected values from createTheme, the same token generator under audit; preserve an independently sourced numerical token check.",
+    "The seed ui-requirements.json has no Typography-specific requirement IDs; existing colocated Typography tests have no Typography requirement registry mapping.",
+    "Existing Typography tests omit equivalent native hidden-property hosts and a plain native WebKit Tab-policy control; add targeted cases without imposing another engine’s native focus policy.",
+    "The audit’s initial nested-theme expectation was wrong. Reading the complete ThemeProvider reset contract before judging nested typography avoids this false failure.",
+    "Playwright bundled ffmpeg lacks requested extraction filters; native browser video decoding plus canvas frame copy succeeded. Player controls/spinner must not be mistaken for product pixels.",
+    "Official MD3 JavaScript shell from text extraction is not source unavailability: exact article URLs must be attempted in the available JavaScript browser. Closure source-access-control.json confirms exact Typography pages."
+  ],
+  "unverified": [
+    "WebKit 27.2 forced-color-adjust/forced-color appearance: CSS.supports is false and native host has the same absent property; Chromium/Firefox supported emulation verified.",
+    "Figma visual parity remains unclaimed/not required; the exact official MD3 Typography articles are now confirmed accessible and read in Chromium. Original web-extractor shell limitation is closed.",
+    "Exact baseline tracking source-version conformance remains the inventory’s open hypothesis, although observed numerical values align with the accessed pinned AndroidX values; no visual pixel-parity inference.",
+    "Physical touch/keyboard devices, screen readers, native OS high contrast, real iOS/Safari, Linux baseline equality, font raster parity and other browser/OS revisions were not executed.",
+    "No exhaustive audit of Dialog/Popover transition geometry, velocity/overshoot, focus algorithms or resizing while nested surfaces are open; those owners have independent reviews.",
+    "No performance benchmark or production bundle-size budget claim; stable style-element counts during 30 updates are a narrow runtime-style-insertion observation."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/typography/chromium-scale.png",
+    "test-results/ui-review/2026-11-28/typography/firefox-scale.png",
+    "test-results/ui-review/2026-11-28/typography/webkit-scale.png",
+    "test-results/ui-review/2026-11-28/typography/chromium-detail-focused.png",
+    "test-results/ui-review/2026-11-28/typography/webkit-detail-focused.png",
+    "test-results/ui-review/2026-11-28/typography/chromium-320-200percent.png",
+    "test-results/ui-review/2026-11-28/typography/firefox-320-200percent.png",
+    "test-results/ui-review/2026-11-28/typography/webkit-320-200percent.png",
+    "test-results/ui-review/2026-11-28/typography/chromium-rtl-boundary.png",
+    "test-results/ui-review/2026-11-28/typography/chromium-overlay.png",
+    "test-results/ui-review/2026-11-28/typography/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/typography/chromium-dark-detail.png",
+    "test-results/ui-review/2026-11-28/typography/chromium-storybook-scale.png",
+    "test-results/ui-review/2026-11-28/typography/chromium-storybook-semantics.png",
+    "test-results/ui-review/2026-11-28/typography/chromium-corrected-detail.png",
+    "test-results/ui-review/2026-11-28/typography/firefox-corrected-detail.png",
+    "test-results/ui-review/2026-11-28/typography/webkit-corrected-detail.png",
+    "test-results/ui-review/2026-11-28/typography/chromium-ltr-nowrap.png",
+    "test-results/ui-review/2026-11-28/typography/webkit-corrected-forced.png",
+    "test-results/ui-review/2026-11-28/typography/chromium-corrected-forced.png",
+    "test-results/ui-review/2026-11-28/typography/firefox-corrected-forced.png",
+    "test-results/ui-review/2026-11-28/typography/native-chromium-0.5s.png",
+    "test-results/ui-review/2026-11-28/typography/native-chromium-2.5s.png",
+    "test-results/ui-review/2026-11-28/typography/native-chromium-3.5s.png",
+    "test-results/ui-review/2026-11-28/typography/native-chromium-4.5s.png",
+    "test-results/ui-review/2026-11-28/typography/native-chromium-5.5s.png",
+    "test-results/ui-review/2026-11-28/typography/decoded-native-0.5s.png",
+    "test-results/ui-review/2026-11-28/typography/decoded-native-2.5s.png",
+    "test-results/ui-review/2026-11-28/typography/decoded-native-3.5s.png",
+    "test-results/ui-review/2026-11-28/typography/chromium-production-nojs.png",
+    "test-results/ui-review/2026-11-28/typography/firefox-production-nojs.png",
+    "test-results/ui-review/2026-11-28/typography/webkit-production-nojs.png",
+    "test-results/ui-review/2026-11-28/typography/chromium-touch.png",
+    "test-results/ui-review/2026-11-28/typography/chromium-custom-dark-overlay.png",
+    "test-results/ui-review/2026-11-28/typography/language-height-chromium.png"
+  ],
+  "rawRunCounts": {
+    "initial": {
+      "checks": 172,
+      "pass": 161,
+      "failed": 11
+    },
+    "controls": {
+      "checks": 33,
+      "pass": 32,
+      "failed": 1
+    },
+    "isolatedTabControls": [
+      {
+        "browser": "chromium",
+        "version": "156.0.8078.4",
+        "paths": {
+          "type": {
+            "tag": "A",
+            "id": "type-link",
+            "role": null
+          },
+          "plain": {
+            "tag": "A",
+            "id": "plain-link",
+            "role": null
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "browser": "firefox",
+        "version": "157.0",
+        "paths": {
+          "type": {
+            "tag": "A",
+            "id": "type-link",
+            "role": null
+          },
+          "plain": {
+            "tag": "A",
+            "id": "plain-link",
+            "role": null
+          }
+        },
+        "status": "PASS"
+      },
+      {
+        "browser": "webkit",
+        "version": "27.2",
+        "paths": {
+          "type": {
+            "tag": "INPUT",
+            "id": "type-end",
+            "role": null
+          },
+          "plain": {
+            "tag": "INPUT",
+            "id": "plain-end",
+            "role": null
+          }
+        },
+        "status": "PASS"
+      }
+    ],
+    "overlayControls": [
+      {
+        "browser": "chromium",
+        "status": "PASS"
+      },
+      {
+        "browser": "firefox",
+        "status": "PASS"
+      },
+      {
+        "browser": "webkit",
+        "status": "PASS"
+      }
+    ]
+  },
+  "notes": "No actionable Typography defect confirmed; UNVERIFIED is the overall coverage status. Original diagnostic failures preserved and individually dispositioned; this is not baseline approval.",
+  "sourceAccessClosure": {
+    "completedAt": "2026-11-28T23:40:37.907Z",
+    "artifact": "test-results/ui-review/2026-11-28/typography/source-access-control.json",
+    "sourcesConfirmed": 3,
+    "findingDelta": 0,
+    "initialInventoryPreserved": true,
+    "firstNewComponentUiAt": "2026-11-28T23:37:54.409Z",
+    "boundedControl": "TYP-H14 Thai/Hindi native-host legibility comparison only"
+  },
+  "referenceImagesViewedLocalOnly": [
+    "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-view-1.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-view-3.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-view-2.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-view-3.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/overview-view-1.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-body.txt",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-reference.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-view-1.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-view-2.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/applying-type-view-3.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/browser-access-raw.json",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/overview-body.txt",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/overview-reference.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/overview-view-1.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-body.txt",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-reference.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-view-1.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-view-2.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/type-scale-view-3.png",
+    "test-results/ui-review/2026-11-28/typography/official-source-local/viewport-views.json"
+  ]
+}

@@ -1,0 +1,963 @@
+{
+  "startedAt": "2026-11-28T19:40:54.334Z",
+  "firstUiCheckAt": "2026-11-28T19:40:54.462Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "platform": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "platform": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "platform": "darwin",
+      "arch": "arm64"
+    }
+  ],
+  "checks": [
+    {
+      "browser": "chromium",
+      "name": "built Storybook sizes",
+      "status": "PASS",
+      "data": {
+        "count": 3
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "harness version and refs",
+      "status": "PASS",
+      "data": {
+        "version": "fab-harness-v1",
+        "refs": {
+          "action": "BUTTON",
+          "submit": "BUTTON"
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "sizes and centered icon geometry",
+      "status": "PASS",
+      "data": [
+        {
+          "id": "size-small",
+          "size": "small",
+          "body": {
+            "x": 37,
+            "y": 172.15625,
+            "width": 40,
+            "height": 40
+          },
+          "icon": {
+            "x": 45,
+            "y": 180.15625,
+            "width": 24,
+            "height": 24
+          },
+          "radius": "12px",
+          "font": "24px",
+          "ariaPressed": null
+        },
+        {
+          "id": "size-regular",
+          "size": "regular",
+          "body": {
+            "x": 101,
+            "y": 164.15625,
+            "width": 56,
+            "height": 56
+          },
+          "icon": {
+            "x": 117,
+            "y": 180.15625,
+            "width": 24,
+            "height": 24
+          },
+          "radius": "16px",
+          "font": "24px",
+          "ariaPressed": null
+        },
+        {
+          "id": "size-medium",
+          "size": "medium",
+          "body": {
+            "x": 181,
+            "y": 152.15625,
+            "width": 80,
+            "height": 80
+          },
+          "icon": {
+            "x": 207,
+            "y": 178.15625,
+            "width": 28,
+            "height": 28
+          },
+          "radius": "20px",
+          "font": "28px",
+          "ariaPressed": null
+        },
+        {
+          "id": "size-large",
+          "size": "large",
+          "body": {
+            "x": 285,
+            "y": 144.15625,
+            "width": 96,
+            "height": 96
+          },
+          "icon": {
+            "x": 315,
+            "y": 174.15625,
+            "width": 36,
+            "height": 36
+          },
+          "radius": "28px",
+          "font": "36px",
+          "ariaPressed": null
+        },
+        {
+          "id": "text-icon",
+          "size": "regular",
+          "body": {
+            "x": 405,
+            "y": 177.15625,
+            "width": 56,
+            "height": 56
+          },
+          "icon": {
+            "x": 421,
+            "y": 193.15625,
+            "width": 24,
+            "height": 24
+          },
+          "radius": "16px",
+          "font": "24px",
+          "ariaPressed": null
+        },
+        {
+          "id": "span-icon",
+          "size": "regular",
+          "body": {
+            "x": 485,
+            "y": 177.15625,
+            "width": 56,
+            "height": 56
+          },
+          "icon": {
+            "x": 501,
+            "y": 193.15625,
+            "width": 24,
+            "height": 24
+          },
+          "radius": "16px",
+          "font": "24px",
+          "ariaPressed": null
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "name": "native semantics names and disabled state",
+      "status": "PASS",
+      "data": {
+        "named": "- button \"Create a note\"",
+        "external": "- button \"Externally named create\"",
+        "disabled": {
+          "tag": "BUTTON",
+          "disabled": true
+        },
+        "link": {
+          "tag": "A",
+          "href": "#destination",
+          "target": "_self",
+          "rel": "nofollow"
+        },
+        "disabledLink": {
+          "href": null,
+          "ariaDisabled": "true",
+          "tabIndex": -1
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "mouse keyboard repeated activation and cancellation",
+      "status": "PASS",
+      "data": {
+        "logs": [
+          {
+            "time": 193,
+            "type": "action",
+            "detail": 1
+          },
+          {
+            "time": 200.5,
+            "type": "action",
+            "detail": 0
+          },
+          {
+            "time": 202.19999998807907,
+            "type": "action",
+            "detail": 0
+          },
+          {
+            "time": 235.4000000357628,
+            "type": "action",
+            "detail": 1
+          },
+          {
+            "time": 274.60000002384186,
+            "type": "action",
+            "detail": 1
+          },
+          {
+            "time": 307.69999998807907,
+            "type": "action",
+            "detail": 1
+          },
+          {
+            "time": 340.4000000357628,
+            "type": "action",
+            "detail": 1
+          }
+        ],
+        "focus": "disabled-link"
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "native forms",
+      "status": "PASS",
+      "data": {
+        "logs": [
+          {
+            "time": 408.19999998807907,
+            "type": "default-form"
+          },
+          {
+            "time": 441.69999998807907,
+            "type": "submit",
+            "value": "create",
+            "name": "action",
+            "data": [
+              [
+                "title",
+                "Original"
+              ],
+              [
+                "action",
+                "create"
+              ]
+            ]
+          },
+          {
+            "time": 474.19999998807907,
+            "type": "reset"
+          }
+        ],
+        "defaultType": "button"
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "focus Tab skips disabled and names",
+      "status": "PASS",
+      "data": {
+        "next": "labelledby",
+        "prev": "no-ripple"
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "fit parent hit testing and icon contrast",
+      "status": "FAIL",
+      "error": "Error: Constrained target occluded",
+      "stack": "Error: Constrained target occluded\n    at insist (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:12:61)\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:36:327\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:11:86)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:36:3"
+    },
+    {
+      "browser": "chromium",
+      "name": "Popover forwarding focus content and Escape",
+      "status": "PASS",
+      "data": {
+        "focus": "popover-fab",
+        "logs": [
+          {
+            "time": 974.3000000119209,
+            "type": "popover-content"
+          }
+        ]
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "nested Dialog integration focus and resize",
+      "status": "PASS",
+      "data": {
+        "nestedFocus": "nested-fab",
+        "focus": "dialog-fab"
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "axe static consumer",
+      "status": "FAIL",
+      "error": "Error: [{\"id\":\"scrollable-region-focusable\",\"impact\":\"serious\",\"nodes\":[[\"pre\"]]}]",
+      "stack": "Error: [{\"id\":\"scrollable-region-focusable\",\"impact\":\"serious\",\"nodes\":[[\"pre\"]]}]\n    at insist (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:12:61)\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:39:268\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:11:86)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:39:3"
+    },
+    {
+      "browser": "chromium",
+      "name": "RTL compact dark and enlarged text",
+      "status": "PASS",
+      "data": {
+        "width": 56,
+        "height": 56,
+        "icon": {
+          "width": 24,
+          "height": 24
+        },
+        "scrollWidth": 320,
+        "viewport": 320,
+        "direction": "rtl"
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "built Storybook sizes",
+      "status": "PASS",
+      "data": {
+        "count": 3
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "harness version and refs",
+      "status": "PASS",
+      "data": {
+        "version": "fab-harness-v1",
+        "refs": {
+          "action": "BUTTON",
+          "submit": "BUTTON"
+        }
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "sizes and centered icon geometry",
+      "status": "PASS",
+      "data": [
+        {
+          "id": "size-small",
+          "size": "small",
+          "body": {
+            "x": 37,
+            "y": 174.1666717529297,
+            "width": 40,
+            "height": 40
+          },
+          "icon": {
+            "x": 45,
+            "y": 182.1666717529297,
+            "width": 24,
+            "height": 24
+          },
+          "radius": "12px",
+          "font": "24px",
+          "ariaPressed": null
+        },
+        {
+          "id": "size-regular",
+          "size": "regular",
+          "body": {
+            "x": 101,
+            "y": 166.1666717529297,
+            "width": 56,
+            "height": 56
+          },
+          "icon": {
+            "x": 117,
+            "y": 182.1666717529297,
+            "width": 24,
+            "height": 24
+          },
+          "radius": "16px",
+          "font": "24px",
+          "ariaPressed": null
+        },
+        {
+          "id": "size-medium",
+          "size": "medium",
+          "body": {
+            "x": 181,
+            "y": 154.1666717529297,
+            "width": 80,
+            "height": 80
+          },
+          "icon": {
+            "x": 207,
+            "y": 180.1666717529297,
+            "width": 28,
+            "height": 28
+          },
+          "radius": "20px",
+          "font": "28px",
+          "ariaPressed": null
+        },
+        {
+          "id": "size-large",
+          "size": "large",
+          "body": {
+            "x": 285,
+            "y": 146.1666717529297,
+            "width": 96,
+            "height": 96
+          },
+          "icon": {
+            "x": 315,
+            "y": 176.1666717529297,
+            "width": 36,
+            "height": 36
+          },
+          "radius": "28px",
+          "font": "36px",
+          "ariaPressed": null
+        },
+        {
+          "id": "text-icon",
+          "size": "regular",
+          "body": {
+            "x": 405,
+            "y": 179.6666717529297,
+            "width": 56,
+            "height": 56
+          },
+          "icon": {
+            "x": 421,
+            "y": 195.6666717529297,
+            "width": 24,
+            "height": 24
+          },
+          "radius": "16px",
+          "font": "24px",
+          "ariaPressed": null
+        },
+        {
+          "id": "span-icon",
+          "size": "regular",
+          "body": {
+            "x": 485,
+            "y": 179.6666717529297,
+            "width": 56,
+            "height": 56
+          },
+          "icon": {
+            "x": 501,
+            "y": 195.6666717529297,
+            "width": 24,
+            "height": 24
+          },
+          "radius": "16px",
+          "font": "24px",
+          "ariaPressed": null
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "name": "native semantics names and disabled state",
+      "status": "PASS",
+      "data": {
+        "named": "- button \"Create a note\"",
+        "external": "- button \"Externally named create\"",
+        "disabled": {
+          "tag": "BUTTON",
+          "disabled": true
+        },
+        "link": {
+          "tag": "A",
+          "href": "#destination",
+          "target": "_self",
+          "rel": "nofollow"
+        },
+        "disabledLink": {
+          "href": null,
+          "ariaDisabled": "true",
+          "tabIndex": -1
+        }
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "mouse keyboard repeated activation and cancellation",
+      "status": "PASS",
+      "data": {
+        "logs": [
+          {
+            "time": 323,
+            "type": "action",
+            "detail": 1
+          },
+          {
+            "time": 328,
+            "type": "action",
+            "detail": 0
+          },
+          {
+            "time": 329,
+            "type": "action",
+            "detail": 0
+          },
+          {
+            "time": 352,
+            "type": "action",
+            "detail": 1
+          },
+          {
+            "time": 377,
+            "type": "action",
+            "detail": 1
+          },
+          {
+            "time": 401,
+            "type": "action",
+            "detail": 1
+          },
+          {
+            "time": 427,
+            "type": "action",
+            "detail": 1
+          }
+        ],
+        "focus": "disabled-link"
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "native forms",
+      "status": "PASS",
+      "data": {
+        "logs": [
+          {
+            "time": 485,
+            "type": "default-form"
+          },
+          {
+            "time": 515,
+            "type": "submit",
+            "value": "create",
+            "name": "action",
+            "data": [
+              [
+                "title",
+                "Original"
+              ],
+              [
+                "action",
+                "create"
+              ]
+            ]
+          },
+          {
+            "time": 551,
+            "type": "reset"
+          }
+        ],
+        "defaultType": "button"
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "focus Tab skips disabled and names",
+      "status": "PASS",
+      "data": {
+        "next": "labelledby",
+        "prev": "no-ripple"
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "fit parent hit testing and icon contrast",
+      "status": "FAIL",
+      "error": "Error: Constrained target occluded",
+      "stack": "Error: Constrained target occluded\n    at insist (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:12:61)\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:36:327\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:11:86)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:36:3"
+    },
+    {
+      "browser": "firefox",
+      "name": "Popover forwarding focus content and Escape",
+      "status": "PASS",
+      "data": {
+        "focus": "popover-fab",
+        "logs": [
+          {
+            "time": 994,
+            "type": "popover-content"
+          }
+        ]
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "nested Dialog integration focus and resize",
+      "status": "PASS",
+      "data": {
+        "nestedFocus": "nested-fab",
+        "focus": "dialog-fab"
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "axe static consumer",
+      "status": "FAIL",
+      "error": "Error: [{\"id\":\"scrollable-region-focusable\",\"impact\":\"serious\",\"nodes\":[[\"pre\"]]}]",
+      "stack": "Error: [{\"id\":\"scrollable-region-focusable\",\"impact\":\"serious\",\"nodes\":[[\"pre\"]]}]\n    at insist (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:12:61)\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:39:268\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:11:86)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:39:3"
+    },
+    {
+      "browser": "firefox",
+      "name": "RTL compact dark and enlarged text",
+      "status": "PASS",
+      "data": {
+        "width": 56,
+        "height": 56,
+        "icon": {
+          "width": 24,
+          "height": 24
+        },
+        "scrollWidth": 320,
+        "viewport": 320,
+        "direction": "rtl"
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "built Storybook sizes",
+      "status": "PASS",
+      "data": {
+        "count": 3
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "harness version and refs",
+      "status": "PASS",
+      "data": {
+        "version": "fab-harness-v1",
+        "refs": {
+          "action": "BUTTON",
+          "submit": "BUTTON"
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "sizes and centered icon geometry",
+      "status": "PASS",
+      "data": [
+        {
+          "id": "size-small",
+          "size": "small",
+          "body": {
+            "x": 37,
+            "y": 172.15625,
+            "width": 40,
+            "height": 40
+          },
+          "icon": {
+            "x": 45,
+            "y": 180.15625,
+            "width": 24,
+            "height": 24
+          },
+          "radius": "12px",
+          "font": "24px",
+          "ariaPressed": null
+        },
+        {
+          "id": "size-regular",
+          "size": "regular",
+          "body": {
+            "x": 101,
+            "y": 164.15625,
+            "width": 56,
+            "height": 56
+          },
+          "icon": {
+            "x": 117,
+            "y": 180.15625,
+            "width": 24,
+            "height": 24
+          },
+          "radius": "16px",
+          "font": "24px",
+          "ariaPressed": null
+        },
+        {
+          "id": "size-medium",
+          "size": "medium",
+          "body": {
+            "x": 181,
+            "y": 152.15625,
+            "width": 80,
+            "height": 80
+          },
+          "icon": {
+            "x": 207,
+            "y": 178.15625,
+            "width": 28,
+            "height": 28
+          },
+          "radius": "20px",
+          "font": "28px",
+          "ariaPressed": null
+        },
+        {
+          "id": "size-large",
+          "size": "large",
+          "body": {
+            "x": 285,
+            "y": 144.15625,
+            "width": 96,
+            "height": 96
+          },
+          "icon": {
+            "x": 315,
+            "y": 174.15625,
+            "width": 36,
+            "height": 36
+          },
+          "radius": "28px",
+          "font": "36px",
+          "ariaPressed": null
+        },
+        {
+          "id": "text-icon",
+          "size": "regular",
+          "body": {
+            "x": 405,
+            "y": 177.15625,
+            "width": 56,
+            "height": 56
+          },
+          "icon": {
+            "x": 421,
+            "y": 193.15625,
+            "width": 24,
+            "height": 24
+          },
+          "radius": "16px",
+          "font": "24px",
+          "ariaPressed": null
+        },
+        {
+          "id": "span-icon",
+          "size": "regular",
+          "body": {
+            "x": 485,
+            "y": 177.15625,
+            "width": 56,
+            "height": 56
+          },
+          "icon": {
+            "x": 501,
+            "y": 193.15625,
+            "width": 24,
+            "height": 24
+          },
+          "radius": "16px",
+          "font": "24px",
+          "ariaPressed": null
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "name": "native semantics names and disabled state",
+      "status": "PASS",
+      "data": {
+        "named": "- button \"Create a note\"",
+        "external": "- button \"Externally named create\"",
+        "disabled": {
+          "tag": "BUTTON",
+          "disabled": true
+        },
+        "link": {
+          "tag": "A",
+          "href": "#destination",
+          "target": "_self",
+          "rel": "nofollow"
+        },
+        "disabledLink": {
+          "href": null,
+          "ariaDisabled": "true",
+          "tabIndex": -1
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "mouse keyboard repeated activation and cancellation",
+      "status": "PASS",
+      "data": {
+        "logs": [
+          {
+            "time": 379,
+            "type": "action",
+            "detail": 1
+          },
+          {
+            "time": 384,
+            "type": "action",
+            "detail": 0
+          },
+          {
+            "time": 386,
+            "type": "action",
+            "detail": 0
+          },
+          {
+            "time": 424,
+            "type": "action",
+            "detail": 1
+          },
+          {
+            "time": 475,
+            "type": "action",
+            "detail": 1
+          },
+          {
+            "time": 525,
+            "type": "action",
+            "detail": 1
+          },
+          {
+            "time": 577,
+            "type": "action",
+            "detail": 1
+          }
+        ],
+        "focus": "disabled-link"
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "native forms",
+      "status": "PASS",
+      "data": {
+        "logs": [
+          {
+            "time": 636,
+            "type": "default-form"
+          },
+          {
+            "time": 670,
+            "type": "submit",
+            "value": "create",
+            "name": "action",
+            "data": [
+              [
+                "title",
+                "Original"
+              ],
+              [
+                "action",
+                "create"
+              ]
+            ]
+          },
+          {
+            "time": 742,
+            "type": "reset"
+          }
+        ],
+        "defaultType": "button"
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "focus Tab skips disabled and names",
+      "status": "PASS",
+      "data": {
+        "next": "labelledby",
+        "prev": "no-ripple"
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "fit parent hit testing and icon contrast",
+      "status": "FAIL",
+      "error": "Error: Constrained target occluded",
+      "stack": "Error: Constrained target occluded\n    at insist (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:12:61)\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:36:327\n    at runNextTicks (node:internal/process/task_queues:65:5)\n    at process.processImmediate (node:internal/timers:541:9)\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:11:86)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:36:3"
+    },
+    {
+      "browser": "webkit",
+      "name": "Popover forwarding focus content and Escape",
+      "status": "PASS",
+      "data": {
+        "focus": "popover-fab",
+        "logs": [
+          {
+            "time": 1253,
+            "type": "popover-content"
+          }
+        ]
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "nested Dialog integration focus and resize",
+      "status": "PASS",
+      "data": {
+        "nestedFocus": "nested-fab",
+        "focus": "dialog-fab"
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "axe static consumer",
+      "status": "FAIL",
+      "error": "Error: [{\"id\":\"scrollable-region-focusable\",\"impact\":\"serious\",\"nodes\":[[\"pre\"]]}]",
+      "stack": "Error: [{\"id\":\"scrollable-region-focusable\",\"impact\":\"serious\",\"nodes\":[[\"pre\"]]}]\n    at insist (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:12:61)\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:39:268\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:11:86)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/fab/run-core.mts:39:3"
+    },
+    {
+      "browser": "webkit",
+      "name": "RTL compact dark and enlarged text",
+      "status": "PASS",
+      "data": {
+        "width": 56,
+        "height": 56,
+        "icon": {
+          "width": 24,
+          "height": 24
+        },
+        "scrollWidth": 320,
+        "viewport": 320,
+        "direction": "rtl"
+      }
+    }
+  ],
+  "images": [
+    "chromium-storybook-sizes.png",
+    "chromium-keyboard-focus.png",
+    "chromium-nested-overlay.png",
+    "chromium-light-overview.png",
+    "chromium-dark-rtl-compact-200.png",
+    "firefox-storybook-sizes.png",
+    "firefox-keyboard-focus.png",
+    "firefox-nested-overlay.png",
+    "firefox-light-overview.png",
+    "firefox-dark-rtl-compact-200.png",
+    "webkit-storybook-sizes.png",
+    "webkit-keyboard-focus.png",
+    "webkit-nested-overlay.png",
+    "webkit-light-overview.png",
+    "webkit-dark-rtl-compact-200.png"
+  ],
+  "console": [],
+  "finishedAt": "2026-11-28T19:41:10.237Z"
+}

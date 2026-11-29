@@ -1,0 +1,3869 @@
+{
+  "startedAt": "2026-11-29T18:10:45.823Z",
+  "firstUiCheckAt": "2026-11-29T18:10:45.980Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "checks": [
+    {
+      "engine": "chromium",
+      "scenario": "built-storybook-open",
+      "ok": true,
+      "data": {
+        "stories": [
+          {
+            "id": "components-collapsible--docs",
+            "name": "Docs"
+          },
+          {
+            "id": "components-collapsible--playground",
+            "name": "Playground"
+          },
+          {
+            "id": "components-collapsible--initially-open",
+            "name": "Initially Open"
+          },
+          {
+            "id": "components-collapsible--disabled",
+            "name": "Disabled"
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "fixture-freshness-and-refs",
+      "ok": true,
+      "data": {
+        "version": "collapsible-v1",
+        "refs": {
+          "root": "main-root",
+          "panel": "main-panel",
+          "trigger": "BUTTON"
+        },
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        }
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "initial-state",
+      "ok": true,
+      "data": {
+        "main": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "main-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "main-panel",
+            "role": "region",
+            "labelledby": "main-root-trigger",
+            "hidden": true,
+            "display": "none",
+            "visibility": "visible",
+            "height": 0
+          },
+          "active": "\n      * { box-sizing: border-box; } body { margin"
+        },
+        "initial": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "initial-open-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_3_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_3_",
+            "role": "region",
+            "labelledby": "initial-open-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 51
+          },
+          "active": "\n      * { box-sizing: border-box; } body { margin"
+        }
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "pointer-first-open-content",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "main-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "main-panel",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "main-panel",
+            "role": "region",
+            "labelledby": "main-root-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 150
+          },
+          "active": "main-action"
+        },
+        "clicks": {
+          "main-action": 1
+        },
+        "events": [
+          {
+            "key": "main",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "main-root-trigger",
+            "defaultPrevented": false,
+            "at": 174.69999998807907
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "closed-kept-content-excluded",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "main-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "main-panel",
+            "role": "region",
+            "labelledby": "main-root-trigger",
+            "hidden": true,
+            "display": "none",
+            "visibility": "visible",
+            "height": 0
+          },
+          "active": "after-input"
+        },
+        "active": "after-input",
+        "retainedCount": 1
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "keepMounted-edit-persistence",
+      "ok": true,
+      "data": {
+        "value": "Preserved edit"
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "state-controlled",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "controlled-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_5_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_5_",
+            "role": "region",
+            "labelledby": "controlled-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 25
+          },
+          "active": "controlled-trigger"
+        },
+        "events": [
+          {
+            "key": "controlled",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "controlled-trigger",
+            "defaultPrevented": false,
+            "at": 2824.199999988079
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "state-reject",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "reject-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "reject-trigger"
+        },
+        "events": [
+          {
+            "key": "reject",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "reject-trigger",
+            "defaultPrevented": false,
+            "at": 3658.399999976158
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "state-false",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "cancel-false-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "cancel-false-trigger"
+        },
+        "events": [
+          {
+            "key": "false",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "cancel-false-trigger",
+            "defaultPrevented": false,
+            "at": 4491.5
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "state-prevent",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "cancel-event-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "cancel-event-trigger"
+        },
+        "events": [
+          {
+            "key": "prevent",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "cancel-event-trigger",
+            "defaultPrevented": false,
+            "at": 5324.800000011921
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "disabled-disabled",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "disabled-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": true,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "cancel-event-trigger"
+        },
+        "events": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "disabled-trigger-disabled",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "trigger-disabled-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": true,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "\n      * { box-sizing: border-box; } body { margin"
+        },
+        "events": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "disabled-fieldset",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "fieldset-disclosure-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": true,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "\n      * { box-sizing: border-box; } body { margin"
+        },
+        "events": []
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "unmounted-after-exit",
+      "ok": true,
+      "data": {
+        "count": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "unmounted-remount-default",
+      "ok": true,
+      "data": {
+        "value": "Default unmounted"
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "no-trigger-programmatic",
+      "ok": true,
+      "data": {
+        "trigger": null,
+        "panel": {
+          "id": "base-ui-_r_j_",
+          "role": "region",
+          "labelledby": null,
+          "hidden": false,
+          "display": "block",
+          "visibility": "visible",
+          "height": 51
+        },
+        "active": "programmatic-toggle"
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "focused-content-close-continued-navigation",
+      "ok": true,
+      "data": {
+        "active": {
+          "tag": "SPAN",
+          "id": "intrinsic-span-trigger",
+          "text": "Span disclosure"
+        }
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "trigger-composition-span",
+      "ok": false,
+      "data": {
+        "before": {
+          "trigger": {
+            "tag": "SPAN",
+            "id": "intrinsic-span-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "intrinsic-span-trigger"
+        },
+        "afterPointer": {
+          "trigger": {
+            "tag": "SPAN",
+            "id": "intrinsic-span-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_n_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_n_",
+            "role": "region",
+            "labelledby": "intrinsic-span-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 51
+          },
+          "active": "intrinsic-span-trigger"
+        },
+        "focused": true,
+        "afterEnter": {
+          "trigger": {
+            "tag": "SPAN",
+            "id": "intrinsic-span-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "intrinsic-span-trigger"
+        },
+        "afterSpace": {
+          "trigger": {
+            "tag": "SPAN",
+            "id": "intrinsic-span-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "intrinsic-span-trigger"
+        },
+        "events": [
+          {
+            "key": "span",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "intrinsic-span-trigger",
+            "defaultPrevented": false,
+            "at": 12873.800000011921
+          },
+          {
+            "key": "span",
+            "next": false,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "intrinsic-span-trigger",
+            "defaultPrevented": false,
+            "at": 13707.5
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "trigger-composition-function",
+      "ok": false,
+      "data": {
+        "before": {
+          "trigger": {
+            "tag": "DIV",
+            "id": "function-div-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "intrinsic-span-trigger"
+        },
+        "afterPointer": {
+          "trigger": {
+            "tag": "DIV",
+            "id": "function-div-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_p_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_p_",
+            "role": "region",
+            "labelledby": "function-div-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 51
+          },
+          "active": "function-div-trigger"
+        },
+        "focused": true,
+        "afterEnter": {
+          "trigger": {
+            "tag": "DIV",
+            "id": "function-div-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "function-div-trigger"
+        },
+        "afterSpace": {
+          "trigger": {
+            "tag": "DIV",
+            "id": "function-div-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "function-div-trigger"
+        },
+        "events": [
+          {
+            "key": "function",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "function-div-trigger",
+            "defaultPrevented": false,
+            "at": 16174
+          },
+          {
+            "key": "function",
+            "next": false,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "function-div-trigger",
+            "defaultPrevented": false,
+            "at": 17007.80000001192
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "trigger-composition-native-function",
+      "ok": true,
+      "data": {
+        "before": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "function-button-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "function-div-trigger"
+        },
+        "afterPointer": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "function-button-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_r_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_r_",
+            "role": "region",
+            "labelledby": "function-button-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 51
+          },
+          "active": "function-button-trigger"
+        },
+        "focused": true,
+        "afterEnter": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "function-button-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_r_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_r_",
+            "role": "region",
+            "labelledby": "function-button-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 51
+          },
+          "active": "function-button-trigger"
+        },
+        "afterSpace": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "function-button-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "function-button-trigger"
+        },
+        "events": [
+          {
+            "key": "native-function",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "function-button-trigger",
+            "defaultPrevented": false,
+            "at": 19439.19999998808
+          },
+          {
+            "key": "native-function",
+            "next": false,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "function-button-trigger",
+            "defaultPrevented": false,
+            "at": 20257.100000023842
+          },
+          {
+            "key": "native-function",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "function-button-trigger",
+            "defaultPrevented": false,
+            "at": 21073.600000023842
+          },
+          {
+            "key": "native-function",
+            "next": false,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "function-button-trigger",
+            "defaultPrevented": false,
+            "at": 21889.399999976158
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "custom-trigger-id-name-linkage",
+      "ok": false,
+      "data": {
+        "trigger": {
+          "tag": "BUTTON",
+          "id": "consumer-trigger-id",
+          "role": null,
+          "tabindex": "0",
+          "expanded": "true",
+          "controls": "base-ui-_r_t_",
+          "disabled": false,
+          "ariaDisabled": null
+        },
+        "panel": {
+          "id": "base-ui-_r_t_",
+          "role": "region",
+          "labelledby": "custom-id-trigger",
+          "hidden": false,
+          "display": "block",
+          "visibility": "visible",
+          "height": 51
+        },
+        "active": "consumer-trigger-id"
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "native-hidden-semantics",
+      "ok": true,
+      "data": {
+        "root-hidden": {
+          "hidden": true,
+          "display": "none",
+          "height": 0,
+          "rendered": false
+        },
+        "bare-hidden": {
+          "hidden": true,
+          "display": "none",
+          "height": 0,
+          "rendered": false
+        },
+        "native-hidden-panel": {
+          "hidden": true,
+          "display": "none",
+          "height": 0,
+          "rendered": false
+        },
+        "bare-panel-hidden": {
+          "hidden": true,
+          "display": "none",
+          "height": 0,
+          "rendered": false
+        }
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "native-attrs-forwarded",
+      "ok": true,
+      "data": {
+        "rootTitle": "Root title",
+        "panelTitle": "Panel title"
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "form-default-trigger-no-submit",
+      "ok": true,
+      "data": {
+        "submits": 0,
+        "type": "button"
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "explicit-submit-native-override",
+      "ok": true,
+      "data": {
+        "submits": 1,
+        "type": "submit"
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "nested-disclosure-isolation",
+      "ok": true,
+      "data": {
+        "outer": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "outer-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_1f_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_1f_",
+            "role": "region",
+            "labelledby": "outer-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 104
+          },
+          "active": "inner-action"
+        },
+        "inner": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "inner-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_1h_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_1h_",
+            "role": "region",
+            "labelledby": "inner-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 32
+          },
+          "active": "inner-action"
+        },
+        "events": [
+          {
+            "key": "inner",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "inner-trigger",
+            "defaultPrevented": false,
+            "at": 25224.100000023842
+          }
+        ],
+        "clicks": {
+          "main-action": 1,
+          "form-submit": 1,
+          "inner": 1
+        }
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "constrained-scrolling-child-action",
+      "ok": true,
+      "data": {
+        "scrollTop": 0,
+        "scrollHeight": 252,
+        "clientHeight": 128
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "nested-popup-integration",
+      "ok": true,
+      "data": {
+        "clicks": {
+          "main-action": 1,
+          "form-submit": 1,
+          "inner": 1,
+          "scroll": 1,
+          "popup": 1
+        },
+        "outer": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "outer-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_1f_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_1f_",
+            "role": "region",
+            "labelledby": "outer-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 104
+          },
+          "active": "_r_1i_"
+        }
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "dialog-integration",
+      "ok": true,
+      "data": {
+        "clicks": {
+          "main-action": 1,
+          "form-submit": 1,
+          "inner": 1,
+          "scroll": 1,
+          "popup": 1,
+          "modal": 1
+        },
+        "active": "open-dialog"
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "axe-open-scoped",
+      "ok": true,
+      "data": []
+    },
+    {
+      "engine": "chromium",
+      "scenario": "keyboard-first-enter-space-tab",
+      "ok": true,
+      "data": {
+        "firstTab": {
+          "id": "main-root-trigger",
+          "tag": "BUTTON"
+        },
+        "enter": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "main-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "main-panel",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "main-panel",
+            "role": "region",
+            "labelledby": "main-root-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 150
+          },
+          "active": "main-root-trigger"
+        },
+        "openTab": "retained-note",
+        "shiftTab": "main-root-trigger",
+        "space": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "main-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "main-panel",
+            "role": "region",
+            "labelledby": "main-root-trigger",
+            "hidden": true,
+            "display": "none",
+            "visibility": "visible",
+            "height": 0
+          },
+          "active": "main-root-trigger"
+        },
+        "events": [
+          {
+            "key": "main",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "main-root-trigger",
+            "defaultPrevented": false,
+            "at": 105.59999996423721
+          },
+          {
+            "key": "main",
+            "next": false,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "main-root-trigger",
+            "defaultPrevented": false,
+            "at": 938.7999999523163
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "axe-closed-scoped",
+      "ok": true,
+      "data": []
+    },
+    {
+      "engine": "chromium",
+      "scenario": "forced-colors-native-control",
+      "ok": true,
+      "data": {
+        "active": "auto-color",
+        "auto": "rgb(255, 255, 255)",
+        "none": "rgb(10, 100, 200)",
+        "supports": true,
+        "matches": true
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "layout-dark-rtl-large",
+      "ok": true,
+      "data": {
+        "innerWidth": 390,
+        "clientWidth": 390,
+        "parentWidth": 220,
+        "scrollWidth": 220,
+        "client": 220,
+        "panel": {
+          "x": 146,
+          "y": -407.28125,
+          "width": 220,
+          "height": 798,
+          "top": -407.28125,
+          "right": 366,
+          "bottom": 390.71875,
+          "left": 146
+        },
+        "child": {
+          "x": 146,
+          "y": -407.28125,
+          "width": 220,
+          "height": 798,
+          "top": -407.28125,
+          "right": 366,
+          "bottom": 390.71875,
+          "left": 146
+        },
+        "dir": "rtl",
+        "font": "32px"
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "dynamic-resize-dark-rtl-large",
+      "ok": true,
+      "data": {
+        "panel": {
+          "x": 24,
+          "y": -106.6875,
+          "width": 272,
+          "height": 924,
+          "top": -106.6875,
+          "right": 296,
+          "bottom": 817.3125,
+          "left": 24
+        },
+        "inner": {
+          "x": 24,
+          "y": -106.6875,
+          "width": 272,
+          "height": 924,
+          "top": -106.6875,
+          "right": 296,
+          "bottom": 817.3125,
+          "left": 24
+        },
+        "scrollHeight": 924,
+        "clientHeight": 924,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "layout-forest",
+      "ok": true,
+      "data": {
+        "innerWidth": 1000,
+        "clientWidth": 1000,
+        "parentWidth": 220,
+        "scrollWidth": 220,
+        "client": 220,
+        "panel": {
+          "x": 24,
+          "y": 173.53125,
+          "width": 220,
+          "height": 242,
+          "top": 173.53125,
+          "right": 244,
+          "bottom": 415.53125,
+          "left": 24
+        },
+        "child": {
+          "x": 24,
+          "y": 173.53125,
+          "width": 220,
+          "height": 242,
+          "top": 173.53125,
+          "right": 244,
+          "bottom": 415.53125,
+          "left": 24
+        },
+        "dir": "ltr",
+        "font": "16px"
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "dynamic-resize-forest",
+      "ok": true,
+      "data": {
+        "panel": {
+          "x": 24,
+          "y": 168.15625,
+          "width": 272,
+          "height": 326,
+          "top": 168.15625,
+          "right": 296,
+          "bottom": 494.15625,
+          "left": 24
+        },
+        "inner": {
+          "x": 24,
+          "y": 168.15625,
+          "width": 272,
+          "height": 326,
+          "top": 168.15625,
+          "right": 296,
+          "bottom": 494.15625,
+          "left": 24
+        },
+        "scrollHeight": 326,
+        "clientHeight": 326,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      }
+    },
+    {
+      "engine": "chromium",
+      "scenario": "emulated-touch-reduced",
+      "ok": true,
+      "data": {
+        "viewport": {
+          "innerWidth": 390,
+          "clientWidth": 390,
+          "touch": 1,
+          "reduced": true
+        },
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "main-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "main-panel",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "main-panel",
+            "role": "region",
+            "labelledby": "main-root-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 150
+          },
+          "active": "main-root-trigger"
+        },
+        "events": [
+          {
+            "key": "main",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "main-root-trigger",
+            "defaultPrevented": false,
+            "at": 229.5
+          },
+          {
+            "key": "main",
+            "next": false,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "main-root-trigger",
+            "defaultPrevented": false,
+            "at": 1090
+          },
+          {
+            "key": "main",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "main-root-trigger",
+            "defaultPrevented": false,
+            "at": 1939.1000000238419
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "fixture-freshness-and-refs",
+      "ok": true,
+      "data": {
+        "version": "collapsible-v1",
+        "refs": {
+          "root": "main-root",
+          "panel": "main-panel",
+          "trigger": "BUTTON"
+        },
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "initial-state",
+      "ok": true,
+      "data": {
+        "main": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "main-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "main-panel",
+            "role": "region",
+            "labelledby": "main-root-trigger",
+            "hidden": true,
+            "display": "none",
+            "visibility": "visible",
+            "height": 0
+          },
+          "active": "\n      * { box-sizing: border-box; } body { margin"
+        },
+        "initial": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "initial-open-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_3_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_3_",
+            "role": "region",
+            "labelledby": "initial-open-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 51
+          },
+          "active": "\n      * { box-sizing: border-box; } body { margin"
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "pointer-first-open-content",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "main-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "main-panel",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "main-panel",
+            "role": "region",
+            "labelledby": "main-root-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 150
+          },
+          "active": "main-action"
+        },
+        "clicks": {
+          "main-action": 1
+        },
+        "events": [
+          {
+            "key": "main",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "main-root-trigger",
+            "defaultPrevented": false,
+            "at": 453
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "closed-kept-content-excluded",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "main-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "main-panel",
+            "role": "region",
+            "labelledby": "main-root-trigger",
+            "hidden": true,
+            "display": "none",
+            "visibility": "visible",
+            "height": 0
+          },
+          "active": "after-input"
+        },
+        "active": "after-input",
+        "retainedCount": 1
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "keepMounted-edit-persistence",
+      "ok": true,
+      "data": {
+        "value": "Preserved edit"
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "state-controlled",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "controlled-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_5_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_5_",
+            "role": "region",
+            "labelledby": "controlled-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 25
+          },
+          "active": "controlled-trigger"
+        },
+        "events": [
+          {
+            "key": "controlled",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "controlled-trigger",
+            "defaultPrevented": false,
+            "at": 3070
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "state-reject",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "reject-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "reject-trigger"
+        },
+        "events": [
+          {
+            "key": "reject",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "reject-trigger",
+            "defaultPrevented": false,
+            "at": 3929
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "state-false",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "cancel-false-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "cancel-false-trigger"
+        },
+        "events": [
+          {
+            "key": "false",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "cancel-false-trigger",
+            "defaultPrevented": false,
+            "at": 4775
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "state-prevent",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "cancel-event-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "cancel-event-trigger"
+        },
+        "events": [
+          {
+            "key": "prevent",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "cancel-event-trigger",
+            "defaultPrevented": false,
+            "at": 5614
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "disabled-disabled",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "disabled-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": true,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "cancel-event-trigger"
+        },
+        "events": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "disabled-trigger-disabled",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "trigger-disabled-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": true,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "\n      * { box-sizing: border-box; } body { margin"
+        },
+        "events": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "disabled-fieldset",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "fieldset-disclosure-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": true,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "\n      * { box-sizing: border-box; } body { margin"
+        },
+        "events": []
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "unmounted-after-exit",
+      "ok": true,
+      "data": {
+        "count": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "unmounted-remount-default",
+      "ok": true,
+      "data": {
+        "value": "Default unmounted"
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "no-trigger-programmatic",
+      "ok": true,
+      "data": {
+        "trigger": null,
+        "panel": {
+          "id": "base-ui-_r_j_",
+          "role": "region",
+          "labelledby": null,
+          "hidden": false,
+          "display": "block",
+          "visibility": "visible",
+          "height": 51
+        },
+        "active": "programmatic-toggle"
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "focused-content-close-continued-navigation",
+      "ok": true,
+      "data": {
+        "active": {
+          "tag": "SPAN",
+          "id": "intrinsic-span-trigger",
+          "text": "Span disclosure"
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "trigger-composition-span",
+      "ok": false,
+      "data": {
+        "before": {
+          "trigger": {
+            "tag": "SPAN",
+            "id": "intrinsic-span-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "intrinsic-span-trigger"
+        },
+        "afterPointer": {
+          "trigger": {
+            "tag": "SPAN",
+            "id": "intrinsic-span-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_n_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_n_",
+            "role": "region",
+            "labelledby": "intrinsic-span-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 51
+          },
+          "active": "intrinsic-span-trigger"
+        },
+        "focused": true,
+        "afterEnter": {
+          "trigger": {
+            "tag": "SPAN",
+            "id": "intrinsic-span-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "intrinsic-span-trigger"
+        },
+        "afterSpace": {
+          "trigger": {
+            "tag": "SPAN",
+            "id": "intrinsic-span-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "intrinsic-span-trigger"
+        },
+        "events": [
+          {
+            "key": "span",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "intrinsic-span-trigger",
+            "defaultPrevented": false,
+            "at": 13229
+          },
+          {
+            "key": "span",
+            "next": false,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "intrinsic-span-trigger",
+            "defaultPrevented": false,
+            "at": 14065
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "trigger-composition-function",
+      "ok": false,
+      "data": {
+        "before": {
+          "trigger": {
+            "tag": "DIV",
+            "id": "function-div-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "intrinsic-span-trigger"
+        },
+        "afterPointer": {
+          "trigger": {
+            "tag": "DIV",
+            "id": "function-div-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_p_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_p_",
+            "role": "region",
+            "labelledby": "function-div-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 51
+          },
+          "active": "function-div-trigger"
+        },
+        "focused": true,
+        "afterEnter": {
+          "trigger": {
+            "tag": "DIV",
+            "id": "function-div-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "function-div-trigger"
+        },
+        "afterSpace": {
+          "trigger": {
+            "tag": "DIV",
+            "id": "function-div-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "function-div-trigger"
+        },
+        "events": [
+          {
+            "key": "function",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "function-div-trigger",
+            "defaultPrevented": false,
+            "at": 16555
+          },
+          {
+            "key": "function",
+            "next": false,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "function-div-trigger",
+            "defaultPrevented": false,
+            "at": 17386
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "trigger-composition-native-function",
+      "ok": true,
+      "data": {
+        "before": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "function-button-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "function-div-trigger"
+        },
+        "afterPointer": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "function-button-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_r_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_r_",
+            "role": "region",
+            "labelledby": "function-button-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 51
+          },
+          "active": "function-button-trigger"
+        },
+        "focused": true,
+        "afterEnter": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "function-button-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_r_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_r_",
+            "role": "region",
+            "labelledby": "function-button-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 51
+          },
+          "active": "function-button-trigger"
+        },
+        "afterSpace": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "function-button-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "function-button-trigger"
+        },
+        "events": [
+          {
+            "key": "native-function",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "function-button-trigger",
+            "defaultPrevented": false,
+            "at": 19870
+          },
+          {
+            "key": "native-function",
+            "next": false,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "function-button-trigger",
+            "defaultPrevented": false,
+            "at": 20706
+          },
+          {
+            "key": "native-function",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "function-button-trigger",
+            "defaultPrevented": false,
+            "at": 21522
+          },
+          {
+            "key": "native-function",
+            "next": false,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "function-button-trigger",
+            "defaultPrevented": false,
+            "at": 22336
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "custom-trigger-id-name-linkage",
+      "ok": false,
+      "data": {
+        "trigger": {
+          "tag": "BUTTON",
+          "id": "consumer-trigger-id",
+          "role": null,
+          "tabindex": "0",
+          "expanded": "true",
+          "controls": "base-ui-_r_t_",
+          "disabled": false,
+          "ariaDisabled": null
+        },
+        "panel": {
+          "id": "base-ui-_r_t_",
+          "role": "region",
+          "labelledby": "custom-id-trigger",
+          "hidden": false,
+          "display": "block",
+          "visibility": "visible",
+          "height": 51
+        },
+        "active": "consumer-trigger-id"
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "native-hidden-semantics",
+      "ok": true,
+      "data": {
+        "root-hidden": {
+          "hidden": true,
+          "display": "none",
+          "height": 0,
+          "rendered": false
+        },
+        "bare-hidden": {
+          "hidden": true,
+          "display": "none",
+          "height": 0,
+          "rendered": false
+        },
+        "native-hidden-panel": {
+          "hidden": true,
+          "display": "none",
+          "height": 0,
+          "rendered": false
+        },
+        "bare-panel-hidden": {
+          "hidden": true,
+          "display": "none",
+          "height": 0,
+          "rendered": false
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "native-attrs-forwarded",
+      "ok": true,
+      "data": {
+        "rootTitle": "Root title",
+        "panelTitle": "Panel title"
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "form-default-trigger-no-submit",
+      "ok": true,
+      "data": {
+        "submits": 0,
+        "type": "button"
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "explicit-submit-native-override",
+      "ok": true,
+      "data": {
+        "submits": 1,
+        "type": "submit"
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "nested-disclosure-isolation",
+      "ok": true,
+      "data": {
+        "outer": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "outer-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_1f_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_1f_",
+            "role": "region",
+            "labelledby": "outer-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 104
+          },
+          "active": "inner-action"
+        },
+        "inner": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "inner-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_1h_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_1h_",
+            "role": "region",
+            "labelledby": "inner-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 32
+          },
+          "active": "inner-action"
+        },
+        "events": [
+          {
+            "key": "inner",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "inner-trigger",
+            "defaultPrevented": false,
+            "at": 25742
+          }
+        ],
+        "clicks": {
+          "main-action": 1,
+          "form-submit": 1,
+          "inner": 1
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "constrained-scrolling-child-action",
+      "ok": true,
+      "data": {
+        "scrollTop": 0,
+        "scrollHeight": 252,
+        "clientHeight": 128
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "nested-popup-integration",
+      "ok": true,
+      "data": {
+        "clicks": {
+          "main-action": 1,
+          "form-submit": 1,
+          "inner": 1,
+          "scroll": 1,
+          "popup": 1
+        },
+        "outer": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "outer-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_1f_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_1f_",
+            "role": "region",
+            "labelledby": "outer-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 104
+          },
+          "active": "_r_1i_"
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "dialog-integration",
+      "ok": true,
+      "data": {
+        "clicks": {
+          "main-action": 1,
+          "form-submit": 1,
+          "inner": 1,
+          "scroll": 1,
+          "popup": 1,
+          "modal": 1
+        },
+        "active": "open-dialog"
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "axe-open-scoped",
+      "ok": true,
+      "data": []
+    },
+    {
+      "engine": "firefox",
+      "scenario": "keyboard-first-enter-space-tab",
+      "ok": true,
+      "data": {
+        "firstTab": {
+          "id": "main-root-trigger",
+          "tag": "BUTTON"
+        },
+        "enter": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "main-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "main-panel",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "main-panel",
+            "role": "region",
+            "labelledby": "main-root-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 150
+          },
+          "active": "main-root-trigger"
+        },
+        "openTab": "retained-note",
+        "shiftTab": "main-root-trigger",
+        "space": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "main-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "main-panel",
+            "role": "region",
+            "labelledby": "main-root-trigger",
+            "hidden": true,
+            "display": "none",
+            "visibility": "visible",
+            "height": 0
+          },
+          "active": "main-root-trigger"
+        },
+        "events": [
+          {
+            "key": "main",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "main-root-trigger",
+            "defaultPrevented": false,
+            "at": 241
+          },
+          {
+            "key": "main",
+            "next": false,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "main-root-trigger",
+            "defaultPrevented": false,
+            "at": 1072
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "axe-closed-scoped",
+      "ok": true,
+      "data": []
+    },
+    {
+      "engine": "firefox",
+      "scenario": "forced-colors-native-control",
+      "ok": true,
+      "data": {
+        "active": "auto-color",
+        "auto": "rgb(233, 233, 237)",
+        "none": "rgb(10, 100, 200)",
+        "supports": true,
+        "matches": true
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "layout-dark-rtl-large",
+      "ok": true,
+      "data": {
+        "innerWidth": 390,
+        "clientWidth": 390,
+        "parentWidth": 220,
+        "scrollWidth": 220,
+        "client": 220,
+        "panel": {
+          "x": 146,
+          "y": -395.26666259765625,
+          "width": 220,
+          "height": 786,
+          "top": -395.26666259765625,
+          "right": 366,
+          "bottom": 390.73333740234375,
+          "left": 146
+        },
+        "child": {
+          "x": 146,
+          "y": -395.26666259765625,
+          "width": 220,
+          "height": 786,
+          "top": -395.26666259765625,
+          "right": 366,
+          "bottom": 390.73333740234375,
+          "left": 146
+        },
+        "dir": "rtl",
+        "font": "32px"
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "dynamic-resize-dark-rtl-large",
+      "ok": true,
+      "data": {
+        "panel": {
+          "x": 24,
+          "y": -106.66667175292969,
+          "width": 272,
+          "height": 924,
+          "top": -106.66667175292969,
+          "right": 296,
+          "bottom": 817.3333282470703,
+          "left": 24
+        },
+        "inner": {
+          "x": 24,
+          "y": -106.66667175292969,
+          "width": 272,
+          "height": 924,
+          "top": -106.66667175292969,
+          "right": 296,
+          "bottom": 817.3333282470703,
+          "left": 24
+        },
+        "scrollHeight": 924,
+        "clientHeight": 924,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "layout-forest",
+      "ok": true,
+      "data": {
+        "innerWidth": 1000,
+        "clientWidth": 1000,
+        "parentWidth": 220,
+        "scrollWidth": 220,
+        "client": 220,
+        "panel": {
+          "x": 24,
+          "y": 160.71665954589844,
+          "width": 220,
+          "height": 255.65000915527344,
+          "top": 160.71665954589844,
+          "right": 244,
+          "bottom": 416.3666687011719,
+          "left": 24
+        },
+        "child": {
+          "x": 24,
+          "y": 160.71665954589844,
+          "width": 220,
+          "height": 255.65000915527344,
+          "top": 160.71665954589844,
+          "right": 244,
+          "bottom": 416.3666687011719,
+          "left": 24
+        },
+        "dir": "ltr",
+        "font": "16px"
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "dynamic-resize-forest",
+      "ok": true,
+      "data": {
+        "panel": {
+          "x": 24,
+          "y": 171.25,
+          "width": 272,
+          "height": 326,
+          "top": 171.25,
+          "right": 296,
+          "bottom": 497.25,
+          "left": 24
+        },
+        "inner": {
+          "x": 24,
+          "y": 171.25,
+          "width": 272,
+          "height": 326,
+          "top": 171.25,
+          "right": 296,
+          "bottom": 497.25,
+          "left": 24
+        },
+        "scrollHeight": 326,
+        "clientHeight": 326,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      }
+    },
+    {
+      "engine": "firefox",
+      "scenario": "emulated-touch-reduced",
+      "ok": true,
+      "data": {
+        "viewport": {
+          "innerWidth": 390,
+          "clientWidth": 390,
+          "touch": 0,
+          "reduced": true
+        },
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "main-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "main-panel",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "main-panel",
+            "role": "region",
+            "labelledby": "main-root-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 150
+          },
+          "active": "main-root-trigger"
+        },
+        "events": [
+          {
+            "key": "main",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "main-root-trigger",
+            "defaultPrevented": false,
+            "at": 282
+          },
+          {
+            "key": "main",
+            "next": false,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "main-root-trigger",
+            "defaultPrevented": false,
+            "at": 1119
+          },
+          {
+            "key": "main",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "main-root-trigger",
+            "defaultPrevented": false,
+            "at": 1944
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "fixture-freshness-and-refs",
+      "ok": true,
+      "data": {
+        "version": "collapsible-v1",
+        "refs": {
+          "root": "main-root",
+          "panel": "main-panel",
+          "trigger": "BUTTON"
+        },
+        "viewport": {
+          "innerWidth": 1000,
+          "clientWidth": 1000
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "initial-state",
+      "ok": true,
+      "data": {
+        "main": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "main-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "main-panel",
+            "role": "region",
+            "labelledby": "main-root-trigger",
+            "hidden": true,
+            "display": "none",
+            "visibility": "visible",
+            "height": 0
+          },
+          "active": "\n      * { box-sizing: border-box; } body { margin"
+        },
+        "initial": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "initial-open-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_3_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_3_",
+            "role": "region",
+            "labelledby": "initial-open-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 51
+          },
+          "active": "\n      * { box-sizing: border-box; } body { margin"
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "pointer-first-open-content",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "main-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "main-panel",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "main-panel",
+            "role": "region",
+            "labelledby": "main-root-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 156
+          },
+          "active": "\n      * { box-sizing: border-box; } body { margin"
+        },
+        "clicks": {
+          "main-action": 1
+        },
+        "events": [
+          {
+            "key": "main",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "main-root-trigger",
+            "defaultPrevented": false,
+            "at": 428
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "closed-kept-content-excluded",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "main-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "main-panel",
+            "role": "region",
+            "labelledby": "main-root-trigger",
+            "hidden": true,
+            "display": "none",
+            "visibility": "visible",
+            "height": 0
+          },
+          "active": "after-input"
+        },
+        "active": "after-input",
+        "retainedCount": 1
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "keepMounted-edit-persistence",
+      "ok": true,
+      "data": {
+        "value": "Preserved edit"
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "state-controlled",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "controlled-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_5_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_5_",
+            "role": "region",
+            "labelledby": "controlled-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 31
+          },
+          "active": "controlled-trigger"
+        },
+        "events": [
+          {
+            "key": "controlled",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "controlled-trigger",
+            "defaultPrevented": false,
+            "at": 3044
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "state-reject",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "reject-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "reject-trigger"
+        },
+        "events": [
+          {
+            "key": "reject",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "reject-trigger",
+            "defaultPrevented": false,
+            "at": 3869
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "state-false",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "cancel-false-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "cancel-false-trigger"
+        },
+        "events": [
+          {
+            "key": "false",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "cancel-false-trigger",
+            "defaultPrevented": false,
+            "at": 4694
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "state-prevent",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "cancel-event-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "cancel-event-trigger"
+        },
+        "events": [
+          {
+            "key": "prevent",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "cancel-event-trigger",
+            "defaultPrevented": false,
+            "at": 5511
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "disabled-disabled",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "disabled-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": true,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "cancel-event-trigger"
+        },
+        "events": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "disabled-trigger-disabled",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "trigger-disabled-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": true,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "\n      * { box-sizing: border-box; } body { margin"
+        },
+        "events": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "disabled-fieldset",
+      "ok": true,
+      "data": {
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "fieldset-disclosure-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": true,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "\n      * { box-sizing: border-box; } body { margin"
+        },
+        "events": []
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "unmounted-after-exit",
+      "ok": true,
+      "data": {
+        "count": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "unmounted-remount-default",
+      "ok": true,
+      "data": {
+        "value": "Default unmounted"
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "no-trigger-programmatic",
+      "ok": true,
+      "data": {
+        "trigger": null,
+        "panel": {
+          "id": "base-ui-_r_j_",
+          "role": "region",
+          "labelledby": null,
+          "hidden": false,
+          "display": "block",
+          "visibility": "visible",
+          "height": 51
+        },
+        "active": "\n      * { box-sizing: border-box; } body { margin"
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "focused-content-close-continued-navigation",
+      "ok": true,
+      "data": {
+        "active": {
+          "tag": "SPAN",
+          "id": "intrinsic-span-trigger",
+          "text": "Span disclosure"
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "trigger-composition-span",
+      "ok": false,
+      "data": {
+        "before": {
+          "trigger": {
+            "tag": "SPAN",
+            "id": "intrinsic-span-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "intrinsic-span-trigger"
+        },
+        "afterPointer": {
+          "trigger": {
+            "tag": "SPAN",
+            "id": "intrinsic-span-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_n_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_n_",
+            "role": "region",
+            "labelledby": "intrinsic-span-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 51
+          },
+          "active": "intrinsic-span-trigger"
+        },
+        "focused": true,
+        "afterEnter": {
+          "trigger": {
+            "tag": "SPAN",
+            "id": "intrinsic-span-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "intrinsic-span-trigger"
+        },
+        "afterSpace": {
+          "trigger": {
+            "tag": "SPAN",
+            "id": "intrinsic-span-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "intrinsic-span-trigger"
+        },
+        "events": [
+          {
+            "key": "span",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "intrinsic-span-trigger",
+            "defaultPrevented": false,
+            "at": 12955
+          },
+          {
+            "key": "span",
+            "next": false,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "intrinsic-span-trigger",
+            "defaultPrevented": false,
+            "at": 13777
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "trigger-composition-function",
+      "ok": false,
+      "data": {
+        "before": {
+          "trigger": {
+            "tag": "DIV",
+            "id": "function-div-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "intrinsic-span-trigger"
+        },
+        "afterPointer": {
+          "trigger": {
+            "tag": "DIV",
+            "id": "function-div-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_p_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_p_",
+            "role": "region",
+            "labelledby": "function-div-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 51
+          },
+          "active": "function-div-trigger"
+        },
+        "focused": true,
+        "afterEnter": {
+          "trigger": {
+            "tag": "DIV",
+            "id": "function-div-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "function-div-trigger"
+        },
+        "afterSpace": {
+          "trigger": {
+            "tag": "DIV",
+            "id": "function-div-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "function-div-trigger"
+        },
+        "events": [
+          {
+            "key": "function",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "function-div-trigger",
+            "defaultPrevented": false,
+            "at": 16211
+          },
+          {
+            "key": "function",
+            "next": false,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "function-div-trigger",
+            "defaultPrevented": false,
+            "at": 17031
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "trigger-composition-native-function",
+      "ok": true,
+      "data": {
+        "before": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "function-button-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "function-div-trigger"
+        },
+        "afterPointer": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "function-button-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_r_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_r_",
+            "role": "region",
+            "labelledby": "function-button-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 51
+          },
+          "active": "function-button-trigger"
+        },
+        "focused": true,
+        "afterEnter": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "function-button-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_r_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_r_",
+            "role": "region",
+            "labelledby": "function-button-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 51
+          },
+          "active": "function-button-trigger"
+        },
+        "afterSpace": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "function-button-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": null,
+          "active": "function-button-trigger"
+        },
+        "events": [
+          {
+            "key": "native-function",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "function-button-trigger",
+            "defaultPrevented": false,
+            "at": 19465
+          },
+          {
+            "key": "native-function",
+            "next": false,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "function-button-trigger",
+            "defaultPrevented": false,
+            "at": 20290
+          },
+          {
+            "key": "native-function",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "function-button-trigger",
+            "defaultPrevented": false,
+            "at": 21104
+          },
+          {
+            "key": "native-function",
+            "next": false,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "function-button-trigger",
+            "defaultPrevented": false,
+            "at": 21912
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "custom-trigger-id-name-linkage",
+      "ok": false,
+      "data": {
+        "trigger": {
+          "tag": "BUTTON",
+          "id": "consumer-trigger-id",
+          "role": null,
+          "tabindex": "0",
+          "expanded": "true",
+          "controls": "base-ui-_r_t_",
+          "disabled": false,
+          "ariaDisabled": null
+        },
+        "panel": {
+          "id": "base-ui-_r_t_",
+          "role": "region",
+          "labelledby": "custom-id-trigger",
+          "hidden": false,
+          "display": "block",
+          "visibility": "visible",
+          "height": 51
+        },
+        "active": "consumer-trigger-id"
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "native-hidden-semantics",
+      "ok": true,
+      "data": {
+        "root-hidden": {
+          "hidden": true,
+          "display": "none",
+          "height": 0,
+          "rendered": false
+        },
+        "bare-hidden": {
+          "hidden": true,
+          "display": "none",
+          "height": 0,
+          "rendered": false
+        },
+        "native-hidden-panel": {
+          "hidden": true,
+          "display": "none",
+          "height": 0,
+          "rendered": false
+        },
+        "bare-panel-hidden": {
+          "hidden": true,
+          "display": "none",
+          "height": 0,
+          "rendered": false
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "native-attrs-forwarded",
+      "ok": true,
+      "data": {
+        "rootTitle": "Root title",
+        "panelTitle": "Panel title"
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "form-default-trigger-no-submit",
+      "ok": true,
+      "data": {
+        "submits": 0,
+        "type": "button"
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "explicit-submit-native-override",
+      "ok": true,
+      "data": {
+        "submits": 1,
+        "type": "submit"
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "nested-disclosure-isolation",
+      "ok": true,
+      "data": {
+        "outer": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "outer-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_1f_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_1f_",
+            "role": "region",
+            "labelledby": "outer-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 104
+          },
+          "active": "\n      * { box-sizing: border-box; } body { margin"
+        },
+        "inner": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "inner-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_1h_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_1h_",
+            "role": "region",
+            "labelledby": "inner-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 32
+          },
+          "active": "\n      * { box-sizing: border-box; } body { margin"
+        },
+        "events": [
+          {
+            "key": "inner",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "inner-trigger",
+            "defaultPrevented": false,
+            "at": 25223
+          }
+        ],
+        "clicks": {
+          "main-action": 1,
+          "form-submit": 1,
+          "inner": 1
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "constrained-scrolling-child-action",
+      "ok": true,
+      "data": {
+        "scrollTop": 0,
+        "scrollHeight": 252,
+        "clientHeight": 128
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "nested-popup-integration",
+      "ok": true,
+      "data": {
+        "clicks": {
+          "main-action": 1,
+          "form-submit": 1,
+          "inner": 1,
+          "scroll": 1,
+          "popup": 1
+        },
+        "outer": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "outer-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "base-ui-_r_1f_",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "base-ui-_r_1f_",
+            "role": "region",
+            "labelledby": "outer-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 104
+          },
+          "active": "_r_1i_"
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "dialog-integration",
+      "ok": true,
+      "data": {
+        "clicks": {
+          "main-action": 1,
+          "form-submit": 1,
+          "inner": 1,
+          "scroll": 1,
+          "popup": 1,
+          "modal": 1
+        },
+        "active": "_r_1i_"
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "axe-open-scoped",
+      "ok": true,
+      "data": []
+    },
+    {
+      "engine": "webkit",
+      "scenario": "keyboard-first-enter-space-tab",
+      "ok": true,
+      "data": {
+        "firstTab": {
+          "id": "main-root-trigger",
+          "tag": "BUTTON"
+        },
+        "enter": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "main-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "main-panel",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "main-panel",
+            "role": "region",
+            "labelledby": "main-root-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 156
+          },
+          "active": "main-root-trigger"
+        },
+        "openTab": "retained-note",
+        "shiftTab": "main-root-trigger",
+        "space": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "main-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "false",
+            "controls": null,
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "main-panel",
+            "role": "region",
+            "labelledby": "main-root-trigger",
+            "hidden": true,
+            "display": "none",
+            "visibility": "visible",
+            "height": 0
+          },
+          "active": "main-root-trigger"
+        },
+        "events": [
+          {
+            "key": "main",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "main-root-trigger",
+            "defaultPrevented": false,
+            "at": 243
+          },
+          {
+            "key": "main",
+            "next": false,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "main-root-trigger",
+            "defaultPrevented": false,
+            "at": 1085
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "axe-closed-scoped",
+      "ok": true,
+      "data": []
+    },
+    {
+      "engine": "webkit",
+      "scenario": "forced-colors-native-control",
+      "ok": false,
+      "data": {
+        "active": "form-disclosure-trigger",
+        "auto": "rgb(192, 192, 192)",
+        "none": "rgb(10, 100, 200)",
+        "supports": false,
+        "matches": true
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "layout-dark-rtl-large",
+      "ok": true,
+      "data": {
+        "innerWidth": 390,
+        "clientWidth": 390,
+        "parentWidth": 220,
+        "scrollWidth": 220,
+        "client": 220,
+        "panel": {
+          "x": 146,
+          "y": -399.0625,
+          "width": 220,
+          "height": 789.4375,
+          "top": -399.0625,
+          "right": 366,
+          "bottom": 390.375,
+          "left": 146
+        },
+        "child": {
+          "x": 146,
+          "y": -399.0625,
+          "width": 220,
+          "height": 789.4375,
+          "top": -399.0625,
+          "right": 366,
+          "bottom": 390.375,
+          "left": 146
+        },
+        "dir": "rtl",
+        "font": "32px"
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "dynamic-resize-dark-rtl-large",
+      "ok": true,
+      "data": {
+        "panel": {
+          "x": 24,
+          "y": -133.6875,
+          "width": 272,
+          "height": 937,
+          "top": -133.6875,
+          "right": 296,
+          "bottom": 803.3125,
+          "left": 24
+        },
+        "inner": {
+          "x": 24,
+          "y": -133.6875,
+          "width": 272,
+          "height": 937,
+          "top": -133.6875,
+          "right": 296,
+          "bottom": 803.3125,
+          "left": 24
+        },
+        "scrollHeight": 937,
+        "clientHeight": 937,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "layout-forest",
+      "ok": true,
+      "data": {
+        "innerWidth": 1000,
+        "clientWidth": 1000,
+        "parentWidth": 220,
+        "scrollWidth": 220,
+        "client": 220,
+        "panel": {
+          "x": 24,
+          "y": 173.53125,
+          "width": 220,
+          "height": 242,
+          "top": 173.53125,
+          "right": 244,
+          "bottom": 415.53125,
+          "left": 24
+        },
+        "child": {
+          "x": 24,
+          "y": 173.53125,
+          "width": 220,
+          "height": 242,
+          "top": 173.53125,
+          "right": 244,
+          "bottom": 415.53125,
+          "left": 24
+        },
+        "dir": "ltr",
+        "font": "16px"
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "dynamic-resize-forest",
+      "ok": true,
+      "data": {
+        "panel": {
+          "x": 24,
+          "y": 174.15625,
+          "width": 272,
+          "height": 332,
+          "top": 174.15625,
+          "right": 296,
+          "bottom": 506.15625,
+          "left": 24
+        },
+        "inner": {
+          "x": 24,
+          "y": 174.15625,
+          "width": 272,
+          "height": 332,
+          "top": 174.15625,
+          "right": 296,
+          "bottom": 506.15625,
+          "left": 24
+        },
+        "scrollHeight": 332,
+        "clientHeight": 332,
+        "scrollWidth": 272,
+        "clientWidth": 272
+      }
+    },
+    {
+      "engine": "webkit",
+      "scenario": "emulated-touch-reduced",
+      "ok": true,
+      "data": {
+        "viewport": {
+          "innerWidth": 390,
+          "clientWidth": 390,
+          "touch": 0,
+          "reduced": true
+        },
+        "state": {
+          "trigger": {
+            "tag": "BUTTON",
+            "id": "main-root-trigger",
+            "role": null,
+            "tabindex": "0",
+            "expanded": "true",
+            "controls": "main-panel",
+            "disabled": false,
+            "ariaDisabled": null
+          },
+          "panel": {
+            "id": "main-panel",
+            "role": "region",
+            "labelledby": "main-root-trigger",
+            "hidden": false,
+            "display": "block",
+            "visibility": "visible",
+            "height": 156
+          },
+          "active": "main-root-trigger"
+        },
+        "events": [
+          {
+            "key": "main",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "main-root-trigger",
+            "defaultPrevented": false,
+            "at": 396
+          },
+          {
+            "key": "main",
+            "next": false,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "main-root-trigger",
+            "defaultPrevented": false,
+            "at": 1246
+          },
+          {
+            "key": "main",
+            "next": true,
+            "type": "click",
+            "constructor": "PointerEvent",
+            "target": "main-root-trigger",
+            "defaultPrevented": false,
+            "at": 2078
+          }
+        ]
+      }
+    }
+  ],
+  "consoles": [
+    {
+      "engine": "chromium",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\n    at Collapsible (http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36)\n    at App (http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:316:25)",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html"
+    },
+    {
+      "engine": "chromium",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\n    at Collapsible (http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36)\n    at App (http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:329:25)",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html"
+    },
+    {
+      "engine": "chromium",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\n    at Collapsible (http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36)\n    at App (http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:316:25)",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html"
+    },
+    {
+      "engine": "chromium",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\n    at Collapsible (http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36)\n    at App (http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:329:25)",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html"
+    },
+    {
+      "engine": "chromium",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\n    at Collapsible (http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36)\n    at App (http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:316:25)",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html?dark=1&rtl=1&large=1"
+    },
+    {
+      "engine": "chromium",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\n    at Collapsible (http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36)\n    at App (http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:329:25)",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html?dark=1&rtl=1&large=1"
+    },
+    {
+      "engine": "chromium",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\n    at Collapsible (http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36)\n    at App (http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:316:25)",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html?forest=1"
+    },
+    {
+      "engine": "chromium",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\n    at Collapsible (http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36)\n    at App (http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:329:25)",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html?forest=1"
+    },
+    {
+      "engine": "firefox",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:316:25",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html"
+    },
+    {
+      "engine": "firefox",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:329:25",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html"
+    },
+    {
+      "engine": "firefox",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:316:25",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html"
+    },
+    {
+      "engine": "firefox",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:329:25",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html"
+    },
+    {
+      "engine": "firefox",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:316:25",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html?dark=1&rtl=1&large=1"
+    },
+    {
+      "engine": "firefox",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:329:25",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html?dark=1&rtl=1&large=1"
+    },
+    {
+      "engine": "firefox",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:316:25",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html?forest=1"
+    },
+    {
+      "engine": "firefox",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:329:25",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html?forest=1"
+    },
+    {
+      "engine": "webkit",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:39\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:316:31",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html"
+    },
+    {
+      "engine": "webkit",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:39\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:329:31",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html"
+    },
+    {
+      "engine": "webkit",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:39\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:316:31",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html"
+    },
+    {
+      "engine": "webkit",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:39\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:329:31",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html"
+    },
+    {
+      "engine": "webkit",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:39\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:316:31",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html?dark=1&rtl=1&large=1"
+    },
+    {
+      "engine": "webkit",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:39\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:329:31",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html?dark=1&rtl=1&large=1"
+    },
+    {
+      "engine": "webkit",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:39\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:316:31",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html?forest=1"
+    },
+    {
+      "engine": "webkit",
+      "type": "error",
+      "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:39\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:329:31",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness.html?forest=1"
+    }
+  ],
+  "errors": [],
+  "images": [
+    "test-results/ui-review/2026-11-28/collapsible/images/storybook-closed.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/storybook-open.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/chromium-expanded.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/chromium-dialog-integration.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/chromium-keyboard-focus.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/chromium-dark-rtl-large-narrow.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/chromium-dark-rtl-large-resized.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/chromium-forest-narrow.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/chromium-forest-resized.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/chromium-touch-reduced.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/firefox-expanded.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/firefox-dialog-integration.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/firefox-keyboard-focus.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/firefox-forced-colors.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/firefox-dark-rtl-large-narrow.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/firefox-dark-rtl-large-resized.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/firefox-forest-narrow.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/firefox-forest-resized.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/firefox-touch-reduced.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/webkit-expanded.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/webkit-dialog-integration.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/webkit-keyboard-focus.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/webkit-forced-colors.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/webkit-dark-rtl-large-narrow.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/webkit-dark-rtl-large-resized.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/webkit-forest-narrow.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/webkit-forest-resized.png",
+    "test-results/ui-review/2026-11-28/collapsible/images/webkit-touch-reduced.png"
+  ],
+  "stories": [
+    {
+      "id": "components-collapsible--docs",
+      "name": "Docs"
+    },
+    {
+      "id": "components-collapsible--playground",
+      "name": "Playground"
+    },
+    {
+      "id": "components-collapsible--initially-open",
+      "name": "Initially Open"
+    },
+    {
+      "id": "components-collapsible--disabled",
+      "name": "Disabled"
+    }
+  ],
+  "finishedAt": "2026-11-29T18:12:58.216Z"
+}

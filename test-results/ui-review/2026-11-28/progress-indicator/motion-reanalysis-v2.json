@@ -1,0 +1,1224 @@
+{
+  "at": "2026-11-29T19:42:39.400Z",
+  "criteria": "Original<=50ms cadence,0.5px geometry; original reset spatial contract retained. Correct discrete reset discriminator from amendments.md. Auxiliary poses trimmed to primary recording interval; primary SVG transforms determine carrier direction.",
+  "runs": [
+    {
+      "tag": "chromium-expressive",
+      "browser": "156.0.8078.4",
+      "frames": 379,
+      "duration": 6302.5,
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "PI03-linear-contain-Flat",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-stable-linear-Flatx",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-stable-linear-Flaty",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-stable-linear-Flatwidth",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-stable-linear-Flatheight",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-stable-root-Flatx",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-stable-root-Flaty",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-stable-root-Flatwidth",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-stable-root-Flatheight",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-x-firstFlat",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-right-firstFlat",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-width-firstFlat",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-x-secondFlat",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-right-secondFlat",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-width-secondFlat",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-rotated-square-width-Flat",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-rotated-square-height-Flat",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-linear-contain-Wavy",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyx",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyy",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-stable-linear-Wavywidth",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyheight",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-stable-root-Wavyx",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-stable-root-Wavyy",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-stable-root-Wavywidth",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-stable-root-Wavyheight",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-x-firstWavy",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-right-firstWavy",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-width-firstWavy",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-x-secondWavy",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-right-secondWavy",
+            "samples": 379
+          },
+          {
+            "rule": "PI08-width-secondWavy",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-rotated-square-width-Wavy",
+            "samples": 379
+          },
+          {
+            "rule": "PI09-rotated-square-height-Wavy",
+            "samples": 379
+          },
+          {
+            "rule": "PI03-neighbor-y",
+            "samples": 379
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 33.5,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "linear": {
+        "Flat": {
+          "resets": 6,
+          "violations": [],
+          "distinctWidthPoses": 91
+        },
+        "Wavy": {
+          "resets": 6,
+          "violations": [],
+          "distinctWidthPoses": 91
+        }
+      },
+      "circular": {
+        "flat": {
+          "pairedTransformDirection": {
+            "total": 1446.3596591207338,
+            "minDelta": 0,
+            "maxDelta": 7.622436869225396
+          },
+          "dashPoses": 377,
+          "wavePoses": 1,
+          "orbitDirection": {
+            "total": 1342.787862120679,
+            "minDelta": -1.4950431007788083,
+            "maxDelta": 23.895305901775217
+          },
+          "pairedCenterMaxPx": 0.0000152587890625,
+          "auxPoseCount": 377,
+          "auxMaxGapMs": 33.39999997615814
+        },
+        "wavy": {
+          "pairedTransformDirection": {
+            "total": 1446.3596591207338,
+            "minDelta": 0,
+            "maxDelta": 7.622436869225396
+          },
+          "dashPoses": 377,
+          "wavePoses": 189,
+          "orbitDirection": {
+            "total": 1342.787862120679,
+            "minDelta": -1.4950431007788083,
+            "maxDelta": 23.895305901775217
+          },
+          "pairedCenterMaxPx": 0.0000152587890625,
+          "auxPoseCount": 377,
+          "auxMaxGapMs": 33.39999997615814
+        }
+      }
+    },
+    {
+      "tag": "chromium-standard",
+      "browser": "156.0.8078.4",
+      "frames": 380,
+      "duration": 6303.099999964237,
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "PI03-linear-contain-Flat",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Flatx",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Flaty",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Flatwidth",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Flatheight",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Flatx",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Flaty",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Flatwidth",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Flatheight",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-x-firstFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-right-firstFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-width-firstFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-x-secondFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-right-secondFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-width-secondFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-rotated-square-width-Flat",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-rotated-square-height-Flat",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-linear-contain-Wavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyx",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyy",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Wavywidth",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyheight",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Wavyx",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Wavyy",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Wavywidth",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Wavyheight",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-x-firstWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-right-firstWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-width-firstWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-x-secondWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-right-secondWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-width-secondWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-rotated-square-width-Wavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-rotated-square-height-Wavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-neighbor-y",
+            "samples": 380
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "linear": {
+        "Flat": {
+          "resets": 6,
+          "violations": [],
+          "distinctWidthPoses": 82
+        },
+        "Wavy": {
+          "resets": 6,
+          "violations": [],
+          "distinctWidthPoses": 82
+        }
+      },
+      "circular": {
+        "flat": {
+          "pairedTransformDirection": {
+            "total": 1446.3826298768533,
+            "minDelta": 0,
+            "maxDelta": 3.8571681947220497
+          },
+          "dashPoses": 369,
+          "wavePoses": 1,
+          "orbitDirection": {
+            "total": 1328.8102825556282,
+            "minDelta": -0.011344198670229844,
+            "maxDelta": 17.26219287469462
+          },
+          "pairedCenterMaxPx": 0.000030517578125,
+          "auxPoseCount": 378,
+          "auxMaxGapMs": 17.700000047683716
+        },
+        "wavy": {
+          "pairedTransformDirection": {
+            "total": 1446.3826298768533,
+            "minDelta": 0,
+            "maxDelta": 3.8571681947220497
+          },
+          "dashPoses": 369,
+          "wavePoses": 193,
+          "orbitDirection": {
+            "total": 1328.8102825556282,
+            "minDelta": -0.011344198670229844,
+            "maxDelta": 17.26219287469462
+          },
+          "pairedCenterMaxPx": 0.000030517578125,
+          "auxPoseCount": 378,
+          "auxMaxGapMs": 17.700000047683716
+        }
+      }
+    },
+    {
+      "tag": "firefox-expressive",
+      "browser": "157.0",
+      "frames": 759,
+      "duration": 6302,
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "PI03-linear-contain-Flat",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-stable-linear-Flatx",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-stable-linear-Flaty",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-stable-linear-Flatwidth",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-stable-linear-Flatheight",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-stable-root-Flatx",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-stable-root-Flaty",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-stable-root-Flatwidth",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-stable-root-Flatheight",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-x-firstFlat",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-right-firstFlat",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-width-firstFlat",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-x-secondFlat",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-right-secondFlat",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-width-secondFlat",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-rotated-square-width-Flat",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-rotated-square-height-Flat",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-linear-contain-Wavy",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyx",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyy",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-stable-linear-Wavywidth",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyheight",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-stable-root-Wavyx",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-stable-root-Wavyy",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-stable-root-Wavywidth",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-stable-root-Wavyheight",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-x-firstWavy",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-right-firstWavy",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-width-firstWavy",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-x-secondWavy",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-right-secondWavy",
+            "samples": 759
+          },
+          {
+            "rule": "PI08-width-secondWavy",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-rotated-square-width-Wavy",
+            "samples": 759
+          },
+          {
+            "rule": "PI09-rotated-square-height-Wavy",
+            "samples": 759
+          },
+          {
+            "rule": "PI03-neighbor-y",
+            "samples": 759
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 15,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "linear": {
+        "Flat": {
+          "resets": 6,
+          "violations": [],
+          "distinctWidthPoses": 237
+        },
+        "Wavy": {
+          "resets": 6,
+          "violations": [],
+          "distinctWidthPoses": 237
+        }
+      },
+      "circular": {
+        "flat": {
+          "pairedTransformDirection": {
+            "total": 1448.134320068603,
+            "minDelta": 0,
+            "maxDelta": 2.143581700488575
+          },
+          "dashPoses": 756,
+          "wavePoses": 1,
+          "orbitDirection": {
+            "total": 1350.1580694068032,
+            "minDelta": -0.8287275387747997,
+            "maxDelta": 9.168543749116878
+          },
+          "pairedCenterMaxPx": 0.011803819912612323,
+          "auxPoseCount": 757,
+          "auxMaxGapMs": 13
+        },
+        "wavy": {
+          "pairedTransformDirection": {
+            "total": 1448.134320068603,
+            "minDelta": 0,
+            "maxDelta": 2.143581700488575
+          },
+          "dashPoses": 756,
+          "wavePoses": 748,
+          "orbitDirection": {
+            "total": 1350.1580694068032,
+            "minDelta": -0.8287275387747997,
+            "maxDelta": 9.168543749116878
+          },
+          "pairedCenterMaxPx": 0.011803819912612323,
+          "auxPoseCount": 757,
+          "auxMaxGapMs": 13
+        }
+      }
+    },
+    {
+      "tag": "firefox-standard",
+      "browser": "157.0",
+      "frames": 758,
+      "duration": 6303,
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "PI03-linear-contain-Flat",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-stable-linear-Flatx",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-stable-linear-Flaty",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-stable-linear-Flatwidth",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-stable-linear-Flatheight",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-stable-root-Flatx",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-stable-root-Flaty",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-stable-root-Flatwidth",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-stable-root-Flatheight",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-x-firstFlat",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-right-firstFlat",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-width-firstFlat",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-x-secondFlat",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-right-secondFlat",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-width-secondFlat",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-rotated-square-width-Flat",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-rotated-square-height-Flat",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-linear-contain-Wavy",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyx",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyy",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-stable-linear-Wavywidth",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyheight",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-stable-root-Wavyx",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-stable-root-Wavyy",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-stable-root-Wavywidth",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-stable-root-Wavyheight",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-x-firstWavy",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-right-firstWavy",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-width-firstWavy",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-x-secondWavy",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-right-secondWavy",
+            "samples": 758
+          },
+          {
+            "rule": "PI08-width-secondWavy",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-rotated-square-width-Wavy",
+            "samples": 758
+          },
+          {
+            "rule": "PI09-rotated-square-height-Wavy",
+            "samples": 758
+          },
+          {
+            "rule": "PI03-neighbor-y",
+            "samples": 758
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 14,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "linear": {
+        "Flat": {
+          "resets": 6,
+          "violations": [],
+          "distinctWidthPoses": 173
+        },
+        "Wavy": {
+          "resets": 6,
+          "violations": [],
+          "distinctWidthPoses": 173
+        }
+      },
+      "circular": {
+        "flat": {
+          "pairedTransformDirection": {
+            "total": 1446.4131223539205,
+            "minDelta": 0,
+            "maxDelta": 2.1442880161348086
+          },
+          "dashPoses": 746,
+          "wavePoses": 1,
+          "orbitDirection": {
+            "total": 1334.900902915639,
+            "minDelta": -0.006287038244181531,
+            "maxDelta": 9.460459725826922
+          },
+          "pairedCenterMaxPx": 0.011809220868221773,
+          "auxPoseCount": 756,
+          "auxMaxGapMs": 12
+        },
+        "wavy": {
+          "pairedTransformDirection": {
+            "total": 1446.4131223539205,
+            "minDelta": 0,
+            "maxDelta": 2.1442880161348086
+          },
+          "dashPoses": 746,
+          "wavePoses": 745,
+          "orbitDirection": {
+            "total": 1334.900902915639,
+            "minDelta": -0.006287038244181531,
+            "maxDelta": 9.460459725826922
+          },
+          "pairedCenterMaxPx": 0.011809220868221773,
+          "auxPoseCount": 756,
+          "auxMaxGapMs": 12
+        }
+      }
+    },
+    {
+      "tag": "webkit-expressive",
+      "browser": "27.2",
+      "frames": 380,
+      "duration": 6304,
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "PI03-linear-contain-Flat",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Flatx",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Flaty",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Flatwidth",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Flatheight",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Flatx",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Flaty",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Flatwidth",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Flatheight",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-x-firstFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-right-firstFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-width-firstFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-x-secondFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-right-secondFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-width-secondFlat",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-rotated-square-width-Flat",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-rotated-square-height-Flat",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-linear-contain-Wavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyx",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyy",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Wavywidth",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyheight",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Wavyx",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Wavyy",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Wavywidth",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-stable-root-Wavyheight",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-x-firstWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-right-firstWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-width-firstWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-x-secondWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-right-secondWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI08-width-secondWavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-rotated-square-width-Wavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI09-rotated-square-height-Wavy",
+            "samples": 380
+          },
+          {
+            "rule": "PI03-neighbor-y",
+            "samples": 380
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 28,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "linear": {
+        "Flat": {
+          "resets": 6,
+          "violations": [],
+          "distinctWidthPoses": 159
+        },
+        "Wavy": {
+          "resets": 6,
+          "violations": [],
+          "distinctWidthPoses": 159
+        }
+      },
+      "circular": {
+        "flat": {
+          "pairedTransformDirection": {
+            "total": 1447.117309485976,
+            "minDelta": 1.1479406532969705,
+            "maxDelta": 6.428600583383357
+          },
+          "dashPoses": 236,
+          "wavePoses": 1,
+          "orbitDirection": {
+            "total": 1347.8547014577666,
+            "minDelta": -2.2247709106750424,
+            "maxDelta": 24.587397528964345
+          },
+          "pairedCenterMaxPx": 0.000003814697265625,
+          "auxPoseCount": 378,
+          "auxMaxGapMs": 28
+        },
+        "wavy": {
+          "pairedTransformDirection": {
+            "total": 1447.3469559299922,
+            "minDelta": 1.1479406532969705,
+            "maxDelta": 6.428600583383357
+          },
+          "dashPoses": 236,
+          "wavePoses": 1,
+          "orbitDirection": {
+            "total": 1347.8547014577666,
+            "minDelta": -2.2247709106750424,
+            "maxDelta": 24.587397528964345
+          },
+          "pairedCenterMaxPx": 0,
+          "auxPoseCount": 378,
+          "auxMaxGapMs": 28
+        }
+      }
+    },
+    {
+      "tag": "webkit-standard",
+      "browser": "27.2",
+      "frames": 381,
+      "duration": 6306,
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "PI03-linear-contain-Flat",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-stable-linear-Flatx",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-stable-linear-Flaty",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-stable-linear-Flatwidth",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-stable-linear-Flatheight",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-stable-root-Flatx",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-stable-root-Flaty",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-stable-root-Flatwidth",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-stable-root-Flatheight",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-x-firstFlat",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-right-firstFlat",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-width-firstFlat",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-x-secondFlat",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-right-secondFlat",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-width-secondFlat",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-rotated-square-width-Flat",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-rotated-square-height-Flat",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-linear-contain-Wavy",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyx",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyy",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-stable-linear-Wavywidth",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-stable-linear-Wavyheight",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-stable-root-Wavyx",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-stable-root-Wavyy",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-stable-root-Wavywidth",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-stable-root-Wavyheight",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-x-firstWavy",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-right-firstWavy",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-width-firstWavy",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-x-secondWavy",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-right-secondWavy",
+            "samples": 381
+          },
+          {
+            "rule": "PI08-width-secondWavy",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-rotated-square-width-Wavy",
+            "samples": 381
+          },
+          {
+            "rule": "PI09-rotated-square-height-Wavy",
+            "samples": 381
+          },
+          {
+            "rule": "PI03-neighbor-y",
+            "samples": 381
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 27,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "linear": {
+        "Flat": {
+          "resets": 6,
+          "violations": [],
+          "distinctWidthPoses": 116
+        },
+        "Wavy": {
+          "resets": 6,
+          "violations": [],
+          "distinctWidthPoses": 116
+        }
+      },
+      "circular": {
+        "flat": {
+          "pairedTransformDirection": {
+            "total": 1447.8061720931566,
+            "minDelta": 0.22964644401619694,
+            "maxDelta": 6.199004844730382
+          },
+          "dashPoses": 234,
+          "wavePoses": 1,
+          "orbitDirection": {
+            "total": 1339.15727514775,
+            "minDelta": -0.018231377877896193,
+            "maxDelta": 25.427781443075474
+          },
+          "pairedCenterMaxPx": 0.000003814697265625,
+          "auxPoseCount": 379,
+          "auxMaxGapMs": 27
+        },
+        "wavy": {
+          "pairedTransformDirection": {
+            "total": 1447.806172093157,
+            "minDelta": 0.22964644401619694,
+            "maxDelta": 6.199004844730382
+          },
+          "dashPoses": 234,
+          "wavePoses": 1,
+          "orbitDirection": {
+            "total": 1339.15727514775,
+            "minDelta": -0.018231377877896193,
+            "maxDelta": 25.427781443075474
+          },
+          "pairedCenterMaxPx": 0,
+          "auxPoseCount": 379,
+          "auxMaxGapMs": 27
+        }
+      }
+    }
+  ]
+}

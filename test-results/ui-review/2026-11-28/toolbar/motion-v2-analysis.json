@@ -1,0 +1,1450 @@
+[
+  {
+    "name": "embedded-expressive-collapse",
+    "rules": [
+      {
+        "id": "surface-pane",
+        "kind": "containment",
+        "target": "surface",
+        "boundary": "pane"
+      },
+      {
+        "id": "root-pane",
+        "kind": "containment",
+        "target": "root",
+        "boundary": "pane"
+      },
+      {
+        "id": "sentinel-cross-axis",
+        "kind": "range",
+        "target": "sentinel",
+        "metric": "y",
+        "min": 217.875,
+        "max": 217.875
+      },
+      {
+        "id": "primary-root",
+        "kind": "containment",
+        "target": "primary",
+        "boundary": "root"
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "surface-pane",
+          "samples": 44
+        },
+        {
+          "rule": "root-pane",
+          "samples": 44
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "samples": 44
+        },
+        {
+          "rule": "primary-root",
+          "samples": 44
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 51.60000002384186,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 13,
+    "sentinelRange": [
+      217.875,
+      217.875
+    ],
+    "fabWidthRange": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "embedded-expressive-expand",
+    "rules": [
+      {
+        "id": "surface-pane",
+        "kind": "containment",
+        "target": "surface",
+        "boundary": "pane"
+      },
+      {
+        "id": "root-pane",
+        "kind": "containment",
+        "target": "root",
+        "boundary": "pane"
+      },
+      {
+        "id": "sentinel-cross-axis",
+        "kind": "range",
+        "target": "sentinel",
+        "metric": "y",
+        "min": 217.875,
+        "max": 217.875
+      },
+      {
+        "id": "primary-root",
+        "kind": "containment",
+        "target": "primary",
+        "boundary": "root"
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "surface-pane",
+          "samples": 44
+        },
+        {
+          "rule": "root-pane",
+          "samples": 44
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "samples": 44
+        },
+        {
+          "rule": "primary-root",
+          "samples": 44
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 17.19999998807907,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 23,
+    "sentinelRange": [
+      217.875,
+      217.875
+    ],
+    "fabWidthRange": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "embedded-expressive-interrupt",
+    "rules": [
+      {
+        "id": "surface-pane",
+        "kind": "containment",
+        "target": "surface",
+        "boundary": "pane"
+      },
+      {
+        "id": "root-pane",
+        "kind": "containment",
+        "target": "root",
+        "boundary": "pane"
+      },
+      {
+        "id": "sentinel-cross-axis",
+        "kind": "range",
+        "target": "sentinel",
+        "metric": "y",
+        "min": 217.875,
+        "max": 217.875
+      },
+      {
+        "id": "primary-root",
+        "kind": "containment",
+        "target": "primary",
+        "boundary": "root"
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "surface-pane",
+          "samples": 50
+        },
+        {
+          "rule": "root-pane",
+          "samples": 50
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "samples": 50
+        },
+        {
+          "rule": "primary-root",
+          "samples": 50
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 18,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 29,
+    "sentinelRange": [
+      217.875,
+      217.875
+    ],
+    "fabWidthRange": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "fab-expressive-collapse",
+    "rules": [
+      {
+        "id": "surface-pane",
+        "kind": "containment",
+        "target": "surface",
+        "boundary": "pane"
+      },
+      {
+        "id": "root-pane",
+        "kind": "containment",
+        "target": "root",
+        "boundary": "pane"
+      },
+      {
+        "id": "sentinel-cross-axis",
+        "kind": "range",
+        "target": "sentinel",
+        "metric": "y",
+        "min": 233.875,
+        "max": 233.875
+      },
+      {
+        "id": "fab-root",
+        "kind": "containment",
+        "target": "fab",
+        "boundary": "root"
+      },
+      {
+        "id": "surface-fab-gap",
+        "kind": "gap",
+        "target": "surface",
+        "other": "fab",
+        "axis": "x",
+        "min": 0,
+        "max": 800
+      }
+    ],
+    "analysis": {
+      "violations": [
+        {
+          "rule": "sentinel-cross-axis",
+          "time": 1072,
+          "value": 235.578125,
+          "excess": 1.703125
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "time": 1089.3999999761581,
+          "value": 236.09375,
+          "excess": 2.21875
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "time": 1106.199999988079,
+          "value": 236.03125,
+          "excess": 2.15625
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "time": 1122.8999999761581,
+          "value": 235.625,
+          "excess": 1.75
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "time": 1138.5999999642372,
+          "value": 235.109375,
+          "excess": 1.234375
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "time": 1156.800000011921,
+          "value": 234.609375,
+          "excess": 0.734375
+        }
+      ],
+      "coverage": [
+        {
+          "rule": "surface-pane",
+          "samples": 15
+        },
+        {
+          "rule": "root-pane",
+          "samples": 43
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "samples": 43
+        },
+        {
+          "rule": "fab-root",
+          "samples": 43
+        },
+        {
+          "rule": "surface-fab-gap",
+          "samples": 15
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 55.59999996423721,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 22,
+    "sentinelRange": [
+      233.875,
+      236.09375
+    ],
+    "fabWidthRange": [
+      56,
+      82.21875
+    ]
+  },
+  {
+    "name": "fab-expressive-expand",
+    "rules": [
+      {
+        "id": "surface-pane",
+        "kind": "containment",
+        "target": "surface",
+        "boundary": "pane"
+      },
+      {
+        "id": "root-pane",
+        "kind": "containment",
+        "target": "root",
+        "boundary": "pane"
+      },
+      {
+        "id": "sentinel-cross-axis",
+        "kind": "range",
+        "target": "sentinel",
+        "metric": "y",
+        "min": 233.875,
+        "max": 233.875
+      },
+      {
+        "id": "fab-root",
+        "kind": "containment",
+        "target": "fab",
+        "boundary": "root"
+      },
+      {
+        "id": "surface-fab-gap",
+        "kind": "gap",
+        "target": "surface",
+        "other": "fab",
+        "axis": "x",
+        "min": 0,
+        "max": 800
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "surface-pane",
+          "samples": 40
+        },
+        {
+          "rule": "root-pane",
+          "samples": 44
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "samples": 44
+        },
+        {
+          "rule": "fab-root",
+          "samples": 44
+        },
+        {
+          "rule": "surface-fab-gap",
+          "samples": 40
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 18.599999964237213,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 21,
+    "sentinelRange": [
+      233.875,
+      233.875
+    ],
+    "fabWidthRange": [
+      53.765625,
+      80
+    ]
+  },
+  {
+    "name": "fab-expressive-interrupt",
+    "rules": [
+      {
+        "id": "surface-pane",
+        "kind": "containment",
+        "target": "surface",
+        "boundary": "pane"
+      },
+      {
+        "id": "root-pane",
+        "kind": "containment",
+        "target": "root",
+        "boundary": "pane"
+      },
+      {
+        "id": "sentinel-cross-axis",
+        "kind": "range",
+        "target": "sentinel",
+        "metric": "y",
+        "min": 233.875,
+        "max": 233.875
+      },
+      {
+        "id": "fab-root",
+        "kind": "containment",
+        "target": "fab",
+        "boundary": "root"
+      },
+      {
+        "id": "surface-fab-gap",
+        "kind": "gap",
+        "target": "surface",
+        "other": "fab",
+        "axis": "x",
+        "min": 0,
+        "max": 800
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "surface-pane",
+          "samples": 51
+        },
+        {
+          "rule": "root-pane",
+          "samples": 51
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "samples": 51
+        },
+        {
+          "rule": "fab-root",
+          "samples": 51
+        },
+        {
+          "rule": "surface-fab-gap",
+          "samples": 51
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 18.69999998807907,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 26,
+    "sentinelRange": [
+      233.875,
+      234.109375
+    ],
+    "fabWidthRange": [
+      53.734375,
+      80.234375
+    ]
+  },
+  {
+    "name": "vertical-fab-expressive-collapse",
+    "rules": [
+      {
+        "id": "surface-pane",
+        "kind": "containment",
+        "target": "surface",
+        "boundary": "pane"
+      },
+      {
+        "id": "root-pane",
+        "kind": "containment",
+        "target": "root",
+        "boundary": "pane"
+      },
+      {
+        "id": "sentinel-cross-axis",
+        "kind": "range",
+        "target": "sentinel",
+        "metric": "x",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "id": "fab-root",
+        "kind": "containment",
+        "target": "fab",
+        "boundary": "root"
+      },
+      {
+        "id": "surface-fab-gap",
+        "kind": "gap",
+        "target": "surface",
+        "other": "fab",
+        "axis": "y",
+        "min": 0,
+        "max": 500
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "surface-pane",
+          "samples": 14
+        },
+        {
+          "rule": "root-pane",
+          "samples": 43
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "samples": 43
+        },
+        {
+          "rule": "fab-root",
+          "samples": 43
+        },
+        {
+          "rule": "surface-fab-gap",
+          "samples": 14
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 49.10000002384186,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 21,
+    "sentinelRange": [
+      249.875,
+      453.875
+    ],
+    "fabWidthRange": [
+      56,
+      82.21875
+    ]
+  },
+  {
+    "name": "vertical-fab-expressive-expand",
+    "rules": [
+      {
+        "id": "surface-pane",
+        "kind": "containment",
+        "target": "surface",
+        "boundary": "pane"
+      },
+      {
+        "id": "root-pane",
+        "kind": "containment",
+        "target": "root",
+        "boundary": "pane"
+      },
+      {
+        "id": "sentinel-cross-axis",
+        "kind": "range",
+        "target": "sentinel",
+        "metric": "x",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "id": "fab-root",
+        "kind": "containment",
+        "target": "fab",
+        "boundary": "root"
+      },
+      {
+        "id": "surface-fab-gap",
+        "kind": "gap",
+        "target": "surface",
+        "other": "fab",
+        "axis": "y",
+        "min": 0,
+        "max": 500
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "surface-pane",
+          "samples": 40
+        },
+        {
+          "rule": "root-pane",
+          "samples": 44
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "samples": 44
+        },
+        {
+          "rule": "fab-root",
+          "samples": 44
+        },
+        {
+          "rule": "surface-fab-gap",
+          "samples": 40
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 18.30000001192093,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 21,
+    "sentinelRange": [
+      249.875,
+      495.140625
+    ],
+    "fabWidthRange": [
+      53.765625,
+      80
+    ]
+  },
+  {
+    "name": "vertical-fab-expressive-interrupt",
+    "rules": [
+      {
+        "id": "surface-pane",
+        "kind": "containment",
+        "target": "surface",
+        "boundary": "pane"
+      },
+      {
+        "id": "root-pane",
+        "kind": "containment",
+        "target": "root",
+        "boundary": "pane"
+      },
+      {
+        "id": "sentinel-cross-axis",
+        "kind": "range",
+        "target": "sentinel",
+        "metric": "x",
+        "min": 20,
+        "max": 20
+      },
+      {
+        "id": "fab-root",
+        "kind": "containment",
+        "target": "fab",
+        "boundary": "root"
+      },
+      {
+        "id": "surface-fab-gap",
+        "kind": "gap",
+        "target": "surface",
+        "other": "fab",
+        "axis": "y",
+        "min": 0,
+        "max": 500
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "surface-pane",
+          "samples": 51
+        },
+        {
+          "rule": "root-pane",
+          "samples": 51
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "samples": 51
+        },
+        {
+          "rule": "fab-root",
+          "samples": 51
+        },
+        {
+          "rule": "surface-fab-gap",
+          "samples": 51
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 18.599999964237213,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 26,
+    "sentinelRange": [
+      250.109375,
+      495.5625
+    ],
+    "fabWidthRange": [
+      53.734375,
+      80.234375
+    ]
+  },
+  {
+    "name": "fab-standard-collapse",
+    "rules": [
+      {
+        "id": "surface-pane",
+        "kind": "containment",
+        "target": "surface",
+        "boundary": "pane"
+      },
+      {
+        "id": "root-pane",
+        "kind": "containment",
+        "target": "root",
+        "boundary": "pane"
+      },
+      {
+        "id": "sentinel-cross-axis",
+        "kind": "range",
+        "target": "sentinel",
+        "metric": "y",
+        "min": 233.875,
+        "max": 233.875
+      },
+      {
+        "id": "fab-root",
+        "kind": "containment",
+        "target": "fab",
+        "boundary": "root"
+      },
+      {
+        "id": "surface-fab-gap",
+        "kind": "gap",
+        "target": "surface",
+        "other": "fab",
+        "axis": "x",
+        "min": 0,
+        "max": 800
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "surface-pane",
+          "samples": 15
+        },
+        {
+          "rule": "root-pane",
+          "samples": 43
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "samples": 43
+        },
+        {
+          "rule": "fab-root",
+          "samples": 43
+        },
+        {
+          "rule": "surface-fab-gap",
+          "samples": 15
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 53.19999998807907,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 13,
+    "sentinelRange": [
+      233.875,
+      233.90625
+    ],
+    "fabWidthRange": [
+      56,
+      80.03125
+    ]
+  },
+  {
+    "name": "fab-standard-expand",
+    "rules": [
+      {
+        "id": "surface-pane",
+        "kind": "containment",
+        "target": "surface",
+        "boundary": "pane"
+      },
+      {
+        "id": "root-pane",
+        "kind": "containment",
+        "target": "root",
+        "boundary": "pane"
+      },
+      {
+        "id": "sentinel-cross-axis",
+        "kind": "range",
+        "target": "sentinel",
+        "metric": "y",
+        "min": 233.875,
+        "max": 233.875
+      },
+      {
+        "id": "fab-root",
+        "kind": "containment",
+        "target": "fab",
+        "boundary": "root"
+      },
+      {
+        "id": "surface-fab-gap",
+        "kind": "gap",
+        "target": "surface",
+        "other": "fab",
+        "axis": "x",
+        "min": 0,
+        "max": 800
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "surface-pane",
+          "samples": 40
+        },
+        {
+          "rule": "root-pane",
+          "samples": 44
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "samples": 44
+        },
+        {
+          "rule": "fab-root",
+          "samples": 44
+        },
+        {
+          "rule": "surface-fab-gap",
+          "samples": 40
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 17.600000023841858,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 14,
+    "sentinelRange": [
+      233.875,
+      233.875
+    ],
+    "fabWidthRange": [
+      55.953125,
+      80
+    ]
+  },
+  {
+    "name": "fab-standard-interrupt",
+    "rules": [
+      {
+        "id": "surface-pane",
+        "kind": "containment",
+        "target": "surface",
+        "boundary": "pane"
+      },
+      {
+        "id": "root-pane",
+        "kind": "containment",
+        "target": "root",
+        "boundary": "pane"
+      },
+      {
+        "id": "sentinel-cross-axis",
+        "kind": "range",
+        "target": "sentinel",
+        "metric": "y",
+        "min": 233.875,
+        "max": 233.875
+      },
+      {
+        "id": "fab-root",
+        "kind": "containment",
+        "target": "fab",
+        "boundary": "root"
+      },
+      {
+        "id": "surface-fab-gap",
+        "kind": "gap",
+        "target": "surface",
+        "other": "fab",
+        "axis": "x",
+        "min": 0,
+        "max": 800
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "surface-pane",
+          "samples": 50
+        },
+        {
+          "rule": "root-pane",
+          "samples": 50
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "samples": 50
+        },
+        {
+          "rule": "fab-root",
+          "samples": 50
+        },
+        {
+          "rule": "surface-fab-gap",
+          "samples": 50
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 18.69999998807907,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 19,
+    "sentinelRange": [
+      233.875,
+      233.875
+    ],
+    "fabWidthRange": [
+      55.953125,
+      78.34375
+    ]
+  },
+  {
+    "name": "fab-reduced-collapse",
+    "rules": [
+      {
+        "id": "surface-pane",
+        "kind": "containment",
+        "target": "surface",
+        "boundary": "pane"
+      },
+      {
+        "id": "root-pane",
+        "kind": "containment",
+        "target": "root",
+        "boundary": "pane"
+      },
+      {
+        "id": "sentinel-cross-axis",
+        "kind": "range",
+        "target": "sentinel",
+        "metric": "y",
+        "min": 233.875,
+        "max": 233.875
+      },
+      {
+        "id": "fab-root",
+        "kind": "containment",
+        "target": "fab",
+        "boundary": "root"
+      },
+      {
+        "id": "surface-fab-gap",
+        "kind": "gap",
+        "target": "surface",
+        "other": "fab",
+        "axis": "x",
+        "min": 0,
+        "max": 800
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "surface-pane",
+          "samples": 4
+        },
+        {
+          "rule": "root-pane",
+          "samples": 43
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "samples": 43
+        },
+        {
+          "rule": "fab-root",
+          "samples": 43
+        },
+        {
+          "rule": "surface-fab-gap",
+          "samples": 4
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 55.19999998807907,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 2,
+    "sentinelRange": [
+      233.875,
+      233.875
+    ],
+    "fabWidthRange": [
+      56,
+      80
+    ]
+  },
+  {
+    "name": "fab-reduced-expand",
+    "rules": [
+      {
+        "id": "surface-pane",
+        "kind": "containment",
+        "target": "surface",
+        "boundary": "pane"
+      },
+      {
+        "id": "root-pane",
+        "kind": "containment",
+        "target": "root",
+        "boundary": "pane"
+      },
+      {
+        "id": "sentinel-cross-axis",
+        "kind": "range",
+        "target": "sentinel",
+        "metric": "y",
+        "min": 233.875,
+        "max": 233.875
+      },
+      {
+        "id": "fab-root",
+        "kind": "containment",
+        "target": "fab",
+        "boundary": "root"
+      },
+      {
+        "id": "surface-fab-gap",
+        "kind": "gap",
+        "target": "surface",
+        "other": "fab",
+        "axis": "x",
+        "min": 0,
+        "max": 800
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "surface-pane",
+          "samples": 40
+        },
+        {
+          "rule": "root-pane",
+          "samples": 44
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "samples": 44
+        },
+        {
+          "rule": "fab-root",
+          "samples": 44
+        },
+        {
+          "rule": "surface-fab-gap",
+          "samples": 40
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 17.600000023841858,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 2,
+    "sentinelRange": [
+      233.875,
+      233.875
+    ],
+    "fabWidthRange": [
+      56,
+      80
+    ]
+  },
+  {
+    "name": "fab-reduced-interrupt",
+    "rules": [
+      {
+        "id": "surface-pane",
+        "kind": "containment",
+        "target": "surface",
+        "boundary": "pane"
+      },
+      {
+        "id": "root-pane",
+        "kind": "containment",
+        "target": "root",
+        "boundary": "pane"
+      },
+      {
+        "id": "sentinel-cross-axis",
+        "kind": "range",
+        "target": "sentinel",
+        "metric": "y",
+        "min": 233.875,
+        "max": 233.875
+      },
+      {
+        "id": "fab-root",
+        "kind": "containment",
+        "target": "fab",
+        "boundary": "root"
+      },
+      {
+        "id": "surface-fab-gap",
+        "kind": "gap",
+        "target": "surface",
+        "other": "fab",
+        "axis": "x",
+        "min": 0,
+        "max": 800
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "surface-pane",
+          "samples": 44
+        },
+        {
+          "rule": "root-pane",
+          "samples": 51
+        },
+        {
+          "rule": "sentinel-cross-axis",
+          "samples": 51
+        },
+        {
+          "rule": "fab-root",
+          "samples": 51
+        },
+        {
+          "rule": "surface-fab-gap",
+          "samples": 44
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 17.799999952316284,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 2,
+    "sentinelRange": [
+      233.875,
+      233.875
+    ],
+    "fabWidthRange": [
+      56,
+      80
+    ]
+  },
+  {
+    "name": "hide-top-out",
+    "rules": [
+      {
+        "id": "directed-opposite-edge",
+        "kind": "range",
+        "target": "controls",
+        "metric": "y",
+        "min": -9007199254740991,
+        "max": 379.875
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "directed-opposite-edge",
+          "samples": 13
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 19.600000023841858,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 21,
+    "sentinelRange": [
+      0,
+      0
+    ],
+    "fabWidthRange": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "hide-top-in",
+    "rules": [
+      {
+        "id": "directed-opposite-edge",
+        "kind": "range",
+        "target": "controls",
+        "metric": "y",
+        "min": -9007199254740991,
+        "max": 379.875
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "directed-opposite-edge",
+          "samples": 39
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 18.80000001192093,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 22,
+    "sentinelRange": [
+      0,
+      0
+    ],
+    "fabWidthRange": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "hide-bottom-out",
+    "rules": [
+      {
+        "id": "directed-opposite-edge",
+        "kind": "range",
+        "target": "controls",
+        "metric": "y",
+        "min": 121.875,
+        "max": 9007199254740991
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "directed-opposite-edge",
+          "samples": 12
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 19.100000023841858,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 22,
+    "sentinelRange": [
+      0,
+      0
+    ],
+    "fabWidthRange": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "hide-bottom-in",
+    "rules": [
+      {
+        "id": "directed-opposite-edge",
+        "kind": "range",
+        "target": "controls",
+        "metric": "y",
+        "min": 121.875,
+        "max": 9007199254740991
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "directed-opposite-edge",
+          "samples": 39
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 17.30000001192093,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 21,
+    "sentinelRange": [
+      0,
+      0
+    ],
+    "fabWidthRange": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "hide-start-out",
+    "rules": [
+      {
+        "id": "directed-opposite-edge",
+        "kind": "range",
+        "target": "controls",
+        "metric": "x",
+        "min": -9007199254740991,
+        "max": 214.609375
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "directed-opposite-edge",
+          "samples": 12
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 18.69999998807907,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 22,
+    "sentinelRange": [
+      0,
+      0
+    ],
+    "fabWidthRange": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "hide-start-in",
+    "rules": [
+      {
+        "id": "directed-opposite-edge",
+        "kind": "range",
+        "target": "controls",
+        "metric": "x",
+        "min": -9007199254740991,
+        "max": 214.609375
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "directed-opposite-edge",
+          "samples": 39
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 18.099999964237213,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 21,
+    "sentinelRange": [
+      0,
+      0
+    ],
+    "fabWidthRange": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "hide-end-out",
+    "rules": [
+      {
+        "id": "directed-opposite-edge",
+        "kind": "range",
+        "target": "controls",
+        "metric": "x",
+        "min": 20,
+        "max": 9007199254740991
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "directed-opposite-edge",
+          "samples": 12
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 17.600000023841858,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 21,
+    "sentinelRange": [
+      0,
+      0
+    ],
+    "fabWidthRange": [
+      0,
+      0
+    ]
+  },
+  {
+    "name": "hide-end-in",
+    "rules": [
+      {
+        "id": "directed-opposite-edge",
+        "kind": "range",
+        "target": "controls",
+        "metric": "x",
+        "min": 20,
+        "max": 9007199254740991
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "directed-opposite-edge",
+          "samples": 40
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 17.600000023841858,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "distinctActualPoses": 21,
+    "sentinelRange": [
+      0,
+      0
+    ],
+    "fabWidthRange": [
+      0,
+      0
+    ]
+  }
+]

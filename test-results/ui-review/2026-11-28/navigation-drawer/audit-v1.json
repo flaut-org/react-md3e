@@ -1,0 +1,5106 @@
+{
+  "startedAt": "2026-11-29T21:16:43.311Z",
+  "checks": [
+    {
+      "name": "gate variant=standard",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "chromium default dimensions",
+      "pass": false,
+      "data": {
+        "#qa-drawer": {
+          "x": 21,
+          "y": 126.875,
+          "width": 358,
+          "height": 498,
+          "scrollHeight": 498,
+          "clientHeight": 498,
+          "scrollWidth": 358,
+          "clientWidth": 358,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "flex",
+          "background": "rgb(253, 247, 254)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-popup]": null,
+        "[data-md3-navigation-backdrop]": null,
+        "[data-testid=\"item-0\"]": {
+          "x": 21,
+          "y": 194.875,
+          "width": 358,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 358,
+          "clientWidth": 358,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-surface]": {
+          "x": 33,
+          "y": 194.875,
+          "width": 334,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 334,
+          "clientWidth": 334,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "9999px",
+          "topRight": "9999px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-icon]": {
+          "x": 49,
+          "y": 210.875,
+          "width": 24,
+          "height": 24,
+          "scrollHeight": 24,
+          "clientHeight": 24,
+          "scrollWidth": 24,
+          "clientWidth": 24,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-1\"] [data-md3-navigation-inline-label] > span": {
+          "x": 85,
+          "y": 268.875,
+          "width": 38.671875,
+          "height": 20,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "scrollWidth": 39,
+          "clientWidth": 39,
+          "whiteSpace": "normal",
+          "fontSize": "14px",
+          "display": "block",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "name": "chromium fresh keyboard entry",
+      "pass": true,
+      "data": [
+        "outside",
+        "show-host",
+        "final",
+        "item-0"
+      ]
+    },
+    {
+      "name": "chromium arrow focus no selection",
+      "pass": true,
+      "data": {
+        "active": "item-1",
+        "log": [],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "chromium Tab exits destinations",
+      "pass": true,
+      "data": {
+        "active": "Drawer note",
+        "log": [
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 738
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "chromium ShiftTab exits standard",
+      "pass": true,
+      "data": {
+        "active": "final",
+        "log": [
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 738
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "gate variant=standard&hidden",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "chromium native hidden and ref",
+      "pass": true,
+      "data": {
+        "drawer": "none",
+        "native": "none",
+        "ref": {
+          "rootTag": "NAV"
+        },
+        "prop": "forwarded"
+      }
+    },
+    {
+      "name": "gate variant=standard",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "chromium pointer-first arrows",
+      "pass": true,
+      "data": {
+        "active": "item-2",
+        "log": [
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 608.1000000238419
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "chromium repeat selected event count",
+      "pass": true,
+      "data": {
+        "active": "item-1",
+        "log": [
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 608.1000000238419
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "gate variant=standard&holdSelection",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "chromium controlled hold",
+      "pass": true,
+      "data": {
+        "active": "item-1",
+        "log": [
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 625
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "gate variant=standard&cancelSelection",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "chromium canceled selection",
+      "pass": true,
+      "data": {
+        "active": "item-1",
+        "log": [
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 607.7999999523163
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "gate keepMounted",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "chromium initial focus",
+      "pass": true,
+      "data": {
+        "active": "item-0",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 625
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1172.1000000238419
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "chromium modal dimensions",
+      "pass": true,
+      "data": {
+        "#qa-drawer": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "flex",
+          "background": "rgb(248, 241, 250)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-popup]": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "block",
+          "background": "rgb(248, 241, 250)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-backdrop]": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollWidth": 1200,
+          "clientWidth": 1200,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "block",
+          "background": "color(srgb 0 0 0 / 0.32)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"]": {
+          "x": 0,
+          "y": 68,
+          "width": 360,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-surface]": {
+          "x": 12,
+          "y": 68,
+          "width": 336,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 336,
+          "clientWidth": 336,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "9999px",
+          "topRight": "9999px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-icon]": {
+          "x": 28,
+          "y": 84,
+          "width": 24,
+          "height": 24,
+          "scrollHeight": 24,
+          "clientHeight": 24,
+          "scrollWidth": 24,
+          "clientWidth": 24,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-1\"] [data-md3-navigation-inline-label] > span": {
+          "x": 64,
+          "y": 142,
+          "width": 38.671875,
+          "height": 20,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "scrollWidth": 39,
+          "clientWidth": 39,
+          "whiteSpace": "normal",
+          "fontSize": "14px",
+          "display": "block",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "name": "chromium backward containment",
+      "pass": true,
+      "data": {
+        "active": "close-app",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 625
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1172.1000000238419
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "chromium forward containment",
+      "pass": false,
+      "data": {
+        "active": "SPAN",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 625
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1172.1000000238419
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "chromium restored opener",
+      "pass": true,
+      "data": {
+        "active": "opener",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 625
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1172.1000000238419
+          },
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 1510.300000011921
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1756.6000000238419
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 1756.6000000238419
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 1922.300000011921
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "chromium nested Escape preserves drawer",
+      "pass": true,
+      "data": {
+        "active": "nested-trigger",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 625
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1172.1000000238419
+          },
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 1510.300000011921
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1756.6000000238419
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 1756.6000000238419
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 1922.300000011921
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 1974.699999988079
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "chromium backdrop reason",
+      "pass": true,
+      "data": {
+        "active": "opener",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 625
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1172.1000000238419
+          },
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 1510.300000011921
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1756.6000000238419
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 1756.6000000238419
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 1922.300000011921
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 1974.699999988079
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "backdropClick",
+              "event": "click"
+            },
+            "time": 2411.600000023842
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "click"
+            },
+            "time": 2411.600000023842
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2572.199999988079
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "gate cancelClose",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "chromium retain cancelClose",
+      "pass": true,
+      "data": {
+        "active": "item-0",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 647.9000000357628
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1195.2000000476837
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1268.5
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "gate cancelClose=prevent",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "chromium retain cancelClose=prevent",
+      "pass": true,
+      "data": {
+        "active": "item-0",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 631.5
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1175.5
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1249.4000000357628
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "gate disableEscape",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "chromium retain disableEscape",
+      "pass": true,
+      "data": {
+        "active": "item-0",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 647.9000000357628
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1195.1000000238419
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "gate initial=input&final",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "chromium initialFocus ref",
+      "pass": true,
+      "data": {
+        "active": "Drawer note",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 625.6000000238419
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1156.4000000357628
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "chromium finalFocus ref",
+      "pass": true,
+      "data": {
+        "active": "final",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 625.6000000238419
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1156.4000000357628
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1352.1000000238419
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 1352.1000000238419
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 1523.1000000238419
+          }
+        ],
+        "refs": {},
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "gate long&constrained&large",
+      "pass": true,
+      "data": {
+        "innerWidth": 320,
+        "innerHeight": 568,
+        "cssWidth": 320,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "chromium compact width and scrim",
+      "pass": true,
+      "data": {
+        "#qa-drawer": {
+          "x": 0,
+          "y": 0,
+          "width": 264,
+          "height": 568,
+          "scrollHeight": 2208,
+          "clientHeight": 568,
+          "scrollWidth": 370,
+          "clientWidth": 264,
+          "whiteSpace": "normal",
+          "fontSize": "32px",
+          "display": "flex",
+          "background": "rgb(248, 241, 250)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-popup]": {
+          "x": 0,
+          "y": 0,
+          "width": 264,
+          "height": 568,
+          "scrollHeight": 568,
+          "clientHeight": 568,
+          "scrollWidth": 264,
+          "clientWidth": 264,
+          "whiteSpace": "normal",
+          "fontSize": "32px",
+          "display": "block",
+          "background": "rgb(248, 241, 250)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-backdrop]": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 568,
+          "scrollHeight": 568,
+          "clientHeight": 568,
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "whiteSpace": "normal",
+          "fontSize": "32px",
+          "display": "block",
+          "background": "color(srgb 0 0 0 / 0.32)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"]": {
+          "x": 0,
+          "y": 68,
+          "width": 264,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 264,
+          "clientWidth": 264,
+          "whiteSpace": "normal",
+          "fontSize": "24px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-surface]": {
+          "x": 12,
+          "y": 68,
+          "width": 240,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "whiteSpace": "normal",
+          "fontSize": "24px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "9999px",
+          "topRight": "9999px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-icon]": {
+          "x": 28,
+          "y": 84,
+          "width": 24,
+          "height": 24,
+          "scrollHeight": 24,
+          "clientHeight": 24,
+          "scrollWidth": 24,
+          "clientWidth": 24,
+          "whiteSpace": "normal",
+          "fontSize": "24px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-1\"] [data-md3-navigation-inline-label] > span": {
+          "x": 64,
+          "y": 124,
+          "width": 172,
+          "height": 240,
+          "scrollHeight": 240,
+          "clientHeight": 240,
+          "scrollWidth": 172,
+          "clientWidth": 172,
+          "whiteSpace": "normal",
+          "fontSize": "28px",
+          "display": "block",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "name": "chromium drawer long label single line",
+      "pass": false,
+      "data": {
+        "x": 64,
+        "y": 124,
+        "width": 172,
+        "height": 240,
+        "scrollHeight": 240,
+        "clientHeight": 240,
+        "scrollWidth": 172,
+        "clientWidth": 172,
+        "whiteSpace": "normal",
+        "fontSize": "28px",
+        "display": "block",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(97, 93, 104)",
+        "topLeft": "0px",
+        "topRight": "0px",
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "chromium arrow scroll keeps page still",
+      "pass": false,
+      "data": {
+        "active": "item-23",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 661.8999999761581
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1209
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 60,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "chromium resize anchored",
+      "pass": true,
+      "data": {
+        "#qa-drawer": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 768,
+          "scrollHeight": 1768,
+          "clientHeight": 768,
+          "scrollWidth": 370,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "32px",
+          "display": "flex",
+          "background": "rgb(248, 241, 250)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-popup]": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 768,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "32px",
+          "display": "block",
+          "background": "rgb(248, 241, 250)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-backdrop]": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 768,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "whiteSpace": "normal",
+          "fontSize": "32px",
+          "display": "block",
+          "background": "color(srgb 0 0 0 / 0.32)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"]": {
+          "x": -10,
+          "y": -932,
+          "width": 360,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "24px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-surface]": {
+          "x": 2,
+          "y": -932,
+          "width": 336,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 336,
+          "clientWidth": 336,
+          "whiteSpace": "normal",
+          "fontSize": "24px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "9999px",
+          "topRight": "9999px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-icon]": {
+          "x": 18,
+          "y": -916,
+          "width": 24,
+          "height": 24,
+          "scrollHeight": 24,
+          "clientHeight": 24,
+          "scrollWidth": 24,
+          "clientWidth": 24,
+          "whiteSpace": "normal",
+          "fontSize": "24px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-1\"] [data-md3-navigation-inline-label] > span": {
+          "x": 54,
+          "y": -876,
+          "width": 268,
+          "height": 160,
+          "scrollHeight": 160,
+          "clientHeight": 160,
+          "scrollWidth": 268,
+          "clientWidth": 268,
+          "whiteSpace": "normal",
+          "fontSize": "28px",
+          "display": "block",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "name": "gate dir=rtl&scheme=dark&brand=forest&constrained",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "chromium RTL anchoring",
+      "pass": true,
+      "data": {
+        "#qa-drawer": {
+          "x": 840,
+          "y": 0,
+          "width": 360,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "flex",
+          "background": "rgb(17, 20, 14)",
+          "color": "rgb(167, 173, 160)",
+          "topLeft": "16px",
+          "topRight": "0px",
+          "direction": "rtl"
+        },
+        "[data-md3-navigation-popup]": {
+          "x": 840,
+          "y": 0,
+          "width": 360,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "block",
+          "background": "rgb(17, 20, 14)",
+          "color": "rgb(226, 231, 217)",
+          "topLeft": "16px",
+          "topRight": "0px",
+          "direction": "rtl"
+        },
+        "[data-md3-navigation-backdrop]": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollWidth": 1200,
+          "clientWidth": 1200,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "block",
+          "background": "color(srgb 0 0 0 / 0.32)",
+          "color": "rgb(226, 231, 217)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "rtl"
+        },
+        "[data-testid=\"item-0\"]": {
+          "x": 840,
+          "y": 68,
+          "width": 360,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(188, 194, 177)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "rtl"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-surface]": {
+          "x": 852,
+          "y": 68,
+          "width": 336,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 336,
+          "clientWidth": 336,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(188, 194, 177)",
+          "topLeft": "9999px",
+          "topRight": "9999px",
+          "direction": "rtl"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-icon]": {
+          "x": 1148,
+          "y": 84,
+          "width": 24,
+          "height": 24,
+          "scrollHeight": 24,
+          "clientHeight": 24,
+          "scrollWidth": 24,
+          "clientWidth": 24,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(188, 194, 177)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "rtl"
+        },
+        "[data-testid=\"item-1\"] [data-md3-navigation-inline-label] > span": {
+          "x": 1095.796875,
+          "y": 142,
+          "width": 40.203125,
+          "height": 20,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "scrollWidth": 40,
+          "clientWidth": 40,
+          "whiteSpace": "normal",
+          "fontSize": "14px",
+          "display": "block",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(167, 173, 160)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "rtl"
+        }
+      }
+    },
+    {
+      "name": "gate host=early",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "chromium early custom container",
+      "pass": false,
+      "data": {
+        "ancestors": [
+          "_r_0_",
+          "DIV",
+          "_r_2_",
+          "DIV",
+          "root",
+          "BODY",
+          "HTML"
+        ]
+      }
+    },
+    {
+      "name": "gate host=late",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "chromium late custom container",
+      "pass": false,
+      "data": {
+        "ancestors": [
+          "_r_0_",
+          "DIV",
+          "_r_2_",
+          "DIV",
+          "root",
+          "BODY",
+          "HTML"
+        ]
+      }
+    },
+    {
+      "name": "gate variant=standard",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "firefox default dimensions",
+      "pass": false,
+      "data": {
+        "#qa-drawer": {
+          "x": 21,
+          "y": 126.86666870117188,
+          "width": 358,
+          "height": 498,
+          "scrollHeight": 498,
+          "clientHeight": 498,
+          "scrollWidth": 358,
+          "clientWidth": 358,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "flex",
+          "background": "rgb(253, 247, 254)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-popup]": null,
+        "[data-md3-navigation-backdrop]": null,
+        "[data-testid=\"item-0\"]": {
+          "x": 21,
+          "y": 194.86666870117188,
+          "width": 358,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 358,
+          "clientWidth": 358,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-surface]": {
+          "x": 33,
+          "y": 194.86666870117188,
+          "width": 334,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 334,
+          "clientWidth": 334,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "9999px",
+          "topRight": "9999px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-icon]": {
+          "x": 49,
+          "y": 210.86666870117188,
+          "width": 24,
+          "height": 24,
+          "scrollHeight": 24,
+          "clientHeight": 24,
+          "scrollWidth": 24,
+          "clientWidth": 24,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-1\"] [data-md3-navigation-inline-label] > span": {
+          "x": 85,
+          "y": 268.8666687011719,
+          "width": 38.66667175292969,
+          "height": 20,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "scrollWidth": 39,
+          "clientWidth": 39,
+          "whiteSpace": "normal",
+          "fontSize": "14px",
+          "display": "block",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "name": "firefox fresh keyboard entry",
+      "pass": true,
+      "data": [
+        "outside",
+        "show-host",
+        "final",
+        "item-0"
+      ]
+    },
+    {
+      "name": "firefox arrow focus no selection",
+      "pass": true,
+      "data": {
+        "active": "item-1",
+        "log": [],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "firefox Tab exits destinations",
+      "pass": true,
+      "data": {
+        "active": "Drawer note",
+        "log": [
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 986
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "firefox ShiftTab exits standard",
+      "pass": true,
+      "data": {
+        "active": "final",
+        "log": [
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 986
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "gate variant=standard&hidden",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "firefox native hidden and ref",
+      "pass": true,
+      "data": {
+        "drawer": "none",
+        "native": "none",
+        "ref": {
+          "rootTag": "NAV"
+        },
+        "prop": "forwarded"
+      }
+    },
+    {
+      "name": "gate variant=standard",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "firefox pointer-first arrows",
+      "pass": true,
+      "data": {
+        "active": "item-2",
+        "log": [
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 764
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "firefox repeat selected event count",
+      "pass": true,
+      "data": {
+        "active": "item-1",
+        "log": [
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 764
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "gate variant=standard&holdSelection",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "firefox controlled hold",
+      "pass": true,
+      "data": {
+        "active": "item-1",
+        "log": [
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 762
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "gate variant=standard&cancelSelection",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "firefox canceled selection",
+      "pass": true,
+      "data": {
+        "active": "item-1",
+        "log": [
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 803
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "gate keepMounted",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "firefox initial focus",
+      "pass": true,
+      "data": {
+        "active": "item-0",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 775
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1297
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "firefox modal dimensions",
+      "pass": true,
+      "data": {
+        "#qa-drawer": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "flex",
+          "background": "rgb(248, 241, 250)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-popup]": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "block",
+          "background": "rgb(248, 241, 250)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-backdrop]": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollWidth": 1200,
+          "clientWidth": 1200,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "block",
+          "background": "color(srgb 0 0 0 / 0.32)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"]": {
+          "x": 0,
+          "y": 68,
+          "width": 360,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-surface]": {
+          "x": 12,
+          "y": 68,
+          "width": 336,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 336,
+          "clientWidth": 336,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "9999px",
+          "topRight": "9999px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-icon]": {
+          "x": 28,
+          "y": 84,
+          "width": 24,
+          "height": 24,
+          "scrollHeight": 24,
+          "clientHeight": 24,
+          "scrollWidth": 24,
+          "clientWidth": 24,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-1\"] [data-md3-navigation-inline-label] > span": {
+          "x": 64,
+          "y": 142,
+          "width": 38.66667175292969,
+          "height": 20,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "scrollWidth": 39,
+          "clientWidth": 39,
+          "whiteSpace": "normal",
+          "fontSize": "14px",
+          "display": "block",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "name": "firefox backward containment",
+      "pass": true,
+      "data": {
+        "active": "close-app",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 775
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1297
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "firefox forward containment",
+      "pass": false,
+      "data": {
+        "active": "item-0",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 775
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1297
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "firefox restored opener",
+      "pass": true,
+      "data": {
+        "active": "opener",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 775
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1297
+          },
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 1674
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 2045
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 2045
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2197
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "firefox nested Escape preserves drawer",
+      "pass": true,
+      "data": {
+        "active": "nested-trigger",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 775
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1297
+          },
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 1674
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 2045
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 2045
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2197
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 2266
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "firefox backdrop reason",
+      "pass": true,
+      "data": {
+        "active": "opener",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 775
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1297
+          },
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 1674
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 2045
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 2045
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2197
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 2266
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "backdropClick",
+              "event": "click"
+            },
+            "time": 2641
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "click"
+            },
+            "time": 2641
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2796
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "gate cancelClose",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "firefox retain cancelClose",
+      "pass": true,
+      "data": {
+        "active": "item-0",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 765
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1287
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1384
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "gate cancelClose=prevent",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "firefox retain cancelClose=prevent",
+      "pass": true,
+      "data": {
+        "active": "item-0",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 725
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1248
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1349
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "gate disableEscape",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "firefox retain disableEscape",
+      "pass": true,
+      "data": {
+        "active": "item-0",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 734
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1249
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "gate initial=input&final",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "firefox initialFocus ref",
+      "pass": true,
+      "data": {
+        "active": "Drawer note",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 741
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1264
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "firefox finalFocus ref",
+      "pass": true,
+      "data": {
+        "active": "final",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 741
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1264
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1471
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 1472
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 1632
+          }
+        ],
+        "refs": {},
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "gate long&constrained&large",
+      "pass": true,
+      "data": {
+        "innerWidth": 320,
+        "innerHeight": 568,
+        "cssWidth": 320,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "firefox compact width and scrim",
+      "pass": true,
+      "data": {
+        "#qa-drawer": {
+          "x": 0,
+          "y": 0,
+          "width": 264,
+          "height": 568,
+          "scrollHeight": 2208,
+          "clientHeight": 568,
+          "scrollWidth": 425,
+          "clientWidth": 264,
+          "whiteSpace": "normal",
+          "fontSize": "32px",
+          "display": "flex",
+          "background": "rgb(248, 241, 250)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-popup]": {
+          "x": 0,
+          "y": 0,
+          "width": 264,
+          "height": 568,
+          "scrollHeight": 568,
+          "clientHeight": 568,
+          "scrollWidth": 264,
+          "clientWidth": 264,
+          "whiteSpace": "normal",
+          "fontSize": "32px",
+          "display": "block",
+          "background": "rgb(248, 241, 250)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-backdrop]": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 568,
+          "scrollHeight": 568,
+          "clientHeight": 568,
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "whiteSpace": "normal",
+          "fontSize": "32px",
+          "display": "block",
+          "background": "color(srgb 0 0 0 / 0.32)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"]": {
+          "x": 0,
+          "y": 68,
+          "width": 264,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 264,
+          "clientWidth": 264,
+          "whiteSpace": "normal",
+          "fontSize": "24px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-surface]": {
+          "x": 12,
+          "y": 68,
+          "width": 240,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "whiteSpace": "normal",
+          "fontSize": "24px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "9999px",
+          "topRight": "9999px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-icon]": {
+          "x": 28,
+          "y": 84,
+          "width": 24,
+          "height": 24,
+          "scrollHeight": 24,
+          "clientHeight": 24,
+          "scrollWidth": 24,
+          "clientWidth": 24,
+          "whiteSpace": "normal",
+          "fontSize": "24px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-1\"] [data-md3-navigation-inline-label] > span": {
+          "x": 64,
+          "y": 124,
+          "width": 172,
+          "height": 240,
+          "scrollHeight": 240,
+          "clientHeight": 240,
+          "scrollWidth": 172,
+          "clientWidth": 172,
+          "whiteSpace": "normal",
+          "fontSize": "28px",
+          "display": "block",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "name": "firefox drawer long label single line",
+      "pass": false,
+      "data": {
+        "x": 64,
+        "y": 124,
+        "width": 172,
+        "height": 240,
+        "scrollHeight": 240,
+        "clientHeight": 240,
+        "scrollWidth": 172,
+        "clientWidth": 172,
+        "whiteSpace": "normal",
+        "fontSize": "28px",
+        "display": "block",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(97, 93, 104)",
+        "topLeft": "0px",
+        "topRight": "0px",
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "firefox arrow scroll keeps page still",
+      "pass": false,
+      "data": {
+        "active": "item-23",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 784
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1322
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 306,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "firefox resize anchored",
+      "pass": true,
+      "data": {
+        "#qa-drawer": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 768,
+          "scrollHeight": 1768,
+          "clientHeight": 768,
+          "scrollWidth": 425,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "32px",
+          "display": "flex",
+          "background": "rgb(248, 241, 250)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-popup]": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 768,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "32px",
+          "display": "block",
+          "background": "rgb(248, 241, 250)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-backdrop]": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 768,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "whiteSpace": "normal",
+          "fontSize": "32px",
+          "display": "block",
+          "background": "color(srgb 0 0 0 / 0.32)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"]": {
+          "x": -59.5,
+          "y": -932,
+          "width": 360,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "24px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-surface]": {
+          "x": -47.5,
+          "y": -932,
+          "width": 336,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 336,
+          "clientWidth": 336,
+          "whiteSpace": "normal",
+          "fontSize": "24px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "9999px",
+          "topRight": "9999px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-icon]": {
+          "x": -31.5,
+          "y": -916,
+          "width": 24,
+          "height": 24,
+          "scrollHeight": 24,
+          "clientHeight": 24,
+          "scrollWidth": 24,
+          "clientWidth": 24,
+          "whiteSpace": "normal",
+          "fontSize": "24px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-1\"] [data-md3-navigation-inline-label] > span": {
+          "x": 4.5,
+          "y": -876,
+          "width": 268,
+          "height": 160,
+          "scrollHeight": 160,
+          "clientHeight": 160,
+          "scrollWidth": 268,
+          "clientWidth": 268,
+          "whiteSpace": "normal",
+          "fontSize": "28px",
+          "display": "block",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "name": "gate dir=rtl&scheme=dark&brand=forest&constrained",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "firefox RTL anchoring",
+      "pass": true,
+      "data": {
+        "#qa-drawer": {
+          "x": 840,
+          "y": 0,
+          "width": 360,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "flex",
+          "background": "rgb(17, 20, 14)",
+          "color": "rgb(167, 173, 160)",
+          "topLeft": "16px",
+          "topRight": "0px",
+          "direction": "rtl"
+        },
+        "[data-md3-navigation-popup]": {
+          "x": 840,
+          "y": 0,
+          "width": 360,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "block",
+          "background": "rgb(17, 20, 14)",
+          "color": "rgb(226, 231, 217)",
+          "topLeft": "16px",
+          "topRight": "0px",
+          "direction": "rtl"
+        },
+        "[data-md3-navigation-backdrop]": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollWidth": 1200,
+          "clientWidth": 1200,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "block",
+          "background": "color(srgb 0 0 0 / 0.32)",
+          "color": "rgb(226, 231, 217)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "rtl"
+        },
+        "[data-testid=\"item-0\"]": {
+          "x": 840,
+          "y": 68,
+          "width": 360,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(188, 194, 177)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "rtl"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-surface]": {
+          "x": 852,
+          "y": 68,
+          "width": 336,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 336,
+          "clientWidth": 336,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(188, 194, 177)",
+          "topLeft": "9999px",
+          "topRight": "9999px",
+          "direction": "rtl"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-icon]": {
+          "x": 1148,
+          "y": 84,
+          "width": 24,
+          "height": 24,
+          "scrollHeight": 24,
+          "clientHeight": 24,
+          "scrollWidth": 24,
+          "clientWidth": 24,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(188, 194, 177)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "rtl"
+        },
+        "[data-testid=\"item-1\"] [data-md3-navigation-inline-label] > span": {
+          "x": 1095.816650390625,
+          "y": 142,
+          "width": 40.18333435058594,
+          "height": 20,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "scrollWidth": 40,
+          "clientWidth": 40,
+          "whiteSpace": "normal",
+          "fontSize": "14px",
+          "display": "block",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(167, 173, 160)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "rtl"
+        }
+      }
+    },
+    {
+      "name": "gate host=early",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "firefox early custom container",
+      "pass": false,
+      "data": {
+        "ancestors": [
+          "_r_0_",
+          "DIV",
+          "_r_2_",
+          "DIV",
+          "root",
+          "BODY",
+          "HTML"
+        ]
+      }
+    },
+    {
+      "name": "gate host=late",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "firefox late custom container",
+      "pass": false,
+      "data": {
+        "ancestors": [
+          "_r_0_",
+          "DIV",
+          "_r_2_",
+          "DIV",
+          "root",
+          "BODY",
+          "HTML"
+        ]
+      }
+    },
+    {
+      "name": "gate variant=standard",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "webkit default dimensions",
+      "pass": false,
+      "data": {
+        "#qa-drawer": {
+          "x": 21,
+          "y": 132.875,
+          "width": 358,
+          "height": 498,
+          "scrollHeight": 498,
+          "clientHeight": 498,
+          "scrollWidth": 358,
+          "clientWidth": 358,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "flex",
+          "background": "rgb(253, 247, 254)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-popup]": null,
+        "[data-md3-navigation-backdrop]": null,
+        "[data-testid=\"item-0\"]": {
+          "x": 21,
+          "y": 200.875,
+          "width": 358,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 358,
+          "clientWidth": 358,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-surface]": {
+          "x": 33,
+          "y": 200.875,
+          "width": 334,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 334,
+          "clientWidth": 334,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "9999px",
+          "topRight": "9999px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-icon]": {
+          "x": 49,
+          "y": 216.875,
+          "width": 24,
+          "height": 24,
+          "scrollHeight": 24,
+          "clientHeight": 24,
+          "scrollWidth": 24,
+          "clientWidth": 24,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-1\"] [data-md3-navigation-inline-label] > span": {
+          "x": 85,
+          "y": 274.875,
+          "width": 38.671875,
+          "height": 20,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "scrollWidth": 39,
+          "clientWidth": 39,
+          "whiteSpace": "normal",
+          "fontSize": "14px",
+          "display": "block",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "name": "webkit fresh keyboard entry",
+      "pass": true,
+      "data": [
+        "final",
+        "item-0"
+      ]
+    },
+    {
+      "name": "webkit arrow focus no selection",
+      "pass": true,
+      "data": {
+        "active": "item-1",
+        "log": [],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "webkit Tab exits destinations",
+      "pass": true,
+      "data": {
+        "active": "Drawer note",
+        "log": [
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 993
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "webkit ShiftTab exits standard",
+      "pass": true,
+      "data": {
+        "active": "final",
+        "log": [
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 993
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "gate variant=standard&hidden",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "webkit native hidden and ref",
+      "pass": true,
+      "data": {
+        "drawer": "none",
+        "native": "none",
+        "ref": {
+          "rootTag": "NAV"
+        },
+        "prop": "forwarded"
+      }
+    },
+    {
+      "name": "gate variant=standard",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "webkit pointer-first arrows",
+      "pass": true,
+      "data": {
+        "active": "item-2",
+        "log": [
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 782
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "webkit repeat selected event count",
+      "pass": true,
+      "data": {
+        "active": "item-1",
+        "log": [
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 782
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "gate variant=standard&holdSelection",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "webkit controlled hold",
+      "pass": true,
+      "data": {
+        "active": "item-1",
+        "log": [
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 755
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "gate variant=standard&cancelSelection",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "webkit canceled selection",
+      "pass": true,
+      "data": {
+        "active": "item-1",
+        "log": [
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 774
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "gate keepMounted",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "webkit initial focus",
+      "pass": true,
+      "data": {
+        "active": "item-0",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 779
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1317
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "webkit modal dimensions",
+      "pass": true,
+      "data": {
+        "#qa-drawer": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "flex",
+          "background": "rgb(248, 241, 250)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-popup]": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "block",
+          "background": "rgb(248, 241, 250)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-backdrop]": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollWidth": 1200,
+          "clientWidth": 1200,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "block",
+          "background": "color(srgb 0 0 0 / 0.32)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"]": {
+          "x": 0,
+          "y": 68,
+          "width": 360,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-surface]": {
+          "x": 12,
+          "y": 68,
+          "width": 336,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 336,
+          "clientWidth": 336,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "9999px",
+          "topRight": "9999px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-icon]": {
+          "x": 28,
+          "y": 84,
+          "width": 24,
+          "height": 24,
+          "scrollHeight": 24,
+          "clientHeight": 24,
+          "scrollWidth": 24,
+          "clientWidth": 24,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-1\"] [data-md3-navigation-inline-label] > span": {
+          "x": 64,
+          "y": 142,
+          "width": 38.671875,
+          "height": 20,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "scrollWidth": 39,
+          "clientWidth": 39,
+          "whiteSpace": "normal",
+          "fontSize": "14px",
+          "display": "block",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "name": "webkit backward containment",
+      "pass": true,
+      "data": {
+        "active": "close-app",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 779
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1317
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "webkit forward containment",
+      "pass": true,
+      "data": {
+        "active": "item-0",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 779
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1317
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "webkit restored opener",
+      "pass": true,
+      "data": {
+        "active": "opener",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 779
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1317
+          },
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 1710
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 2110
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 2110
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2270
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "webkit nested Escape preserves drawer",
+      "pass": true,
+      "data": {
+        "active": "nested-trigger",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 779
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1317
+          },
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 1710
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 2110
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 2110
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2270
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 2323
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "webkit backdrop reason",
+      "pass": true,
+      "data": {
+        "active": "opener",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 779
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1317
+          },
+          {
+            "type": "selection",
+            "data": {
+              "next": "item-1",
+              "event": "click"
+            },
+            "time": 1710
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 2110
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 2110
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2270
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 2323
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "backdropClick",
+              "event": "click"
+            },
+            "time": 2746
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "click"
+            },
+            "time": 2746
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 2921
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "gate cancelClose",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "webkit retain cancelClose",
+      "pass": true,
+      "data": {
+        "active": "item-0",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 720
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1251
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1344
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "gate cancelClose=prevent",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "webkit retain cancelClose=prevent",
+      "pass": true,
+      "data": {
+        "active": "item-0",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 743
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1273
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1369
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "gate disableEscape",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "webkit retain disableEscape",
+      "pass": true,
+      "data": {
+        "active": "item-0",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 753
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1284
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "gate initial=input&final",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "webkit initialFocus ref",
+      "pass": true,
+      "data": {
+        "active": "Drawer note",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 786
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1311
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 0,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "webkit finalFocus ref",
+      "pass": true,
+      "data": {
+        "active": "final",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 786
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1311
+          },
+          {
+            "type": "close",
+            "data": {
+              "reason": "escapeKeyDown",
+              "event": "keydown"
+            },
+            "time": 1510
+          },
+          {
+            "type": "openChange",
+            "data": {
+              "next": false,
+              "event": "keydown"
+            },
+            "time": 1510
+          },
+          {
+            "type": "complete",
+            "data": false,
+            "time": 1678
+          }
+        ],
+        "refs": {},
+        "scrollY": 0,
+        "bodyOverflow": "visible"
+      }
+    },
+    {
+      "name": "gate long&constrained&large",
+      "pass": true,
+      "data": {
+        "innerWidth": 320,
+        "innerHeight": 568,
+        "cssWidth": 320,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "webkit compact width and scrim",
+      "pass": true,
+      "data": {
+        "#qa-drawer": {
+          "x": 0,
+          "y": 0,
+          "width": 264,
+          "height": 568,
+          "scrollHeight": 2220,
+          "clientHeight": 568,
+          "scrollWidth": 434,
+          "clientWidth": 264,
+          "whiteSpace": "normal",
+          "fontSize": "32px",
+          "display": "flex",
+          "background": "rgb(248, 241, 250)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-popup]": {
+          "x": 0,
+          "y": 0,
+          "width": 264,
+          "height": 568,
+          "scrollHeight": 568,
+          "clientHeight": 568,
+          "scrollWidth": 264,
+          "clientWidth": 264,
+          "whiteSpace": "normal",
+          "fontSize": "32px",
+          "display": "block",
+          "background": "rgb(248, 241, 250)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-backdrop]": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 568,
+          "scrollHeight": 568,
+          "clientHeight": 568,
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "whiteSpace": "normal",
+          "fontSize": "32px",
+          "display": "block",
+          "background": "color(srgb 0 0 0 / 0.32)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"]": {
+          "x": 0,
+          "y": 68,
+          "width": 264,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 264,
+          "clientWidth": 264,
+          "whiteSpace": "normal",
+          "fontSize": "24px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-surface]": {
+          "x": 12,
+          "y": 68,
+          "width": 240,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "whiteSpace": "normal",
+          "fontSize": "24px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "9999px",
+          "topRight": "9999px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-icon]": {
+          "x": 28,
+          "y": 84,
+          "width": 24,
+          "height": 24,
+          "scrollHeight": 24,
+          "clientHeight": 24,
+          "scrollWidth": 24,
+          "clientWidth": 24,
+          "whiteSpace": "normal",
+          "fontSize": "24px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-1\"] [data-md3-navigation-inline-label] > span": {
+          "x": 64,
+          "y": 124,
+          "width": 172,
+          "height": 240,
+          "scrollHeight": 240,
+          "clientHeight": 240,
+          "scrollWidth": 172,
+          "clientWidth": 172,
+          "whiteSpace": "normal",
+          "fontSize": "28px",
+          "display": "block",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "name": "webkit drawer long label single line",
+      "pass": false,
+      "data": {
+        "x": 64,
+        "y": 124,
+        "width": 172,
+        "height": 240,
+        "scrollHeight": 240,
+        "clientHeight": 240,
+        "scrollWidth": 172,
+        "clientWidth": 172,
+        "whiteSpace": "normal",
+        "fontSize": "28px",
+        "display": "block",
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(52, 49, 58)",
+        "topLeft": "0px",
+        "topRight": "0px",
+        "direction": "ltr"
+      }
+    },
+    {
+      "name": "webkit arrow scroll keeps page still",
+      "pass": false,
+      "data": {
+        "active": "item-23",
+        "log": [
+          {
+            "type": "openChange",
+            "data": {
+              "next": true,
+              "event": "click"
+            },
+            "time": 784
+          },
+          {
+            "type": "complete",
+            "data": true,
+            "time": 1352
+          }
+        ],
+        "refs": {
+          "rootTag": "NAV"
+        },
+        "scrollY": 328,
+        "bodyOverflow": "hidden"
+      }
+    },
+    {
+      "name": "webkit resize anchored",
+      "pass": true,
+      "data": {
+        "#qa-drawer": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 768,
+          "scrollHeight": 1780,
+          "clientHeight": 768,
+          "scrollWidth": 434,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "32px",
+          "display": "flex",
+          "background": "rgb(248, 241, 250)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-popup]": {
+          "x": 0,
+          "y": 0,
+          "width": 360,
+          "height": 768,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "32px",
+          "display": "block",
+          "background": "rgb(248, 241, 250)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "16px",
+          "direction": "ltr"
+        },
+        "[data-md3-navigation-backdrop]": {
+          "x": 0,
+          "y": 0,
+          "width": 1024,
+          "height": 768,
+          "scrollHeight": 768,
+          "clientHeight": 768,
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "whiteSpace": "normal",
+          "fontSize": "32px",
+          "display": "block",
+          "background": "color(srgb 0 0 0 / 0.32)",
+          "color": "rgb(52, 49, 58)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"]": {
+          "x": -28,
+          "y": -944,
+          "width": 360,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "24px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-surface]": {
+          "x": -16,
+          "y": -944,
+          "width": 336,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 336,
+          "clientWidth": 336,
+          "whiteSpace": "normal",
+          "fontSize": "24px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "9999px",
+          "topRight": "9999px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-icon]": {
+          "x": 0,
+          "y": -928,
+          "width": 24,
+          "height": 24,
+          "scrollHeight": 24,
+          "clientHeight": 24,
+          "scrollWidth": 24,
+          "clientWidth": 24,
+          "whiteSpace": "normal",
+          "fontSize": "24px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(85, 79, 99)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        },
+        "[data-testid=\"item-1\"] [data-md3-navigation-inline-label] > span": {
+          "x": 36,
+          "y": -888,
+          "width": 268,
+          "height": 160,
+          "scrollHeight": 160,
+          "clientHeight": 160,
+          "scrollWidth": 268,
+          "clientWidth": 268,
+          "whiteSpace": "normal",
+          "fontSize": "28px",
+          "display": "block",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(97, 93, 104)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "ltr"
+        }
+      }
+    },
+    {
+      "name": "gate dir=rtl&scheme=dark&brand=forest&constrained",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "webkit RTL anchoring",
+      "pass": true,
+      "data": {
+        "#qa-drawer": {
+          "x": 840,
+          "y": 0,
+          "width": 360,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "flex",
+          "background": "rgb(17, 20, 14)",
+          "color": "rgb(167, 173, 160)",
+          "topLeft": "16px",
+          "topRight": "0px",
+          "direction": "rtl"
+        },
+        "[data-md3-navigation-popup]": {
+          "x": 840,
+          "y": 0,
+          "width": 360,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "block",
+          "background": "rgb(17, 20, 14)",
+          "color": "rgb(226, 231, 217)",
+          "topLeft": "16px",
+          "topRight": "0px",
+          "direction": "rtl"
+        },
+        "[data-md3-navigation-backdrop]": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 900,
+          "scrollHeight": 900,
+          "clientHeight": 900,
+          "scrollWidth": 1200,
+          "clientWidth": 1200,
+          "whiteSpace": "normal",
+          "fontSize": "16px",
+          "display": "block",
+          "background": "color(srgb 0 0 0 / 0.32)",
+          "color": "rgb(226, 231, 217)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "rtl"
+        },
+        "[data-testid=\"item-0\"]": {
+          "x": 840,
+          "y": 68,
+          "width": 360,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(188, 194, 177)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "rtl"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-surface]": {
+          "x": 852,
+          "y": 68,
+          "width": 336,
+          "height": 56,
+          "scrollHeight": 56,
+          "clientHeight": 56,
+          "scrollWidth": 336,
+          "clientWidth": 336,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(188, 194, 177)",
+          "topLeft": "9999px",
+          "topRight": "9999px",
+          "direction": "rtl"
+        },
+        "[data-testid=\"item-0\"] [data-md3-navigation-icon]": {
+          "x": 1148,
+          "y": 84,
+          "width": 24,
+          "height": 24,
+          "scrollHeight": 24,
+          "clientHeight": 24,
+          "scrollWidth": 24,
+          "clientWidth": 24,
+          "whiteSpace": "normal",
+          "fontSize": "12px",
+          "display": "flex",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(188, 194, 177)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "rtl"
+        },
+        "[data-testid=\"item-1\"] [data-md3-navigation-inline-label] > span": {
+          "x": 1095.796875,
+          "y": 142,
+          "width": 40.203125,
+          "height": 20,
+          "scrollHeight": 20,
+          "clientHeight": 20,
+          "scrollWidth": 40,
+          "clientWidth": 40,
+          "whiteSpace": "normal",
+          "fontSize": "14px",
+          "display": "block",
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(226, 231, 217)",
+          "topLeft": "0px",
+          "topRight": "0px",
+          "direction": "rtl"
+        }
+      }
+    },
+    {
+      "name": "gate host=early",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "webkit early custom container",
+      "pass": false,
+      "data": {
+        "ancestors": [
+          "_r_0_",
+          "DIV",
+          "_r_2_",
+          "DIV",
+          "root",
+          "BODY",
+          "HTML"
+        ]
+      }
+    },
+    {
+      "name": "gate host=late",
+      "pass": true,
+      "data": {
+        "innerWidth": 1200,
+        "innerHeight": 900,
+        "cssWidth": 1200,
+        "version": "nd-v1"
+      }
+    },
+    {
+      "name": "webkit late custom container",
+      "pass": false,
+      "data": {
+        "ancestors": [
+          "_r_0_",
+          "DIV",
+          "_r_2_",
+          "DIV",
+          "root",
+          "BODY",
+          "HTML"
+        ]
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "built-storybook",
+      "start": "2026-11-29T21:16:43.458Z",
+      "status": "completed"
+    },
+    {
+      "name": "chromium-standard-keyboard",
+      "start": "2026-11-29T21:16:44.808Z",
+      "status": "completed"
+    },
+    {
+      "name": "chromium-pointer-first-selection",
+      "start": "2026-11-29T21:16:46.483Z",
+      "status": "completed"
+    },
+    {
+      "name": "chromium-modal-focus-state",
+      "start": "2026-11-29T21:16:48.366Z",
+      "status": "completed"
+    },
+    {
+      "name": "chromium-optouts-cancellation",
+      "start": "2026-11-29T21:16:50.968Z",
+      "status": "completed"
+    },
+    {
+      "name": "chromium-boundaries",
+      "start": "2026-11-29T21:16:57.271Z",
+      "status": "completed"
+    },
+    {
+      "name": "chromium-custom-host",
+      "start": "2026-11-29T21:17:01.012Z",
+      "status": "completed"
+    },
+    {
+      "name": "firefox-standard-keyboard",
+      "start": "2026-11-29T21:17:04.987Z",
+      "status": "completed"
+    },
+    {
+      "name": "firefox-pointer-first-selection",
+      "start": "2026-11-29T21:17:07.134Z",
+      "status": "completed"
+    },
+    {
+      "name": "firefox-modal-focus-state",
+      "start": "2026-11-29T21:17:09.535Z",
+      "status": "completed"
+    },
+    {
+      "name": "firefox-optouts-cancellation",
+      "start": "2026-11-29T21:17:12.385Z",
+      "status": "completed"
+    },
+    {
+      "name": "firefox-boundaries",
+      "start": "2026-11-29T21:17:19.122Z",
+      "status": "completed"
+    },
+    {
+      "name": "firefox-custom-host",
+      "start": "2026-11-29T21:17:23.132Z",
+      "status": "completed"
+    },
+    {
+      "name": "webkit-standard-keyboard",
+      "start": "2026-11-29T21:17:27.256Z",
+      "status": "completed"
+    },
+    {
+      "name": "webkit-pointer-first-selection",
+      "start": "2026-11-29T21:17:29.435Z",
+      "status": "completed"
+    },
+    {
+      "name": "webkit-modal-focus-state",
+      "start": "2026-11-29T21:17:31.810Z",
+      "status": "completed"
+    },
+    {
+      "name": "webkit-optouts-cancellation",
+      "start": "2026-11-29T21:17:34.746Z",
+      "status": "completed"
+    },
+    {
+      "name": "webkit-boundaries",
+      "start": "2026-11-29T21:17:41.506Z",
+      "status": "completed"
+    },
+    {
+      "name": "webkit-custom-host",
+      "start": "2026-11-29T21:17:45.542Z",
+      "status": "completed"
+    }
+  ],
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "console": [],
+  "videos": [],
+  "firstUiCheckAt": "2026-11-29T21:16:43.312Z",
+  "storyAX": "- dialog \"Mail navigation\":\n  - navigation \"Mail navigation\":\n    - text: Mail\n    - button \"Inbox 24\"\n    - button \"Saved\"\n    - button \"Explore\"\n    - separator\n    - button \"Settings\"\n    - button \"Unavailable\" [disabled]",
+  "chromiumstandardAxe": [],
+  "chromiumstandardAX": "- navigation \"Mail destinations\":\n  - text: Mail navigation\n  - button \"Inbox 24\"\n  - button \"Saved\"\n  - button \"Settings\"\n  - button \"Unavailable\" [disabled]\n  - textbox \"Drawer note\": original\n  - button \"More options\"",
+  "chromiummodalAxe": [],
+  "chromiummodalAX": "- dialog \"Mail destinations\":\n  - navigation \"Mail destinations\":\n    - text: Mail navigation\n    - button \"Inbox 24\"\n    - button \"Saved\"\n    - button \"Settings\"\n    - button \"Unavailable\" [disabled]\n    - textbox \"Drawer note\": retained\n    - button \"More options\"\n    - button \"Close drawer\"",
+  "chromiumlongGeometry": {
+    "#qa-drawer": {
+      "x": 0,
+      "y": 0,
+      "width": 264,
+      "height": 568,
+      "scrollHeight": 2208,
+      "clientHeight": 568,
+      "scrollWidth": 370,
+      "clientWidth": 264,
+      "whiteSpace": "normal",
+      "fontSize": "32px",
+      "display": "flex",
+      "background": "rgb(248, 241, 250)",
+      "color": "rgb(97, 93, 104)",
+      "topLeft": "0px",
+      "topRight": "16px",
+      "direction": "ltr"
+    },
+    "[data-md3-navigation-popup]": {
+      "x": 0,
+      "y": 0,
+      "width": 264,
+      "height": 568,
+      "scrollHeight": 568,
+      "clientHeight": 568,
+      "scrollWidth": 264,
+      "clientWidth": 264,
+      "whiteSpace": "normal",
+      "fontSize": "32px",
+      "display": "block",
+      "background": "rgb(248, 241, 250)",
+      "color": "rgb(52, 49, 58)",
+      "topLeft": "0px",
+      "topRight": "16px",
+      "direction": "ltr"
+    },
+    "[data-md3-navigation-backdrop]": {
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 568,
+      "scrollHeight": 568,
+      "clientHeight": 568,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "whiteSpace": "normal",
+      "fontSize": "32px",
+      "display": "block",
+      "background": "color(srgb 0 0 0 / 0.32)",
+      "color": "rgb(52, 49, 58)",
+      "topLeft": "0px",
+      "topRight": "0px",
+      "direction": "ltr"
+    },
+    "[data-testid=\"item-0\"]": {
+      "x": 0,
+      "y": 68,
+      "width": 264,
+      "height": 56,
+      "scrollHeight": 56,
+      "clientHeight": 56,
+      "scrollWidth": 264,
+      "clientWidth": 264,
+      "whiteSpace": "normal",
+      "fontSize": "24px",
+      "display": "flex",
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(85, 79, 99)",
+      "topLeft": "0px",
+      "topRight": "0px",
+      "direction": "ltr"
+    },
+    "[data-testid=\"item-0\"] [data-md3-navigation-surface]": {
+      "x": 12,
+      "y": 68,
+      "width": 240,
+      "height": 56,
+      "scrollHeight": 56,
+      "clientHeight": 56,
+      "scrollWidth": 240,
+      "clientWidth": 240,
+      "whiteSpace": "normal",
+      "fontSize": "24px",
+      "display": "flex",
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(85, 79, 99)",
+      "topLeft": "9999px",
+      "topRight": "9999px",
+      "direction": "ltr"
+    },
+    "[data-testid=\"item-0\"] [data-md3-navigation-icon]": {
+      "x": 28,
+      "y": 84,
+      "width": 24,
+      "height": 24,
+      "scrollHeight": 24,
+      "clientHeight": 24,
+      "scrollWidth": 24,
+      "clientWidth": 24,
+      "whiteSpace": "normal",
+      "fontSize": "24px",
+      "display": "flex",
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(85, 79, 99)",
+      "topLeft": "0px",
+      "topRight": "0px",
+      "direction": "ltr"
+    },
+    "[data-testid=\"item-1\"] [data-md3-navigation-inline-label] > span": {
+      "x": 64,
+      "y": 124,
+      "width": 172,
+      "height": 240,
+      "scrollHeight": 240,
+      "clientHeight": 240,
+      "scrollWidth": 172,
+      "clientWidth": 172,
+      "whiteSpace": "normal",
+      "fontSize": "28px",
+      "display": "block",
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(97, 93, 104)",
+      "topLeft": "0px",
+      "topRight": "0px",
+      "direction": "ltr"
+    }
+  },
+  "chromiumendState": {
+    "active": "item-23",
+    "log": [
+      {
+        "type": "openChange",
+        "data": {
+          "next": true,
+          "event": "click"
+        },
+        "time": 661.8999999761581
+      },
+      {
+        "type": "complete",
+        "data": true,
+        "time": 1209
+      }
+    ],
+    "refs": {
+      "rootTag": "NAV"
+    },
+    "scrollY": 60,
+    "bodyOverflow": "hidden"
+  },
+  "chromiumforcedColors": {
+    "match": true,
+    "adjust": true
+  },
+  "firefoxstandardAxe": [],
+  "firefoxstandardAX": "- navigation \"Mail destinations\":\n  - text: Mail navigation\n  - button \"Inbox 24\"\n  - button \"Saved\"\n  - button \"Settings\"\n  - button \"Unavailable\" [disabled]\n  - textbox \"Drawer note\": original\n  - button \"More options\"",
+  "firefoxmodalAxe": [],
+  "firefoxmodalAX": "- dialog \"Mail destinations\":\n  - navigation \"Mail destinations\":\n    - text: Mail navigation\n    - button \"Inbox 24\"\n    - button \"Saved\"\n    - button \"Settings\"\n    - button \"Unavailable\" [disabled]\n    - textbox \"Drawer note\": retained\n    - button \"More options\"\n    - button \"Close drawer\"",
+  "firefoxlongGeometry": {
+    "#qa-drawer": {
+      "x": 0,
+      "y": 0,
+      "width": 264,
+      "height": 568,
+      "scrollHeight": 2208,
+      "clientHeight": 568,
+      "scrollWidth": 425,
+      "clientWidth": 264,
+      "whiteSpace": "normal",
+      "fontSize": "32px",
+      "display": "flex",
+      "background": "rgb(248, 241, 250)",
+      "color": "rgb(97, 93, 104)",
+      "topLeft": "0px",
+      "topRight": "16px",
+      "direction": "ltr"
+    },
+    "[data-md3-navigation-popup]": {
+      "x": 0,
+      "y": 0,
+      "width": 264,
+      "height": 568,
+      "scrollHeight": 568,
+      "clientHeight": 568,
+      "scrollWidth": 264,
+      "clientWidth": 264,
+      "whiteSpace": "normal",
+      "fontSize": "32px",
+      "display": "block",
+      "background": "rgb(248, 241, 250)",
+      "color": "rgb(52, 49, 58)",
+      "topLeft": "0px",
+      "topRight": "16px",
+      "direction": "ltr"
+    },
+    "[data-md3-navigation-backdrop]": {
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 568,
+      "scrollHeight": 568,
+      "clientHeight": 568,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "whiteSpace": "normal",
+      "fontSize": "32px",
+      "display": "block",
+      "background": "color(srgb 0 0 0 / 0.32)",
+      "color": "rgb(52, 49, 58)",
+      "topLeft": "0px",
+      "topRight": "0px",
+      "direction": "ltr"
+    },
+    "[data-testid=\"item-0\"]": {
+      "x": 0,
+      "y": 68,
+      "width": 264,
+      "height": 56,
+      "scrollHeight": 56,
+      "clientHeight": 56,
+      "scrollWidth": 264,
+      "clientWidth": 264,
+      "whiteSpace": "normal",
+      "fontSize": "24px",
+      "display": "flex",
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(85, 79, 99)",
+      "topLeft": "0px",
+      "topRight": "0px",
+      "direction": "ltr"
+    },
+    "[data-testid=\"item-0\"] [data-md3-navigation-surface]": {
+      "x": 12,
+      "y": 68,
+      "width": 240,
+      "height": 56,
+      "scrollHeight": 56,
+      "clientHeight": 56,
+      "scrollWidth": 240,
+      "clientWidth": 240,
+      "whiteSpace": "normal",
+      "fontSize": "24px",
+      "display": "flex",
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(85, 79, 99)",
+      "topLeft": "9999px",
+      "topRight": "9999px",
+      "direction": "ltr"
+    },
+    "[data-testid=\"item-0\"] [data-md3-navigation-icon]": {
+      "x": 28,
+      "y": 84,
+      "width": 24,
+      "height": 24,
+      "scrollHeight": 24,
+      "clientHeight": 24,
+      "scrollWidth": 24,
+      "clientWidth": 24,
+      "whiteSpace": "normal",
+      "fontSize": "24px",
+      "display": "flex",
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(85, 79, 99)",
+      "topLeft": "0px",
+      "topRight": "0px",
+      "direction": "ltr"
+    },
+    "[data-testid=\"item-1\"] [data-md3-navigation-inline-label] > span": {
+      "x": 64,
+      "y": 124,
+      "width": 172,
+      "height": 240,
+      "scrollHeight": 240,
+      "clientHeight": 240,
+      "scrollWidth": 172,
+      "clientWidth": 172,
+      "whiteSpace": "normal",
+      "fontSize": "28px",
+      "display": "block",
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(97, 93, 104)",
+      "topLeft": "0px",
+      "topRight": "0px",
+      "direction": "ltr"
+    }
+  },
+  "firefoxendState": {
+    "active": "item-23",
+    "log": [
+      {
+        "type": "openChange",
+        "data": {
+          "next": true,
+          "event": "click"
+        },
+        "time": 784
+      },
+      {
+        "type": "complete",
+        "data": true,
+        "time": 1322
+      }
+    ],
+    "refs": {
+      "rootTag": "NAV"
+    },
+    "scrollY": 306,
+    "bodyOverflow": "hidden"
+  },
+  "firefoxforcedColors": {
+    "match": true,
+    "adjust": true
+  },
+  "webkitstandardAxe": [],
+  "webkitstandardAX": "- navigation \"Mail destinations\":\n  - text: Mail navigation\n  - button \"Inbox 24\"\n  - button \"Saved\"\n  - button \"Settings\"\n  - button \"Unavailable\" [disabled]\n  - textbox \"Drawer note\": original\n  - button \"More options\"",
+  "webkitmodalAxe": [
+    {
+      "id": "aria-command-name",
+      "impact": "serious",
+      "tags": [
+        "cat.aria",
+        "wcag2a",
+        "wcag412",
+        "TTv5",
+        "TT6.a",
+        "EN-301-549",
+        "EN-9.4.1.2",
+        "ACT",
+        "RGAAv4",
+        "RGAA-11.9.1"
+      ],
+      "description": "Ensure every ARIA button, link and menuitem has an accessible name",
+      "help": "ARIA commands must have an accessible name",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-command-name?application=playwright",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have text that is visible to screen readers"
+            },
+            {
+              "id": "aria-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "aria-label attribute does not exist or is empty"
+            },
+            {
+              "id": "aria-labelledby",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+            },
+            {
+              "id": "non-empty-title",
+              "data": {
+                "messageKey": "noAttr"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has no title attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span data-type=\"inside\" tabindex=\"0\" data-base-ui-focus-guard=\"\" role=\"button\" data-base-ui-inert=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>",
+          "target": [
+            "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(1)"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        },
+        {
+          "any": [
+            {
+              "id": "has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have text that is visible to screen readers"
+            },
+            {
+              "id": "aria-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "aria-label attribute does not exist or is empty"
+            },
+            {
+              "id": "aria-labelledby",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+            },
+            {
+              "id": "non-empty-title",
+              "data": {
+                "messageKey": "noAttr"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has no title attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span data-type=\"inside\" tabindex=\"0\" data-base-ui-focus-guard=\"\" role=\"button\" data-base-ui-inert=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>",
+          "target": [
+            "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(3)"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+        }
+      ]
+    }
+  ],
+  "webkitmodalAX": "- button\n- dialog \"Mail destinations\":\n  - navigation \"Mail destinations\":\n    - text: Mail navigation\n    - button \"Inbox 24\"\n    - button \"Saved\"\n    - button \"Settings\"\n    - button \"Unavailable\" [disabled]\n    - textbox \"Drawer note\": retained\n    - button \"More options\"\n    - button \"Close drawer\"\n- button",
+  "webkitlongGeometry": {
+    "#qa-drawer": {
+      "x": 0,
+      "y": 0,
+      "width": 264,
+      "height": 568,
+      "scrollHeight": 2220,
+      "clientHeight": 568,
+      "scrollWidth": 434,
+      "clientWidth": 264,
+      "whiteSpace": "normal",
+      "fontSize": "32px",
+      "display": "flex",
+      "background": "rgb(248, 241, 250)",
+      "color": "rgb(97, 93, 104)",
+      "topLeft": "0px",
+      "topRight": "16px",
+      "direction": "ltr"
+    },
+    "[data-md3-navigation-popup]": {
+      "x": 0,
+      "y": 0,
+      "width": 264,
+      "height": 568,
+      "scrollHeight": 568,
+      "clientHeight": 568,
+      "scrollWidth": 264,
+      "clientWidth": 264,
+      "whiteSpace": "normal",
+      "fontSize": "32px",
+      "display": "block",
+      "background": "rgb(248, 241, 250)",
+      "color": "rgb(52, 49, 58)",
+      "topLeft": "0px",
+      "topRight": "16px",
+      "direction": "ltr"
+    },
+    "[data-md3-navigation-backdrop]": {
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 568,
+      "scrollHeight": 568,
+      "clientHeight": 568,
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "whiteSpace": "normal",
+      "fontSize": "32px",
+      "display": "block",
+      "background": "color(srgb 0 0 0 / 0.32)",
+      "color": "rgb(52, 49, 58)",
+      "topLeft": "0px",
+      "topRight": "0px",
+      "direction": "ltr"
+    },
+    "[data-testid=\"item-0\"]": {
+      "x": 0,
+      "y": 68,
+      "width": 264,
+      "height": 56,
+      "scrollHeight": 56,
+      "clientHeight": 56,
+      "scrollWidth": 264,
+      "clientWidth": 264,
+      "whiteSpace": "normal",
+      "fontSize": "24px",
+      "display": "flex",
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(85, 79, 99)",
+      "topLeft": "0px",
+      "topRight": "0px",
+      "direction": "ltr"
+    },
+    "[data-testid=\"item-0\"] [data-md3-navigation-surface]": {
+      "x": 12,
+      "y": 68,
+      "width": 240,
+      "height": 56,
+      "scrollHeight": 56,
+      "clientHeight": 56,
+      "scrollWidth": 240,
+      "clientWidth": 240,
+      "whiteSpace": "normal",
+      "fontSize": "24px",
+      "display": "flex",
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(85, 79, 99)",
+      "topLeft": "9999px",
+      "topRight": "9999px",
+      "direction": "ltr"
+    },
+    "[data-testid=\"item-0\"] [data-md3-navigation-icon]": {
+      "x": 28,
+      "y": 84,
+      "width": 24,
+      "height": 24,
+      "scrollHeight": 24,
+      "clientHeight": 24,
+      "scrollWidth": 24,
+      "clientWidth": 24,
+      "whiteSpace": "normal",
+      "fontSize": "24px",
+      "display": "flex",
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(85, 79, 99)",
+      "topLeft": "0px",
+      "topRight": "0px",
+      "direction": "ltr"
+    },
+    "[data-testid=\"item-1\"] [data-md3-navigation-inline-label] > span": {
+      "x": 64,
+      "y": 124,
+      "width": 172,
+      "height": 240,
+      "scrollHeight": 240,
+      "clientHeight": 240,
+      "scrollWidth": 172,
+      "clientWidth": 172,
+      "whiteSpace": "normal",
+      "fontSize": "28px",
+      "display": "block",
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(52, 49, 58)",
+      "topLeft": "0px",
+      "topRight": "0px",
+      "direction": "ltr"
+    }
+  },
+  "webkitendState": {
+    "active": "item-23",
+    "log": [
+      {
+        "type": "openChange",
+        "data": {
+          "next": true,
+          "event": "click"
+        },
+        "time": 784
+      },
+      {
+        "type": "complete",
+        "data": true,
+        "time": 1352
+      }
+    ],
+    "refs": {
+      "rootTag": "NAV"
+    },
+    "scrollY": 328,
+    "bodyOverflow": "hidden"
+  },
+  "webkitforcedColors": {
+    "match": true,
+    "adjust": false
+  },
+  "finishedAt": "2026-11-29T21:17:48.817Z"
+}

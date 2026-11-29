@@ -1,0 +1,162 @@
+{
+  "component": "DialogContent",
+  "slug": "dialog-content",
+  "overall": "FAIL",
+  "discoverySavedAt": "2026-11-28T22:47:38.440Z",
+  "firstUiCheckAt": "2026-11-28T22:50:49.010Z",
+  "reportSavedAt": "2026-11-28T23:00:47.609Z",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "PASS",
+      "evidence": "DC-01/02/07/09 native props/ref/hidden/divider/form outcomes.",
+      "limits": "Finite native-div contract; no polymorphic API."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": "DC-F01 default reading journey blocked; nested/task value scopes pass.",
+      "limits": "Root full dismissal audit is independently owned."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "PASS",
+      "evidence": "DC-03/06/07/11;26 state/native-frame images actually viewed.",
+      "limits": "No Figma or baseline approval."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "PASS",
+      "evidence": "DC-10 Chromium normal88/reduced52 paired samples, no violations; native decoded frames viewed.",
+      "limits": "Intrinsic motion N/A static body; Firefox/WebKit intermediate motion unverified."
+    },
+    {
+      "category": "Layout stability",
+      "status": "PASS",
+      "evidence": "DC-04/06/10 scroll sibling stability, paired containment/order, reflow/resize.",
+      "limits": "Sampled frames, no continuous/sub-frame claim."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": "DC-13 serious axe scrollable-region-focusable and actual keyboard failure.",
+      "limits": "No complete assistive-technology certification."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": "Default body inaccessible in all3; explicit tabindex0/child controls work.",
+      "limits": "Any legitimate alternative route acceptable; no universal extra-tabstop rule."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": "Emulated Chromium native gestures0→2611 scroll and one last-item tap event; actual390px viewport.",
+      "limits": "Physical device unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": "320x568 body200% typography,390x700,800x600,1000x720 and open resize.",
+      "limits": "True browser zoom of all chrome/arbitrary consumer content unverified."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": "Dialog plus default pure-text body keyboard failure; native form/nested/fullScreen/body-scroll/constraint scopes pass.",
+      "limits": "Other composition parts independently owned."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidence": "Light/dark/forced-colors border/readability and token/font inheritance.",
+      "limits": "Arbitrary custom themes unverified."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": "Arabic dark/enlarged320px and Firefox/WebKit compact fullScreen samples.",
+      "limits": "All locales/scripts not claimed."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "Built public Node static render and production Next actual server-authored content/no hydration console errors.",
+      "limits": "No server-visible portal claim."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "UNVERIFIED",
+      "evidence": "Built content leaf directive-free with JSX-runtime/static-style imports; production composition sampled.",
+      "limits": "Dedicated Flight/streaming/full server graph command not executed by this reviewer."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": "Chromium156.0.8078.4 / Firefox157.0 / WebKit27.2 default keyboard defect.",
+      "limits": "Finite macOS arm64 browser scope; other OS/platforms unverified."
+    }
+  ],
+  "findingsCount": 1,
+  "confirmedFindings": 1,
+  "proposals": 0,
+  "methodologyGaps": [
+    "Direct scrollTo tests bypass real keyboard operability; pure-text default scroll access must be tested independently of geometry.",
+    "Initial rich-content fixtures explicitly opted into tabindex, nearly hiding default behavior; preserved post-observation DC13 amendment expands contract without changing original limits.",
+    "Axe requires explicit browser context; implicit newPage attempt was invalid and retained, corrected rerun separate.",
+    "Large Firefox wheel input had not reached endpoint at first sampling; repeated actual wheel control established reachability. Do not count Playwright auto-scroll clicks as scroll-endpoint proof."
+  ],
+  "unverified": [
+    "Dedicated Flight/RSC streaming/full server dependency-graph checks",
+    "Firefox/WebKit intermediate parent motion",
+    "Physical touch and assistive technologies",
+    "True browser200% zoom of all chrome (body200% typography and320px reflow tested)",
+    "Other OS/browser versions and arbitrary custom themes",
+    "Full Figma/baseline parity or human approval",
+    "All user-authored two-dimensional content and custom clipped portal containers"
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/dialog-content/images/basic-short-top.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/paper-dark-rtl-large-top.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/paper-dark-rtl-large-bottom.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/fullscreen-body-large-bottom.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/storybook-long-top.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/storybook-long-bottom.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/firefox-rtl-fullscreen-bottom.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/webkit-paper-bottom.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/forced-colors-top.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/touch-bottom.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/native-video-no-preference-sheet.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/native-video-reduce-sheet.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/chromium-component-keyboard.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/chromium-component-wheel.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/chromium-focusable-keyboard.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/firefox-component-keyboard.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/webkit-component-keyboard-v2.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/webkit-focusable-keyboard-v2.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/no-title-v2.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/empty-v2.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/native-hidden-control.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/production-next-server-content.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/body-scroll-top.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/body-scroll-bottom.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/resize-narrow.png",
+    "test-results/ui-review/2026-11-28/dialog-content/images/constrained-parent-top.png"
+  ],
+  "inventorySha256": "ede90337f278b1eff7d00a815ed3f88fd4779772d21e97ad3c5274ceffef7559",
+  "artifacts": {
+    "inventory": "test-results/ui-review/2026-11-28/dialog-content/initial-inventory.md",
+    "report": "test-results/ui-review/2026-11-28/dialog-content/report.md",
+    "findings": "test-results/ui-review/2026-11-28/dialog-content/findings.json",
+    "main": "test-results/ui-review/2026-11-28/dialog-content/raw/audit.json",
+    "keyboard": "test-results/ui-review/2026-11-28/dialog-content/raw/keyboard-audit.json",
+    "webkitControlled": "test-results/ui-review/2026-11-28/dialog-content/raw/keyboard-audit-v2.json",
+    "amendment": "test-results/ui-review/2026-11-28/dialog-content/raw/amendment-dc13.json"
+  }
+}

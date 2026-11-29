@@ -1,0 +1,756 @@
+{
+  "engine": "firefox",
+  "version": "157.0",
+  "startedAt": "2026-11-29T17:35:27.324Z",
+  "checks": [
+    {
+      "name": "v3 accessible name description and axe without exclusions",
+      "status": "FAIL",
+      "error": "Error: Axe violations remain: [\"label-content-name-mismatch\"]"
+    },
+    {
+      "name": "fresh pointer entry and complete native keyboard preference comparison",
+      "status": "FAIL",
+      "error": "Error: Reverse exit mismatch: {\"back\":\"cancel\",\"backLink\":\"cancel\"}"
+    },
+    {
+      "name": "consumer disabled commit then five real interaction cycles",
+      "status": "PASS",
+      "detail": [
+        {
+          "before": {
+            "disabled": true,
+            "attr": "",
+            "native": true
+          },
+          "disabledEvents": [
+            {
+              "id": "primary",
+              "type": "pointerup",
+              "time": 372,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "pointerdown",
+              "time": 395,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "focus",
+              "time": 396
+            },
+            {
+              "id": "save",
+              "type": "pointerup",
+              "time": 396,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "click",
+              "time": 397,
+              "button": 0,
+              "detail": 1,
+              "metaKey": false,
+              "ctrlKey": false,
+              "defaultPrevented": false
+            }
+          ],
+          "enabledEvents": [
+            {
+              "id": "primary",
+              "type": "pointerup",
+              "time": 372,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "pointerdown",
+              "time": 395,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "focus",
+              "time": 396
+            },
+            {
+              "id": "save",
+              "type": "pointerup",
+              "time": 396,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "click",
+              "time": 397,
+              "button": 0,
+              "detail": 1,
+              "metaKey": false,
+              "ctrlKey": false,
+              "defaultPrevented": false
+            },
+            {
+              "id": "save",
+              "type": "blur",
+              "time": 430
+            },
+            {
+              "id": "primary",
+              "type": "pointerdown",
+              "time": 471,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "primary",
+              "type": "focus",
+              "time": 472
+            },
+            {
+              "id": "primary",
+              "type": "pointerup",
+              "time": 473,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "primary",
+              "type": "click",
+              "time": 473,
+              "button": 0,
+              "detail": 1,
+              "metaKey": false,
+              "ctrlKey": false,
+              "defaultPrevented": false
+            }
+          ]
+        },
+        {
+          "before": {
+            "disabled": true,
+            "attr": "",
+            "native": true
+          },
+          "disabledEvents": [
+            {
+              "id": "primary",
+              "type": "blur",
+              "time": 505
+            },
+            {
+              "id": "primary",
+              "type": "pointerup",
+              "time": 522,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "pointerdown",
+              "time": 547,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "focus",
+              "time": 547
+            },
+            {
+              "id": "save",
+              "type": "pointerup",
+              "time": 549,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "click",
+              "time": 549,
+              "button": 0,
+              "detail": 1,
+              "metaKey": false,
+              "ctrlKey": false,
+              "defaultPrevented": false
+            }
+          ],
+          "enabledEvents": [
+            {
+              "id": "primary",
+              "type": "blur",
+              "time": 505
+            },
+            {
+              "id": "primary",
+              "type": "pointerup",
+              "time": 522,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "pointerdown",
+              "time": 547,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "focus",
+              "time": 547
+            },
+            {
+              "id": "save",
+              "type": "pointerup",
+              "time": 549,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "click",
+              "time": 549,
+              "button": 0,
+              "detail": 1,
+              "metaKey": false,
+              "ctrlKey": false,
+              "defaultPrevented": false
+            },
+            {
+              "id": "save",
+              "type": "blur",
+              "time": 579
+            },
+            {
+              "id": "primary",
+              "type": "pointerdown",
+              "time": 612,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "primary",
+              "type": "focus",
+              "time": 613
+            },
+            {
+              "id": "primary",
+              "type": "pointerup",
+              "time": 614,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "primary",
+              "type": "click",
+              "time": 614,
+              "button": 0,
+              "detail": 1,
+              "metaKey": false,
+              "ctrlKey": false,
+              "defaultPrevented": false
+            }
+          ]
+        },
+        {
+          "before": {
+            "disabled": true,
+            "attr": "",
+            "native": true
+          },
+          "disabledEvents": [
+            {
+              "id": "primary",
+              "type": "blur",
+              "time": 638
+            },
+            {
+              "id": "primary",
+              "type": "pointerup",
+              "time": 654,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "pointerdown",
+              "time": 679,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "focus",
+              "time": 679
+            },
+            {
+              "id": "save",
+              "type": "pointerup",
+              "time": 679,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "click",
+              "time": 679,
+              "button": 0,
+              "detail": 1,
+              "metaKey": false,
+              "ctrlKey": false,
+              "defaultPrevented": false
+            }
+          ],
+          "enabledEvents": [
+            {
+              "id": "primary",
+              "type": "blur",
+              "time": 638
+            },
+            {
+              "id": "primary",
+              "type": "pointerup",
+              "time": 654,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "pointerdown",
+              "time": 679,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "focus",
+              "time": 679
+            },
+            {
+              "id": "save",
+              "type": "pointerup",
+              "time": 679,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "click",
+              "time": 679,
+              "button": 0,
+              "detail": 1,
+              "metaKey": false,
+              "ctrlKey": false,
+              "defaultPrevented": false
+            },
+            {
+              "id": "save",
+              "type": "blur",
+              "time": 704
+            },
+            {
+              "id": "primary",
+              "type": "pointerdown",
+              "time": 732,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "primary",
+              "type": "focus",
+              "time": 733
+            },
+            {
+              "id": "primary",
+              "type": "pointerup",
+              "time": 733,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "primary",
+              "type": "click",
+              "time": 734,
+              "button": 0,
+              "detail": 1,
+              "metaKey": false,
+              "ctrlKey": false,
+              "defaultPrevented": false
+            }
+          ]
+        },
+        {
+          "before": {
+            "disabled": true,
+            "attr": "",
+            "native": true
+          },
+          "disabledEvents": [
+            {
+              "id": "primary",
+              "type": "blur",
+              "time": 762
+            },
+            {
+              "id": "primary",
+              "type": "pointerup",
+              "time": 780,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "pointerdown",
+              "time": 804,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "focus",
+              "time": 804
+            },
+            {
+              "id": "save",
+              "type": "pointerup",
+              "time": 805,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "click",
+              "time": 805,
+              "button": 0,
+              "detail": 1,
+              "metaKey": false,
+              "ctrlKey": false,
+              "defaultPrevented": false
+            }
+          ],
+          "enabledEvents": [
+            {
+              "id": "primary",
+              "type": "blur",
+              "time": 762
+            },
+            {
+              "id": "primary",
+              "type": "pointerup",
+              "time": 780,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "pointerdown",
+              "time": 804,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "focus",
+              "time": 804
+            },
+            {
+              "id": "save",
+              "type": "pointerup",
+              "time": 805,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "click",
+              "time": 805,
+              "button": 0,
+              "detail": 1,
+              "metaKey": false,
+              "ctrlKey": false,
+              "defaultPrevented": false
+            },
+            {
+              "id": "save",
+              "type": "blur",
+              "time": 828
+            },
+            {
+              "id": "primary",
+              "type": "pointerdown",
+              "time": 854,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "primary",
+              "type": "focus",
+              "time": 854
+            },
+            {
+              "id": "primary",
+              "type": "pointerup",
+              "time": 855,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "primary",
+              "type": "click",
+              "time": 855,
+              "button": 0,
+              "detail": 1,
+              "metaKey": false,
+              "ctrlKey": false,
+              "defaultPrevented": false
+            }
+          ]
+        },
+        {
+          "before": {
+            "disabled": true,
+            "attr": "",
+            "native": true
+          },
+          "disabledEvents": [
+            {
+              "id": "primary",
+              "type": "blur",
+              "time": 879
+            },
+            {
+              "id": "primary",
+              "type": "pointerup",
+              "time": 896,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "pointerdown",
+              "time": 921,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "focus",
+              "time": 921
+            },
+            {
+              "id": "save",
+              "type": "pointerup",
+              "time": 922,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "click",
+              "time": 922,
+              "button": 0,
+              "detail": 1,
+              "metaKey": false,
+              "ctrlKey": false,
+              "defaultPrevented": false
+            }
+          ],
+          "enabledEvents": [
+            {
+              "id": "primary",
+              "type": "blur",
+              "time": 879
+            },
+            {
+              "id": "primary",
+              "type": "pointerup",
+              "time": 896,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "pointerdown",
+              "time": 921,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "focus",
+              "time": 921
+            },
+            {
+              "id": "save",
+              "type": "pointerup",
+              "time": 922,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "save",
+              "type": "click",
+              "time": 922,
+              "button": 0,
+              "detail": 1,
+              "metaKey": false,
+              "ctrlKey": false,
+              "defaultPrevented": false
+            },
+            {
+              "id": "save",
+              "type": "blur",
+              "time": 945
+            },
+            {
+              "id": "primary",
+              "type": "pointerdown",
+              "time": 971,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "primary",
+              "type": "focus",
+              "time": 971
+            },
+            {
+              "id": "primary",
+              "type": "pointerup",
+              "time": 972,
+              "pointerType": "mouse"
+            },
+            {
+              "id": "primary",
+              "type": "click",
+              "time": 972,
+              "button": 0,
+              "detail": 1,
+              "metaKey": false,
+              "ctrlKey": false,
+              "defaultPrevented": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "light dark standard theme focused visuals and forced-color native controls",
+      "status": "PASS",
+      "detail": {
+        "themes": [
+          {
+            "theme": "light",
+            "focused": true,
+            "visible": true,
+            "outline": "rgb(86, 99, 77) solid 3px",
+            "offset": "-3px",
+            "color": "rgb(47, 52, 42)",
+            "duration": "0.15s"
+          },
+          {
+            "theme": "dark",
+            "focused": true,
+            "visible": true,
+            "outline": "rgb(189, 203, 176) solid 3px",
+            "offset": "-3px",
+            "color": "rgb(226, 231, 217)",
+            "duration": "0.15s"
+          }
+        ],
+        "forced": {
+          "media": true,
+          "supports": true,
+          "nodes": {
+            "primary": {
+              "color": "rgb(0, 0, 0)",
+              "background": "rgba(0, 0, 0, 0)",
+              "outline": "rgb(51, 153, 255)",
+              "forcedColorAdjust": "auto"
+            },
+            "native-auto": {
+              "color": "rgb(0, 0, 0)",
+              "background": "rgb(233, 233, 237)",
+              "outline": "rgb(0, 0, 0)",
+              "forcedColorAdjust": "auto"
+            },
+            "native-none": {
+              "color": "rgb(17, 34, 51)",
+              "background": "rgb(221, 238, 255)",
+              "outline": "rgb(17, 34, 51)",
+              "forcedColorAdjust": "none"
+            }
+          }
+        },
+        "forcedAdequacy": "UA actual substitution evidenced"
+      }
+    },
+    {
+      "name": "press static reduced disableRipple and inert parent",
+      "status": "PASS",
+      "detail": {
+        "normalInk": 1,
+        "reduced": {
+          "ink": 0,
+          "opacity": "0.1",
+          "transition": "0s"
+        },
+        "disabledInk": 0,
+        "inert": {
+          "active": "",
+          "events": [
+            {
+              "id": "no-ripple",
+              "type": "blur",
+              "time": 1216
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "native hidden reproduced with version and stylesheet provenance",
+      "status": "PASS",
+      "detail": {
+        "disposition": "Confirmed invariant CAA-09 violation; this diagnostic reproducer assertion expects the observed defect, not a component PASS",
+        "data": {
+          "version": "card-action-area-v3",
+          "nodes": [
+            {
+              "id": "hidden-button",
+              "hidden": true,
+              "display": "block",
+              "rects": 1,
+              "className": "c18e4lk2",
+              "inlineStyle": null
+            },
+            {
+              "id": "hidden-link",
+              "hidden": true,
+              "display": "block",
+              "rects": 1,
+              "className": "c18e4lk2",
+              "inlineStyle": null
+            },
+            {
+              "id": "hidden-native-button",
+              "hidden": true,
+              "display": "none",
+              "rects": 0,
+              "className": "",
+              "inlineStyle": null
+            },
+            {
+              "id": "hidden-native-link",
+              "hidden": true,
+              "display": "none",
+              "rects": 0,
+              "className": "",
+              "inlineStyle": null
+            },
+            {
+              "id": "hidden-parent",
+              "hidden": false,
+              "display": "block",
+              "rects": 0,
+              "className": "c18e4lk2",
+              "inlineStyle": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "actual Next RSC response and server HTML metadata",
+      "status": "PASS",
+      "detail": {
+        "htmlStatus": 200,
+        "hasServerActionMarkup": true,
+        "rscStatus": 200,
+        "rscContentType": "text/x-component",
+        "rscBytes": 60275,
+        "hasClientReference": true
+      }
+    }
+  ],
+  "console": [],
+  "images": [
+    "test-results/ui-review/2026-11-28/card-action-area/firefox/followup/focus-light-standard.png",
+    "test-results/ui-review/2026-11-28/card-action-area/firefox/followup/focus-dark-standard.png",
+    "test-results/ui-review/2026-11-28/card-action-area/firefox/followup/forced-colors-native-controls.png",
+    "test-results/ui-review/2026-11-28/card-action-area/firefox/followup/pointer-held-normal.png",
+    "test-results/ui-review/2026-11-28/card-action-area/firefox/followup/pointer-held-reduced.png",
+    "test-results/ui-review/2026-11-28/card-action-area/firefox/followup/hidden-v3.png"
+  ],
+  "finishedAt": "2026-11-29T17:35:32.369Z"
+}

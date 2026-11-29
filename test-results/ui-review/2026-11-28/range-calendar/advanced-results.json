@@ -1,0 +1,2906 @@
+{
+  "started": "2026-11-28T20:40:20.102Z",
+  "cases": [
+    {
+      "name": "drag-commit",
+      "config": {
+        "value": [
+          "2024-02-10",
+          "2024-02-20"
+        ]
+      },
+      "result": {
+        "during": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 213.10000002384186
+            }
+          ],
+          "headings": [
+            "February 2024",
+            "March 2024"
+          ],
+          "position": "start",
+          "dragging": "true",
+          "active": "2024-02-10",
+          "tabs": [
+            "2024-02-10"
+          ],
+          "current": 2,
+          "previous": [],
+          "selected": [
+            "2024-02-10",
+            "2024-02-11",
+            "2024-02-12",
+            "2024-02-13",
+            "2024-02-14",
+            "2024-02-15",
+            "2024-02-16",
+            "2024-02-17",
+            "2024-02-18",
+            "2024-02-19",
+            "2024-02-20"
+          ]
+        },
+        "after": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 213.10000002384186
+            },
+            {
+              "type": "change",
+              "payload": {
+                "value": [
+                  "2024-02-12",
+                  "2024-02-20"
+                ],
+                "state": "finish",
+                "view": "day",
+                "types": [
+                  "string",
+                  "string"
+                ]
+              },
+              "at": 423.89999997615814
+            }
+          ],
+          "headings": [
+            "February 2024",
+            "March 2024"
+          ],
+          "position": "start",
+          "dragging": "false",
+          "active": "2024-02-12",
+          "tabs": [
+            "2024-02-12"
+          ],
+          "current": 2,
+          "previous": [],
+          "selected": [
+            "2024-02-12",
+            "2024-02-13",
+            "2024-02-14",
+            "2024-02-15",
+            "2024-02-16",
+            "2024-02-17",
+            "2024-02-18",
+            "2024-02-19",
+            "2024-02-20"
+          ]
+        },
+        "checks": {
+          "noEarly": true,
+          "commitOnce": true,
+          "value": [
+            "2024-02-12",
+            "2024-02-20"
+          ]
+        }
+      },
+      "final": {
+        "events": [
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 213.10000002384186
+          },
+          {
+            "type": "change",
+            "payload": {
+              "value": [
+                "2024-02-12",
+                "2024-02-20"
+              ],
+              "state": "finish",
+              "view": "day",
+              "types": [
+                "string",
+                "string"
+              ]
+            },
+            "at": 423.89999997615814
+          }
+        ],
+        "headings": [
+          "February 2024",
+          "March 2024"
+        ],
+        "position": "start",
+        "dragging": "false",
+        "active": "2024-02-12",
+        "tabs": [
+          "2024-02-12"
+        ],
+        "current": 2,
+        "previous": [],
+        "selected": [
+          "2024-02-12",
+          "2024-02-13",
+          "2024-02-14",
+          "2024-02-15",
+          "2024-02-16",
+          "2024-02-17",
+          "2024-02-18",
+          "2024-02-19",
+          "2024-02-20"
+        ]
+      }
+    },
+    {
+      "name": "drag-cancel",
+      "config": {
+        "value": [
+          "2024-02-10",
+          "2024-02-20"
+        ]
+      },
+      "result": {
+        "during": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 135.5999999642372
+            }
+          ],
+          "headings": [
+            "February 2024",
+            "March 2024"
+          ],
+          "position": "start",
+          "dragging": "true",
+          "active": "2024-02-10",
+          "tabs": [
+            "2024-02-10"
+          ],
+          "current": 2,
+          "previous": [],
+          "selected": [
+            "2024-02-10",
+            "2024-02-11",
+            "2024-02-12",
+            "2024-02-13",
+            "2024-02-14",
+            "2024-02-15",
+            "2024-02-16",
+            "2024-02-17",
+            "2024-02-18",
+            "2024-02-19",
+            "2024-02-20"
+          ]
+        },
+        "after": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 135.5999999642372
+            }
+          ],
+          "headings": [
+            "February 2024",
+            "March 2024"
+          ],
+          "position": "start",
+          "dragging": "false",
+          "active": "2024-02-10",
+          "tabs": [
+            "2024-02-10"
+          ],
+          "current": 2,
+          "previous": [],
+          "selected": [
+            "2024-02-10",
+            "2024-02-11",
+            "2024-02-12",
+            "2024-02-13",
+            "2024-02-14",
+            "2024-02-15",
+            "2024-02-16",
+            "2024-02-17",
+            "2024-02-18",
+            "2024-02-19",
+            "2024-02-20"
+          ]
+        },
+        "checks": {
+          "cancelNoChanges": true,
+          "dragEnded": true
+        }
+      },
+      "final": {
+        "events": [
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 135.5999999642372
+          }
+        ],
+        "headings": [
+          "February 2024",
+          "March 2024"
+        ],
+        "position": "start",
+        "dragging": "false",
+        "active": "2024-02-10",
+        "tabs": [
+          "2024-02-10"
+        ],
+        "current": 2,
+        "previous": [],
+        "selected": [
+          "2024-02-10",
+          "2024-02-11",
+          "2024-02-12",
+          "2024-02-13",
+          "2024-02-14",
+          "2024-02-15",
+          "2024-02-16",
+          "2024-02-17",
+          "2024-02-18",
+          "2024-02-19",
+          "2024-02-20"
+        ]
+      }
+    },
+    {
+      "name": "drag-cross",
+      "config": {
+        "value": [
+          "2024-02-10",
+          "2024-02-20"
+        ]
+      },
+      "result": {
+        "during": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 125.60000002384186
+            }
+          ],
+          "headings": [
+            "February 2024",
+            "March 2024"
+          ],
+          "position": "start",
+          "dragging": "true",
+          "active": "2024-02-10",
+          "tabs": [
+            "2024-02-10"
+          ],
+          "current": 2,
+          "previous": [],
+          "selected": [
+            "2024-02-10",
+            "2024-02-11",
+            "2024-02-12",
+            "2024-02-13",
+            "2024-02-14",
+            "2024-02-15",
+            "2024-02-16",
+            "2024-02-17",
+            "2024-02-18",
+            "2024-02-19",
+            "2024-02-20"
+          ]
+        },
+        "after": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 125.60000002384186
+            },
+            {
+              "type": "change",
+              "payload": {
+                "value": [
+                  "2024-02-25",
+                  null
+                ],
+                "state": "partial",
+                "view": "day",
+                "types": [
+                  "string",
+                  "null"
+                ]
+              },
+              "at": 332.5
+            }
+          ],
+          "headings": [
+            "February 2024",
+            "March 2024"
+          ],
+          "position": "start",
+          "dragging": "false",
+          "active": "2024-02-25",
+          "tabs": [
+            "2024-02-25"
+          ],
+          "current": 2,
+          "previous": [],
+          "selected": []
+        },
+        "checks": {
+          "ordered": true
+        }
+      },
+      "final": {
+        "events": [
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 125.60000002384186
+          },
+          {
+            "type": "change",
+            "payload": {
+              "value": [
+                "2024-02-25",
+                null
+              ],
+              "state": "partial",
+              "view": "day",
+              "types": [
+                "string",
+                "null"
+              ]
+            },
+            "at": 332.5
+          }
+        ],
+        "headings": [
+          "February 2024",
+          "March 2024"
+        ],
+        "position": "start",
+        "dragging": "false",
+        "active": "2024-02-25",
+        "tabs": [
+          "2024-02-25"
+        ],
+        "current": 2,
+        "previous": [],
+        "selected": []
+      }
+    },
+    {
+      "name": "drag-disabled",
+      "config": {
+        "value": [
+          "2024-02-10",
+          "2024-02-20"
+        ],
+        "noDrag": true
+      },
+      "result": {
+        "during": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 115.80000001192093
+            }
+          ],
+          "headings": [
+            "February 2024",
+            "March 2024"
+          ],
+          "position": "start",
+          "dragging": "false",
+          "active": "2024-02-10",
+          "tabs": [
+            "2024-02-10"
+          ],
+          "current": 2,
+          "previous": [],
+          "selected": [
+            "2024-02-10",
+            "2024-02-11",
+            "2024-02-12",
+            "2024-02-13",
+            "2024-02-14",
+            "2024-02-15",
+            "2024-02-16",
+            "2024-02-17",
+            "2024-02-18",
+            "2024-02-19",
+            "2024-02-20"
+          ]
+        },
+        "after": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 115.80000001192093
+            }
+          ],
+          "headings": [
+            "February 2024",
+            "March 2024"
+          ],
+          "position": "start",
+          "dragging": "false",
+          "active": "2024-02-10",
+          "tabs": [
+            "2024-02-10"
+          ],
+          "current": 2,
+          "previous": [],
+          "selected": [
+            "2024-02-10",
+            "2024-02-11",
+            "2024-02-12",
+            "2024-02-13",
+            "2024-02-14",
+            "2024-02-15",
+            "2024-02-16",
+            "2024-02-17",
+            "2024-02-18",
+            "2024-02-19",
+            "2024-02-20"
+          ]
+        },
+        "checks": {
+          "noDragChanges": true,
+          "neverDragging": true
+        }
+      },
+      "final": {
+        "events": [
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 115.80000001192093
+          }
+        ],
+        "headings": [
+          "February 2024",
+          "March 2024"
+        ],
+        "position": "start",
+        "dragging": "false",
+        "active": "2024-02-10",
+        "tabs": [
+          "2024-02-10"
+        ],
+        "current": 2,
+        "previous": [],
+        "selected": [
+          "2024-02-10",
+          "2024-02-11",
+          "2024-02-12",
+          "2024-02-13",
+          "2024-02-14",
+          "2024-02-15",
+          "2024-02-16",
+          "2024-02-17",
+          "2024-02-18",
+          "2024-02-19",
+          "2024-02-20"
+        ]
+      }
+    },
+    {
+      "name": "disable-future-corrected",
+      "config": {
+        "today": "2024-02-15",
+        "disableFuture": true
+      },
+      "result": {
+        "checks": {
+          "futureDisabled": true,
+          "todayEnabled": true
+        },
+        "state": {
+          "events": [],
+          "headings": [
+            "January 2024",
+            "February 2024"
+          ],
+          "position": "start",
+          "dragging": "false",
+          "active": null,
+          "tabs": [
+            "2024-02-01"
+          ],
+          "current": 2,
+          "previous": [],
+          "selected": []
+        }
+      },
+      "final": {
+        "events": [],
+        "headings": [
+          "January 2024",
+          "February 2024"
+        ],
+        "position": "start",
+        "dragging": "false",
+        "active": null,
+        "tabs": [
+          "2024-02-01"
+        ],
+        "current": 2,
+        "previous": [],
+        "selected": []
+      }
+    },
+    {
+      "name": "offscreen-end-auto",
+      "config": {
+        "calendars": 1,
+        "value": [
+          "2024-02-10",
+          "2024-05-20"
+        ]
+      },
+      "result": {
+        "checks": {
+          "revealed": true
+        },
+        "s": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 108.69999998807907
+            },
+            {
+              "type": "change",
+              "payload": {
+                "value": [
+                  "2024-02-12",
+                  "2024-05-20"
+                ],
+                "state": "partial",
+                "view": "day",
+                "types": [
+                  "string",
+                  "string"
+                ]
+              },
+              "at": 113.5
+            },
+            {
+              "type": "position",
+              "payload": "end",
+              "at": 113.5
+            },
+            {
+              "type": "month",
+              "payload": "2024-05-01",
+              "at": 113.60000002384186
+            },
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 122
+            }
+          ],
+          "headings": [
+            "May 2024"
+          ],
+          "position": "end",
+          "dragging": "false",
+          "active": "2024-05-12",
+          "tabs": [
+            "2024-05-12"
+          ],
+          "current": 1,
+          "previous": [],
+          "selected": [
+            "2024-05-01",
+            "2024-05-02",
+            "2024-05-03",
+            "2024-05-04",
+            "2024-05-05",
+            "2024-05-06",
+            "2024-05-07",
+            "2024-05-08",
+            "2024-05-09",
+            "2024-05-10",
+            "2024-05-11",
+            "2024-05-12",
+            "2024-05-13",
+            "2024-05-14",
+            "2024-05-15",
+            "2024-05-16",
+            "2024-05-17",
+            "2024-05-18",
+            "2024-05-19",
+            "2024-05-20"
+          ]
+        }
+      },
+      "final": {
+        "events": [
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 108.69999998807907
+          },
+          {
+            "type": "change",
+            "payload": {
+              "value": [
+                "2024-02-12",
+                "2024-05-20"
+              ],
+              "state": "partial",
+              "view": "day",
+              "types": [
+                "string",
+                "string"
+              ]
+            },
+            "at": 113.5
+          },
+          {
+            "type": "position",
+            "payload": "end",
+            "at": 113.5
+          },
+          {
+            "type": "month",
+            "payload": "2024-05-01",
+            "at": 113.60000002384186
+          },
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 122
+          }
+        ],
+        "headings": [
+          "May 2024"
+        ],
+        "position": "end",
+        "dragging": "false",
+        "active": "2024-05-12",
+        "tabs": [
+          "2024-05-12"
+        ],
+        "current": 1,
+        "previous": [],
+        "selected": [
+          "2024-05-01",
+          "2024-05-02",
+          "2024-05-03",
+          "2024-05-04",
+          "2024-05-05",
+          "2024-05-06",
+          "2024-05-07",
+          "2024-05-08",
+          "2024-05-09",
+          "2024-05-10",
+          "2024-05-11",
+          "2024-05-12",
+          "2024-05-13",
+          "2024-05-14",
+          "2024-05-15",
+          "2024-05-16",
+          "2024-05-17",
+          "2024-05-18",
+          "2024-05-19",
+          "2024-05-20"
+        ]
+      }
+    },
+    {
+      "name": "offscreen-end-no-auto",
+      "config": {
+        "calendars": 1,
+        "value": [
+          "2024-02-10",
+          "2024-05-20"
+        ],
+        "noAuto": true
+      },
+      "result": {
+        "checks": {
+          "retained": true
+        },
+        "s": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 109.80000001192093
+            },
+            {
+              "type": "change",
+              "payload": {
+                "value": [
+                  "2024-02-12",
+                  "2024-05-20"
+                ],
+                "state": "partial",
+                "view": "day",
+                "types": [
+                  "string",
+                  "string"
+                ]
+              },
+              "at": 114.60000002384186
+            },
+            {
+              "type": "position",
+              "payload": "end",
+              "at": 114.60000002384186
+            }
+          ],
+          "headings": [
+            "February 2024"
+          ],
+          "position": "end",
+          "dragging": "false",
+          "active": "2024-02-12",
+          "tabs": [
+            "2024-02-12"
+          ],
+          "current": 1,
+          "previous": [],
+          "selected": [
+            "2024-02-12",
+            "2024-02-13",
+            "2024-02-14",
+            "2024-02-15",
+            "2024-02-16",
+            "2024-02-17",
+            "2024-02-18",
+            "2024-02-19",
+            "2024-02-20",
+            "2024-02-21",
+            "2024-02-22",
+            "2024-02-23",
+            "2024-02-24",
+            "2024-02-25",
+            "2024-02-26",
+            "2024-02-27",
+            "2024-02-28",
+            "2024-02-29"
+          ]
+        }
+      },
+      "final": {
+        "events": [
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 109.80000001192093
+          },
+          {
+            "type": "change",
+            "payload": {
+              "value": [
+                "2024-02-12",
+                "2024-05-20"
+              ],
+              "state": "partial",
+              "view": "day",
+              "types": [
+                "string",
+                "string"
+              ]
+            },
+            "at": 114.60000002384186
+          },
+          {
+            "type": "position",
+            "payload": "end",
+            "at": 114.60000002384186
+          }
+        ],
+        "headings": [
+          "February 2024"
+        ],
+        "position": "end",
+        "dragging": "false",
+        "active": "2024-02-12",
+        "tabs": [
+          "2024-02-12"
+        ],
+        "current": 1,
+        "previous": [],
+        "selected": [
+          "2024-02-12",
+          "2024-02-13",
+          "2024-02-14",
+          "2024-02-15",
+          "2024-02-16",
+          "2024-02-17",
+          "2024-02-18",
+          "2024-02-19",
+          "2024-02-20",
+          "2024-02-21",
+          "2024-02-22",
+          "2024-02-23",
+          "2024-02-24",
+          "2024-02-25",
+          "2024-02-26",
+          "2024-02-27",
+          "2024-02-28",
+          "2024-02-29"
+        ]
+      }
+    },
+    {
+      "name": "only-end-crossing",
+      "config": {
+        "value": [
+          "2024-02-10",
+          "2024-02-20"
+        ],
+        "available": [
+          "end"
+        ],
+        "position": "end"
+      },
+      "result": {
+        "state": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 130.10000002384186
+            },
+            {
+              "type": "change",
+              "payload": {
+                "value": [
+                  "2024-02-05",
+                  null
+                ],
+                "state": "finish",
+                "view": "day",
+                "types": [
+                  "string",
+                  "null"
+                ]
+              },
+              "at": 138.4000000357628
+            }
+          ],
+          "headings": [
+            "February 2024",
+            "March 2024"
+          ],
+          "position": "end",
+          "dragging": "false",
+          "active": "2024-02-05",
+          "tabs": [
+            "2024-02-05"
+          ],
+          "current": 2,
+          "previous": [],
+          "selected": []
+        }
+      },
+      "final": {
+        "events": [
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 130.10000002384186
+          },
+          {
+            "type": "change",
+            "payload": {
+              "value": [
+                "2024-02-05",
+                null
+              ],
+              "state": "finish",
+              "view": "day",
+              "types": [
+                "string",
+                "null"
+              ]
+            },
+            "at": 138.4000000357628
+          }
+        ],
+        "headings": [
+          "February 2024",
+          "March 2024"
+        ],
+        "position": "end",
+        "dragging": "false",
+        "active": "2024-02-05",
+        "tabs": [
+          "2024-02-05"
+        ],
+        "current": 2,
+        "previous": [],
+        "selected": []
+      }
+    },
+    {
+      "name": "motion-next",
+      "config": {},
+      "result": {
+        "before": {
+          "x": 28,
+          "y": 189,
+          "width": 336,
+          "height": 288
+        },
+        "rules": [
+          {
+            "id": "root-y",
+            "kind": "range",
+            "target": "root",
+            "metric": "y",
+            "min": 73,
+            "max": 73
+          },
+          {
+            "id": "root-h",
+            "kind": "range",
+            "target": "root",
+            "metric": "height",
+            "min": 416,
+            "max": 416
+          },
+          {
+            "id": "after-y",
+            "kind": "range",
+            "target": "after",
+            "metric": "y",
+            "min": 489,
+            "max": 489
+          },
+          {
+            "id": "current-envelope",
+            "kind": "range",
+            "target": "incoming",
+            "metric": "x",
+            "min": 28,
+            "max": 364
+          },
+          {
+            "id": "current-y",
+            "kind": "range",
+            "target": "incoming",
+            "metric": "y",
+            "min": 189,
+            "max": 189
+          },
+          {
+            "id": "current-width",
+            "kind": "range",
+            "target": "incoming",
+            "metric": "width",
+            "min": 336,
+            "max": 336
+          },
+          {
+            "id": "adjacency",
+            "kind": "gap",
+            "target": "outgoing",
+            "other": "incoming",
+            "axis": "x",
+            "min": 0,
+            "max": 0
+          },
+          {
+            "id": "previous-envelope",
+            "kind": "range",
+            "target": "outgoing",
+            "metric": "x",
+            "min": -308,
+            "max": 28
+          }
+        ],
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "root-y",
+              "samples": 48
+            },
+            {
+              "rule": "root-h",
+              "samples": 48
+            },
+            {
+              "rule": "after-y",
+              "samples": 48
+            },
+            {
+              "rule": "current-envelope",
+              "samples": 48
+            },
+            {
+              "rule": "current-y",
+              "samples": 48
+            },
+            {
+              "rule": "current-width",
+              "samples": 48
+            },
+            {
+              "rule": "adjacency",
+              "samples": 24
+            },
+            {
+              "rule": "previous-envelope",
+              "samples": 24
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 18.19999998807907,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "distinctIntermediatePoses": 20,
+        "intermediate": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 126.10000002384186
+            },
+            {
+              "type": "month",
+              "payload": "2024-03-01",
+              "at": 126.30000001192093
+            }
+          ],
+          "headings": [
+            "March 2024",
+            "April 2024"
+          ],
+          "position": "start",
+          "dragging": "false",
+          "active": "Next month",
+          "tabs": [
+            "2024-03-01"
+          ],
+          "current": 2,
+          "previous": [
+            {
+              "hidden": "true",
+              "inert": true,
+              "display": "block"
+            },
+            {
+              "hidden": "true",
+              "inert": true,
+              "display": "block"
+            }
+          ],
+          "selected": []
+        },
+        "opacity": true,
+        "checks": {
+          "adequate": true,
+          "spatial": true,
+          "normalPoses": true
+        },
+        "final": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 126.10000002384186
+            },
+            {
+              "type": "month",
+              "payload": "2024-03-01",
+              "at": 126.30000001192093
+            }
+          ],
+          "headings": [
+            "March 2024",
+            "April 2024"
+          ],
+          "position": "start",
+          "dragging": "false",
+          "active": "Next month",
+          "tabs": [
+            "2024-03-01"
+          ],
+          "current": 2,
+          "previous": [],
+          "selected": []
+        }
+      },
+      "final": {
+        "events": [
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 126.10000002384186
+          },
+          {
+            "type": "month",
+            "payload": "2024-03-01",
+            "at": 126.30000001192093
+          }
+        ],
+        "headings": [
+          "March 2024",
+          "April 2024"
+        ],
+        "position": "start",
+        "dragging": "false",
+        "active": "Next month",
+        "tabs": [
+          "2024-03-01"
+        ],
+        "current": 2,
+        "previous": [],
+        "selected": []
+      }
+    },
+    {
+      "name": "motion-prev",
+      "config": {},
+      "result": {
+        "before": {
+          "x": 28,
+          "y": 189,
+          "width": 336,
+          "height": 288
+        },
+        "rules": [
+          {
+            "id": "root-y",
+            "kind": "range",
+            "target": "root",
+            "metric": "y",
+            "min": 73,
+            "max": 73
+          },
+          {
+            "id": "root-h",
+            "kind": "range",
+            "target": "root",
+            "metric": "height",
+            "min": 416,
+            "max": 416
+          },
+          {
+            "id": "after-y",
+            "kind": "range",
+            "target": "after",
+            "metric": "y",
+            "min": 489,
+            "max": 489
+          },
+          {
+            "id": "current-envelope",
+            "kind": "range",
+            "target": "incoming",
+            "metric": "x",
+            "min": -308,
+            "max": 28
+          },
+          {
+            "id": "current-y",
+            "kind": "range",
+            "target": "incoming",
+            "metric": "y",
+            "min": 189,
+            "max": 189
+          },
+          {
+            "id": "current-width",
+            "kind": "range",
+            "target": "incoming",
+            "metric": "width",
+            "min": 336,
+            "max": 336
+          },
+          {
+            "id": "adjacency",
+            "kind": "gap",
+            "target": "incoming",
+            "other": "outgoing",
+            "axis": "x",
+            "min": 0,
+            "max": 0
+          },
+          {
+            "id": "previous-envelope",
+            "kind": "range",
+            "target": "outgoing",
+            "metric": "x",
+            "min": 28,
+            "max": 364
+          }
+        ],
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "root-y",
+              "samples": 48
+            },
+            {
+              "rule": "root-h",
+              "samples": 48
+            },
+            {
+              "rule": "after-y",
+              "samples": 48
+            },
+            {
+              "rule": "current-envelope",
+              "samples": 48
+            },
+            {
+              "rule": "current-y",
+              "samples": 48
+            },
+            {
+              "rule": "current-width",
+              "samples": 48
+            },
+            {
+              "rule": "adjacency",
+              "samples": 24
+            },
+            {
+              "rule": "previous-envelope",
+              "samples": 24
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 18.899999976158142,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "distinctIntermediatePoses": 20,
+        "intermediate": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 125.80000001192093
+            },
+            {
+              "type": "month",
+              "payload": "2024-01-01",
+              "at": 126
+            }
+          ],
+          "headings": [
+            "January 2024",
+            "February 2024"
+          ],
+          "position": "start",
+          "dragging": "false",
+          "active": "Previous month",
+          "tabs": [
+            "2024-02-01"
+          ],
+          "current": 2,
+          "previous": [
+            {
+              "hidden": "true",
+              "inert": true,
+              "display": "block"
+            },
+            {
+              "hidden": "true",
+              "inert": true,
+              "display": "block"
+            }
+          ],
+          "selected": []
+        },
+        "opacity": true,
+        "checks": {
+          "adequate": true,
+          "spatial": true,
+          "normalPoses": true
+        },
+        "final": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 125.80000001192093
+            },
+            {
+              "type": "month",
+              "payload": "2024-01-01",
+              "at": 126
+            }
+          ],
+          "headings": [
+            "January 2024",
+            "February 2024"
+          ],
+          "position": "start",
+          "dragging": "false",
+          "active": "Previous month",
+          "tabs": [
+            "2024-02-01"
+          ],
+          "current": 2,
+          "previous": [],
+          "selected": []
+        }
+      },
+      "final": {
+        "events": [
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 125.80000001192093
+          },
+          {
+            "type": "month",
+            "payload": "2024-01-01",
+            "at": 126
+          }
+        ],
+        "headings": [
+          "January 2024",
+          "February 2024"
+        ],
+        "position": "start",
+        "dragging": "false",
+        "active": "Previous month",
+        "tabs": [
+          "2024-02-01"
+        ],
+        "current": 2,
+        "previous": [],
+        "selected": []
+      }
+    },
+    {
+      "name": "motion-rtl-next",
+      "config": {
+        "dir": "rtl",
+        "locale": "ar-EG"
+      },
+      "result": {
+        "before": {
+          "x": 916,
+          "y": 189,
+          "width": 336,
+          "height": 288
+        },
+        "rules": [
+          {
+            "id": "root-y",
+            "kind": "range",
+            "target": "root",
+            "metric": "y",
+            "min": 73,
+            "max": 73
+          },
+          {
+            "id": "root-h",
+            "kind": "range",
+            "target": "root",
+            "metric": "height",
+            "min": 416,
+            "max": 416
+          },
+          {
+            "id": "after-y",
+            "kind": "range",
+            "target": "after",
+            "metric": "y",
+            "min": 489,
+            "max": 489
+          },
+          {
+            "id": "current-envelope",
+            "kind": "range",
+            "target": "incoming",
+            "metric": "x",
+            "min": 580,
+            "max": 916
+          },
+          {
+            "id": "current-y",
+            "kind": "range",
+            "target": "incoming",
+            "metric": "y",
+            "min": 189,
+            "max": 189
+          },
+          {
+            "id": "current-width",
+            "kind": "range",
+            "target": "incoming",
+            "metric": "width",
+            "min": 336,
+            "max": 336
+          },
+          {
+            "id": "adjacency",
+            "kind": "gap",
+            "target": "incoming",
+            "other": "outgoing",
+            "axis": "x",
+            "min": 0,
+            "max": 0
+          },
+          {
+            "id": "previous-envelope",
+            "kind": "range",
+            "target": "outgoing",
+            "metric": "x",
+            "min": 916,
+            "max": 1252
+          }
+        ],
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "root-y",
+              "samples": 49
+            },
+            {
+              "rule": "root-h",
+              "samples": 49
+            },
+            {
+              "rule": "after-y",
+              "samples": 49
+            },
+            {
+              "rule": "current-envelope",
+              "samples": 49
+            },
+            {
+              "rule": "current-y",
+              "samples": 49
+            },
+            {
+              "rule": "current-width",
+              "samples": 49
+            },
+            {
+              "rule": "adjacency",
+              "samples": 24
+            },
+            {
+              "rule": "previous-envelope",
+              "samples": 24
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 18.30000001192093,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "distinctIntermediatePoses": 20,
+        "intermediate": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 143.5
+            },
+            {
+              "type": "month",
+              "payload": "2024-03-01",
+              "at": 143.5
+            }
+          ],
+          "headings": [
+            "مارس ٢٠٢٤",
+            "أبريل ٢٠٢٤"
+          ],
+          "position": "start",
+          "dragging": "false",
+          "active": "Next month",
+          "tabs": [
+            "2024-03-01"
+          ],
+          "current": 2,
+          "previous": [
+            {
+              "hidden": "true",
+              "inert": true,
+              "display": "block"
+            },
+            {
+              "hidden": "true",
+              "inert": true,
+              "display": "block"
+            }
+          ],
+          "selected": []
+        },
+        "opacity": true,
+        "checks": {
+          "adequate": true,
+          "spatial": true,
+          "normalPoses": true
+        },
+        "final": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 143.5
+            },
+            {
+              "type": "month",
+              "payload": "2024-03-01",
+              "at": 143.5
+            }
+          ],
+          "headings": [
+            "مارس ٢٠٢٤",
+            "أبريل ٢٠٢٤"
+          ],
+          "position": "start",
+          "dragging": "false",
+          "active": "Next month",
+          "tabs": [
+            "2024-03-01"
+          ],
+          "current": 2,
+          "previous": [],
+          "selected": []
+        }
+      },
+      "final": {
+        "events": [
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 143.5
+          },
+          {
+            "type": "month",
+            "payload": "2024-03-01",
+            "at": 143.5
+          }
+        ],
+        "headings": [
+          "مارس ٢٠٢٤",
+          "أبريل ٢٠٢٤"
+        ],
+        "position": "start",
+        "dragging": "false",
+        "active": "Next month",
+        "tabs": [
+          "2024-03-01"
+        ],
+        "current": 2,
+        "previous": [],
+        "selected": []
+      }
+    },
+    {
+      "name": "motion-reduced-prop",
+      "config": {
+        "reduce": true
+      },
+      "result": {
+        "before": {
+          "x": 28,
+          "y": 189,
+          "width": 336,
+          "height": 288
+        },
+        "rules": [
+          {
+            "id": "root-y",
+            "kind": "range",
+            "target": "root",
+            "metric": "y",
+            "min": 73,
+            "max": 73
+          },
+          {
+            "id": "root-h",
+            "kind": "range",
+            "target": "root",
+            "metric": "height",
+            "min": 416,
+            "max": 416
+          },
+          {
+            "id": "after-y",
+            "kind": "range",
+            "target": "after",
+            "metric": "y",
+            "min": 489,
+            "max": 489
+          },
+          {
+            "id": "current-envelope",
+            "kind": "range",
+            "target": "incoming",
+            "metric": "x",
+            "min": 28,
+            "max": 364
+          },
+          {
+            "id": "current-y",
+            "kind": "range",
+            "target": "incoming",
+            "metric": "y",
+            "min": 189,
+            "max": 189
+          },
+          {
+            "id": "current-width",
+            "kind": "range",
+            "target": "incoming",
+            "metric": "width",
+            "min": 336,
+            "max": 336
+          }
+        ],
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "root-y",
+              "samples": 48
+            },
+            {
+              "rule": "root-h",
+              "samples": 48
+            },
+            {
+              "rule": "after-y",
+              "samples": 48
+            },
+            {
+              "rule": "current-envelope",
+              "samples": 48
+            },
+            {
+              "rule": "current-y",
+              "samples": 48
+            },
+            {
+              "rule": "current-width",
+              "samples": 48
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 18.400000035762787,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "distinctIntermediatePoses": 0,
+        "intermediate": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 126
+            },
+            {
+              "type": "month",
+              "payload": "2024-03-01",
+              "at": 126.19999998807907
+            }
+          ],
+          "headings": [
+            "March 2024",
+            "April 2024"
+          ],
+          "position": "start",
+          "dragging": "false",
+          "active": "Next month",
+          "tabs": [
+            "2024-03-01"
+          ],
+          "current": 2,
+          "previous": [
+            {
+              "hidden": "true",
+              "inert": true,
+              "display": "none"
+            },
+            {
+              "hidden": "true",
+              "inert": true,
+              "display": "none"
+            }
+          ],
+          "selected": []
+        },
+        "opacity": true,
+        "checks": {
+          "adequate": true,
+          "spatial": true,
+          "normalPoses": null
+        },
+        "final": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 126
+            },
+            {
+              "type": "month",
+              "payload": "2024-03-01",
+              "at": 126.19999998807907
+            }
+          ],
+          "headings": [
+            "March 2024",
+            "April 2024"
+          ],
+          "position": "start",
+          "dragging": "false",
+          "active": "Next month",
+          "tabs": [
+            "2024-03-01"
+          ],
+          "current": 2,
+          "previous": [
+            {
+              "hidden": "true",
+              "inert": true,
+              "display": "none"
+            },
+            {
+              "hidden": "true",
+              "inert": true,
+              "display": "none"
+            }
+          ],
+          "selected": []
+        }
+      },
+      "final": {
+        "events": [
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 126
+          },
+          {
+            "type": "month",
+            "payload": "2024-03-01",
+            "at": 126.19999998807907
+          }
+        ],
+        "headings": [
+          "March 2024",
+          "April 2024"
+        ],
+        "position": "start",
+        "dragging": "false",
+        "active": "Next month",
+        "tabs": [
+          "2024-03-01"
+        ],
+        "current": 2,
+        "previous": [
+          {
+            "hidden": "true",
+            "inert": true,
+            "display": "none"
+          },
+          {
+            "hidden": "true",
+            "inert": true,
+            "display": "none"
+          }
+        ],
+        "selected": []
+      }
+    },
+    {
+      "name": "motion-reduced-media",
+      "config": {},
+      "result": {
+        "before": {
+          "x": 28,
+          "y": 189,
+          "width": 336,
+          "height": 288
+        },
+        "rules": [
+          {
+            "id": "root-y",
+            "kind": "range",
+            "target": "root",
+            "metric": "y",
+            "min": 73,
+            "max": 73
+          },
+          {
+            "id": "root-h",
+            "kind": "range",
+            "target": "root",
+            "metric": "height",
+            "min": 416,
+            "max": 416
+          },
+          {
+            "id": "after-y",
+            "kind": "range",
+            "target": "after",
+            "metric": "y",
+            "min": 489,
+            "max": 489
+          },
+          {
+            "id": "current-envelope",
+            "kind": "range",
+            "target": "incoming",
+            "metric": "x",
+            "min": 28,
+            "max": 364
+          },
+          {
+            "id": "current-y",
+            "kind": "range",
+            "target": "incoming",
+            "metric": "y",
+            "min": 189,
+            "max": 189
+          },
+          {
+            "id": "current-width",
+            "kind": "range",
+            "target": "incoming",
+            "metric": "width",
+            "min": 336,
+            "max": 336
+          }
+        ],
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "root-y",
+              "samples": 48
+            },
+            {
+              "rule": "root-h",
+              "samples": 48
+            },
+            {
+              "rule": "after-y",
+              "samples": 48
+            },
+            {
+              "rule": "current-envelope",
+              "samples": 48
+            },
+            {
+              "rule": "current-y",
+              "samples": 48
+            },
+            {
+              "rule": "current-width",
+              "samples": 48
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 17.5,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "distinctIntermediatePoses": 0,
+        "intermediate": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 125.59999996423721
+            },
+            {
+              "type": "month",
+              "payload": "2024-03-01",
+              "at": 125.89999997615814
+            }
+          ],
+          "headings": [
+            "March 2024",
+            "April 2024"
+          ],
+          "position": "start",
+          "dragging": "false",
+          "active": "Next month",
+          "tabs": [
+            "2024-03-01"
+          ],
+          "current": 2,
+          "previous": [
+            {
+              "hidden": "true",
+              "inert": true,
+              "display": "none"
+            },
+            {
+              "hidden": "true",
+              "inert": true,
+              "display": "none"
+            }
+          ],
+          "selected": []
+        },
+        "opacity": true,
+        "checks": {
+          "adequate": true,
+          "spatial": true,
+          "normalPoses": null
+        },
+        "final": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 125.59999996423721
+            },
+            {
+              "type": "month",
+              "payload": "2024-03-01",
+              "at": 125.89999997615814
+            }
+          ],
+          "headings": [
+            "March 2024",
+            "April 2024"
+          ],
+          "position": "start",
+          "dragging": "false",
+          "active": "Next month",
+          "tabs": [
+            "2024-03-01"
+          ],
+          "current": 2,
+          "previous": [
+            {
+              "hidden": "true",
+              "inert": true,
+              "display": "block"
+            },
+            {
+              "hidden": "true",
+              "inert": true,
+              "display": "block"
+            }
+          ],
+          "selected": []
+        }
+      },
+      "final": {
+        "events": [
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 125.59999996423721
+          },
+          {
+            "type": "month",
+            "payload": "2024-03-01",
+            "at": 125.89999997615814
+          }
+        ],
+        "headings": [
+          "March 2024",
+          "April 2024"
+        ],
+        "position": "start",
+        "dragging": "false",
+        "active": "Next month",
+        "tabs": [
+          "2024-03-01"
+        ],
+        "current": 2,
+        "previous": [
+          {
+            "hidden": "true",
+            "inert": true,
+            "display": "block"
+          },
+          {
+            "hidden": "true",
+            "inert": true,
+            "display": "block"
+          }
+        ],
+        "selected": []
+      }
+    },
+    {
+      "name": "rapid-month-navigation",
+      "config": {},
+      "result": {
+        "checks": {
+          "finalMonth": true,
+          "oneTab": true,
+          "noPrevious": true
+        },
+        "s": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 125
+            },
+            {
+              "type": "month",
+              "payload": "2024-03-01",
+              "at": 125.10000002384186
+            },
+            {
+              "type": "month",
+              "payload": "2024-04-01",
+              "at": 175.60000002384186
+            },
+            {
+              "type": "month",
+              "payload": "2024-05-01",
+              "at": 225.4000000357628
+            },
+            {
+              "type": "month",
+              "payload": "2024-06-01",
+              "at": 276
+            },
+            {
+              "type": "month",
+              "payload": "2024-07-01",
+              "at": 324.60000002384186
+            },
+            {
+              "type": "month",
+              "payload": "2024-08-01",
+              "at": 375.9000000357628
+            },
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": false
+              },
+              "at": 426.5
+            },
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 426.69999998807907
+            },
+            {
+              "type": "month",
+              "payload": "2024-07-01",
+              "at": 426.80000001192093
+            },
+            {
+              "type": "month",
+              "payload": "2024-06-01",
+              "at": 475.30000001192093
+            },
+            {
+              "type": "month",
+              "payload": "2024-05-01",
+              "at": 524.8000000119209
+            }
+          ],
+          "headings": [
+            "May 2024",
+            "June 2024"
+          ],
+          "position": "start",
+          "dragging": "false",
+          "active": "Previous month",
+          "tabs": [
+            "2024-06-01"
+          ],
+          "current": 2,
+          "previous": [],
+          "selected": []
+        }
+      },
+      "final": {
+        "events": [
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 125
+          },
+          {
+            "type": "month",
+            "payload": "2024-03-01",
+            "at": 125.10000002384186
+          },
+          {
+            "type": "month",
+            "payload": "2024-04-01",
+            "at": 175.60000002384186
+          },
+          {
+            "type": "month",
+            "payload": "2024-05-01",
+            "at": 225.4000000357628
+          },
+          {
+            "type": "month",
+            "payload": "2024-06-01",
+            "at": 276
+          },
+          {
+            "type": "month",
+            "payload": "2024-07-01",
+            "at": 324.60000002384186
+          },
+          {
+            "type": "month",
+            "payload": "2024-08-01",
+            "at": 375.9000000357628
+          },
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": false
+            },
+            "at": 426.5
+          },
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 426.69999998807907
+          },
+          {
+            "type": "month",
+            "payload": "2024-07-01",
+            "at": 426.80000001192093
+          },
+          {
+            "type": "month",
+            "payload": "2024-06-01",
+            "at": 475.30000001192093
+          },
+          {
+            "type": "month",
+            "payload": "2024-05-01",
+            "at": 524.8000000119209
+          }
+        ],
+        "headings": [
+          "May 2024",
+          "June 2024"
+        ],
+        "position": "start",
+        "dragging": "false",
+        "active": "Previous month",
+        "tabs": [
+          "2024-06-01"
+        ],
+        "current": 2,
+        "previous": [],
+        "selected": []
+      }
+    },
+    {
+      "name": "resize-loop",
+      "config": {
+        "calendars": 3,
+        "value": [
+          "2024-02-10",
+          "2024-03-04"
+        ]
+      },
+      "result": {
+        "steps": [
+          {
+            "viewport": 1120,
+            "root": {
+              "x": 16,
+              "y": 73,
+              "width": 1080,
+              "height": 416,
+              "top": 73,
+              "right": 1096,
+              "bottom": 489,
+              "left": 16
+            },
+            "panels": [
+              {
+                "x": 16,
+                "y": 73,
+                "width": 360,
+                "height": 416,
+                "top": 73,
+                "right": 376,
+                "bottom": 489,
+                "left": 16
+              },
+              {
+                "x": 376,
+                "y": 73,
+                "width": 360,
+                "height": 416,
+                "top": 73,
+                "right": 736,
+                "bottom": 489,
+                "left": 376
+              },
+              {
+                "x": 736,
+                "y": 73,
+                "width": 360,
+                "height": 416,
+                "top": 73,
+                "right": 1096,
+                "bottom": 489,
+                "left": 736
+              }
+            ],
+            "selected": 24,
+            "overflow": false
+          },
+          {
+            "viewport": 760,
+            "root": {
+              "x": 16,
+              "y": 73,
+              "width": 728,
+              "height": 832,
+              "top": 73,
+              "right": 744,
+              "bottom": 905,
+              "left": 16
+            },
+            "panels": [
+              {
+                "x": 16,
+                "y": 73,
+                "width": 360,
+                "height": 416,
+                "top": 73,
+                "right": 376,
+                "bottom": 489,
+                "left": 16
+              },
+              {
+                "x": 376,
+                "y": 73,
+                "width": 360,
+                "height": 416,
+                "top": 73,
+                "right": 736,
+                "bottom": 489,
+                "left": 376
+              },
+              {
+                "x": 16,
+                "y": 489,
+                "width": 360,
+                "height": 416,
+                "top": 489,
+                "right": 376,
+                "bottom": 905,
+                "left": 16
+              }
+            ],
+            "selected": 24,
+            "overflow": false
+          },
+          {
+            "viewport": 390,
+            "root": {
+              "x": 16,
+              "y": 73,
+              "width": 358,
+              "height": 1248,
+              "top": 73,
+              "right": 374,
+              "bottom": 1321,
+              "left": 16
+            },
+            "panels": [
+              {
+                "x": 16,
+                "y": 73,
+                "width": 358,
+                "height": 416,
+                "top": 73,
+                "right": 374,
+                "bottom": 489,
+                "left": 16
+              },
+              {
+                "x": 16,
+                "y": 489,
+                "width": 358,
+                "height": 416,
+                "top": 489,
+                "right": 374,
+                "bottom": 905,
+                "left": 16
+              },
+              {
+                "x": 16,
+                "y": 905,
+                "width": 358,
+                "height": 416,
+                "top": 905,
+                "right": 374,
+                "bottom": 1321,
+                "left": 16
+              }
+            ],
+            "selected": 24,
+            "overflow": false
+          },
+          {
+            "viewport": 320,
+            "root": {
+              "x": 16,
+              "y": 97,
+              "width": 288,
+              "height": 1248,
+              "top": 97,
+              "right": 304,
+              "bottom": 1345,
+              "left": 16
+            },
+            "panels": [
+              {
+                "x": 16,
+                "y": 97,
+                "width": 288,
+                "height": 416,
+                "top": 97,
+                "right": 304,
+                "bottom": 513,
+                "left": 16
+              },
+              {
+                "x": 16,
+                "y": 513,
+                "width": 288,
+                "height": 416,
+                "top": 513,
+                "right": 304,
+                "bottom": 929,
+                "left": 16
+              },
+              {
+                "x": 16,
+                "y": 929,
+                "width": 288,
+                "height": 416,
+                "top": 929,
+                "right": 304,
+                "bottom": 1345,
+                "left": 16
+              }
+            ],
+            "selected": 24,
+            "overflow": false
+          },
+          {
+            "viewport": 1280,
+            "root": {
+              "x": 16,
+              "y": 73,
+              "width": 1080,
+              "height": 416,
+              "top": 73,
+              "right": 1096,
+              "bottom": 489,
+              "left": 16
+            },
+            "panels": [
+              {
+                "x": 16,
+                "y": 73,
+                "width": 360,
+                "height": 416,
+                "top": 73,
+                "right": 376,
+                "bottom": 489,
+                "left": 16
+              },
+              {
+                "x": 376,
+                "y": 73,
+                "width": 360,
+                "height": 416,
+                "top": 73,
+                "right": 736,
+                "bottom": 489,
+                "left": 376
+              },
+              {
+                "x": 736,
+                "y": 73,
+                "width": 360,
+                "height": 416,
+                "top": 73,
+                "right": 1096,
+                "bottom": 489,
+                "left": 736
+              }
+            ],
+            "selected": 24,
+            "overflow": false
+          }
+        ]
+      },
+      "final": {
+        "events": [],
+        "headings": [
+          "February 2024",
+          "March 2024",
+          "April 2024"
+        ],
+        "position": "start",
+        "dragging": "false",
+        "active": null,
+        "tabs": [
+          "2024-02-10"
+        ],
+        "current": 3,
+        "previous": [],
+        "selected": [
+          "2024-02-10",
+          "2024-02-11",
+          "2024-02-12",
+          "2024-02-13",
+          "2024-02-14",
+          "2024-02-15",
+          "2024-02-16",
+          "2024-02-17",
+          "2024-02-18",
+          "2024-02-19",
+          "2024-02-20",
+          "2024-02-21",
+          "2024-02-22",
+          "2024-02-23",
+          "2024-02-24",
+          "2024-02-25",
+          "2024-02-26",
+          "2024-02-27",
+          "2024-02-28",
+          "2024-02-29",
+          "2024-03-01",
+          "2024-03-02",
+          "2024-03-03",
+          "2024-03-04"
+        ]
+      }
+    },
+    {
+      "name": "nested-dialog-popover",
+      "config": {
+        "overlay": true,
+        "nested": true,
+        "value": [
+          "2024-02-10",
+          "2024-03-04"
+        ],
+        "scheme": "dark"
+      },
+      "error": {
+        "message": "page.waitForFunction: Timeout 7000ms exceeded.",
+        "stack": "page.waitForFunction: Timeout 7000ms exceeded.\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/advanced.mjs:18:113)\n    at async run (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/advanced.mjs:19:61)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/advanced.mjs:70:1"
+      },
+      "final": {
+        "events": [],
+        "headings": [],
+        "active": null,
+        "tabs": [],
+        "current": 0,
+        "previous": [],
+        "selected": []
+      }
+    },
+    {
+      "name": "storybook-rtl-control",
+      "result": [
+        {
+          "label": "Previous month",
+          "visible": "visible",
+          "rect": {
+            "x": 700,
+            "y": 56,
+            "width": 48,
+            "height": 48,
+            "top": 56,
+            "right": 748,
+            "bottom": 104,
+            "left": 700
+          },
+          "color": "rgb(97, 93, 104)",
+          "svg": "matrix(-1, 0, 0, 1, 0, 0)",
+          "hit": true
+        },
+        {
+          "label": "Next month",
+          "visible": "hidden",
+          "rect": {
+            "x": 412,
+            "y": 56,
+            "width": 48,
+            "height": 48,
+            "top": 56,
+            "right": 460,
+            "bottom": 104,
+            "left": 412
+          },
+          "color": "rgb(97, 93, 104)",
+          "svg": "matrix(-1, 0, 0, 1, 0, 0)",
+          "hit": false
+        },
+        {
+          "label": "Previous month",
+          "visible": "hidden",
+          "rect": {
+            "x": 340,
+            "y": 56,
+            "width": 48,
+            "height": 48,
+            "top": 56,
+            "right": 388,
+            "bottom": 104,
+            "left": 340
+          },
+          "color": "rgb(97, 93, 104)",
+          "svg": "matrix(-1, 0, 0, 1, 0, 0)",
+          "hit": false
+        },
+        {
+          "label": "Next month",
+          "visible": "visible",
+          "rect": {
+            "x": 52,
+            "y": 56,
+            "width": 48,
+            "height": 48,
+            "top": 56,
+            "right": 100,
+            "bottom": 104,
+            "left": 52
+          },
+          "color": "rgb(97, 93, 104)",
+          "svg": "matrix(-1, 0, 0, 1, 0, 0)",
+          "hit": true
+        }
+      ]
+    },
+    {
+      "name": "production-next",
+      "result": {
+        "selection": "2024-02-28/2024-03-02/finish",
+        "position": "start",
+        "serverRange": "- group \"Server range\":\n  - group \"Calendar\":\n    - text: February 2024\n    - button \"Previous month\"\n    - grid \"February 2024\":\n      - row \"Sunday Monday Tuesday Wednesday Thursday Friday Saturday\":\n        - columnheader \"Sunday\": S\n        - columnheader \"Monday\": M\n        - columnheader \"Tuesday\": T\n        - columnheader \"Wednesday\": W\n        - columnheader \"Thursday\": T\n        - columnheader \"Friday\": F\n        - columnheader \"Saturday\": S\n      - row \"Thursday, February 1, 2024 Friday, February 2, 2024 Saturday, February 3, 2024\":\n        - gridcell \"Thursday, February 1, 2024\":\n          - button \"Thursday, February 1, 2024\": \"1\"\n        - gridcell \"Friday, February 2, 2024\":\n          - button \"Friday, February 2, 2024\": \"2\"\n        - gridcell \"Saturday, February 3, 2024\":\n          - button \"Saturday, February 3, 2024\": \"3\"\n      - row \"Sunday, February 4, 2024 Monday, February 5, 2024 Tuesday, February 6, 2024 Wednesday, February 7, 2024 Thursday, February 8, 2024 Friday, February 9, 2024 Saturday, February 10, 2024\":\n        - gridcell \"Sunday, February 4, 2024\":\n          - button \"Sunday, February 4, 2024\": \"4\"\n        - gridcell \"Monday, February 5, 2024\":\n          - button \"Monday, February 5, 2024\": \"5\"\n        - gridcell \"Tuesday, February 6, 2024\":\n          - button \"Tuesday, February 6, 2024\": \"6\"\n        - gridcell \"Wednesday, February 7, 2024\":\n          - button \"Wednesday, February 7, 2024\": \"7\"\n        - gridcell \"Thursday, February 8, 2024\":\n          - button \"Thursday, February 8, 2024\": \"8\"\n        - gridcell \"Friday, February 9, 2024\":\n          - button \"Friday, February 9, 2024\": \"9\"\n        - gridcell \"Saturday, February 10, 2024\":\n          - button \"Saturday, February 10, 2024\": \"10\"\n      - row \"Sunday, February 11, 2024 Monday, February 12, 2024 Tuesday, February 13, 2024 Wednesday, February 14, 2024 Thursday, February 15, 2024 Friday, February 16, 2024 Saturday, February 17, 2024\":\n        - gridcell \"Sunday, February 11, 2024\":\n          - button \"Sunday, February 11, 2024\": \"11\"\n        - gridcell \"Monday, February 12, 2024\":\n          - button \"Monday, February 12, 2024\": \"12\"\n        - gridcell \"Tuesday, February 13, 2024\":\n          - button \"Tuesday, February 13, 2024\": \"13\"\n        - gridcell \"Wednesday, February 14, 2024\":\n          - button \"Wednesday, February 14, 2024\": \"14\"\n        - gridcell \"Thursday, February 15, 2024\":\n          - button \"Thursday, February 15, 2024\": \"15\"\n        - gridcell \"Friday, February 16, 2024\":\n          - button \"Friday, February 16, 2024\": \"16\"\n        - gridcell \"Saturday, February 17, 2024\":\n          - button \"Saturday, February 17, 2024\": \"17\"\n      - row \"Sunday, February 18, 2024 Monday, February 19, 2024 Tuesday, February 20, 2024 Wednesday, February 21, 2024 Thursday, February 22, 2024 Friday, February 23, 2024 Saturday, February 24, 2024\":\n        - gridcell \"Sunday, February 18, 2024\":\n          - button \"Sunday, February 18, 2024\": \"18\"\n        - gridcell \"Monday, February 19, 2024\":\n          - button \"Monday, February 19, 2024\": \"19\"\n        - gridcell \"Tuesday, February 20, 2024\":\n          - button \"Tuesday, February 20, 2024\": \"20\"\n        - gridcell \"Wednesday, February 21, 2024\":\n          - button \"Wednesday, February 21, 2024\": \"21\"\n        - gridcell \"Thursday, February 22, 2024\":\n          - button \"Thursday, February 22, 2024\": \"22\"\n        - gridcell \"Friday, February 23, 2024\":\n          - button \"Friday, February 23, 2024\": \"23\"\n        - gridcell \"Saturday, February 24, 2024\":\n          - button \"Saturday, February 24, 2024\": \"24\"\n      - row \"Sunday, February 25, 2024 Monday, February 26, 2024 Tuesday, February 27, 2024 Wednesday, February 28, 2024 Thursday, February 29, 2024\":\n        - gridcell \"Sunday, February 25, 2024\":\n          - button \"Sunday, February 25, 2024\": \"25\"\n        - gridcell \"Monday, February 26, 2024\":\n          - button \"Monday, February 26, 2024\": \"26\"\n        - gridcell \"Tuesday, February 27, 2024\" [selected]:\n          - button \"Tuesday, February 27, 2024\": \"27\"\n        - gridcell \"Wednesday, February 28, 2024\" [selected]:\n          - button \"Wednesday, February 28, 2024\": \"28\"\n        - gridcell \"Thursday, February 29, 2024\" [selected]:\n          - button \"Thursday, February 29, 2024\": \"29\"\n  - group \"Calendar\":\n    - text: March 2024\n    - button \"Next month\"\n    - grid \"March 2024\":\n      - row \"Sunday Monday Tuesday Wednesday Thursday Friday Saturday\":\n        - columnheader \"Sunday\": S\n        - columnheader \"Monday\": M\n        - columnheader \"Tuesday\": T\n        - columnheader \"Wednesday\": W\n        - columnheader \"Thursday\": T\n        - columnheader \"Friday\": F\n        - columnheader \"Saturday\": S\n      - row \"Friday, March 1, 2024 Saturday, March 2, 2024\":\n        - gridcell \"Friday, March 1, 2024\" [selected]:\n          - button \"Friday, March 1, 2024\": \"1\"\n        - gridcell \"Saturday, March 2, 2024\" [selected]:\n          - button \"Saturday, March 2, 2024\": \"2\"\n      - row \"Sunday, March 3, 2024 Monday, March 4, 2024 Tuesday, March 5, 2024 Wednesday, March 6, 2024 Thursday, March 7, 2024 Friday, March 8, 2024 Saturday, March 9, 2024\":\n        - gridcell \"Sunday, March 3, 2024\" [selected]:\n          - button \"Sunday, March 3, 2024\": \"3\"\n        - gridcell \"Monday, March 4, 2024\" [selected]:\n          - button \"Monday, March 4, 2024\": \"4\"\n        - gridcell \"Tuesday, March 5, 2024\":\n          - button \"Tuesday, March 5, 2024\": \"5\"\n        - gridcell \"Wednesday, March 6, 2024\":\n          - button \"Wednesday, March 6, 2024\": \"6\"\n        - gridcell \"Thursday, March 7, 2024\":\n          - button \"Thursday, March 7, 2024\": \"7\"\n        - gridcell \"Friday, March 8, 2024\":\n          - button \"Friday, March 8, 2024\": \"8\"\n        - gridcell \"Saturday, March 9, 2024\":\n          - button \"Saturday, March 9, 2024\": \"9\"\n      - row \"Sunday, March 10, 2024 Monday, March 11, 2024 Tuesday, March 12, 2024 Wednesday, March 13, 2024 Thursday, March 14, 2024 Friday, March 15, 2024 Saturday, March 16, 2024\":\n        - gridcell \"Sunday, March 10, 2024\":\n          - button \"Sunday, March 10, 2024\": \"10\"\n        - gridcell \"Monday, March 11, 2024\":\n          - button \"Monday, March 11, 2024\": \"11\"\n        - gridcell \"Tuesday, March 12, 2024\":\n          - button \"Tuesday, March 12, 2024\": \"12\"\n        - gridcell \"Wednesday, March 13, 2024\":\n          - button \"Wednesday, March 13, 2024\": \"13\"\n        - gridcell \"Thursday, March 14, 2024\":\n          - button \"Thursday, March 14, 2024\": \"14\"\n        - gridcell \"Friday, March 15, 2024\":\n          - button \"Friday, March 15, 2024\": \"15\"\n        - gridcell \"Saturday, March 16, 2024\":\n          - button \"Saturday, March 16, 2024\": \"16\"\n      - row \"Sunday, March 17, 2024 Monday, March 18, 2024 Tuesday, March 19, 2024 Wednesday, March 20, 2024 Thursday, March 21, 2024 Friday, March 22, 2024 Saturday, March 23, 2024\":\n        - gridcell \"Sunday, March 17, 2024\":\n          - button \"Sunday, March 17, 2024\": \"17\"\n        - gridcell \"Monday, March 18, 2024\":\n          - button \"Monday, March 18, 2024\": \"18\"\n        - gridcell \"Tuesday, March 19, 2024\":\n          - button \"Tuesday, March 19, 2024\": \"19\"\n        - gridcell \"Wednesday, March 20, 2024\":\n          - button \"Wednesday, March 20, 2024\": \"20\"\n        - gridcell \"Thursday, March 21, 2024\":\n          - button \"Thursday, March 21, 2024\": \"21\"\n        - gridcell \"Friday, March 22, 2024\":\n          - button \"Friday, March 22, 2024\": \"22\"\n        - gridcell \"Saturday, March 23, 2024\":\n          - button \"Saturday, March 23, 2024\": \"23\"\n      - row \"Sunday, March 24, 2024 Monday, March 25, 2024 Tuesday, March 26, 2024 Wednesday, March 27, 2024 Thursday, March 28, 2024 Friday, March 29, 2024 Saturday, March 30, 2024\":\n        - gridcell \"Sunday, March 24, 2024\":\n          - button \"Sunday, March 24, 2024\": \"24\"\n        - gridcell \"Monday, March 25, 2024\":\n          - button \"Monday, March 25, 2024\": \"25\"\n        - gridcell \"Tuesday, March 26, 2024\":\n          - button \"Tuesday, March 26, 2024\": \"26\"\n        - gridcell \"Wednesday, March 27, 2024\":\n          - button \"Wednesday, March 27, 2024\": \"27\"\n        - gridcell \"Thursday, March 28, 2024\":\n          - button \"Thursday, March 28, 2024\": \"28\"\n        - gridcell \"Friday, March 29, 2024\":\n          - button \"Friday, March 29, 2024\": \"29\"\n        - gridcell \"Saturday, March 30, 2024\":\n          - button \"Saturday, March 30, 2024\": \"30\"\n      - row \"Sunday, March 31, 2024\":\n        - gridcell \"Sunday, March 31, 2024\":\n          - button \"Sunday, March 31, 2024\": \"31\"",
+        "css": "flex"
+      }
+    },
+    {
+      "name": "touch-taps",
+      "config": {
+        "calendars": 1
+      },
+      "result": {
+        "checks": {
+          "twoEvents": true,
+          "complete": true,
+          "noDragging": true
+        },
+        "s": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 212.69999998807907
+            },
+            {
+              "type": "change",
+              "payload": {
+                "value": [
+                  "2024-02-10",
+                  null
+                ],
+                "state": "partial",
+                "view": "day",
+                "types": [
+                  "string",
+                  "null"
+                ]
+              },
+              "at": 218.19999998807907
+            },
+            {
+              "type": "position",
+              "payload": "end",
+              "at": 218.19999998807907
+            },
+            {
+              "type": "change",
+              "payload": {
+                "value": [
+                  "2024-02-10",
+                  "2024-02-20"
+                ],
+                "state": "finish",
+                "view": "day",
+                "types": [
+                  "string",
+                  "string"
+                ]
+              },
+              "at": 278.19999998807907
+            },
+            {
+              "type": "position",
+              "payload": "start",
+              "at": 278.19999998807907
+            }
+          ],
+          "headings": [
+            "February 2024"
+          ],
+          "position": "start",
+          "dragging": "false",
+          "active": "2024-02-20",
+          "tabs": [
+            "2024-02-20"
+          ],
+          "current": 1,
+          "previous": [],
+          "selected": [
+            "2024-02-10",
+            "2024-02-11",
+            "2024-02-12",
+            "2024-02-13",
+            "2024-02-14",
+            "2024-02-15",
+            "2024-02-16",
+            "2024-02-17",
+            "2024-02-18",
+            "2024-02-19",
+            "2024-02-20"
+          ]
+        }
+      },
+      "final": {
+        "events": [
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 212.69999998807907
+          },
+          {
+            "type": "change",
+            "payload": {
+              "value": [
+                "2024-02-10",
+                null
+              ],
+              "state": "partial",
+              "view": "day",
+              "types": [
+                "string",
+                "null"
+              ]
+            },
+            "at": 218.19999998807907
+          },
+          {
+            "type": "position",
+            "payload": "end",
+            "at": 218.19999998807907
+          },
+          {
+            "type": "change",
+            "payload": {
+              "value": [
+                "2024-02-10",
+                "2024-02-20"
+              ],
+              "state": "finish",
+              "view": "day",
+              "types": [
+                "string",
+                "string"
+              ]
+            },
+            "at": 278.19999998807907
+          },
+          {
+            "type": "position",
+            "payload": "start",
+            "at": 278.19999998807907
+          }
+        ],
+        "headings": [
+          "February 2024"
+        ],
+        "position": "start",
+        "dragging": "false",
+        "active": "2024-02-20",
+        "tabs": [
+          "2024-02-20"
+        ],
+        "current": 1,
+        "previous": [],
+        "selected": [
+          "2024-02-10",
+          "2024-02-11",
+          "2024-02-12",
+          "2024-02-13",
+          "2024-02-14",
+          "2024-02-15",
+          "2024-02-16",
+          "2024-02-17",
+          "2024-02-18",
+          "2024-02-19",
+          "2024-02-20"
+        ]
+      }
+    }
+  ],
+  "messages": [],
+  "version": "156.0.8078.4",
+  "ssr": {
+    "status": 200,
+    "hasServerRange": true,
+    "hasDate": true,
+    "hasName": true
+  },
+  "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/videos/page@58676004d283c32f06fc5f04e4ddca96.webm"
+}

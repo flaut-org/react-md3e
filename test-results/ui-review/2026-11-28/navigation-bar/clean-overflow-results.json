@@ -1,0 +1,2875 @@
+{
+  "startedAt": "2026-11-29T21:08:54.686Z",
+  "reason": "Parent infrastructure alert: explicitly discriminate Vite overlay interception from component overflow.",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "cases": [
+        {
+          "id": "long-ltr",
+          "params": {
+            "icons": "start",
+            "parent": "240",
+            "long": "1"
+          },
+          "before": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 99.78125,
+              "width": 240,
+              "height": 64,
+              "right": 256,
+              "bottom": 163.78125
+            },
+            "home": {
+              "x": -218.578125,
+              "y": 99.78125,
+              "width": 234.234375,
+              "height": 64,
+              "right": 15.65625,
+              "bottom": 163.78125
+            },
+            "homeLabel": {
+              "x": -162.578125,
+              "y": 123.78125,
+              "width": 150.234375,
+              "height": 16,
+              "right": -12.34375,
+              "bottom": 139.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": null,
+            "centerHit": false,
+            "current": "item-home",
+            "events": []
+          },
+          "saved": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 99.78125,
+              "width": 240,
+              "height": 64,
+              "right": 256,
+              "bottom": 163.78125
+            },
+            "home": {
+              "x": -218.578125,
+              "y": 99.78125,
+              "width": 234.234375,
+              "height": 64,
+              "right": 15.65625,
+              "bottom": 163.78125
+            },
+            "homeLabel": {
+              "x": -162.578125,
+              "y": 123.78125,
+              "width": 150.234375,
+              "height": 16,
+              "right": -12.34375,
+              "bottom": 139.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-saved",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 952.3000000119209
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 952.5
+              }
+            ]
+          },
+          "focused": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 99.78125,
+              "width": 240,
+              "height": 64,
+              "right": 256,
+              "bottom": 163.78125
+            },
+            "home": {
+              "x": -218.578125,
+              "y": 99.78125,
+              "width": 234.234375,
+              "height": 64,
+              "right": 15.65625,
+              "bottom": 163.78125
+            },
+            "homeLabel": {
+              "x": -162.578125,
+              "y": 123.78125,
+              "width": 150.234375,
+              "height": 16,
+              "right": -12.34375,
+              "bottom": 139.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 952.3000000119209
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 952.5
+              }
+            ]
+          },
+          "pointer": "TimeoutError: locator.click: Timeout 1000ms exceeded.\nCall log:\n  - waiting for getByTestId('item-home')\n    - locator resolved to <button tabindex=\"0\" type=\"button\" class=\"n1li0gdi\" data-selected=\"false\" data-with-icon=\"true\" data-ripple=\"enabled\" data-with-label=\"true\" data-testid=\"item-home\" data-md3-navigation-item=\"\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main dir=\"ltr\" data-harness-version=\"navigation-bar-v2\">…</main> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main dir=\"ltr\" data-harness-version=\"navigation-bar-v2\">…</main> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main dir=\"ltr\" data-harness-version=\"navigation-bar-v2\">…</main> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n",
+          "afterPointer": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 99.78125,
+              "width": 240,
+              "height": 64,
+              "right": 256,
+              "bottom": 163.78125
+            },
+            "home": {
+              "x": -218.578125,
+              "y": 99.78125,
+              "width": 234.234375,
+              "height": 64,
+              "right": 15.65625,
+              "bottom": 163.78125
+            },
+            "homeLabel": {
+              "x": -162.578125,
+              "y": 123.78125,
+              "width": 150.234375,
+              "height": 16,
+              "right": -12.34375,
+              "bottom": 139.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 952.3000000119209
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 952.5
+              }
+            ]
+          },
+          "afterKey": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 99.78125,
+              "width": 240,
+              "height": 64,
+              "right": 256,
+              "bottom": 163.78125
+            },
+            "home": {
+              "x": -218.578125,
+              "y": 99.78125,
+              "width": 234.234375,
+              "height": 64,
+              "right": 15.65625,
+              "bottom": 163.78125
+            },
+            "homeLabel": {
+              "x": -162.578125,
+              "y": 123.78125,
+              "width": 150.234375,
+              "height": 16,
+              "right": -12.34375,
+              "bottom": 139.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 952.3000000119209
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 952.5
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 2015.8999999761581
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 2015.8999999761581
+              }
+            ]
+          },
+          "after": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 99.78125,
+              "width": 240,
+              "height": 64,
+              "right": 256,
+              "bottom": 163.78125
+            },
+            "home": {
+              "x": -218.578125,
+              "y": 99.78125,
+              "width": 234.234375,
+              "height": 64,
+              "right": 15.65625,
+              "bottom": 163.78125
+            },
+            "homeLabel": {
+              "x": -162.578125,
+              "y": 123.78125,
+              "width": 150.234375,
+              "height": 16,
+              "right": -12.34375,
+              "bottom": 139.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 952.3000000119209
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 952.5
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 2015.8999999761581
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 2015.8999999761581
+              }
+            ]
+          }
+        },
+        {
+          "id": "long-rtl",
+          "params": {
+            "icons": "start",
+            "parent": "240",
+            "long": "1",
+            "dir": "rtl"
+          },
+          "before": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 134,
+              "y": 99.78125,
+              "width": 240,
+              "height": 64,
+              "right": 374,
+              "bottom": 163.78125
+            },
+            "home": {
+              "x": 374.34375,
+              "y": 99.78125,
+              "width": 234.234375,
+              "height": 64,
+              "right": 608.578125,
+              "bottom": 163.78125
+            },
+            "homeLabel": {
+              "x": 402.34375,
+              "y": 123.78125,
+              "width": 150.234375,
+              "height": 16,
+              "right": 552.578125,
+              "bottom": 139.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": null,
+            "centerHit": false,
+            "current": "item-home",
+            "events": []
+          },
+          "saved": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 134,
+              "y": 99.78125,
+              "width": 240,
+              "height": 64,
+              "right": 374,
+              "bottom": 163.78125
+            },
+            "home": {
+              "x": 374.34375,
+              "y": 99.78125,
+              "width": 234.234375,
+              "height": 64,
+              "right": 608.578125,
+              "bottom": 163.78125
+            },
+            "homeLabel": {
+              "x": 402.34375,
+              "y": 123.78125,
+              "width": 150.234375,
+              "height": 16,
+              "right": 552.578125,
+              "bottom": 139.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-saved",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 782.4000000357628
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 782.4000000357628
+              }
+            ]
+          },
+          "focused": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 134,
+              "y": 99.78125,
+              "width": 240,
+              "height": 64,
+              "right": 374,
+              "bottom": 163.78125
+            },
+            "home": {
+              "x": 373.34375,
+              "y": 99.78125,
+              "width": 234.234375,
+              "height": 64,
+              "right": 607.578125,
+              "bottom": 163.78125
+            },
+            "homeLabel": {
+              "x": 401.34375,
+              "y": 123.78125,
+              "width": 150.234375,
+              "height": 16,
+              "right": 551.578125,
+              "bottom": 139.78125
+            },
+            "scrollLeft": 1,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 782.4000000357628
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 782.4000000357628
+              }
+            ]
+          },
+          "pointer": "TimeoutError: locator.click: Timeout 1000ms exceeded.\nCall log:\n  - waiting for getByTestId('item-home')\n    - locator resolved to <button tabindex=\"0\" type=\"button\" class=\"n1li0gdi\" data-selected=\"false\" data-with-icon=\"true\" data-ripple=\"enabled\" data-with-label=\"true\" data-testid=\"item-home\" data-md3-navigation-item=\"\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main dir=\"rtl\" data-harness-version=\"navigation-bar-v2\">…</main> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main dir=\"rtl\" data-harness-version=\"navigation-bar-v2\">…</main> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main dir=\"rtl\" data-harness-version=\"navigation-bar-v2\">…</main> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n",
+          "afterPointer": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 134,
+              "y": 99.78125,
+              "width": 240,
+              "height": 64,
+              "right": 374,
+              "bottom": 163.78125
+            },
+            "home": {
+              "x": 373.34375,
+              "y": 99.78125,
+              "width": 234.234375,
+              "height": 64,
+              "right": 607.578125,
+              "bottom": 163.78125
+            },
+            "homeLabel": {
+              "x": 401.34375,
+              "y": 123.78125,
+              "width": 150.234375,
+              "height": 16,
+              "right": 551.578125,
+              "bottom": 139.78125
+            },
+            "scrollLeft": 1,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 782.4000000357628
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 782.4000000357628
+              }
+            ]
+          },
+          "afterKey": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 134,
+              "y": 99.78125,
+              "width": 240,
+              "height": 64,
+              "right": 374,
+              "bottom": 163.78125
+            },
+            "home": {
+              "x": 373.34375,
+              "y": 99.78125,
+              "width": 234.234375,
+              "height": 64,
+              "right": 607.578125,
+              "bottom": 163.78125
+            },
+            "homeLabel": {
+              "x": 401.34375,
+              "y": 123.78125,
+              "width": 150.234375,
+              "height": 16,
+              "right": 551.578125,
+              "bottom": 139.78125
+            },
+            "scrollLeft": 1,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 782.4000000357628
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 782.4000000357628
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 1822.4000000357628
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 1822.4000000357628
+              }
+            ]
+          },
+          "after": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 134,
+              "y": 99.78125,
+              "width": 240,
+              "height": 64,
+              "right": 374,
+              "bottom": 163.78125
+            },
+            "home": {
+              "x": 373.34375,
+              "y": 99.78125,
+              "width": 234.234375,
+              "height": 64,
+              "right": 607.578125,
+              "bottom": 163.78125
+            },
+            "homeLabel": {
+              "x": 401.34375,
+              "y": 123.78125,
+              "width": 150.234375,
+              "height": 16,
+              "right": 551.578125,
+              "bottom": 139.78125
+            },
+            "scrollLeft": 1,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 782.4000000357628
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 782.4000000357628
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 1822.4000000357628
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 1822.4000000357628
+              }
+            ]
+          }
+        },
+        {
+          "id": "short-five-2x-auto600",
+          "params": {
+            "icons": "auto",
+            "count": "5",
+            "scale": "2"
+          },
+          "before": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 116.78125,
+              "width": 568,
+              "height": 64,
+              "right": 584,
+              "bottom": 180.78125
+            },
+            "home": {
+              "x": -102.25,
+              "y": 116.78125,
+              "width": 152.40625,
+              "height": 64,
+              "right": 50.15625,
+              "bottom": 180.78125
+            },
+            "homeLabel": {
+              "x": -46.25,
+              "y": 132.78125,
+              "width": 68.40625,
+              "height": 32,
+              "right": 22.15625,
+              "bottom": 164.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 568,
+            "focused": null,
+            "centerHit": false,
+            "current": "item-home",
+            "events": []
+          },
+          "saved": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 116.78125,
+              "width": 568,
+              "height": 64,
+              "right": 584,
+              "bottom": 180.78125
+            },
+            "home": {
+              "x": -102.25,
+              "y": 116.78125,
+              "width": 152.40625,
+              "height": 64,
+              "right": 50.15625,
+              "bottom": 180.78125
+            },
+            "homeLabel": {
+              "x": -46.25,
+              "y": 132.78125,
+              "width": 68.40625,
+              "height": 32,
+              "right": 22.15625,
+              "bottom": 164.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 568,
+            "focused": "item-saved",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 742
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 742.1000000238419
+              }
+            ]
+          },
+          "focused": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 116.78125,
+              "width": 568,
+              "height": 64,
+              "right": 584,
+              "bottom": 180.78125
+            },
+            "home": {
+              "x": -102.25,
+              "y": 116.78125,
+              "width": 152.40625,
+              "height": 64,
+              "right": 50.15625,
+              "bottom": 180.78125
+            },
+            "homeLabel": {
+              "x": -46.25,
+              "y": 132.78125,
+              "width": 68.40625,
+              "height": 32,
+              "right": 22.15625,
+              "bottom": 164.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 568,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 742
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 742.1000000238419
+              }
+            ]
+          },
+          "pointer": "clicked",
+          "afterPointer": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 116.78125,
+              "width": 568,
+              "height": 64,
+              "right": 584,
+              "bottom": 180.78125
+            },
+            "home": {
+              "x": -102.25,
+              "y": 116.78125,
+              "width": 152.40625,
+              "height": 64,
+              "right": 50.15625,
+              "bottom": 180.78125
+            },
+            "homeLabel": {
+              "x": -46.25,
+              "y": 132.78125,
+              "width": 68.40625,
+              "height": 32,
+              "right": 22.15625,
+              "bottom": 164.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 568,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 742
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 742.1000000238419
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 791.9000000357628
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 791.9000000357628
+              }
+            ]
+          },
+          "afterKey": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 116.78125,
+              "width": 568,
+              "height": 64,
+              "right": 584,
+              "bottom": 180.78125
+            },
+            "home": {
+              "x": -102.25,
+              "y": 116.78125,
+              "width": 152.40625,
+              "height": 64,
+              "right": 50.15625,
+              "bottom": 180.78125
+            },
+            "homeLabel": {
+              "x": -46.25,
+              "y": 132.78125,
+              "width": 68.40625,
+              "height": 32,
+              "right": 22.15625,
+              "bottom": 164.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 568,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 742
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 742.1000000238419
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 791.9000000357628
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 791.9000000357628
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 796.5
+              }
+            ]
+          },
+          "after": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 116.78125,
+              "width": 568,
+              "height": 64,
+              "right": 584,
+              "bottom": 180.78125
+            },
+            "home": {
+              "x": -102.25,
+              "y": 116.78125,
+              "width": 152.40625,
+              "height": 64,
+              "right": 50.15625,
+              "bottom": 180.78125
+            },
+            "homeLabel": {
+              "x": -46.25,
+              "y": 132.78125,
+              "width": 68.40625,
+              "height": 32,
+              "right": 22.15625,
+              "bottom": 164.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 568,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 742
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 742.1000000238419
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 791.9000000357628
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 791.9000000357628
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 796.5
+              }
+            ]
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "cases": [
+        {
+          "id": "long-ltr",
+          "params": {
+            "icons": "start",
+            "parent": "240",
+            "long": "1"
+          },
+          "before": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 100.80000305175781,
+              "width": 240,
+              "height": 64,
+              "right": 256,
+              "bottom": 164.8000030517578
+            },
+            "home": {
+              "x": -218.71665954589844,
+              "y": 100.80000305175781,
+              "width": 234.34999084472656,
+              "height": 64,
+              "right": 15.633331298828125,
+              "bottom": 164.8000030517578
+            },
+            "homeLabel": {
+              "x": -162.71665954589844,
+              "y": 124.80000305175781,
+              "width": 150.34999084472656,
+              "height": 16,
+              "right": -12.366668701171875,
+              "bottom": 140.8000030517578
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": null,
+            "centerHit": false,
+            "current": "item-home",
+            "events": []
+          },
+          "saved": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 100.80000305175781,
+              "width": 240,
+              "height": 64,
+              "right": 256,
+              "bottom": 164.8000030517578
+            },
+            "home": {
+              "x": -218.71665954589844,
+              "y": 100.80000305175781,
+              "width": 234.34999084472656,
+              "height": 64,
+              "right": 15.633331298828125,
+              "bottom": 164.8000030517578
+            },
+            "homeLabel": {
+              "x": -162.71665954589844,
+              "y": 124.80000305175781,
+              "width": 150.34999084472656,
+              "height": 16,
+              "right": -12.366668701171875,
+              "bottom": 140.8000030517578
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-saved",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 1149
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 1149
+              }
+            ]
+          },
+          "focused": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 100.80000305175781,
+              "width": 240,
+              "height": 64,
+              "right": 256,
+              "bottom": 164.8000030517578
+            },
+            "home": {
+              "x": -218.71665954589844,
+              "y": 100.80000305175781,
+              "width": 234.34999084472656,
+              "height": 64,
+              "right": 15.633331298828125,
+              "bottom": 164.8000030517578
+            },
+            "homeLabel": {
+              "x": -162.71665954589844,
+              "y": 124.80000305175781,
+              "width": 150.34999084472656,
+              "height": 16,
+              "right": -12.366668701171875,
+              "bottom": 140.8000030517578
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 1149
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 1149
+              }
+            ]
+          },
+          "pointer": "TimeoutError: locator.click: Timeout 1000ms exceeded.\nCall log:\n  - waiting for getByTestId('item-home')\n    - locator resolved to <button tabindex=\"0\" type=\"button\" class=\"n1li0gdi\" data-selected=\"false\" data-with-icon=\"true\" data-ripple=\"enabled\" data-with-label=\"true\" data-testid=\"item-home\" data-md3-navigation-item=\"\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main dir=\"ltr\" data-harness-version=\"navigation-bar-v2\">…</main> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main dir=\"ltr\" data-harness-version=\"navigation-bar-v2\">…</main> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main dir=\"ltr\" data-harness-version=\"navigation-bar-v2\">…</main> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n",
+          "afterPointer": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 100.80000305175781,
+              "width": 240,
+              "height": 64,
+              "right": 256,
+              "bottom": 164.8000030517578
+            },
+            "home": {
+              "x": -218.71665954589844,
+              "y": 100.80000305175781,
+              "width": 234.34999084472656,
+              "height": 64,
+              "right": 15.633331298828125,
+              "bottom": 164.8000030517578
+            },
+            "homeLabel": {
+              "x": -162.71665954589844,
+              "y": 124.80000305175781,
+              "width": 150.34999084472656,
+              "height": 16,
+              "right": -12.366668701171875,
+              "bottom": 140.8000030517578
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 1149
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 1149
+              }
+            ]
+          },
+          "afterKey": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 100.80000305175781,
+              "width": 240,
+              "height": 64,
+              "right": 256,
+              "bottom": 164.8000030517578
+            },
+            "home": {
+              "x": -218.71665954589844,
+              "y": 100.80000305175781,
+              "width": 234.34999084472656,
+              "height": 64,
+              "right": 15.633331298828125,
+              "bottom": 164.8000030517578
+            },
+            "homeLabel": {
+              "x": -162.71665954589844,
+              "y": 124.80000305175781,
+              "width": 150.34999084472656,
+              "height": 16,
+              "right": -12.366668701171875,
+              "bottom": 140.8000030517578
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 1149
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 1149
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 2208
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 2208
+              }
+            ]
+          },
+          "after": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 100.80000305175781,
+              "width": 240,
+              "height": 64,
+              "right": 256,
+              "bottom": 164.8000030517578
+            },
+            "home": {
+              "x": -218.71665954589844,
+              "y": 100.80000305175781,
+              "width": 234.34999084472656,
+              "height": 64,
+              "right": 15.633331298828125,
+              "bottom": 164.8000030517578
+            },
+            "homeLabel": {
+              "x": -162.71665954589844,
+              "y": 124.80000305175781,
+              "width": 150.34999084472656,
+              "height": 16,
+              "right": -12.366668701171875,
+              "bottom": 140.8000030517578
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 1149
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 1149
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 2208
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 2208
+              }
+            ]
+          }
+        },
+        {
+          "id": "long-rtl",
+          "params": {
+            "icons": "start",
+            "parent": "240",
+            "long": "1",
+            "dir": "rtl"
+          },
+          "before": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 134,
+              "y": 100.80000305175781,
+              "width": 240,
+              "height": 64,
+              "right": 374,
+              "bottom": 164.8000030517578
+            },
+            "home": {
+              "x": 374.3666687011719,
+              "y": 100.80000305175781,
+              "width": 234.34999084472656,
+              "height": 64,
+              "right": 608.7166595458984,
+              "bottom": 164.8000030517578
+            },
+            "homeLabel": {
+              "x": 402.3666687011719,
+              "y": 124.80000305175781,
+              "width": 150.34999084472656,
+              "height": 16,
+              "right": 552.7166595458984,
+              "bottom": 140.8000030517578
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": null,
+            "centerHit": false,
+            "current": "item-home",
+            "events": []
+          },
+          "saved": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 134,
+              "y": 100.80000305175781,
+              "width": 240,
+              "height": 64,
+              "right": 374,
+              "bottom": 164.8000030517578
+            },
+            "home": {
+              "x": 374.3666687011719,
+              "y": 100.80000305175781,
+              "width": 234.34999084472656,
+              "height": 64,
+              "right": 608.7166595458984,
+              "bottom": 164.8000030517578
+            },
+            "homeLabel": {
+              "x": 402.3666687011719,
+              "y": 124.80000305175781,
+              "width": 150.34999084472656,
+              "height": 16,
+              "right": 552.7166595458984,
+              "bottom": 140.8000030517578
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-saved",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 916
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 916
+              }
+            ]
+          },
+          "focused": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 134,
+              "y": 100.80000305175781,
+              "width": 240,
+              "height": 64,
+              "right": 374,
+              "bottom": 164.8000030517578
+            },
+            "home": {
+              "x": 374.3666687011719,
+              "y": 100.80000305175781,
+              "width": 234.34999084472656,
+              "height": 64,
+              "right": 608.7166595458984,
+              "bottom": 164.8000030517578
+            },
+            "homeLabel": {
+              "x": 402.3666687011719,
+              "y": 124.80000305175781,
+              "width": 150.34999084472656,
+              "height": 16,
+              "right": 552.7166595458984,
+              "bottom": 140.8000030517578
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 916
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 916
+              }
+            ]
+          },
+          "pointer": "TimeoutError: locator.click: Timeout 1000ms exceeded.\nCall log:\n  - waiting for getByTestId('item-home')\n    - locator resolved to <button tabindex=\"0\" type=\"button\" class=\"n1li0gdi\" data-selected=\"false\" data-with-icon=\"true\" data-ripple=\"enabled\" data-with-label=\"true\" data-testid=\"item-home\" data-md3-navigation-item=\"\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main dir=\"rtl\" data-harness-version=\"navigation-bar-v2\">…</main> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main dir=\"rtl\" data-harness-version=\"navigation-bar-v2\">…</main> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main dir=\"rtl\" data-harness-version=\"navigation-bar-v2\">…</main> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n",
+          "afterPointer": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 134,
+              "y": 100.80000305175781,
+              "width": 240,
+              "height": 64,
+              "right": 374,
+              "bottom": 164.8000030517578
+            },
+            "home": {
+              "x": 374.3666687011719,
+              "y": 100.80000305175781,
+              "width": 234.34999084472656,
+              "height": 64,
+              "right": 608.7166595458984,
+              "bottom": 164.8000030517578
+            },
+            "homeLabel": {
+              "x": 402.3666687011719,
+              "y": 124.80000305175781,
+              "width": 150.34999084472656,
+              "height": 16,
+              "right": 552.7166595458984,
+              "bottom": 140.8000030517578
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 916
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 916
+              }
+            ]
+          },
+          "afterKey": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 134,
+              "y": 100.80000305175781,
+              "width": 240,
+              "height": 64,
+              "right": 374,
+              "bottom": 164.8000030517578
+            },
+            "home": {
+              "x": 374.3666687011719,
+              "y": 100.80000305175781,
+              "width": 234.34999084472656,
+              "height": 64,
+              "right": 608.7166595458984,
+              "bottom": 164.8000030517578
+            },
+            "homeLabel": {
+              "x": 402.3666687011719,
+              "y": 124.80000305175781,
+              "width": 150.34999084472656,
+              "height": 16,
+              "right": 552.7166595458984,
+              "bottom": 140.8000030517578
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 916
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 916
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 1985
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 1985
+              }
+            ]
+          },
+          "after": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 134,
+              "y": 100.80000305175781,
+              "width": 240,
+              "height": 64,
+              "right": 374,
+              "bottom": 164.8000030517578
+            },
+            "home": {
+              "x": 374.3666687011719,
+              "y": 100.80000305175781,
+              "width": 234.34999084472656,
+              "height": 64,
+              "right": 608.7166595458984,
+              "bottom": 164.8000030517578
+            },
+            "homeLabel": {
+              "x": 402.3666687011719,
+              "y": 124.80000305175781,
+              "width": 150.34999084472656,
+              "height": 16,
+              "right": 552.7166595458984,
+              "bottom": 140.8000030517578
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 916
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 916
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 1985
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 1985
+              }
+            ]
+          }
+        },
+        {
+          "id": "short-five-2x-auto600",
+          "params": {
+            "icons": "auto",
+            "count": "5",
+            "scale": "2"
+          },
+          "before": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 116.80000305175781,
+              "width": 568,
+              "height": 64,
+              "right": 584,
+              "bottom": 180.8000030517578
+            },
+            "home": {
+              "x": -102.21665954589844,
+              "y": 116.80000305175781,
+              "width": 152.39999389648438,
+              "height": 64,
+              "right": 50.18333435058594,
+              "bottom": 180.8000030517578
+            },
+            "homeLabel": {
+              "x": -46.21665954589844,
+              "y": 132.8000030517578,
+              "width": 68.39999389648438,
+              "height": 32,
+              "right": 22.183334350585938,
+              "bottom": 164.8000030517578
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 568,
+            "focused": null,
+            "centerHit": false,
+            "current": "item-home",
+            "events": []
+          },
+          "saved": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 116.80000305175781,
+              "width": 568,
+              "height": 64,
+              "right": 584,
+              "bottom": 180.8000030517578
+            },
+            "home": {
+              "x": -102.21665954589844,
+              "y": 116.80000305175781,
+              "width": 152.39999389648438,
+              "height": 64,
+              "right": 50.18333435058594,
+              "bottom": 180.8000030517578
+            },
+            "homeLabel": {
+              "x": -46.21665954589844,
+              "y": 132.8000030517578,
+              "width": 68.39999389648438,
+              "height": 32,
+              "right": 22.183334350585938,
+              "bottom": 164.8000030517578
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 568,
+            "focused": "item-saved",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 918
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 918
+              }
+            ]
+          },
+          "focused": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 116.80000305175781,
+              "width": 568,
+              "height": 64,
+              "right": 584,
+              "bottom": 180.8000030517578
+            },
+            "home": {
+              "x": -102.21665954589844,
+              "y": 116.80000305175781,
+              "width": 152.39999389648438,
+              "height": 64,
+              "right": 50.18333435058594,
+              "bottom": 180.8000030517578
+            },
+            "homeLabel": {
+              "x": -46.21665954589844,
+              "y": 132.8000030517578,
+              "width": 68.39999389648438,
+              "height": 32,
+              "right": 22.183334350585938,
+              "bottom": 164.8000030517578
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 568,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 918
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 918
+              }
+            ]
+          },
+          "pointer": "clicked",
+          "afterPointer": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 116.80000305175781,
+              "width": 568,
+              "height": 64,
+              "right": 584,
+              "bottom": 180.8000030517578
+            },
+            "home": {
+              "x": -102.21665954589844,
+              "y": 116.80000305175781,
+              "width": 152.39999389648438,
+              "height": 64,
+              "right": 50.18333435058594,
+              "bottom": 180.8000030517578
+            },
+            "homeLabel": {
+              "x": -46.21665954589844,
+              "y": 132.8000030517578,
+              "width": 68.39999389648438,
+              "height": 32,
+              "right": 22.183334350585938,
+              "bottom": 164.8000030517578
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 568,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 918
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 918
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 983
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 983
+              }
+            ]
+          },
+          "afterKey": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 116.80000305175781,
+              "width": 568,
+              "height": 64,
+              "right": 584,
+              "bottom": 180.8000030517578
+            },
+            "home": {
+              "x": -102.21665954589844,
+              "y": 116.80000305175781,
+              "width": 152.39999389648438,
+              "height": 64,
+              "right": 50.18333435058594,
+              "bottom": 180.8000030517578
+            },
+            "homeLabel": {
+              "x": -46.21665954589844,
+              "y": 132.8000030517578,
+              "width": 68.39999389648438,
+              "height": 32,
+              "right": 22.183334350585938,
+              "bottom": 164.8000030517578
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 568,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 918
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 918
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 983
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 983
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 988
+              }
+            ]
+          },
+          "after": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 116.80000305175781,
+              "width": 568,
+              "height": 64,
+              "right": 584,
+              "bottom": 180.8000030517578
+            },
+            "home": {
+              "x": -102.21665954589844,
+              "y": 116.80000305175781,
+              "width": 152.39999389648438,
+              "height": 64,
+              "right": 50.18333435058594,
+              "bottom": 180.8000030517578
+            },
+            "homeLabel": {
+              "x": -46.21665954589844,
+              "y": 132.8000030517578,
+              "width": 68.39999389648438,
+              "height": 32,
+              "right": 22.183334350585938,
+              "bottom": 164.8000030517578
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 568,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 918
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 918
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 983
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 983
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 988
+              }
+            ]
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "cases": [
+        {
+          "id": "long-ltr",
+          "params": {
+            "icons": "start",
+            "parent": "240",
+            "long": "1"
+          },
+          "before": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 100.09375,
+              "width": 240,
+              "height": 64,
+              "right": 256,
+              "bottom": 164.09375
+            },
+            "home": {
+              "x": -218.578125,
+              "y": 100.09375,
+              "width": 234.234375,
+              "height": 64,
+              "right": 15.65625,
+              "bottom": 164.09375
+            },
+            "homeLabel": {
+              "x": -162.578125,
+              "y": 124.09375,
+              "width": 150.234375,
+              "height": 16,
+              "right": -12.34375,
+              "bottom": 140.09375
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": null,
+            "centerHit": false,
+            "current": "item-home",
+            "events": []
+          },
+          "saved": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 100.09375,
+              "width": 240,
+              "height": 64,
+              "right": 256,
+              "bottom": 164.09375
+            },
+            "home": {
+              "x": -218.578125,
+              "y": 100.09375,
+              "width": 234.234375,
+              "height": 64,
+              "right": 15.65625,
+              "bottom": 164.09375
+            },
+            "homeLabel": {
+              "x": -162.578125,
+              "y": 124.09375,
+              "width": 150.234375,
+              "height": 16,
+              "right": -12.34375,
+              "bottom": 140.09375
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-saved",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 1127
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 1127
+              }
+            ]
+          },
+          "focused": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 100.09375,
+              "width": 240,
+              "height": 64,
+              "right": 256,
+              "bottom": 164.09375
+            },
+            "home": {
+              "x": -218.578125,
+              "y": 100.09375,
+              "width": 234.234375,
+              "height": 64,
+              "right": 15.65625,
+              "bottom": 164.09375
+            },
+            "homeLabel": {
+              "x": -162.578125,
+              "y": 124.09375,
+              "width": 150.234375,
+              "height": 16,
+              "right": -12.34375,
+              "bottom": 140.09375
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 1127
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 1127
+              }
+            ]
+          },
+          "pointer": "TimeoutError: locator.click: Timeout 1000ms exceeded.\nCall log:\n  - waiting for getByTestId('item-home')\n    - locator resolved to <button tabindex=\"0\" type=\"button\" class=\"n1li0gdi\" data-selected=\"false\" data-with-icon=\"true\" data-ripple=\"enabled\" data-with-label=\"true\" data-testid=\"item-home\" data-md3-navigation-item=\"\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main dir=\"ltr\" data-harness-version=\"navigation-bar-v2\">…</main> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main dir=\"ltr\" data-harness-version=\"navigation-bar-v2\">…</main> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main dir=\"ltr\" data-harness-version=\"navigation-bar-v2\">…</main> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n",
+          "afterPointer": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 100.09375,
+              "width": 240,
+              "height": 64,
+              "right": 256,
+              "bottom": 164.09375
+            },
+            "home": {
+              "x": -218.578125,
+              "y": 100.09375,
+              "width": 234.234375,
+              "height": 64,
+              "right": 15.65625,
+              "bottom": 164.09375
+            },
+            "homeLabel": {
+              "x": -162.578125,
+              "y": 124.09375,
+              "width": 150.234375,
+              "height": 16,
+              "right": -12.34375,
+              "bottom": 140.09375
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 1127
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 1127
+              }
+            ]
+          },
+          "afterKey": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 100.09375,
+              "width": 240,
+              "height": 64,
+              "right": 256,
+              "bottom": 164.09375
+            },
+            "home": {
+              "x": -218.578125,
+              "y": 100.09375,
+              "width": 234.234375,
+              "height": 64,
+              "right": 15.65625,
+              "bottom": 164.09375
+            },
+            "homeLabel": {
+              "x": -162.578125,
+              "y": 124.09375,
+              "width": 150.234375,
+              "height": 16,
+              "right": -12.34375,
+              "bottom": 140.09375
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 1127
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 1127
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 2170
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 2170
+              }
+            ]
+          },
+          "after": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 100.09375,
+              "width": 240,
+              "height": 64,
+              "right": 256,
+              "bottom": 164.09375
+            },
+            "home": {
+              "x": -218.578125,
+              "y": 100.09375,
+              "width": 234.234375,
+              "height": 64,
+              "right": 15.65625,
+              "bottom": 164.09375
+            },
+            "homeLabel": {
+              "x": -162.578125,
+              "y": 124.09375,
+              "width": 150.234375,
+              "height": 16,
+              "right": -12.34375,
+              "bottom": 140.09375
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 1127
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 1127
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 2170
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 2170
+              }
+            ]
+          }
+        },
+        {
+          "id": "long-rtl",
+          "params": {
+            "icons": "start",
+            "parent": "240",
+            "long": "1",
+            "dir": "rtl"
+          },
+          "before": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 134,
+              "y": 100.09375,
+              "width": 240,
+              "height": 64,
+              "right": 374,
+              "bottom": 164.09375
+            },
+            "home": {
+              "x": 374.34375,
+              "y": 100.09375,
+              "width": 234.234375,
+              "height": 64,
+              "right": 608.578125,
+              "bottom": 164.09375
+            },
+            "homeLabel": {
+              "x": 402.34375,
+              "y": 124.09375,
+              "width": 150.234375,
+              "height": 16,
+              "right": 552.578125,
+              "bottom": 140.09375
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": null,
+            "centerHit": false,
+            "current": "item-home",
+            "events": []
+          },
+          "saved": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 134,
+              "y": 100.09375,
+              "width": 240,
+              "height": 64,
+              "right": 374,
+              "bottom": 164.09375
+            },
+            "home": {
+              "x": 374.34375,
+              "y": 100.09375,
+              "width": 234.234375,
+              "height": 64,
+              "right": 608.578125,
+              "bottom": 164.09375
+            },
+            "homeLabel": {
+              "x": 402.34375,
+              "y": 124.09375,
+              "width": 150.234375,
+              "height": 16,
+              "right": 552.578125,
+              "bottom": 140.09375
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-saved",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 899
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 899
+              }
+            ]
+          },
+          "focused": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 134,
+              "y": 100.09375,
+              "width": 240,
+              "height": 64,
+              "right": 374,
+              "bottom": 164.09375
+            },
+            "home": {
+              "x": 374.34375,
+              "y": 100.09375,
+              "width": 234.234375,
+              "height": 64,
+              "right": 608.578125,
+              "bottom": 164.09375
+            },
+            "homeLabel": {
+              "x": 402.34375,
+              "y": 124.09375,
+              "width": 150.234375,
+              "height": 16,
+              "right": 552.578125,
+              "bottom": 140.09375
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 899
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 899
+              }
+            ]
+          },
+          "pointer": "TimeoutError: locator.click: Timeout 1000ms exceeded.\nCall log:\n  - waiting for getByTestId('item-home')\n    - locator resolved to <button tabindex=\"0\" type=\"button\" class=\"n1li0gdi\" data-selected=\"false\" data-with-icon=\"true\" data-ripple=\"enabled\" data-with-label=\"true\" data-testid=\"item-home\" data-md3-navigation-item=\"\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main dir=\"rtl\" data-harness-version=\"navigation-bar-v2\">…</main> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main dir=\"rtl\" data-harness-version=\"navigation-bar-v2\">…</main> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <main dir=\"rtl\" data-harness-version=\"navigation-bar-v2\">…</main> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n",
+          "afterPointer": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 134,
+              "y": 100.09375,
+              "width": 240,
+              "height": 64,
+              "right": 374,
+              "bottom": 164.09375
+            },
+            "home": {
+              "x": 374.34375,
+              "y": 100.09375,
+              "width": 234.234375,
+              "height": 64,
+              "right": 608.578125,
+              "bottom": 164.09375
+            },
+            "homeLabel": {
+              "x": 402.34375,
+              "y": 124.09375,
+              "width": 150.234375,
+              "height": 16,
+              "right": 552.578125,
+              "bottom": 140.09375
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 899
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 899
+              }
+            ]
+          },
+          "afterKey": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 134,
+              "y": 100.09375,
+              "width": 240,
+              "height": 64,
+              "right": 374,
+              "bottom": 164.09375
+            },
+            "home": {
+              "x": 374.34375,
+              "y": 100.09375,
+              "width": 234.234375,
+              "height": 64,
+              "right": 608.578125,
+              "bottom": 164.09375
+            },
+            "homeLabel": {
+              "x": 402.34375,
+              "y": 124.09375,
+              "width": 150.234375,
+              "height": 16,
+              "right": 552.578125,
+              "bottom": 140.09375
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 899
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 899
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 1940
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 1940
+              }
+            ]
+          },
+          "after": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 134,
+              "y": 100.09375,
+              "width": 240,
+              "height": 64,
+              "right": 374,
+              "bottom": 164.09375
+            },
+            "home": {
+              "x": 374.34375,
+              "y": 100.09375,
+              "width": 234.234375,
+              "height": 64,
+              "right": 608.578125,
+              "bottom": 164.09375
+            },
+            "homeLabel": {
+              "x": 402.34375,
+              "y": 124.09375,
+              "width": 150.234375,
+              "height": 16,
+              "right": 552.578125,
+              "bottom": 140.09375
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 475,
+            "clientWidth": 240,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 899
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 899
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 1940
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 1940
+              }
+            ]
+          }
+        },
+        {
+          "id": "short-five-2x-auto600",
+          "params": {
+            "icons": "auto",
+            "count": "5",
+            "scale": "2"
+          },
+          "before": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 116.78125,
+              "width": 568,
+              "height": 64,
+              "right": 584,
+              "bottom": 180.78125
+            },
+            "home": {
+              "x": -102.25,
+              "y": 116.78125,
+              "width": 152.40625,
+              "height": 64,
+              "right": 50.15625,
+              "bottom": 180.78125
+            },
+            "homeLabel": {
+              "x": -46.25,
+              "y": 132.78125,
+              "width": 68.40625,
+              "height": 32,
+              "right": 22.15625,
+              "bottom": 164.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 568,
+            "focused": null,
+            "centerHit": false,
+            "current": "item-home",
+            "events": []
+          },
+          "saved": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 116.78125,
+              "width": 568,
+              "height": 64,
+              "right": 584,
+              "bottom": 180.78125
+            },
+            "home": {
+              "x": -102.25,
+              "y": 116.78125,
+              "width": 152.40625,
+              "height": 64,
+              "right": 50.15625,
+              "bottom": 180.78125
+            },
+            "homeLabel": {
+              "x": -46.25,
+              "y": 132.78125,
+              "width": 68.40625,
+              "height": 32,
+              "right": 22.15625,
+              "bottom": 164.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 568,
+            "focused": "item-saved",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 888
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 888
+              }
+            ]
+          },
+          "focused": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 116.78125,
+              "width": 568,
+              "height": 64,
+              "right": 584,
+              "bottom": 180.78125
+            },
+            "home": {
+              "x": -102.25,
+              "y": 116.78125,
+              "width": 152.40625,
+              "height": 64,
+              "right": 50.15625,
+              "bottom": 180.78125
+            },
+            "homeLabel": {
+              "x": -46.25,
+              "y": 132.78125,
+              "width": 68.40625,
+              "height": 32,
+              "right": 22.15625,
+              "bottom": 164.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 568,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-saved",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 888
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 888
+              }
+            ]
+          },
+          "pointer": "clicked",
+          "afterPointer": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 116.78125,
+              "width": 568,
+              "height": 64,
+              "right": 584,
+              "bottom": 180.78125
+            },
+            "home": {
+              "x": -102.25,
+              "y": 116.78125,
+              "width": 152.40625,
+              "height": 64,
+              "right": 50.15625,
+              "bottom": 180.78125
+            },
+            "homeLabel": {
+              "x": -46.25,
+              "y": 132.78125,
+              "width": 68.40625,
+              "height": 32,
+              "right": 22.15625,
+              "bottom": 164.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 568,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 888
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 888
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 950
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 950
+              }
+            ]
+          },
+          "afterKey": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 116.78125,
+              "width": 568,
+              "height": 64,
+              "right": 584,
+              "bottom": 180.78125
+            },
+            "home": {
+              "x": -102.25,
+              "y": 116.78125,
+              "width": 152.40625,
+              "height": 64,
+              "right": 50.15625,
+              "bottom": 180.78125
+            },
+            "homeLabel": {
+              "x": -46.25,
+              "y": 132.78125,
+              "width": 68.40625,
+              "height": 32,
+              "right": 22.15625,
+              "bottom": 164.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 568,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 888
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 888
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 950
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 950
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 954
+              }
+            ]
+          },
+          "after": {
+            "harnessVersion": "navigation-bar-v2",
+            "viteErrorOverlay": 0,
+            "nav": {
+              "x": 16,
+              "y": 116.78125,
+              "width": 568,
+              "height": 64,
+              "right": 584,
+              "bottom": 180.78125
+            },
+            "home": {
+              "x": -102.25,
+              "y": 116.78125,
+              "width": 152.40625,
+              "height": 64,
+              "right": 50.15625,
+              "bottom": 180.78125
+            },
+            "homeLabel": {
+              "x": -46.25,
+              "y": 132.78125,
+              "width": 68.40625,
+              "height": 32,
+              "right": 22.15625,
+              "bottom": 164.78125
+            },
+            "scrollLeft": 0,
+            "scrollWidth": 686,
+            "clientWidth": 568,
+            "focused": "item-home",
+            "centerHit": false,
+            "current": "item-home",
+            "events": [
+              {
+                "type": "click",
+                "value": "saved",
+                "defaultPrevented": false,
+                "time": 888
+              },
+              {
+                "type": "change",
+                "next": "saved",
+                "defaultPrevented": false,
+                "time": 888
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 950
+              },
+              {
+                "type": "change",
+                "next": "home",
+                "defaultPrevented": false,
+                "time": 950
+              },
+              {
+                "type": "click",
+                "value": "home",
+                "defaultPrevented": false,
+                "time": 954
+              }
+            ]
+          }
+        }
+      ],
+      "console": []
+    }
+  ],
+  "endedAt": "2026-11-29T21:09:18.031Z"
+}

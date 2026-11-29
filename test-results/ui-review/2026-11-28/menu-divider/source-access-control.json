@@ -1,0 +1,87 @@
+{
+  "browser": "156.0.8078.4",
+  "records": [
+    {
+      "slug": "menus-guidelines",
+      "url": "https://m3.material.io/components/menus/guidelines",
+      "finalUrl": "https://m3.material.io/components/menus/guidelines",
+      "status": 200,
+      "title": "Menus – Material Design 3",
+      "characters": 9706,
+      "accessedAt": "2026-11-29T17:53:16.101Z",
+      "paraphrasedApplicableFacts": "Web menus use dividers to group command items, including scrolling menus. Gaps are an Android-specific treatment."
+    },
+    {
+      "slug": "menus-specs",
+      "url": "https://m3.material.io/components/menus/specs",
+      "finalUrl": "https://m3.material.io/components/menus/specs",
+      "status": 200,
+      "title": "Menus – Material Design 3",
+      "characters": 6680,
+      "accessedAt": "2026-11-29T17:53:23.361Z",
+      "paraphrasedApplicableFacts": "Vertical Expressive menus include optional dividers. The separately labelled baseline table gives1dp rule and8dp spacing; no exact Expressive spacing asserted."
+    },
+    {
+      "slug": "menus-accessibility",
+      "url": "https://m3.material.io/components/menus/accessibility",
+      "finalUrl": "https://m3.material.io/components/menus/accessibility",
+      "status": 200,
+      "title": "Menus – Material Design 3",
+      "characters": 4335,
+      "accessedAt": "2026-11-29T17:53:30.750Z",
+      "paraphrasedApplicableFacts": "Divider boundaries are not keyboard focus targets."
+    },
+    {
+      "slug": "divider-specs",
+      "url": "https://m3.material.io/components/divider/specs",
+      "finalUrl": "https://m3.material.io/components/divider/specs",
+      "status": 200,
+      "title": "Divider – Material Design 3",
+      "characters": 2039,
+      "accessedAt": "2026-11-29T17:53:38.026Z",
+      "paraphrasedApplicableFacts": "Divider uses outlineVariant and supports dynamic width/inset configurations."
+    },
+    {
+      "slug": "aria-separator",
+      "url": "https://www.w3.org/TR/wai-aria-1.2/#separator",
+      "finalUrl": "https://www.w3.org/TR/wai-aria-1.2/#separator",
+      "status": 200,
+      "title": "Accessible Rich Internet Applications (WAI-ARIA) 1.2",
+      "characters": 403216,
+      "accessedAt": "2026-11-29T17:53:45.110Z",
+      "paraphrasedApplicableFacts": "WAI-ARIA1.2 Recommendation2023-06-06 distinguishes static structural separators from focusable movable widgets; implicit orientation is horizontal."
+    },
+    {
+      "slug": "MenuTokens.kt",
+      "url": "https://raw.githubusercontent.com/androidx/androidx/33b3d2d28722bf91670634ab0e707192330de497/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/MenuTokens.kt",
+      "status": 200,
+      "characters": 1611,
+      "accessedAt": "2026-11-29T17:53:45.466Z",
+      "paraphrasedApplicableFacts": "Pinned Menu token file is baseline reference and not an oracle for Expressive MenuDivider geometry."
+    },
+    {
+      "slug": "DividerTokens.kt",
+      "url": "https://raw.githubusercontent.com/androidx/androidx/33b3d2d28722bf91670634ab0e707192330de497/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/DividerTokens.kt",
+      "status": 200,
+      "characters": 954,
+      "accessedAt": "2026-11-29T17:53:45.706Z",
+      "paraphrasedApplicableFacts": "Pinned Divider token v0_117 sets1dp thickness and outlineVariant color."
+    }
+  ],
+  "additionalSources": [
+    {
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+      "revision": "Living Standard updated2026-11-27",
+      "accessedAt": "2026-11-29T17:55:53.282Z",
+      "access": "web tool readable",
+      "paraphrasedApplicableFacts": "Ordinary hidden state removes rendering; stylesheet display overrides can counteract it, so native control comparison is required."
+    },
+    {
+      "url": "https://www.w3.org/TR/css-color-adjust-1/#forced-colors-properties",
+      "revision": "W3C Candidate Recommendation Snapshot2025-12-16",
+      "accessedAt": "2026-11-29T18:09:24.359Z",
+      "access": "web tool readable after initial library observation; supports anomaly control only",
+      "paraphrasedApplicableFacts": "Forced colors can adjust element colors; using system roles needs actual rendered/native-control verification. This supplementary consultation changed no v1 criterion."
+    }
+  ]
+}

@@ -1,0 +1,573 @@
+{
+  "checks": [
+    {
+      "browser": "chromium",
+      "name": "repair control hit testing after scroll",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "name": "axe repair focusable diagnostic event log",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "name": "light role mapping and icon contrast",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "name": "dark role mapping and icon contrast",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "name": "rest hover held and focused elevation compare",
+      "status": "FAIL",
+      "error": "Error: Default held press retains hover elevation instead of resting"
+    },
+    {
+      "browser": "chromium",
+      "name": "disable while held cleanup and remount",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "name": "Tooltip forwarding through Fab",
+      "status": "FAIL",
+      "error": "TimeoutError: locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('tooltip') to be visible\u001b[22m\n"
+    },
+    {
+      "browser": "chromium",
+      "name": "forced colors focus outline",
+      "status": "FAIL",
+      "error": "Error: Focus outline missing"
+    },
+    {
+      "browser": "firefox",
+      "name": "repair control hit testing after scroll",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "name": "axe repair focusable diagnostic event log",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "name": "light role mapping and icon contrast",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "name": "dark role mapping and icon contrast",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "name": "rest hover held and focused elevation compare",
+      "status": "FAIL",
+      "error": "Error: Default held press retains hover elevation instead of resting"
+    },
+    {
+      "browser": "firefox",
+      "name": "disable while held cleanup and remount",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "name": "Tooltip forwarding through Fab",
+      "status": "FAIL",
+      "error": "TimeoutError: locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('tooltip') to be visible\u001b[22m\n"
+    },
+    {
+      "browser": "firefox",
+      "name": "forced colors focus outline",
+      "status": "FAIL",
+      "error": "Error: Focus outline missing"
+    },
+    {
+      "browser": "webkit",
+      "name": "repair control hit testing after scroll",
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "name": "axe repair focusable diagnostic event log",
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "name": "light role mapping and icon contrast",
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "name": "dark role mapping and icon contrast",
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "name": "rest hover held and focused elevation compare",
+      "status": "FAIL",
+      "error": "Error: Default held press retains hover elevation instead of resting"
+    },
+    {
+      "browser": "webkit",
+      "name": "disable while held cleanup and remount",
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "name": "Tooltip forwarding through Fab",
+      "status": "FAIL",
+      "error": "TimeoutError: locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('tooltip') to be visible\u001b[22m\n"
+    },
+    {
+      "browser": "webkit",
+      "name": "forced colors focus outline",
+      "status": "FAIL",
+      "error": "Error: Focus outline missing"
+    },
+    {
+      "browser": "chromium-touch",
+      "name": "emulated touch enabled and disabled activation",
+      "status": "PASS"
+    }
+  ],
+  "motion": [
+    {
+      "name": "motion-expressive-normal-grow",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 26
+          },
+          {
+            "rule": "icon-root",
+            "samples": 26
+          },
+          {
+            "rule": "root-max-width",
+            "samples": 26
+          },
+          {
+            "rule": "root-max-height",
+            "samples": 26
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.099999964237213,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 26,
+      "widthMin": 56,
+      "widthMax": 99.703125,
+      "endpoint": 96,
+      "endpointExpected": 96,
+      "intermediate": 12,
+      "maxSquare": 0,
+      "maxCenterX": 0.0078125,
+      "maxCenterY": 0.0078125
+    },
+    {
+      "name": "motion-expressive-normal-shrink",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 26
+          },
+          {
+            "rule": "icon-root",
+            "samples": 26
+          },
+          {
+            "rule": "root-max-width",
+            "samples": 26
+          },
+          {
+            "rule": "root-max-height",
+            "samples": 26
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.80000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 26,
+      "widthMin": 52.265625,
+      "widthMax": 96,
+      "endpoint": 56,
+      "endpointExpected": 56,
+      "intermediate": 12,
+      "maxSquare": 0,
+      "maxCenterX": 0.0078125,
+      "maxCenterY": 0.0078125
+    },
+    {
+      "name": "motion-expressive-normal-rapid",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 36
+          },
+          {
+            "rule": "icon-root",
+            "samples": 36
+          },
+          {
+            "rule": "root-max-width",
+            "samples": 36
+          },
+          {
+            "rule": "root-max-height",
+            "samples": 36
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.5,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 36,
+      "widthMin": 56,
+      "widthMax": 99.640625,
+      "endpoint": 96,
+      "endpointExpected": 96,
+      "intermediate": 22,
+      "maxSquare": 0,
+      "maxCenterX": 0.0078125,
+      "maxCenterY": 0.0078125
+    },
+    {
+      "name": "press-expressive-normal",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-x",
+            "samples": 45
+          },
+          {
+            "rule": "root-y",
+            "samples": 45
+          },
+          {
+            "rule": "root-width",
+            "samples": 45
+          },
+          {
+            "rule": "root-height",
+            "samples": 45
+          },
+          {
+            "rule": "icon-contained",
+            "samples": 45
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.5,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 45
+    },
+    {
+      "name": "motion-standard-normal-grow",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 26
+          },
+          {
+            "rule": "icon-root",
+            "samples": 26
+          },
+          {
+            "rule": "root-max-width",
+            "samples": 26
+          },
+          {
+            "rule": "root-max-height",
+            "samples": 26
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.5,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 26,
+      "widthMin": 56,
+      "widthMax": 96.046875,
+      "endpoint": 96,
+      "endpointExpected": 96,
+      "intermediate": 8,
+      "maxSquare": 0,
+      "maxCenterX": 0.0078125,
+      "maxCenterY": 0.0078125
+    },
+    {
+      "name": "motion-standard-normal-shrink",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 27
+          },
+          {
+            "rule": "icon-root",
+            "samples": 27
+          },
+          {
+            "rule": "root-max-width",
+            "samples": 27
+          },
+          {
+            "rule": "root-max-height",
+            "samples": 27
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.30000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 27,
+      "widthMin": 55.9375,
+      "widthMax": 96,
+      "endpoint": 56,
+      "endpointExpected": 56,
+      "intermediate": 8,
+      "maxSquare": 0,
+      "maxCenterX": 0.0078125,
+      "maxCenterY": 0.0078125
+    },
+    {
+      "name": "motion-standard-normal-rapid",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 35
+          },
+          {
+            "rule": "icon-root",
+            "samples": 35
+          },
+          {
+            "rule": "root-max-width",
+            "samples": 35
+          },
+          {
+            "rule": "root-max-height",
+            "samples": 35
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.30000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 35,
+      "widthMin": 56,
+      "widthMax": 96.046875,
+      "endpoint": 96,
+      "endpointExpected": 96,
+      "intermediate": 17,
+      "maxSquare": 0,
+      "maxCenterX": 0.0078125,
+      "maxCenterY": 0.0078125
+    },
+    {
+      "name": "press-standard-normal",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-x",
+            "samples": 45
+          },
+          {
+            "rule": "root-y",
+            "samples": 45
+          },
+          {
+            "rule": "root-width",
+            "samples": 45
+          },
+          {
+            "rule": "root-height",
+            "samples": 45
+          },
+          {
+            "rule": "icon-contained",
+            "samples": 45
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.599999964237213,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 45
+    },
+    {
+      "name": "motion-expressive-reduced-grow",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 18
+          },
+          {
+            "rule": "icon-root",
+            "samples": 18
+          },
+          {
+            "rule": "root-max-width",
+            "samples": 18
+          },
+          {
+            "rule": "root-max-height",
+            "samples": 18
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.30000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 18,
+      "widthMin": 56,
+      "widthMax": 96,
+      "endpoint": 96,
+      "endpointExpected": 96,
+      "intermediate": 0,
+      "maxSquare": 0,
+      "maxCenterX": 0,
+      "maxCenterY": 0
+    },
+    {
+      "name": "motion-expressive-reduced-shrink",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 18
+          },
+          {
+            "rule": "icon-root",
+            "samples": 18
+          },
+          {
+            "rule": "root-max-width",
+            "samples": 18
+          },
+          {
+            "rule": "root-max-height",
+            "samples": 18
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 16.80000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 18,
+      "widthMin": 56,
+      "widthMax": 96,
+      "endpoint": 56,
+      "endpointExpected": 56,
+      "intermediate": 0,
+      "maxSquare": 0,
+      "maxCenterX": 0,
+      "maxCenterY": 0
+    },
+    {
+      "name": "motion-expressive-reduced-rapid",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 28
+          },
+          {
+            "rule": "icon-root",
+            "samples": 28
+          },
+          {
+            "rule": "root-max-width",
+            "samples": 28
+          },
+          {
+            "rule": "root-max-height",
+            "samples": 28
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 28,
+      "widthMin": 56,
+      "widthMax": 96,
+      "endpoint": 96,
+      "endpointExpected": 96,
+      "intermediate": 0,
+      "maxSquare": 0,
+      "maxCenterX": 0,
+      "maxCenterY": 0
+    },
+    {
+      "name": "press-expressive-reduced",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-x",
+            "samples": 45
+          },
+          {
+            "rule": "root-y",
+            "samples": 45
+          },
+          {
+            "rule": "root-width",
+            "samples": 45
+          },
+          {
+            "rule": "root-height",
+            "samples": 45
+          },
+          {
+            "rule": "icon-contained",
+            "samples": 45
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.899999976158142,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 45
+    }
+  ],
+  "console": []
+}

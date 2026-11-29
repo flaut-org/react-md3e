@@ -1,0 +1,12 @@
+import { readFile, writeFile } from 'node:fs/promises';
+const dir = new URL('./',import.meta.url).pathname;
+let source = await readFile(`${dir}harness-v1.tsx`,'utf8');
+source = source.replace('data-harness-version="nd-v1"','data-harness-version="nd-v2"');
+source = source.replace('overflow:hidden;border:1px solid #888','overflow:hidden;outline:1px solid #888');
+source = source.replace('      <div id="layout">','      {hostShown && <div id="late-host" ref={hostRef} data-host="custom"/>}\n      <div id="layout">');
+const needle = '      {hostShown && <div id="late-host" ref={hostRef} data-host="custom"/>}';
+const last=source.lastIndexOf(needle);
+source=source.slice(0,last)+source.slice(last+needle.length);
+await writeFile(`${dir}harness-v2.tsx`,source);
+let html=await readFile(`${dir}harness-v1.html`,'utf8');
+await writeFile(`${dir}harness-v2.html`,html.replaceAll('v1','v2'));

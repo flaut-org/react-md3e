@@ -1,0 +1,35 @@
+{
+  "amendment": {
+    "id": "A3",
+    "at": "2026-11-29T18:19:30.032Z",
+    "timing": "after implementation observation, before this wider fullWidth control",
+    "affected": [
+      "SB-G1"
+    ],
+    "source": "https://m3.material.io/components/search/specs ; Search bar Measurements explicitly states maximum720dp. Initial discovery consulted this exact section.",
+    "rationale": "Initial fullWidth wording matches available parent width without explicitly retaining the independently sourced720px maximum. Legitimate wider parent is a counterexample to that overbroad wording. Test min(parent inner width,720), retaining the original uncapped oracle outcome separately; do not infer support for unbounded width."
+  },
+  "checks": [
+    {
+      "browser": "chromium",
+      "parent": 900,
+      "root": 720,
+      "initialUncappedOracle": "FAIL",
+      "sourceAmendedMaximumOracle": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "parent": 900,
+      "root": 720,
+      "initialUncappedOracle": "FAIL",
+      "sourceAmendedMaximumOracle": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "parent": 900,
+      "root": 720,
+      "initialUncappedOracle": "FAIL",
+      "sourceAmendedMaximumOracle": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+import { chromium, firefox } from '@playwright/test';
+import { mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { recordMotion, captureFrames } from '../../../../packages/react-md3e/tests/browser/ui-quality/motion.ts';
+import { analyzeSpatialConstraints } from '../../../../packages/react-md3e/tests/browser/ui-quality/spatial.ts';
+const dir = path.dirname(new URL(import.meta.url).pathname);
+const base = 'http://127.0.0.1:6206/test-results/ui-review/2026-11-28/dialog-actions/harness.html';
+const out = { at: new Date().toISOString(), interruptions: [], firefoxControl: null, touchHidden: null };
+const adapter = (name) => ({ outputDir: dir, outputPath: (file) => path.join(dir, `${name}-${file}`), attach: async () => {} });
+const targets = { popup: '[data-testid="qa-popup"]', actions: '#overlay-actions', cancel: '#overlay-cancel', confirm: '#overlay-confirm' };
+const rules = [{ id: 'actions-in-popup', kind: 'containment', target: 'actions', boundary: 'popup' }, { id: 'cancel-in-actions', kind: 'containment', target: 'cancel', boundary: 'actions' }, { id: 'confirm-in-actions', kind: 'containment', target: 'confirm', boundary: 'actions' }];
+const cb = await chromium.launch();
+const cx = await cb.newContext({ viewport: { width: 760, height: 620 } }); const p = await cx.newPage();
+for (const reducedMotion of ['no-preference', 'reduce']) {
+  await p.emulateMedia({ reducedMotion }); await p.goto(`${base}?scenario=overlay&motion=standard`); await p.locator('[data-harness-version="dialog-actions-v1"]').waitFor(); await p.evaluate(() => document.fonts.ready);
+  const recorder = await recordMotion(p, targets); await p.locator('#open-dialog').click(); await p.locator('#overlay-cancel').waitFor();
+  await p.waitForTimeout(80);
+  const runningBeforeClick = await p.locator('[data-testid="qa-popup"]').evaluate((el) => el.getAnimations().filter((a) => a.playState === 'running').length);
+  const b = await p.locator('#overlay-cancel').boundingBox(); await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await p.waitForTimeout(700);
+  const record = await recorder.stop(adapter(`interruption-rerun-${reducedMotion}`), 'motion');
+  out.interruptions.push({ reducedMotion, runningBeforeClick, analysis: analyzeSpatialConstraints(record, rules, { tolerancePx: 0.5, maxFrameGapMs: 100, minSamples: 2 }), distinctPoses: [...new Set(record.frames.filter((f) => f.elements.actions?.rendered).map((f) => `${f.elements.actions.x.toFixed(3)},${f.elements.actions.y.toFixed(3)},${f.elements.actions.width.toFixed(3)}`))].length, remaining: await p.locator('[data-testid="qa-popup"]').count(), events: await p.evaluate(() => window.qaLog) });
+}
+await cx.close();
+const tx = await cb.newContext({ viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }); const t = await tx.newPage();
+await t.goto(`${base}?scenario=native`); await t.locator('[data-harness-version="dialog-actions-v1"]').waitFor(); await t.locator('#hidden-action').tap();
+out.touchHidden = await t.evaluate(() => ({ innerWidth, clientWidth: document.documentElement.clientWidth, events: window.qaLog }));
+await tx.close(); await cb.close();
+const userDir = '/private/tmp/react-md3e-qa-firefox-dialog-actions'; await mkdir(userDir, { recursive: true });
+const fb = await firefox.launch({ env: { ...process.env, CFFIXED_USER_HOME: userDir } });
+const fx = await fb.newContext({ viewport: { width: 760, height: 620 }, recordVideo: { dir: path.join(dir, 'videos'), size: { width: 760, height: 620 } } });
+const fp = await fx.newPage(); await fp.goto(`${base}?scenario=overlay&long=true`); await fp.locator('[data-harness-version="dialog-actions-v1"]').waitFor(); await fp.evaluate(() => document.fonts.ready); await fp.waitForTimeout(500);
+const r = await recordMotion(fp, targets); await fp.locator('#open-dialog').click();
+await captureFrames(fp, adapter('firefox-settled'), 'pose', 8, 2); await fp.waitForTimeout(500);
+const data = await r.stop(adapter('firefox-settled'), 'entry');
+out.firefoxControl = { analysis: analyzeSpatialConstraints(data, rules, { tolerancePx: 0.5, maxFrameGapMs: 100, minSamples: 2 }), distinctPoses: [...new Set(data.frames.filter((f) => f.elements.actions?.rendered).map((f) => f.elements.actions.width.toFixed(3)))].length };
+await fp.close(); out.firefoxControl.video = await fp.video().path(); await fx.close(); await fb.close();
+await writeFile(path.join(dir, 'completion-probes-results.json'), JSON.stringify(out, null, 2)); console.log(JSON.stringify(out, null, 2));

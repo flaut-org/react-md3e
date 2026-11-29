@@ -1,0 +1,198 @@
+{
+  "direction": {
+    "chromium": [
+      {
+        "query": "",
+        "phase": "flipped",
+        "setDirection": "rtl",
+        "active": "delta-chip"
+      },
+      {
+        "query": "?inheritedDir=rtl",
+        "phase": "flipped",
+        "setDirection": "ltr",
+        "active": "delta-chip"
+      }
+    ],
+    "firefox": [
+      {
+        "query": "",
+        "phase": "flipped",
+        "setDirection": "rtl",
+        "active": "delta-chip"
+      },
+      {
+        "query": "?inheritedDir=rtl",
+        "phase": "flipped",
+        "setDirection": "ltr",
+        "active": "delta-chip"
+      }
+    ],
+    "webkit": [
+      {
+        "query": "",
+        "phase": "flipped",
+        "setDirection": "rtl",
+        "active": "delta-chip"
+      },
+      {
+        "query": "?inheritedDir=rtl",
+        "phase": "flipped",
+        "setDirection": "ltr",
+        "active": "delta-chip"
+      }
+    ]
+  },
+  "motion": {
+    "normal": {
+      "child": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "CS-08-set-in-parent",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-alpha-in-set",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-gamma-in-set",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-height",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-y",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-gap",
+            "samples": 48
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 41,
+        "truncated": false,
+        "samplingAdequate": true,
+        "frames": 48,
+        "radii": [
+          12,
+          12.3709,
+          13.1858,
+          14.107,
+          14.9525,
+          15.607,
+          16.0405,
+          15.667
+        ]
+      },
+      "overlay": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "CS-10-alpha-in-set",
+            "samples": 35
+          },
+          {
+            "rule": "CS-10-set-in-popup",
+            "samples": 35
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.30000001192093,
+        "truncated": false,
+        "samplingAdequate": true,
+        "frames": 39,
+        "popupUniqueWidths": [
+          313.5999755859375,
+          314.190673828125,
+          315.493408203125,
+          316.96728515625,
+          318.32073974609375,
+          319.36883544921875,
+          320.0665283203125,
+          320.4554443359375,
+          320.59490966796875,
+          320.57763671875,
+          320.46661376953125,
+          320.33245849609375,
+          320.1990966796875,
+          320.09527587890625,
+          320.019775390625,
+          319.96728515625,
+          319.9522705078125,
+          319.94610595703125,
+          319.9566650390625,
+          319.9674072265625,
+          319.97802734375,
+          320
+        ]
+      }
+    },
+    "reduced": {
+      "child": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "CS-08-set-in-parent",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-alpha-in-set",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-gamma-in-set",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-height",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-y",
+            "samples": 48
+          },
+          {
+            "rule": "CS-08-gap",
+            "samples": 48
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 42.80000001192093,
+        "truncated": false,
+        "samplingAdequate": true,
+        "frames": 48,
+        "radii": [
+          12,
+          16
+        ]
+      },
+      "overlay": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "CS-10-alpha-in-set",
+            "samples": 34
+          },
+          {
+            "rule": "CS-10-set-in-popup",
+            "samples": 34
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.900000035762787,
+        "truncated": false,
+        "samplingAdequate": true,
+        "frames": 38,
+        "popupUniqueWidths": [
+          313.5999755859375,
+          320
+        ]
+      }
+    }
+  }
+}

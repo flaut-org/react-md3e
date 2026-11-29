@@ -1,0 +1,388 @@
+{
+  "component": "Search",
+  "slug": "search",
+  "reviewer": "dedicated independent Search QA subagent",
+  "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "overallResult": "FAIL",
+  "discoverySavedAt": "2026-11-29T17:35:03.639Z",
+  "firstUiCheckAt": "2026-11-29T17:37:26.532Z",
+  "completedAt": "2026-11-29T18:01:29.758Z",
+  "inventoryVersion": "initial-v1 with retained post-observation amendments",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "environment": {
+    "os": "macOS 27.2.1 (26B131), arm64",
+    "node": "v26.13.1",
+    "playwright": "1.64.1",
+    "browsers": [
+      {
+        "name": "chromium",
+        "version": "156.0.8078.4"
+      },
+      {
+        "name": "firefox",
+        "version": "157.0"
+      },
+      {
+        "name": "webkit",
+        "version": "27.2"
+      }
+    ],
+    "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+    "services": {
+      "storybook": "http://127.0.0.1:6106",
+      "diagnostic": "http://127.0.0.1:6206",
+      "productionNext": "http://127.0.0.1:3100"
+    }
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "SRCH-03",
+        "SRCH-05",
+        "SRCH-06"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search/raw/discriminate-v3.json",
+        "test-results/ui-review/2026-11-28/search/raw/platform-v2.json"
+      ],
+      "limits": "Controlled/uncontrolled edits, clear, cancellation, one named value, native/external form submit/reset pass in tested scope; fieldset-disabled path fails."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "SRCH-04",
+        "SRCH-08"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search/raw/exit-reactivation-v1.json",
+        "test-results/ui-review/2026-11-28/search/raw/closing-state-v1.json"
+      ],
+      "limits": "WebKit exit editing/Enter loss. Settled close/reopen, pointer Back/scrim and veto tests pass; ultra-rapid Tab impact unresolved."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "SRCH-01",
+        "SRCH-07",
+        "SRCH-08"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search/images/storybook-closed.png",
+        "test-results/ui-review/2026-11-28/search/images/storybook-open.png",
+        "test-results/ui-review/2026-11-28/search/images/chromium-fieldset.png",
+        "test-results/ui-review/2026-11-28/search/images/chromium-dark-rtl.png",
+        "test-results/ui-review/2026-11-28/search/images/webkit-loading.png",
+        "test-results/ui-review/2026-11-28/search/images/native-sheet-chromium-fullScreen-expressive-normal-1280.png",
+        "test-results/ui-review/2026-11-28/search/images/native-sheet-webkit-docked-expressive-normal-1280.png",
+        "test-results/ui-review/2026-11-28/search/images/native-sheet-webkit-fullScreen-expressive-normal-390.png",
+        "test-results/ui-review/2026-11-28/search/images/native-sheet-firefox-fullScreen-expressive-normal-390.png",
+        "test-results/ui-review/2026-11-28/search/images/native-sheet-chromium-auto-expressive-reduced-390.png",
+        "test-results/ui-review/2026-11-28/search/images/chromium-parent-after-search.png",
+        "test-results/ui-review/2026-11-28/search/images/chromium-boundary-long-320.png",
+        "test-results/ui-review/2026-11-28/search/images/chromium-boundary-text200.png",
+        "test-results/ui-review/2026-11-28/search/images/webkit-boundary-short-edge.png",
+        "test-results/ui-review/2026-11-28/search/images/chromium-v2-fieldset.png",
+        "test-results/ui-review/2026-11-28/search/images/firefox-v2-fieldset.png",
+        "test-results/ui-review/2026-11-28/search/images/firefox-dark-rtl.png",
+        "test-results/ui-review/2026-11-28/search/images/chromium-forced-colors.png",
+        "test-results/ui-review/2026-11-28/search/images/firefox-forced-colors.png",
+        "test-results/ui-review/2026-11-28/search/images/production-server-composition.png",
+        "test-results/ui-review/2026-11-28/search/images/production-streamed-search.png",
+        "test-results/ui-review/2026-11-28/search/images/production-search-stable.png",
+        "test-results/ui-review/2026-11-28/search/images/production-streaming-stable.png",
+        "test-results/ui-review/2026-11-28/search/images/chromium-valid-touch.png",
+        "test-results/ui-review/2026-11-28/search/images/webkit-valid-touch.png",
+        "test-results/ui-review/2026-11-28/search/images/chromium-minimal-custom-stable.png",
+        "test-results/ui-review/2026-11-28/search/images/chromium-minimal-custom-stable-before.png",
+        "test-results/ui-review/2026-11-28/search/images/webkit-clean-storybook.png",
+        "test-results/ui-review/2026-11-28/search/images/chromium-clean-wide.png",
+        "test-results/ui-review/2026-11-28/search/images/clean-native-sheet-chromium.png",
+        "test-results/ui-review/2026-11-28/search/images/clean-native-sheet-firefox.png",
+        "test-results/ui-review/2026-11-28/search/images/clean-native-sheet-webkit.png",
+        "test-results/ui-review/2026-11-28/search/images/webkit-exit-type-after.png",
+        "test-results/ui-review/2026-11-28/search/images/chromium-exit-type-after.png",
+        "test-results/ui-review/2026-11-28/search/images/webkit-closing-visible.png",
+        "test-results/ui-review/2026-11-28/search/images/chromium-closing-visible.png",
+        "test-results/ui-review/2026-11-28/search/images/firefox-valid-touch.png",
+        "test-results/ui-review/2026-11-28/search/images/storybook-defaultopen-stable.png",
+        "test-results/ui-review/2026-11-28/search/images/production-nojs.png"
+      ],
+      "limits": "39 images actually viewed; ordinary contained endpoints readable. Exact parity unclaimed, width-motion/rounded-mask/cadence coverage incomplete."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "SRCH-04",
+        "SRCH-08"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search/raw/motion-v1-summary.json",
+        "test-results/ui-review/2026-11-28/search/raw/controls-v2.json",
+        "test-results/ui-review/2026-11-28/search/raw/exit-reactivation-v1.json",
+        "test-results/ui-review/2026-11-28/search/motion-amendment-v2.md"
+      ],
+      "limits": "Documented during-exit key reactivation fails in WebKit. Other trajectory claims remain UNVERIFIED where cadence/intermediate poses are inadequate; no global overshoot prohibition."
+    },
+    {
+      "category": "Layout stability",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "SRCH-01",
+        "SRCH-02",
+        "SRCH-08"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search/raw/boundary-v2.json",
+        "test-results/ui-review/2026-11-28/search/raw/motion-v1-summary.json",
+        "test-results/ui-review/2026-11-28/search/raw/controls-v2.json"
+      ],
+      "limits": "Tested siblings remain stationary (0px sampled excursion), internal scrolling/viewport endpoints work; short-height policy and uninterrupted intermediate/corner-mask coverage unresolved."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "invariantIds": [
+        "SRCH-04",
+        "SRCH-06",
+        "SRCH-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search/raw/discriminate-v3.json",
+        "test-results/ui-review/2026-11-28/search/raw/closing-state-v1.json"
+      ],
+      "limits": "Effective-disabled editing and WebKit keyboard loss violate operability. Corrected-document axe is clear in Chromium/Firefox; WebKit reports2 unnamed compatibility guards, AT impact UNVERIFIED."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "invariantIds": [
+        "SRCH-04",
+        "SRCH-05"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search/raw/platform-v2.json",
+        "test-results/ui-review/2026-11-28/search/raw/exit-reactivation-v1.json",
+        "test-results/ui-review/2026-11-28/search/raw/controls-v2.json"
+      ],
+      "limits": "Fresh ordinary/OptionTab paths, settled tab trap, arrows/Home/End and IME-event cancellation exercised. WebKit exit key loss FAIL; zero-delay burst impact UNVERIFIED."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "invariantIds": [
+        "SRCH-04"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search/raw/controls-v2.json",
+        "test-results/ui-review/2026-11-28/search/raw/closing-state-v1.json",
+        "test-results/ui-review/2026-11-28/search/images/chromium-valid-touch.png",
+        "test-results/ui-review/2026-11-28/search/images/webkit-valid-touch.png",
+        "test-results/ui-review/2026-11-28/search/images/firefox-valid-touch.png"
+      ],
+      "limits": "Narrow scope: actual Playwright tap opens/clears/Back in all3 engines at390px effective CSS viewport. Firefox desktop responsive touch emulation reports maxTouchPoints0; no physical mobile/device claim."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "SRCH-01",
+        "SRCH-02"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search/raw/boundary-v2.json",
+        "test-results/ui-review/2026-11-28/search/raw/controls-v2.json"
+      ],
+      "limits": "320/599/600 widths, short900×320, resize preservation,200% text and240px clipped parent tested; unresolved short-height policy prevents blanket PASS."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "invariantIds": [
+        "SRCH-06",
+        "SRCH-10"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search/raw/discriminate-v3.json",
+        "test-results/ui-review/2026-11-28/search/raw/controls-v2.json",
+        "test-results/ui-review/2026-11-28/search/raw/boundary-v2.json"
+      ],
+      "limits": "Late portal resolver and fieldset failures. Parent Dialog survives child Escape; nested Popover Escape, internal scroll and scroll-lock recovery tested. Transformed custom hosts are a documented consumer exception."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "SRCH-07",
+        "SRCH-10"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search/raw/boundary-v2.json",
+        "test-results/ui-review/2026-11-28/search/images/chromium-dark-rtl.png",
+        "test-results/ui-review/2026-11-28/search/images/firefox-dark-rtl.png",
+        "test-results/ui-review/2026-11-28/search/images/chromium-forced-colors.png",
+        "test-results/ui-review/2026-11-28/search/images/firefox-forced-colors.png"
+      ],
+      "limits": "Light/dark material/forest/expressive examples and normal/reduced schemes exercised; actual forced-color substitution in WebKit unsupported. No exact Figma/complete token contrast audit."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "invariantIds": [
+        "SRCH-02",
+        "SRCH-07"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search/raw/boundary-v2.json",
+        "test-results/ui-review/2026-11-28/search/raw/behavior-v1.json",
+        "test-results/ui-review/2026-11-28/search/images/chromium-dark-rtl.png",
+        "test-results/ui-review/2026-11-28/search/images/firefox-dark-rtl.png"
+      ],
+      "limits": "Narrow tested scope: inherited/explicit RTL direction, Arabic label, mirrored Back glyph, long-content compact layout and real entry/dismissal; no exhaustive bidi typography parity."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "invariantIds": [
+        "SRCH-11"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search/raw/platform-v2.json",
+        "test-results/ui-review/2026-11-28/search/raw/production-stable-v1.json",
+        "test-results/ui-review/2026-11-28/search/images/production-nojs.png",
+        "test-results/ui-review/2026-11-28/search/images/production-search-stable.png"
+      ],
+      "limits": "Production Next SSR persistent input/no popup before JS, stable hydrated server-authored results, no console/hydration errors; style elements0 before/after open."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "invariantIds": [
+        "SRCH-11"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search/raw/platform-v2.json",
+        "test-results/ui-review/2026-11-28/search/raw/production-stable-v1.json",
+        "test-results/ui-review/2026-11-28/search/images/production-streaming-stable.png"
+      ],
+      "limits": "Actual Next RSC response200 text/x-component contains Search client reference/server-created child; streaming composition interactive. Search intentionally has a client boundary, not claimed pure RSC."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "invariantIds": [
+        "SRCH-04",
+        "SRCH-06",
+        "SRCH-08",
+        "SRCH-10"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/search/raw/behavior-v1.json",
+        "test-results/ui-review/2026-11-28/search/raw/discriminate-v3.json",
+        "test-results/ui-review/2026-11-28/search/raw/controls-v2.json",
+        "test-results/ui-review/2026-11-28/search/raw/exit-reactivation-v1.json"
+      ],
+      "limits": "Actual Chromium156.0.8078.4, Firefox157.0 and WebKit27.2. Shared form/host failures and WebKit exit failure prevent approval. Native WebKit keyboard/forced-color controls qualify platform claims."
+    }
+  ],
+  "findingsCount": 7,
+  "findingsByConfidence": {
+    "confirmed": 3,
+    "investigation": 2,
+    "proposal": 2
+  },
+  "findingsBySeverity": {
+    "medium": 4,
+    "low": 3
+  },
+  "methodologyGaps": [
+    "The seed registry contains no Search requirement IDs; tests lack fieldset/later-callback-container scenarios and cross-engine in-exit input coverage.",
+    "Focus-guard transient/native-platform behavior needs event/focus/hit controls rather than a blanket axe result or instant activeElement assertion.",
+    "A whole-record rAF gap can invalidate a motion claim even when endpoints/other segments look correct; retain native video and report sampling limits.",
+    "Fixture oracles require explicit HTML language, actual effective CSS viewport, correct DOM selectors/IDs, and proper Dialog role/name. These audit errors were retained and corrected.",
+    "Native video seeks need a synchronized origin before claiming exact correspondence to DOM timestamps; contact-sheet times here are video offsets, not frame-perfect DOM alignment."
+  ],
+  "unverified": [
+    "Full uninterrupted motion/cadence signoff: initial and clean open recordings exceed the predeclared50ms maximum in some runs; all failures retained.",
+    "WebKit early width trajectory attribution and exact native-frame/DOM timestamp correlation.",
+    "Zero-delay rapid-Tab background-focus user impact; no background activation or actual assistive-technology evaluation.",
+    "WebKit focus-guard axe aria-command-name findings (2 intentionally clipped BaseUI guard buttons) need platform/AT investigation; shared upstream issue owned by parent.",
+    "Short-window min/max height priority remains a policy proposal, not a forced official-oracle decision.",
+    "Physical touch devices, physical IME/paste, actual Safari/iOS and assistive technologies. Composition/paste were synthetic native-event probes; other keys/taps/mouse were browser input.",
+    "WebKit forced-color UA substitution unsupported on this host (CSS.supports false; native auto/none controls unchanged), despite media/query component fallback rendering.",
+    "Centered Search/AppBar text trajectory and every possible custom consumer child/portal containing block were not independently reverified. AppBar is another owner.",
+    "Exact Storybook loading/retained/disabled story variants were not individually opened; those public states were exercised in built-package consumer fixtures across engines.",
+    "No Figma access or pixel/Android motion parity, canonical baseline comparison, physical browser/device coverage or human baseline signoff.",
+    "No production bundle/tree-shaking/performance benchmark; development Vite root imports are not a performance oracle."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/search/images/storybook-closed.png",
+    "test-results/ui-review/2026-11-28/search/images/storybook-open.png",
+    "test-results/ui-review/2026-11-28/search/images/chromium-fieldset.png",
+    "test-results/ui-review/2026-11-28/search/images/chromium-dark-rtl.png",
+    "test-results/ui-review/2026-11-28/search/images/webkit-loading.png",
+    "test-results/ui-review/2026-11-28/search/images/native-sheet-chromium-fullScreen-expressive-normal-1280.png",
+    "test-results/ui-review/2026-11-28/search/images/native-sheet-webkit-docked-expressive-normal-1280.png",
+    "test-results/ui-review/2026-11-28/search/images/native-sheet-webkit-fullScreen-expressive-normal-390.png",
+    "test-results/ui-review/2026-11-28/search/images/native-sheet-firefox-fullScreen-expressive-normal-390.png",
+    "test-results/ui-review/2026-11-28/search/images/native-sheet-chromium-auto-expressive-reduced-390.png",
+    "test-results/ui-review/2026-11-28/search/images/chromium-parent-after-search.png",
+    "test-results/ui-review/2026-11-28/search/images/chromium-boundary-long-320.png",
+    "test-results/ui-review/2026-11-28/search/images/chromium-boundary-text200.png",
+    "test-results/ui-review/2026-11-28/search/images/webkit-boundary-short-edge.png",
+    "test-results/ui-review/2026-11-28/search/images/chromium-v2-fieldset.png",
+    "test-results/ui-review/2026-11-28/search/images/firefox-v2-fieldset.png",
+    "test-results/ui-review/2026-11-28/search/images/firefox-dark-rtl.png",
+    "test-results/ui-review/2026-11-28/search/images/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/search/images/firefox-forced-colors.png",
+    "test-results/ui-review/2026-11-28/search/images/production-server-composition.png",
+    "test-results/ui-review/2026-11-28/search/images/production-streamed-search.png",
+    "test-results/ui-review/2026-11-28/search/images/production-search-stable.png",
+    "test-results/ui-review/2026-11-28/search/images/production-streaming-stable.png",
+    "test-results/ui-review/2026-11-28/search/images/chromium-valid-touch.png",
+    "test-results/ui-review/2026-11-28/search/images/webkit-valid-touch.png",
+    "test-results/ui-review/2026-11-28/search/images/chromium-minimal-custom-stable.png",
+    "test-results/ui-review/2026-11-28/search/images/chromium-minimal-custom-stable-before.png",
+    "test-results/ui-review/2026-11-28/search/images/webkit-clean-storybook.png",
+    "test-results/ui-review/2026-11-28/search/images/chromium-clean-wide.png",
+    "test-results/ui-review/2026-11-28/search/images/clean-native-sheet-chromium.png",
+    "test-results/ui-review/2026-11-28/search/images/clean-native-sheet-firefox.png",
+    "test-results/ui-review/2026-11-28/search/images/clean-native-sheet-webkit.png",
+    "test-results/ui-review/2026-11-28/search/images/webkit-exit-type-after.png",
+    "test-results/ui-review/2026-11-28/search/images/chromium-exit-type-after.png",
+    "test-results/ui-review/2026-11-28/search/images/webkit-closing-visible.png",
+    "test-results/ui-review/2026-11-28/search/images/chromium-closing-visible.png",
+    "test-results/ui-review/2026-11-28/search/images/firefox-valid-touch.png",
+    "test-results/ui-review/2026-11-28/search/images/storybook-defaultopen-stable.png",
+    "test-results/ui-review/2026-11-28/search/images/production-nojs.png"
+  ],
+  "imagesViewedCount": 39,
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/search/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/search/source-access-control.json"
+  ],
+  "humanBaselineSignoff": "UNVERIFIED: no candidates generated or approvals submitted",
+  "changes": "Audit diagnostics/reports only; no component/tests/thresholds/baselines/shared services/config edits",
+  "browserCleanup": "All successful diagnostics explicitly closed browser/context handles. Failed standalone diagnostic Node processes exited. Authorized Search-specific pgrep returned exit1 with no matches, confirming no remaining own diagnostic Node processes; the earlier sandbox process-list failure is retained. Shared services and other auditors were untouched; no broad process kill was used.",
+  "handoffValidatedAt": "2026-11-29T18:02:26.775Z",
+  "inventorySha256": "6d1bb868e9149a395fc31b941cbc82f4ac0ccc28e667b3556a346743199ad23d"
+}

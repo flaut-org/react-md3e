@@ -1,0 +1,850 @@
+PASS chromium: built Storybook selection
+FAIL chromium: independent groups and persistent uncontrolled values: Error: expect(received).toHaveLength(expected)
+
+Expected length: 2
+Received length: 3
+Received array:  [{"constructor": "PointerEvent", "group": "a", "preventedBefore": false, "time": 797.2999999523163, "type": "click", "value": "b"}, {"constructor": "PointerEvent", "group": "b", "preventedBefore": false, "time": 828.3999999761581, "type": "click", "value": "d"}, {"constructor": "PointerEvent", "g
+PASS chromium: controlled frozen, owner update and missing value
+PASS chromium: false and event cancellation plus item-veto control
+FAIL chromium: disabled group and item input isolation: TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('b')[22m
+[2m    - locator resolved to <div tabindex="-1" data-testid="b" data-disabled="" class="m1gepkuw" data-unchecked="" id="base-ui-_r_d_" role="menuitemradio" aria-disabled="true" aria-checked="false" data-md3-menu-item="" aria-labelledby="_r_b_">…</div>[22m
+[2m  - attempting click action[22
+PASS chromium: fresh pointer/keyboard entry and composite exits
+PASS chromium: names and forwarded div contract
+FAIL chromium: native hidden attribute versus bare div: Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 0
+Received: 90
+PASS chromium: axe light selection group
+PASS chromium: group parent-motion normal and reduced
+PASS chromium: light/dark vibrant/forest/forced-colors appearance
+PASS chromium: constrained parent, nested dialog and rapid interaction
+PASS chromium: RTL long text 200% and responsive resize
+PASS chromium: production Next hydration and menu group value
+PASS firefox: built Storybook selection
+FAIL firefox: independent groups and persistent uncontrolled values: Error: expect(received).toHaveLength(expected)
+
+Expected length: 2
+Received length: 3
+Received array:  [{"constructor": "PointerEvent", "group": "a", "preventedBefore": false, "time": 920, "type": "click", "value": "b"}, {"constructor": "PointerEvent", "group": "b", "preventedBefore": false, "time": 962, "type": "click", "value": "d"}, {"constructor": "PointerEvent", "group": "a", "preventedBefore
+PASS firefox: controlled frozen, owner update and missing value
+PASS firefox: false and event cancellation plus item-veto control
+FAIL firefox: disabled group and item input isolation: TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('b')[22m
+[2m    - locator resolved to <div tabindex="-1" data-testid="b" data-disabled="" class="m1gepkuw" data-unchecked="" id="base-ui-_r_d_" role="menuitemradio" aria-disabled="true" aria-checked="false" data-md3-menu-item="" aria-labelledby="_r_b_">…</div>[22m
+[2m  - attempting click action[22
+PASS firefox: fresh pointer/keyboard entry and composite exits
+PASS firefox: names and forwarded div contract
+FAIL firefox: native hidden attribute versus bare div: Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 0
+Received: 90
+PASS firefox: axe light selection group
+PASS firefox: group parent-motion normal and reduced
+PASS webkit: built Storybook selection
+FAIL webkit: independent groups and persistent uncontrolled values: Error: expect(received).toHaveLength(expected)
+
+Expected length: 2
+Received length: 3
+Received array:  [{"constructor": "PointerEvent", "group": "a", "preventedBefore": false, "time": 942, "type": "click", "value": "b"}, {"constructor": "PointerEvent", "group": "b", "preventedBefore": false, "time": 991, "type": "click", "value": "d"}, {"constructor": "PointerEvent", "group": "a", "preventedBefore
+PASS webkit: controlled frozen, owner update and missing value
+PASS webkit: false and event cancellation plus item-veto control
+FAIL webkit: disabled group and item input isolation: TimeoutError: locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByTestId('b')[22m
+[2m    - locator resolved to <div tabindex="-1" data-testid="b" data-disabled="" class="m1gepkuw" data-unchecked="" id="base-ui-_r_d_" role="menuitemradio" aria-disabled="true" aria-checked="false" data-md3-menu-item="" aria-labelledby="_r_b_">…</div>[22m
+[2m  - attempting click action[22
+PASS webkit: fresh pointer/keyboard entry and composite exits
+PASS webkit: names and forwarded div contract
+FAIL webkit: native hidden attribute versus bare div: Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 0
+Received: 90
+PASS webkit: axe light selection group
+PASS webkit: group parent-motion normal and reduced
+PASS chromium: emulated touch with actual CSS viewport
+{
+  "checks": [
+    {
+      "name": "chromium: built Storybook selection",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium: independent groups and persistent uncontrolled values",
+      "status": "FAIL"
+    },
+    {
+      "name": "chromium: controlled frozen, owner update and missing value",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium: false and event cancellation plus item-veto control",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium: disabled group and item input isolation",
+      "status": "FAIL"
+    },
+    {
+      "name": "chromium: fresh pointer/keyboard entry and composite exits",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium: names and forwarded div contract",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium: hidden raw evidence",
+      "status": "OBSERVATION"
+    },
+    {
+      "name": "chromium: native hidden attribute versus bare div",
+      "status": "FAIL"
+    },
+    {
+      "name": "chromium: axe light selection group",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium: group parent-motion normal and reduced",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium: light/dark vibrant/forest/forced-colors appearance",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium: constrained parent, nested dialog and rapid interaction",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium: RTL long text 200% and responsive resize",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium: production Next hydration and menu group value",
+      "status": "PASS"
+    },
+    {
+      "name": "firefox: built Storybook selection",
+      "status": "PASS"
+    },
+    {
+      "name": "firefox: independent groups and persistent uncontrolled values",
+      "status": "FAIL"
+    },
+    {
+      "name": "firefox: controlled frozen, owner update and missing value",
+      "status": "PASS"
+    },
+    {
+      "name": "firefox: false and event cancellation plus item-veto control",
+      "status": "PASS"
+    },
+    {
+      "name": "firefox: disabled group and item input isolation",
+      "status": "FAIL"
+    },
+    {
+      "name": "firefox: fresh pointer/keyboard entry and composite exits",
+      "status": "PASS"
+    },
+    {
+      "name": "firefox: names and forwarded div contract",
+      "status": "PASS"
+    },
+    {
+      "name": "firefox: hidden raw evidence",
+      "status": "OBSERVATION"
+    },
+    {
+      "name": "firefox: native hidden attribute versus bare div",
+      "status": "FAIL"
+    },
+    {
+      "name": "firefox: axe light selection group",
+      "status": "PASS"
+    },
+    {
+      "name": "firefox: group parent-motion normal and reduced",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit: built Storybook selection",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit: independent groups and persistent uncontrolled values",
+      "status": "FAIL"
+    },
+    {
+      "name": "webkit: controlled frozen, owner update and missing value",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit: false and event cancellation plus item-veto control",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit: disabled group and item input isolation",
+      "status": "FAIL"
+    },
+    {
+      "name": "webkit: fresh pointer/keyboard entry and composite exits",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit: names and forwarded div contract",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit: hidden raw evidence",
+      "status": "OBSERVATION"
+    },
+    {
+      "name": "webkit: native hidden attribute versus bare div",
+      "status": "FAIL"
+    },
+    {
+      "name": "webkit: axe light selection group",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit: group parent-motion normal and reduced",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium: emulated touch with actual CSS viewport",
+      "status": "PASS"
+    }
+  ],
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v26.13.1",
+      "firefoxAppDataControl": null
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v26.13.1",
+      "firefoxAppDataControl": "/private/tmp/react-md3e-qa-firefox-menu-radio-group"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v26.13.1",
+      "firefoxAppDataControl": null
+    }
+  ],
+  "motion": [
+    {
+      "id": "chromium-normal",
+      "reduced": false,
+      "settledBoxes": {
+        "group-a": {
+          "x": 24,
+          "y": 148,
+          "width": 156.609375,
+          "height": 140,
+          "top": 148,
+          "right": 180.609375,
+          "bottom": 288,
+          "left": 24
+        },
+        "group-b": {
+          "x": 24,
+          "y": 290,
+          "width": 156.609375,
+          "height": 140,
+          "top": 290,
+          "right": 180.609375,
+          "bottom": 430,
+          "left": 24
+        },
+        "caption-a": {
+          "x": 44,
+          "y": 160,
+          "width": 58.96875,
+          "height": 16,
+          "top": 160,
+          "right": 102.96875,
+          "bottom": 176,
+          "left": 44
+        },
+        "trigger": {
+          "x": 24,
+          "y": 103.78125,
+          "width": 137.03125,
+          "height": 40,
+          "top": 103.78125,
+          "right": 161.03125,
+          "bottom": 143.78125,
+          "left": 24
+        }
+      },
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MRG07-a-height",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-b-height",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-inline-alignment",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-width-alignment",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-scaled-gap",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-trigger-stable",
+            "samples": 77
+          },
+          {
+            "rule": "MRG07-visible-envelope-a",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-visible-envelope-b",
+            "samples": 57
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 19.099999964237213,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 77,
+      "visibleFrames": 57,
+      "intermediateHeights": [
+        "13.01",
+        "41.36",
+        "73.79",
+        "103.38",
+        "126.16",
+        "126.91",
+        "98.53",
+        "66.10",
+        "36.69",
+        "13.78"
+      ],
+      "runningAnimationFrames": 44,
+      "captionErrors": []
+    },
+    {
+      "id": "chromium-reduced",
+      "reduced": true,
+      "settledBoxes": {
+        "group-a": {
+          "x": 24,
+          "y": 148,
+          "width": 156.609375,
+          "height": 140,
+          "top": 148,
+          "right": 180.609375,
+          "bottom": 288,
+          "left": 24
+        },
+        "group-b": {
+          "x": 24,
+          "y": 290,
+          "width": 156.609375,
+          "height": 140,
+          "top": 290,
+          "right": 180.609375,
+          "bottom": 430,
+          "left": 24
+        },
+        "caption-a": {
+          "x": 44,
+          "y": 160,
+          "width": 58.96875,
+          "height": 16,
+          "top": 160,
+          "right": 102.96875,
+          "bottom": 176,
+          "left": 44
+        },
+        "trigger": {
+          "x": 24,
+          "y": 103.78125,
+          "width": 137.03125,
+          "height": 40,
+          "top": 103.78125,
+          "right": 161.03125,
+          "bottom": 143.78125,
+          "left": 24
+        }
+      },
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MRG07-a-height",
+            "samples": 36
+          },
+          {
+            "rule": "MRG07-b-height",
+            "samples": 36
+          },
+          {
+            "rule": "MRG07-inline-alignment",
+            "samples": 36
+          },
+          {
+            "rule": "MRG07-width-alignment",
+            "samples": 36
+          },
+          {
+            "rule": "MRG07-scaled-gap",
+            "samples": 36
+          },
+          {
+            "rule": "MRG07-trigger-stable",
+            "samples": 78
+          },
+          {
+            "rule": "MRG07-visible-envelope-a",
+            "samples": 36
+          },
+          {
+            "rule": "MRG07-visible-envelope-b",
+            "samples": 36
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 19.30000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 78,
+      "visibleFrames": 36,
+      "intermediateHeights": [],
+      "runningAnimationFrames": 0,
+      "captionErrors": []
+    },
+    {
+      "id": "firefox-normal",
+      "reduced": false,
+      "settledBoxes": {
+        "group-a": {
+          "x": 24,
+          "y": 149,
+          "width": 156.68333435058594,
+          "height": 140,
+          "top": 149,
+          "right": 180.68333435058594,
+          "bottom": 289,
+          "left": 24
+        },
+        "group-b": {
+          "x": 24,
+          "y": 291,
+          "width": 156.68333435058594,
+          "height": 140,
+          "top": 291,
+          "right": 180.68333435058594,
+          "bottom": 431,
+          "left": 24
+        },
+        "caption-a": {
+          "x": 44,
+          "y": 161,
+          "width": 59,
+          "height": 16,
+          "top": 161,
+          "right": 103,
+          "bottom": 177,
+          "left": 44
+        },
+        "trigger": {
+          "x": 24,
+          "y": 104.80000305175781,
+          "width": 137.03334045410156,
+          "height": 40,
+          "top": 104.80000305175781,
+          "right": 161.03334045410156,
+          "bottom": 144.8000030517578,
+          "left": 24
+        }
+      },
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MRG07-a-height",
+            "samples": 115
+          },
+          {
+            "rule": "MRG07-b-height",
+            "samples": 115
+          },
+          {
+            "rule": "MRG07-inline-alignment",
+            "samples": 115
+          },
+          {
+            "rule": "MRG07-width-alignment",
+            "samples": 115
+          },
+          {
+            "rule": "MRG07-scaled-gap",
+            "samples": 115
+          },
+          {
+            "rule": "MRG07-trigger-stable",
+            "samples": 151
+          },
+          {
+            "rule": "MRG07-visible-envelope-a",
+            "samples": 115
+          },
+          {
+            "rule": "MRG07-visible-envelope-b",
+            "samples": 115
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 13,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 151,
+      "visibleFrames": 115,
+      "intermediateHeights": [
+        "3.58",
+        "12.95",
+        "25.90",
+        "41.40",
+        "57.60",
+        "73.77",
+        "89.23",
+        "103.32",
+        "115.68",
+        "126.18",
+        "134.77",
+        "136.73",
+        "127.47",
+        "117.37",
+        "99.23",
+        "83.05",
+        "70.07",
+        "53.83",
+        "37.23",
+        "24.77",
+        "14.20",
+        "5.52"
+      ],
+      "runningAnimationFrames": 86,
+      "captionErrors": []
+    },
+    {
+      "id": "firefox-reduced",
+      "reduced": true,
+      "settledBoxes": {
+        "group-a": {
+          "x": 24,
+          "y": 149,
+          "width": 156.68333435058594,
+          "height": 140,
+          "top": 149,
+          "right": 180.68333435058594,
+          "bottom": 289,
+          "left": 24
+        },
+        "group-b": {
+          "x": 24,
+          "y": 291,
+          "width": 156.68333435058594,
+          "height": 140,
+          "top": 291,
+          "right": 180.68333435058594,
+          "bottom": 431,
+          "left": 24
+        },
+        "caption-a": {
+          "x": 44,
+          "y": 161,
+          "width": 59,
+          "height": 16,
+          "top": 161,
+          "right": 103,
+          "bottom": 177,
+          "left": 44
+        },
+        "trigger": {
+          "x": 24,
+          "y": 104.80000305175781,
+          "width": 137.03334045410156,
+          "height": 40,
+          "top": 104.80000305175781,
+          "right": 161.03334045410156,
+          "bottom": 144.8000030517578,
+          "left": 24
+        }
+      },
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MRG07-a-height",
+            "samples": 72
+          },
+          {
+            "rule": "MRG07-b-height",
+            "samples": 72
+          },
+          {
+            "rule": "MRG07-inline-alignment",
+            "samples": 72
+          },
+          {
+            "rule": "MRG07-width-alignment",
+            "samples": 72
+          },
+          {
+            "rule": "MRG07-scaled-gap",
+            "samples": 72
+          },
+          {
+            "rule": "MRG07-trigger-stable",
+            "samples": 152
+          },
+          {
+            "rule": "MRG07-visible-envelope-a",
+            "samples": 72
+          },
+          {
+            "rule": "MRG07-visible-envelope-b",
+            "samples": 72
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 152,
+      "visibleFrames": 72,
+      "intermediateHeights": [],
+      "runningAnimationFrames": 0,
+      "captionErrors": []
+    },
+    {
+      "id": "webkit-normal",
+      "reduced": false,
+      "settledBoxes": {
+        "group-a": {
+          "x": 24,
+          "y": 148,
+          "width": 156.609375,
+          "height": 140,
+          "top": 148,
+          "right": 180.609375,
+          "bottom": 288,
+          "left": 24
+        },
+        "group-b": {
+          "x": 24,
+          "y": 290,
+          "width": 156.609375,
+          "height": 140,
+          "top": 290,
+          "right": 180.609375,
+          "bottom": 430,
+          "left": 24
+        },
+        "caption-a": {
+          "x": 44,
+          "y": 160,
+          "width": 58.96875,
+          "height": 16,
+          "top": 160,
+          "right": 102.96875,
+          "bottom": 176,
+          "left": 44
+        },
+        "trigger": {
+          "x": 24,
+          "y": 104.09375,
+          "width": 137.03125,
+          "height": 40,
+          "top": 104.09375,
+          "right": 161.03125,
+          "bottom": 144.09375,
+          "left": 24
+        }
+      },
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MRG07-a-height",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-b-height",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-inline-alignment",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-width-alignment",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-scaled-gap",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-trigger-stable",
+            "samples": 79
+          },
+          {
+            "rule": "MRG07-visible-envelope-a",
+            "samples": 57
+          },
+          {
+            "rule": "MRG07-visible-envelope-b",
+            "samples": 57
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 26,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 79,
+      "visibleFrames": 57,
+      "intermediateHeights": [
+        "10.68",
+        "42.70",
+        "73.78",
+        "103.85",
+        "124.61",
+        "134.88",
+        "112.31",
+        "75.93",
+        "51.35",
+        "25.66",
+        "5.80"
+      ],
+      "runningAnimationFrames": 44,
+      "captionErrors": []
+    },
+    {
+      "id": "webkit-reduced",
+      "reduced": true,
+      "settledBoxes": {
+        "group-a": {
+          "x": 24,
+          "y": 148,
+          "width": 156.609375,
+          "height": 140,
+          "top": 148,
+          "right": 180.609375,
+          "bottom": 288,
+          "left": 24
+        },
+        "group-b": {
+          "x": 24,
+          "y": 290,
+          "width": 156.609375,
+          "height": 140,
+          "top": 290,
+          "right": 180.609375,
+          "bottom": 430,
+          "left": 24
+        },
+        "caption-a": {
+          "x": 44,
+          "y": 160,
+          "width": 58.96875,
+          "height": 16,
+          "top": 160,
+          "right": 102.96875,
+          "bottom": 176,
+          "left": 44
+        },
+        "trigger": {
+          "x": 24,
+          "y": 104.09375,
+          "width": 137.03125,
+          "height": 40,
+          "top": 104.09375,
+          "right": 161.03125,
+          "bottom": 144.09375,
+          "left": 24
+        }
+      },
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MRG07-a-height",
+            "samples": 37
+          },
+          {
+            "rule": "MRG07-b-height",
+            "samples": 37
+          },
+          {
+            "rule": "MRG07-inline-alignment",
+            "samples": 37
+          },
+          {
+            "rule": "MRG07-width-alignment",
+            "samples": 37
+          },
+          {
+            "rule": "MRG07-scaled-gap",
+            "samples": 37
+          },
+          {
+            "rule": "MRG07-trigger-stable",
+            "samples": 80
+          },
+          {
+            "rule": "MRG07-visible-envelope-a",
+            "samples": 37
+          },
+          {
+            "rule": "MRG07-visible-envelope-b",
+            "samples": 37
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 31,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 80,
+      "visibleFrames": 37,
+      "intermediateHeights": [],
+      "runningAnimationFrames": 0,
+      "captionErrors": []
+    }
+  ]
+}

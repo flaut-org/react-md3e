@@ -1,0 +1,210 @@
+{
+  "component": "ExtendedFab",
+  "recordedAt": "2026-11-28T21:58:26.777Z",
+  "scope": "Parent-requested bounded shared native-contract leads only.",
+  "exposure": "Other owners reported possible hidden/polymorphic mechanisms before this supplement; they were leads, not an oracle. No other owner artifacts were used.",
+  "amendmentIds": [
+    "A9"
+  ],
+  "invariantIds": [
+    "EF-15"
+  ],
+  "inventorySavedAt": "2026-11-28T21:53:13.443Z",
+  "checkStartedAt": "2026-11-28T21:53:16.725Z",
+  "firstComponentNavigationAt": "2026-11-28T21:53:16.888Z",
+  "discoveryPrecededCheck": true,
+  "acceptedApiScope": {
+    "hidden": {
+      "accepted": true,
+      "basis": "ExtendedFabProps/ExtendedFabLinkProps inherit native button/anchor ComponentPropsWithRef; hidden is not omitted.",
+      "tested": "ordinary boolean hidden=true/false, default library styles, no caller display override",
+      "source": "packages/react-md3e/src/components/extended-fab/extended-fab.types.ts"
+    },
+    "nonNativeRootComposition": {
+      "accepted": false,
+      "status": "NOT APPLICABLE",
+      "reason": "No component/render/as prop or generic root type in the public native button/anchor overloads. A forwarded function rendering div and intrinsic component=\"div\" would be rejected API values, so none were tested.",
+      "engines": [
+        {
+          "engine": "chromium",
+          "status": "NOT APPLICABLE",
+          "reason": "Rejected public root-composition API; no runtime any-cast attempted."
+        },
+        {
+          "engine": "firefox",
+          "status": "NOT APPLICABLE",
+          "reason": "Rejected public root-composition API; no runtime any-cast attempted."
+        },
+        {
+          "engine": "webkit",
+          "status": "NOT APPLICABLE",
+          "reason": "Rejected public root-composition API; no runtime any-cast attempted."
+        }
+      ]
+    }
+  },
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "status": "FAIL",
+      "bareHiddenControls": [
+        {
+          "id": "bare-hidden-button",
+          "hidden": true,
+          "display": "none",
+          "clientRects": 0,
+          "height": 0
+        },
+        {
+          "id": "bare-hidden-link",
+          "hidden": true,
+          "display": "none",
+          "clientRects": 0,
+          "height": 0
+        }
+      ],
+      "libraryHiddenControls": [
+        {
+          "id": "library-hidden-button",
+          "hidden": true,
+          "display": "inline-flex",
+          "clientRects": 1,
+          "height": 56
+        },
+        {
+          "id": "library-hidden-link",
+          "hidden": true,
+          "display": "inline-flex",
+          "clientRects": 1,
+          "height": 56
+        }
+      ],
+      "realPointerActivated": [
+        "library-hidden-button",
+        "library-hidden-link"
+      ],
+      "hiddenButtonReachedByTab": true,
+      "hiddenLinkReachedByTab": true,
+      "keyboardLimit": "Both hidden library button and link were reached and Enter-activated.",
+      "hiddenTrueEvents": "library-hidden-button\nlibrary-hidden-link\nlibrary-hidden-button\nlibrary-hidden-link",
+      "ariaSnapshotShowsHiddenLibraryActions": true,
+      "hiddenFalseControl": "PASS",
+      "consoleErrors": 0
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "status": "FAIL",
+      "bareHiddenControls": [
+        {
+          "id": "bare-hidden-button",
+          "hidden": true,
+          "display": "none",
+          "clientRects": 0,
+          "height": 0
+        },
+        {
+          "id": "bare-hidden-link",
+          "hidden": true,
+          "display": "none",
+          "clientRects": 0,
+          "height": 0
+        }
+      ],
+      "libraryHiddenControls": [
+        {
+          "id": "library-hidden-button",
+          "hidden": true,
+          "display": "inline-flex",
+          "clientRects": 1,
+          "height": 56
+        },
+        {
+          "id": "library-hidden-link",
+          "hidden": true,
+          "display": "inline-flex",
+          "clientRects": 1,
+          "height": 56
+        }
+      ],
+      "realPointerActivated": [
+        "library-hidden-button",
+        "library-hidden-link"
+      ],
+      "hiddenButtonReachedByTab": true,
+      "hiddenLinkReachedByTab": true,
+      "keyboardLimit": "Both hidden library button and link were reached and Enter-activated.",
+      "hiddenTrueEvents": "library-hidden-button\nlibrary-hidden-link\nlibrary-hidden-button\nlibrary-hidden-link",
+      "ariaSnapshotShowsHiddenLibraryActions": true,
+      "hiddenFalseControl": "PASS",
+      "consoleErrors": 0
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "status": "FAIL",
+      "bareHiddenControls": [
+        {
+          "id": "bare-hidden-button",
+          "hidden": true,
+          "display": "none",
+          "clientRects": 0,
+          "height": 0
+        },
+        {
+          "id": "bare-hidden-link",
+          "hidden": true,
+          "display": "none",
+          "clientRects": 0,
+          "height": 0
+        }
+      ],
+      "libraryHiddenControls": [
+        {
+          "id": "library-hidden-button",
+          "hidden": true,
+          "display": "inline-flex",
+          "clientRects": 1,
+          "height": 56
+        },
+        {
+          "id": "library-hidden-link",
+          "hidden": true,
+          "display": "inline-flex",
+          "clientRects": 1,
+          "height": 56
+        }
+      ],
+      "realPointerActivated": [
+        "library-hidden-button",
+        "library-hidden-link"
+      ],
+      "hiddenButtonReachedByTab": true,
+      "hiddenLinkReachedByTab": false,
+      "keyboardLimit": "Default WebKit focus policy skips the bare native links too; link pointer activation and button Tab/Enter are independently demonstrated.",
+      "hiddenTrueEvents": "library-hidden-button\nlibrary-hidden-button\nlibrary-hidden-button\nlibrary-hidden-button\nlibrary-hidden-link",
+      "ariaSnapshotShowsHiddenLibraryActions": true,
+      "hiddenFalseControl": "PASS",
+      "consoleErrors": 0
+    }
+  ],
+  "findingIds": [
+    "EF-F03"
+  ],
+  "rawEvidence": [
+    "test-results/ui-review/2026-11-28/extended-fab/native-contract-observations.json"
+  ],
+  "viewedEvidence": [
+    "test-results/ui-review/2026-11-28/extended-fab/chromium-native-hidden-true.png",
+    "test-results/ui-review/2026-11-28/extended-fab/firefox-native-hidden-true.png",
+    "test-results/ui-review/2026-11-28/extended-fab/webkit-native-hidden-true.png",
+    "test-results/ui-review/2026-11-28/extended-fab/chromium-native-hidden-false.png"
+  ],
+  "limits": [
+    "Ordinary boolean hidden only; hidden=\"until-found\" and deliberate caller display overrides are excluded.",
+    "Real pointer/keyboard and browser ARIA snapshots; no physical AT or touch-device consequence claim.",
+    "No rejected polymorphic API was exercised."
+  ],
+  "status": "FAIL"
+}

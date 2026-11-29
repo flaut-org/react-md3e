@@ -1,0 +1,235 @@
+[
+  {
+    "id": "FM-F01",
+    "component": "FabMenu",
+    "title": "Keep the FAB menu popup attached to its trailing edge during width reveal",
+    "category": "visual defect",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "During normal LTR opening in Chromium, the popup moves outward while its intrinsic width changes. Its trailing edge drifts about 36–40 CSS px from the fixed toggle edge and clips emerging pills/text against the viewport. Default real-clock two- and six-action mouse/keyboard controls reproduce this in actual native video frames. Toggle corner anchoring itself stays correct.",
+    "steps": [
+      "Run the built public package and open /test-results/ui-review/2026-11-28/fab-menu/harness.html?size=large&count=6&noRipple=1 on the diagnostic Vite server (6206).",
+      "Use Chromium 156 at a 1000×800 viewport with normal expressive motion and the default 24px trailing margin.",
+      "Open Create actions by mouse or ArrowDown and inspect the entry native frames before it settles.",
+      "Repeat with count=2; the clipping also reproduces. Standard motion in the main audit likewise crosses the viewport edge."
+    ],
+    "expected": "The popup and growing action pills retain the toggle trailing edge and stay within the viewport during reveal. Leading-side intrinsic-width overshoot is allowed while that attachment and readable spatial envelope hold.",
+    "actual": "Focused six-action mouse control reaches popup right=1015.375 while toggle/wrapper right=976 in a 1000px viewport. Keyboard reaches right=1016.078. Two actions reach right=1011.875. Four consecutive sampled bad poses span roughly 50ms; selected native painted frames show clipping. No exact sub-frame duration is claimed.",
+    "environment": {
+      "os": "macOS 27.2.1 arm64",
+      "node": "26.13.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "fixture": "Built public @flaut-travel/react-md3e at HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; Vite 6206, Storybook 6106, production Next 3100",
+      "firefoxWorkaround": "Isolated CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-fab-menu",
+      "confirmedBrowser": "Chromium 156.0.8078.4"
+    },
+    "invariantIds": [
+      "FM-03",
+      "FM-06"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/fab-menu/specs",
+        "note": "Official shared trailing-corner origin; rendered during discovery."
+      },
+      {
+        "url": "https://m3.material.io/components/fab-menu/guidelines",
+        "note": "Menu remains anchored to originating FAB; expressive transitions are permitted."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/fab.md",
+        "note": "Public contract: intrinsic item widths reveal from trailing edge; viewport constrains popup."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/fab-menu/finding-entry-clipping.png",
+      "test-results/ui-review/2026-11-28/fab-menu/control-chromium-6-mouse-normal-native-entry.png",
+      "test-results/ui-review/2026-11-28/fab-menu/control-chromium-2-mouse-normal-native-entry.png",
+      "test-results/ui-review/2026-11-28/fab-menu/control-chromium-6-keyboard-normal-native-entry.png",
+      "test-results/ui-review/2026-11-28/fab-menu/motion-quantification.json",
+      "test-results/ui-review/2026-11-28/fab-menu/investigation-results.json",
+      "test-results/ui-review/2026-11-28/fab-menu/control-chromium-6-mouse-normal.json",
+      "test-results/ui-review/2026-11-28/fab-menu/control-videos/page@acfdf39f241c92fcabb182ef012ebcdc.webm",
+      "test-results/ui-review/2026-11-28/fab-menu/control-videos/page@944a2ae49977a3f60622948453f37bc9.webm",
+      "test-results/ui-review/2026-11-28/fab-menu/control-videos/page@c52ee2cb954e02240524f3ad46a3d319.webm",
+      "test-results/ui-review/2026-11-28/fab-menu/source-access-control.json"
+    ],
+    "rootCause": "Likely feedback between the changing intrinsic popup width and positioner updates. This mechanism is an inference; the observed paired geometry and native clipping confirm the defect independently of exact cause.",
+    "suggestedSolution": "Keep the popup positioning reference width stable while its child pills reveal from the trailing edge, or otherwise update positioning without a one-frame trailing lag. Preserve intentional leading-side spring behavior and unscaled glyphs.",
+    "acceptanceCriteria": [
+      "Default real-time entry/exit keeps popup trailing attachment within the retained 1 CSS px measurement tolerance and inside viewport.",
+      "Two and six actions, all toggle sizes, standard/expressive schemes, LTR/RTL and interrupted reopen paths satisfy the spatial contract.",
+      "Native frames corroborate the paired-rectangle results; glyphs retain size and valid leading-side overshoot is not globally removed.",
+      "Retain and resolve reduced-motion/other-engine single-sample anomalies without silently treating them as PASS."
+    ],
+    "regressionRecommendations": [
+      "Add default-clock recordMotion + analyzeSpatialConstraints coverage for actual popup/wrapper trailing edges and viewport containment.",
+      "Do not rely only on stretched/paused transitions, computed transforms or final bounds.",
+      "Review native frames and cadence/truncation, including a short viewport and real pointer/keyboard triggers."
+    ],
+    "affectedComponents": [
+      "FabMenu"
+    ],
+    "sourceAccessClosure": {
+      "reviewedAt": "2026-11-28T22:01:49.220Z",
+      "evidence": "test-results/ui-review/2026-11-28/fab-menu/source-access-control.json",
+      "result": "UNCHANGED",
+      "criteriaAmended": false,
+      "note": "Exact relevant official FAB menu pages were already rendered/read during original discovery; retained source reconciliation changes neither severity nor classification."
+    }
+  },
+  {
+    "id": "FM-F02",
+    "component": "FabMenu",
+    "title": "Refresh custom FAB menu containers after a later sibling ref attaches",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "menuProps.container with a stable callback returning a later sibling ref resolves null on the initial child layout effect and falls back to the owning theme scope. The later sibling exists by user opening, but the popup remains outside it on first open and reopen. An earlier sibling control works. This causes the wrong popup container and inherited theme across all three tested engines.",
+    "steps": [
+      "Open the fresh /test-results/ui-review/2026-11-28/fab-menu/portal-control.html consumer on Vite 6206 and verify marker fab-menu-portal-v2.",
+      "The early-host and late-host divs both inherit a dark ThemeProvider inside a light owner. Each menu receives a stable callback () => ref.current.",
+      "Open Early host actions: its popup is contained by early-host and uses dark colors.",
+      "Open Late host actions after its sibling target is attached, then close and reopen.",
+      "Inspect late-host.contains(popup), popup ancestor chain and computed palette in Chromium, Firefox or WebKit."
+    ],
+    "expected": "Once the supplied callback resolves an attached host, the popup uses that container and inherits that container theme, including when its sibling ref attached after the menu child mounted.",
+    "actual": "In all three engines, early-host.contains(popup)=true with dark popup. For both late opens, late-host exists but contains(popup)=false and popup theme remains light. Example late row uses rgb(212,195,253) background rather than the early dark rgb(87,77,114).",
+    "environment": {
+      "os": "macOS 27.2.1 arm64",
+      "node": "26.13.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "fixture": "Built public @flaut-travel/react-md3e at HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; Vite 6206, Storybook 6106, production Next 3100",
+      "firefoxWorkaround": "Isolated CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-fab-menu"
+    },
+    "invariantIds": [
+      "FM-16",
+      "FM-09"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/fab.md",
+        "note": "menuProps forwards container and other popup options."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/menu.md",
+        "note": "Container accepts HTMLElement/callback; a custom container supplies inherited theme."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/internal/hooks/use-portal-container.hook.ts",
+        "note": "Hook documents refreshing a sibling ref on reopen; implementation effect depends on container/open."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/fab-menu/finding-portal-container.png",
+      "test-results/ui-review/2026-11-28/fab-menu/portal-chromium-early-0.png",
+      "test-results/ui-review/2026-11-28/fab-menu/portal-chromium-late-1.png",
+      "test-results/ui-review/2026-11-28/fab-menu/portal-proof.json",
+      "test-results/ui-review/2026-11-28/fab-menu/portal-control-v2.tsx",
+      "test-results/ui-review/2026-11-28/fab-menu/portal-proof.mjs",
+      "test-results/ui-review/2026-11-28/fab-menu/source-access-control.json"
+    ],
+    "rootCause": "MenuPopup calls usePortalContainer(container) without the open value. The hook effect only reruns for container/open changes; a stable callback and undefined open retain the initial fallback host after a later sibling ref attaches. FabMenu forwards its public menuProps through this shared MenuPopup path.",
+    "suggestedSolution": "Resolve the callback again at an appropriate open lifecycle boundary after refs attach, including default-open/hydration cases. Keep the CSS-scope theme model and avoid copying computed styles.",
+    "acceptanceCriteria": [
+      "Stable callback targets declared before and after FabMenu both contain the popup on first interaction and reopening.",
+      "The popup inherits the supplied target theme and direction, rather than retaining fallback scope.",
+      "DefaultOpen, controlled open, keepMounted true/false and changed/late target cases have explicit lifecycle coverage.",
+      "Retest valid null fallback behavior and nested overlays; consolidate with any shared MenuPopup issue rather than issuing speculative catalog-wide duplicates."
+    ],
+    "regressionRecommendations": [
+      "Add a public consumer with a later sibling ref target and a contrasting ThemeProvider.",
+      "Assert actual container ancestry and computed theme on first open/reopen; a usable-looking popup alone does not prove container placement.",
+      "Run representative Chromium/Firefox/WebKit cases with immutable harness freshness controls."
+    ],
+    "affectedComponents": [
+      "FabMenu"
+    ],
+    "sourceAccessClosure": {
+      "reviewedAt": "2026-11-28T22:01:49.220Z",
+      "evidence": "test-results/ui-review/2026-11-28/fab-menu/source-access-control.json",
+      "result": "UNCHANGED",
+      "criteriaAmended": false,
+      "note": "Official-source closure does not change this public-container-contract finding."
+    }
+  },
+  {
+    "id": "FM-P01",
+    "component": "FabMenu",
+    "title": "Provide a width-reveal fallback when interpolate-size is unavailable",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "Firefox 157 and WebKit 27.2 do not support the intrinsic-size interpolation used by the FAB menu. Native controls show opacity transitions but item width changes directly from zero to intrinsic size. The library documents this browser limit and claims Chromium verification, so this is an enhancement proposal rather than an established unsupported-browser regression.",
+    "steps": [
+      "Open the normal-motion two-action control in Firefox 157 or WebKit 27.2.",
+      "Compare native entry frames and the item-width samples with Chromium; CSS.supports(\"interpolate-size\",\"allow-keywords\") is false in those engines."
+    ],
+    "expected": "Optional improvement: keep a coherent trailing-edge reveal in engines lacking interpolate-size while preserving unscaled labels/icons and the same usable semantics.",
+    "actual": "First item widths contain only 0 and about 155.12px in Firefox/WebKit; Chromium records many intermediate widths. Toggle size still interpolates, and tested keyboard/mouse selection, focus, short layout and dismissal work.",
+    "environment": {
+      "os": "macOS 27.2.1 arm64",
+      "node": "26.13.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "fixture": "Built public @flaut-travel/react-md3e at HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; Vite 6206, Storybook 6106, production Next 3100",
+      "firefoxWorkaround": "Isolated CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-fab-menu"
+    },
+    "invariantIds": [
+      "FM-06",
+      "FM-18"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/fab.md",
+        "note": "Documentation explicitly limits intrinsic-width interpolation to browser support; exact cross-engine parity is not currently claimed."
+      },
+      {
+        "url": "https://m3.material.io/components/fab-menu/guidelines",
+        "note": "Entering/exiting related actions should retain recognizable originating spatial relationships; no exact web timing mandate."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/fab-menu/control-firefox-2-mouse-normal-native-entry.png",
+      "test-results/ui-review/2026-11-28/fab-menu/control-webkit-2-mouse-normal-native-entry.png",
+      "test-results/ui-review/2026-11-28/fab-menu/investigation-results.json",
+      "test-results/ui-review/2026-11-28/fab-menu/motion-quantification.json",
+      "test-results/ui-review/2026-11-28/fab-menu/source-access-control.json"
+    ],
+    "rootCause": "Documented reliance on browser support for interpolate-size: allow-keywords.",
+    "suggestedSolution": "Consider an @supports fallback that reveals/clips a naturally sized inner surface without scaling glyphs. Keep extracted CSS and reduced-motion behavior. Coordinate with FabMenuItem ownership and avoid a duplicate issue.",
+    "acceptanceCriteria": [
+      "Explicitly decide supported-engine motion expectations and document the fallback or retained limitation.",
+      "If implemented, native real-clock frames show intermediate reveal poses in targeted engines and preserve hit/focus/spatial contracts.",
+      "Reduced motion suppresses finite transitions; text/icons retain dimensions."
+    ],
+    "regressionRecommendations": [
+      "Retain real CSS.supports and geometry probes in browser matrix.",
+      "Do not call opacity-only or endpoint-only samples equivalent intrinsic-width interpolation."
+    ],
+    "affectedComponents": [
+      "FabMenu"
+    ],
+    "sourceAccessClosure": {
+      "reviewedAt": "2026-11-28T22:01:49.220Z",
+      "evidence": "test-results/ui-review/2026-11-28/fab-menu/source-access-control.json",
+      "result": "UNCHANGED",
+      "criteriaAmended": false,
+      "note": "Exact relevant official FAB menu pages were already rendered/read during original discovery; retained source reconciliation changes neither severity nor classification."
+    }
+  }
+]

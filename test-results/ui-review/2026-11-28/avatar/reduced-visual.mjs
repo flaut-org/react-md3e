@@ -1,0 +1,10 @@
+import { chromium } from '@playwright/test';
+const out='test-results/ui-review/2026-11-28/avatar/images';
+const browser=await chromium.launch();const context=await browser.newContext({viewport:{width:1000,height:1800},reducedMotion:'reduce'});const page=await context.newPage();
+let release;const pending=new Promise((resolve)=>{release=resolve});
+await page.route('**/qa-avatar-network/**',async(route)=>{const url=route.request().url();if(url.includes('/slow.svg')){await pending}await route.fulfill({status:url.includes('/error.svg')?404:200,contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><circle cx="40" cy="40" r="40" fill="#176ab3"/></svg>'})});
+await page.goto('http://127.0.0.1:6206/test-results/ui-review/2026-11-28/avatar/harness.html');await page.locator('[data-harness-version="avatar-v1"]').waitFor();
+await page.locator('#choose-slow').click();await page.waitForFunction(()=>document.querySelector('#dynamic img')?.hasAttribute('data-loading'));await page.locator('.dynamic-row').screenshot({path:`${out}/reduced-loading.png`,animations:'allow'});
+release();await page.waitForFunction(()=>document.querySelector<HTMLImageElement>('#dynamic img')?.naturalWidth>0);await page.locator('.dynamic-row').screenshot({path:`${out}/reduced-success.png`,animations:'allow'});
+await page.locator('#choose-error').click();await page.waitForFunction(()=>document.querySelector('#dynamic img')?.hasAttribute('data-error'));await page.locator('.dynamic-row').screenshot({path:`${out}/reduced-error.png`,animations:'allow'});
+await context.close();await browser.close();

@@ -1,0 +1,53 @@
+{
+  "amendment": {
+    "amendedAt": "2026-11-28T22:40:47.575Z",
+    "id": "DT-A01",
+    "invariants": [
+      "DT-01",
+      "DT-04"
+    ],
+    "timing": "after observation",
+    "source": "https://www.w3.org/TR/accname-1.1/#mapping_additional_nd_te",
+    "revision": "W3C Recommendation18December2018, accessed2026-11-28",
+    "reason": "Initial explicit-label exception was imprecise. With both valid aria-labelledby and aria-label, labelledby has precedence; hidden referenced headings may still supply names. Do not report that standard behavior as a separate bug. Native hidden rendering invariant stays unchanged."
+  },
+  "cases": [
+    {
+      "mode": "hidden",
+      "aria": "- alertdialog \"Edit journey\":\n  - paragraph: Review the journey details before saving.\n  - button \"Update name and ID\"\n  - button \"Remount title\"\n  - button \"Open nested prompt\"\n  - button \"Cancel\"\n  - button \"Save\"",
+      "data": {
+        "label": "Explicit hidden-title modal",
+        "labelledby": "current-title",
+        "heading": "<h2 id=\"current-title\" hidden=\"\" lang=\"de\" title=\"Native tooltip\" data-testid=\"title\" data-native-prop=\"present\" data-md3-dialog-title=\"\" data-has-icon=\"false\" class=\"d1191cg6 native-prop\" style=\"font-style: normal;\"><span data-testid=\"headline-text\">Edit journey</span></h2>"
+      },
+      "tabSequence": [
+        "remount",
+        "nested-open",
+        "cancel",
+        "save",
+        "update",
+        "remount",
+        "nested-open"
+      ]
+    },
+    {
+      "mode": "full-hidden",
+      "aria": "- dialog \"Close task Edit journey\":\n  - heading \"Close task Edit journey\" [level=2]:\n    - button \"Close task\": ×\n    - text: Edit journey\n  - paragraph: Review the journey details before saving.\n  - button \"Update name and ID\"\n  - button \"Remount title\"\n  - button \"Open nested prompt\"\n  - paragraph: \"Journey 1: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 2: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 3: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 4: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 5: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 6: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 7: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 8: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 9: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 10: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 11: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 12: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 13: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 14: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 15: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 16: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 17: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 18: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 19: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 20: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 21: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 22: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 23: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 24: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 25: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 26: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 27: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 28: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 29: keep the title understandable while reviewing details.\"\n  - paragraph: \"Journey 30: keep the title understandable while reviewing details.\"\n  - button \"Cancel\"\n  - button \"Save\"",
+      "data": {
+        "label": "Explicit hidden-title modal",
+        "labelledby": "current-title",
+        "heading": "<h2 id=\"current-title\" hidden=\"\" lang=\"de\" title=\"Native tooltip\" data-testid=\"title\" data-native-prop=\"present\" data-md3-dialog-title=\"\" data-has-icon=\"false\" class=\"d1191cg6 native-prop\" style=\"font-style: normal;\"><button class=\"close\" aria-label=\"Close task\" data-testid=\"header-close\">×</button><span data-testid=\"headline-text\">Edit journey</span></h2>"
+      },
+      "tabSequence": [
+        "remount",
+        "nested-open",
+        "cancel",
+        "save",
+        "update",
+        "remount",
+        "nested-open"
+      ]
+    }
+  ],
+  "finishedAt": "2026-11-28T22:40:51.990Z"
+}

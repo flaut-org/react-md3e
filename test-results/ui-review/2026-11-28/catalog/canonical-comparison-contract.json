@@ -1,0 +1,13 @@
+{
+  "declaredAt": "2026-11-29T22:51:11.028Z",
+  "sourceCommit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "scope": "Supplementary comparison of the unchanged existing Linux x64 UI suite after all77 independent reports; existing snapshots are not MD3 correctness oracles.",
+  "priorExposure": "Parent has reviewed all independent component findings; this is not blind component QA.",
+  "criteria": [
+    "Run original source and pinned linux/amd64 Playwright1.64.1 container with no baseline update and retries0.",
+    "Record actual command exit and retained failure diagnostics; inspect relevant images for failures.",
+    "Every original baseline file keeps exact SHA256 bytes; no creation/deletion/approval.",
+    "A matching baseline does not override independently confirmed component defects or UNVERIFIED claims."
+  ],
+  "baselineApproval": false
+}

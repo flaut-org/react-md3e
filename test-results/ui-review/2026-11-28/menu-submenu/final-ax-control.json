@@ -1,0 +1,186 @@
+[
+  {
+    "state": "child-closed",
+    "snapshot": "- menu \"Actions\":\n  - menuitem \"Share\"\n  - menuitem \"Disabled submenu\" [disabled]\n  - menuitem \"Other command\"",
+    "axe": [],
+    "guards": []
+  },
+  {
+    "state": "child-open",
+    "snapshot": "- menu \"Actions\":\n  - menuitem \"Share\"\n  - button\n  - group:\n    - button\n    - menu \"Share\":\n      - menuitem \"Copy link\"\n      - menuitemcheckbox \"Keep details\" [checked]\n      - menuitem \"Export\"\n      - menuitem \"Zebra command\"\n    - button\n  - button\n  - menuitem \"Disabled submenu\" [disabled]\n  - menuitem \"Other command\"",
+    "axe": [
+      {
+        "id": "aria-command-name",
+        "impact": "serious",
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "TTv5",
+          "TT6.a",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-11.9.1"
+        ],
+        "description": "Ensure every ARIA button, link and menuitem has an accessible name",
+        "help": "ARIA commands must have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-command-name?application=playwright",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element does not have text that is visible to screen readers"
+              },
+              {
+                "id": "aria-label",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "aria-label attribute does not exist or is empty"
+              },
+              {
+                "id": "aria-labelledby",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+              },
+              {
+                "id": "non-empty-title",
+                "data": {
+                  "messageKey": "noAttr"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has no title attribute"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<span data-type=\"outside\" tabindex=\"0\" data-base-ui-focus-guard=\"\" role=\"button\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>",
+            "target": [
+              "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(3)"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element does not have text that is visible to screen readers"
+              },
+              {
+                "id": "aria-label",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "aria-label attribute does not exist or is empty"
+              },
+              {
+                "id": "aria-labelledby",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+              },
+              {
+                "id": "non-empty-title",
+                "data": {
+                  "messageKey": "noAttr"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has no title attribute"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<span data-type=\"outside\" tabindex=\"0\" data-base-ui-focus-guard=\"\" role=\"button\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>",
+            "target": [
+              "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(5)"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+          }
+        ]
+      },
+      {
+        "id": "aria-required-children",
+        "impact": "critical",
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag131",
+          "EN-301-549",
+          "EN-9.1.3.1",
+          "RGAAv4",
+          "RGAA-9.3.1"
+        ],
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "aria-required-children",
+                "data": {
+                  "messageKey": "unallowed",
+                  "values": "[role=button]"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<span data-type=\"outside\" tabindex=\"0\" data-base-ui-focus-guard=\"\" role=\"button\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>",
+                    "target": [
+                      "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(3)"
+                    ]
+                  },
+                  {
+                    "html": "<span data-type=\"outside\" tabindex=\"0\" data-base-ui-focus-guard=\"\" role=\"button\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>",
+                    "target": [
+                      "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(5)"
+                    ]
+                  }
+                ],
+                "impact": "critical",
+                "message": "Element has children which are not allowed: [role=button]"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "critical",
+            "html": "<div data-side=\"bottom\" data-align=\"start\" tabindex=\"-1\" data-base-ui-focusab...=\"\" id=\"base-ui-_r_2_\" role=\"menu\" aria-labelledby=\"opener\" data-testid=\"parent\" dir=\"ltr\" data-md3-menu=\"\" data-nested=\"false\" data-rootownerid=\"base-ui-_r_1_\" class=\"m1ry8u9i m38ehex\" data-md3-menu-surfac...=\"\" ...>",
+            "target": [
+              "#base-ui-_r_2_"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has children which are not allowed: [role=button]"
+          }
+        ]
+      }
+    ],
+    "guards": [
+      {
+        "role": "button",
+        "tabindex": "0",
+        "ariaHidden": null,
+        "html": "<span data-type=\"outside\" tabindex=\"0\" data-base-ui-focus-guard=\"\" role=\"button\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>"
+      },
+      {
+        "role": "button",
+        "tabindex": "0",
+        "ariaHidden": null,
+        "html": "<span data-type=\"outside\" tabindex=\"0\" data-base-ui-focus-guard=\"\" role=\"button\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>"
+      }
+    ]
+  }
+]

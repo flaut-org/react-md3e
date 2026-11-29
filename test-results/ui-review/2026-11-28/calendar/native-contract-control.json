@@ -1,0 +1,512 @@
+{
+  "started": "2026-11-28T22:20:35.500Z",
+  "scope": "Calendar root only; native boolean hidden accepted by native-div public props. Function-rendering-div action-root N/A: no public root render/component prop and day slots require actual button.",
+  "invariantIds": [
+    "CAL-18"
+  ],
+  "engines": {
+    "chromium": {
+      "version": "156.0.8078.4",
+      "errors": [],
+      "hidden": {
+        "marker": "calendar-native-contract-v1",
+        "roots": [
+          {
+            "id": "bare-root",
+            "tag": "DIV",
+            "hidden": true,
+            "attribute": "",
+            "display": "none",
+            "rects": 0,
+            "offsetWidth": 0,
+            "offsetHeight": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "inlineStyle": null,
+            "visibleDescendantButtons": 0
+          },
+          {
+            "id": "calendar-hidden-root",
+            "tag": "DIV",
+            "hidden": true,
+            "attribute": "",
+            "display": "none",
+            "rects": 0,
+            "offsetWidth": 0,
+            "offsetHeight": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "inlineStyle": null,
+            "visibleDescendantButtons": 0
+          }
+        ],
+        "events": []
+      },
+      "hiddenAria": "- main:\n  - heading \"Calendar native hidden control\" [level=1]\n  - button \"Toggle hidden\"\n  - paragraph: hidden=true\n  - heading \"Bare div (same ordinary hidden prop)\" [level=2]\n  - heading \"Calendar (default component styles)\" [level=2]\n  - button \"After controls\"",
+      "tabWhileHidden": {
+        "id": "after-native",
+        "insideHidden": false
+      },
+      "shown": {
+        "marker": "calendar-native-contract-v1",
+        "roots": [
+          {
+            "id": "bare-root",
+            "tag": "DIV",
+            "hidden": false,
+            "attribute": null,
+            "display": "block",
+            "rects": 1,
+            "offsetWidth": 950,
+            "offsetHeight": 25,
+            "rect": {
+              "x": 25,
+              "y": 249.6875,
+              "width": 950,
+              "height": 25,
+              "top": 249.6875,
+              "right": 975,
+              "bottom": 274.6875,
+              "left": 25
+            },
+            "inlineStyle": null,
+            "visibleDescendantButtons": 1
+          },
+          {
+            "id": "calendar-hidden-root",
+            "tag": "DIV",
+            "hidden": false,
+            "attribute": null,
+            "display": "block",
+            "rects": 1,
+            "offsetWidth": 360,
+            "offsetHeight": 416,
+            "rect": {
+              "x": 25,
+              "y": 372.5,
+              "width": 360,
+              "height": 416,
+              "top": 372.5,
+              "right": 385,
+              "bottom": 788.5,
+              "left": 25
+            },
+            "inlineStyle": null,
+            "visibleDescendantButtons": 33
+          }
+        ],
+        "events": []
+      },
+      "hiddenAgain": {
+        "marker": "calendar-native-contract-v1",
+        "roots": [
+          {
+            "id": "bare-root",
+            "tag": "DIV",
+            "hidden": true,
+            "attribute": "",
+            "display": "none",
+            "rects": 0,
+            "offsetWidth": 0,
+            "offsetHeight": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "inlineStyle": null,
+            "visibleDescendantButtons": 0
+          },
+          {
+            "id": "calendar-hidden-root",
+            "tag": "DIV",
+            "hidden": true,
+            "attribute": "",
+            "display": "none",
+            "rects": 0,
+            "offsetWidth": 0,
+            "offsetHeight": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "inlineStyle": null,
+            "visibleDescendantButtons": 0
+          }
+        ],
+        "events": []
+      },
+      "status": "PASS"
+    },
+    "firefox": {
+      "version": "157.0",
+      "errors": [],
+      "hidden": {
+        "marker": "calendar-native-contract-v1",
+        "roots": [
+          {
+            "id": "bare-root",
+            "tag": "DIV",
+            "hidden": true,
+            "attribute": "",
+            "display": "none",
+            "rects": 0,
+            "offsetWidth": 0,
+            "offsetHeight": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "inlineStyle": null,
+            "visibleDescendantButtons": 0
+          },
+          {
+            "id": "calendar-hidden-root",
+            "tag": "DIV",
+            "hidden": true,
+            "attribute": "",
+            "display": "none",
+            "rects": 0,
+            "offsetWidth": 0,
+            "offsetHeight": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "inlineStyle": null,
+            "visibleDescendantButtons": 0
+          }
+        ],
+        "events": []
+      },
+      "hiddenAria": "- main:\n  - heading \"Calendar native hidden control\" [level=1]\n  - button \"Toggle hidden\"\n  - paragraph: hidden=true\n  - heading \"Bare div (same ordinary hidden prop)\" [level=2]\n  - heading \"Calendar (default component styles)\" [level=2]\n  - button \"After controls\"",
+      "tabWhileHidden": {
+        "id": "after-native",
+        "insideHidden": false
+      },
+      "shown": {
+        "marker": "calendar-native-contract-v1",
+        "roots": [
+          {
+            "id": "bare-root",
+            "tag": "DIV",
+            "hidden": false,
+            "attribute": null,
+            "display": "block",
+            "rects": 1,
+            "offsetWidth": 950,
+            "offsetHeight": 25,
+            "rect": {
+              "x": 25,
+              "y": 250.6999969482422,
+              "width": 950,
+              "height": 25,
+              "top": 250.6999969482422,
+              "right": 975,
+              "bottom": 275.6999969482422,
+              "left": 25
+            },
+            "inlineStyle": null,
+            "visibleDescendantButtons": 1
+          },
+          {
+            "id": "calendar-hidden-root",
+            "tag": "DIV",
+            "hidden": false,
+            "attribute": null,
+            "display": "block",
+            "rects": 1,
+            "offsetWidth": 360,
+            "offsetHeight": 416,
+            "rect": {
+              "x": 25,
+              "y": 374.5333251953125,
+              "width": 360,
+              "height": 416,
+              "top": 374.5333251953125,
+              "right": 385,
+              "bottom": 790.5333251953125,
+              "left": 25
+            },
+            "inlineStyle": null,
+            "visibleDescendantButtons": 33
+          }
+        ],
+        "events": []
+      },
+      "hiddenAgain": {
+        "marker": "calendar-native-contract-v1",
+        "roots": [
+          {
+            "id": "bare-root",
+            "tag": "DIV",
+            "hidden": true,
+            "attribute": "",
+            "display": "none",
+            "rects": 0,
+            "offsetWidth": 0,
+            "offsetHeight": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "inlineStyle": null,
+            "visibleDescendantButtons": 0
+          },
+          {
+            "id": "calendar-hidden-root",
+            "tag": "DIV",
+            "hidden": true,
+            "attribute": "",
+            "display": "none",
+            "rects": 0,
+            "offsetWidth": 0,
+            "offsetHeight": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "inlineStyle": null,
+            "visibleDescendantButtons": 0
+          }
+        ],
+        "events": []
+      },
+      "status": "PASS"
+    },
+    "webkit": {
+      "version": "27.2",
+      "errors": [],
+      "hidden": {
+        "marker": "calendar-native-contract-v1",
+        "roots": [
+          {
+            "id": "bare-root",
+            "tag": "DIV",
+            "hidden": true,
+            "attribute": "",
+            "display": "none",
+            "rects": 0,
+            "offsetWidth": 0,
+            "offsetHeight": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "inlineStyle": null,
+            "visibleDescendantButtons": 0
+          },
+          {
+            "id": "calendar-hidden-root",
+            "tag": "DIV",
+            "hidden": true,
+            "attribute": "",
+            "display": "none",
+            "rects": 0,
+            "offsetWidth": 0,
+            "offsetHeight": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "inlineStyle": null,
+            "visibleDescendantButtons": 0
+          }
+        ],
+        "events": []
+      },
+      "hiddenAria": "- main:\n  - heading \"Calendar native hidden control\" [level=1]\n  - button \"Toggle hidden\"\n  - paragraph: hidden=true\n  - heading \"Bare div (same ordinary hidden prop)\" [level=2]\n  - heading \"Calendar (default component styles)\" [level=2]\n  - button \"After controls\"",
+      "tabWhileHidden": {
+        "id": "",
+        "insideHidden": false
+      },
+      "shown": {
+        "marker": "calendar-native-contract-v1",
+        "roots": [
+          {
+            "id": "bare-root",
+            "tag": "DIV",
+            "hidden": false,
+            "attribute": null,
+            "display": "block",
+            "rects": 1,
+            "offsetWidth": 950,
+            "offsetHeight": 24,
+            "rect": {
+              "x": 25,
+              "y": 248.6875,
+              "width": 950,
+              "height": 24,
+              "top": 248.6875,
+              "right": 975,
+              "bottom": 272.6875,
+              "left": 25
+            },
+            "inlineStyle": null,
+            "visibleDescendantButtons": 1
+          },
+          {
+            "id": "calendar-hidden-root",
+            "tag": "DIV",
+            "hidden": false,
+            "attribute": null,
+            "display": "block",
+            "rects": 1,
+            "offsetWidth": 360,
+            "offsetHeight": 416,
+            "rect": {
+              "x": 25,
+              "y": 370.5,
+              "width": 360,
+              "height": 416,
+              "top": 370.5,
+              "right": 385,
+              "bottom": 786.5,
+              "left": 25
+            },
+            "inlineStyle": null,
+            "visibleDescendantButtons": 33
+          }
+        ],
+        "events": []
+      },
+      "hiddenAgain": {
+        "marker": "calendar-native-contract-v1",
+        "roots": [
+          {
+            "id": "bare-root",
+            "tag": "DIV",
+            "hidden": true,
+            "attribute": "",
+            "display": "none",
+            "rects": 0,
+            "offsetWidth": 0,
+            "offsetHeight": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "inlineStyle": null,
+            "visibleDescendantButtons": 0
+          },
+          {
+            "id": "calendar-hidden-root",
+            "tag": "DIV",
+            "hidden": true,
+            "attribute": "",
+            "display": "none",
+            "rects": 0,
+            "offsetWidth": 0,
+            "offsetHeight": 0,
+            "rect": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            },
+            "inlineStyle": null,
+            "visibleDescendantButtons": 0
+          }
+        ],
+        "events": []
+      },
+      "status": "PASS"
+    }
+  },
+  "functionActionRoot": {
+    "status": "NOT APPLICABLE",
+    "reason": "Calendar has no polymorphic action root; testing a div day slot would violate documented actual-button contract. No invalid props or any casts used."
+  },
+  "finished": "2026-11-28T22:20:39.558Z",
+  "outcome": "PASS",
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/calendar/chromium-native-hidden.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-native-shown.png",
+    "test-results/ui-review/2026-11-28/calendar/firefox-native-hidden.png",
+    "test-results/ui-review/2026-11-28/calendar/webkit-native-hidden.png"
+  ],
+  "delta": "No Calendar native hidden defect; action-root lead outside public API scope.",
+  "limits": [
+    "Only ordinary boolean hidden under default styles; no hidden-until-found or caller display overrides.",
+    "No CalendarDay action-root audit by this owner."
+  ],
+  "rawEvidence": [
+    "test-results/ui-review/2026-11-28/calendar/native-contract-command.log",
+    "test-results/ui-review/2026-11-28/calendar/native-contract-control-v1.mjs",
+    "test-results/ui-review/2026-11-28/calendar/native-contract-v1.tsx"
+  ],
+  "newFindings": []
+}

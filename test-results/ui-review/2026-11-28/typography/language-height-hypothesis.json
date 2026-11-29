@@ -1,0 +1,13 @@
+{
+  "savedAt": "2026-11-28T23:37:50.847Z",
+  "id": "TYP-H14",
+  "classification": "source-informed post-observation hypothesis; no auto-adaptation promise inferred",
+  "source": "https://m3.material.io/styles/typography/type-scale-tokens",
+  "sourceAccessReadyAt": "2026-11-28T23:35:10.081Z",
+  "scenario": "One Chromium default bodyLarge multiline Thai and Hindi comparison with equivalent bare-native explicit 16/24 font metrics and native normal-line-height control, local Roboto + platform fallback, auto-height parent, overflow visible, no consumer clipping",
+  "expected": "Content remains present and visually distinguishable; no Typography-only clipping or overlapping ink relative to equivalent native fixed-metric host. Automatic script detection or any percentage line-height increase is not a criterion. Font fallback and ink outside line boxes may be legitimate; unresolved ink attribution stays UNVERIFIED.",
+  "metricsOracle": "Reuse TYP-02 bodyLarge 16px size /24px line-height /400 weight /0.5px tracking at16px root; 0.02px serialization and0.5px geometry tolerances remain unchanged.",
+  "evidence": "Actual component/native bounding rectangles, per-text-node Range boxes, computed font properties, CDP platform fallback fonts if available, full DOM text and actually viewed screenshot. Range boxes do not measure painted ink; no numeric ink-overlap threshold is invented.",
+  "decision": "A source-backed, reproduced Typography-only loss/clipping with adequate pixels can confirm a defect; matching native hosts and no observed clipping only supports the tested text/fonts. Tall-script/platform completeness and automatic adaptation remain UNVERIFIED scope.",
+  "priorExposure": "Original Typography UI audit complete before exact MD3 Chromium article reading; parent supplied official-site access success and cautioned not to infer auto-adaptation. Initial inventory remains preserved."
+}

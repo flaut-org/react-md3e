@@ -1,0 +1,237 @@
+{
+  "component": "Skeleton",
+  "slug": "skeleton",
+  "overallResult": "FAIL",
+  "discoverySavedAt": "2026-11-28T21:26:02.275Z",
+  "firstUiCheckAt": "2026-11-28T21:29:26.688Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/skeleton/raw/investigation-v2.json",
+        "test-results/ui-review/2026-11-28/skeleton/images/cross-browser-defect-contact.png"
+      ],
+      "limits": "SK-02/SK-07: child hiding/intrinsic size and native hidden violated."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/skeleton/raw/native-input-stress.json",
+        "test-results/ui-review/2026-11-28/skeleton/raw/investigation-v2.json"
+      ],
+      "limits": "SK-03/SK-10: bounded repeat/load/input stress, no hidden events or focus."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/skeleton/images/cross-browser-defect-contact.png"
+      ],
+      "limits": "SK-A01/A02: actual viewed all-engine defect comparison."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/skeleton/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/skeleton/images/motion-contact.png"
+      ],
+      "limits": "SK-04/05: complete paired real-clock geometry, viewed intermediate native paint; no finite transition."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/skeleton/raw/investigation-v2.json",
+        "test-results/ui-review/2026-11-28/skeleton/raw/audit-results.json"
+      ],
+      "limits": "SK-02/SK-07 intrinsic text height/hidden flow; matched-size motion loops pass separately."
+    },
+    {
+      "category": "Accessibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/skeleton/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/skeleton/raw/investigation-v2.json"
+      ],
+      "limits": "Three-engine axe0/manual inert/ARIA/focus scope; physical AT unverified."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/skeleton/raw/investigation-v2.json",
+        "test-results/ui-review/2026-11-28/skeleton/raw/native-input-stress.json"
+      ],
+      "limits": "Tab/Shift+Tab native input controls and WebKit Alt+Tab discriminate native policy; Enter app control."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/skeleton/raw/chromium-results.json",
+        "test-results/ui-review/2026-11-28/skeleton/images/touch.png"
+      ],
+      "limits": "Chromium emulated390px touch only; child suppressed, external button fires. Physical/iOS unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/skeleton/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/skeleton/images/chromium-narrow-rtl-dark-large.png"
+      ],
+      "limits": "320px RTL/200% text and1200px resize without horizontal overflow; known-size percent/calc bounds."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/skeleton/raw/investigation-v2.json",
+        "test-results/ui-review/2026-11-28/skeleton/images/native-modal-integration.png"
+      ],
+      "limits": "Intrinsic child/native hidden contracts fail; theme/modal/matched-size replacement pass in tested scope."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/skeleton/images/chromium-initial.png",
+        "test-results/ui-review/2026-11-28/skeleton/images/chromium-forced.png",
+        "test-results/ui-review/2026-11-28/skeleton/images/firefox-forced.png",
+        "test-results/ui-review/2026-11-28/skeleton/images/webkit-forced.png"
+      ],
+      "limits": "Light/dark/nested and forced-color media boundaries viewed; exact token/Figma parity unverified."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/skeleton/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/skeleton/images/chromium-narrow-rtl-dark-large.png"
+      ],
+      "limits": "Static geometry/logical placement at 320px RTL/large text; no direction-specific widget behavior."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/skeleton/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/skeleton/raw/essentials-server.html",
+        "test-results/ui-review/2026-11-28/skeleton/images/production-nojs.png"
+      ],
+      "limits": "Four styled Skeletons before JS and after production hydration, no errors."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/skeleton/raw/artifact-check.json",
+        "test-results/ui-review/2026-11-28/skeleton/raw/react-server-import.json"
+      ],
+      "limits": "Actual react-server subpath import, passive module graph, production server route; streaming fixture unexecuted."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/skeleton/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/skeleton/raw/investigation-v2.json"
+      ],
+      "limits": "Both confirmed defects in Chromium156/Firefox157/WebKit27.2; no clean cross-browser signoff."
+    }
+  ],
+  "findingsCount": 2,
+  "methodologyGaps": [
+    "Existing Skeleton tests omit direct Text-node hiding/intrinsic multiline size and actual native hidden behavior.",
+    "Computed dimensions, inert presence and a green axe scan do not establish invisible child paint.",
+    "Native button/input controls are needed to distinguish platform Tab/focus policy from component faults.",
+    "Immutable harness revisions and explicit DOM version checks were used to prevent the known Vite diagnostic watcher cache artifact."
+  ],
+  "unverified": [
+    "Exact MD3/Figma Skeleton token/pixel parity",
+    "Physical assistive technologies and touch/iOS devices",
+    "Canonical Linux baseline parity and human baseline signoff",
+    "Streaming-specific fixture",
+    "Production tree-shaking/performance benchmarks",
+    "Retained Chromium video was not played; actual native PNG poses were viewed"
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/skeleton/images/chromium-initial.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/firefox-initial.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/webkit-initial.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/chromium-normal-native-0.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/chromium-normal-native-1.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/chromium-normal-native-2.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/motion-contact.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/cross-browser-defect-contact.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/chromium-forced.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/firefox-forced.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/webkit-forced.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/chromium-narrow-rtl-dark-large.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/firefox-narrow-rtl-dark-large.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/webkit-narrow-rtl-dark-large.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/touch.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/native-modal-integration.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/production-nojs.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/story-wave.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/story-text.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/official-md3-catalog.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/official-md3-loading-catalog.png",
+    "test-results/ui-review/2026-11-28/skeleton/images/official-md3-loading-catalog-settled.png"
+  ],
+  "nativeFramesReviewedViaContact": "test-results/ui-review/2026-11-28/skeleton/images/motion-contact.png",
+  "accessibleReferences": [
+    {
+      "url": "https://m3.material.io/components",
+      "access": "Chromium rendered200 at2026-11-28T21:37:55Z,4221visible chars, no Skeleton entry; screenshot viewed."
+    },
+    {
+      "url": "https://m3.material.io/components/progress-indicators/guidelines",
+      "access": "Chromium rendered200 at2026-11-28T21:37:58Z,8139visible chars; no Skeleton prescription, no invariant conflict."
+    },
+    {
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html",
+      "access": "Web tool rendered HTML/inert/hidden text; updated2026-11-27."
+    },
+    {
+      "url": "https://www.w3.org/TR/wai-aria-1.2/#aria-hidden",
+      "access": "Web tool accessible; REC2023-06-06."
+    },
+    {
+      "url": "https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion",
+      "access": "Web tool accessible; WD2026-02-19."
+    }
+  ],
+  "findings": [
+    {
+      "id": "SK-F01",
+      "title": "Skeleton paints plain-text children and fails to reserve their intrinsic height",
+      "severity": "medium",
+      "priority": "P2"
+    },
+    {
+      "id": "SK-F02",
+      "title": "Skeleton default display overrides the native hidden attribute",
+      "severity": "medium",
+      "priority": "P2"
+    }
+  ],
+  "report": "test-results/ui-review/2026-11-28/skeleton/report.md"
+}

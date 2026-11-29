@@ -1,0 +1,1371 @@
+{
+  "startedAt": "2026-11-29T18:14:53.736Z",
+  "investigations": [
+    {
+      "engine": "chromium",
+      "kind": "trigger-controls",
+      "activation": [
+        {
+          "id": "generated",
+          "before": "false",
+          "enter": "true",
+          "space": "false",
+          "dom": {
+            "tag": "BUTTON",
+            "role": null,
+            "tabIndex": 0,
+            "id": "generated-trigger",
+            "panelLabelledby": "generated-trigger",
+            "labelTargetExists": true,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- button \"Generated id disclosure\" [expanded]\n- region \"Generated id disclosure\":\n  - paragraph: Generated id details"
+        },
+        {
+          "id": "custom",
+          "before": "false",
+          "enter": "true",
+          "space": "false",
+          "dom": {
+            "tag": "BUTTON",
+            "role": null,
+            "tabIndex": 0,
+            "id": "consumer-id",
+            "panelLabelledby": "custom-trigger",
+            "labelTargetExists": false,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- button \"Custom id disclosure\" [expanded]\n- region:\n  - paragraph: Custom id details"
+        },
+        {
+          "id": "custom-explicit",
+          "before": "false",
+          "enter": "true",
+          "space": "false",
+          "dom": {
+            "tag": "BUTTON",
+            "role": null,
+            "tabIndex": 0,
+            "id": "explicit-id",
+            "panelLabelledby": "explicit-id",
+            "labelTargetExists": true,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- button \"Explicitly named disclosure\" [expanded]\n- region \"Explicitly named disclosure\":\n  - paragraph: Explicitly named details"
+        },
+        {
+          "id": "span",
+          "before": "false",
+          "enter": "false",
+          "space": "false",
+          "dom": {
+            "tag": "SPAN",
+            "role": null,
+            "tabIndex": 0,
+            "id": "span-trigger",
+            "panelLabelledby": "span-trigger",
+            "labelTargetExists": true,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- text: Intrinsic span trigger\n- region \"Intrinsic span trigger\":\n  - paragraph: Span details"
+        },
+        {
+          "id": "div",
+          "before": "false",
+          "enter": "false",
+          "space": "false",
+          "dom": {
+            "tag": "DIV",
+            "role": null,
+            "tabIndex": 0,
+            "id": "div-trigger",
+            "panelLabelledby": "div-trigger",
+            "labelTargetExists": true,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- text: Forwarded div trigger\n- region \"Forwarded div trigger\":\n  - paragraph: Forwarded div details"
+        },
+        {
+          "id": "function-native",
+          "before": "false",
+          "enter": "true",
+          "space": "false",
+          "dom": {
+            "tag": "BUTTON",
+            "role": null,
+            "tabIndex": 0,
+            "id": "function-native-trigger",
+            "panelLabelledby": "function-native-trigger",
+            "labelTargetExists": true,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- button \"Forwarded button trigger\" [expanded]\n- region \"Forwarded button trigger\":\n  - paragraph: Forwarded native details"
+        },
+        {
+          "id": "base-span",
+          "before": "false",
+          "enter": "true",
+          "space": "false",
+          "dom": {
+            "tag": "SPAN",
+            "role": "button",
+            "tabIndex": 0,
+            "id": "",
+            "panelLabelledby": null,
+            "labelTargetExists": false,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- button \"Base UI non-native span control\" [expanded]\n- text: Base UI control details"
+        },
+        {
+          "id": "base-div",
+          "before": "false",
+          "enter": "true",
+          "space": "false",
+          "dom": {
+            "tag": "DIV",
+            "role": "button",
+            "tabIndex": 0,
+            "id": "",
+            "panelLabelledby": null,
+            "labelTargetExists": false,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- button \"Base UI non-native function control\" [expanded]\n- text: Base UI control details"
+        }
+      ],
+      "refs": {
+        "native": "BUTTON",
+        "span": "SPAN",
+        "div": "DIV",
+        "function-native": "BUTTON"
+      },
+      "events": [
+        {
+          "key": "native",
+          "next": true,
+          "type": "click",
+          "pointerType": null,
+          "target": "generated-trigger"
+        },
+        {
+          "key": "native",
+          "next": false,
+          "type": "click",
+          "pointerType": null,
+          "target": "generated-trigger"
+        },
+        {
+          "key": "native",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": "generated-trigger"
+        },
+        {
+          "key": "custom",
+          "next": true,
+          "type": "click",
+          "pointerType": null,
+          "target": "consumer-id"
+        },
+        {
+          "key": "custom",
+          "next": false,
+          "type": "click",
+          "pointerType": null,
+          "target": "consumer-id"
+        },
+        {
+          "key": "custom",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": "consumer-id"
+        },
+        {
+          "key": "span",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": "span-trigger"
+        },
+        {
+          "key": "div",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": "div-trigger"
+        },
+        {
+          "key": "function-native",
+          "next": true,
+          "type": "click",
+          "pointerType": null,
+          "target": "function-native-trigger"
+        },
+        {
+          "key": "function-native",
+          "next": false,
+          "type": "click",
+          "pointerType": null,
+          "target": "function-native-trigger"
+        },
+        {
+          "key": "function-native",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": "function-native-trigger"
+        },
+        {
+          "key": "base-span",
+          "next": true,
+          "type": "click",
+          "pointerType": null,
+          "target": ""
+        },
+        {
+          "key": "base-span",
+          "next": false,
+          "type": "click",
+          "pointerType": null,
+          "target": ""
+        },
+        {
+          "key": "base-span",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": ""
+        },
+        {
+          "key": "base-div",
+          "next": true,
+          "type": "click",
+          "pointerType": null,
+          "target": ""
+        },
+        {
+          "key": "base-div",
+          "next": false,
+          "type": "click",
+          "pointerType": null,
+          "target": ""
+        },
+        {
+          "key": "base-div",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": ""
+        }
+      ],
+      "console": [
+        {
+          "type": "error",
+          "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\n    at Collapsible (http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36)"
+        }
+      ],
+      "axe": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "targets": [
+            [
+              "#span-trigger"
+            ],
+            [
+              "#div-trigger"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "kind": "narrow-locator-screenshot-boundary",
+      "geometry": {
+        "parent": {
+          "x": 146,
+          "y": -112.28125,
+          "width": 220,
+          "height": 924,
+          "top": -112.28125,
+          "right": 366,
+          "bottom": 811.71875,
+          "left": 146
+        },
+        "root": {
+          "x": 146,
+          "y": -112.28125,
+          "width": 220,
+          "height": 924,
+          "top": -112.28125,
+          "right": 366,
+          "bottom": 811.71875,
+          "left": 146
+        },
+        "panel": {
+          "x": 146,
+          "y": 13.71875,
+          "width": 220,
+          "height": 798,
+          "top": 13.71875,
+          "right": 366,
+          "bottom": 811.71875,
+          "left": 146
+        },
+        "inner": {
+          "x": 146,
+          "y": 13.71875,
+          "width": 220,
+          "height": 798,
+          "top": 13.71875,
+          "right": 366,
+          "bottom": 811.71875,
+          "left": 146
+        },
+        "button": {
+          "x": 146,
+          "y": 729.71875,
+          "width": 220,
+          "height": 82,
+          "top": 729.71875,
+          "right": 366,
+          "bottom": 811.71875,
+          "left": 146
+        },
+        "next": {
+          "x": 106,
+          "y": 811.71875,
+          "width": 260,
+          "height": 130,
+          "top": 811.71875,
+          "right": 366,
+          "bottom": 941.71875,
+          "left": 106
+        },
+        "scrollY": 2536
+      }
+    },
+    {
+      "engine": "chromium",
+      "kind": "dynamic-removal-and-midmotion-resize",
+      "removed": {
+        "height": 150,
+        "inner": 150,
+        "scrollHeight": 150,
+        "clientHeight": 150
+      },
+      "resized": {
+        "height": 174,
+        "inner": 174,
+        "scrollHeight": 174,
+        "clientHeight": 174,
+        "width": 272,
+        "innerWidth": 320
+      },
+      "clicks": {
+        "main-action": 1
+      }
+    },
+    {
+      "engine": "chromium",
+      "kind": "tab-platform-control",
+      "backward": "before-main",
+      "nativeTab": {
+        "id": "auto-color",
+        "tag": "BUTTON"
+      },
+      "optionTab": {
+        "id": "auto-color",
+        "tag": "BUTTON"
+      }
+    },
+    {
+      "engine": "chromium",
+      "kind": "touch-native-event-control",
+      "events": [
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "isTrusted": true
+        },
+        {
+          "type": "touchstart",
+          "isTrusted": true,
+          "touches": 1
+        },
+        {
+          "type": "pointerup",
+          "pointerType": "touch",
+          "isTrusted": true
+        },
+        {
+          "type": "touchend",
+          "isTrusted": true,
+          "touches": 0
+        },
+        {
+          "type": "click",
+          "pointerType": "touch",
+          "isTrusted": true
+        }
+      ],
+      "maxTouchPoints": 1
+    },
+    {
+      "engine": "firefox",
+      "kind": "trigger-controls",
+      "activation": [
+        {
+          "id": "generated",
+          "before": "false",
+          "enter": "true",
+          "space": "false",
+          "dom": {
+            "tag": "BUTTON",
+            "role": null,
+            "tabIndex": 0,
+            "id": "generated-trigger",
+            "panelLabelledby": "generated-trigger",
+            "labelTargetExists": true,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- button \"Generated id disclosure\" [expanded]\n- region \"Generated id disclosure\":\n  - paragraph: Generated id details"
+        },
+        {
+          "id": "custom",
+          "before": "false",
+          "enter": "true",
+          "space": "false",
+          "dom": {
+            "tag": "BUTTON",
+            "role": null,
+            "tabIndex": 0,
+            "id": "consumer-id",
+            "panelLabelledby": "custom-trigger",
+            "labelTargetExists": false,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- button \"Custom id disclosure\" [expanded]\n- region:\n  - paragraph: Custom id details"
+        },
+        {
+          "id": "custom-explicit",
+          "before": "false",
+          "enter": "true",
+          "space": "false",
+          "dom": {
+            "tag": "BUTTON",
+            "role": null,
+            "tabIndex": 0,
+            "id": "explicit-id",
+            "panelLabelledby": "explicit-id",
+            "labelTargetExists": true,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- button \"Explicitly named disclosure\" [expanded]\n- region \"Explicitly named disclosure\":\n  - paragraph: Explicitly named details"
+        },
+        {
+          "id": "span",
+          "before": "false",
+          "enter": "false",
+          "space": "false",
+          "dom": {
+            "tag": "SPAN",
+            "role": null,
+            "tabIndex": 0,
+            "id": "span-trigger",
+            "panelLabelledby": "span-trigger",
+            "labelTargetExists": true,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- text: Intrinsic span trigger\n- region \"Intrinsic span trigger\":\n  - paragraph: Span details"
+        },
+        {
+          "id": "div",
+          "before": "false",
+          "enter": "false",
+          "space": "false",
+          "dom": {
+            "tag": "DIV",
+            "role": null,
+            "tabIndex": 0,
+            "id": "div-trigger",
+            "panelLabelledby": "div-trigger",
+            "labelTargetExists": true,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- text: Forwarded div trigger\n- region \"Forwarded div trigger\":\n  - paragraph: Forwarded div details"
+        },
+        {
+          "id": "function-native",
+          "before": "false",
+          "enter": "true",
+          "space": "false",
+          "dom": {
+            "tag": "BUTTON",
+            "role": null,
+            "tabIndex": 0,
+            "id": "function-native-trigger",
+            "panelLabelledby": "function-native-trigger",
+            "labelTargetExists": true,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- button \"Forwarded button trigger\" [expanded]\n- region \"Forwarded button trigger\":\n  - paragraph: Forwarded native details"
+        },
+        {
+          "id": "base-span",
+          "before": "false",
+          "enter": "true",
+          "space": "false",
+          "dom": {
+            "tag": "SPAN",
+            "role": "button",
+            "tabIndex": 0,
+            "id": "",
+            "panelLabelledby": null,
+            "labelTargetExists": false,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- button \"Base UI non-native span control\" [expanded]\n- text: Base UI control details"
+        },
+        {
+          "id": "base-div",
+          "before": "false",
+          "enter": "true",
+          "space": "false",
+          "dom": {
+            "tag": "DIV",
+            "role": "button",
+            "tabIndex": 0,
+            "id": "",
+            "panelLabelledby": null,
+            "labelTargetExists": false,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- button \"Base UI non-native function control\" [expanded]\n- text: Base UI control details"
+        }
+      ],
+      "refs": {
+        "native": "BUTTON",
+        "span": "SPAN",
+        "div": "DIV",
+        "function-native": "BUTTON"
+      },
+      "events": [
+        {
+          "key": "native",
+          "next": true,
+          "type": "click",
+          "pointerType": null,
+          "target": "generated-trigger"
+        },
+        {
+          "key": "native",
+          "next": false,
+          "type": "click",
+          "pointerType": null,
+          "target": "generated-trigger"
+        },
+        {
+          "key": "native",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": "generated-trigger"
+        },
+        {
+          "key": "custom",
+          "next": true,
+          "type": "click",
+          "pointerType": null,
+          "target": "consumer-id"
+        },
+        {
+          "key": "custom",
+          "next": false,
+          "type": "click",
+          "pointerType": null,
+          "target": "consumer-id"
+        },
+        {
+          "key": "custom",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": "consumer-id"
+        },
+        {
+          "key": "span",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": "span-trigger"
+        },
+        {
+          "key": "div",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": "div-trigger"
+        },
+        {
+          "key": "function-native",
+          "next": true,
+          "type": "click",
+          "pointerType": null,
+          "target": "function-native-trigger"
+        },
+        {
+          "key": "function-native",
+          "next": false,
+          "type": "click",
+          "pointerType": null,
+          "target": "function-native-trigger"
+        },
+        {
+          "key": "function-native",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": "function-native-trigger"
+        },
+        {
+          "key": "base-span",
+          "next": true,
+          "type": "click",
+          "pointerType": null,
+          "target": ""
+        },
+        {
+          "key": "base-span",
+          "next": false,
+          "type": "click",
+          "pointerType": null,
+          "target": ""
+        },
+        {
+          "key": "base-span",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": ""
+        },
+        {
+          "key": "base-div",
+          "next": true,
+          "type": "click",
+          "pointerType": null,
+          "target": ""
+        },
+        {
+          "key": "base-div",
+          "next": false,
+          "type": "click",
+          "pointerType": null,
+          "target": ""
+        },
+        {
+          "key": "base-div",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": ""
+        }
+      ],
+      "console": [
+        {
+          "type": "error",
+          "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36"
+        }
+      ],
+      "axe": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "targets": [
+            [
+              "#span-trigger"
+            ],
+            [
+              "#div-trigger"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "kind": "narrow-locator-screenshot-boundary",
+      "geometry": {
+        "parent": {
+          "x": 146,
+          "y": -103,
+          "width": 220,
+          "height": 906,
+          "top": -103,
+          "right": 366,
+          "bottom": 803,
+          "left": 146
+        },
+        "root": {
+          "x": 146,
+          "y": -103,
+          "width": 220,
+          "height": 906,
+          "top": -103,
+          "right": 366,
+          "bottom": 803,
+          "left": 146
+        },
+        "panel": {
+          "x": 146,
+          "y": 17,
+          "width": 220,
+          "height": 786,
+          "top": 17,
+          "right": 366,
+          "bottom": 803,
+          "left": 146
+        },
+        "inner": {
+          "x": 146,
+          "y": 17,
+          "width": 220,
+          "height": 786,
+          "top": 17,
+          "right": 366,
+          "bottom": 803,
+          "left": 146
+        },
+        "button": {
+          "x": 146,
+          "y": 721,
+          "width": 220,
+          "height": 82,
+          "top": 721,
+          "right": 366,
+          "bottom": 803,
+          "left": 146
+        },
+        "next": {
+          "x": 106,
+          "y": 803,
+          "width": 260,
+          "height": 130,
+          "top": 803,
+          "right": 366,
+          "bottom": 933,
+          "left": 106
+        },
+        "scrollY": 2488.7333984375
+      }
+    },
+    {
+      "engine": "firefox",
+      "kind": "dynamic-removal-and-midmotion-resize",
+      "removed": {
+        "height": 150,
+        "inner": 150,
+        "scrollHeight": 150,
+        "clientHeight": 150
+      },
+      "resized": {
+        "height": 174,
+        "inner": 174,
+        "scrollHeight": 174,
+        "clientHeight": 174,
+        "width": 272,
+        "innerWidth": 320
+      },
+      "clicks": {
+        "main-action": 1
+      }
+    },
+    {
+      "engine": "firefox",
+      "kind": "tab-platform-control",
+      "backward": "before-main",
+      "nativeTab": {
+        "id": "auto-color",
+        "tag": "BUTTON"
+      },
+      "optionTab": {
+        "id": "bare-button",
+        "tag": "BUTTON"
+      }
+    },
+    {
+      "engine": "firefox",
+      "kind": "touch-native-event-control",
+      "events": [
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "isTrusted": true
+        },
+        {
+          "type": "touchstart",
+          "isTrusted": true,
+          "touches": 1
+        },
+        {
+          "type": "pointerup",
+          "pointerType": "touch",
+          "isTrusted": true
+        },
+        {
+          "type": "touchend",
+          "isTrusted": true,
+          "touches": 0
+        },
+        {
+          "type": "click",
+          "pointerType": "touch",
+          "isTrusted": true
+        }
+      ],
+      "maxTouchPoints": 0
+    },
+    {
+      "engine": "webkit",
+      "kind": "trigger-controls",
+      "activation": [
+        {
+          "id": "generated",
+          "before": "false",
+          "enter": "true",
+          "space": "false",
+          "dom": {
+            "tag": "BUTTON",
+            "role": null,
+            "tabIndex": 0,
+            "id": "generated-trigger",
+            "panelLabelledby": "generated-trigger",
+            "labelTargetExists": true,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- button \"Generated id disclosure\" [expanded]\n- region \"Generated id disclosure\":\n  - paragraph: Generated id details"
+        },
+        {
+          "id": "custom",
+          "before": "false",
+          "enter": "true",
+          "space": "false",
+          "dom": {
+            "tag": "BUTTON",
+            "role": null,
+            "tabIndex": 0,
+            "id": "consumer-id",
+            "panelLabelledby": "custom-trigger",
+            "labelTargetExists": false,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- button \"Custom id disclosure\" [expanded]\n- region:\n  - paragraph: Custom id details"
+        },
+        {
+          "id": "custom-explicit",
+          "before": "false",
+          "enter": "true",
+          "space": "false",
+          "dom": {
+            "tag": "BUTTON",
+            "role": null,
+            "tabIndex": 0,
+            "id": "explicit-id",
+            "panelLabelledby": "explicit-id",
+            "labelTargetExists": true,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- button \"Explicitly named disclosure\" [expanded]\n- region \"Explicitly named disclosure\":\n  - paragraph: Explicitly named details"
+        },
+        {
+          "id": "span",
+          "before": "false",
+          "enter": "false",
+          "space": "false",
+          "dom": {
+            "tag": "SPAN",
+            "role": null,
+            "tabIndex": 0,
+            "id": "span-trigger",
+            "panelLabelledby": "span-trigger",
+            "labelTargetExists": true,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- text: Intrinsic span trigger\n- region \"Intrinsic span trigger\":\n  - paragraph: Span details"
+        },
+        {
+          "id": "div",
+          "before": "false",
+          "enter": "false",
+          "space": "false",
+          "dom": {
+            "tag": "DIV",
+            "role": null,
+            "tabIndex": 0,
+            "id": "div-trigger",
+            "panelLabelledby": "div-trigger",
+            "labelTargetExists": true,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- text: Forwarded div trigger\n- region \"Forwarded div trigger\":\n  - paragraph: Forwarded div details"
+        },
+        {
+          "id": "function-native",
+          "before": "false",
+          "enter": "true",
+          "space": "false",
+          "dom": {
+            "tag": "BUTTON",
+            "role": null,
+            "tabIndex": 0,
+            "id": "function-native-trigger",
+            "panelLabelledby": "function-native-trigger",
+            "labelTargetExists": true,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- button \"Forwarded button trigger\" [expanded]\n- region \"Forwarded button trigger\":\n  - paragraph: Forwarded native details"
+        },
+        {
+          "id": "base-span",
+          "before": "false",
+          "enter": "true",
+          "space": "false",
+          "dom": {
+            "tag": "SPAN",
+            "role": "button",
+            "tabIndex": 0,
+            "id": "",
+            "panelLabelledby": null,
+            "labelTargetExists": false,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- button \"Base UI non-native span control\" [expanded]\n- text: Base UI control details"
+        },
+        {
+          "id": "base-div",
+          "before": "false",
+          "enter": "true",
+          "space": "false",
+          "dom": {
+            "tag": "DIV",
+            "role": "button",
+            "tabIndex": 0,
+            "id": "",
+            "panelLabelledby": null,
+            "labelTargetExists": false,
+            "expanded": "true"
+          },
+          "ariaSnapshot": "- button \"Base UI non-native function control\" [expanded]\n- text: Base UI control details"
+        }
+      ],
+      "refs": {
+        "native": "BUTTON",
+        "span": "SPAN",
+        "div": "DIV",
+        "function-native": "BUTTON"
+      },
+      "events": [
+        {
+          "key": "native",
+          "next": true,
+          "type": "click",
+          "pointerType": null,
+          "target": "generated-trigger"
+        },
+        {
+          "key": "native",
+          "next": false,
+          "type": "click",
+          "pointerType": null,
+          "target": "generated-trigger"
+        },
+        {
+          "key": "native",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": "generated-trigger"
+        },
+        {
+          "key": "custom",
+          "next": true,
+          "type": "click",
+          "pointerType": null,
+          "target": "consumer-id"
+        },
+        {
+          "key": "custom",
+          "next": false,
+          "type": "click",
+          "pointerType": null,
+          "target": "consumer-id"
+        },
+        {
+          "key": "custom",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": "consumer-id"
+        },
+        {
+          "key": "span",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": "span-trigger"
+        },
+        {
+          "key": "div",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": "div-trigger"
+        },
+        {
+          "key": "function-native",
+          "next": true,
+          "type": "click",
+          "pointerType": null,
+          "target": "function-native-trigger"
+        },
+        {
+          "key": "function-native",
+          "next": false,
+          "type": "click",
+          "pointerType": null,
+          "target": "function-native-trigger"
+        },
+        {
+          "key": "function-native",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": "function-native-trigger"
+        },
+        {
+          "key": "base-span",
+          "next": true,
+          "type": "click",
+          "pointerType": null,
+          "target": ""
+        },
+        {
+          "key": "base-span",
+          "next": false,
+          "type": "click",
+          "pointerType": null,
+          "target": ""
+        },
+        {
+          "key": "base-span",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": ""
+        },
+        {
+          "key": "base-div",
+          "next": true,
+          "type": "click",
+          "pointerType": null,
+          "target": ""
+        },
+        {
+          "key": "base-div",
+          "next": false,
+          "type": "click",
+          "pointerType": null,
+          "target": ""
+        },
+        {
+          "key": "base-div",
+          "next": true,
+          "type": "click",
+          "pointerType": "mouse",
+          "target": ""
+        }
+      ],
+      "console": [
+        {
+          "type": "error",
+          "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:39"
+        }
+      ],
+      "axe": [
+        {
+          "id": "aria-allowed-attr",
+          "impact": "critical",
+          "targets": [
+            [
+              "#span-trigger"
+            ],
+            [
+              "#div-trigger"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "kind": "narrow-locator-screenshot-boundary",
+      "geometry": {
+        "parent": {
+          "x": 146,
+          "y": -105.28125,
+          "width": 220,
+          "height": 910.65625,
+          "top": -105.28125,
+          "right": 366,
+          "bottom": 805.375,
+          "left": 146
+        },
+        "root": {
+          "x": 146,
+          "y": -105.28125,
+          "width": 220,
+          "height": 910.65625,
+          "top": -105.28125,
+          "right": 366,
+          "bottom": 805.375,
+          "left": 146
+        },
+        "panel": {
+          "x": 146,
+          "y": 15.9375,
+          "width": 220,
+          "height": 789.4375,
+          "top": 15.9375,
+          "right": 366,
+          "bottom": 805.375,
+          "left": 146
+        },
+        "inner": {
+          "x": 146,
+          "y": 15.9375,
+          "width": 220,
+          "height": 789.4375,
+          "top": 15.9375,
+          "right": 366,
+          "bottom": 805.375,
+          "left": 146
+        },
+        "button": {
+          "x": 146,
+          "y": 724.375,
+          "width": 220,
+          "height": 81,
+          "top": 724.375,
+          "right": 366,
+          "bottom": 805.375,
+          "left": 146
+        },
+        "next": {
+          "x": 106,
+          "y": 805.375,
+          "width": 260,
+          "height": 130,
+          "top": 805.375,
+          "right": 366,
+          "bottom": 935.375,
+          "left": 106
+        },
+        "scrollY": 2553
+      }
+    },
+    {
+      "engine": "webkit",
+      "kind": "dynamic-removal-and-midmotion-resize",
+      "removed": {
+        "height": 156,
+        "inner": 156,
+        "scrollHeight": 156,
+        "clientHeight": 156
+      },
+      "resized": {
+        "height": 180,
+        "inner": 180,
+        "scrollHeight": 180,
+        "clientHeight": 180,
+        "width": 272,
+        "innerWidth": 320
+      },
+      "clicks": {
+        "main-action": 1
+      }
+    },
+    {
+      "engine": "webkit",
+      "kind": "tab-platform-control",
+      "backward": "before-main",
+      "nativeTab": {
+        "id": "form-disclosure-trigger",
+        "tag": "BUTTON"
+      },
+      "optionTab": {
+        "id": "auto-color",
+        "tag": "BUTTON"
+      }
+    },
+    {
+      "engine": "webkit",
+      "kind": "touch-native-event-control",
+      "events": [
+        {
+          "type": "pointerdown",
+          "pointerType": "touch",
+          "isTrusted": true
+        },
+        {
+          "type": "touchstart",
+          "isTrusted": true,
+          "touches": 1
+        },
+        {
+          "type": "pointerup",
+          "pointerType": "touch",
+          "isTrusted": true
+        },
+        {
+          "type": "touchend",
+          "isTrusted": true,
+          "touches": 0
+        },
+        {
+          "type": "click",
+          "pointerType": "mouse",
+          "isTrusted": true
+        }
+      ],
+      "maxTouchPoints": 0
+    }
+  ],
+  "production": [
+    {
+      "engine": "chromium",
+      "server": {
+        "status": 200,
+        "rootMarkup": "<div data-closed=\"\" data-md3-collapsible=\"\"><button type=\"button\" tabindex=\"0\" aria-expanded=\"false\" id=\"_R_4ilfivb_-trigger\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Travel details</span></button><div data-closed=\"\" hidden=\"\" id=\"base-ui-_R_cilfivb_\" style=\"--collapsible-panel-height:auto;--collapsible-panel-width:auto\" data-md3-collapsible-panel=\"\" role=\"region\" aria-labelledby=\"_R_4ilfivb_-trigger\" class=\"c1uft1zz\"><div class=\"c12w6six\"><div class=\"tf12urz\" data-md3-text-field=\"\" data-variant=\"outlined\" data-error=\"false\" data-disabled=\"false\" data-full-width=\"false\" data-has-label=\"true\" data-has-start=\"false\" data-has-end=\"false\" data-multiline=\"false\"><div class=\"t1tx02kz\" data-md3-field-container=\"\"><input id=\"_R_6silfivb_\" aria-labelledby=\"_R_6silfivb_-label\" type=\"text\" placeholder=\" \" data-md3-field-input=\"\" class=\"tbw7tm7\" value=\"Initial note\"><label id=\"_R_6silfivb_-label\" class=\"t1v6pu79\" for=\"_R_6silfivb_\" data-md3-field-label=\"\">Retained travel note</label><fieldset class=\"t1rsz8vf\" aria-hidden=\"true\"><legend><span>Retained travel note</span></legend></fieldset></div></div><p>Extra details</p></div></div></div>",
+        "triggerCss": {
+          "height": 40,
+          "font": "Arial, sans-serif",
+          "background": "rgb(72, 103, 56)"
+        },
+        "expanded": "false"
+      },
+      "hydratedValue": "Production hydration note",
+      "streamed": true,
+      "rsc": {
+        "status": 200,
+        "contentType": "text/x-component",
+        "characters": 36285,
+        "mentionsCollapsible": true,
+        "mentionsClientChunks": true
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\n    at Collapsible (http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36)\n    at App (http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:316:25)"
+        },
+        {
+          "type": "error",
+          "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\n    at Collapsible (http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36)\n    at App (http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:329:25)"
+        },
+        {
+          "type": "error",
+          "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\n    at Collapsible (http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36)\n    at App (http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:316:25)"
+        },
+        {
+          "type": "error",
+          "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\n    at Collapsible (http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36)\n    at App (http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:329:25)"
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "server": {
+        "status": 200,
+        "rootMarkup": "<div data-closed=\"\" data-md3-collapsible=\"\"><button type=\"button\" tabindex=\"0\" aria-expanded=\"false\" id=\"_R_4ilfivb_-trigger\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Travel details</span></button><div data-closed=\"\" hidden=\"\" id=\"base-ui-_R_cilfivb_\" style=\"--collapsible-panel-height:auto;--collapsible-panel-width:auto\" data-md3-collapsible-panel=\"\" role=\"region\" aria-labelledby=\"_R_4ilfivb_-trigger\" class=\"c1uft1zz\"><div class=\"c12w6six\"><div class=\"tf12urz\" data-md3-text-field=\"\" data-variant=\"outlined\" data-error=\"false\" data-disabled=\"false\" data-full-width=\"false\" data-has-label=\"true\" data-has-start=\"false\" data-has-end=\"false\" data-multiline=\"false\"><div class=\"t1tx02kz\" data-md3-field-container=\"\"><input id=\"_R_6silfivb_\" aria-labelledby=\"_R_6silfivb_-label\" type=\"text\" placeholder=\" \" data-md3-field-input=\"\" class=\"tbw7tm7\" value=\"Initial note\"><label id=\"_R_6silfivb_-label\" class=\"t1v6pu79\" for=\"_R_6silfivb_\" data-md3-field-label=\"\">Retained travel note</label><fieldset class=\"t1rsz8vf\" aria-hidden=\"true\"><legend><span>Retained travel note</span></legend></fieldset></div></div><p>Extra details</p></div></div></div>",
+        "triggerCss": {
+          "height": 40,
+          "font": "Arial, sans-serif",
+          "background": "rgb(72, 103, 56)"
+        },
+        "expanded": "false"
+      },
+      "hydratedValue": "Production hydration note",
+      "streamed": true,
+      "rsc": {
+        "status": 200,
+        "contentType": "text/x-component",
+        "characters": 36285,
+        "mentionsCollapsible": true,
+        "mentionsClientChunks": true
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:316:25"
+        },
+        {
+          "type": "error",
+          "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:329:25"
+        },
+        {
+          "type": "error",
+          "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:316:25"
+        },
+        {
+          "type": "error",
+          "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:36\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:329:25"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "server": {
+        "status": 200,
+        "rootMarkup": "<div data-closed=\"\" data-md3-collapsible=\"\"><button type=\"button\" tabindex=\"0\" aria-expanded=\"false\" id=\"_R_4ilfivb_-trigger\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Travel details</span></button><div data-closed=\"\" hidden=\"\" id=\"base-ui-_R_cilfivb_\" style=\"--collapsible-panel-height:auto;--collapsible-panel-width:auto\" data-md3-collapsible-panel=\"\" role=\"region\" aria-labelledby=\"_R_4ilfivb_-trigger\" class=\"c1uft1zz\"><div class=\"c12w6six\"><div class=\"tf12urz\" data-md3-text-field=\"\" data-variant=\"outlined\" data-error=\"false\" data-disabled=\"false\" data-full-width=\"false\" data-has-label=\"true\" data-has-start=\"false\" data-has-end=\"false\" data-multiline=\"false\"><div class=\"t1tx02kz\" data-md3-field-container=\"\"><input id=\"_R_6silfivb_\" aria-labelledby=\"_R_6silfivb_-label\" type=\"text\" placeholder=\" \" data-md3-field-input=\"\" class=\"tbw7tm7\" value=\"Initial note\"><label id=\"_R_6silfivb_-label\" class=\"t1v6pu79\" for=\"_R_6silfivb_\" data-md3-field-label=\"\">Retained travel note</label><fieldset class=\"t1rsz8vf\" aria-hidden=\"true\"><legend><span>Retained travel note</span></legend></fieldset></div></div><p>Extra details</p></div></div></div>",
+        "triggerCss": {
+          "height": 40,
+          "font": "Arial, sans-serif",
+          "background": "rgb(72, 103, 56)"
+        },
+        "expanded": "false"
+      },
+      "hydratedValue": "Production hydration note",
+      "streamed": true,
+      "rsc": {
+        "status": 200,
+        "contentType": "text/x-component",
+        "characters": 36285,
+        "mentionsCollapsible": true,
+        "mentionsClientChunks": true
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:39\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:316:31"
+        },
+        {
+          "type": "error",
+          "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:39\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:329:31"
+        },
+        {
+          "type": "error",
+          "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:39\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:316:31"
+        },
+        {
+          "type": "error",
+          "text": "Base UI: A component that acts as a button expected a native <button> because the `nativeButton` prop is true. Rendering a non-<button> removes native button semantics, which can impact forms and accessibility. Use a real <button> in the `render` prop, or set `nativeButton` to `false`.\nCollapsible@http://127.0.0.1:6206/packages/react-md3e/dist/components/collapsible/collapsible.component.js:34:39\nApp@http://127.0.0.1:6206/test-results/ui-review/2026-11-28/collapsible/harness-v1.tsx:329:31"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-11-29T18:16:29.095Z"
+}

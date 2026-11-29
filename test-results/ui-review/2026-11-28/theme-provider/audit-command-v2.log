@@ -1,0 +1,56 @@
+{
+  "firstUiCheckAt": "2026-11-28T20:54:51.710Z",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "checks": [
+    {
+      "id": "storybook",
+      "status": "PASS"
+    },
+    {
+      "id": "chromium-inline-a-light",
+      "status": "PASS"
+    },
+    {
+      "id": "chromium-run",
+      "status": "FAIL"
+    },
+    {
+      "id": "firefox-inline-a-light",
+      "status": "PASS"
+    },
+    {
+      "id": "firefox-run",
+      "status": "FAIL"
+    },
+    {
+      "id": "webkit-inline-a-light",
+      "status": "PASS"
+    },
+    {
+      "id": "webkit-run",
+      "status": "FAIL"
+    }
+  ],
+  "anomalies": [
+    {
+      "browser": "chromium",
+      "error": "Error: chromium-nested-default--md-sys-typescale-body-large-font\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: \"Roboto, system-ui, sans-serif\"\nReceived: \"Roboto,system-ui,sans-serif\"",
+      "stack": "Error: chromium-nested-default--md-sys-typescale-body-large-font\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: \"Roboto, system-ui, sans-serif\"\nReceived: \"Roboto,system-ui,sans-serif\"\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBe (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at checkTheme (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/theme-provider/audit.ts:30:69)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/theme-provider/audit.ts:86:5"
+    },
+    {
+      "browser": "firefox",
+      "error": "Error: firefox-nested-default--md-sys-typescale-body-large-font\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: \"Roboto, system-ui, sans-serif\"\nReceived: \"Roboto,system-ui,sans-serif\"",
+      "stack": "Error: firefox-nested-default--md-sys-typescale-body-large-font\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: \"Roboto, system-ui, sans-serif\"\nReceived: \"Roboto,system-ui,sans-serif\"\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBe (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at checkTheme (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/theme-provider/audit.ts:30:69)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/theme-provider/audit.ts:86:5"
+    },
+    {
+      "browser": "webkit",
+      "error": "Error: webkit-nested-default--md-sys-typescale-body-large-font\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: \"Roboto, system-ui, sans-serif\"\nReceived: \"Roboto,system-ui,sans-serif\"",
+      "stack": "Error: webkit-nested-default--md-sys-typescale-body-large-font\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: \"Roboto, system-ui, sans-serif\"\nReceived: \"Roboto,system-ui,sans-serif\"\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBe (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at checkTheme (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/theme-provider/audit.ts:30:69)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/theme-provider/audit.ts:86:5"
+    }
+  ],
+  "console": []
+}

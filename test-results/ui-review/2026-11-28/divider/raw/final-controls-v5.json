@@ -1,0 +1,33 @@
+{
+  "startedAt": "2026-11-28T21:40:38.704Z",
+  "noJavaScript": {
+    "tag": "HR",
+    "orientation": "vertical",
+    "width": 1,
+    "height": 18,
+    "background": "rgb(181, 176, 187)"
+  },
+  "dismiss100ms": [
+    {
+      "width": 228.67501831054688,
+      "height": 0.96893310546875,
+      "rects": 1,
+      "ancestors": [
+        {
+          "tag": "DIV",
+          "opacity": "0.005191",
+          "visibility": "visible",
+          "display": "flex"
+        }
+      ]
+    }
+  ],
+  "dismiss750ms": [],
+  "graph": {
+    "browserComponent": "import { jsx } from \"react/jsx-runtime\";\nimport { dividerRoot } from \"./divider.styles.js\";\nfunction Divider({\n  orientation = \"horizontal\",\n  variant = \"fullWidth\",\n  flexItem = false,\n  decorative = false,\n  className,\n  ...props\n}) {\n  return /* @__PURE__ */ jsx(\n    \"hr\",\n    {\n      ...props,\n      className: [dividerRoot, className].filter(Boolean).join(\" \"),\n      role: decorative ? \"presentation\" : \"separator\",\n      \"aria-hidden\": decorative || void 0,\n      \"aria-orientation\": decorative ? void 0 : orientation,\n      \"data-md3-divider\": \"\",\n      \"data-orientation\": orientation,\n      \"data-variant\": variant,\n      \"data-flex-item\": flexItem\n    }\n  );\n}\nexport {\n  Divider\n};\n//# sourceMappingURL=divider.component.js.map\n",
+    "browserStyles": "import \"../../styles/components/divider/divider.styles.wyw-in-js-DKTMghFM.css\";\n                                                                               \n/* empty css                             */\nconst dividerRoot = \"djqmtik\";\nexport {\n  dividerRoot\n};\n//# sourceMappingURL=divider.styles.js.map\n",
+    "nodeComponent": "import { jsx } from \"react/jsx-runtime\";\nimport { dividerRoot } from \"./divider.styles.js\";\nfunction Divider({\n  orientation = \"horizontal\",\n  variant = \"fullWidth\",\n  flexItem = false,\n  decorative = false,\n  className,\n  ...props\n}) {\n  return /* @__PURE__ */ jsx(\n    \"hr\",\n    {\n      ...props,\n      className: [dividerRoot, className].filter(Boolean).join(\" \"),\n      role: decorative ? \"presentation\" : \"separator\",\n      \"aria-hidden\": decorative || void 0,\n      \"aria-orientation\": decorative ? void 0 : orientation,\n      \"data-md3-divider\": \"\",\n      \"data-orientation\": orientation,\n      \"data-variant\": variant,\n      \"data-flex-item\": flexItem\n    }\n  );\n}\nexport {\n  Divider\n};\n//# sourceMappingURL=divider.component.js.map\n",
+    "nodeStyles": "                                                                               \n/* empty css                             */\nconst dividerRoot = \"djqmtik\";\nexport {\n  dividerRoot\n};\n//# sourceMappingURL=divider.styles.js.map\n"
+  },
+  "finishedAt": "2026-11-28T21:40:42.624Z"
+}

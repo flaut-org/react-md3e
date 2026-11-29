@@ -1,0 +1,14 @@
+{
+  "inspectedAt": "2026-11-29T23:03:22.798Z",
+  "version": "1.64.1",
+  "path": "node_modules/playwright-core/lib/coreBundle.js",
+  "sha256": "829521b67ed7be90c7d6d6098ff39f2241562d47e4ad7ccab13710924a56001d",
+  "facts": [
+    "Server setFixedTime calls _installIfNeeded before controller.setFixedTime.",
+    "inject installs the clock API and resumes realtime mode.",
+    "install defaults to Object.keys(originals), which includes requestAnimationFrame and performance.",
+    "createApi.requestAnimationFrame schedules clock.addTimer with AnimationFrame type and getTimeToNextFrame.",
+    "Clock performance is synchronized to ceil(original raw performance.now()) while realtime mode advances."
+  ],
+  "causality": "Source mechanism only; it does not identify which mechanism caused either measured gap. No undocumented clock API used to change the original recordings."
+}

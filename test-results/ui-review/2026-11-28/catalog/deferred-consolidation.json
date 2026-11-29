@@ -1,0 +1,45 @@
+{
+  "status": "Final cross-catalog review complete; related investigations retained separately where common cause is not established",
+  "items": [
+    {
+      "findings": [
+        "Popover:PO-I01",
+        "Tooltip:TT-F04"
+      ],
+      "question": "Potential shared WebKit resize-warning investigation; observer and commoncause not established. Preserve distinct candidates untilcausaltriage.",
+      "currentDisposition": "Retain as separate investigations with explicit related-case references; common cause remains unproven.",
+      "rationale": "Popover has one warning in six screenshot-free growth cycles versus bare0; Tooltip has5/5 at1024×768 and0/5 at320×640. Neither emitting observer is traced. Equal console text and shared positioning dependency alone cannot establish one fault or repair.",
+      "finalDecision": "Retain as separate investigations with explicit related-case references; common cause remains unproven.",
+      "reviewedAt": "2026-11-29T22:54:59.560Z"
+    },
+    {
+      "findings": [
+        "Popover:PO-I03",
+        "Menu:MNU-I01"
+      ],
+      "question": "Potential shared Firefoxpaint/capture investigation; similarbands do not establishcommoncause. CardActions/CardMedia relatedunverified observations inreports.",
+      "currentDisposition": "Retain as separate investigations with explicit related-case references; common cause remains unproven.",
+      "rationale": "Menu live-PNG controls stay intact while encoded nativevideo bands persist under independent decode; Popover clean no-recorder/video controls also show bands versus barestaticnone. No independent displayed/native-screen capture resolves encoder/compositor versus visible component attribution, and individual observer/motion sources differ.",
+      "finalDecision": "Retain as separate investigations with explicit related-case references; common cause remains unproven.",
+      "reviewedAt": "2026-11-29T22:54:59.560Z"
+    }
+  ],
+  "lastReviewedAt": "2026-11-29T22:54:59.560Z",
+  "frontier": 77,
+  "relatedUnverifiedContexts": [
+    {
+      "component": "ChipSet",
+      "evidence": "test-results/ui-review/2026-11-28/chip-set/artifacts/native-frames/firefox-normal-3.0.png",
+      "report": "test-results/ui-review/2026-11-28/chip-set/report.md",
+      "disposition": "Retain recorded white-band anomaly as a native paint/capture verification limit; no independent defect or owner attribution established.",
+      "rationale": "Parent actually viewed frame3.0: white band across visible modal-region header; exact Dialog-versus-Popover phase/source is not established. Alternate decoder failed for missingVP9. Similarity to existing Menu/Popover Firefox recording investigations is context, not proof of a common source or cause. Do not add an unproven affected component or duplicate captured artifact as a confirmed defect."
+    },
+    {
+      "component": "DatePicker",
+      "report": "test-results/ui-review/2026-11-28/date-picker/report.md",
+      "evidence": "test-results/ui-review/2026-11-28/date-picker/followup-v1.json",
+      "disposition": "Retain unspaced Tab-burst guard/body transient as a scoped verification limit; paced100ms trails and detached restoration pass.",
+      "rationale": "Related to Search protocol-speed focus investigation, but common source/timing cause and real OS-repeat impact are not established. No duplicate confirmed defect or speculative affected-list extension."
+    }
+  ]
+}

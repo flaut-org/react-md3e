@@ -1,0 +1,116 @@
+[
+  {
+    "id": "BGB-F001",
+    "component": "ButtonGroupButton",
+    "title": "The accepted hidden attribute leaves ButtonGroupButton visible, focusable and clickable",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "A ButtonGroupButton with hidden={true} remains visibly rendered and appears in the accessibility tree. Actual Tab focuses it and an ordinary mouse click invokes its callback in all three engines. An equivalent native hidden button has no rendered rectangle. This corroborates the shared Button hidden-style mechanism and should be consolidated with that finding.",
+    "steps": [
+      "Open the retained repro.html in the diagnostic Vite service.",
+      "Render <ButtonGroup selectionMode=\"none\" aria-label=\"Hidden comparison\"><ButtonGroupButton value=\"hidden\" hidden>Product hidden=true</ButtonGroupButton></ButtonGroup> without a consumer display override.",
+      "Place a native input before/after and an equivalent bare <button hidden> control.",
+      "Tab from the preceding input, then click the visible product button."
+    ],
+    "expected": "The accepted ordinary hidden attribute prevents rendering, focus and activation, matching the bare native control.",
+    "actual": "The product renders a 40px-high button with computed display:flex; Tab focuses product-hidden, center hit testing succeeds and the click callback runs. The bare hidden control is absent. Chromium, Firefox and WebKit agree.",
+    "environment": "macOS 27.2.1 (26B131), arm64; Node26.13.1/npm11.20.0; Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; built public package HEAD7d51532e4ab8785c9ccca063079a47de7272f435; loopback Vite6206.",
+    "invariantIds": [
+      "BGB-03",
+      "BGB-02"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Official HTML Living Standard updated2026-11-27, accessed2026-11-29; ordinary hidden elements should not render."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/button-group/button-group.types.ts",
+        "note": "Public native Button props inherited by ButtonGroupButton; source read locally at exact audited HEAD."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-chromium.png",
+      "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-firefox.png",
+      "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-webkit.png",
+      "test-results/ui-review/2026-11-28/button-group-button/discrimination-results.json",
+      "test-results/ui-review/2026-11-28/button-group-button/audit-results.json",
+      "test-results/ui-review/2026-11-28/button-group-button/repro-v1.tsx"
+    ],
+    "rootCause": "The ButtonGroupButton composes Button, whose author display:inline-flex rule overrides the browser hidden presentation; no ordinary hidden display rule restores it. Group layout blockifies that display to flex. The minimal fixture never overrides product display.",
+    "suggestedSolution": "Honor the accepted ordinary hidden attribute in the shared Button presentation and verify the composed group child inherits that behavior.",
+    "acceptanceCriteria": [
+      "Ordinary hidden ButtonGroupButton has no rendered rectangle or visible accessibility node in all supported engines.",
+      "Real Tab skips it and real pointer input cannot activate it.",
+      "Native hidden control remains an equivalent comparison; normal action/loading/disabled/selection behavior is preserved."
+    ],
+    "regressionRecommendations": [
+      "Add native hidden rendering, actual sequential-focus and pointer-callback regressions using a native hidden control.",
+      "Keep the invariant and verify both plain Button and ButtonGroupButton through the common mechanism."
+    ],
+    "affectedComponents": [
+      "ButtonGroupButton",
+      "Button"
+    ]
+  },
+  {
+    "id": "BGB-F002",
+    "component": "ButtonGroupButton",
+    "title": "Named ButtonGroupButton submitters discard the supplied value",
+    "category": "API inconsistency",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "ButtonGroupButton accepts native button type/name behavior and requires a string value, but consumes that value as an internal group identity without forwarding a native button value. An explicit named submitter therefore submits an empty payload in ordinary-action and toggle modes. This is distinct from the documented absence of an automatic hidden selection form field.",
+    "steps": [
+      "Open retained repro.html and observe the two product forms plus equivalent bare native control.",
+      "Use <ButtonGroup selectionMode=\"none\" aria-label=\"Product actions\"><ButtonGroupButton type=\"submit\" name=\"operation\" value=\"save\">Product submit value=save</ButtonGroupButton></ButtonGroup>.",
+      "Click it through a real pointer, collect SubmitEvent.submitter.value and new FormData(form, submitter).",
+      "Repeat in a default selection group and compare <button type=\"submit\" name=\"operation\" value=\"save\">."
+    ],
+    "expected": "The explicitly named native submitter preserves the supplied string as its native value and submits operation=save while the same identity continues to drive selection where enabled. No automatic form field for group selection is required.",
+    "actual": "Both product native buttons have value=\"\" and no value attribute; actual FormData contains operation=\"\". Bare native submitter has value=\"save\" and FormData operation=\"save\". Default type correctly avoids submission, actual submit events occur once, native preventDefault and ordinary/root selection controls work.",
+    "environment": "macOS 27.2.1 (26B131), arm64; Node26.13.1/npm11.20.0; Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; built public package HEAD7d51532e4ab8785c9ccca063079a47de7272f435; loopback Vite6206.",
+    "invariantIds": [
+      "BGB-02"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element",
+        "note": "Official native type/name/value and submitter semantics; Living Standard updated2026-11-27, accessed2026-11-29."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/button-group.md",
+        "note": "Public child accepts Button props except component/href/variant/size/selected; required unique identity and absence of hidden selection form fields documented. Read locally at exact HEAD."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/button-group/button-group.types.ts",
+        "note": "ButtonGroupButtonProps retains native type/name and replaces value with required string; no documented empty submit-value adaptation."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-chromium.png",
+      "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-firefox.png",
+      "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-webkit.png",
+      "test-results/ui-review/2026-11-28/button-group-button/discrimination-results.json",
+      "test-results/ui-review/2026-11-28/button-group-button/audit-results.json",
+      "test-results/ui-review/2026-11-28/button-group-button/repro-v1.tsx"
+    ],
+    "rootCause": "ButtonGroupButton destructures value. The none branch never passes it to Button; the selection branch supplies it only to Base UI Toggle, whose native render props do not contain that DOM value. Actual native value/attribute and submitted FormData confirm the omission.",
+    "suggestedSolution": "Preserve the explicit native submitter value when forwarding Button props in both branches while retaining the same group identity and existing selection ownership.",
+    "acceptanceCriteria": [
+      "A real named submitter with value=\"save\" submits operation=save in none and selection modes in all supported engines.",
+      "SubmitEvent.submitter.value and native button value attribute agree with the supplied string.",
+      "Default type remains button; actual callbacks/submits stay once, cancellation/reset/fieldset behavior and selection identity remain intact."
+    ],
+    "regressionRecommendations": [
+      "Add actual submit-button name/value/FormData regressions for both action and toggle branches against equivalent bare buttons.",
+      "Retain normal/default action identity and root-owned selection tests, plus native preventDefault controls."
+    ],
+    "affectedComponents": [
+      "ButtonGroupButton"
+    ]
+  }
+]

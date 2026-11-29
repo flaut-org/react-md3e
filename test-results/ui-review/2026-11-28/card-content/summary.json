@@ -1,0 +1,198 @@
+{
+  "component": "CardContent",
+  "slug": "card-content",
+  "discoverySavedAt": "2026-11-29T00:28:37.353Z",
+  "firstUiCheckAt": "2026-11-29T00:31:56.427Z",
+  "completedAt": "2026-11-29T00:42:24.162Z",
+  "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "reviewer": "/root/qa_card_content",
+  "initialInventorySha256": "7b169f017d46d9b65fd0a9aa01817fd688462a47bbc4a5c2edddee2e09f9d5f2",
+  "overallResult": "UNVERIFIED",
+  "resultScope": "No confirmed/proposed CardContent product findings; core finite contract passes. Overall limit is complete native UA forced-color rendering in WebKit, not an observed component failure.",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "os": "macOS",
+      "architecture": "arm64",
+      "node": "v26.13.1"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "os": "macOS",
+      "architecture": "arm64",
+      "node": "v26.13.1"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "os": "macOS",
+      "architecture": "arm64",
+      "node": "v26.13.1"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "PASS",
+      "evidence": "CC-01/04/05: default padding, accepted native props/ref, override style, empty content, hidden/inert and natural child event counts; raw/*-results.json; final-controls + WebKit native control. No owned form value/reset state."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "PASS",
+      "evidence": "CC-04/05: hidden show/hide preserves DOM identity, uninert real activation; content growth/collapse; wrapper installs no focus/state behavior. Native macOS focus exceptions controlled."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "UNVERIFIED",
+      "evidence": "CC-03 tested light/dark Material+forest, localized/enlarged three-engine contact and native frames viewed; explicit high-contrast inheritance observed. Full native WebKit forced palette unsupported; no Figma or baseline parity."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "NOT APPLICABLE",
+      "evidence": "CC-07: CardContent owns no animation/transition. Normal/reduced coupled geometry was recorded and reviewed under Layout stability/Integration; no parent trajectory approval or interpolation claim."
+    },
+    {
+      "category": "Layout stability",
+      "status": "PASS",
+      "evidence": "CC-02/06/07: actual paired containment and zero content/actions gap in normal/reduced dynamic resize/hover/nested contexts all3; no truncation, no violations, max rAF gap42.3ms across retained runs. Actual native frame poses viewed; no sub-frame certainty."
+    },
+    {
+      "category": "Accessibility",
+      "status": "UNVERIFIED",
+      "evidence": "CC-09: all3 axe WCAG2/2.1A/AA scans zero violations; manual heading/list/link/description semantics, hidden and keyboard paths pass. Complete WebKit native forced-color rendering and screen-reader sessions remain unverified."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "evidence": "CC-05: real Tab/Shift+Tab exit, Enter/Space, wrapper not a tab stop; WebKit Tab skip + Option+Tab matches bare native control. Same uninert keyboard activation and programmatic focus confirmed."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": "CC-05: Chromium hasTouch/isMobile390x700 with viewport meta and actual inner/clientWidth390; native child tap/input editing + wrapper bubbling counts pass. Scope is emulated touch."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": "CC-01/02:1000->320->1000 resize;176px columns, English/German/Arabic/CJK long token, actual32px text; native equivalent controls exact heights per engine and document scrollWidth320."
+    },
+    {
+      "category": "Integration",
+      "status": "PASS",
+      "evidence": "CC-06/07: media/content/actions and reordered/nested blocks; primary area; constrained grid/scroll/transformed parent; Dialog+Popover containment all3 normal/reduced; expanded trailing action scrolled into view and actually clicked. Other owners not fully audited."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "evidence": "CC-03: Material Storybook + forest light/dark inherited content colors and explicit forced-color Card system colors pass. Full UA forced-color substitution in WebKit unsupported; native control demonstrates limit."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": "CC-02/03: native dir/lang forwarding via SSR, Arabic and inherited start alignment,320px dark/enlarged images in all3; long content reflows with document width320. No directional composite keyboard contract."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "CC-08: built Node SSR exact div/children/native props; root/subpath export identity; production Next /surfaces styled with JS off and JS on in all3, zero hydration console messages; /streaming HTML contains emitted card content. Passive component has no owned hydration."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": "CC-08: actual production Next server-authored root import returns text/x-component with expanded div CardContent; streamed HTML; pure compiled CardContent module succeeds under react-server. Raw mixed-barrel Node failure retained as unsupported invocation."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "UNVERIFIED",
+      "evidence": "Core finite matrix executed Chromium156.0.8078.4, Firefox157.0, WebKit27.2 on macOSarm64. Platform keyboard differences controlled. Complete native WebKit forced-color palette cannot be verified here; other OS/browser versions outside claims."
+    }
+  ],
+  "findingsCount": 0,
+  "methodologyGaps": [
+    "Native comparison controls must match actual inherited typography, including fallback and letter spacing. Page font enlargement alone does not establish that a nested component is enlarged; assert the component computed size.",
+    "Generic raw react-server Node imports of mixed client/server barrels are an invalid stand-in for an RSC-compatible bundler. Use pure-module controls and actual server-authored Flight evidence.",
+    "A universal mouse-click-must-focus assertion is invalid for native buttons on macOS WebKit. Compare equivalent native semantics and actual events.",
+    "Existing Card browser tests contain an inline-start padding check and broad parent integration; they omit all-side padding/child inset, CardContent native hidden/inert/ref identity, equivalent bare controls, unbroken/localized actual32px reflow and independent static-part cross-engine checks.",
+    "Native-video timestamps vary across engines; sparse fixed seeks initially missed Chromium/Firefox expanded content and WebKit popup poses. Supplemental native seeks resolve the selected-frame coverage; no missing pose was silently inferred from cadence."
+  ],
+  "unverified": [
+    "WebKit27.2 on this host matches forced-colors media but CSS.supports(forced-color-adjust:auto) is false and native auto/none controls retain authored colors. Complete UA forced-color palette behavior is UNVERIFIED; explicit parent system-color CSS inheritance is observed.",
+    "Physical touch devices, physical hardware keyboards and assistive-technology screen-reader sessions were not executed. Emulated Chromium touch and real browser keyboard events are the tested input scopes.",
+    "No Figma reference was accessed and no Figma parity or baseline approval is claimed. No baseline comparisons or updates were run.",
+    "No production tree-shaking/performance budget, every possible child/native attribute, arbitrary consumer CSS, other OS versions or exhaustive parent Card/overlay motion contract is claimed."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/card-content/images/chromium-ordinary.png",
+    "test-results/ui-review/2026-11-28/card-content/images/chromium-narrow.png",
+    "test-results/ui-review/2026-11-28/card-content/images/webkit-forced-colors.png",
+    "test-results/ui-review/2026-11-28/card-content/images/cross-engine-contact.png",
+    "test-results/ui-review/2026-11-28/card-content/images/native-dynamic-contact.png",
+    "test-results/ui-review/2026-11-28/card-content/images/native-nested-contact.png",
+    "test-results/ui-review/2026-11-28/card-content/images/native-supplement-contact.png",
+    "test-results/ui-review/2026-11-28/card-content/images/chromium-storybook.png",
+    "test-results/ui-review/2026-11-28/card-content/images/chromium-production-nojs.png",
+    "test-results/ui-review/2026-11-28/card-content/images/chromium-v2-narrow.png"
+  ],
+  "nativeFramesViewedViaContactSheets": [
+    "test-results/ui-review/2026-11-28/card-content/native-frames/chromium-v2-no-preference-0_65.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/chromium-v2-no-preference-1_05.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/chromium-v2-no-preference-1_55.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/chromium-v2-reduce-0_65.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/chromium-v2-reduce-1_05.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/chromium-v2-reduce-1_55.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/firefox-v2-no-preference-0_65.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/firefox-v2-no-preference-1_05.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/firefox-v2-no-preference-1_55.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/firefox-v2-reduce-0_65.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/firefox-v2-reduce-1_05.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/firefox-v2-reduce-1_55.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/webkit-v2-no-preference-0_65.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/webkit-v2-no-preference-1_05.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/webkit-v2-no-preference-1_55.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/webkit-v2-reduce-0_65.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/webkit-v2-reduce-1_05.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/webkit-v2-reduce-1_55.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/chromium-nested-no-preference-1_15.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/chromium-nested-no-preference-1_35.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/chromium-nested-no-preference-1_55.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/chromium-nested-reduce-1_15.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/chromium-nested-reduce-1_35.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/chromium-nested-reduce-1_55.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/firefox-nested-no-preference-1_15.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/firefox-nested-no-preference-1_35.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/firefox-nested-no-preference-1_55.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/firefox-nested-reduce-1_15.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/firefox-nested-reduce-1_35.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/firefox-nested-reduce-1_55.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/webkit-nested-no-preference-1_35.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/webkit-nested-no-preference-1_65.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/webkit-nested-no-preference-1_95.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/webkit-nested-reduce-1_35.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/webkit-nested-reduce-1_65.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/webkit-nested-reduce-1_95.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/supp-chromium-dynamic-no-preference-0_3.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/supp-chromium-dynamic-no-preference-0_45.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/supp-chromium-dynamic-no-preference-0_55.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/supp-chromium-dynamic-reduce-0_3.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/supp-chromium-dynamic-reduce-0_45.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/supp-chromium-dynamic-reduce-0_55.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/supp-firefox-dynamic-no-preference-0_3.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/supp-firefox-dynamic-no-preference-0_45.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/supp-firefox-dynamic-no-preference-0_55.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/supp-firefox-dynamic-reduce-0_3.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/supp-firefox-dynamic-reduce-0_45.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/supp-firefox-dynamic-reduce-0_55.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/supp-webkit-nested-normal-2_1.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/supp-webkit-nested-normal-2_3.png",
+    "test-results/ui-review/2026-11-28/card-content/native-frames/supp-webkit-nested-normal-2_5.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/card-content/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/card-content/source-access-control.json"
+  ],
+  "inventoryAmendments": 3
+}

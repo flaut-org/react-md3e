@@ -1,0 +1,623 @@
+{
+  "startedAt": "2026-11-28T23:08:44.672Z",
+  "runs": [
+    {
+      "browser": "chromium",
+      "cases": [
+        {
+          "id": "fieldset-fab-button",
+          "rest": {
+            "disabled": true,
+            "inks": 0
+          },
+          "held": {
+            "disabled": true,
+            "ownDisabled": false,
+            "inks": [
+              {
+                "opacity": "0.1",
+                "color": "color(srgb 0.203922 0.192157 0.227451 / 0.38)",
+                "display": "block",
+                "visibility": "visible",
+                "filter": "blur(20px)",
+                "transform": "matrix(0.740693, 0, 0, 0.740693, 0, 0)",
+                "rect": {
+                  "x": 66.67317199707031,
+                  "y": 680.5794067382812,
+                  "width": 58.653656005859375,
+                  "height": 58.6536865234375,
+                  "top": 680.5794067382812,
+                  "right": 125.32682800292969,
+                  "bottom": 739.2330932617188,
+                  "left": 66.67317199707031
+                },
+                "animations": [
+                  {
+                    "playState": "running",
+                    "time": 83.32800003164637
+                  }
+                ]
+              }
+            ],
+            "pointers": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointerType": "mouse"
+              }
+            ]
+          },
+          "events": [],
+          "cleanup": 0,
+          "images": [
+            "native-fieldset-chromium-fieldset-fab-button-rest.png",
+            "native-fieldset-chromium-fieldset-fab-button-held.png"
+          ]
+        },
+        {
+          "id": "explicit-disabled",
+          "rest": {
+            "disabled": true,
+            "inks": 0
+          },
+          "held": {
+            "disabled": true,
+            "ownDisabled": true,
+            "inks": [],
+            "pointers": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointerType": "mouse"
+              }
+            ]
+          },
+          "events": [],
+          "cleanup": 0,
+          "images": [
+            "native-fieldset-chromium-explicit-disabled-rest.png",
+            "native-fieldset-chromium-explicit-disabled-held.png"
+          ]
+        },
+        {
+          "id": "legend-fab-button",
+          "rest": {
+            "disabled": false,
+            "inks": 0
+          },
+          "held": {
+            "disabled": false,
+            "ownDisabled": false,
+            "inks": [
+              {
+                "opacity": "0.1",
+                "color": "rgb(73, 60, 108)",
+                "display": "block",
+                "visibility": "visible",
+                "filter": "blur(20px)",
+                "transform": "matrix(1.03719, 0, 0, 1.03719, 0, 0)",
+                "rect": {
+                  "x": 61.933712005615234,
+                  "y": 552.8399658203125,
+                  "width": 82.132568359375,
+                  "height": 82.132568359375,
+                  "top": 552.8399658203125,
+                  "right": 144.06628036499023,
+                  "bottom": 634.9725341796875,
+                  "left": 61.933712005615234
+                },
+                "animations": [
+                  {
+                    "playState": "running",
+                    "time": 116.68399999000512
+                  }
+                ]
+              }
+            ],
+            "pointers": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointerType": "mouse"
+              }
+            ]
+          },
+          "events": [
+            {
+              "id": "legend-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 1796.800000011921
+            }
+          ],
+          "cleanup": 0,
+          "images": [
+            "native-fieldset-chromium-legend-fab-button-rest.png",
+            "native-fieldset-chromium-legend-fab-button-held.png"
+          ]
+        },
+        {
+          "id": "fieldset-fab-link",
+          "rest": {
+            "disabled": false,
+            "inks": 0
+          },
+          "held": {
+            "disabled": false,
+            "ownDisabled": null,
+            "inks": [
+              {
+                "opacity": "0.1",
+                "color": "rgb(73, 60, 108)",
+                "display": "block",
+                "visibility": "visible",
+                "filter": "blur(20px)",
+                "transform": "matrix(0.888996, 0, 0, 0.888996, 0, 0)",
+                "rect": {
+                  "x": 524.8013305664062,
+                  "y": 674.7075805664062,
+                  "width": 70.3973388671875,
+                  "height": 70.3973388671875,
+                  "top": 674.7075805664062,
+                  "right": 595.1986694335938,
+                  "bottom": 745.1049194335938,
+                  "left": 524.8013305664062
+                },
+                "animations": [
+                  {
+                    "playState": "running",
+                    "time": 100.01200002739185
+                  }
+                ]
+              }
+            ],
+            "pointers": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointerType": "mouse"
+              }
+            ]
+          },
+          "events": [
+            {
+              "id": "fieldset-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 2462.300000011921
+            }
+          ],
+          "cleanup": 0,
+          "images": [
+            "native-fieldset-chromium-fieldset-fab-link-rest.png",
+            "native-fieldset-chromium-fieldset-fab-link-held.png"
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "cases": [
+        {
+          "id": "fieldset-fab-button",
+          "rest": {
+            "disabled": true,
+            "inks": 0
+          },
+          "held": {
+            "disabled": true,
+            "ownDisabled": false,
+            "inks": [
+              {
+                "opacity": "0.1",
+                "color": "color(srgb 0.203922 0.192157 0.227451 / 0.38)",
+                "display": "block",
+                "visibility": "visible",
+                "filter": "blur(20px)",
+                "transform": "matrix(1.01497, 0, 0, 1.01497, 0, 0)",
+                "rect": {
+                  "x": 55.16667175292969,
+                  "y": 677.1666870117188,
+                  "width": 81.68333435058594,
+                  "height": 81.68333435058594,
+                  "top": 677.1666870117188,
+                  "right": 136.85000610351562,
+                  "bottom": 758.8500213623047,
+                  "left": 55.16667175292969
+                },
+                "animations": [
+                  {
+                    "playState": "running",
+                    "time": 114.18
+                  }
+                ]
+              }
+            ],
+            "pointers": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointerType": "mouse"
+              }
+            ]
+          },
+          "events": [],
+          "cleanup": 0,
+          "images": [
+            "native-fieldset-firefox-fieldset-fab-button-rest.png",
+            "native-fieldset-firefox-fieldset-fab-button-held.png"
+          ]
+        },
+        {
+          "id": "explicit-disabled",
+          "rest": {
+            "disabled": true,
+            "inks": 0
+          },
+          "held": {
+            "disabled": true,
+            "ownDisabled": true,
+            "inks": [],
+            "pointers": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointerType": "mouse"
+              }
+            ]
+          },
+          "events": [],
+          "cleanup": 0,
+          "images": [
+            "native-fieldset-firefox-explicit-disabled-rest.png",
+            "native-fieldset-firefox-explicit-disabled-held.png"
+          ]
+        },
+        {
+          "id": "legend-fab-button",
+          "rest": {
+            "disabled": false,
+            "inks": 0
+          },
+          "held": {
+            "disabled": false,
+            "ownDisabled": false,
+            "inks": [
+              {
+                "opacity": "0.1",
+                "color": "rgb(73, 60, 108)",
+                "display": "block",
+                "visibility": "visible",
+                "filter": "blur(20px)",
+                "transform": "matrix(1.04279, 0, 0, 1.04279, 0, 0)",
+                "rect": {
+                  "x": 61.05000305175781,
+                  "y": 558.0499877929688,
+                  "width": 83.93333435058594,
+                  "height": 83.93333435058594,
+                  "top": 558.0499877929688,
+                  "right": 144.98333740234375,
+                  "bottom": 641.9833221435547,
+                  "left": 61.05000305175781
+                },
+                "animations": [
+                  {
+                    "playState": "running",
+                    "time": 117.3
+                  }
+                ]
+              }
+            ],
+            "pointers": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointerType": "mouse"
+              }
+            ]
+          },
+          "events": [
+            {
+              "id": "legend-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 1802
+            }
+          ],
+          "cleanup": 0,
+          "images": [
+            "native-fieldset-firefox-legend-fab-button-rest.png",
+            "native-fieldset-firefox-legend-fab-button-held.png"
+          ]
+        },
+        {
+          "id": "fieldset-fab-link",
+          "rest": {
+            "disabled": false,
+            "inks": 0
+          },
+          "held": {
+            "disabled": false,
+            "ownDisabled": null,
+            "inks": [
+              {
+                "opacity": "0.1",
+                "color": "rgb(73, 60, 108)",
+                "display": "block",
+                "visibility": "visible",
+                "filter": "blur(20px)",
+                "transform": "matrix(1.03741, 0, 0, 1.03741, 0, 0)",
+                "rect": {
+                  "x": 518.2666625976562,
+                  "y": 676.2666625976562,
+                  "width": 83.5,
+                  "height": 83.5,
+                  "top": 676.2666625976562,
+                  "right": 601.7666625976562,
+                  "bottom": 759.7666625976562,
+                  "left": 518.2666625976562
+                },
+                "animations": [
+                  {
+                    "playState": "running",
+                    "time": 116.7
+                  }
+                ]
+              }
+            ],
+            "pointers": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointerType": "mouse"
+              }
+            ]
+          },
+          "events": [
+            {
+              "id": "fieldset-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 2411
+            }
+          ],
+          "cleanup": 0,
+          "images": [
+            "native-fieldset-firefox-fieldset-fab-link-rest.png",
+            "native-fieldset-firefox-fieldset-fab-link-held.png"
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "cases": [
+        {
+          "id": "fieldset-fab-button",
+          "rest": {
+            "disabled": true,
+            "inks": 0
+          },
+          "held": {
+            "disabled": true,
+            "ownDisabled": false,
+            "inks": [
+              {
+                "opacity": "0.1",
+                "color": "color(srgb 0.203922 0.192157 0.227451 / 0.38)",
+                "display": "block",
+                "visibility": "visible",
+                "filter": "blur(20px)",
+                "transform": "matrix(1.048889, 0, 0, 1.048889, 0, 0)",
+                "rect": {
+                  "x": 54.431251525878906,
+                  "y": 666.4312744140625,
+                  "width": 83.13500213623047,
+                  "height": 83.13494873046875,
+                  "top": 666.4312744140625,
+                  "right": 137.56625366210938,
+                  "bottom": 749.5662231445312,
+                  "left": 54.431251525878906
+                },
+                "animations": [
+                  {
+                    "playState": "running",
+                    "time": 117
+                  }
+                ]
+              }
+            ],
+            "pointers": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointerType": "mouse"
+              }
+            ]
+          },
+          "events": [],
+          "cleanup": 0,
+          "images": [
+            "native-fieldset-webkit-fieldset-fab-button-rest.png",
+            "native-fieldset-webkit-fieldset-fab-button-held.png"
+          ]
+        },
+        {
+          "id": "explicit-disabled",
+          "rest": {
+            "disabled": true,
+            "inks": 0
+          },
+          "held": {
+            "disabled": true,
+            "ownDisabled": true,
+            "inks": [],
+            "pointers": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointerType": "mouse"
+              }
+            ]
+          },
+          "events": [],
+          "cleanup": 0,
+          "images": [
+            "native-fieldset-webkit-explicit-disabled-rest.png",
+            "native-fieldset-webkit-explicit-disabled-held.png"
+          ]
+        },
+        {
+          "id": "legend-fab-button",
+          "rest": {
+            "disabled": false,
+            "inks": 0
+          },
+          "held": {
+            "disabled": false,
+            "ownDisabled": false,
+            "inks": [
+              {
+                "opacity": "0.1",
+                "color": "rgb(73, 60, 108)",
+                "display": "block",
+                "visibility": "visible",
+                "filter": "blur(20px)",
+                "transform": "matrix(0.995556, 0, 0, 0.995556, 0, 0)",
+                "rect": {
+                  "x": 63.20902633666992,
+                  "y": 552.2090454101562,
+                  "width": 79.58221435546875,
+                  "height": 79.58221435546875,
+                  "top": 552.2090454101562,
+                  "right": 142.79124069213867,
+                  "bottom": 631.791259765625,
+                  "left": 63.20902633666992
+                },
+                "animations": [
+                  {
+                    "playState": "running",
+                    "time": 99
+                  }
+                ]
+              }
+            ],
+            "pointers": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointerType": "mouse"
+              }
+            ]
+          },
+          "events": [
+            {
+              "id": "legend-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 1887
+            }
+          ],
+          "cleanup": 0,
+          "images": [
+            "native-fieldset-webkit-legend-fab-button-rest.png",
+            "native-fieldset-webkit-legend-fab-button-held.png"
+          ]
+        },
+        {
+          "id": "fieldset-fab-link",
+          "rest": {
+            "disabled": false,
+            "inks": 0
+          },
+          "held": {
+            "disabled": false,
+            "ownDisabled": null,
+            "inks": [
+              {
+                "opacity": "0.1",
+                "color": "rgb(73, 60, 108)",
+                "display": "block",
+                "visibility": "visible",
+                "filter": "blur(20px)",
+                "transform": "matrix(1.004444, 0, 0, 1.004444, 0, 0)",
+                "rect": {
+                  "x": 519.8534545898438,
+                  "y": 667.8534545898438,
+                  "width": 80.29278564453125,
+                  "height": 80.29278564453125,
+                  "top": 667.8534545898438,
+                  "right": 600.146240234375,
+                  "bottom": 748.146240234375,
+                  "left": 519.8534545898438
+                },
+                "animations": [
+                  {
+                    "playState": "running",
+                    "time": 98
+                  }
+                ]
+              }
+            ],
+            "pointers": [
+              {
+                "type": "pointerdown",
+                "trusted": true,
+                "pointerType": "mouse"
+              }
+            ]
+          },
+          "events": [
+            {
+              "id": "fieldset-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 2550
+            }
+          ],
+          "cleanup": 0,
+          "images": [
+            "native-fieldset-webkit-fieldset-fab-link-rest.png",
+            "native-fieldset-webkit-fieldset-fab-link-held.png"
+          ]
+        }
+      ]
+    }
+  ],
+  "images": [
+    "native-fieldset-chromium-fieldset-fab-button-rest.png",
+    "native-fieldset-chromium-fieldset-fab-button-held.png",
+    "native-fieldset-chromium-held-scene.png",
+    "native-fieldset-chromium-explicit-disabled-rest.png",
+    "native-fieldset-chromium-explicit-disabled-held.png",
+    "native-fieldset-chromium-legend-fab-button-rest.png",
+    "native-fieldset-chromium-legend-fab-button-held.png",
+    "native-fieldset-chromium-fieldset-fab-link-rest.png",
+    "native-fieldset-chromium-fieldset-fab-link-held.png",
+    "native-fieldset-firefox-fieldset-fab-button-rest.png",
+    "native-fieldset-firefox-fieldset-fab-button-held.png",
+    "native-fieldset-firefox-held-scene.png",
+    "native-fieldset-firefox-explicit-disabled-rest.png",
+    "native-fieldset-firefox-explicit-disabled-held.png",
+    "native-fieldset-firefox-legend-fab-button-rest.png",
+    "native-fieldset-firefox-legend-fab-button-held.png",
+    "native-fieldset-firefox-fieldset-fab-link-rest.png",
+    "native-fieldset-firefox-fieldset-fab-link-held.png",
+    "native-fieldset-webkit-fieldset-fab-button-rest.png",
+    "native-fieldset-webkit-fieldset-fab-button-held.png",
+    "native-fieldset-webkit-held-scene.png",
+    "native-fieldset-webkit-explicit-disabled-rest.png",
+    "native-fieldset-webkit-explicit-disabled-held.png",
+    "native-fieldset-webkit-legend-fab-button-rest.png",
+    "native-fieldset-webkit-legend-fab-button-held.png",
+    "native-fieldset-webkit-fieldset-fab-link-rest.png",
+    "native-fieldset-webkit-fieldset-fab-link-held.png"
+  ],
+  "finishedAt": "2026-11-28T23:08:55.175Z"
+}

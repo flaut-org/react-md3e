@@ -1,0 +1,1291 @@
+{
+  "schemaVersion": 1,
+  "status": "paused_by_user",
+  "recordedAt": "2026-11-29T01:08:38.282Z",
+  "sourceCommit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "worktree": "/Users/abriginets/react-md3e",
+  "originalExpectedComponents": 77,
+  "completedReports": 40,
+  "completedIndependentOwners": 40,
+  "remainingComponents": 37,
+  "startedButUnfinishedOwners": 1,
+  "nextComponent": "CardActionArea",
+  "nextOwner": "/root/qa_card_action_area",
+  "nextCheckpoint": "test-results/ui-review/2026-11-28/card-action-area/checkpoint.json",
+  "nextComponentUiChecksExecuted": 0,
+  "resumeRequires": "An explicit user request; do not continue auditing or publish the backlog while paused.",
+  "originalRequest": "test-results/ui-review/2026-11-28/orchestration/original-user-request.md",
+  "commonAgentBrief": "test-results/ui-review/2026-11-28/orchestration/agent-brief.md",
+  "orchestrationContinuity": "test-results/ui-review/2026-11-28/orchestration/current-notes.md",
+  "remainingPlan": "test-results/ui-review/2026-11-28/orchestration/remaining-plan.md",
+  "completed": [
+    {
+      "component": "Button",
+      "slug": "button",
+      "owner": "qa_button",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/button/initial-inventory.md",
+          "sha256": "75fc41a7e06c0c32a3ebc5b22d90bf3c5dc4e1ad91a2407006fea2fc67c2193c"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/button/report.md",
+          "sha256": "345e31922abe1a407ad144c4431d36b1f783aef5ad70385bf5bfa6d901d48819"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/button/findings.json",
+          "sha256": "98a42d99e390c0af9e863019c57a8e314dda734ba19a47eb14e909b0a9dbb422"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/button/summary.json",
+          "sha256": "e29819bbdb05d4aa1f763df2777354de3a0e8594baf55ca9d9b0086f4947844d"
+        }
+      ]
+    },
+    {
+      "component": "Fab",
+      "slug": "fab",
+      "owner": "qa_fab",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/fab/initial-inventory.md",
+          "sha256": "78e4f92a7d86e1c94d9a1ce1d0ee614cd5362f71b65bccfb8dd549ac72675887"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/fab/report.md",
+          "sha256": "cae088f656f7838740434acc18f0c72d022570af5eb1857fd677acfa3e95e280"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/fab/findings.json",
+          "sha256": "202264b624665e60b5dc7413a5c10863840d54244c9f6b5a6a8d68925c666f06"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/fab/summary.json",
+          "sha256": "75f23db51bee58f720b97daf8630614960b6a5dd1d78024d86dc346f50b964fd"
+        }
+      ]
+    },
+    {
+      "component": "ExtendedFab",
+      "slug": "extended-fab",
+      "owner": "qa_extended_fab",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/extended-fab/initial-inventory.md",
+          "sha256": "71d9db3569659b10111d66382998a66f1a2c52ec5e39f8dc8b84a9e7aeca0042"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/extended-fab/report.md",
+          "sha256": "7b895bfe2ca3664f0da026ef9c8074f6b55add40ed4d95a25aaca834cddba0e6"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/extended-fab/findings.json",
+          "sha256": "b9e3676d49adf4d28e524dd1ae76c5f4b8dccd9428a9da5ce653aa788d3cfcc1"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/extended-fab/summary.json",
+          "sha256": "9a77e832f6df10aced948b0eee28cada9968f3f38d6581d8bf97ac24fe0eede6"
+        }
+      ]
+    },
+    {
+      "component": "FabMenu",
+      "slug": "fab-menu",
+      "owner": "qa_fab_menu",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/fab-menu/initial-inventory.md",
+          "sha256": "ff7db8b8a9c1cef98854db0d0bb18cd0c6765e2c40245141b066a24e2335846e"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/fab-menu/report.md",
+          "sha256": "c7beffff39689b3d3bf5edf904dd2c4935c1f2332c4b045d89b7e10e929ee0af"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/fab-menu/findings.json",
+          "sha256": "205edb119ec7120c0ff5fea455ae05a95ad182d71056af0f729b3439f3fd787f"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/fab-menu/summary.json",
+          "sha256": "677e560a3e1eee98e6db930287d4725312980cb47a1482e4cf522a743aecf4d6"
+        }
+      ]
+    },
+    {
+      "component": "FabMenuItem",
+      "slug": "fab-menu-item",
+      "owner": "qa_fab_menu_item",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/fab-menu-item/initial-inventory.md",
+          "sha256": "ecddffefe932a2bfd12b70183a30e720b9191ffb7a6cde488a7a06bed75f0e5b"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/fab-menu-item/report.md",
+          "sha256": "e8168436f9a2ada562bacd730a82f0c6373a4182498142e8feb7748beb6538bb"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/fab-menu-item/findings.json",
+          "sha256": "d6764c421890931c9b06bef63c52c273c4315795b4e90bf28a0fc856871c3feb"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/fab-menu-item/summary.json",
+          "sha256": "132a805a71f778755669e56b732672518c5a98e79c14f341921cf7759189faa9"
+        }
+      ]
+    },
+    {
+      "component": "SplitButton",
+      "slug": "split-button",
+      "owner": "qa_split_button",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/split-button/initial-inventory.md",
+          "sha256": "54423d71860d30f609619352c87618f9c4869df2ac1ac3a55ca953be556ff9ab"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/split-button/report.md",
+          "sha256": "ae561ce93b60d73cfe3bd05bc63455f89e22eeeb64633c4758b0e3770fdc7894"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/split-button/findings.json",
+          "sha256": "e81cd07efbe8f5756b3d9faf0d4ba53cce1cb40c1bae09cb1ed585278370bd01"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/split-button/summary.json",
+          "sha256": "776cb6b8966690af034d3a96c7c450f57057fb901e578cdf6212a605add9a696"
+        }
+      ]
+    },
+    {
+      "component": "Calendar",
+      "slug": "calendar",
+      "owner": "qa_calendar",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/calendar/initial-inventory.md",
+          "sha256": "920f521421156994f436322ae280548ef852d56d6fe6b5b9f96e60bd0af686de"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/calendar/report.md",
+          "sha256": "352070e943f204eb61530bc4721429fa6866b4186ecc4d7a637477a96517a643"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/calendar/findings.json",
+          "sha256": "f4776c4316221ec703772959c3d49eaaa222a886c6e3f1734bba7c304c9d31dd"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/calendar/summary.json",
+          "sha256": "2a731562b29b510bdf9e00bc8bf3e4cd2489d88bbd2aaa1e6b2ecbb439f320c3"
+        }
+      ]
+    },
+    {
+      "component": "CalendarDay",
+      "slug": "calendar-day",
+      "owner": "qa_calendar_day",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/calendar-day/initial-inventory.md",
+          "sha256": "00c2bc39566e88e1772bf4ed0d536735e6cd5f4469480d18b53488ac95b8d547"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/calendar-day/report.md",
+          "sha256": "f8bc0ebf4fd2cfbd5a1072ab3ad09d14530de4b69b9adad7117f3cc7ae4d3e4d"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/calendar-day/findings.json",
+          "sha256": "a38a07730db880a3c753b49928141bde8a36fb8c6998fba5dd0d5433e25b5e76"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/calendar-day/summary.json",
+          "sha256": "0d7251965e07340baf84af173753778894991de3f5c5c984ef33db56d8a92080"
+        }
+      ]
+    },
+    {
+      "component": "RangeCalendar",
+      "slug": "range-calendar",
+      "owner": "qa_range_calendar",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/range-calendar/initial-inventory.md",
+          "sha256": "96b4f81982711ca626b7ca0404ad9a11b2f0827eb530f9c91c3bdcdfbd32a085"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/range-calendar/report.md",
+          "sha256": "5435435d23aa5c917a8e5d77503edd930899b764c2b72d0b10e44be064df2a26"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/range-calendar/findings.json",
+          "sha256": "bb860904f693d012b41a3e5a66ed10b048cd9314daff20bc286d2dfce30e23ba"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/range-calendar/summary.json",
+          "sha256": "dc9678f7d4b9872dc02a371c7986935b9d668931061b613df444451514f97872"
+        }
+      ]
+    },
+    {
+      "component": "ThemeProvider",
+      "slug": "theme-provider",
+      "owner": "qa_theme_provider",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/theme-provider/initial-inventory.md",
+          "sha256": "ddbe8973bb15806363cbc2f1284ba033240c3531878be02d6058f66fea6526f9"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/theme-provider/report.md",
+          "sha256": "cba09abb8d2277b1795460108a5e04c861ca4148553bed370ca47cc6ce73dcef"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/theme-provider/findings.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/theme-provider/summary.json",
+          "sha256": "f8d5a40beb68d4b8f3e066762f10145543c91045042e03580b1da971d1b1d627"
+        }
+      ]
+    },
+    {
+      "component": "IconButton",
+      "slug": "icon-button",
+      "owner": "qa_icon_button",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/icon-button/initial-inventory.md",
+          "sha256": "ca9cded8e9734d3c9ca5da975106eb5152c60b5c4e2eb1d13fb0cedcf5572059"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/icon-button/report.md",
+          "sha256": "f91b0f93d561ccc900aacc781516e2f1774a05b3f161d3039e4eab5522febd10"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/icon-button/findings.json",
+          "sha256": "27562717b26151e7aeb5551ef64d5947dd4a37e02b121554c5b5c12c282d0066"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/icon-button/summary.json",
+          "sha256": "87cf80aa106e47a6b58703dd6831a3e5a9ce755745e452776bba9db74dd1d0f7"
+        }
+      ]
+    },
+    {
+      "component": "AppBar",
+      "slug": "app-bar",
+      "owner": "qa_app_bar",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/app-bar/initial-inventory.md",
+          "sha256": "f42e06f5d3fd46f8f3c7f7b8fc88a38cbe256d704335de4f45d444fe5d0053f9"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/app-bar/report.md",
+          "sha256": "58bb2c5e0488ef27ae609103040f765937dbc9e9e7e36a55d9b4c60871c8282a"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/app-bar/findings.json",
+          "sha256": "98791fee32d547f36719f6a635392847ddbcb36f80ade1e1f4bbc92721bec777"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/app-bar/summary.json",
+          "sha256": "2a03281bd66b758545a2753c18e3f74c93310f09cf29c59d7b796126a33e01cc"
+        }
+      ]
+    },
+    {
+      "component": "Dialog",
+      "slug": "dialog",
+      "owner": "qa_dialog",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog/initial-inventory.md",
+          "sha256": "4367d5c0270eed1dc760513d2f65d52d8e5547328ce04c348ffb140448dbcad5"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog/report.md",
+          "sha256": "7cd5e5bbff963630ddb1976e981b78cd029c696b1fdd6f1135c59fe8d643d9d6"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog/findings.json",
+          "sha256": "3ff6e067e288e00d1963d13ba9acd9960b98de4f18a04e43f5af527c094be2ab"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog/summary.json",
+          "sha256": "fc0b1ac66b68af33062ca81fde6bc8e7a564fc1c28a709399dea6fa2c8a0d06b"
+        }
+      ]
+    },
+    {
+      "component": "DialogTitle",
+      "slug": "dialog-title",
+      "owner": "qa_dialog_title",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog-title/initial-inventory.md",
+          "sha256": "0b8a573433a9fb1c669af72519c85ff8148a9f498da87413d7bb9e8563c9bf87"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog-title/report.md",
+          "sha256": "37d8e6f04576f4505f8513c2b516b361148a8764d39c719bb0535837d0f8c499"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog-title/findings.json",
+          "sha256": "709d1a17da179f05ce98d351774ade0388d3c4bbe026dc396705b320819a6964"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog-title/summary.json",
+          "sha256": "749a739b8c2fb02d0b3a2002009c072c53bee8386bd50a14407c62c37f12feb1"
+        }
+      ]
+    },
+    {
+      "component": "DialogContent",
+      "slug": "dialog-content",
+      "owner": "qa_dialog_content",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog-content/initial-inventory.md",
+          "sha256": "ede90337f278b1eff7d00a815ed3f88fd4779772d21e97ad3c5274ceffef7559"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog-content/report.md",
+          "sha256": "895017db0afdb59df619f13677b7535c5cfdfaf97cb55317690cb1056b3aeeba"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog-content/findings.json",
+          "sha256": "cb8090d4587247d3b7c1783f15cc42f9ece54b8c23830f4c89e24a4b8203ddf2"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog-content/summary.json",
+          "sha256": "5f2079f4cd23274b54c5a8af90a3cdb95297b9fb554a9d9c21619cfe945219ef"
+        }
+      ]
+    },
+    {
+      "component": "DialogContentText",
+      "slug": "dialog-content-text",
+      "owner": "qa_dialog_content_text",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog-content-text/initial-inventory.md",
+          "sha256": "21ad1339f07a3fe0ecb349b584c283782c68a2a30b7f1dd3aa1c0d0635ba3c57"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog-content-text/report.md",
+          "sha256": "9a0ff11d953c7cd8ff3508ab971db986d5311cfc75607e7ceafc0fbf6bab250d"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog-content-text/findings.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog-content-text/summary.json",
+          "sha256": "7e306457ba2b12be09ab31e672116d75cb551a6ed288edc5f22718fd775cdfaf"
+        }
+      ]
+    },
+    {
+      "component": "DialogActions",
+      "slug": "dialog-actions",
+      "owner": "qa_dialog_actions",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog-actions/initial-inventory.md",
+          "sha256": "10703277f0cf03e8212710e99cbb1dfafd49de675d71e89372eb4ae72c13cf63"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog-actions/report.md",
+          "sha256": "510dc73fc45229023f091397362348cec80c0428295788e57238192affc965cf"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog-actions/findings.json",
+          "sha256": "4a173232c3154c253f3ab29f7c2d67e006562b13b65e41236b2b73a09dd31ce1"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/dialog-actions/summary.json",
+          "sha256": "72fa2c673b0bb9ec542c0872089a495158534ff3982ac381e765b0ef52897901"
+        }
+      ]
+    },
+    {
+      "component": "List",
+      "slug": "list",
+      "owner": "qa_list",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/list/initial-inventory.md",
+          "sha256": "aadc3eed254edac620918b70037081dd29cb99e4c61776867842784f102793de"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/list/report.md",
+          "sha256": "6b3849d8e3f40203318d4921fc242df0d8a99fe5cbddde43bd087bbfd8ed19e7"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/list/findings.json",
+          "sha256": "23e7a056516010a9d85080e45096669626c38c9b644d859ad4f0258a12b6b070"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/list/summary.json",
+          "sha256": "59b024ef786f96e3169f7ff365695f42d2e5e0ab699c476a53ed39d327714923"
+        }
+      ]
+    },
+    {
+      "component": "ListItem",
+      "slug": "list-item",
+      "owner": "qa_list_item",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/list-item/initial-inventory.md",
+          "sha256": "a123b0e1160dbaecc8cf1c003d90d00b2e1ee12c400d840c620ffa5cfe9fa2d6"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/list-item/report.md",
+          "sha256": "ec14972fdaaee12418efbe1cb2b9e69b17fbc93320f65069232db392255f6f96"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/list-item/findings.json",
+          "sha256": "6cc8c21b3e389c7524b90f746fb1205b6a69c74051bd98fec42058717c90c39c"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/list-item/summary.json",
+          "sha256": "43099d7cc75f812a56f47f0808cbc12a68c74a94d1e3f901c08b51171d289b6d"
+        }
+      ]
+    },
+    {
+      "component": "Checkbox",
+      "slug": "checkbox",
+      "owner": "qa_checkbox",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/checkbox/initial-inventory.md",
+          "sha256": "780be2579f0680da0ac1dfcce314f5cf501f45037a1a9b8cc44bf13bfd4e99c0"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/checkbox/report.md",
+          "sha256": "6a745388a18b528bb5e5b043410d3c04d01aed0d333d763ff8d66390b7de9edc"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/checkbox/findings.json",
+          "sha256": "ae7656c7bd5dc9c46532b811f04727baade9d081527e80daa6a8d4eb18341afe"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/checkbox/summary.json",
+          "sha256": "8c394a5cbc2dbe912a91ab7e566e9c22cf391ac3ac9e99783ddd303f6d041edd"
+        }
+      ]
+    },
+    {
+      "component": "Switch",
+      "slug": "switch",
+      "owner": "qa_switch",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/switch/initial-inventory.md",
+          "sha256": "4dab5f4e769018a096216459f7bfb80f976af1b70f08fa70aa24545f96451d0c"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/switch/report.md",
+          "sha256": "43489dc96287547447b3fdc5c656dfbd23b7efc2f573e552702a2978b9ad3dea"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/switch/findings.json",
+          "sha256": "06fe2162aa362a3e57edd8039d62fe830385f4bfa5af6722df2635029effadfc"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/switch/summary.json",
+          "sha256": "a53485d569202f5b0f1b3e56fdd2edc7939dec27d31ac30d5b33d7a824cd8239"
+        }
+      ]
+    },
+    {
+      "component": "Slider",
+      "slug": "slider",
+      "owner": "qa_slider",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/slider/initial-inventory.md",
+          "sha256": "c2c8b779b1b33d20a8c92fc22a16b81a335121fd0d6d85dbb4000c1573a233e3"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/slider/report.md",
+          "sha256": "ec44c0b3951f9a4b05d97aff3147f1686ca342bf25995b40e8bb9b2246f74ffe"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/slider/findings.json",
+          "sha256": "ba72eeb7ca2d635c1ed4b54766b62cab53cf8397781f7098416ee6a6342469a9"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/slider/summary.json",
+          "sha256": "ab0d67289e9ff3af9e42e72d01aec84c0fd201a2ae19a1293682ebbec78ed446"
+        }
+      ]
+    },
+    {
+      "component": "Radio",
+      "slug": "radio",
+      "owner": "qa_radio",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/radio/initial-inventory.md",
+          "sha256": "4bc8ba0db559eb120133bb703a9f89f6e6c9c8a120dafd80eaa3f49446094f8b"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/radio/report.md",
+          "sha256": "6b99ab1adff5d159450f25371cce4a8f0aadd58a58198021bef96fe51030e833"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/radio/findings.json",
+          "sha256": "94a9f9a022e268244caec61aa06b376ff1627f67102a06f947c528ca2ce81891"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/radio/summary.json",
+          "sha256": "a8f7a5cf73e65a125b49b1f853223c2a3956ec615398140d805df235f7fbea70"
+        }
+      ]
+    },
+    {
+      "component": "RadioGroup",
+      "slug": "radio-group",
+      "owner": "qa_radio_group",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/radio-group/initial-inventory.md",
+          "sha256": "8f56514c88cbe1aeb66e77eac4ec0a2f37a72206b23273a1cd7747f33f183f3a"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/radio-group/report.md",
+          "sha256": "78654dfaae77bda3fb24d4444e89fe9a1b20f6874fd85034c190f1a12ffb805f"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/radio-group/findings.json",
+          "sha256": "2d738e98a87362ebc7a1b51cdca18fb34393d1c85d47393783d0987cc4e58b1e"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/radio-group/summary.json",
+          "sha256": "8b266d4c4bf3dc2ba1d81f3571b62bea2572054b534e1597b671e8ff77bfbcc5"
+        }
+      ]
+    },
+    {
+      "component": "Avatar",
+      "slug": "avatar",
+      "owner": "qa_avatar",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/avatar/initial-inventory.md",
+          "sha256": "befb5d567498386b39d897ceffebd25375d402eacbf02c4a0c19665e9f76de73"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/avatar/report.md",
+          "sha256": "53b53f53c454997cb80c5b6220c881abb61c96bb96cafebe0bf941501b19c2e9"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/avatar/findings.json",
+          "sha256": "911952f5f797c28ed1f4977e24fea0139eefd0c51667e6519ed028f7c69b61b5"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/avatar/summary.json",
+          "sha256": "45abca06dcd14693825cb3411ab95080bdc47fc4dfbc1af74d06f5e6a06bcc18"
+        }
+      ]
+    },
+    {
+      "component": "Badge",
+      "slug": "badge",
+      "owner": "qa_badge",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/badge/initial-inventory.md",
+          "sha256": "530059e41073d8b97974c1db743a04e8b4c941d4263e587d67e30871c4ebe669"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/badge/report.md",
+          "sha256": "d90877e7b6b0d7893d56657ea76bd42ac5bd2905a7348586c5cfe18d3217dee1"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/badge/findings.json",
+          "sha256": "f9fd10f80a4e5a8fcab4d612f584c7c9b6639cbf5286a910a9e96cdaad6d1088"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/badge/summary.json",
+          "sha256": "82942d55cdd0a9a3b84217658ed84047b324c6edc18b0b8d4df78d89acc61f9a"
+        }
+      ]
+    },
+    {
+      "component": "TextField",
+      "slug": "text-field",
+      "owner": "qa_text_field",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/text-field/initial-inventory.md",
+          "sha256": "22fe009b43785bb38d810593b2156a99ab5c61728263c5560bebaaac9884416f"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/text-field/report.md",
+          "sha256": "4c43e62d074b6cb416017f473ad8ebeff74128c0596ce9317d725c83f1a3d334"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/text-field/findings.json",
+          "sha256": "eb160c3e39bd0e5fb5047f0c427b6ee409b0a3d7d5fe7d64f1690971e49854fe"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/text-field/summary.json",
+          "sha256": "2166c0621da6e66889a9911a921622bd242b904898845d595da8b8a442a403ec"
+        }
+      ]
+    },
+    {
+      "component": "Autocomplete",
+      "slug": "autocomplete",
+      "owner": "qa_autocomplete",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/autocomplete/initial-inventory.md",
+          "sha256": "5a4261aa8dd5bc72736abe761901a53a77a9a8ad08c82297721d1a5ce6aca67b"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/autocomplete/report.md",
+          "sha256": "493e97a66d9874856a3c4df9d74490bfa459b88188036b4bd37fee5b849dba47"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/autocomplete/findings.json",
+          "sha256": "0f68a930d26f9f5b80f32155f0501965b092b143bd8a7803bdd731300988b2e6"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/autocomplete/summary.json",
+          "sha256": "eaf83da3abfed12bcd60b9bfe80fa48fabab199142454c189b138214c5dcc5c8"
+        }
+      ]
+    },
+    {
+      "component": "Popover",
+      "slug": "popover",
+      "owner": "qa_popover",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/popover/initial-inventory.md",
+          "sha256": "f662548ac9010852cfc3d8c1d997089871a7f1883749afa6cd9d84322b80b03e"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/popover/report.md",
+          "sha256": "9a946be9a6f46d39a28e74b202c1d207abf5708dbb8feb1f080d351f504d54c1"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/popover/findings.json",
+          "sha256": "05021dae33824a61db60d9e9d9f283004186ce2ca05e6229118898f11507ae2f"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/popover/summary.json",
+          "sha256": "69a43781ed6d3428a6d0df092fb2809afe942673c362095e9f37892b7c1385ec"
+        }
+      ]
+    },
+    {
+      "component": "Surface",
+      "slug": "surface",
+      "owner": "qa_surface",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/surface/initial-inventory.md",
+          "sha256": "d8a94f3d13f722baa5fb3f50e6a2c5647ca03059bc4e5590b268345142d76243"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/surface/report.md",
+          "sha256": "e302f43cc16d49e23c02597a2371cf868769fdd6db1eada098059919814b061f"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/surface/findings.json",
+          "sha256": "f3e347ac60b1ca74b3a4ce26663e2feeec0be237710d531a432643c3e565af69"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/surface/summary.json",
+          "sha256": "aa4332ca98ce4b2aefc963739063b40efec518de776910d345f1b639696b1f72"
+        }
+      ]
+    },
+    {
+      "component": "Card",
+      "slug": "card",
+      "owner": "qa_card",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/card/initial-inventory.md",
+          "sha256": "f9aa654632c654e3056b74f9f66fd4381cd75a8d0248981e2589adc231275ec6"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/card/report.md",
+          "sha256": "063dc862ff9c6b56c9a8e0c20f953aeb404756a7907b6dfffce9eeb0472fa5a7"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/card/findings.json",
+          "sha256": "a897d33e65bac892d955b6fe804e67005b9408f902297f963f9a0d5b443deeb0"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/card/summary.json",
+          "sha256": "84280bd42a48a10a44a0c78900d26da745197eeb4c88f2a7d3ba449f8f19e2db"
+        }
+      ]
+    },
+    {
+      "component": "CardContent",
+      "slug": "card-content",
+      "owner": "qa_card_content",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/card-content/initial-inventory.md",
+          "sha256": "7b169f017d46d9b65fd0a9aa01817fd688462a47bbc4a5c2edddee2e09f9d5f2"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/card-content/report.md",
+          "sha256": "b2b48b6580811d894a82baed0792726f1bb49f5eada3230aa84039a3b1b5a6ba"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/card-content/findings.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/card-content/summary.json",
+          "sha256": "494205b91e798bc5327f24cb661ae389a36097013615fd61e728f7fcad3329f8"
+        }
+      ]
+    },
+    {
+      "component": "CardActions",
+      "slug": "card-actions",
+      "owner": "qa_card_actions",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/card-actions/initial-inventory.md",
+          "sha256": "61432d345c42d07ef7cae29d2b0f51e5329f469d0cab0d256e4ca88ef9278649"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/card-actions/report.md",
+          "sha256": "7a08ef38dc6817d778b4058aa2a86bddd45fe8e622df340a1bc5abeb251ae007"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/card-actions/findings.json",
+          "sha256": "ab60334d9184acb93074539a077dbdbe7422d78eaba4620d43a39b2b39226691"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/card-actions/summary.json",
+          "sha256": "7138885d3ac382433a38a7b581ded2d1853ac9baf4add9d759a530af1b211ecd"
+        }
+      ]
+    },
+    {
+      "component": "CardMedia",
+      "slug": "card-media",
+      "owner": "qa_card_media",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/card-media/initial-inventory.md",
+          "sha256": "875b44264ffe691591b20b42d010a657d724f43a6d9da23c0caf96e8161050b6"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/card-media/report.md",
+          "sha256": "690b0547d17af3f31ef83b1dc0fab802b11d6147cb47d3043464323c9b3ef8c3"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/card-media/findings.json",
+          "sha256": "23123ae6f87fd35dee73c0c276a323bb01bde74bacd5eafd7ba53a84b0da6871"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/card-media/summary.json",
+          "sha256": "8f9e3b127f0f01a7845abbaec79a027d647406cb2a855d7e74157a3168ebf28d"
+        }
+      ]
+    },
+    {
+      "component": "Shape",
+      "slug": "shape",
+      "owner": "qa_shape",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/shape/initial-inventory.md",
+          "sha256": "00dd1ee6890a3b9cabb52fbbf925c5fb9f7140eadc6aff06a7d9f0605961ce43"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/shape/report.md",
+          "sha256": "3466da1551283307a2d5021d880eb7847c48928594485e48d5a05f9bc22b3a98"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/shape/findings.json",
+          "sha256": "cc13fb7d13400aff961881dfe56d583c79182ef0aced0b28e20fec3a9230a23a"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/shape/summary.json",
+          "sha256": "27534f0832f36ceff4dd702d80a3255205e94f3653e60302cda8dbf149389c43"
+        }
+      ]
+    },
+    {
+      "component": "Typography",
+      "slug": "typography",
+      "owner": "qa_typography",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/typography/initial-inventory.md",
+          "sha256": "230095f67d25e1ea200da87ceea0e685b1d3b915953402f135c97f21cbdf5120"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/typography/report.md",
+          "sha256": "51ba6d41b349f40426b849c0548deea62c80b0320aa59e786bbd152884426408"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/typography/findings.json",
+          "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/typography/summary.json",
+          "sha256": "66587c451766ef6eab407cb263be6137f6f3e4367622f2c08f246047ef0e33d2"
+        }
+      ]
+    },
+    {
+      "component": "Skeleton",
+      "slug": "skeleton",
+      "owner": "qa_skeleton",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/skeleton/initial-inventory.md",
+          "sha256": "3dc1f8a1f67debbbf3b255175e30b0ac95de30ba3487d41c600323887a6711e4"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/skeleton/report.md",
+          "sha256": "56d1c4b196bcf1cb53cd6bb83bc541e3e0d4670a1ac1102f365fcea217702f87"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/skeleton/findings.json",
+          "sha256": "56e9aeb45ad6183acba05ea629bb6eb3eb5ece35956852068a4e9397b11a62b1"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/skeleton/summary.json",
+          "sha256": "237251af3ea7047452ca42d350dc704b080043449d656c67a23c941fdb043135"
+        }
+      ]
+    },
+    {
+      "component": "Divider",
+      "slug": "divider",
+      "owner": "qa_divider",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/divider/initial-inventory.md",
+          "sha256": "0041b2ac28180166587d15dad3dcbe26021192533f6e90c4071e446ce7167bb0"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/divider/report.md",
+          "sha256": "11eaab60b3c4334b28a3d40afa36f255fabf8b240575732206dd1ec7921ff046"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/divider/findings.json",
+          "sha256": "ef9c07dcdd532c773f63e81aeb1b064d8a12c59455ce08fc4e72c26d6b45e44b"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/divider/summary.json",
+          "sha256": "acaa72f822f875c5ce7d9ceedab03ec59e045e1e0b23a908db454f410f4743b4"
+        }
+      ]
+    },
+    {
+      "component": "Tooltip",
+      "slug": "tooltip",
+      "owner": "qa_tooltip",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/tooltip/initial-inventory.md",
+          "sha256": "b4be74b17322846303800e93c414a008a296b3d836e61f144c4b83886036d023"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/tooltip/report.md",
+          "sha256": "21db8c4bb9e6012cd7b08575a99cde5d577a435f95902c022323a356dc6dd95b"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/tooltip/findings.json",
+          "sha256": "050ef2009ad3d91eb1afb0469564e0879c3e95d4edbb03235891dda8349e1494"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/tooltip/summary.json",
+          "sha256": "26c45a3d58abd1bf2efae7168fd8f6d16e667754f64eeaf6de1e708a4f466157"
+        }
+      ]
+    },
+    {
+      "component": "Menu",
+      "slug": "menu",
+      "owner": "qa_menu",
+      "deliverables": [
+        {
+          "path": "test-results/ui-review/2026-11-28/menu/initial-inventory.md",
+          "sha256": "00ddddd112175d09084125c79d6aaaa76e6d2294a789fe405b64662d2c5acefc"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/menu/report.md",
+          "sha256": "f32ad5de904d23dac9d59ee688c35f67ed8abbd044f6b4fbc83689675e45051a"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/menu/findings.json",
+          "sha256": "3a4ab64b609ab0e30fdad1d01c58ad70fcd0a44446320d2e6c72ccf51fb771d1"
+        },
+        {
+          "path": "test-results/ui-review/2026-11-28/menu/summary.json",
+          "sha256": "b41463a225a990f35d672713e2dd0ac053708d2ddb5e77b026c6f6a256e1de3a"
+        }
+      ]
+    }
+  ],
+  "unfinished": [
+    {
+      "component": "PopoverClose",
+      "slug": "popover-close",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "CardActionArea",
+      "slug": "card-action-area",
+      "status": "checkpointed",
+      "owner": "qa_card_action_area"
+    },
+    {
+      "component": "Search",
+      "slug": "search",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "SearchBar",
+      "slug": "search-bar",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "Collapsible",
+      "slug": "collapsible",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "ButtonGroup",
+      "slug": "button-group",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "ButtonGroupButton",
+      "slug": "button-group-button",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "SegmentedButton",
+      "slug": "segmented-button",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "ButtonSegment",
+      "slug": "button-segment",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "BottomSheet",
+      "slug": "bottom-sheet",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "SideSheet",
+      "slug": "side-sheet",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "Snackbar",
+      "slug": "snackbar",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "LoadingIndicator",
+      "slug": "loading-indicator",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "ProgressIndicator",
+      "slug": "progress-indicator",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "MenuItem",
+      "slug": "menu-item",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "MenuCheckboxItem",
+      "slug": "menu-checkbox-item",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "MenuRadioItem",
+      "slug": "menu-radio-item",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "MenuRadioGroup",
+      "slug": "menu-radio-group",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "MenuGroup",
+      "slug": "menu-group",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "MenuDivider",
+      "slug": "menu-divider",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "MenuSubmenu",
+      "slug": "menu-submenu",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "Tabs",
+      "slug": "tabs",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "TabList",
+      "slug": "tab-list",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "Tab",
+      "slug": "tab",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "TabPanel",
+      "slug": "tab-panel",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "NavigationBar",
+      "slug": "navigation-bar",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "NavigationRail",
+      "slug": "navigation-rail",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "NavigationDrawer",
+      "slug": "navigation-drawer",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "NavigationItem",
+      "slug": "navigation-item",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "Chip",
+      "slug": "chip",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "ChipSet",
+      "slug": "chip-set",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "Toolbar",
+      "slug": "toolbar",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "ToolbarOverflow",
+      "slug": "toolbar-overflow",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "DateField",
+      "slug": "date-field",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "DateRangeField",
+      "slug": "date-range-field",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "DatePicker",
+      "slug": "date-picker",
+      "status": "pending",
+      "owner": null
+    },
+    {
+      "component": "DateRangePicker",
+      "slug": "date-range-picker",
+      "status": "pending",
+      "owner": null
+    }
+  ],
+  "statistics": {
+    "generatedAt": "2026-11-29T01:07:15.898Z",
+    "draft": true,
+    "expectedComponents": 77,
+    "completedComponents": 40,
+    "independentAgents": 40,
+    "rawFindings": 120,
+    "consolidatedProblems": 69,
+    "createdIssues": 0,
+    "verifiedIssues": 0,
+    "independentlyViewedImages": 1361,
+    "categoryCounts": {
+      "accessibility": 10,
+      "visual defect": 9,
+      "API inconsistency": 5,
+      "bug": 13,
+      "specification deviation": 3,
+      "improvement": 13,
+      "investigation": 8,
+      "nice-to-have": 2,
+      "missing feature": 6
+    },
+    "severityCounts": {
+      "high": 5,
+      "medium": 29,
+      "low": 35
+    },
+    "confidenceCounts": {
+      "confirmed": 40,
+      "proposal": 21,
+      "investigation": 8
+    }
+  },
+  "issueCreation": {
+    "created": 0,
+    "evidencePublished": false,
+    "issueTemplate": ".github/ISSUE_TEMPLATE/ui-qa-audit.md",
+    "previewManifest": "test-results/ui-review/2026-11-28/catalog/issue-preview-manifest.json",
+    "finalDeduplication": "pending after all 77 reports and refreshed open/closed GitHub inventory",
+    "targetMilestone": "https://github.com/flaut-org/react-md3e/milestone/1"
+  },
+  "services": {
+    "storybook": {
+      "url": "http://127.0.0.1:6106",
+      "status": "stopped",
+      "stoppedAt": "2026-11-29T01:07:15.807Z",
+      "exitCode": 130,
+      "reason": "User requested pause at 40 completed reports; all owner browsers and sessions closed.",
+      "previousSessionId": 67217,
+      "restartCommand": "asdf exec npm run serve:storybook -- --port 6106",
+      "restartWorkingDirectory": "/Users/abriginets/react-md3e"
+    },
+    "diagnosticVite": {
+      "url": "http://127.0.0.1:6206",
+      "config": "test-results/ui-review/2026-11-28/orchestration/harness.vite.config.mjs",
+      "note": "Vite default ignores test-results watcher; use fresh immutable fixture module versions",
+      "status": "stopped",
+      "stoppedAt": "2026-11-29T01:07:15.807Z",
+      "exitCode": 130,
+      "reason": "User requested pause at 40 completed reports; all owner browsers and sessions closed.",
+      "previousSessionId": 92070,
+      "restartCommand": "asdf exec npm exec -- vite --config test-results/ui-review/2026-11-28/orchestration/harness.vite.config.mjs",
+      "restartWorkingDirectory": "/Users/abriginets/react-md3e"
+    },
+    "productionNext": {
+      "url": "http://127.0.0.1:3100",
+      "status": "stopped",
+      "stoppedAt": "2026-11-29T01:07:15.807Z",
+      "exitCode": 130,
+      "reason": "User requested pause at 40 completed reports; all owner browsers and sessions closed.",
+      "previousSessionId": 19109,
+      "restartCommand": "asdf exec npm run start --workspace=@react-md3e/next-fixture -- --port 3100",
+      "restartWorkingDirectory": "/Users/abriginets/react-md3e"
+    }
+  },
+  "environment": {
+    "sourceCommit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+    "packageVersion": "1.0.0-alpha.3",
+    "os": "macOS 27.2.1",
+    "architecture": "arm64",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "playwright": "1.64.1",
+    "browsers": {
+      "chromium": "156.0.8078.4",
+      "firefox": "157.0",
+      "webkit": "27.2"
+    },
+    "services": {
+      "storybook": 6106,
+      "diagnosticVite": 6206,
+      "productionNext": 3100
+    },
+    "checks": {
+      "package": "PASS:1715 packed files",
+      "http": "PASS:14 tests",
+      "uiContract": "PASS:8 tests"
+    }
+  },
+  "limitations": [
+    "40 reports are complete; only executed finite checks may be PASS. Preserve individual UNVERIFIED statements.",
+    "Canonical Linux visual comparison not executed; only its isolated checkout and Docker image were prepared.",
+    "Full npm run check, actual screen readers and physical mobile Safari/Android are not verified.",
+    "Two provisional cross-component investigation pairings are intentionally deferred in deferred-consolidation.json."
+  ],
+  "backup": {
+    "archive": "react-md3e-ui-qa-40-reports-2026-11-29.tgz",
+    "receipt": "docs/testing/qa-audit-2026-11-28-checkpoint.archive.json",
+    "includes": [
+      "test-results/ui-review/2026-11-28",
+      "docs/testing/qa-audit-2026-11-28-checkpoint.md",
+      ".github/ISSUE_TEMPLATE/ui-qa-audit.md"
+    ],
+    "storage": "local workspace; ignored *.tgz. Not a published GitHub attachment."
+  },
+  "changes": {
+    "componentImplementation": false,
+    "productTests": false,
+    "visualBaselines": false,
+    "issueTemplate": true,
+    "checkpointDocumentation": true,
+    "gitCommitCreated": false,
+    "githubIssuesCreated": false
+  }
+}

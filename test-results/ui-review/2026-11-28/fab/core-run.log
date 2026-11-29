@@ -1,0 +1,212 @@
+{
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "platform": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "platform": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "platform": "darwin",
+      "arch": "arm64"
+    }
+  ],
+  "firstUiCheckAt": "2026-11-28T19:40:54.462Z",
+  "checks": [
+    {
+      "browser": "chromium",
+      "name": "built Storybook sizes",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "name": "harness version and refs",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "name": "sizes and centered icon geometry",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "name": "native semantics names and disabled state",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "name": "mouse keyboard repeated activation and cancellation",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "name": "native forms",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "name": "focus Tab skips disabled and names",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "name": "fit parent hit testing and icon contrast",
+      "status": "FAIL",
+      "error": "Error: Constrained target occluded"
+    },
+    {
+      "browser": "chromium",
+      "name": "Popover forwarding focus content and Escape",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "name": "nested Dialog integration focus and resize",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "name": "axe static consumer",
+      "status": "FAIL",
+      "error": "Error: [{\"id\":\"scrollable-region-focusable\",\"impact\":\"serious\",\"nodes\":[[\"pre\"]]}]"
+    },
+    {
+      "browser": "chromium",
+      "name": "RTL compact dark and enlarged text",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "name": "built Storybook sizes",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "name": "harness version and refs",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "name": "sizes and centered icon geometry",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "name": "native semantics names and disabled state",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "name": "mouse keyboard repeated activation and cancellation",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "name": "native forms",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "name": "focus Tab skips disabled and names",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "name": "fit parent hit testing and icon contrast",
+      "status": "FAIL",
+      "error": "Error: Constrained target occluded"
+    },
+    {
+      "browser": "firefox",
+      "name": "Popover forwarding focus content and Escape",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "name": "nested Dialog integration focus and resize",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "name": "axe static consumer",
+      "status": "FAIL",
+      "error": "Error: [{\"id\":\"scrollable-region-focusable\",\"impact\":\"serious\",\"nodes\":[[\"pre\"]]}]"
+    },
+    {
+      "browser": "firefox",
+      "name": "RTL compact dark and enlarged text",
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "name": "built Storybook sizes",
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "name": "harness version and refs",
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "name": "sizes and centered icon geometry",
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "name": "native semantics names and disabled state",
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "name": "mouse keyboard repeated activation and cancellation",
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "name": "native forms",
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "name": "focus Tab skips disabled and names",
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "name": "fit parent hit testing and icon contrast",
+      "status": "FAIL",
+      "error": "Error: Constrained target occluded"
+    },
+    {
+      "browser": "webkit",
+      "name": "Popover forwarding focus content and Escape",
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "name": "nested Dialog integration focus and resize",
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "name": "axe static consumer",
+      "status": "FAIL",
+      "error": "Error: [{\"id\":\"scrollable-region-focusable\",\"impact\":\"serious\",\"nodes\":[[\"pre\"]]}]"
+    },
+    {
+      "browser": "webkit",
+      "name": "RTL compact dark and enlarged text",
+      "status": "PASS"
+    }
+  ],
+  "console": []
+}

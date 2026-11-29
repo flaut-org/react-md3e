@@ -1,0 +1,167 @@
+[
+  {
+    "id": "IB-P01",
+    "component": "IconButton",
+    "title": "Document non-color state feedback for standard IconButton toggles",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "The standard variant correctly has no resting container. With an unchanged consumer-provided glyph, selected only changes its foreground hue; the invisible corner morph provides no resting shape cue. The public docs describe controlled selection/color/shape but do not explain that standard toggles should supply an alternate outlined/filled icon or equivalent visible state indication. This is a consumer-guidance improvement, not an established IconButton runtime defect or a request to rewrite arbitrary children. Focused source closure independently read the exact MD3 Guidelines, which explicitly support outlined/filled or selected-weight consumer artwork for toggle compositions across variants.",
+    "steps": [
+      "Render variant=\"standard\" selected={false} and selected={true} using the same filled SVG child and a stable accessible name.",
+      "Remove hover/focus and wait for state layers to settle; compare light and dark themes.",
+      "Compare the component selection instructions with the official Android example that changes the consumer icon artwork."
+    ],
+    "expected": "Documentation and a standard-toggle example explain how consumers provide a visible state cue beyond color, such as outlined vs filled icons, while retaining a stable aria-label and aria-pressed.",
+    "actual": "With identical paths and transparent resting surfaces/borders, the selected/unselected foreground luminance ratios are1.0012:1 (material light),1.3518:1 (material dark), and1.5134:1 (expressive dark). The generic shape instruction does not make that unchanged standard-icon composition visibly distinct beyond hue. The library already permits consumers to supply appropriate alternate artwork.",
+    "environment": "macOS arm64; HEAD7d51532e4ab8785c9ccca063079a47de7272f435; Chromium156.0.8078.4, Firefox157.0, WebKit27.2; built public root/subpath consumers; light/dark/expressive scopes.",
+    "invariantIds": [
+      "IB-14",
+      "IB-03",
+      "IB-06"
+    ],
+    "sources": [
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+        "note": "SC1.4.1 requires a visible alternative to hue when color conveys information; significant luminance difference can provide an additional distinction."
+      },
+      {
+        "url": "https://developer.android.com/develop/ui/compose/components/icon-button",
+        "note": "Official toggle examples use consumer-supplied outline/filled artwork; updated2026-11-18."
+      },
+      {
+        "url": "https://m3.material.io/components/icon-buttons/specs",
+        "note": "Accessed in real browser2026-11-28; standard container invisible at rest and state colors use onSurfaceVariant/primary."
+      },
+      {
+        "url": "https://m3.material.io/components/icon-buttons/guidelines",
+        "note": "Direct actual-browser article read2026-11-28: toggle glyph should switch outlined/unselected to filled/selected, or heavier selected weight. Consumer artwork ownership remains unchanged."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/icon-button/chromium/standard-guidance-rest-light.png",
+      "test-results/ui-review/2026-11-28/icon-button/chromium/standard-guidance-rest-dark.png",
+      "test-results/ui-review/2026-11-28/icon-button/rest-state-evidence.json",
+      "test-results/ui-review/2026-11-28/icon-button/chromium/investigation.json",
+      "test-results/ui-review/2026-11-28/icon-button/source-access-control.json"
+    ],
+    "rootCause": "Consumer artwork is intentionally outside component ownership. The standard resting surface is transparent, so container corner changes cannot provide a visible selection cue. Current generic toggle documentation does not call out this consumer requirement.",
+    "suggestedSolution": "Add standard-toggle guidance and a stable-name example that switches consumer children between outlined and filled icons, or supplies another visible state indicator. Keep runtime icon ownership with the consumer.",
+    "acceptanceCriteria": [
+      "Document the standard variant resting-container limitation and consumer non-color state feedback responsibility.",
+      "Include an accessible controlled standard-toggle example with stable name and visibly different selected/unselected artwork.",
+      "Keep existing MD3 color roles and consumer children API; no mandatory runtime icon substitution."
+    ],
+    "regressionRecommendations": [
+      "Review the documented standard-toggle example at rest in light/dark and without color differentiation.",
+      "Assert stable accessible name/aria-pressed and inspect the actual rendered icon-path or alternative state indication rather than only color."
+    ],
+    "affectedComponents": [
+      "IconButton"
+    ]
+  },
+  {
+    "id": "IB-D01",
+    "component": "IconButton",
+    "title": "Ordinary hidden IconButton remains visible and interactive under default styles",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "IconButton accepts the ordinary native hidden prop, but its default display:inline-flex overrides browser hiding. Direct and ref/DOM-forwarded hidden IconButtons remain rendered, accessible and operable. Equivalent bare and function-forwarded native buttons stay unrendered. This is independently reproduced in Chromium, Firefox and WebKit with no caller display override.",
+    "steps": [
+      "Render <IconButton hidden aria-label=\"Hidden action\"> with a decorative SVG using the built public package and default styles.",
+      "Render equivalent <button hidden> and a ref/DOM-forwarding native-button wrapper beside it.",
+      "Observe layout and use Tab, Enter, Space and mouse on the hidden IconButton.",
+      "Compare getClientRects, computed display, accessible snapshot and callback counts with the bare controls."
+    ],
+    "expected": "Ordinary hidden=true preserves native hiding: no rendered box, no exposed role/Tab stop, and no user activation. Deliberate caller CSS overrides and hidden=until-found are outside this finding.",
+    "actual": "In all3 engines, hidden IconButton controls have display:inline-flex,1 client rectangle and48×48px bounds; they appear in the role snapshot/Tab order and each receives1 Enter,1 Space and1 mouse callback. Both native controls have display:none,0 rects,0×0 bounds, no focus and0 callbacks.",
+    "environment": "HEAD7d51532e4ab8785c9ccca063079a47de7272f435; macOS arm64; Chromium156.0.8078.4, Firefox157.0, WebKit27.2;960×680; public subpath consumer; marker native-contract-1.",
+    "invariantIds": [
+      "IB-15",
+      "IB-16"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Ordinary Hidden state is unrendered; CSS authors must preserve intended hiding. Public IconButtonProps accepts hidden via native button props and docs promise native DOM behavior."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/icon-button/native-contract/chromium/hidden-native-comparison.png",
+      "test-results/ui-review/2026-11-28/icon-button/native-contract/firefox/hidden-native-comparison.png",
+      "test-results/ui-review/2026-11-28/icon-button/native-contract/webkit/hidden-native-comparison.png",
+      "test-results/ui-review/2026-11-28/icon-button/native-contract-control.json",
+      "test-results/ui-review/2026-11-28/icon-button/native-contract-raw.json"
+    ],
+    "rootCause": "The compiled IconButton root sets display:inline-flex without preserving ordinary [hidden] styling, overriding the user-agent hidden display:none rule. The hidden attribute itself is correctly forwarded.",
+    "suggestedSolution": "Preserve ordinary native hidden semantics in default compiled IconButton presentation while keeping hidden=until-found and explicit consumer styling decisions distinct. Consolidate with independently evidenced shared default-display defects if other owners confirm the same mechanism.",
+    "acceptanceCriteria": [
+      "Ordinary hidden direct/ref-forwarded IconButton has0 client rectangles and no visible space under default styles.",
+      "Hidden IconButton is absent from exposed role/Tab order and receives0 real Enter/Space/mouse activations.",
+      "Equivalent native controls still behave identically; visible and disabled IconButton semantics remain correct.",
+      "Do not require caller display:none or remove hidden from the accepted native props to hide the failure."
+    ],
+    "regressionRecommendations": [
+      "Add a native-semantics regression with the public hidden prop and an equivalent bare HTML control.",
+      "Check actual geometry, focus/role exposure and real keyboard/pointer callbacks in all3 engines.",
+      "Include ref/DOM-forwarded native-button wrapper; do not bypass rejected polymorphic APIs or weaken assertions."
+    ],
+    "affectedComponents": [
+      "IconButton"
+    ]
+  },
+  {
+    "id": "IB-P02",
+    "component": "IconButton",
+    "title": "Document Tooltip composition for web IconButton actions",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "Official web guidance expects an action tooltip, but the IconButton document never mentions the existing public Tooltip composition. IconButton intentionally owns the native action and consumer icon/name rather than an automatic tooltip API. A brief composition example can make the complete web usage clear without changing runtime behavior.",
+    "steps": [
+      "Read docs/components/icon-button.md: its standalone example and API document accessible naming but contain0 Tooltip mentions.",
+      "Compare the exact official IconButton Accessibility Hover guidance.",
+      "Use the existing native-ref-forwarding IconButton inside public Tooltip, already demonstrated by the original real-Tab/hover integration controls."
+    ],
+    "expected": "IconButton documentation explains when/how to wrap the action in Tooltip with concise action text and a stable accessible name.",
+    "actual": "The component document omits Tooltip guidance despite a supported public wrapper and the direct MD3 web accessibility expectation. Original composition controls show that a wrapper can provide the description correctly.",
+    "environment": "Audit HEAD7d51532e4ab8785c9ccca063079a47de7272f435; exact official article read in actual Chromium2026-11-28; prior Tooltip+IconButton keyboard/hover integration in3 engines.",
+    "invariantIds": [
+      "IB-17",
+      "IB-09"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/icon-buttons/accessibility",
+        "note": "Exact linked article accessed HTTP200 and read in real Chromium; Hover guidance expects action-label tooltips on web."
+      },
+      {
+        "url": "https://m3.material.io/components/icon-buttons/guidelines",
+        "note": "Hover tooltip text describes the action rather than merely naming the icon."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/icon-button/documentation-contract-control.json",
+      "test-results/ui-review/2026-11-28/icon-button/source-access-control.json",
+      "test-results/ui-review/2026-11-28/icon-button/firefox/investigation-tooltip-keyboard.png"
+    ],
+    "rootCause": "Documentation gap between standalone native IconButton usage and available Tooltip composition; automatic tooltip behavior is not part of the current public IconButton API.",
+    "suggestedSolution": "Add a public Tooltip wrapping example and a concise link to Tooltip guidance, preserving independent accessible naming and current consumer ownership.",
+    "acceptanceCriteria": [
+      "Document concise action text, independent stable accessible name and supported Tooltip wrapper.",
+      "Avoid implying that aria-label alone displays a visual tooltip or that automatic tooltips already exist.",
+      "Retain intended IconButton native/ref behavior and supported keyboard Tooltip composition."
+    ],
+    "regressionRecommendations": [
+      "Verify the documented example with real Tab and pointer hover and inspect tooltip text/name.",
+      "Keep tooltip lifecycle investigations separate from this documentation proposal."
+    ],
+    "affectedComponents": [
+      "IconButton"
+    ]
+  }
+]

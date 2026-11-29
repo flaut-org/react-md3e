@@ -1,0 +1,126 @@
+[
+  {
+    "q": "scene=colors",
+    "all": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ],
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#ff0000",
+                  "bgColor": "#ffff00",
+                  "contrastRatio": 3.72,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<button id=\"native-fc\" style=\"color: red; background: yellow;\">Native forced color</button>",
+                    "target": [
+                      "#native-fc"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.72 (foreground color: #ff0000, background color: #ffff00, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button id=\"native-fc\" style=\"color: red; background: yellow;\">Native forced color</button>",
+            "target": [
+              "#native-fc"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.72 (foreground color: #ff0000, background color: #ffff00, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "toolbar": [],
+    "roles": "- toolbar \"Color commands\":\n  - button \"Standard action\"\n  - button \"Selected action\" [pressed]\n  - button \"Unselected action\"\n  - button \"Disabled action\" [disabled]\n  - button \"Text action\"\n  - separator\n  - button \"Create\""
+  },
+  {
+    "q": "scene=colors&dark=1&color=vibrant&brand=custom",
+    "all": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ],
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#ff0000",
+                  "bgColor": "#ffff00",
+                  "contrastRatio": 3.72,
+                  "fontSize": "8.3pt (11px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<button id=\"native-fc\" style=\"color: red; background: yellow;\">Native forced color</button>",
+                    "target": [
+                      "#native-fc"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 3.72 (foreground color: #ff0000, background color: #ffff00, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<button id=\"native-fc\" style=\"color: red; background: yellow;\">Native forced color</button>",
+            "target": [
+              "#native-fc"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.72 (foreground color: #ff0000, background color: #ffff00, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "toolbar": [],
+    "roles": "- toolbar \"Color commands\":\n  - button \"Standard action\"\n  - button \"Selected action\" [pressed]\n  - button \"Unselected action\"\n  - button \"Disabled action\" [disabled]\n  - button \"Text action\"\n  - separator\n  - button \"Create\""
+  }
+]

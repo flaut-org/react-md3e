@@ -1,0 +1,64 @@
+import { chromium, firefox, webkit } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import assert from 'node:assert/strict';
+import { writeFile } from 'node:fs/promises';
+import path from 'node:path';
+
+const dir = path.resolve('test-results/ui-review/2026-11-28/menu-divider');
+const base = 'http://127.0.0.1:6206/test-results/ui-review/2026-11-28/menu-divider/harness-v1.html';
+const records = [];
+const simplify = (axe) => ({ violations: axe.violations.map(({ id, impact, description, nodes }) => ({ id, impact, description, nodes: nodes.map(({ target, html, failureSummary, any, all, none }) => ({ target, html, failureSummary, any, all, none })) })), passes: axe.passes.length, incomplete: axe.incomplete.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) })) });
+for (const [name, engine] of [['chromium', chromium], ['firefox', firefox], ['webkit', webkit]]) {
+  const browser = await engine.launch({ headless: true, ...(name === 'firefox' ? { env: { ...process.env, CFFIXED_USER_HOME: '/private/tmp/react-md3e-qa-firefox-menu-divider' } } : {}) });
+  const context = await browser.newContext({ viewport: { width: 1000, height: 760 }, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  await page.goto(`${base}?dark`, { waitUntil: 'networkidle' });
+  await page.locator('[data-harness-version="mdv1"]').waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator('#main-opener').click();
+  await page.waitForTimeout(700);
+  const full = simplify(await new AxeBuilder({ page }).analyze());
+  const scoped = simplify(await new AxeBuilder({ page }).include('[data-testid="main-divider"]').include('[data-testid="static-divider"]').analyze());
+  const menuSemantics = await page.getByTestId('main-popup').evaluate((node) => ({ html: node.outerHTML, labelledby: node.getAttribute('aria-labelledby'), labelNodeText: document.getElementById(node.getAttribute('aria-labelledby'))?.textContent, labelNodeHidden: document.getElementById(node.getAttribute('aria-labelledby'))?.hidden }));
+  const darkImage = path.join(dir, 'images', `${name}-dark-standard-crop.png`);
+  await page.getByTestId('main-popup').screenshot({ path: darkImage, animations: 'allow' });
+  await page.emulateMedia({ forcedColors: 'active' });
+  const forced = await page.evaluate(() => ({ media: matchMedia('(forced-colors: active)').matches, supports: CSS.supports('forced-color-adjust', 'none'), auto: { bg: getComputedStyle(document.querySelector('#forced-auto')).backgroundColor, color: getComputedStyle(document.querySelector('#forced-auto')).color }, none: { bg: getComputedStyle(document.querySelector('#forced-none')).backgroundColor, color: getComputedStyle(document.querySelector('#forced-none')).color }, line: getComputedStyle(document.querySelector('[data-testid="main-divider"]')).backgroundColor, surface: getComputedStyle(document.querySelector('[data-testid="main-popup"]')).backgroundColor }));
+  await page.getByTestId('main-popup').screenshot({ path: path.join(dir, 'images', `${name}-forced-crop.png`), animations: 'allow' });
+  await page.emulateMedia({ forcedColors: 'none' });
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(650);
+  await page.evaluate(() => {
+    const native = document.createElement('div');
+    native.id = 'bare-menu';
+    native.setAttribute('role', 'menu');
+    native.setAttribute('aria-labelledby', 'main-opener');
+    native.innerHTML = '<button role="menuitem">Native before</button><div role="separator" aria-orientation="horizontal"></div><button role="menuitem">Native after</button>';
+    document.body.append(native);
+  });
+  const bare = simplify(await new AxeBuilder({ page }).include('#bare-menu').analyze());
+  const nativeStyle = await page.getByTestId('subpath-divider').evaluate((node) => ({ marginInlineStart: getComputedStyle(node).marginInlineStart, marginInlineEnd: getComputedStyle(node).marginInlineEnd, semanticHidden: node.getAttribute('aria-hidden') }));
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto(`${base}?width=160&long&large&rtl&dark&vibrant&scroll`, { waitUntil: 'networkidle' });
+  await page.locator('[data-harness-version="mdv1"]').waitFor();
+  await page.locator('#main-opener').click();
+  await page.waitForTimeout(700);
+  await page.getByTestId('main-divider').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(100);
+  const boundary = await page.getByTestId('main-divider').evaluate((line) => {
+    const popup = document.querySelector('[data-testid="main-popup"]');
+    const l = line.getBoundingClientRect(), p = popup.getBoundingClientRect();
+    const hit = document.elementFromPoint(l.x + l.width / 2, l.y + l.height / 2);
+    return { line: { x: l.x, y: l.y, width: l.width, height: l.height }, popup: { x: p.x, y: p.y, width: p.width, height: p.height, clientHeight: popup.clientHeight, scrollHeight: popup.scrollHeight, scrollTop: popup.scrollTop }, hit: hit?.getAttribute('data-testid'), visibleLineInViewport: l.y >= 0 && l.bottom <= innerHeight, width: innerWidth, clientWidth: document.documentElement.clientWidth, pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+  });
+  assert.equal(boundary.hit, 'main-divider');
+  assert(boundary.visibleLineInViewport && boundary.line.width > 0 && boundary.pageOverflow <= 1);
+  await page.screenshot({ path: path.join(dir, 'images', `${name}-boundary-line-in-view.png`), animations: 'allow' });
+  await page.getByTestId('main-popup').screenshot({ path: path.join(dir, 'images', `${name}-boundary-line-crop.png`), animations: 'allow' });
+  const record = { engine: name, version: browser.version(), at: new Date().toISOString(), full, separatorScoped: scoped, bareHtmlMenu: bare, menuSemantics, nativeStyle, forced, nativeForcedColorSubstitution: forced.auto.bg !== forced.none.bg || forced.auto.color !== forced.none.color, boundary };
+  records.push(record);
+  await writeFile(path.join(dir, 'investigation-results.json'), JSON.stringify(records, null, 2));
+  console.log(JSON.stringify({ engine: name, full: full.violations.map((v) => ({ id: v.id, targets: v.nodes.map((n) => n.target) })), separatorScoped: scoped.violations.map((v) => v.id), bare: bare.violations.map((v) => v.id), forced, boundary }, null, 2));
+  await context.close();
+  await browser.close();
+}

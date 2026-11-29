@@ -1,0 +1,294 @@
+[
+  {
+    "name": "hidden-parent-real-selection",
+    "form": {
+      "trip.start": "2024-02-17",
+      "trip.end": "2024-03-10",
+      "bare.start": "2024-02-10",
+      "bare.end": "2024-02-15"
+    },
+    "events": [
+      {
+        "time": 1706.800000011921,
+        "type": "change",
+        "payload": [
+          [
+            "2024-02-17",
+            null
+          ],
+          {
+            "validationError": "incompleteRange",
+            "source": "calendar",
+            "selectionState": "partial"
+          }
+        ]
+      },
+      {
+        "time": 1780.800000011921,
+        "type": "change",
+        "payload": [
+          [
+            "2024-02-17",
+            "2024-03-10"
+          ],
+          {
+            "validationError": null,
+            "source": "calendar",
+            "selectionState": "finish"
+          }
+        ]
+      },
+      {
+        "time": 1780.9000000357628,
+        "type": "accept",
+        "payload": [
+          [
+            "2024-02-17",
+            "2024-03-10"
+          ],
+          {
+            "validationError": null,
+            "source": "calendar"
+          }
+        ]
+      },
+      {
+        "time": 1780.9000000357628,
+        "type": "close",
+        "payload": [
+          "accept"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "modal-wheel-persistent-actions",
+    "before": {
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 120,
+        "top": 0,
+        "right": 390,
+        "bottom": 120,
+        "left": 0
+      },
+      "actions": {
+        "x": 0,
+        "y": 784,
+        "width": 390,
+        "height": 60,
+        "top": 784,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "scroll": 0
+    },
+    "after": {
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 120,
+        "top": 0,
+        "right": 390,
+        "bottom": 120,
+        "left": 0
+      },
+      "actions": {
+        "x": 0,
+        "y": 784,
+        "width": 390,
+        "height": 60,
+        "top": 784,
+        "right": 390,
+        "bottom": 844,
+        "left": 0
+      },
+      "scroll": 634
+    },
+    "form": {
+      "trip.start": "2024-04-17",
+      "trip.end": "2024-04-20",
+      "bare.start": "2024-02-10",
+      "bare.end": "2024-02-15"
+    },
+    "events": [
+      {
+        "time": 1879.3999999761581,
+        "type": "change",
+        "payload": [
+          [
+            "2024-04-17",
+            null
+          ],
+          {
+            "validationError": "incompleteRange",
+            "source": "calendar",
+            "selectionState": "partial"
+          }
+        ]
+      },
+      {
+        "time": 1961.8999999761581,
+        "type": "change",
+        "payload": [
+          [
+            "2024-04-17",
+            "2024-04-20"
+          ],
+          {
+            "validationError": null,
+            "source": "calendar",
+            "selectionState": "finish"
+          }
+        ]
+      },
+      {
+        "time": 2013.5,
+        "type": "accept",
+        "payload": [
+          [
+            "2024-04-17",
+            "2024-04-20"
+          ],
+          {
+            "validationError": null,
+            "source": "accept"
+          }
+        ]
+      },
+      {
+        "time": 2013.5,
+        "type": "close",
+        "payload": [
+          "accept"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "native-interruption-0",
+    "atInterrupt": {
+      "running": 2,
+      "rect": {
+        "x": 547.2000122070312,
+        "y": 81.760009765625,
+        "width": 345.60003662109375,
+        "height": 852.47998046875,
+        "top": 81.760009765625,
+        "right": 892.800048828125,
+        "bottom": 934.239990234375,
+        "left": 547.2000122070312
+      }
+    },
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "surface-viewport",
+          "samples": 4
+        },
+        {
+          "rule": "header-surface",
+          "samples": 4
+        },
+        {
+          "rule": "actions-surface",
+          "samples": 4
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 46.30000001192093,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "final": {
+      "dialogs": 0,
+      "focus": "Choose date range",
+      "events": [
+        {
+          "time": 644.1000000238419,
+          "type": "open",
+          "payload": []
+        },
+        {
+          "time": 703.6999999880791,
+          "type": "close",
+          "payload": [
+            "escapeKeyDown"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "native-interruption-1",
+    "atInterrupt": {
+      "running": 2,
+      "rect": {
+        "x": 547.2000122070312,
+        "y": 81.760009765625,
+        "width": 345.60003662109375,
+        "height": 852.47998046875,
+        "top": 81.760009765625,
+        "right": 892.800048828125,
+        "bottom": 934.239990234375,
+        "left": 547.2000122070312
+      }
+    },
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "surface-viewport",
+          "samples": 4
+        },
+        {
+          "rule": "header-surface",
+          "samples": 4
+        },
+        {
+          "rule": "actions-surface",
+          "samples": 4
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 45.30000001192093,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "final": {
+      "dialogs": 0,
+      "focus": "Choose date range",
+      "events": [
+        {
+          "time": 644.1000000238419,
+          "type": "open",
+          "payload": []
+        },
+        {
+          "time": 703.6999999880791,
+          "type": "close",
+          "payload": [
+            "escapeKeyDown"
+          ]
+        },
+        {
+          "time": 1674.800000011921,
+          "type": "open",
+          "payload": []
+        },
+        {
+          "time": 1726.5,
+          "type": "close",
+          "payload": [
+            "escapeKeyDown"
+          ]
+        }
+      ]
+    }
+  }
+]

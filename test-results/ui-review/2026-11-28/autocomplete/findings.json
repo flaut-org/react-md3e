@@ -1,0 +1,267 @@
+[
+  {
+    "id": "ACQ-F01",
+    "component": "Autocomplete",
+    "title": "Uncontrolled Autocomplete selections do not reset with their native form",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "After editing a single default selection and adding a multiple selection, a real native reset button leaves both displayed selections and submitted Autocomplete values edited. Adjacent native select, multiple select and input restore their defaults. This violates the derived native-form reset expectation for the accepted uncontrolled defaultValue/name/form contract; no MD3-specific reset mandate is claimed.",
+    "steps": [
+      "Open harness-v3.html?mode=forms at the diagnostic URL.",
+      "Change single Paris to Rome; add Berlin to the multiple Paris/Rome selection.",
+      "Change adjacent native controls to Rome/Berlin/Rome.",
+      "Press Native reset and compare UI plus new FormData(form)."
+    ],
+    "expected": "Uncontrolled single restores Paris/PAR; multiple restores Paris+Rome/PAR+ROM. Native reset does not require a consumer remount or controlled-state reset.",
+    "actual": "Single stays Rome/ROM; multiple retains added Berlin/BER. Native controls restore Paris/PAR and PAR+ROM. No reset selection/query callback occurs.",
+    "environment": "macOS arm64, Playwright 1.64.1, Node26.13.1, audited HEAD7d51532e4ab8785c9ccca063079a47de7272f435, built public @flaut-travel/react-md3e via local Vite and built Storybook. Reproduced Chromium156.0.8078.4, Firefox157.0 and WebKit27.2.",
+    "invariantIds": [
+      "ACQ-05"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/autocomplete.md",
+        "note": "Public contract at audited HEAD; selected-value combobox, independent query, form/name/defaultValue, disabled/readOnly and native div props."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#resetting-a-form",
+        "note": "Living standard updated2026-11-27; native reset comparison, adapted to accepted uncontrolled widget form contract."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/autocomplete/images/native-reset-comparison.png",
+      "test-results/ui-review/2026-11-28/autocomplete/raw/investigation.json",
+      "test-results/ui-review/2026-11-28/autocomplete/raw/core-v2-results.json"
+    ],
+    "rootCause": "Autocomplete delegates selected state/native hidden inputs to Base UI Combobox without synchronizing uncontrolled selection/query to native form reset. Native inputs reflect edited defaults; browser reset alone does not reset primitive selection. Exact upstream ownership requires implementation follow-up.",
+    "suggestedSolution": "Support ordinary form reset for uncontrolled selection/query, preserving initial defaults and controlled-owner semantics; reconcile visual selection, hidden inputs and FormData together.",
+    "acceptanceCriteria": [
+      "After actual user selection changes, native reset restores single and multiple defaults in visible input/chips and FormData.",
+      "Controlled owners retain explicit reset ownership.",
+      "Ordinary reset callback semantics and external form association remain correct."
+    ],
+    "regressionRecommendations": [
+      "Use actual reset buttons and form.reset with single/multiple, nonempty/empty defaults and equivalent native controls.",
+      "Assert displayed labels/chips, native values, FormData and callback logs in all three engines."
+    ],
+    "affectedComponents": [
+      "Autocomplete"
+    ]
+  },
+  {
+    "id": "ACQ-F02",
+    "component": "Autocomplete",
+    "title": "The accepted hidden prop leaves Autocomplete visible and keyboard reachable",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Autocomplete accepts native div props and forwards hidden, but its default inline-flex author rule overrides the browser hidden presentation. The field remains visible and Tab reaches its input. An equivalent bare hidden div has no client rectangles. No consumer display override was used.",
+    "steps": [
+      "Open harness-v3.html?hidden=1.",
+      "Observe the visible Destination field despite hidden=\"\" on its root.",
+      "Focus Before control and press Tab.",
+      "Compare root rectangles/computed display with the bare native hidden control."
+    ],
+    "expected": "hidden=true removes the root and its descendants from presentation and ordinary sequential keyboard navigation.",
+    "actual": "Root has hidden=true, display:inline-flex and a nonzero client rectangle; Tab focuses the visible combobox. Bare hidden control has zero rectangles.",
+    "environment": "macOS arm64, Playwright 1.64.1, Node26.13.1, audited HEAD7d51532e4ab8785c9ccca063079a47de7272f435, built public @flaut-travel/react-md3e via local Vite and built Storybook. Visible-root reproduction in Chromium156, Firefox157, WebKit27.2; explicit Tab discrimination Chromium156.",
+    "invariantIds": [
+      "ACQ-11",
+      "ACQ-13"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/autocomplete.md",
+        "note": "Public contract at audited HEAD; selected-value combobox, independent query, form/name/defaultValue, disabled/readOnly and native div props."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "HTML hidden state should not be rendered; authors must preserve hidden when setting display. Native form values may still submit; this finding concerns presentation/focus."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/autocomplete/images/hidden-native-control.png",
+      "test-results/ui-review/2026-11-28/autocomplete/raw/investigation.json",
+      "test-results/ui-review/2026-11-28/autocomplete/raw/core-v2-results.json"
+    ],
+    "rootCause": "autocomplete.styles.ts root display:inline-flex has no hidden-state exception; the author display declaration overrides UA hidden presentation.",
+    "suggestedSolution": "Preserve native hidden presentation in the styled root using the repository-wide hidden policy, while keeping intentional consumer style overrides separate.",
+    "acceptanceCriteria": [
+      "hidden=true root has no rendered rectangle and its input is skipped by Tab.",
+      "Removing hidden restores normal layout/interaction.",
+      "Native div props/ref forwarding and selected-value form semantics remain intact."
+    ],
+    "regressionRecommendations": [
+      "Compare actual rendering/focus with bare hidden div+input controls, then toggle hidden off.",
+      "Cover single/multiple and ensure portal behavior follows the widget visibility contract."
+    ],
+    "affectedComponents": [
+      "Autocomplete"
+    ]
+  },
+  {
+    "id": "ACQ-F03",
+    "component": "Autocomplete",
+    "title": "Autocomplete documentation promises skipped disabled options but arrows highlight them",
+    "category": "API inconsistency",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "The public composition contract says arrow navigation skips disabled options. With a disabled option between Rome and Berlin, ArrowDown instead exposes that disabled option through aria-activedescendant and a focus ring. Enter correctly leaves selection unchanged. APG explicitly permits discoverable disabled listbox options, so this is a documentation/behavior mismatch, not an asserted WCAG failure.",
+    "steps": [
+      "Open fresh single harness.",
+      "Tab into input and press ArrowDown three times.",
+      "Inspect active descendant: Reserved city has aria-disabled=true and data-highlighted.",
+      "Press Enter; observe no selection."
+    ],
+    "expected": "Either implement the documented skip policy or explicitly document the intentional focusable-disabled policy and test it consistently.",
+    "actual": "Disabled option receives virtual keyboard highlight; Enter activation is blocked. Same sequence in Chromium/Firefox/WebKit.",
+    "environment": "macOS arm64, Playwright 1.64.1, Node26.13.1, audited HEAD7d51532e4ab8785c9ccca063079a47de7272f435, built public @flaut-travel/react-md3e via local Vite and built Storybook. Core sequence reproduced in all three installed engines.",
+    "invariantIds": [
+      "ACQ-03"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/autocomplete.md",
+        "note": "Public contract at audited HEAD; selected-value combobox, independent query, form/name/defaultValue, disabled/readOnly and native div props."
+      },
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/#focusability-of-disabled-controls",
+        "note": "APG supports focusable disabled listbox options for discoverability; it does not justify contradictory public documentation."
+      },
+      {
+        "url": "https://base-ui.com/react/components/combobox",
+        "note": "Installed1.9.0 ComboboxItem uses focusableWhenDisabled:true; current underlying behavior is deliberate at primitive level."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/autocomplete/images/disabled-option-highlight.png",
+      "test-results/ui-review/2026-11-28/autocomplete/raw/investigation.json",
+      "test-results/ui-review/2026-11-28/autocomplete/raw/core-v2-results.json"
+    ],
+    "rootCause": "Public Autocomplete prose promises skipping; the Base UI Combobox item behavior retains disabled item virtual focus. Existing disabled-option test checks aria-disabled but not the promised skip sequence.",
+    "suggestedSolution": "Choose and document one policy. Retaining discoverability is reasonable; remove the skip promise if that is the intended contract.",
+    "acceptanceCriteria": [
+      "Public documentation and actual disabled-option arrow sequence agree.",
+      "Disabled options cannot activate via Enter/pointer/touch.",
+      "The chosen policy is covered by a concrete navigation/active-descendant assertion."
+    ],
+    "regressionRecommendations": [
+      "Place a disabled middle option between two enabled options on fresh keyboard and pointer-entry paths.",
+      "Verify activation rejection separately from highlight behavior."
+    ],
+    "affectedComponents": [
+      "Autocomplete"
+    ]
+  },
+  {
+    "id": "ACQ-F04",
+    "component": "Autocomplete",
+    "title": "Focused error Autocomplete inherits TextField primary-colored label and outline",
+    "category": "visual defect",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Public Autocomplete error=true reaches the shared TextField: data-error=true and aria-invalid=true are present, but focusing the input makes its label primary purple rather than error red. Outlined focus outline also becomes primary. This is the same emitted TextField mechanism as parent-owned TextField:TF-F08; consolidate into one shared issue. Targeted new error-color verification was Chromium only.",
+    "steps": [
+      "Open harness-v3.html?default=1&error=1; focus Destination.",
+      "Observe data-error=true/aria-invalid=true and compare label/outline color to theme error/primary tokens.",
+      "Repeat with filled=1 for the label."
+    ],
+    "expected": "Focused invalid state preserves error-role label/outline/indicator coloring in the shared field presentation.",
+    "actual": "Outlined label+outline and filled label resolve rgb(101,87,137) (#655789 primary), while error is #a8364b; helper remains error-colored.",
+    "environment": "macOS arm64, Playwright 1.64.1, Node26.13.1, audited HEAD7d51532e4ab8785c9ccca063079a47de7272f435, built public @flaut-travel/react-md3e via local Vite and built Storybook. Targeted color/DOM/image evidence Chromium156.0.8078.4 only; other engines for this precise claim UNVERIFIED.",
+    "invariantIds": [
+      "ACQ-09"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/autocomplete.md",
+        "note": "Public contract at audited HEAD; selected-value combobox, independent query, form/name/defaultValue, disabled/readOnly and native div props."
+      },
+      {
+        "url": "https://m3.material.io/components/text-fields/specs",
+        "note": "Official rendered text-field error/focus state anatomy; live reference accessed2026-11-29."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/text-field/text-field.styles.ts",
+        "note": "Shared :has(input:focus) selector specificity overrides error variables. Emitted Autocomplete imports this TextField."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/autocomplete/images/error-outlined-focused.png",
+      "test-results/ui-review/2026-11-28/autocomplete/images/error-filled-focused.png",
+      "test-results/ui-review/2026-11-28/autocomplete/raw/error-control.json"
+    ],
+    "rootCause": "Shared TextField focus selector :has([data-md3-field-input]:focus) has higher specificity than [data-error=true], so primary outline/label variables win. Autocomplete composes the same built TextField.",
+    "suggestedSolution": "Fix error/focus selector precedence in TextField and include Autocomplete as an affected consumer of the shared correction.",
+    "acceptanceCriteria": [
+      "error=true focused Autocomplete retains error label and outlined boundary/filled indicator presentation.",
+      "Normal focused state still uses primary, with disabled and forced-colors precedence preserved.",
+      "One shared issue/reproduction covers TextField and Autocomplete rather than duplicated fixes."
+    ],
+    "regressionRecommendations": [
+      "Assert computed error colors while actually focused in outlined and filled Autocomplete.",
+      "Reverify the common TextField change independently; add non-error focus controls and all-engine coverage."
+    ],
+    "affectedComponents": [
+      "Autocomplete",
+      "TextField"
+    ]
+  },
+  {
+    "id": "ACQ-P01",
+    "component": "Autocomplete",
+    "title": "Consider phasing option text fade to reduce overlap during early popup unfolding",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "Native normal-motion frames show option glyphs at their natural height while row spacing is still compressed, so labels briefly overlap during opening. The spatial recorder confirms20px body height with smaller row spacing and rising surface opacity. Official guidance and the current public inverse-scale adaptation do not prescribe a readable-opacity threshold; this is a proposed visual refinement, not a confirmed specification defect. Candidate shared Menu presentation concern needs Menu owner evidence before broad attribution.",
+    "steps": [
+      "Open default harness under normal motion.",
+      "Review native no-preference video around0.60s and paired motion-entry frames.",
+      "Compare readable full-size glyphs with compressed row spacing during early expansion."
+    ],
+    "expected": "Proposed refinement: phase content fade so visible option labels separate cleanly while the surface unfolds, while preserving expressive expansion and natural glyph dimensions.",
+    "actual": "Brief intermediate label collision is visible in the screenshot-free native recording; settled state is readable and correctly spaced.",
+    "environment": "macOS arm64, Playwright 1.64.1, Node26.13.1, audited HEAD7d51532e4ab8785c9ccca063079a47de7272f435, built public @flaut-travel/react-md3e via local Vite and built Storybook. Chromium156 native25fps video plus real-clock rAF geometry. Other engines choreography not recorded.",
+    "invariantIds": [
+      "ACQ-08",
+      "ACQ-09",
+      "ACQ-15"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/menus/guidelines",
+        "note": "Official appearing/filtering choreography motivates usable option motion but supplies no numeric text-opacity threshold."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/autocomplete.md",
+        "note": "Public contract at audited HEAD; selected-value combobox, independent query, form/name/defaultValue, disabled/readOnly and native div props."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/autocomplete/images/native-no-preference-0.60.png",
+      "test-results/ui-review/2026-11-28/autocomplete/images/native-no-preference-contact.png",
+      "test-results/ui-review/2026-11-28/autocomplete/raw/motion-v2-no-preference-entry.json"
+    ],
+    "rootCause": "Natural-size inverse compensation keeps bodies20px tall while surface scale compresses row spacing; surface opacity rises before all rows are separated. Whether the brief effect is intended remains unresolved.",
+    "suggestedSolution": "Review against official/native references and consider a separate option-body opacity phase that delays readability until rows have enough separation.",
+    "acceptanceCriteria": [
+      "A designer/maintainer chooses the intended early-text relationship using retained native frames.",
+      "If refined, preserve full-size glyphs, anchor attachment, viewport envelope, reduced motion and selection behavior.",
+      "Do not claim a normative failure or change baselines automatically."
+    ],
+    "regressionRecommendations": [
+      "Use unmodified default timing and screenshot-free native video, with paired row/body rectangles.",
+      "Retain rapid open/close and normal/reduced controls; do not stretch animations to define the oracle."
+    ],
+    "affectedComponents": [
+      "Autocomplete"
+    ]
+  }
+]

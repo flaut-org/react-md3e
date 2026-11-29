@@ -1,0 +1,992 @@
+{
+  "startedAt": "2026-11-29T20:15:42.838Z",
+  "runs": [
+    {
+      "browser": "chromium",
+      "checks": [
+        {
+          "id": "MRI-05-pointer-Tab-completed",
+          "status": "PASS",
+          "actual": {
+            "during": {
+              "active": {
+                "id": "after",
+                "role": null,
+                "text": ""
+              },
+              "expanded": "false"
+            },
+            "final": {
+              "active": {
+                "id": "after",
+                "role": null,
+                "text": ""
+              },
+              "visible": false
+            }
+          }
+        },
+        {
+          "id": "MRI-05-pointer-Shift+Tab-completed",
+          "status": "PASS",
+          "actual": {
+            "during": {
+              "active": {
+                "id": "trigger",
+                "role": null,
+                "text": "Choose sorting"
+              },
+              "expanded": "false"
+            },
+            "final": {
+              "active": {
+                "id": "trigger",
+                "role": null,
+                "text": "Choose sorting"
+              },
+              "visible": false
+            }
+          }
+        },
+        {
+          "id": "MRI-05-keyboard-Tab-completed",
+          "status": "PASS",
+          "actual": {
+            "during": {
+              "active": {
+                "id": "after",
+                "role": null,
+                "text": ""
+              },
+              "expanded": "false"
+            },
+            "final": {
+              "active": {
+                "id": "after",
+                "role": null,
+                "text": ""
+              },
+              "visible": false
+            }
+          }
+        },
+        {
+          "id": "MRI-05-keyboard-Shift+Tab-completed",
+          "status": "PASS",
+          "actual": {
+            "during": {
+              "active": {
+                "id": "trigger",
+                "role": null,
+                "text": "Choose sorting"
+              },
+              "expanded": "false"
+            },
+            "final": {
+              "active": {
+                "id": "trigger",
+                "role": null,
+                "text": "Choose sorting"
+              },
+              "visible": false
+            }
+          }
+        },
+        {
+          "id": "MRI-06-name-description-ref",
+          "status": "PASS",
+          "actual": {
+            "role": "menuitemradio",
+            "labelledby": "_r_g_",
+            "describedby": "_r_h_",
+            "outer": "<div data-checked=\"\" role=\"menuitemradio\" id=\"base-ui-_r_i_\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_g_\" aria-describedby=\"_r_h_\" data-testid=\"a\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_g_\"><b>Alpha</b></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_h_\">Recommended order</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">⌘1</span></span></span></span></div>",
+            "refMatches": true,
+            "refTag": "DIV"
+          }
+        },
+        {
+          "id": "MRI-04-item-disabled-pointer",
+          "status": "PASS",
+          "actual": [
+            {
+              "time": 144.5,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            }
+          ]
+        },
+        {
+          "id": "MRI-09-nested-completed",
+          "status": "PASS",
+          "actual": {
+            "focus": {
+              "id": "sub-trigger",
+              "role": null,
+              "text": "Nested choices"
+            }
+          }
+        },
+        {
+          "id": "MRI-09-rapid-completed",
+          "status": "FAIL",
+          "actual": {
+            "cycles": [
+              {
+                "expanded": "true"
+              },
+              {
+                "expanded": "true"
+              },
+              {
+                "expanded": "true"
+              }
+            ],
+            "focus": {
+              "id": "trigger",
+              "role": null,
+              "text": "Choose sorting"
+            },
+            "log": [
+              {
+                "time": 128.9000000357628,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 162.4000000357628,
+                "type": "close",
+                "reason": "triggerClick",
+                "eventType": "mousedown"
+              },
+              {
+                "time": 162.4000000357628,
+                "type": "open",
+                "open": false,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 179.9000000357628,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 213,
+                "type": "close",
+                "reason": "triggerClick",
+                "eventType": "mousedown"
+              },
+              {
+                "time": 213,
+                "type": "open",
+                "open": false,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 246.10000002384186,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 279.9000000357628,
+                "type": "close",
+                "reason": "triggerClick",
+                "eventType": "mousedown"
+              },
+              {
+                "time": 279.9000000357628,
+                "type": "open",
+                "open": false,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 346.60000002384186,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 848.6999999880791,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 848.6999999880791,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 848.8000000119209,
+                "type": "close",
+                "reason": "itemClick",
+                "eventType": "click"
+              },
+              {
+                "time": 848.8000000119209,
+                "type": "open",
+                "open": false,
+                "eventType": "click"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-07-oversize-row-activates",
+          "status": "PASS",
+          "actual": {
+            "longFocus": {
+              "id": "b",
+              "role": "menuitemradio",
+              "text": "☆Beta destinations with unusually long translated flight ordering criteriaAdditional information remains readable when the label wraps across several lines.⌘2"
+            },
+            "log": [
+              {
+                "time": 108.69999998807907,
+                "type": "open",
+                "open": true,
+                "eventType": "keydown"
+              },
+              {
+                "time": 799.3999999761581,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 799.3999999761581,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 799.5,
+                "type": "close",
+                "reason": "itemClick",
+                "eventType": "click"
+              },
+              {
+                "time": 799.5,
+                "type": "open",
+                "open": false,
+                "eventType": "click"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-02-touch-completed",
+          "status": "PASS",
+          "actual": {
+            "expanded": "false",
+            "log": [
+              {
+                "time": 222.30000001192093,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 762.9000000357628,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 763,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 763.1000000238419,
+                "type": "close",
+                "reason": "itemClick",
+                "eventType": "click"
+              },
+              {
+                "time": 763.1000000238419,
+                "type": "open",
+                "open": false,
+                "eventType": "click"
+              }
+            ]
+          }
+        }
+      ],
+      "scenarios": {
+        "semantics": {
+          "role": "menuitemradio",
+          "labelledby": "_r_g_",
+          "describedby": "_r_h_",
+          "outer": "<div data-checked=\"\" role=\"menuitemradio\" id=\"base-ui-_r_i_\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_g_\" aria-describedby=\"_r_h_\" data-testid=\"a\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_g_\"><b>Alpha</b></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_h_\">Recommended order</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">⌘1</span></span></span></span></div>",
+          "refMatches": true,
+          "refTag": "DIV"
+        },
+        "nativeTabTrace": [
+          {
+            "id": "open-dialog",
+            "role": null,
+            "text": "Open dialog"
+          },
+          {
+            "id": "sub-trigger",
+            "role": null,
+            "text": "Nested choices"
+          },
+          {
+            "id": "native-control",
+            "role": null,
+            "text": "Native focus control"
+          },
+          {
+            "id": null,
+            "role": null,
+            "text": "MenuRadioItem auditChoose sortingNative hidden referenceOpen dialogNested choicesNative focus controlNative autoNative none[]falseSort orderAlphaRecommended order⌘1☆Beta⌘2UnavailableHidden candidateCurrencyEuroYenSort submenuNested orderingOneTwo\n"
+          },
+          {
+            "id": "before",
+            "role": null,
+            "text": ""
+          }
+        ]
+      },
+      "version": "156.0.8078.4"
+    },
+    {
+      "browser": "firefox",
+      "checks": [
+        {
+          "id": "MRI-05-pointer-Tab-completed",
+          "status": "PASS",
+          "actual": {
+            "during": {
+              "active": {
+                "id": "after",
+                "role": null,
+                "text": ""
+              },
+              "expanded": "false"
+            },
+            "final": {
+              "active": {
+                "id": "after",
+                "role": null,
+                "text": ""
+              },
+              "visible": false
+            }
+          }
+        },
+        {
+          "id": "MRI-05-pointer-Shift+Tab-completed",
+          "status": "PASS",
+          "actual": {
+            "during": {
+              "active": {
+                "id": "trigger",
+                "role": null,
+                "text": "Choose sorting"
+              },
+              "expanded": "false"
+            },
+            "final": {
+              "active": {
+                "id": "trigger",
+                "role": null,
+                "text": "Choose sorting"
+              },
+              "visible": false
+            }
+          }
+        },
+        {
+          "id": "MRI-05-keyboard-Tab-completed",
+          "status": "PASS",
+          "actual": {
+            "during": {
+              "active": {
+                "id": "after",
+                "role": null,
+                "text": ""
+              },
+              "expanded": "false"
+            },
+            "final": {
+              "active": {
+                "id": "after",
+                "role": null,
+                "text": ""
+              },
+              "visible": false
+            }
+          }
+        },
+        {
+          "id": "MRI-05-keyboard-Shift+Tab-completed",
+          "status": "PASS",
+          "actual": {
+            "during": {
+              "active": {
+                "id": "trigger",
+                "role": null,
+                "text": "Choose sorting"
+              },
+              "expanded": "false"
+            },
+            "final": {
+              "active": {
+                "id": "trigger",
+                "role": null,
+                "text": "Choose sorting"
+              },
+              "visible": false
+            }
+          }
+        },
+        {
+          "id": "MRI-06-name-description-ref",
+          "status": "PASS",
+          "actual": {
+            "role": "menuitemradio",
+            "labelledby": "_r_g_",
+            "describedby": "_r_h_",
+            "outer": "<div data-checked=\"\" role=\"menuitemradio\" id=\"base-ui-_r_i_\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_g_\" aria-describedby=\"_r_h_\" data-testid=\"a\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_g_\"><b>Alpha</b></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_h_\">Recommended order</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">⌘1</span></span></span></span></div>",
+            "refMatches": true,
+            "refTag": "DIV"
+          }
+        },
+        {
+          "id": "MRI-04-item-disabled-pointer",
+          "status": "PASS",
+          "actual": [
+            {
+              "time": 287,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            }
+          ]
+        },
+        {
+          "id": "MRI-09-nested-completed",
+          "status": "PASS",
+          "actual": {
+            "focus": {
+              "id": "sub-trigger",
+              "role": null,
+              "text": "Nested choices"
+            }
+          }
+        },
+        {
+          "id": "MRI-09-rapid-completed",
+          "status": "FAIL",
+          "actual": {
+            "cycles": [
+              {
+                "expanded": "true"
+              },
+              {
+                "expanded": "true"
+              },
+              {
+                "expanded": "true"
+              }
+            ],
+            "focus": {
+              "id": "trigger",
+              "role": null,
+              "text": "Choose sorting"
+            },
+            "log": [
+              {
+                "time": 279,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 313,
+                "type": "close",
+                "reason": "triggerClick",
+                "eventType": "mousedown"
+              },
+              {
+                "time": 313,
+                "type": "open",
+                "open": false,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 346,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 379,
+                "type": "close",
+                "reason": "triggerClick",
+                "eventType": "mousedown"
+              },
+              {
+                "time": 379,
+                "type": "open",
+                "open": false,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 413,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 444,
+                "type": "close",
+                "reason": "triggerClick",
+                "eventType": "mousedown"
+              },
+              {
+                "time": 444,
+                "type": "open",
+                "open": false,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 537,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 1072,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 1072,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 1072,
+                "type": "close",
+                "reason": "itemClick",
+                "eventType": "click"
+              },
+              {
+                "time": 1072,
+                "type": "open",
+                "open": false,
+                "eventType": "click"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-07-oversize-row-activates",
+          "status": "PASS",
+          "actual": {
+            "longFocus": {
+              "id": "b",
+              "role": "menuitemradio",
+              "text": "☆Beta destinations with unusually long translated flight ordering criteriaAdditional information remains readable when the label wraps across several lines.⌘2"
+            },
+            "log": [
+              {
+                "time": 281,
+                "type": "open",
+                "open": true,
+                "eventType": "keydown"
+              },
+              {
+                "time": 983,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 983,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 983,
+                "type": "close",
+                "reason": "itemClick",
+                "eventType": "click"
+              },
+              {
+                "time": 983,
+                "type": "open",
+                "open": false,
+                "eventType": "click"
+              }
+            ]
+          }
+        }
+      ],
+      "scenarios": {
+        "semantics": {
+          "role": "menuitemradio",
+          "labelledby": "_r_g_",
+          "describedby": "_r_h_",
+          "outer": "<div data-checked=\"\" role=\"menuitemradio\" id=\"base-ui-_r_i_\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_g_\" aria-describedby=\"_r_h_\" data-testid=\"a\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_g_\"><b>Alpha</b></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_h_\">Recommended order</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">⌘1</span></span></span></span></div>",
+          "refMatches": true,
+          "refTag": "DIV"
+        },
+        "nativeTabTrace": [
+          {
+            "id": "open-dialog",
+            "role": null,
+            "text": "Open dialog"
+          },
+          {
+            "id": "sub-trigger",
+            "role": null,
+            "text": "Nested choices"
+          },
+          {
+            "id": "native-control",
+            "role": null,
+            "text": "Native focus control"
+          },
+          {
+            "id": "native-control",
+            "role": null,
+            "text": "Native focus control"
+          },
+          {
+            "id": "native-control",
+            "role": null,
+            "text": "Native focus control"
+          }
+        ]
+      },
+      "version": "157.0"
+    },
+    {
+      "browser": "webkit",
+      "checks": [
+        {
+          "id": "MRI-05-pointer-Tab-completed",
+          "status": "PASS",
+          "actual": {
+            "during": {
+              "active": {
+                "id": "after",
+                "role": null,
+                "text": ""
+              },
+              "expanded": "false"
+            },
+            "final": {
+              "active": {
+                "id": "after",
+                "role": null,
+                "text": ""
+              },
+              "visible": false
+            }
+          }
+        },
+        {
+          "id": "MRI-05-pointer-Shift+Tab-completed",
+          "status": "PASS",
+          "actual": {
+            "during": {
+              "active": {
+                "id": "trigger",
+                "role": null,
+                "text": "Choose sorting"
+              },
+              "expanded": "false"
+            },
+            "final": {
+              "active": {
+                "id": "trigger",
+                "role": null,
+                "text": "Choose sorting"
+              },
+              "visible": false
+            }
+          }
+        },
+        {
+          "id": "MRI-05-keyboard-Tab-completed",
+          "status": "PASS",
+          "actual": {
+            "during": {
+              "active": {
+                "id": "after",
+                "role": null,
+                "text": ""
+              },
+              "expanded": "false"
+            },
+            "final": {
+              "active": {
+                "id": "after",
+                "role": null,
+                "text": ""
+              },
+              "visible": false
+            }
+          }
+        },
+        {
+          "id": "MRI-05-keyboard-Shift+Tab-completed",
+          "status": "PASS",
+          "actual": {
+            "during": {
+              "active": {
+                "id": "trigger",
+                "role": null,
+                "text": "Choose sorting"
+              },
+              "expanded": "false"
+            },
+            "final": {
+              "active": {
+                "id": "trigger",
+                "role": null,
+                "text": "Choose sorting"
+              },
+              "visible": false
+            }
+          }
+        },
+        {
+          "id": "MRI-06-name-description-ref",
+          "status": "PASS",
+          "actual": {
+            "role": "menuitemradio",
+            "labelledby": "_r_g_",
+            "describedby": "_r_h_",
+            "outer": "<div data-checked=\"\" role=\"menuitemradio\" id=\"base-ui-_r_i_\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_g_\" aria-describedby=\"_r_h_\" data-testid=\"a\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_g_\"><b>Alpha</b></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_h_\">Recommended order</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">⌘1</span></span></span></span></div>",
+            "refMatches": true,
+            "refTag": "DIV"
+          }
+        },
+        {
+          "id": "MRI-04-item-disabled-pointer",
+          "status": "PASS",
+          "actual": [
+            {
+              "time": 273,
+              "type": "open",
+              "open": true,
+              "eventType": "mousedown"
+            }
+          ]
+        },
+        {
+          "id": "MRI-09-nested-completed",
+          "status": "PASS",
+          "actual": {
+            "focus": {
+              "id": "sub-trigger",
+              "role": null,
+              "text": "Nested choices"
+            }
+          }
+        },
+        {
+          "id": "MRI-09-rapid-completed",
+          "status": "FAIL",
+          "actual": {
+            "cycles": [
+              {
+                "expanded": "true"
+              },
+              {
+                "expanded": "false"
+              },
+              {
+                "expanded": "true"
+              }
+            ],
+            "focus": {
+              "id": "trigger",
+              "role": null,
+              "text": "Choose sorting"
+            },
+            "log": [
+              {
+                "time": 294,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 344,
+                "type": "close",
+                "reason": "triggerClick",
+                "eventType": "mousedown"
+              },
+              {
+                "time": 344,
+                "type": "open",
+                "open": false,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 378,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 411,
+                "type": "close",
+                "reason": "triggerClick",
+                "eventType": "mousedown"
+              },
+              {
+                "time": 411,
+                "type": "open",
+                "open": false,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 476,
+                "type": "open",
+                "open": true,
+                "eventType": "mousedown"
+              },
+              {
+                "time": 1003,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 1003,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 1003,
+                "type": "close",
+                "reason": "itemClick",
+                "eventType": "click"
+              },
+              {
+                "time": 1003,
+                "type": "open",
+                "open": false,
+                "eventType": "click"
+              }
+            ]
+          }
+        },
+        {
+          "id": "MRI-07-oversize-row-activates",
+          "status": "PASS",
+          "actual": {
+            "longFocus": {
+              "id": "b",
+              "role": "menuitemradio",
+              "text": "☆Beta destinations with unusually long translated flight ordering criteriaAdditional information remains readable when the label wraps across several lines.⌘2"
+            },
+            "log": [
+              {
+                "time": 237,
+                "type": "open",
+                "open": true,
+                "eventType": "keydown"
+              },
+              {
+                "time": 935,
+                "type": "click",
+                "item": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 935,
+                "type": "change",
+                "value": "b",
+                "eventType": "click",
+                "defaultPrevented": false
+              },
+              {
+                "time": 935,
+                "type": "close",
+                "reason": "itemClick",
+                "eventType": "click"
+              },
+              {
+                "time": 935,
+                "type": "open",
+                "open": false,
+                "eventType": "click"
+              }
+            ]
+          }
+        }
+      ],
+      "scenarios": {
+        "semantics": {
+          "role": "menuitemradio",
+          "labelledby": "_r_g_",
+          "describedby": "_r_h_",
+          "outer": "<div data-checked=\"\" role=\"menuitemradio\" id=\"base-ui-_r_i_\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_g_\" aria-describedby=\"_r_h_\" data-testid=\"a\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_g_\"><b>Alpha</b></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_h_\">Recommended order</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">⌘1</span></span></span></span></div>",
+          "refMatches": true,
+          "refTag": "DIV"
+        },
+        "nativeTabTrace": [
+          {
+            "id": "open-dialog",
+            "role": null,
+            "text": "Open dialog"
+          },
+          {
+            "id": "sub-trigger",
+            "role": null,
+            "text": "Nested choices"
+          },
+          {
+            "id": null,
+            "role": null,
+            "text": "MenuRadioItem auditChoose sortingNative hidden referenceOpen dialogNested choicesNative focus controlNative autoNative none[]falseSort orderAlphaRecommended order⌘1☆Beta⌘2UnavailableHidden candidateCurrencyEuroYenSort submenuNested orderingOneTwo\n"
+          },
+          {
+            "id": "before",
+            "role": null,
+            "text": ""
+          },
+          {
+            "id": "trigger",
+            "role": null,
+            "text": "Choose sorting"
+          }
+        ]
+      },
+      "version": "27.2"
+    }
+  ],
+  "completedAt": "2026-11-29T20:16:24.637Z"
+}

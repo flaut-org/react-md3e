@@ -1,0 +1,150 @@
+{
+  "firstUiCheckAt": "2026-11-29T20:43:12.028Z",
+  "browser": "156.0.8078.4",
+  "storyboard": "Tabs\nFlights\nHotels\nCars\nFind a flight",
+  "storyTabs": [
+    {
+      "tag": "BUTTON",
+      "id": "base-ui-_r_0_",
+      "text": "Flights",
+      "selected": "false",
+      "disabled": "false",
+      "controls": null,
+      "rect": {
+        "x": 40,
+        "y": 120.875,
+        "width": 400,
+        "height": 48,
+        "top": 120.875,
+        "right": 440,
+        "bottom": 168.875,
+        "left": 40
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "base-ui-_r_1_",
+      "text": "Hotels",
+      "selected": "true",
+      "disabled": "false",
+      "controls": "base-ui-_r_4_",
+      "rect": {
+        "x": 440,
+        "y": 120.875,
+        "width": 400,
+        "height": 48,
+        "top": 120.875,
+        "right": 840,
+        "bottom": 168.875,
+        "left": 440
+      }
+    },
+    {
+      "tag": "BUTTON",
+      "id": "base-ui-_r_2_",
+      "text": "Cars",
+      "selected": "false",
+      "disabled": "true",
+      "controls": null,
+      "rect": {
+        "x": 840,
+        "y": 120.875,
+        "width": 400,
+        "height": 48,
+        "top": 120.875,
+        "right": 1240,
+        "bottom": 168.875,
+        "left": 840
+      }
+    }
+  ],
+  "harness": {
+    "version": "tab-v1",
+    "body": "Independent Tab QA · basic\nbasic\nFlights\nHotels\nUnavailable\nRail\n\nbasic Content one",
+    "refs": {
+      "basic": "BUTTON"
+    },
+    "tabs": [
+      {
+        "id": "basic-one",
+        "controls": "base-ui-_r_4_",
+        "selected": "true",
+        "rect": {
+          "x": 16,
+          "y": 165.78125,
+          "width": 170,
+          "height": 48,
+          "top": 165.78125,
+          "right": 186,
+          "bottom": 213.78125,
+          "left": 16
+        }
+      },
+      {
+        "id": "basic-two",
+        "controls": null,
+        "selected": "false",
+        "rect": {
+          "x": 186,
+          "y": 165.78125,
+          "width": 170,
+          "height": 48,
+          "top": 165.78125,
+          "right": 356,
+          "bottom": 213.78125,
+          "left": 186
+        }
+      },
+      {
+        "id": "basic-three",
+        "controls": null,
+        "selected": "false",
+        "rect": {
+          "x": 356,
+          "y": 165.78125,
+          "width": 170,
+          "height": 48,
+          "top": 165.78125,
+          "right": 526,
+          "bottom": 213.78125,
+          "left": 356
+        }
+      },
+      {
+        "id": "basic-four",
+        "controls": null,
+        "selected": "false",
+        "rect": {
+          "x": 526,
+          "y": 165.78125,
+          "width": 170,
+          "height": 48,
+          "top": 165.78125,
+          "right": 696,
+          "bottom": 213.78125,
+          "left": 526
+        }
+      }
+    ],
+    "panels": [
+      {
+        "id": "base-ui-_r_4_",
+        "labelledby": "basic-one"
+      }
+    ]
+  },
+  "log": [
+    {
+      "type": "debug",
+      "text": "[vite] connecting..."
+    },
+    {
+      "type": "debug",
+      "text": "[vite] connected."
+    },
+    {
+      "type": "info",
+      "text": "%cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold"
+    }
+  ]
+}

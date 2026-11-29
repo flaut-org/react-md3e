@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "component": "AppBar",
+  "closureStartedAt": "2026-11-28T23:19:49.431Z",
+  "closureCompletedAt": "2026-11-28T23:24:31.361Z",
+  "worktreeCommit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "scope": "Bounded official-source access closure; no new library-component UI observation or rerun.",
+  "exposure": "Existing completed AppBar audit, original reference attempts and parent access-method controls reviewed; not a blind derivation.",
+  "originalInventorySha256": "f42e06f5d3fd46f8f3c7f7b8fc88a38cbe256d704335de4f45d444fe5d0053f9",
+  "browser": {
+    "engine": "Chromium",
+    "version": "156.0.8078.4"
+  },
+  "articleStyleSpecificationsRoute": "https://m3.material.io/components/app-bars/specs",
+  "articleTabNote": "The component tab is Specs. The globally named Styles navigation is a separate foundation section; no invented /app-bars/styles route was used.",
+  "articles": [
+    {
+      "url": "https://m3.material.io/components/app-bars/specs",
+      "finalURL": "https://m3.material.io/components/app-bars/specs",
+      "status": 200,
+      "accessedAt": "2026-11-28T23:20:57.208Z",
+      "requestStartedAt": "2026-11-28T23:20:45.864Z",
+      "access": "rendered-article-accessible",
+      "revision": null,
+      "revisionNote": "Current live MD3 article; no authoritative page design revision exposed/identified.",
+      "facts": [
+        "Current variants are search, small, mediumFlexible and largeFlexible; older medium/large are baseline choices discouraged for Expressive.",
+        "Leading or centered title/subtitle alignment, a single subtitle, ordinary navigation and up to two trailing actions are supported.",
+        "Container uses surface at rest and surfaceContainer when scrolled; ordinary label/icon color roles and search container/highest mappings agree with the declared contract.",
+        "Modern measurement figures were directly retrieved and visually inspected: medium112dp, large120dp,16dp label inset,12dp lower inset; search row64dp,4dp outside insets,8dp external-control gaps and48dp control regions."
+      ],
+      "articleHeadings": [
+        "App bars",
+        "Variants",
+        "Baseline variants",
+        "Configurations",
+        "Text alignment",
+        "Tokens & specs",
+        "Search component tokens & specs",
+        "Anatomy",
+        "Search",
+        "Image ",
+        "Filled trailing icon button",
+        "Subtitle",
+        "Color",
+        "Scroll states",
+        "Measurements",
+        "Search app bar",
+        "Small app bar",
+        "Medium flexible app bar",
+        "Large flexible app bar",
+        "Baseline app bars",
+        "Tokens & specs",
+        "Color",
+        "Measurements",
+        "Medium app bar",
+        "Large app bar"
+      ],
+      "loadedImageCountAfterBoundedScroll": 6,
+      "totalImages": 23,
+      "mediaLimit": null,
+      "referenceOnlyLocalImage": "test-results/ui-review/2026-11-28/app-bar/raw/source-closure/specs-reference.png",
+      "referenceImageActuallyViewed": true
+    },
+    {
+      "url": "https://m3.material.io/components/app-bars/guidelines",
+      "finalURL": "https://m3.material.io/components/app-bars/guidelines",
+      "status": 200,
+      "accessedAt": "2026-11-28T23:21:08.431Z",
+      "requestStartedAt": "2026-11-28T23:20:57.277Z",
+      "access": "rendered-article-accessible",
+      "revision": null,
+      "revisionNote": "Current live MD3 article; no authoritative page design revision exposed/identified.",
+      "facts": [
+        "App bars communicate page context and primary navigation/actions; recommended action count is one or two.",
+        "Headlines should be brief; flexible bars may wrap to at most two lines, and small-bar headline wrapping is discouraged. This is narrower than the audited library’s explicit wrapping/growth contract.",
+        "The container tracks available width and mirrors logical placement for RTL; flexible bars may compress to small on scroll and expand when returning to the top.",
+        "Search has an additional large-space width rule involving312dp then50% growth. The library documents full remaining-width search composition; exact official-parity adaptation was not resolved in this bounded source closure."
+      ],
+      "articleHeadings": [
+        "App bars",
+        "Usage",
+        "Baseline app bars",
+        "Search app bar",
+        "Buttons in search app bar",
+        "Large screens",
+        "Alternate color options",
+        "Anatomy",
+        "Container",
+        "Adding logos",
+        "Leading button",
+        "Headline",
+        "Subtitle",
+        "Trailing icon buttons",
+        "Adaptive design",
+        "Resizing",
+        "Presentation",
+        "Behavior",
+        "Scrolling"
+      ],
+      "loadedImageCountAfterBoundedScroll": 9,
+      "totalImages": 29,
+      "mediaLimit": "Several lazy video requests aborted while scrolling. Source videos were not fully inspected; aborted media is not article unavailability.",
+      "referenceOnlyLocalImage": "test-results/ui-review/2026-11-28/app-bar/raw/source-closure/guidelines-reference.png",
+      "referenceImageActuallyViewed": true
+    },
+    {
+      "url": "https://m3.material.io/components/app-bars/accessibility",
+      "finalURL": "https://m3.material.io/components/app-bars/accessibility",
+      "status": 200,
+      "accessedAt": "2026-11-28T23:21:20.611Z",
+      "requestStartedAt": "2026-11-28T23:21:08.500Z",
+      "access": "rendered-article-accessible",
+      "revision": null,
+      "revisionNote": "Current live MD3 article; no authoritative page design revision exposed/identified.",
+      "facts": [
+        "Assistive-technology users should retain access to navigation/actions while content is scrolled. This supports the existing action-reachability rationale without prescribing the stress fixture’s line count.",
+        "Keyboard focus starts at the leading interactive control within the AppBar; Tab proceeds through controls and Space/Enter activate them. Existing native-scroller Tab-stop controls remain valid.",
+        "Interactive actions need visible focus and meaningful labels; custom search text/container colors need at least3:1 contrast."
+      ],
+      "articleHeadings": [
+        "App bars",
+        "Use cases",
+        "Interaction & style",
+        "Touch",
+        "Cursor",
+        "Keyboard or switch",
+        "Initial focus",
+        "Color",
+        "Keyboard navigation",
+        "Labeling elements"
+      ],
+      "loadedImageCountAfterBoundedScroll": 6,
+      "totalImages": 6,
+      "mediaLimit": null,
+      "referenceOnlyLocalImage": "test-results/ui-review/2026-11-28/app-bar/raw/source-closure/accessibility-reference.png",
+      "referenceImageActuallyViewed": true
+    }
+  ],
+  "pinned": [
+    {
+      "url": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/AppBarTokens.kt",
+      "finalURL": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/AppBarTokens.kt",
+      "status": 200,
+      "accessedAt": "2026-11-28T23:20:46.059Z",
+      "requestStartedAt": "2026-11-28T23:20:45.729Z",
+      "revision": "89d9aa6a5b9fc6e4847002be42f3c6891b091c9e",
+      "access": "accessible-direct-https",
+      "sha256": "b184f78af0f4dd250b0ae2b12039971ecd16a9f25a36cddd9bb68b12099439cb",
+      "bytes": 2061,
+      "facts": {
+        "tokenVersion": "14_0_0",
+        "restColor": "Surface",
+        "onScrollColor": "SurfaceContainer",
+        "restElevation": "Level0",
+        "onScrollElevation": "Level2",
+        "leadingTitleColors": "OnSurface",
+        "subtitleTrailingColors": "OnSurfaceVariant",
+        "leadingTrailingSpaceDp": 4
+      },
+      "fullSourceLocalOnly": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/AppBarSmallTokens.kt",
+      "finalURL": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/AppBarSmallTokens.kt",
+      "status": 200,
+      "accessedAt": "2026-11-28T23:20:46.082Z",
+      "requestStartedAt": "2026-11-28T23:20:45.735Z",
+      "revision": "89d9aa6a5b9fc6e4847002be42f3c6891b091c9e",
+      "access": "accessible-direct-https",
+      "sha256": "c27b71c51b688338bd800c10a49ee08bf5942a23fd9dbf04827ff6c6d51846a7",
+      "bytes": 1064,
+      "facts": {
+        "tokenVersion": "14_0_0",
+        "containerHeightDp": 64,
+        "titleRole": "TitleLarge",
+        "subtitleRole": "LabelMedium"
+      },
+      "fullSourceLocalOnly": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/AppBarMediumFlexibleTokens.kt",
+      "finalURL": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/AppBarMediumFlexibleTokens.kt",
+      "status": 200,
+      "accessedAt": "2026-11-28T23:20:46.088Z",
+      "requestStartedAt": "2026-11-28T23:20:45.735Z",
+      "revision": "89d9aa6a5b9fc6e4847002be42f3c6891b091c9e",
+      "access": "accessible-direct-https",
+      "sha256": "9219f27235d7f49c5cd777acff0d7c8ee51ae1a70445b5873d0848c1c9bb8fc9",
+      "bytes": 1168,
+      "facts": {
+        "tokenVersion": "14_0_0",
+        "containerHeightDp": 112,
+        "largeContainerHeightDp": 136,
+        "titleRole": "HeadlineMedium",
+        "subtitleRole": "LabelLarge"
+      },
+      "fullSourceLocalOnly": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/AppBarLargeFlexibleTokens.kt",
+      "finalURL": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/AppBarLargeFlexibleTokens.kt",
+      "status": 200,
+      "accessedAt": "2026-11-28T23:20:46.088Z",
+      "requestStartedAt": "2026-11-28T23:20:45.735Z",
+      "revision": "89d9aa6a5b9fc6e4847002be42f3c6891b091c9e",
+      "access": "accessible-direct-https",
+      "sha256": "cd6781646bc6c04e3641cb1974556fa7576996e756711479c8b01640c39e49fc",
+      "bytes": 1166,
+      "facts": {
+        "tokenVersion": "14_0_0",
+        "containerHeightDp": 120,
+        "largeContainerHeightDp": 152,
+        "titleRole": "DisplaySmall",
+        "subtitleRole": "TitleMedium"
+      },
+      "fullSourceLocalOnly": true
+    },
+    {
+      "url": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/AppBar.kt",
+      "finalURL": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/AppBar.kt",
+      "status": 200,
+      "accessedAt": "2026-11-28T23:20:46.136Z",
+      "requestStartedAt": "2026-11-28T23:20:45.735Z",
+      "revision": "89d9aa6a5b9fc6e4847002be42f3c6891b091c9e",
+      "access": "accessible-direct-https",
+      "sha256": "58d3fd218546b3ac5f0366d56e71489ecf9a993ce37905ed4f319e9dce904978",
+      "bytes": 171052,
+      "facts": {
+        "tokenVersion": null,
+        "topAppBarStateLines": "2055-2079",
+        "heightOffsetBounds": "heightOffsetLimit through zero, enforced by the state setter",
+        "defaultSnapSpecification": "TopAppBarDefaults.snapAnimationSpec resolves MotionSchemeKeyTokens.DefaultEffects in this revision",
+        "interpretation": "Android reference informs behavior and bounds; it does not alone define CSS descendant/shadow coverage or prohibit expressive overshoot globally."
+      },
+      "fullSourceLocalOnly": true
+    }
+  ],
+  "measurementAssets": [
+    {
+      "url": "https://lh3.googleusercontent.com/tO6HUsX_WzDWijRcUovy7YHYqXB9nFkpIdJ1rb9xRF1f53fb5lfigX2U4DhrYnf54WpJxf_VMpqs2fVNtnQwzv1gxreCwgyge4K5p9WC71BK=s0",
+      "finalURL": "https://lh3.googleusercontent.com/tO6HUsX_WzDWijRcUovy7YHYqXB9nFkpIdJ1rb9xRF1f53fb5lfigX2U4DhrYnf54WpJxf_VMpqs2fVNtnQwzv1gxreCwgyge4K5p9WC71BK=s0",
+      "status": 200,
+      "accessedAt": "2026-11-28T23:22:39.956Z",
+      "revision": null,
+      "sha256": "de1e36819300526dc6c07bd3d242521a44625eddfed76527dd3ffdc9df24241e",
+      "bytes": 46669,
+      "facts": [
+        "112dp no-subtitle height",
+        "16dp leading label inset",
+        "12dp lower inset",
+        "48dp control regions"
+      ],
+      "actuallyViewed": true,
+      "wholeImageLocalOnly": true
+    },
+    {
+      "url": "https://lh3.googleusercontent.com/GLzA-Bs2FesMv8_iNKDnGK-rmtF4_QBlkamCvjO3g0PR4Ohvu51Whqg_8UDbMF2Be0V0fNt2yy_YIYhbkBa3RaH32GCEcE7CYs7Qk7aJDWg=s0",
+      "finalURL": "https://lh3.googleusercontent.com/GLzA-Bs2FesMv8_iNKDnGK-rmtF4_QBlkamCvjO3g0PR4Ohvu51Whqg_8UDbMF2Be0V0fNt2yy_YIYhbkBa3RaH32GCEcE7CYs7Qk7aJDWg=s0",
+      "status": 200,
+      "accessedAt": "2026-11-28T23:22:39.978Z",
+      "revision": null,
+      "sha256": "943151e311a918310f24e85a2b0a24154ae86f361ea9f2252be564357058c36a",
+      "bytes": 57004,
+      "facts": [
+        "64dp container height",
+        "4dp outside inset",
+        "8dp gap to outside controls",
+        "48dp controls"
+      ],
+      "actuallyViewed": true,
+      "wholeImageLocalOnly": true
+    },
+    {
+      "url": "https://lh3.googleusercontent.com/ZwtGrnk6IwZVeEjENYgXaaBm1o78pMZeWbKEvSKrXMaC4EsY1x5d6AyMOmeP5xBxsEtomfWPfRQeyjo9aj5TUCZfqTZ6DExOrrf4lPD6skGwOQ=s0",
+      "finalURL": "https://lh3.googleusercontent.com/ZwtGrnk6IwZVeEjENYgXaaBm1o78pMZeWbKEvSKrXMaC4EsY1x5d6AyMOmeP5xBxsEtomfWPfRQeyjo9aj5TUCZfqTZ6DExOrrf4lPD6skGwOQ=s0",
+      "status": 200,
+      "accessedAt": "2026-11-28T23:22:39.998Z",
+      "revision": null,
+      "sha256": "0bc417ccf719807d30f01a3c902d6def63de5f8226b175114e835b7e60cee2fb",
+      "bytes": 53795,
+      "facts": [
+        "48dp control regions",
+        "4dp outside insets",
+        "TitleLarge role"
+      ],
+      "actuallyViewed": true,
+      "wholeImageLocalOnly": true
+    },
+    {
+      "url": "https://lh3.googleusercontent.com/LZMvu4Uh6hlTMMN4lXncpG5Pl1yEm5A90QCK9BFFHrKogTsNr1PAWKpJ0su8E4BmXMOdKMzH3jk2BGZJcqrSGZ1AFOK40R6D9QHkBuhtEqgI=s0",
+      "finalURL": "https://lh3.googleusercontent.com/LZMvu4Uh6hlTMMN4lXncpG5Pl1yEm5A90QCK9BFFHrKogTsNr1PAWKpJ0su8E4BmXMOdKMzH3jk2BGZJcqrSGZ1AFOK40R6D9QHkBuhtEqgI=s0",
+      "status": 200,
+      "accessedAt": "2026-11-28T23:22:40.065Z",
+      "revision": null,
+      "sha256": "be1b5a4ab5e836d5b69d0ac5d85f7d68c01957c44b0e93fcf08d5498624cd4fe",
+      "bytes": 48547,
+      "facts": [
+        "120dp no-subtitle height",
+        "16dp leading label inset",
+        "12dp lower inset",
+        "48dp control regions"
+      ],
+      "actuallyViewed": true,
+      "wholeImageLocalOnly": true
+    }
+  ],
+  "correction": "Earlier web-reader JS shells and pinned cache misses did not establish unavailability. The first all-images-unloaded record was incomplete lazy-loading evidence. Exact articles, selected figures and all5 documented pinned files now return200 and were consulted.",
+  "contractReview": {
+    "newUiCriteriaApplied": false,
+    "affectedUiRerunsRequired": false,
+    "reason": "Existing public web wrapping/growth/action-reachability contract and retained observations suffice. New official headline guidance qualifies the scope but does not rewrite that public contract. Pinned dimensions corroborate the original nominal measurements.",
+    "findings": {
+      "AB-F001": "Confirmed native hidden defect unchanged; HTML/public native props remain its oracle.",
+      "AB-F002": "Confirmed public-web-contract stress defect unchanged. Do not present its long-title/tall-control scenario as the nominal MD3 two-line composition.",
+      "AB-I003": "Still investigation. Android bounded offset/default effects source does not resolve effective CSS paint, and creates no global overshoot ban."
+    }
+  },
+  "sourceConflicts": [
+    {
+      "subject": "Headline wrapping",
+      "official": "Flexible headlines are brief and at most two lines; small wrapping discouraged.",
+      "local": "Public web contract explicitly allows long-title/large-text/tall-control growth without a two-line limit.",
+      "disposition": "Report source scope honestly; preserve action reachability defect against local contract. No new truncation/two-line assertion."
+    },
+    {
+      "subject": "Wide Search sizing",
+      "official": "Guideline has312dp/50% larger-space growth language.",
+      "local": "Public AppBar document says Search fills remaining inline space.",
+      "disposition": "Official-parity adaptation remains UNVERIFIED; no new formula/oracle or library failure inferred during this source-only closure."
+    }
+  ],
+  "remainingLimits": [
+    "Live MD3 article design revision unknown.",
+    "No Figma/node or full pixel parity certification.",
+    "Not every source video/diagram inspected; selected modern measurement figures were viewed.",
+    "AB-I003 effective composite paint and native small-wheel interpolation remain unresolved."
+  ],
+  "publicationNote": "This JSON contains sanitized source metadata/paraphrased facts only. Full body/source downloads and original official images stay local under raw/source-closure and are not public Issue evidence."
+}

@@ -1,0 +1,148 @@
+[
+  {
+    "id": "FMI-F01",
+    "component": "FabMenuItem",
+    "title": "FabMenuItem clips long enlarged labels at rounded pill corners",
+    "category": "visual defect",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The supported web wrapping/long-label path loses glyph paint at200% text in a320px viewport. A tall pill keeps full corners and overflow:clip with fixed content insets, so its top-row text intersects the rounded mask. This is an enlarged/long-content stress defect under the library wrapping contract, not a claim that nominal concise native FAB-menu compositions require tall pills.",
+    "steps": [
+      "Use the built public FabMenu/FabMenuItem APIs inside ThemeProvider with2 actions; first has an icon and a long unbreakable label (52 W characters).",
+      "Set CSS viewport320×640 and root text size32px (200% of16px), with ordinary default item styles. Reduced motion makes the stationary case explicit.",
+      "Open the menu and inspect the fully visible first item; retained consumer is harness-v2.html?mode=corner&scale=2.",
+      "Compare the retained default screenshot with the same-node diagnostic changing only overflow to visible; item dimensions remain288×416."
+    ],
+    "expected": "All glyph paint in the supported wrapped label remains readable inside its own rounded surface at200% text. Vertical popup scrolling may hide later content, but must not remove glyph strokes from the fully visible first item. Preserve source-appropriate rounded shape and ordinary56px concise-label presentation.",
+    "actual": "The first pill is288×416 wholly inside a509px popup. Its top-cap rounded mask removes first-row glyph portions. Overflow-visible control restores274/259/254 top-cap pixels in Chromium/Firefox/WebKit. Chromium pixel(73,44) changes from[207,200,211] to label color[73,60,108]; viewed comparison shows missing last-W strokes. Center hit tests and outer rectangles alone all passed.",
+    "environment": {
+      "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "os": "macOS arm64",
+      "node": "26.13.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "viewport": "320×640 CSSpx",
+      "textScale": "200%",
+      "motion": "reduce",
+      "theme": "material light primary",
+      "harnessVersion": "fab-menu-item-v2"
+    },
+    "invariantIds": [
+      "FMI-L1",
+      "FMI-V1"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/fab.md",
+        "note": "Public FAB-menu contract explicitly supports long labels wrapping instead of truncating."
+      },
+      {
+        "url": "https://m3.material.io/components/fab-menu/guidelines",
+        "note": "Loaded article-ready HTTP200 before testing; item anatomy calls for required labels, consistent content insets, rounded elements and avoiding truncation. Native concise-label guidance is narrower than this library-supported web stress scope."
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+        "note": "Derived readability protection for enlarged text without content loss."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/fab-menu-item/images/corner-comparison.png",
+      "test-results/ui-review/2026-11-28/fab-menu-item/images/chromium-corner-control-default.png",
+      "test-results/ui-review/2026-11-28/fab-menu-item/images/chromium-corner-overflow-visible-diagnostic.png",
+      "test-results/ui-review/2026-11-28/fab-menu-item/images/firefox-corner-control-default.png",
+      "test-results/ui-review/2026-11-28/fab-menu-item/images/firefox-corner-overflow-visible-diagnostic.png",
+      "test-results/ui-review/2026-11-28/fab-menu-item/images/webkit-corner-control-default.png",
+      "test-results/ui-review/2026-11-28/fab-menu-item/images/webkit-corner-overflow-visible-diagnostic.png",
+      "test-results/ui-review/2026-11-28/fab-menu-item/investigation.json",
+      "test-results/ui-review/2026-11-28/fab-menu-item/media-review.json",
+      "test-results/ui-review/2026-11-28/fab-menu-item/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/fab-menu-item/amendments.md"
+    ],
+    "rootCause": "Observed CSS mechanism: full rounded item overflow clipping combined with fixed16px24px content insets when wrapped content makes a tall pill. Same-geometry overflow-visible control isolates the lost paint. No product fix attempted.",
+    "suggestedSolution": "Adapt the supported wrapped-content layout and rounded clipping relationship so label paint stays inside the shape, while preserving concise-label dimensions and native-inspired appearance. Removing clipping globally is only a diagnostic control, not an approved fix because it also supports reveal motion.",
+    "acceptanceCriteria": [
+      "All first/last-row glyphs remain visible for the retained200%/320px wrapped-content case in Chromium, Firefox and WebKit.",
+      "The fully visible item remains distinguishable from intentional popup vertical scroll clipping.",
+      "Ordinary short-label56px pills, icon24px, insets/gap, RTL and source-approved rounded appearance remain valid.",
+      "Entry/exit reveal still clips intentionally during motion and preserves natural glyph size; reduced motion completes without glyph loss."
+    ],
+    "regressionRecommendations": [
+      "Add an explicit requirement for paint containment of supported wrapped/enlarged labels, rather than checking only rects/scrollWidth/center hit targets.",
+      "Retain the default vs same-geometry control and require viewed evidence at200%/320px; cover RTL and multiword/unbreakable content.",
+      "Run the original motion/spatial contract after the fix and independently verify ordinary concise labels as counterexamples."
+    ],
+    "affectedComponents": [
+      "FabMenuItem"
+    ]
+  },
+  {
+    "id": "FMI-P01",
+    "component": "FabMenuItem",
+    "title": "Define an intrinsic-width motion fallback for browsers without interpolate-size",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "Independent real-clock measurements show that Firefox157 and WebKit27.2 snap item widths between0 and intrinsic size. Commands and reduced-motion paths remain usable, and the design notes explicitly limit browser verification and require modern CSS. This is a fallback-policy/research proposal for the shared intrinsic-size mechanism, not a confirmed guaranteed-browser regression.",
+    "steps": [
+      "Open and close two-item public FabMenu compositions under normal motion in Chromium156, Firefox157 and WebKit27.2.",
+      "Record actual item/content/popup rectangles before input using recordMotion, with native video and unchanged50ms maximum rAF gap.",
+      "Compare actual intermediate widths and CSS.supports(\"interpolate-size\", \"allow-keywords\")."
+    ],
+    "expected": "Establish and document a deliberate support/fallback policy for intrinsic width reveal. If smooth normal-motion width interpolation is required on engines lacking the CSS feature, provide a verified fallback without scaling glyphs or weakening reduced motion.",
+    "actual": "Chromium CSS.supports true with10/9 normal entry width poses for expressive/standard and10/8 exit poses. Firefox/WebKit CSS.supports false and0 intermediate width poses on normal entry/exit, despite adequate cadence and complete recordings; native frames agree. Firefox loaded-font control removes unrelated one-frame text swap but still has0 intermediate widths.",
+    "environment": {
+      "os": "macOS arm64",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "viewport": "1024×768 CSSpx",
+      "motion": "normal expressive all3, normal standard Chromium; reduced controls",
+      "clock": "real"
+    },
+    "invariantIds": [
+      "FMI-M1"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/fab.md",
+        "note": "Intrinsic-width CSS motion with an explicit interpolate-size browser-support limitation, so expectation beyond supported CSS remains a proposal."
+      },
+      {
+        "url": "https://m3.material.io/components/fab-menu/guidelines",
+        "note": "Official appearing behavior requests enter/exit transitions, but does not prescribe this browser fallback implementation or measured duration."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/fab-menu-item/motion-analysis-v2.json",
+      "test-results/ui-review/2026-11-28/fab-menu-item/motion-analysis-v3-font-preloaded.json",
+      "test-results/ui-review/2026-11-28/fab-menu-item/images/native-chromium-expressive-no-preference-v2.png",
+      "test-results/ui-review/2026-11-28/fab-menu-item/images/native-exit-chromium-expressive-no-preference-v2.png",
+      "test-results/ui-review/2026-11-28/fab-menu-item/images/native-firefox-expressive-no-preference-v2.png",
+      "test-results/ui-review/2026-11-28/fab-menu-item/images/native-exit-firefox-expressive-no-preference-v2.png",
+      "test-results/ui-review/2026-11-28/fab-menu-item/images/native-webkit-expressive-no-preference-v2.png",
+      "test-results/ui-review/2026-11-28/fab-menu-item/images/native-exit-webkit-expressive-no-preference-v2.png"
+    ],
+    "rootCause": "Tested engines report no support for interpolate-size:allow-keywords; source uses transitions between0 and max-content. Browser support policy/fallback requirement is unresolved.",
+    "suggestedSolution": "Consolidate with the catalog intrinsic-size-motion-fallback proposal. Decide supported engines and acceptable fallback, then use feature-gated presentation or documented scope with actual native-frame verification. Do not introduce a glyph-scaling or runtime styling regression to simulate width motion.",
+    "acceptanceCriteria": [
+      "Support/fallback policy is explicit for every claimed browser.",
+      "Any required normal width interpolation has actual intermediate poses and adequate paired spatial/native-frame evidence.",
+      "Disabled/canceled/link/keyboard/touch semantics and reduced motion remain operable."
+    ],
+    "regressionRecommendations": [
+      "Feature-control normal motion in each supported engine using actual rectangles and native frames, not rAF cadence alone.",
+      "Keep font-load controls separate from intrinsic interpolation and preserve this proposal if normal snapping is intentionally supported."
+    ],
+    "affectedComponents": [
+      "FabMenuItem"
+    ],
+    "relatedGroup": "intrinsic-size-motion-fallback"
+  }
+]

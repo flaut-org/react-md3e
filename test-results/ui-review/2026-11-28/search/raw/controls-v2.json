@@ -1,0 +1,1728 @@
+{
+  "startedAt": "2026-11-29T17:47:32.435Z",
+  "runs": [
+    {
+      "name": "chromium",
+      "cases": [
+        {
+          "case": "narrow",
+          "closed": {
+            "x": 48,
+            "y": 104.875,
+            "width": 192,
+            "height": 56
+          },
+          "opened": {
+            "hostHasPopup": false,
+            "viewport": 1280,
+            "popup": {
+              "x": 36,
+              "y": 104.875,
+              "width": 216,
+              "height": 240,
+              "top": 104.875,
+              "right": 252,
+              "bottom": 344.875,
+              "left": 36
+            },
+            "bodyWidth": 1280
+          }
+        },
+        {
+          "case": "narrow&clip",
+          "closed": {
+            "x": 48,
+            "y": 104.875,
+            "width": 192,
+            "height": 56
+          },
+          "opened": {
+            "hostHasPopup": false,
+            "viewport": 1280,
+            "popup": {
+              "x": 36,
+              "y": 104.875,
+              "width": 216,
+              "height": 240,
+              "top": 104.875,
+              "right": 252,
+              "bottom": 344.875,
+              "left": 36
+            },
+            "bodyWidth": 1280
+          }
+        },
+        {
+          "case": "custom&stable",
+          "closed": {
+            "x": 48,
+            "y": 104.875,
+            "width": 360,
+            "height": 56
+          },
+          "opened": {
+            "hostHasPopup": false,
+            "viewport": 1280,
+            "popup": {
+              "x": 36,
+              "y": 104.875,
+              "width": 384,
+              "height": 240,
+              "top": 104.875,
+              "right": 420,
+              "bottom": 344.875,
+              "left": 36
+            },
+            "bodyWidth": 1280
+          }
+        },
+        {
+          "case": "stable host reopen",
+          "host": 0
+        },
+        {
+          "case": "stable host parent rerender",
+          "host": 0
+        },
+        {
+          "case": "custom&stable&before",
+          "closed": {
+            "x": 48,
+            "y": 143.875,
+            "width": 360,
+            "height": 56
+          },
+          "opened": {
+            "hostHasPopup": true,
+            "viewport": 1280,
+            "popup": {
+              "x": 36,
+              "y": 143.875,
+              "width": 384,
+              "height": 240,
+              "top": 143.875,
+              "right": 420,
+              "bottom": 383.875,
+              "left": 36
+            },
+            "bodyWidth": 1280
+          }
+        },
+        {
+          "case": "tab-delay-0",
+          "focus": [
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "SPAN",
+              "inPopup": false,
+              "guard": true
+            },
+            {
+              "tag": "BODY",
+              "inPopup": false,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": false,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": false,
+              "guard": false
+            },
+            {
+              "tag": "SPAN",
+              "inPopup": false,
+              "guard": true
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            }
+          ],
+          "settled": {
+            "tag": "BUTTON",
+            "inPopup": true
+          }
+        },
+        {
+          "case": "tab-delay-5",
+          "focus": [
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "SPAN",
+              "inPopup": false,
+              "guard": true
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "SPAN",
+              "inPopup": false,
+              "guard": true
+            }
+          ],
+          "settled": {
+            "tag": "BUTTON",
+            "inPopup": true
+          }
+        },
+        {
+          "case": "tab-delay-16",
+          "focus": [
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            }
+          ],
+          "settled": {
+            "tag": "INPUT",
+            "inPopup": true
+          }
+        },
+        {
+          "case": "tab-delay-30",
+          "focus": [
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            }
+          ],
+          "settled": {
+            "tag": "INPUT",
+            "inPopup": true
+          }
+        },
+        {
+          "case": "parent survives correctly identified",
+          "dialogs": [
+            {
+              "role": "alertdialog",
+              "label": "Parent dialog",
+              "title": "base-ui-_r_6_",
+              "text": "Parent search taskClose parent"
+            }
+          ],
+          "parentVisible": true
+        },
+        {
+          "case": "storybook clean motion",
+          "videoActionSeconds": 17.074,
+          "nativeAt60": {
+            "width": 363.578125,
+            "inline": "363.578px",
+            "animations": [
+              {
+                "property": "left",
+                "time": 33.32799998382108,
+                "keyframes": [
+                  {
+                    "offset": 0,
+                    "easing": "linear",
+                    "composite": "auto",
+                    "left": "64px",
+                    "computedOffset": 0
+                  },
+                  {
+                    "offset": 1,
+                    "easing": "linear",
+                    "composite": "auto",
+                    "left": "52px",
+                    "computedOffset": 1
+                  }
+                ]
+              },
+              {
+                "property": "width",
+                "time": 33.32799998382108,
+                "keyframes": [
+                  {
+                    "offset": 0,
+                    "easing": "linear",
+                    "composite": "auto",
+                    "width": "360px",
+                    "computedOffset": 0
+                  },
+                  {
+                    "offset": 1,
+                    "easing": "linear",
+                    "composite": "auto",
+                    "width": "384px",
+                    "computedOffset": 1
+                  }
+                ]
+              },
+              {
+                "property": "--md3e-search-header-progress",
+                "time": 33.32799998382108,
+                "keyframes": [
+                  {
+                    "offset": 0,
+                    "easing": "linear",
+                    "composite": "auto",
+                    "--md3e-search-header-progress": "0",
+                    "computedOffset": 0
+                  },
+                  {
+                    "offset": 1,
+                    "easing": "linear",
+                    "composite": "auto",
+                    "--md3e-search-header-progress": "1",
+                    "computedOffset": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "widths": [
+            "360.000",
+            "361.063",
+            "363.578",
+            "366.734",
+            "369.984",
+            "373.094",
+            "375.813",
+            "378.109",
+            "379.938",
+            "381.375",
+            "382.422",
+            "383.172",
+            "383.688",
+            "384.016",
+            "384.219",
+            "384.313",
+            "384.359",
+            "384.328",
+            "384.281",
+            "384.250",
+            "384.203",
+            "384.172",
+            "384.125",
+            "384.094",
+            "384.063",
+            "384.047",
+            "384.031",
+            "384.000"
+          ],
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "SRCH-08-query-header",
+                "samples": 64
+              },
+              {
+                "rule": "SRCH-08-query-viewport",
+                "samples": 64
+              },
+              {
+                "rule": "SRCH-08-icon-header",
+                "samples": 64
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 74.69999998807907,
+            "truncated": false,
+            "samplingAdequate": false
+          }
+        },
+        {
+          "case": "wide clean motion",
+          "videoActionSeconds": 18.386,
+          "nativeAt60": {
+            "width": 720,
+            "inline": "720px",
+            "animations": [
+              {
+                "property": "--md3e-search-header-progress",
+                "time": 33.36699997587128,
+                "keyframes": [
+                  {
+                    "offset": 0,
+                    "easing": "linear",
+                    "composite": "auto",
+                    "--md3e-search-header-progress": "0",
+                    "computedOffset": 0
+                  },
+                  {
+                    "offset": 1,
+                    "easing": "linear",
+                    "composite": "auto",
+                    "--md3e-search-header-progress": "1",
+                    "computedOffset": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "widths": [
+            "720.000"
+          ],
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "SRCH-08-query-header",
+                "samples": 65
+              },
+              {
+                "rule": "SRCH-08-query-viewport",
+                "samples": 65
+              },
+              {
+                "rule": "SRCH-08-icon-header",
+                "samples": 65
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 18.600000023841858,
+            "truncated": false,
+            "samplingAdequate": true
+          }
+        },
+        {
+          "case": "minimal emulated touch",
+          "effective": {
+            "innerWidth": 390,
+            "clientWidth": 390,
+            "visualWidth": 390,
+            "scrollWidth": 390
+          },
+          "state": {
+            "value": "",
+            "open": true
+          },
+          "closed": true
+        }
+      ],
+      "videoOriginAt": "2026-11-29T17:47:32.542Z",
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/search/videos/page@24042d873d59b3e7236efd230130f96a.webm"
+    },
+    {
+      "name": "firefox",
+      "cases": [
+        {
+          "case": "narrow",
+          "closed": {
+            "x": 48,
+            "y": 104.86666870117188,
+            "width": 192,
+            "height": 56
+          },
+          "opened": {
+            "hostHasPopup": false,
+            "viewport": 1280,
+            "popup": {
+              "x": 36,
+              "y": 104.86666870117188,
+              "width": 216,
+              "height": 240,
+              "top": 104.86666870117188,
+              "right": 252,
+              "bottom": 344.8666687011719,
+              "left": 36
+            },
+            "bodyWidth": 1280
+          }
+        },
+        {
+          "case": "narrow&clip",
+          "closed": {
+            "x": 48,
+            "y": 104.86666870117188,
+            "width": 192,
+            "height": 56
+          },
+          "opened": {
+            "hostHasPopup": false,
+            "viewport": 1280,
+            "popup": {
+              "x": 36,
+              "y": 104.86666870117188,
+              "width": 216,
+              "height": 240,
+              "top": 104.86666870117188,
+              "right": 252,
+              "bottom": 344.8666687011719,
+              "left": 36
+            },
+            "bodyWidth": 1280
+          }
+        },
+        {
+          "case": "custom&stable",
+          "closed": {
+            "x": 48,
+            "y": 104.86666870117188,
+            "width": 360,
+            "height": 56
+          },
+          "opened": {
+            "hostHasPopup": false,
+            "viewport": 1280,
+            "popup": {
+              "x": 36,
+              "y": 104.86666870117188,
+              "width": 384,
+              "height": 240,
+              "top": 104.86666870117188,
+              "right": 420,
+              "bottom": 344.8666687011719,
+              "left": 36
+            },
+            "bodyWidth": 1280
+          }
+        },
+        {
+          "case": "stable host reopen",
+          "host": 0
+        },
+        {
+          "case": "stable host parent rerender",
+          "host": 0
+        },
+        {
+          "case": "custom&stable&before",
+          "closed": {
+            "x": 48,
+            "y": 143.86666870117188,
+            "width": 360,
+            "height": 56
+          },
+          "opened": {
+            "hostHasPopup": true,
+            "viewport": 1280,
+            "popup": {
+              "x": 36,
+              "y": 143.86666870117188,
+              "width": 384,
+              "height": 240,
+              "top": 143.86666870117188,
+              "right": 420,
+              "bottom": 383.8666687011719,
+              "left": 36
+            },
+            "bodyWidth": 1280
+          }
+        },
+        {
+          "case": "tab-delay-0",
+          "focus": [
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "SPAN",
+              "inPopup": false,
+              "guard": true
+            },
+            {
+              "tag": "SPAN",
+              "inPopup": false,
+              "guard": true
+            },
+            {
+              "tag": "SPAN",
+              "inPopup": false,
+              "guard": true
+            },
+            {
+              "tag": "SPAN",
+              "inPopup": false,
+              "guard": true
+            },
+            {
+              "tag": "SPAN",
+              "inPopup": false,
+              "guard": true
+            },
+            {
+              "tag": "SPAN",
+              "inPopup": false,
+              "guard": true
+            },
+            {
+              "tag": "SPAN",
+              "inPopup": false,
+              "guard": true
+            }
+          ],
+          "settled": {
+            "tag": "BUTTON",
+            "inPopup": true
+          }
+        },
+        {
+          "case": "tab-delay-5",
+          "focus": [
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "SPAN",
+              "inPopup": false,
+              "guard": true
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            }
+          ],
+          "settled": {
+            "tag": "INPUT",
+            "inPopup": true
+          }
+        },
+        {
+          "case": "tab-delay-16",
+          "focus": [
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            }
+          ],
+          "settled": {
+            "tag": "INPUT",
+            "inPopup": true
+          }
+        },
+        {
+          "case": "tab-delay-30",
+          "focus": [
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            }
+          ],
+          "settled": {
+            "tag": "INPUT",
+            "inPopup": true
+          }
+        },
+        {
+          "case": "parent survives correctly identified",
+          "dialogs": [
+            {
+              "role": "alertdialog",
+              "label": "Parent dialog",
+              "title": "base-ui-_r_6_",
+              "text": "Parent search taskClose parent"
+            }
+          ],
+          "parentVisible": true
+        },
+        {
+          "case": "storybook clean motion",
+          "videoActionSeconds": 18.959,
+          "nativeAt60": {
+            "width": 371.5833435058594,
+            "inline": "371.583px",
+            "animations": [
+              {
+                "property": "--md3e-search-header-progress",
+                "time": 74.92,
+                "keyframes": [
+                  {
+                    "composite": "auto",
+                    "easing": "linear",
+                    "offset": 0,
+                    "computedOffset": 0,
+                    "--md3e-search-header-progress": "0"
+                  },
+                  {
+                    "composite": "auto",
+                    "easing": "linear",
+                    "offset": 1,
+                    "computedOffset": 1,
+                    "--md3e-search-header-progress": "1"
+                  }
+                ]
+              },
+              {
+                "property": "left",
+                "time": 74.92,
+                "keyframes": [
+                  {
+                    "composite": "auto",
+                    "easing": "linear",
+                    "offset": 0,
+                    "computedOffset": 0,
+                    "left": "64px"
+                  },
+                  {
+                    "composite": "auto",
+                    "easing": "linear",
+                    "offset": 1,
+                    "computedOffset": 1,
+                    "left": "52px"
+                  }
+                ]
+              },
+              {
+                "property": "width",
+                "time": 74.92,
+                "keyframes": [
+                  {
+                    "composite": "auto",
+                    "easing": "linear",
+                    "offset": 0,
+                    "computedOffset": 0,
+                    "width": "360px"
+                  },
+                  {
+                    "composite": "auto",
+                    "easing": "linear",
+                    "offset": 1,
+                    "computedOffset": 1,
+                    "width": "384px"
+                  }
+                ]
+              }
+            ]
+          },
+          "widths": [
+            "360.000",
+            "360.283",
+            "361.067",
+            "362.183",
+            "363.567",
+            "365.150",
+            "366.717",
+            "368.367",
+            "370.033",
+            "371.583",
+            "373.117",
+            "374.533",
+            "375.817",
+            "377.017",
+            "378.117",
+            "379.083",
+            "379.950",
+            "380.733",
+            "381.383",
+            "381.967",
+            "382.433",
+            "382.833",
+            "383.167",
+            "383.483",
+            "383.700",
+            "383.900",
+            "384.033",
+            "384.167",
+            "384.233",
+            "384.283",
+            "384.333",
+            "384.350",
+            "384.367",
+            "384.317",
+            "384.300",
+            "384.267",
+            "384.250",
+            "384.217",
+            "384.200",
+            "384.183",
+            "384.150",
+            "384.133",
+            "384.117",
+            "384.100",
+            "384.083",
+            "384.067",
+            "384.050",
+            "384.017",
+            "384.000"
+          ],
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "SRCH-08-query-header",
+                "samples": 128
+              },
+              {
+                "rule": "SRCH-08-query-viewport",
+                "samples": 128
+              },
+              {
+                "rule": "SRCH-08-icon-header",
+                "samples": 128
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 56,
+            "truncated": false,
+            "samplingAdequate": false
+          }
+        },
+        {
+          "case": "wide clean motion",
+          "videoActionSeconds": 20.573,
+          "nativeAt60": {
+            "width": 720,
+            "inline": "720px",
+            "animations": [
+              {
+                "property": "--md3e-search-header-progress",
+                "time": 75.02,
+                "keyframes": [
+                  {
+                    "composite": "auto",
+                    "easing": "linear",
+                    "offset": 0,
+                    "computedOffset": 0,
+                    "--md3e-search-header-progress": "0"
+                  },
+                  {
+                    "composite": "auto",
+                    "easing": "linear",
+                    "offset": 1,
+                    "computedOffset": 1,
+                    "--md3e-search-header-progress": "1"
+                  }
+                ]
+              }
+            ]
+          },
+          "widths": [
+            "720.000"
+          ],
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "SRCH-08-query-header",
+                "samples": 132
+              },
+              {
+                "rule": "SRCH-08-query-viewport",
+                "samples": 132
+              },
+              {
+                "rule": "SRCH-08-icon-header",
+                "samples": 132
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 11,
+            "truncated": false,
+            "samplingAdequate": true
+          }
+        }
+      ],
+      "videoOriginAt": "2026-11-29T17:47:55.105Z",
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/search/videos/page@bd1b6f91bb007d693e946e7a57bb9d0d.webm"
+    },
+    {
+      "name": "webkit",
+      "cases": [
+        {
+          "case": "narrow",
+          "closed": {
+            "x": 48,
+            "y": 104.875,
+            "width": 192,
+            "height": 56
+          },
+          "opened": {
+            "hostHasPopup": false,
+            "viewport": 1280,
+            "popup": {
+              "x": 36,
+              "y": 104.875,
+              "width": 216,
+              "height": 240,
+              "top": 104.875,
+              "right": 252,
+              "bottom": 344.875,
+              "left": 36
+            },
+            "bodyWidth": 1280
+          }
+        },
+        {
+          "case": "narrow&clip",
+          "closed": {
+            "x": 48,
+            "y": 104.875,
+            "width": 192,
+            "height": 56
+          },
+          "opened": {
+            "hostHasPopup": false,
+            "viewport": 1280,
+            "popup": {
+              "x": 36,
+              "y": 104.875,
+              "width": 216,
+              "height": 240,
+              "top": 104.875,
+              "right": 252,
+              "bottom": 344.875,
+              "left": 36
+            },
+            "bodyWidth": 1280
+          }
+        },
+        {
+          "case": "custom&stable",
+          "closed": {
+            "x": 48,
+            "y": 104.875,
+            "width": 360,
+            "height": 56
+          },
+          "opened": {
+            "hostHasPopup": false,
+            "viewport": 1280,
+            "popup": {
+              "x": 36,
+              "y": 104.875,
+              "width": 384,
+              "height": 240,
+              "top": 104.875,
+              "right": 420,
+              "bottom": 344.875,
+              "left": 36
+            },
+            "bodyWidth": 1280
+          }
+        },
+        {
+          "case": "stable host reopen",
+          "host": 0
+        },
+        {
+          "case": "stable host parent rerender",
+          "host": 0
+        },
+        {
+          "case": "custom&stable&before",
+          "closed": {
+            "x": 48,
+            "y": 143.875,
+            "width": 360,
+            "height": 56
+          },
+          "opened": {
+            "hostHasPopup": true,
+            "viewport": 1280,
+            "popup": {
+              "x": 36,
+              "y": 143.875,
+              "width": 384,
+              "height": 240,
+              "top": 143.875,
+              "right": 420,
+              "bottom": 383.875,
+              "left": 36
+            },
+            "bodyWidth": 1280
+          }
+        },
+        {
+          "case": "tab-delay-0",
+          "focus": [
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "SPAN",
+              "inPopup": false,
+              "guard": true
+            },
+            {
+              "tag": "BODY",
+              "inPopup": false,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "SPAN",
+              "inPopup": false,
+              "guard": true
+            },
+            {
+              "tag": "BODY",
+              "inPopup": false,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": false,
+              "guard": false
+            },
+            {
+              "tag": "SPAN",
+              "inPopup": false,
+              "guard": true
+            }
+          ],
+          "settled": {
+            "tag": "BUTTON",
+            "inPopup": true
+          }
+        },
+        {
+          "case": "tab-delay-5",
+          "focus": [
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "SPAN",
+              "inPopup": false,
+              "guard": true
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "SPAN",
+              "inPopup": false,
+              "guard": true
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            }
+          ],
+          "settled": {
+            "tag": "BUTTON",
+            "inPopup": true
+          }
+        },
+        {
+          "case": "tab-delay-16",
+          "focus": [
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            }
+          ],
+          "settled": {
+            "tag": "INPUT",
+            "inPopup": true
+          }
+        },
+        {
+          "case": "tab-delay-30",
+          "focus": [
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "BUTTON",
+              "inPopup": true,
+              "guard": false
+            },
+            {
+              "tag": "INPUT",
+              "inPopup": true,
+              "guard": false
+            }
+          ],
+          "settled": {
+            "tag": "INPUT",
+            "inPopup": true
+          }
+        },
+        {
+          "case": "parent survives correctly identified",
+          "dialogs": [
+            {
+              "role": "alertdialog",
+              "label": "Parent dialog",
+              "title": "base-ui-_r_6_",
+              "text": "Parent search taskClose parent"
+            }
+          ],
+          "parentVisible": true
+        },
+        {
+          "case": "storybook clean motion",
+          "videoActionSeconds": 19.189,
+          "nativeAt60": {
+            "width": 384,
+            "inline": "384px",
+            "animations": [
+              {
+                "property": "--md3e-search-header-progress",
+                "time": 27,
+                "keyframes": [
+                  {
+                    "composite": "auto",
+                    "easing": "linear",
+                    "offset": 0,
+                    "computedOffset": 0,
+                    "--md3e-search-header-progress": "0"
+                  },
+                  {
+                    "composite": "auto",
+                    "easing": "linear",
+                    "offset": 1,
+                    "computedOffset": 1,
+                    "--md3e-search-header-progress": "1"
+                  }
+                ]
+              },
+              {
+                "property": "left",
+                "time": 27,
+                "keyframes": [
+                  {
+                    "composite": "auto",
+                    "easing": "linear",
+                    "offset": 0,
+                    "computedOffset": 0,
+                    "left": "64px"
+                  },
+                  {
+                    "composite": "auto",
+                    "easing": "linear",
+                    "offset": 1,
+                    "computedOffset": 1,
+                    "left": "52px"
+                  }
+                ]
+              },
+              {
+                "property": "width",
+                "time": 27,
+                "keyframes": [
+                  {
+                    "composite": "auto",
+                    "easing": "linear",
+                    "offset": 0,
+                    "computedOffset": 0,
+                    "width": "360px"
+                  },
+                  {
+                    "composite": "auto",
+                    "easing": "linear",
+                    "offset": 1,
+                    "computedOffset": 1,
+                    "width": "384px"
+                  }
+                ]
+              }
+            ]
+          },
+          "widths": [
+            "360.000",
+            "384.000",
+            "383.719",
+            "383.922",
+            "384.172",
+            "384.313",
+            "384.344",
+            "384.281",
+            "384.266",
+            "384.219",
+            "384.188",
+            "384.141",
+            "384.109",
+            "384.078",
+            "384.047",
+            "384.031",
+            "384.016"
+          ],
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "SRCH-08-query-header",
+                "samples": 63
+              },
+              {
+                "rule": "SRCH-08-query-viewport",
+                "samples": 63
+              },
+              {
+                "rule": "SRCH-08-icon-header",
+                "samples": 63
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 66,
+            "truncated": false,
+            "samplingAdequate": false
+          }
+        },
+        {
+          "case": "wide clean motion",
+          "videoActionSeconds": 20.602,
+          "nativeAt60": {
+            "width": 720,
+            "inline": "720px",
+            "animations": [
+              {
+                "property": "--md3e-search-header-progress",
+                "time": 52,
+                "keyframes": [
+                  {
+                    "composite": "auto",
+                    "easing": "linear",
+                    "offset": 0,
+                    "computedOffset": 0,
+                    "--md3e-search-header-progress": "0"
+                  },
+                  {
+                    "composite": "auto",
+                    "easing": "linear",
+                    "offset": 1,
+                    "computedOffset": 1,
+                    "--md3e-search-header-progress": "1"
+                  }
+                ]
+              }
+            ]
+          },
+          "widths": [
+            "720.000"
+          ],
+          "analysis": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "SRCH-08-query-header",
+                "samples": 67
+              },
+              {
+                "rule": "SRCH-08-query-viewport",
+                "samples": 67
+              },
+              {
+                "rule": "SRCH-08-icon-header",
+                "samples": 67
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 28,
+            "truncated": false,
+            "samplingAdequate": true
+          }
+        },
+        {
+          "case": "native width and logical-width CSS control",
+          "control": [
+            {
+              "property": "width",
+              "widths": [
+                360.8125,
+                361.765625,
+                362.390625,
+                363.203125,
+                364.078125,
+                364.796875,
+                365.609375,
+                366.515625,
+                367.1875,
+                368.015625,
+                369.015625,
+                369.59375,
+                370.359375,
+                371.421875,
+                372,
+                372.8125,
+                373.671875,
+                374.34375,
+                375.203125,
+                376.03125,
+                376.796875,
+                377.609375,
+                378.421875,
+                379.1875,
+                380.015625,
+                380.921875,
+                381.59375,
+                382.40625,
+                383.421875,
+                384,
+                384,
+                384,
+                384
+              ]
+            },
+            {
+              "property": "inlineSize",
+              "widths": [
+                361.1875,
+                361.578125,
+                362.390625,
+                363.6875,
+                363.96875,
+                364.796875,
+                365.5625,
+                366.375,
+                367.1875,
+                368.015625,
+                368.78125,
+                369.59375,
+                370.359375,
+                371.171875,
+                372,
+                372.8125,
+                373.578125,
+                374.390625,
+                375.15625,
+                375.96875,
+                376.796875,
+                377.5625,
+                378.421875,
+                379.1875,
+                379.953125,
+                380.875,
+                381.59375,
+                382.359375,
+                383.21875,
+                384,
+                384,
+                384,
+                384
+              ]
+            }
+          ]
+        },
+        {
+          "case": "minimal emulated touch",
+          "effective": {
+            "innerWidth": 390,
+            "clientWidth": 390,
+            "visualWidth": 390,
+            "scrollWidth": 390
+          },
+          "state": {
+            "value": "",
+            "open": true
+          },
+          "closed": true
+        }
+      ],
+      "videoOriginAt": "2026-11-29T17:48:17.629Z",
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/search/videos/page@996918a96005f1ac1137c3db698afe5a.webm"
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-11-29T17:48:43.156Z"
+}

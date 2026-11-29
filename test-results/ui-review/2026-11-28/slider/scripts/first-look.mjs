@@ -1,0 +1,18 @@
+import { chromium } from '@playwright/test';
+import { writeFile, readFile } from 'node:fs/promises';
+const dir = 'test-results/ui-review/2026-11-28/slider';
+const browser = await chromium.launch({headless:true});
+const page = await browser.newPage({viewport:{width:1000,height:800}});
+const timing = JSON.parse(await readFile(`${dir}/raw/discovery-timing.json`,'utf8'));
+timing.firstUiCheckAt = new Date().toISOString();
+await writeFile(`${dir}/raw/discovery-timing.json`,JSON.stringify(timing,null,2));
+const response = await page.goto('http://127.0.0.1:6106/iframe.html?id=components-slider--playground&viewMode=story');
+await page.getByRole('slider').waitFor();
+await page.evaluate(() => document.fonts.ready);
+await page.screenshot({path:`${dir}/images/storybook-playground.png`});
+console.log({status:response.status(),name:await page.getByRole('slider').getAttribute('aria-labelledby'),html:await page.getByRole('slider').evaluate(e => e.outerHTML)});
+await page.goto('http://127.0.0.1:6206/test-results/ui-review/2026-11-28/slider/harness-v1.html?suite=basic');
+await page.locator('[data-harness-version="slider-v1"]').waitFor();
+await page.screenshot({path:`${dir}/images/harness-basic-initial.png`});
+console.log({marker:await page.locator('[data-harness-version]').getAttribute('data-harness-version'),values:await page.locator('input[type=range]').evaluateAll(es=>es.map(e=>({value:e.value,disabled:e.disabled,eff:e.matches(':disabled'),name:e.getAttribute('aria-label')})))});
+await browser.close();

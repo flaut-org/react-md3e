@@ -1,0 +1,279 @@
+{
+  "component": "ThemeProvider",
+  "slug": "theme-provider",
+  "reviewer": "/root/qa_theme_provider",
+  "overallResult": "PASS",
+  "status": "PASS",
+  "scope": "Finite ThemeProvider public CSS-scope contract only; no full child-component or formal Figma/MD3 visual-conformance approval.",
+  "discoverySavedAt": "2026-11-28T20:51:10.492Z",
+  "firstUiCheckAt": "2026-11-28T20:54:51.710Z",
+  "finalBrowserRunAt": "2026-11-28T20:58:19.724Z",
+  "completedAt": "2026-11-28T21:04:41.325Z",
+  "worktree": {
+    "path": "/Users/abriginets/react-md3e",
+    "branch": "main",
+    "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+    "productFilesChanged": false
+  },
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "platform": "macOS arm64; Node26.13.1; npm11.20.0; Firefox per-process isolated CFFIXED_USER_HOME workaround",
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/theme-provider/report.md",
+        "test-results/ui-review/2026-11-28/theme-provider/browser-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/server-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/boundaries-results.json"
+      ],
+      "note": "TP-01/02/05: prop updates/removal, scheme selection, native attrs/ref/style, all token reset; no form/validation model on CSS scope."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/theme-provider/report.md",
+        "test-results/ui-review/2026-11-28/theme-provider/browser-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/server-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/boundaries-results.json"
+      ],
+      "note": "TP-05/08: child event counts, focus across repeated mode updates, mouse/touch portal reopen; caller/native controls own behavior."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/theme-provider/report.md",
+        "test-results/ui-review/2026-11-28/theme-provider/browser-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/server-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/boundaries-results.json"
+      ],
+      "note": "TP-01/02/04/06: actual viewed theme, nested portal, narrow RTL, forced-color and production images. No baseline/Figma parity claim."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "NOT APPLICABLE",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/theme-provider/report.md",
+        "test-results/ui-review/2026-11-28/theme-provider/browser-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/server-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/boundaries-results.json"
+      ],
+      "note": "ThemeProvider has no owned animated surface, entry/exit, gesture or interpolation. TP-08 verifies own-animation absence; normal/reduced layout stability separately measured. Child motion is not approved here."
+    },
+    {
+      "category": "Layout stability",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/theme-provider/report.md",
+        "test-results/ui-review/2026-11-28/theme-provider/browser-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/server-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/boundaries-results.json"
+      ],
+      "note": "TP-03/04: actual paired 34-sample recordings normal/reduced in Chromium; all engines reflow/constrained-parent checks. No subframe or arbitrary typography-change stability claim."
+    },
+    {
+      "category": "Accessibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/theme-provider/report.md",
+        "test-results/ui-review/2026-11-28/theme-provider/browser-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/server-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/boundaries-results.json"
+      ],
+      "note": "TP-04/05: 6 axe scans zero violations, native/explicit semantics, no new tab stop, readable sampled default pairs, focus/hit tests, forced-colors inspected. Physical assistive technology UNVERIFIED."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/theme-provider/report.md",
+        "test-results/ui-review/2026-11-28/theme-provider/browser-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/server-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/boundaries-results.json"
+      ],
+      "note": "TP-05: Space/Tab in Chromium/Firefox, native-controlled Option-Tab in WebKit, focus persists. Scope owns no arrows/dismissal; Escape used to exercise child integration."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/theme-provider/report.md",
+        "test-results/ui-review/2026-11-28/theme-provider/browser-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/server-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/boundaries-results.json"
+      ],
+      "note": "TP-05/06: real Playwright emulated taps/activation/portal close in 3 engines at verified375px CSS viewport; Firefox hasTouch desktop context. Physical devices UNVERIFIED."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/theme-provider/report.md",
+        "test-results/ui-review/2026-11-28/theme-provider/browser-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/server-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/boundaries-results.json"
+      ],
+      "note": "TP-03/04/06: 320px + 200%/RTL, 375px touch, 1280px desktop, live960×540 nested-portal resize, constrained260px parent."
+    },
+    {
+      "category": "Integration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/theme-provider/report.md",
+        "test-results/ui-review/2026-11-28/theme-provider/browser-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/server-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/boundaries-results.json"
+      ],
+      "note": "TP-02/03/05/06/07: native/built child, nested/class/reset themes, Dialog→Popover, external host, hidden/transformed parent, production server/streaming; full child audits excluded."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/theme-provider/report.md",
+        "test-results/ui-review/2026-11-28/theme-provider/browser-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/server-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/boundaries-results.json"
+      ],
+      "note": "TP-01/02/06/08: light/dark/system, three supplied themes, standard/expressive transport, all234token reset, customclassCSS, update/removal, portals."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/theme-provider/report.md",
+        "test-results/ui-review/2026-11-28/theme-provider/browser-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/server-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/boundaries-results.json"
+      ],
+      "note": "TP-04/05: native dir/lang forwarding, inherited direction, actual viewed enlarged RTL layouts in 3 engines. Scope has no directional navigation."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/theme-provider/report.md",
+        "test-results/ui-review/2026-11-28/theme-provider/browser-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/server-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/boundaries-results.json"
+      ],
+      "note": "TP-07: production HTTP, JS-off/on exact scope equality, no errors, styled pure-server and streamed scopes; Chromium production browser."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/theme-provider/report.md",
+        "test-results/ui-review/2026-11-28/theme-provider/browser-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/server-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/boundaries-results.json"
+      ],
+      "note": "TP-07: native react-server public subpath import, emitted graph and pure RSC production consumer; global package validation not rerun."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/theme-provider/report.md",
+        "test-results/ui-review/2026-11-28/theme-provider/browser-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/server-results.json",
+        "test-results/ui-review/2026-11-28/theme-provider/boundaries-results.json"
+      ],
+      "note": "Chromium156.0.8078.4 / Firefox157.0 / WebKit27.2 on macOSarm64 completed public-package matrix; productionSSR/temporal/forced-colors checks Chromium-specific. No older browsers, realSafari app or realiOS claim."
+    }
+  ],
+  "findingsCount": 0,
+  "confirmedFindingsCount": 0,
+  "proposedFindingsCount": 0,
+  "investigationFindingsCount": 0,
+  "executedChecks": {
+    "browser": 82,
+    "boundary": 12,
+    "server": 10,
+    "finalFailures": 0,
+    "consoleErrorsOrWarnings": 0,
+    "axeScans": 6,
+    "axeViolations": 0,
+    "defaultTokensCompared": 234
+  },
+  "methodologyGaps": [
+    "Raw CSS-token text equality can reject semantically equivalent minified declarations; diagnostic failure retained and interpreted-property comparison used.",
+    "macOS WebKit Tab behavior depends on native navigation settings; use paired bare-native controls and document Option-Tab where applicable.",
+    "Element rectangles can miss overflowing glyphs in fixed diagnostic boxes; visual review caught fixture overlap and text Range bounds would improve diagnostics.",
+    "Text/web-tool JavaScript shells must not be treated as official MD3 source unavailability; exact-page real-browser article-ready checks closed that limitation."
+  ],
+  "unverified": [
+    "Formal MD3/Figma visual parity; relevant official MD3 pages are now read, but full conformance and Figma parity are not certified.",
+    "Physical touch/keyboards and screen-reader/assistive-technology testing.",
+    "Older browser versions, real Safari/iOS application, canonical Linux visual baselines and human baseline signoff.",
+    "Arbitrary consumer CSS, custom contrast combinations, theme-generator algorithm/performance and global package-bundle budgets.",
+    "Complete child-component/overlay motion choreography and full production-route/three-engine SSR coverage; sampled production/temporal/forced-colors work used Chromium."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/theme-provider/storybook-brands-schemes.png",
+    "test-results/ui-review/2026-11-28/theme-provider/chromium-themes.png",
+    "test-results/ui-review/2026-11-28/theme-provider/firefox-themes.png",
+    "test-results/ui-review/2026-11-28/theme-provider/webkit-themes.png",
+    "test-results/ui-review/2026-11-28/theme-provider/chromium-narrow-rtl-200.png",
+    "test-results/ui-review/2026-11-28/theme-provider/firefox-narrow-rtl-200.png",
+    "test-results/ui-review/2026-11-28/theme-provider/webkit-narrow-rtl-200.png",
+    "test-results/ui-review/2026-11-28/theme-provider/chromium-touch.png",
+    "test-results/ui-review/2026-11-28/theme-provider/popover-probe.png",
+    "test-results/ui-review/2026-11-28/theme-provider/external-probe.png",
+    "test-results/ui-review/2026-11-28/theme-provider/nested-dialog-popover.png",
+    "test-results/ui-review/2026-11-28/theme-provider/normal-color-switch-color-dark.png",
+    "test-results/ui-review/2026-11-28/theme-provider/reduced-color-switch-color-dark.png",
+    "test-results/ui-review/2026-11-28/theme-provider/forced-colors.png",
+    "test-results/ui-review/2026-11-28/theme-provider/constrained-hidden-parent.png",
+    "test-results/ui-review/2026-11-28/theme-provider/production-root-js-false.png",
+    "test-results/ui-review/2026-11-28/theme-provider/production-root-js-true.png",
+    "test-results/ui-review/2026-11-28/theme-provider/production-server-only-js-false.png",
+    "test-results/ui-review/2026-11-28/theme-provider/production-server-only-js-true.png",
+    "test-results/ui-review/2026-11-28/theme-provider/attempt-v3/chromium-themes.png",
+    "test-results/ui-review/2026-11-28/theme-provider/attempt-v3/firefox-narrow-rtl-200.png",
+    "test-results/ui-review/2026-11-28/theme-provider/attempt-v3/storybook-brands-schemes.png",
+    "test-results/ui-review/2026-11-28/theme-provider/attempt-v3/nested-dialog-popover.png"
+  ],
+  "evidence": [
+    "test-results/ui-review/2026-11-28/theme-provider/initial-inventory.md",
+    "test-results/ui-review/2026-11-28/theme-provider/report.md",
+    "test-results/ui-review/2026-11-28/theme-provider/browser-results.json",
+    "test-results/ui-review/2026-11-28/theme-provider/boundaries-results.json",
+    "test-results/ui-review/2026-11-28/theme-provider/server-results.json",
+    "test-results/ui-review/2026-11-28/theme-provider/normal-color-switch.json",
+    "test-results/ui-review/2026-11-28/theme-provider/normal-color-switch-spatial.json",
+    "test-results/ui-review/2026-11-28/theme-provider/reduced-color-switch.json",
+    "test-results/ui-review/2026-11-28/theme-provider/reduced-color-switch-spatial.json",
+    "test-results/ui-review/2026-11-28/theme-provider/webkit-focus-control.json",
+    "test-results/ui-review/2026-11-28/theme-provider/provider-emitted-graph.json",
+    "test-results/ui-review/2026-11-28/theme-provider/source-access-control.json"
+  ],
+  "amendments": [
+    "A1 CSS semantic-value oracle normalization",
+    "A2 native macOS WebKit keyboard control",
+    "A3 immutable diagnostic label fixture correction"
+  ],
+  "anomalies": {
+    "confirmedProductDefects": 0,
+    "unresolvedProductAnomalies": 0,
+    "closedDiagnosticOrPlatformAnomalies": 4
+  },
+  "baselineCandidatesGenerated": false,
+  "baselineApproval": "UNVERIFIED; no signoff submitted",
+  "sourceAccessClosure": {
+    "completedAt": "2026-11-28T23:18:36.752Z",
+    "evidence": "test-results/ui-review/2026-11-28/theme-provider/source-access-control.json",
+    "officialMd3Access": "available; exact articles read in real Chromium",
+    "newInvariantCriteria": false,
+    "uiMatrixRerun": false,
+    "findingDelta": 0,
+    "pinnedParameterMatches": 24,
+    "initialInventoryPreserved": true
+  }
+}

@@ -1,0 +1,328 @@
+{
+  "component": "IconButton",
+  "completedAt": "2026-11-28T22:17:14.777Z",
+  "criteriaSavedAt": "2026-11-28T22:11:02.669Z",
+  "firstUiCheckAt": "2026-11-28T22:12:25.481Z",
+  "exposure": "Parent disclosed shared catalog leads before this focused derivation; other owners results were not used as evidence.",
+  "initialInventoryPreserved": {
+    "file": "initial-inventory.md",
+    "sha256": "ca9cded8e9734d3c9ca5da975106eb5152c60b5c4e2eb1d13fb0cedcf5572059"
+  },
+  "acceptedScope": {
+    "ordinaryHidden": "Accepted native boolean hidden under default library styles; no caller display override.",
+    "refsAndDOMForwarding": "Accepted forwarding wrappers preserve native button output and props/ref.",
+    "polymorphicDiv": "NOT APPLICABLE — IconButtonProps has neither render nor component replacement API; rejected type controls pass without any-casts.",
+    "excluded": [
+      "hidden=until-found",
+      "deliberate caller CSS overriding hidden",
+      "scripted click on hidden elements",
+      "unsupported runtime prop bypass"
+    ]
+  },
+  "invariantIds": [
+    "IB-15",
+    "IB-16"
+  ],
+  "typecheck": {
+    "command": "asdf exec npx tsc --project test-results/ui-review/2026-11-28/icon-button/tsconfig.native-contract.json",
+    "exitCode": 0,
+    "artifact": "test-results/ui-review/2026-11-28/icon-button/native-contract-typecheck.log"
+  },
+  "outcome": "FAIL — ordinary hidden IconButton remains rendered and interactive in all three engines",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "firstUiCheckAt": "2026-11-28T22:12:25.481Z",
+      "fixtureMarker": "native-contract-1",
+      "hiddenIconControls": [
+        {
+          "id": "icon-hidden",
+          "hidden": true,
+          "display": "inline-flex",
+          "rectCount": 1,
+          "width": 48,
+          "height": 48,
+          "hitId": "icon-hidden"
+        },
+        {
+          "id": "forwarded-icon-hidden",
+          "hidden": true,
+          "display": "inline-flex",
+          "rectCount": 1,
+          "width": 48,
+          "height": 48,
+          "hitId": "forwarded-icon-hidden"
+        }
+      ],
+      "bareHiddenControls": [
+        {
+          "id": "bare-hidden",
+          "hidden": true,
+          "display": "none",
+          "rectCount": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "id": "forwarded-native-hidden",
+          "hidden": true,
+          "display": "none",
+          "rectCount": 0,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "tabIncludesHiddenIcon": true,
+      "activation": [
+        {
+          "id": "bare-hidden",
+          "activeAfterFocus": "start",
+          "keyboardCallbacks": 0,
+          "callbacksIncludingMouse": 0
+        },
+        {
+          "id": "forwarded-native-hidden",
+          "activeAfterFocus": "start",
+          "keyboardCallbacks": 0,
+          "callbacksIncludingMouse": 0
+        },
+        {
+          "id": "icon-hidden",
+          "activeAfterFocus": "icon-hidden",
+          "keyboardCallbacks": 2,
+          "callbacksIncludingMouse": 3
+        },
+        {
+          "id": "forwarded-icon-hidden",
+          "activeAfterFocus": "forwarded-icon-hidden",
+          "keyboardCallbacks": 2,
+          "callbacksIncludingMouse": 3
+        },
+        {
+          "id": "icon-disabled",
+          "activeAfterFocus": "start",
+          "keyboardCallbacks": 0,
+          "callbacksIncludingMouse": 0
+        },
+        {
+          "id": "icon-visible",
+          "activeAfterFocus": "icon-visible",
+          "keyboardCallbacks": 2,
+          "callbacksIncludingMouse": 3
+        }
+      ],
+      "refControls": {
+        "iconTag": "BUTTON",
+        "nativeTag": "BUTTON",
+        "iconId": "forwarded-icon-hidden",
+        "nativeId": "forwarded-native-hidden"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "raw": "test-results/ui-review/2026-11-28/icon-button/native-contract/chromium/raw.json",
+      "viewedImage": "test-results/ui-review/2026-11-28/icon-button/native-contract/chromium/hidden-native-comparison.png"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "firstUiCheckAt": "2026-11-28T22:12:27.091Z",
+      "fixtureMarker": "native-contract-1",
+      "hiddenIconControls": [
+        {
+          "id": "icon-hidden",
+          "hidden": true,
+          "display": "inline-flex",
+          "rectCount": 1,
+          "width": 48,
+          "height": 48,
+          "hitId": "icon-hidden"
+        },
+        {
+          "id": "forwarded-icon-hidden",
+          "hidden": true,
+          "display": "inline-flex",
+          "rectCount": 1,
+          "width": 48,
+          "height": 48,
+          "hitId": "forwarded-icon-hidden"
+        }
+      ],
+      "bareHiddenControls": [
+        {
+          "id": "bare-hidden",
+          "hidden": true,
+          "display": "none",
+          "rectCount": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "id": "forwarded-native-hidden",
+          "hidden": true,
+          "display": "none",
+          "rectCount": 0,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "tabIncludesHiddenIcon": true,
+      "activation": [
+        {
+          "id": "bare-hidden",
+          "activeAfterFocus": "start",
+          "keyboardCallbacks": 0,
+          "callbacksIncludingMouse": 0
+        },
+        {
+          "id": "forwarded-native-hidden",
+          "activeAfterFocus": "start",
+          "keyboardCallbacks": 0,
+          "callbacksIncludingMouse": 0
+        },
+        {
+          "id": "icon-hidden",
+          "activeAfterFocus": "icon-hidden",
+          "keyboardCallbacks": 2,
+          "callbacksIncludingMouse": 3
+        },
+        {
+          "id": "forwarded-icon-hidden",
+          "activeAfterFocus": "forwarded-icon-hidden",
+          "keyboardCallbacks": 2,
+          "callbacksIncludingMouse": 3
+        },
+        {
+          "id": "icon-disabled",
+          "activeAfterFocus": "start",
+          "keyboardCallbacks": 0,
+          "callbacksIncludingMouse": 0
+        },
+        {
+          "id": "icon-visible",
+          "activeAfterFocus": "icon-visible",
+          "keyboardCallbacks": 2,
+          "callbacksIncludingMouse": 3
+        }
+      ],
+      "refControls": {
+        "iconTag": "BUTTON",
+        "nativeTag": "BUTTON",
+        "iconId": "forwarded-icon-hidden",
+        "nativeId": "forwarded-native-hidden"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "raw": "test-results/ui-review/2026-11-28/icon-button/native-contract/firefox/raw.json",
+      "viewedImage": "test-results/ui-review/2026-11-28/icon-button/native-contract/firefox/hidden-native-comparison.png"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "firstUiCheckAt": "2026-11-28T22:12:28.607Z",
+      "fixtureMarker": "native-contract-1",
+      "hiddenIconControls": [
+        {
+          "id": "icon-hidden",
+          "hidden": true,
+          "display": "inline-flex",
+          "rectCount": 1,
+          "width": 48,
+          "height": 48,
+          "hitId": "icon-hidden"
+        },
+        {
+          "id": "forwarded-icon-hidden",
+          "hidden": true,
+          "display": "inline-flex",
+          "rectCount": 1,
+          "width": 48,
+          "height": 48,
+          "hitId": "forwarded-icon-hidden"
+        }
+      ],
+      "bareHiddenControls": [
+        {
+          "id": "bare-hidden",
+          "hidden": true,
+          "display": "none",
+          "rectCount": 0,
+          "width": 0,
+          "height": 0
+        },
+        {
+          "id": "forwarded-native-hidden",
+          "hidden": true,
+          "display": "none",
+          "rectCount": 0,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "tabIncludesHiddenIcon": true,
+      "activation": [
+        {
+          "id": "bare-hidden",
+          "activeAfterFocus": "start",
+          "keyboardCallbacks": 0,
+          "callbacksIncludingMouse": 0
+        },
+        {
+          "id": "forwarded-native-hidden",
+          "activeAfterFocus": "start",
+          "keyboardCallbacks": 0,
+          "callbacksIncludingMouse": 0
+        },
+        {
+          "id": "icon-hidden",
+          "activeAfterFocus": "icon-hidden",
+          "keyboardCallbacks": 2,
+          "callbacksIncludingMouse": 3
+        },
+        {
+          "id": "forwarded-icon-hidden",
+          "activeAfterFocus": "forwarded-icon-hidden",
+          "keyboardCallbacks": 2,
+          "callbacksIncludingMouse": 3
+        },
+        {
+          "id": "icon-disabled",
+          "activeAfterFocus": "start",
+          "keyboardCallbacks": 0,
+          "callbacksIncludingMouse": 0
+        },
+        {
+          "id": "icon-visible",
+          "activeAfterFocus": "icon-visible",
+          "keyboardCallbacks": 2,
+          "callbacksIncludingMouse": 3
+        }
+      ],
+      "refControls": {
+        "iconTag": "BUTTON",
+        "nativeTag": "BUTTON",
+        "iconId": "forwarded-icon-hidden",
+        "nativeId": "forwarded-native-hidden"
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "raw": "test-results/ui-review/2026-11-28/icon-button/native-contract/webkit/raw.json",
+      "viewedImage": "test-results/ui-review/2026-11-28/icon-button/native-contract/webkit/hidden-native-comparison.png"
+    }
+  ],
+  "geometryDecision": "Ordinary hidden has exact0 client rectangles and0 dimensions; all native controls meet it, both IconButton controls fail with48×48 and1 rect.",
+  "interactionDecision": "Hidden actions must not enter normal Tab order or activate through actual Enter/Space/pointer. Both IconButton controls do; equivalent native controls do not.",
+  "limits": [
+    "WebKit/macOS default Tab heuristics skip some bare visible buttons; hidden IconButton entry remains independently demonstrated by Tab and focus/real-input controls.",
+    "The focused hidden controls are client-rendered default-theme native buttons; no hidden-until-found or physical-touch claim.",
+    "No unsupported function-rendered div scenario executed."
+  ],
+  "rawPaths": [
+    "test-results/ui-review/2026-11-28/icon-button/native-contract-raw.json"
+  ],
+  "viewedPaths": [
+    "test-results/ui-review/2026-11-28/icon-button/native-contract/chromium/hidden-native-comparison.png",
+    "test-results/ui-review/2026-11-28/icon-button/native-contract/firefox/hidden-native-comparison.png",
+    "test-results/ui-review/2026-11-28/icon-button/native-contract/webkit/hidden-native-comparison.png"
+  ]
+}

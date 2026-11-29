@@ -1,0 +1,34 @@
+chromium built-storybook PASS
+chromium modal-pointer-keyboard PASS
+chromium keyboard-first-opener PASS
+chromium close-reasons PASS
+chromium veto-and-controlled PASS
+chromium keep-focus-localization PASS
+chromium standard-inline PASS
+chromium rtl-dark-and-axe FAIL expect(received).toBe(expected) // Object.is equality
+
+Expected: 0
+Received: 920
+firefox modal-pointer-keyboard PASS
+firefox keyboard-first-opener PASS
+firefox close-reasons PASS
+firefox veto-and-controlled PASS
+firefox keep-focus-localization PASS
+firefox standard-inline PASS
+firefox rtl-dark-and-axe FAIL expect(received).toBe(expected) // Object.is equality
+
+Expected: 0
+Received: 920
+webkit modal-pointer-keyboard FAIL expect(received).toBe(expected) // Object.is equality
+
+Expected: true
+Received: false
+webkit keyboard-first-opener PASS
+webkit close-reasons PASS
+webkit veto-and-controlled PASS
+webkit keep-focus-localization PASS
+webkit standard-inline PASS
+webkit rtl-dark-and-axe FAIL expect(received).toBe(expected) // Object.is equality
+
+Expected: 0
+Received: 920

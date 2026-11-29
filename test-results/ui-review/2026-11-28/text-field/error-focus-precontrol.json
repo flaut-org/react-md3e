@@ -1,0 +1,12 @@
+{
+  "savedAt": "2026-11-28T22:58:27.819Z",
+  "id": "TF-SOURCE-ERROR-VISUAL-01",
+  "exposure": "Observed primary-purple focused error outline/label in source-delta screenshot after earlier automated assertions passed; post-observation amendment, not blind discovery.",
+  "sources": [
+    "https://m3.material.io/components/text-fields/specs",
+    "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/OutlinedTextFieldTokens.kt",
+    "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/FilledTextFieldTokens.kt"
+  ],
+  "criterion": "Default outlined/filled error=true fields retain Error role for focused outline/active indicator and label, matching pinned ErrorFocus* tokens. Native focus must not downgrade error coloring to Primary. Compare resolved computed label/outline/indicator to same fixture error helper color, not just token names; view actual images. No caller CSS/theme override; no forced colors. Existing focus-only Purple is legitimate only when error=false.",
+  "method": "New immutable2-field fixture, markers, idle vs real focus pervariant in3 engines;1px geometry irrelevant; resolved exact RGB compared with same theme error reference."
+}

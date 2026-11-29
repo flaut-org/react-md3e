@@ -1,0 +1,352 @@
+{
+  "engine": "firefox",
+  "version": "157.0",
+  "firstUiCheckAt": "2026-11-28T22:12:27.091Z",
+  "console": [],
+  "pageErrors": [],
+  "marker": "native-contract-1",
+  "metrics": [
+    {
+      "id": "start",
+      "tag": "BUTTON",
+      "hidden": false,
+      "hiddenAttribute": null,
+      "disabled": false,
+      "display": "inline-block",
+      "visibility": "visible",
+      "rectCount": 1,
+      "box": {
+        "x": 32,
+        "y": 140.86666870117188,
+        "width": 150.48333740234375,
+        "height": 22
+      },
+      "role": null,
+      "hitId": "start"
+    },
+    {
+      "id": "bare-visible",
+      "tag": "BUTTON",
+      "hidden": false,
+      "hiddenAttribute": null,
+      "disabled": false,
+      "display": "inline-block",
+      "visibility": "visible",
+      "rectCount": 1,
+      "box": {
+        "x": 32,
+        "y": 227.6999969482422,
+        "width": 94.05000305175781,
+        "height": 22
+      },
+      "role": null,
+      "hitId": "bare-visible"
+    },
+    {
+      "id": "bare-hidden",
+      "tag": "BUTTON",
+      "hidden": true,
+      "hiddenAttribute": "",
+      "disabled": false,
+      "display": "none",
+      "visibility": "visible",
+      "rectCount": 0,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "role": null,
+      "hitId": null
+    },
+    {
+      "id": "forwarded-native-hidden",
+      "tag": "BUTTON",
+      "hidden": true,
+      "hiddenAttribute": "",
+      "disabled": false,
+      "display": "none",
+      "visibility": "visible",
+      "rectCount": 0,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "role": null,
+      "hitId": null
+    },
+    {
+      "id": "icon-visible",
+      "tag": "BUTTON",
+      "hidden": false,
+      "hiddenAttribute": null,
+      "disabled": false,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "rectCount": 1,
+      "box": {
+        "x": 32,
+        "y": 314.5333251953125,
+        "width": 48,
+        "height": 48
+      },
+      "role": null,
+      "hitId": "icon-visible"
+    },
+    {
+      "id": "icon-hidden",
+      "tag": "BUTTON",
+      "hidden": true,
+      "hiddenAttribute": "",
+      "disabled": false,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "rectCount": 1,
+      "box": {
+        "x": 80,
+        "y": 314.5333251953125,
+        "width": 48,
+        "height": 48
+      },
+      "role": null,
+      "hitId": "icon-hidden"
+    },
+    {
+      "id": "forwarded-icon-hidden",
+      "tag": "BUTTON",
+      "hidden": true,
+      "hiddenAttribute": "",
+      "disabled": false,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "rectCount": 1,
+      "box": {
+        "x": 128,
+        "y": 314.5333251953125,
+        "width": 48,
+        "height": 48
+      },
+      "role": null,
+      "hitId": "forwarded-icon-hidden"
+    },
+    {
+      "id": "icon-disabled",
+      "tag": "BUTTON",
+      "hidden": false,
+      "hiddenAttribute": null,
+      "disabled": true,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "rectCount": 1,
+      "box": {
+        "x": 176,
+        "y": 314.5333251953125,
+        "width": 48,
+        "height": 48
+      },
+      "role": null,
+      "hitId": "icon-disabled"
+    },
+    {
+      "id": "end",
+      "tag": "BUTTON",
+      "hidden": false,
+      "hiddenAttribute": null,
+      "disabled": false,
+      "display": "inline-block",
+      "visibility": "visible",
+      "rectCount": 1,
+      "box": {
+        "x": 32,
+        "y": 362.5333251953125,
+        "width": 143.85000610351562,
+        "height": 22
+      },
+      "role": null,
+      "hitId": "end"
+    }
+  ],
+  "accessibleSnapshot": "- 'heading \"Ordinary hidden=true: same native contract\" [level=1]'\n- paragraph: Only library default styles apply to IconButton; no caller display override.\n- button \"Start keyboard control\"\n- heading \"Equivalent intrinsic native controls\" [level=2]\n- button \"Visible native\"\n- heading \"Public IconButton controls\" [level=2]\n- button \"Visible icon action\"\n- button \"Hidden icon action\"\n- button \"Hidden forwarded icon action\"\n- button \"Disabled native icon action\" [disabled]\n- button \"End keyboard control\"",
+  "refControls": {
+    "iconTag": "BUTTON",
+    "nativeTag": "BUTTON",
+    "iconId": "forwarded-icon-hidden",
+    "nativeId": "forwarded-native-hidden"
+  },
+  "tabSequence": [
+    "bare-visible",
+    "icon-visible",
+    "icon-hidden",
+    "forwarded-icon-hidden",
+    "end",
+    "end",
+    "end"
+  ],
+  "activationControls": [
+    {
+      "id": "bare-hidden",
+      "activeAfterFocus": "start",
+      "keyboardEvents": [],
+      "hasBox": false,
+      "finalEvents": []
+    },
+    {
+      "id": "forwarded-native-hidden",
+      "activeAfterFocus": "start",
+      "keyboardEvents": [],
+      "hasBox": false,
+      "finalEvents": []
+    },
+    {
+      "id": "icon-hidden",
+      "activeAfterFocus": "icon-hidden",
+      "keyboardEvents": [
+        {
+          "id": "icon-hidden",
+          "type": "click",
+          "detail": 0
+        },
+        {
+          "id": "icon-hidden",
+          "type": "click",
+          "detail": 0
+        }
+      ],
+      "hasBox": true,
+      "finalEvents": [
+        {
+          "id": "icon-hidden",
+          "type": "click",
+          "detail": 0
+        },
+        {
+          "id": "icon-hidden",
+          "type": "click",
+          "detail": 0
+        },
+        {
+          "id": "icon-hidden",
+          "type": "click",
+          "detail": 1
+        }
+      ]
+    },
+    {
+      "id": "forwarded-icon-hidden",
+      "activeAfterFocus": "forwarded-icon-hidden",
+      "keyboardEvents": [
+        {
+          "id": "forwarded-icon-hidden",
+          "type": "click",
+          "detail": 0
+        },
+        {
+          "id": "forwarded-icon-hidden",
+          "type": "click",
+          "detail": 0
+        }
+      ],
+      "hasBox": true,
+      "finalEvents": [
+        {
+          "id": "forwarded-icon-hidden",
+          "type": "click",
+          "detail": 0
+        },
+        {
+          "id": "forwarded-icon-hidden",
+          "type": "click",
+          "detail": 0
+        },
+        {
+          "id": "forwarded-icon-hidden",
+          "type": "click",
+          "detail": 1
+        }
+      ]
+    },
+    {
+      "id": "icon-disabled",
+      "activeAfterFocus": "start",
+      "keyboardEvents": [],
+      "hasBox": true,
+      "finalEvents": []
+    },
+    {
+      "id": "icon-visible",
+      "activeAfterFocus": "icon-visible",
+      "keyboardEvents": [
+        {
+          "id": "icon-visible",
+          "type": "click",
+          "detail": 0
+        },
+        {
+          "id": "icon-visible",
+          "type": "click",
+          "detail": 0
+        }
+      ],
+      "hasBox": true,
+      "finalEvents": [
+        {
+          "id": "icon-visible",
+          "type": "click",
+          "detail": 0
+        },
+        {
+          "id": "icon-visible",
+          "type": "click",
+          "detail": 0
+        },
+        {
+          "id": "icon-visible",
+          "type": "click",
+          "detail": 1
+        }
+      ]
+    }
+  ],
+  "screenshot": "test-results/ui-review/2026-11-28/icon-button/native-contract/firefox/hidden-native-comparison.png",
+  "hiddenViolations": [
+    {
+      "id": "icon-hidden",
+      "tag": "BUTTON",
+      "hidden": true,
+      "hiddenAttribute": "",
+      "disabled": false,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "rectCount": 1,
+      "box": {
+        "x": 80,
+        "y": 314.5333251953125,
+        "width": 48,
+        "height": 48
+      },
+      "role": null,
+      "hitId": "icon-hidden"
+    },
+    {
+      "id": "forwarded-icon-hidden",
+      "tag": "BUTTON",
+      "hidden": true,
+      "hiddenAttribute": "",
+      "disabled": false,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "rectCount": 1,
+      "box": {
+        "x": 128,
+        "y": 314.5333251953125,
+        "width": 48,
+        "height": 48
+      },
+      "role": null,
+      "hitId": "forwarded-icon-hidden"
+    }
+  ]
+}

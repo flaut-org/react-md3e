@@ -1,0 +1,105 @@
+[
+  {
+    "entry": "mouse",
+    "before": "BODY",
+    "afterPopover": {
+      "id": "open-popover",
+      "tag": "BUTTON"
+    },
+    "afterDialog": {
+      "id": "",
+      "tag": "BODY"
+    },
+    "log": [
+      {
+        "type": "in",
+        "id": "open-popover",
+        "at": 639
+      },
+      {
+        "type": "out",
+        "id": "open-popover",
+        "at": 1518
+      },
+      {
+        "type": "in",
+        "id": "nested-a",
+        "at": 1518
+      },
+      {
+        "type": "out",
+        "id": "nested-a",
+        "at": 2382
+      },
+      {
+        "type": "in",
+        "id": "nested-b",
+        "at": 2383
+      },
+      {
+        "type": "in",
+        "id": "open-popover",
+        "at": 2404
+      }
+    ]
+  },
+  {
+    "entry": "focused-keyboard",
+    "before": "BODY",
+    "afterPopover": {
+      "id": "open-popover",
+      "tag": "BUTTON"
+    },
+    "afterDialog": {
+      "id": "open-dialog",
+      "tag": "BUTTON"
+    },
+    "log": [
+      {
+        "type": "in",
+        "id": "open-dialog",
+        "at": 635
+      },
+      {
+        "type": "out",
+        "id": "open-dialog",
+        "at": 651
+      },
+      {
+        "type": "in",
+        "id": "open-popover",
+        "at": 651
+      },
+      {
+        "type": "out",
+        "id": "open-popover",
+        "at": 1516
+      },
+      {
+        "type": "in",
+        "id": "nested-a",
+        "at": 1516
+      },
+      {
+        "type": "out",
+        "id": "nested-a",
+        "at": 2385
+      },
+      {
+        "type": "in",
+        "id": "nested-b",
+        "at": 2387
+      },
+      {
+        "type": "in",
+        "id": "open-popover",
+        "at": 2412
+      },
+      {
+        "type": "in",
+        "id": "open-dialog",
+        "at": 3437
+      }
+    ]
+  }
+]

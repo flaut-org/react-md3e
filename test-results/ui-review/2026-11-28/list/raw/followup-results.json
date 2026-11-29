@@ -1,0 +1,667 @@
+{
+  "results": [
+    {
+      "engine": "chromium",
+      "name": "Disabled actual traversal and focus disabled",
+      "data": {
+        "active": "after",
+        "disabled": [
+          {
+            "name": "Alpha",
+            "disabled": true,
+            "tabIndex": 0
+          },
+          {
+            "name": "Bravo",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Café",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Canada",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Delta",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Cedar",
+            "disabled": true,
+            "tabIndex": -1
+          }
+        ],
+        "enabledStops": 0,
+        "focusAfterDisabledFocus": "after"
+      },
+      "at": "2026-11-28T22:08:28.320Z"
+    },
+    {
+      "engine": "chromium",
+      "name": "Disabled actual traversal and focus allDisabled",
+      "data": {
+        "active": "after",
+        "disabled": [
+          {
+            "name": "Alpha",
+            "disabled": true,
+            "tabIndex": 0
+          },
+          {
+            "name": "Bravo",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Café",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Canada",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Delta",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Cedar",
+            "disabled": true,
+            "tabIndex": -1
+          }
+        ],
+        "enabledStops": 0,
+        "focusAfterDisabledFocus": "after"
+      },
+      "at": "2026-11-28T22:08:28.596Z"
+    },
+    {
+      "engine": "chromium",
+      "name": "Uncontrolled fixed initial default",
+      "data": {
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "delta",
+              "at": 246.19999998807907
+            }
+          ],
+          "value": "delta",
+          "nativeClick": 1,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v2",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        },
+        "selected": [
+          "Delta"
+        ]
+      },
+      "at": "2026-11-28T22:08:29.278Z"
+    },
+    {
+      "engine": "chromium",
+      "name": "Explicit native boundary forward Tab",
+      "data": {
+        "active": "after",
+        "tag": "BUTTON"
+      },
+      "at": "2026-11-28T22:08:29.539Z"
+    },
+    {
+      "engine": "chromium",
+      "name": "Explicit native reverse selected entry",
+      "data": {
+        "active": "Cedar",
+        "stops": [
+          "Cedar"
+        ]
+      },
+      "at": "2026-11-28T22:08:29.541Z"
+    },
+    {
+      "engine": "chromium",
+      "name": "Pointer focus stops",
+      "data": {
+        "active": "Delta",
+        "stops": [
+          "Café",
+          "Delta"
+        ]
+      },
+      "at": "2026-11-28T22:08:29.796Z"
+    },
+    {
+      "engine": "chromium",
+      "name": "Pointer selection Shift Tab leaves",
+      "data": {
+        "active": "",
+        "text": "Café"
+      },
+      "at": "2026-11-28T22:08:29.802Z"
+    },
+    {
+      "engine": "chromium",
+      "name": "Explicit boundary empty skip",
+      "data": {
+        "active": "after"
+      },
+      "at": "2026-11-28T22:08:30.049Z"
+    },
+    {
+      "engine": "chromium",
+      "name": "Explicit boundary inert skip",
+      "data": {
+        "active": "after"
+      },
+      "at": "2026-11-28T22:08:30.297Z"
+    },
+    {
+      "engine": "chromium",
+      "name": "Hidden roots remain operable",
+      "data": {
+        "tab": {
+          "active": "Library static hidden",
+          "parent": "static-hidden"
+        },
+        "click": {
+          "events": [
+            {
+              "type": "hidden-static"
+            }
+          ],
+          "active": "Library static hidden"
+        },
+        "select": "- listbox \"Hidden choices\":\n  - option \"Library hidden selected\"\n  - option \"Hidden alternative\" [selected]",
+        "static": "- list:\n  - listitem:\n    - button \"Library static hidden\""
+      },
+      "at": "2026-11-28T22:08:30.634Z"
+    },
+    {
+      "engine": "chromium",
+      "name": "Native platform Tab controls",
+      "data": {
+        "ordinary": {
+          "active": "bare-after",
+          "tag": "BUTTON"
+        },
+        "explicit": {
+          "active": "explicit-after",
+          "tag": "BUTTON"
+        }
+      },
+      "at": "2026-11-28T22:08:30.794Z"
+    },
+    {
+      "engine": "chromium",
+      "name": "Corrected SSR consumer oracle",
+      "data": {
+        "tag": "UL",
+        "noPadding": "true",
+        "padding": "0px",
+        "heights": [
+          56,
+          72,
+          88
+        ]
+      },
+      "at": "2026-11-28T22:08:30.876Z"
+    },
+    {
+      "engine": "chromium",
+      "name": "Streamed List revealed by production runtime",
+      "data": {
+        "tag": "UL",
+        "rows": [
+          {
+            "tag": "LI",
+            "height": 72
+          }
+        ]
+      },
+      "at": "2026-11-28T22:08:31.738Z"
+    },
+    {
+      "engine": "firefox",
+      "name": "Disabled actual traversal and focus disabled",
+      "data": {
+        "active": "after",
+        "disabled": [
+          {
+            "name": "Alpha",
+            "disabled": true,
+            "tabIndex": 0
+          },
+          {
+            "name": "Bravo",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Café",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Canada",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Delta",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Cedar",
+            "disabled": true,
+            "tabIndex": -1
+          }
+        ],
+        "enabledStops": 0,
+        "focusAfterDisabledFocus": "after"
+      },
+      "at": "2026-11-28T22:08:33.227Z"
+    },
+    {
+      "engine": "firefox",
+      "name": "Disabled actual traversal and focus allDisabled",
+      "data": {
+        "active": "after",
+        "disabled": [
+          {
+            "name": "Alpha",
+            "disabled": true,
+            "tabIndex": 0
+          },
+          {
+            "name": "Bravo",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Café",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Canada",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Delta",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Cedar",
+            "disabled": true,
+            "tabIndex": -1
+          }
+        ],
+        "enabledStops": 0,
+        "focusAfterDisabledFocus": "after"
+      },
+      "at": "2026-11-28T22:08:33.643Z"
+    },
+    {
+      "engine": "firefox",
+      "name": "Uncontrolled fixed initial default",
+      "data": {
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "delta",
+              "at": 406
+            }
+          ],
+          "value": "delta",
+          "nativeClick": 1,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v2",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        },
+        "selected": [
+          "Delta"
+        ]
+      },
+      "at": "2026-11-28T22:08:34.461Z"
+    },
+    {
+      "engine": "firefox",
+      "name": "Explicit native boundary forward Tab",
+      "data": {
+        "active": "after",
+        "tag": "BUTTON"
+      },
+      "at": "2026-11-28T22:08:34.883Z"
+    },
+    {
+      "engine": "firefox",
+      "name": "Explicit native reverse selected entry",
+      "data": {
+        "active": "Cedar",
+        "stops": [
+          "Cedar"
+        ]
+      },
+      "at": "2026-11-28T22:08:34.886Z"
+    },
+    {
+      "engine": "firefox",
+      "name": "Pointer focus stops",
+      "data": {
+        "active": "Delta",
+        "stops": [
+          "Café",
+          "Delta"
+        ]
+      },
+      "at": "2026-11-28T22:08:35.307Z"
+    },
+    {
+      "engine": "firefox",
+      "name": "Pointer selection Shift Tab leaves",
+      "data": {
+        "active": "",
+        "text": "Café"
+      },
+      "at": "2026-11-28T22:08:35.313Z"
+    },
+    {
+      "engine": "firefox",
+      "name": "Explicit boundary empty skip",
+      "data": {
+        "active": "after"
+      },
+      "at": "2026-11-28T22:08:35.723Z"
+    },
+    {
+      "engine": "firefox",
+      "name": "Explicit boundary inert skip",
+      "data": {
+        "active": "after"
+      },
+      "at": "2026-11-28T22:08:36.149Z"
+    },
+    {
+      "engine": "firefox",
+      "name": "Hidden roots remain operable",
+      "data": {
+        "tab": {
+          "active": "Library static hidden",
+          "parent": "static-hidden"
+        },
+        "click": {
+          "events": [
+            {
+              "type": "hidden-static"
+            }
+          ],
+          "active": "Library static hidden"
+        },
+        "select": "- listbox \"Hidden choices\":\n  - option \"Library hidden selected\"\n  - option \"Hidden alternative\" [selected]",
+        "static": "- list:\n  - listitem:\n    - button \"Library static hidden\""
+      },
+      "at": "2026-11-28T22:08:36.643Z"
+    },
+    {
+      "engine": "firefox",
+      "name": "Native platform Tab controls",
+      "data": {
+        "ordinary": {
+          "active": "bare-after",
+          "tag": "BUTTON"
+        },
+        "explicit": {
+          "active": "explicit-after",
+          "tag": "BUTTON"
+        }
+      },
+      "at": "2026-11-28T22:08:36.755Z"
+    },
+    {
+      "engine": "webkit",
+      "name": "Disabled actual traversal and focus disabled",
+      "data": {
+        "active": "after",
+        "disabled": [
+          {
+            "name": "Alpha",
+            "disabled": true,
+            "tabIndex": 0
+          },
+          {
+            "name": "Bravo",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Café",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Canada",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Delta",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Cedar",
+            "disabled": true,
+            "tabIndex": -1
+          }
+        ],
+        "enabledStops": 0,
+        "focusAfterDisabledFocus": "after"
+      },
+      "at": "2026-11-28T22:08:38.184Z"
+    },
+    {
+      "engine": "webkit",
+      "name": "Disabled actual traversal and focus allDisabled",
+      "data": {
+        "active": "after",
+        "disabled": [
+          {
+            "name": "Alpha",
+            "disabled": true,
+            "tabIndex": 0
+          },
+          {
+            "name": "Bravo",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Café",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Canada",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Delta",
+            "disabled": true,
+            "tabIndex": -1
+          },
+          {
+            "name": "Cedar",
+            "disabled": true,
+            "tabIndex": -1
+          }
+        ],
+        "enabledStops": 0,
+        "focusAfterDisabledFocus": "after"
+      },
+      "at": "2026-11-28T22:08:38.577Z"
+    },
+    {
+      "engine": "webkit",
+      "name": "Uncontrolled fixed initial default",
+      "data": {
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "delta",
+              "at": 378
+            }
+          ],
+          "value": "delta",
+          "nativeClick": 1,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v2",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        },
+        "selected": [
+          "Delta"
+        ]
+      },
+      "at": "2026-11-28T22:08:39.367Z"
+    },
+    {
+      "engine": "webkit",
+      "name": "Explicit native boundary forward Tab",
+      "data": {
+        "active": "after",
+        "tag": "BUTTON"
+      },
+      "at": "2026-11-28T22:08:39.783Z"
+    },
+    {
+      "engine": "webkit",
+      "name": "Explicit native reverse selected entry",
+      "data": {
+        "active": "Cedar",
+        "stops": [
+          "Cedar"
+        ]
+      },
+      "at": "2026-11-28T22:08:39.785Z"
+    },
+    {
+      "engine": "webkit",
+      "name": "Pointer focus stops",
+      "data": {
+        "active": "Delta",
+        "stops": [
+          "Café",
+          "Delta"
+        ]
+      },
+      "at": "2026-11-28T22:08:40.164Z"
+    },
+    {
+      "engine": "webkit",
+      "name": "Pointer selection Shift Tab leaves",
+      "data": {
+        "active": "",
+        "text": "Delta"
+      },
+      "at": "2026-11-28T22:08:40.167Z"
+    },
+    {
+      "engine": "webkit",
+      "name": "Explicit boundary empty skip",
+      "data": {
+        "active": "after"
+      },
+      "at": "2026-11-28T22:08:40.555Z"
+    },
+    {
+      "engine": "webkit",
+      "name": "Explicit boundary inert skip",
+      "data": {
+        "active": "after"
+      },
+      "at": "2026-11-28T22:08:40.954Z"
+    },
+    {
+      "engine": "webkit",
+      "name": "Hidden roots remain operable",
+      "data": {
+        "tab": {
+          "active": "Library static hidden",
+          "parent": "static-hidden"
+        },
+        "click": {
+          "events": [
+            {
+              "type": "hidden-static"
+            }
+          ],
+          "active": "Library static hidden"
+        },
+        "select": "- listbox \"Hidden choices\":\n  - option \"Library hidden selected\"\n  - option \"Hidden alternative\" [selected]",
+        "static": "- list:\n  - listitem:\n    - button \"Library static hidden\""
+      },
+      "at": "2026-11-28T22:08:41.426Z"
+    },
+    {
+      "engine": "webkit",
+      "name": "Native platform Tab controls",
+      "data": {
+        "ordinary": {
+          "active": "bare-input",
+          "tag": "INPUT"
+        },
+        "explicit": {
+          "active": "explicit-after",
+          "tag": "BUTTON"
+        }
+      },
+      "at": "2026-11-28T22:08:41.554Z"
+    }
+  ],
+  "consoleErrors": []
+}

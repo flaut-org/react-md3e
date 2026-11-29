@@ -1,0 +1,95 @@
+[
+  {
+    "id": "DA-F01",
+    "component": "DialogActions",
+    "title": "DialogActions ignores the native hidden attribute and exposes its action children",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The public native-div props accept ordinary hidden=true, but the default compiled flex display overrides native hidden presentation. The action region remains visible and occupies layout space; its child can receive focus and activate. Equivalent bare div hidden controls do not render. This is reproduced in all three engines without consumer display overrides.",
+    "steps": [
+      "Import DialogActions from the built public package or /dialog subpath.",
+      "Render <DialogActions hidden><button type=\"button\">Action intended to be hidden</button></DialogActions>.",
+      "Render an equivalent <div hidden> with the same native button beside it, without display overrides.",
+      "Observe the component action, press Tab in Chromium/Firefox, and click or emulated-touch tap the component child.",
+      "For the retained reproduction, open the diagnostic hidden-comparison.html or harness.html?scenario=native."
+    ],
+    "expected": "Ordinary hidden=true suppresses action-region rendering and layout; its descendants cannot be reached by sequential keyboard navigation, hit testing or direct user activation, matching equivalent bare native div behavior.",
+    "actual": "Chromium156, Firefox157 and WebKit27.2 retain display:flex and a968×66px root in the native fixture, while the bare div has display:none/zero rect. Chromium/Firefox Tab reaches the hidden child; real clicks in all engines and a360px Chromium touch tap fire its callback. The clean comparison shows a934×45px root and activation count1.",
+    "environment": {
+      "os": "macOS 27.2.1 (26B131)",
+      "architecture": "arm64",
+      "node": "26.13.1",
+      "npm": "11.20.0",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4",
+          "os": "darwin",
+          "arch": "arm64"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0",
+          "os": "darwin",
+          "arch": "arm64"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2",
+          "os": "darwin",
+          "arch": "arm64"
+        }
+      ],
+      "viewport": "native comparison 1000×900; clean issue comparison1000×700; emulated touch360×740",
+      "worktreeHead": "7d51532e4ab8785c9ccca063079a47de7272f435"
+    },
+    "invariantIds": [
+      "DA-04"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Living Standard2026-11-27, accessed2026-11-28: ordinary hidden should suppress rendering; author styles must preserve intended native semantics unless deliberately overriding them."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/dialog/dialog-actions/dialog-actions.types.ts",
+        "note": "Public DialogActionsProps extends native ComponentPropsWithRef<div>."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/dialog.md",
+        "note": "Parts accept native DOM props, className/style and React19 refs."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/dialog-actions/hidden-equivalent-controls.png",
+      "test-results/ui-review/2026-11-28/dialog-actions/chromium-native-hidden.png",
+      "test-results/ui-review/2026-11-28/dialog-actions/webkit-native-hidden.png",
+      "test-results/ui-review/2026-11-28/dialog-actions/audit-results.json",
+      "test-results/ui-review/2026-11-28/dialog-actions/chromium-native.json",
+      "test-results/ui-review/2026-11-28/dialog-actions/firefox-native.json",
+      "test-results/ui-review/2026-11-28/dialog-actions/webkit-native.json",
+      "test-results/ui-review/2026-11-28/dialog-actions/addendum-results.json",
+      "test-results/ui-review/2026-11-28/dialog-actions/completion-probes-results.json",
+      "test-results/ui-review/2026-11-28/dialog-actions/hidden-comparison-v1.tsx"
+    ],
+    "rootCause": "Default DialogActions compiled display:flex overrides the user-agent ordinary hidden rule without a hidden-state guard. Removing only generated class dqkktij hides the root; restoring it renders the root again. No consumer display override was provided.",
+    "suggestedSolution": "Preserve ordinary native hidden semantics in the default extracted action-layout styles. Keep deliberate consumer style overrides and hidden-until-found semantics explicitly considered rather than treating all hidden states as interchangeable.",
+    "acceptanceCriteria": [
+      "With ordinary hidden=true, default and stacked DialogActions have no rendered box and contribute no layout space, matching bare native div hidden.",
+      "Hidden child buttons are absent from sequential focus, hit testing and user mouse/touch activation in Chromium, Firefox and WebKit.",
+      "Toggling hidden false restores the documented layout and native child behavior.",
+      "Ref/native prop forwarding, wrapping/stacking and explicit consumer styling remain functional."
+    ],
+    "regressionRecommendations": [
+      "Add a requirement ID and a local browser regression comparing default/stacked hidden regions with equivalent bare div controls.",
+      "Assert actual zero rectangles, meaningful keyboard focus exclusion and no mouse/touch callback, rather than hidden-attribute presence alone.",
+      "Include visible/hidden toggle and native platform keyboard controls; keep the original independent contract for re-verification."
+    ],
+    "affectedComponents": [
+      "DialogActions"
+    ]
+  }
+]

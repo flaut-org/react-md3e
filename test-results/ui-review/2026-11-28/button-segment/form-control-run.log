@@ -1,0 +1,113 @@
+[
+  {
+    "engine": "chromium",
+    "pass": true,
+    "entries": [
+      [
+        "controlled",
+        "b"
+      ],
+      [
+        "native",
+        "a"
+      ]
+    ],
+    "events": [
+      {
+        "kind": "controlled-change",
+        "value": "b"
+      },
+      {
+        "kind": "reset",
+        "trusted": true
+      },
+      {
+        "kind": "submit",
+        "entries": [
+          [
+            "controlled",
+            "b"
+          ],
+          [
+            "native",
+            "a"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "firefox",
+    "pass": true,
+    "entries": [
+      [
+        "controlled",
+        "b"
+      ],
+      [
+        "native",
+        "a"
+      ]
+    ],
+    "events": [
+      {
+        "kind": "controlled-change",
+        "value": "b"
+      },
+      {
+        "kind": "reset",
+        "trusted": true
+      },
+      {
+        "kind": "submit",
+        "entries": [
+          [
+            "controlled",
+            "b"
+          ],
+          [
+            "native",
+            "a"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "pass": true,
+    "entries": [
+      [
+        "controlled",
+        "b"
+      ],
+      [
+        "native",
+        "a"
+      ]
+    ],
+    "events": [
+      {
+        "kind": "controlled-change",
+        "value": "b"
+      },
+      {
+        "kind": "reset",
+        "trusted": true
+      },
+      {
+        "kind": "submit",
+        "entries": [
+          [
+            "controlled",
+            "b"
+          ],
+          [
+            "native",
+            "a"
+          ]
+        ]
+      }
+    ]
+  }
+]

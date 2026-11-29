@@ -1,0 +1,11 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+const d='test-results/ui-review/2026-11-28/navigation-rail';
+let h=await readFile(d+'/harness-v1.tsx','utf8');
+h=h.replace("if(cancelClose){return false;}} onOpenChangeComplete", "if(cancelClose){return false;}}} onOpenChangeComplete").replace('data-harness-version="v1"','data-harness-version="v2"');
+await writeFile(d+'/harness-v2.tsx',h,{flag:'wx'});
+await writeFile(d+'/harness-v2.html',(await readFile(d+'/harness-v1.html','utf8')).replace('harness-v1.tsx','harness-v2.tsx'),{flag:'wx'});
+let s=await readFile(d+'/probe-v1.ts','utf8');
+s=s.replaceAll('harness-v1','harness-v2').replaceAll('[data-harness-version="v1"]','[data-harness-version="v2"]').replaceAll("dir+'/artifacts", "dir+'/artifacts/v2").replaceAll("probe-v1-results", "probe-v2-results");
+s=s.replace("await writeFile(dir+'/execution-metadata.json',JSON.stringify({...meta,firstUiCheckAt:out.firstUiCheckAt},null,2));", "await writeFile(dir+'/probe-v2-metadata.json',JSON.stringify({startedAt:out.firstUiCheckAt,fixtureCorrection:'v1 had a missing JSX brace; all v1 harness scenarios invalid, new immutable v2'},null,2));");
+await writeFile(d+'/probe-v2.ts',s,{flag:'wx'});await mkdir(d+'/artifacts/v2',{recursive:true});
+await writeFile(d+'/fixture-amendment-v2.json',JSON.stringify({at:new Date().toISOString(),reason:'v1 onClose JSX was missing closing brace, Vite transform500. No product UI in that fixture observed. Preserve invalid v1; use immutable module v2 and rerun all affected scenarios. Inventory unchanged.'},null,2));

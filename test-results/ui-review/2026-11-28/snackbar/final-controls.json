@@ -1,0 +1,108 @@
+{
+  "at": "2026-11-29T19:22:18.603Z",
+  "browser": "156.0.8078.4",
+  "cases": [
+    {
+      "name": "consumer-footer-offset",
+      "footerUsable": true,
+      "notice": {
+        "x": 302.578125,
+        "y": 537.15625,
+        "width": 394.828125,
+        "height": 82.84375
+      }
+    },
+    {
+      "name": "post-amendment-SB12",
+      "styles": {
+        "rootSize": "14px",
+        "rootWeight": "400",
+        "rootLine": "20px",
+        "messageSize": "21px",
+        "messageWeight": "700",
+        "messageLine": "20px",
+        "messageMargin": "17.43px",
+        "height": 82.84375
+      }
+    },
+    {
+      "name": "live-update",
+      "live": "polite",
+      "records": [
+        {
+          "type": "characterData",
+          "attribute": null,
+          "text": "Preferences replaced with latest settingsUndo"
+        }
+      ],
+      "roots": 1,
+      "aria": "- group \"Preferences replaced with latest settings\":\n  - heading \"Preferences replaced with latest settings\" [level=2]\n  - button \"Undo\"\n  - button \"Close notification test\""
+    },
+    {
+      "name": "native-keyboard-action",
+      "events": [
+        {
+          "type": "open",
+          "time": 2596
+        },
+        {
+          "type": "focus",
+          "time": 3151.800000011921
+        },
+        {
+          "type": "keydown",
+          "time": 3153.400000035763,
+          "key": "Tab"
+        },
+        {
+          "type": "blur",
+          "time": 3153.5
+        },
+        {
+          "type": "focus",
+          "time": 3154
+        },
+        {
+          "type": "keydown",
+          "time": 3155.199999988079,
+          "key": " "
+        },
+        {
+          "type": "action",
+          "time": 3156.5
+        },
+        {
+          "type": "keydown",
+          "time": 3157.100000023842,
+          "key": "Enter"
+        },
+        {
+          "type": "action",
+          "time": 3157.199999988079
+        }
+      ],
+      "visible": true
+    },
+    {
+      "name": "real-clock-finite-expiry-after-exit",
+      "start": 106.10000002384186,
+      "events": [
+        {
+          "type": "close",
+          "time": 709.3999999761581,
+          "reason": "timeout",
+          "eventType": null,
+          "defaultPrevented": null
+        },
+        {
+          "type": "change",
+          "time": 709.5,
+          "open": false,
+          "eventType": null,
+          "defaultPrevented": null
+        }
+      ],
+      "visible": false
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+[
+  {
+    "id": "CAA001",
+    "component": "CardActionArea",
+    "title": "CardActionArea overrides native hidden on button and link branches",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The public CardActionAreaProps accepts native button/anchor hidden. With hidden=true and no consumer display override, both branches remain rendered, can receive focus, and execute real pointer click callbacks. Equivalent bare hidden controls and a hidden parent suppress rendering. Reproduced independently in all three actual engines.",
+    "steps": [
+      "Render CardActionArea hidden with noninteractive text and an onClick callback; render a second hidden CardActionArea with href=\"#hidden-destination\".",
+      "Place bare button hidden and a href=\"#hidden-destination\" hidden controls alongside, without display overrides.",
+      "Load built public package, inspect visibility/rectangles, focus each action, then perform real mouse clicks at the rendered library action centers.",
+      "Compare native controls, callback log and URL in Chromium, Firefox and WebKit."
+    ],
+    "expected": "Ordinary hidden=true suppresses native presentation/focus/hit activation when the consumer does not deliberately override display, matching bare native button/anchor controls.",
+    "actual": "Both library nodes keep hidden=true but compute display:block, have one desktop952x48px rectangle, receive focus and real click events; the hidden anchor navigates. Bare native hidden button/anchor compute display:none with0rectangles and cannot focus. Hidden parent still suppresses its action.",
+    "environment": {
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4",
+          "os": "macOS",
+          "architecture": "arm64",
+          "startedAt": "2026-11-29T17:32:12.013Z",
+          "completedAt": "2026-11-29T17:32:19.433Z"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0",
+          "os": "macOS",
+          "architecture": "arm64",
+          "startedAt": "2026-11-29T17:32:37.962Z",
+          "completedAt": "2026-11-29T17:32:47.763Z"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2",
+          "os": "macOS",
+          "architecture": "arm64",
+          "startedAt": "2026-11-29T17:33:10.742Z",
+          "completedAt": "2026-11-29T17:33:21.155Z"
+        }
+      ],
+      "os": "macOS arm64",
+      "viewport": "1000x900 CSSpx",
+      "package": "built public @flaut-travel/react-md3e",
+      "fixture": "harness-v1.tsx forms and independent harness-v3.tsx forms reproduction"
+    },
+    "invariantIds": [
+      "CAA-09"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "HTML native hidden contract; read before UI, Living Standard updated2026-11-27. Public native-prop acceptance independently read in local card-action-area.types.ts and docs/components/card.md."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/card-action-area/chromium/results.json",
+      "test-results/ui-review/2026-11-28/card-action-area/firefox/results.json",
+      "test-results/ui-review/2026-11-28/card-action-area/webkit/results.json",
+      "test-results/ui-review/2026-11-28/card-action-area/chromium/hidden-native-control.png",
+      "test-results/ui-review/2026-11-28/card-action-area/firefox/followup/hidden-v3.png",
+      "test-results/ui-review/2026-11-28/card-action-area/webkit/followup/hidden-v3.png",
+      "test-results/ui-review/2026-11-28/card-action-area/chromium/followup/results.json"
+    ],
+    "rootCause": "CardActionArea author styles set display:block without preserving ordinary hidden; this wins over the UA hidden display rule. Native hidden itself is forwarded; no consumer inline display is present.",
+    "suggestedSolution": "Preserve ordinary native hidden behavior in action display styling for both branches while respecting supported until-found/native semantics and intentional consumer overrides. Consolidate with the parent-owned shared native-hidden styling issue.",
+    "acceptanceCriteria": [
+      "Ordinary hidden button and href actions have no rendered rectangles, do not receive focus, and cannot be targeted for real pointer activation by default in all supported engines.",
+      "Equivalent bare native controls continue to provide positive controls.",
+      "Changing hidden=false restores normal button/link semantics, refs and ripple; hidden parent behavior remains correct.",
+      "Retain separate intentional consumer display override and hidden-until-found behavior where supported rather than applying an unjustified universal important reset."
+    ],
+    "regressionRecommendations": [
+      "Add a requirement ID and real-browser regression for both accepted native hidden branches with visibility, focus, hit testing and callback/navigation outcomes.",
+      "Include bare native positive controls, hidden parent, hidden false/restored state and Chromium/Firefox/WebKit.",
+      "Independently rerun CAA-09 plus normal enabled/disabled/sibling action checks after any shared display-style fix."
+    ],
+    "affectedComponents": [
+      "CardActionArea"
+    ],
+    "deduplicationHint": "shared-native-hidden-styling"
+  }
+]

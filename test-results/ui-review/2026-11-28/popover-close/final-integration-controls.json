@@ -1,0 +1,63 @@
+[
+  {
+    "scenario": "prop-class-style-selected-ref-forwarding",
+    "forwarded": {
+      "className": "b1bjfiiu qa-close-forwarded",
+      "margin": "7px",
+      "pressed": "true",
+      "id": "main-close",
+      "title": "Finish editing",
+      "custom": "forwarded",
+      "ref": true
+    },
+    "events": [
+      {
+        "stage": "consumerClick",
+        "type": "click",
+        "detail": 1,
+        "target": "main-close",
+        "time": 993.8999999761581
+      },
+      {
+        "stage": "onClose",
+        "reason": "closeButtonClick",
+        "type": "click",
+        "native": true,
+        "constructor": "PointerEvent",
+        "prevented": false,
+        "time": 994
+      },
+      {
+        "stage": "onOpenChange",
+        "next": false,
+        "type": "click",
+        "native": true,
+        "constructor": "PointerEvent",
+        "prevented": false,
+        "time": 994
+      }
+    ],
+    "closed": true
+  },
+  {
+    "scenario": "keep-mounted-repeat",
+    "hidden": {
+      "count": 1,
+      "visible": false,
+      "closeVisible": false
+    },
+    "reopened": {
+      "value": "Retained edit",
+      "ref": true
+    },
+    "focus": "opener"
+  },
+  {
+    "scenario": "scroll-parent-close",
+    "before": 160,
+    "after": 185,
+    "hit": true,
+    "closed": true,
+    "focus": "opener"
+  }
+]

@@ -1,0 +1,313 @@
+{
+  "component": "Switch",
+  "slug": "switch",
+  "overall": "FAIL",
+  "reportedAt": "2026-11-29T00:08:56.547Z",
+  "discoverySavedAt": "2026-11-28T22:50:05.463Z",
+  "firstUiCheckAt": "2026-11-28T22:53:12.733Z",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "environment": {
+    "os": "macOS 27 arm64",
+    "node": "26.13.1 (asdf exec)",
+    "playwright": "1.64.1",
+    "browsers": {
+      "chromium": "156.0.8078.4",
+      "firefox": "157.0",
+      "webkit": "27.2"
+    },
+    "headless": true,
+    "viewports": [
+      "1280x1000",
+      "760x900",
+      "320x800",
+      "390x740 (Chromium touch, measured CSS viewport390)"
+    ],
+    "services": [
+      "built Storybook :6106",
+      "Vite diagnostic built-public-package consumer :6206",
+      "production Next :3100"
+    ],
+    "worktree": "7d51532e4ab8785c9ccca063079a47de7272f435"
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "note": "SW-05 normal boolean/control/veto/forms pass; SW-08/09 confirmed inherited-disabled and hidden violations. Native uncontrolled reset follow-up SW-13 also confirms native/data versus visible/ARIA mismatch, with documented app-remount limitation acknowledged.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/raw/results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/deep-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/switch/raw/remaining-contracts.json",
+        "test-results/ui-review/2026-11-28/switch/native-form-reset-control.json"
+      ]
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "note": "SW-07 blur-canceled drag commits a late change; SW-08 disabled-fieldset proxy commits changes. Native uncontrolled reset follow-up SW-13 also confirms native/data versus visible/ARIA mismatch, with documented app-remount limitation acknowledged.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/raw/results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/deep-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/switch/raw/remaining-contracts.json",
+        "test-results/ui-review/2026-11-28/switch/native-form-reset-control.json"
+      ]
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "note": "SW-01 Material anatomy passes; SW-04/08 disabled-fieldset proxy still appears enabled, SW-09 hidden Switch remains visible. Native uncontrolled reset follow-up SW-13 also confirms native/data versus visible/ARIA mismatch, with documented app-remount limitation acknowledged.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/raw/results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/deep-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/switch/raw/remaining-contracts.json",
+        "test-results/ui-review/2026-11-28/switch/native-form-reset-control.json"
+      ]
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "note": "SW-03 normal/reduced geometry passes; SW-07 blur cancellation fails. Native intermediate frame review and paired sample details below.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/raw/results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/deep-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/switch/raw/remaining-contracts.json"
+      ]
+    },
+    {
+      "category": "Layout stability",
+      "status": "PASS",
+      "note": "SW-02 fixed52x48 root and stable neighboring geometry in scroll-controlled all-engine repeated toggles; constrained/large-text images viewed.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/raw/results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/deep-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/switch/raw/remaining-contracts.json"
+      ]
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "note": "SW-06/08 disabled ancestor leaves focusable aria-enabled proxy; SW-09 hidden target receives Tab. Chromium axe0 violations does not cover these defects. Native uncontrolled reset follow-up SW-13 also confirms native/data versus visible/ARIA mismatch, with documented app-remount limitation acknowledged.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/raw/results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/deep-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/switch/raw/remaining-contracts.json",
+        "test-results/ui-review/2026-11-28/switch/native-form-reset-control.json"
+      ]
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "note": "SW-06 fresh Space/Enter and exit work, explicit disabled skipped/readOnly retained; SW-08/09 undesired tab stops and SW-07 blur late toggle fail.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/raw/results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/deep-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/switch/raw/remaining-contracts.json"
+      ]
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "note": "SW-07 Chromium390 CSSpx emulation: tap, horizontal drag, native touchCancel, vertical scroll0→101 with0 scroll-switch changes. Physical devices UNVERIFIED.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/raw/results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/deep-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/switch/raw/remaining-contracts.json"
+      ]
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "note": "SW-02 viewport320/390/760/1280,80px available parent and200% consumer text preserve52px target;320 clientWidth=scrollWidth=320. Arbitrary impossible clips excluded.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/raw/results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/deep-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/switch/raw/remaining-contracts.json"
+      ]
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "note": "SW-08/09 form/hidden defects; SW-10 nested Dialog/Popover and resize interactions pass in Chromium. Native uncontrolled reset follow-up SW-13 also confirms native/data versus visible/ARIA mismatch, with documented app-remount limitation acknowledged.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/raw/results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/deep-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/switch/raw/remaining-contracts.json",
+        "test-results/ui-review/2026-11-28/switch/native-form-reset-control.json"
+      ]
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "note": "SW-04 light/dark/standard/expressive/nested scopes, real forced-colors media true and viewed system-color images in all3; representative finite variants, no Figma parity.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/raw/results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/deep-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/switch/raw/remaining-contracts.json"
+      ]
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "note": "SW-01/07 mirrored endpoints and actual drag commit in all3; SW-03 both schemes/directions geometry in Chromium; full cross-product motion outside executed scopes UNVERIFIED.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/raw/results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/deep-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/switch/raw/remaining-contracts.json"
+      ]
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "note": "SW-11 production Next/switches JS-disabled styled initial states, hydrated click, /streaming checked switch; Chromium, no pageerrors. Other engine hydration UNVERIFIED.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/raw/results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/deep-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/switch/raw/remaining-contracts.json"
+      ]
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "note": "SW-11 existing production server parent imports built public package and emits styled Switch client-boundary HTML and streamed control. No fresh full package-boundary/bundler suite claimed.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/raw/results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/deep-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/switch/raw/remaining-contracts.json"
+      ]
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "note": "SW-12 Chromium156.0.8078.4/Firefox157.0/WebKit27.2 all reproduce the3 defects; no console errors in core run. Native uncontrolled reset follow-up SW-13 also confirms native/data versus visible/ARIA mismatch, with documented app-remount limitation acknowledged.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/switch/raw/results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/deep-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/switch/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/switch/raw/remaining-contracts.json",
+        "test-results/ui-review/2026-11-28/switch/native-form-reset-control.json"
+      ]
+    }
+  ],
+  "findingsCount": 4,
+  "findingsBySeverity": {
+    "high": 1,
+    "medium": 3
+  },
+  "methodologyGaps": [
+    "No Switch-specific registry IDs; localSW IDs preserve audit traceability. Existing Switch tests lack fieldset-effective-disability, hidden rendering/focus, and blur→release lifecycle scenarios.",
+    "Playwright disabled-fieldset actionability can prevent the real input needed to expose proxy defects; real coordinate mouse controls are necessary.",
+    "Synthetic pointercancel plus a later native mouseup can produce a new trusted click and is not a native cancellation oracle; native CDP touchCancel discriminated it.",
+    "Before/after boundingClientRect comparisons must account for Playwright automatic scrolling; rerun with scroll controlled or document coordinates.",
+    "Bundled ffmpeg lacks fps filter; individual native-frame seeks worked. PIL was unavailable; browser canvas composition produced unaltered labelled contact sheets.",
+    "Original app reset/remount verification did not cover native uncontrolled reset. Even a documented reset limitation needs actual native input/FormData versus proxy consistency evidence. Bounded SW-13 closes that gap."
+  ],
+  "unverified": [
+    "Physical touch devices and screen-reader speech/physical switch devices.",
+    "Figma kit was not accessed; Figma parity excluded.",
+    "No new full package/build/lint/type/runtime graph/bundler suite or performance budget benchmark was executed.",
+    "Hydration/streaming was tested in production Chromium only; Firefox/WebKit hydration remains UNVERIFIED.",
+    "Nested-overlay integration was executed in Chromium only; other engines integration remains UNVERIFIED.",
+    "Exhaustive theme/direction/variant/gesture cross-product is not claimed. Native videos25fps and rAF samples cannot establish subframe absence of defects.",
+    "No fixes or post-fix independent re-verification; all 4 findings remain open. Baseline approval and human signoff UNVERIFIED."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/switch/images/chromium-core-light.png",
+    "test-results/ui-review/2026-11-28/switch/images/chromium-hidden-control.png",
+    "test-results/ui-review/2026-11-28/switch/images/chromium-320-large.png",
+    "test-results/ui-review/2026-11-28/switch/images/video-native-032.png",
+    "test-results/ui-review/2026-11-28/switch/images/states-contact-sheet.png",
+    "test-results/ui-review/2026-11-28/switch/images/native-video-contact-sheet.png",
+    "test-results/ui-review/2026-11-28/switch/images/integration-contact-sheet.png",
+    "test-results/ui-review/2026-11-28/switch/images/cross-native-contact-sheet.png",
+    "test-results/ui-review/2026-11-28/switch/images/chromium-required-submit-focus.png",
+    "test-results/ui-review/2026-11-28/switch/images/chromium-fieldset-pointer-mutated.png",
+    "test-results/ui-review/2026-11-28/switch/images/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/switch/images/blur-proof-1-short-drag.png",
+    "test-results/ui-review/2026-11-28/switch/images/blur-proof-2-canceled.png",
+    "test-results/ui-review/2026-11-28/switch/images/blur-proof-3-release-toggle.png",
+    "test-results/ui-review/2026-11-28/switch/images/components-switch--playground.png",
+    "test-results/ui-review/2026-11-28/switch/images/components-switch--selected-icon.png",
+    "test-results/ui-review/2026-11-28/switch/images/components-switch--both-icons.png",
+    "test-results/ui-review/2026-11-28/switch/images/firefox-forced-colors-capability.png",
+    "test-results/ui-review/2026-11-28/switch/images/webkit-forced-colors-capability.png",
+    "test-results/ui-review/2026-11-28/switch/images/native-reset-chromium-reset-button-initial.png",
+    "test-results/ui-review/2026-11-28/switch/images/native-reset-chromium-reset-button-toggled.png",
+    "test-results/ui-review/2026-11-28/switch/images/native-reset-chromium-reset-button-after-reset.png",
+    "test-results/ui-review/2026-11-28/switch/images/native-reset-firefox-reset-button-after-reset.png",
+    "test-results/ui-review/2026-11-28/switch/images/native-reset-webkit-reset-button-after-reset.png"
+  ],
+  "files": {
+    "inventory": "test-results/ui-review/2026-11-28/switch/initial-inventory.md",
+    "report": "test-results/ui-review/2026-11-28/switch/report.md",
+    "findings": "test-results/ui-review/2026-11-28/switch/findings.json"
+  },
+  "dispositions": {
+    "confirmedDefects": [
+      "SW-FIND-01",
+      "SW-FIND-02",
+      "SW-FIND-03"
+    ],
+    "intended": [
+      "Expressive handle overshoot remains within track; native system-color palettes and macOS native-button Tab policy differ by engine.",
+      "Required off Switch blocks submission and native validation focuses proxy; pointer-origin focus-visible differences follow browser input policy."
+    ],
+    "measurementArtifacts": [
+      "Locator disabled-fieldset click was refused before input; rerun using real coordinates.",
+      "Synthetic mouse pointercancel followed by real mouseup is not actual cancellation; native touchCancel passes.",
+      "Apparent constrained-root y shift was automatic page scroll; controlled rerun stable."
+    ],
+    "unconfirmedAnomalies": [],
+    "confirmedCapabilityGaps": [
+      "SW-FIND-04"
+    ]
+  },
+  "nativeFormResetClosure": {
+    "invariantId": "SW-13",
+    "status": "FAIL",
+    "scope": "Native uncontrolled only; documented missing capability, app reset/remount and controlled policy unchanged",
+    "firstUiCheckAt": "2026-11-29T00:07:16.396Z",
+    "completedAt": "2026-11-29T00:07:28.738Z",
+    "reviewedAt": "2026-11-29T00:08:56.547Z",
+    "browsers": {
+      "chromium": "156.0.8078.4",
+      "firefox": "157.0",
+      "webkit": "27.2"
+    },
+    "cases": 6,
+    "artifact": "test-results/ui-review/2026-11-28/switch/native-form-reset-control.json",
+    "findingId": "SW-FIND-04"
+  }
+}

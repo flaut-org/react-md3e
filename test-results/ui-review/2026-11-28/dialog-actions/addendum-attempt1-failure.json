@@ -1,0 +1,9 @@
+{
+  "recordedAt": "2026-11-28T23:30:17.744Z",
+  "script": "addendum-attempt1.mts",
+  "failure": "AxeBuilder.analyze: Please use browser.newContext()",
+  "cause": "diagnostic used browser.newPage(), whose owned context prevents axe from creating its finish-run page",
+  "stage": "fullscreen no-preference axe after recorded stack-toggle",
+  "impact": "No product assertion failed; addendum output not saved, native-control/fullscreen/SSR/video/source-detail results must be rerun",
+  "correction": "Use explicit browser.newContext() and save checkpoints"
+}

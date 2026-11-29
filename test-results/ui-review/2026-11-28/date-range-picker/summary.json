@@ -1,0 +1,254 @@
+{
+  "component": "DateRangePicker",
+  "slug": "date-range-picker",
+  "overallResult": "FAIL",
+  "reportGeneratedAt": "2026-11-29T22:46:20.270Z",
+  "originalHead": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "discoverySavedAt": "2026-11-29T22:22:06.517Z",
+  "firstUiCheckAt": "2026-11-29T22:23:53.826Z",
+  "initialInventorySha256": "53b0e1b156fc150bc483532bdf1572cb14f791fc65b9fbf47563448cab8ca3a2",
+  "inventory": "initial-inventory.md",
+  "browsers": [
+    {
+      "name": "Chromium",
+      "version": "156.0.8078.4",
+      "os": "macOS arm64",
+      "scope": "Storybook/public consumer/production Next, real mouse/keyboard, mobile-emulated touch, light/dark/forest/RTL, native normal/reduced motion"
+    },
+    {
+      "name": "Firefox",
+      "version": "157.0",
+      "os": "macOS arm64",
+      "scope": "1280x900 lifecycle/keyboard/reset/axe/entry/native form; per-agent CFFIXED_USER_HOME workaround"
+    },
+    {
+      "name": "WebKit",
+      "version": "27.2",
+      "os": "macOS arm64",
+      "scope": "1280x900 lifecycle/keyboard/reset/axe/entry/native form; Option+Tab control"
+    }
+  ],
+  "checklist": {
+    "Functional correctness": {
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/date-range-picker/audit-v1-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/followup-v1-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/matrix-completion-results.json"
+      ],
+      "limits": "DRP-01/02/03 pass in exercised ISO lifecycle scope; DRP-F01 cancelled native reset loses edits. Default Temporal callback object identity and all loading/custom slot combinations not independently checked."
+    },
+    "Behavioral correctness": {
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/date-range-picker/audit-v1-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/followup-v1-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/matrix-completion-results.json"
+      ],
+      "limits": "Ordinary cancel/Escape/clickAway, settled focus return, controlled/external baseline and actual entry interruption pass; reset veto and custom host reopen defects remain."
+    },
+    "Visual correctness": {
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/date-range-picker/narrow-320-effective-targets.png",
+        "test-results/ui-review/2026-11-28/date-range-picker/rtl-large-dark-corrected.png",
+        "test-results/ui-review/2026-11-28/date-range-picker/clean-native-frames/no-preference-contact.png"
+      ],
+      "limits": "Default/brand/RTL/native frames actually viewed; default compact grid compresses against the unscaled layout contract. Enlarged mixed-script headline readability and original native paint-band attribution remain unverified."
+    },
+    "Motion correctness": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/date-range-picker/motion-summary.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/clean-motion-summary.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/matrix-completion-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/native-frames/normal-native-contact.png",
+        "test-results/ui-review/2026-11-28/date-range-picker/clean-native-frames/no-preference-contact.png",
+        "test-results/ui-review/2026-11-28/date-range-picker/clean-native-frames/reduce-contact.png"
+      ],
+      "limits": "Declared surface/header/actions/accept/label spatial rules pass all sampled normal/reduced records; no truncation, adequate paired geometry, max gap95.5ms; entry/exit31+ poses, input10 opacity poses and page-window24 geometries. Original native background paint bands disappear in screenshot-free control but exact attribution is unresolved, so broad visual-motion signoff is withheld."
+    },
+    "Layout stability": {
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/date-range-picker/followup-v1-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/matrix-completion-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/motion-summary.json"
+      ],
+      "limits": "Full docked panels escape clipped parent and preserve dimensions on resize; modal scroll leaves header/actions fixed; DRP-F02 compresses day width at320px."
+    },
+    "Accessibility": {
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/date-range-picker/followup-v1-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/discriminate-v1-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/evidence-v1.json"
+      ],
+      "limits": "Corrected Chromium/Firefox axe zero violations; WebKit reports unnamed VoiceOver guards (upstream rationale, actual AT effect unverified).320px targets violate accepted48px contract. Names/grid roving/dialog semantics and required validity manually examined."
+    },
+    "Keyboard interaction": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/date-range-picker/audit-v1-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/followup-v1-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/final-controls.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/discriminate-v1-results.json"
+      ],
+      "limits": "Fresh pointer/keyboard entry, arrows/Page/Home/End, native icon Enter/Space, docked Tab exit,40ms modal wrap and settled Escape return pass. Unsettled zero-gap Tab bursts briefly reach guard/background before queued focus; no physical AT/burst outcome established. Do not turn the settled PASS into continuous containment proof."
+    },
+    "Touch interaction": {
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/date-range-picker/followup-v1-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/evidence-v1.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/touch-corrected-accepted.png",
+        "test-results/ui-review/2026-11-28/date-range-picker/touch-320-narrow-target.png"
+      ],
+      "limits": "Actual390px emulated touch selection/accept/cancel/focus return pass; actual320px touch retains42.3px days. Physical devices and software keyboards unverified."
+    },
+    "Responsive behavior": {
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/date-range-picker/audit-v1-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/followup-v1-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/evidence-v1.json"
+      ],
+      "limits": "390x844 fullscreen and short844x390/320x480 input fallback work;720x600 open resize/revert works.320x700 width fit defect remains."
+    },
+    "Integration": {
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/date-range-picker/audit-v1-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/followup-v1-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/matrix-completion-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/evidence-v1.json"
+      ],
+      "limits": "Nested Dialog/Popover, hidden transformed parent real date clicks, ISO forms and native disabled fieldset controls exercised. DRP-F01 and DRP-F03 violate native reset/portal integration."
+    },
+    "Theme compatibility": {
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/date-range-picker/rtl-large-dark-corrected.png",
+        "test-results/ui-review/2026-11-28/date-range-picker/arabic-rtl-standard-motion.png",
+        "test-results/ui-review/2026-11-28/date-range-picker/forced-colors.png",
+        "test-results/ui-review/2026-11-28/date-range-picker/container-static-comparison.png",
+        "test-results/ui-review/2026-11-28/date-range-picker/container-late-comparison.png"
+      ],
+      "limits": "Light/dark/forest and Chromium forced-color substitution observed; supplied dark callback host is ignored when attached late. Other engines' real forced-color substitution and every custom palette unverified."
+    },
+    "RTL": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/date-range-picker/final-controls.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/arabic-rtl-standard-motion.png",
+        "test-results/ui-review/2026-11-28/date-range-picker/rtl-large-dark-corrected.png"
+      ],
+      "limits": "Normal Arabic RTL forest/standard motion navigation and ISO accept pass. Ukrainian RTL200% text remains operable but wraps/reorders endpoint summary; readability expectation lacks a resolved grouping oracle. No broad RTL visual signoff."
+    },
+    "SSR and hydration": {
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/date-range-picker/followup-v1-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/production-next-modal-range.png"
+      ],
+      "limits": "Narrow scope: production Next/date-pickers server response200 contains range label/initial text/RSC bootstrap; hydrated Modal range opens/cancels with preserved field and zero console errors in Chromium."
+    },
+    "RSC compatibility": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/date-range-picker/followup-v1-results.json"
+      ],
+      "limits": "Emitted DateRangePicker retains use client and real Next client-demo integration works. Direct server-authored DateRangePicker import/streaming graph and full package validation were not independently run; no pure-RSC claim for this interactive component."
+    },
+    "Browser compatibility": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/date-range-picker/audit-v1-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/followup-v1-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/discriminate-v1-results.json",
+        "test-results/ui-review/2026-11-28/date-range-picker/final-controls.json"
+      ],
+      "limits": "Actual Chromium156.0.8078.4/Firefox157.0/WebKit27.2 lifecycle exercised. Firefox unfocused fill is driver/focus sensitive; real digits/focused replacement work, physical composition unverified. WebKit physical VoiceOver guard effect unverified."
+    }
+  },
+  "findingsCount": 4,
+  "confirmedFindingsCount": 3,
+  "proposedFindingsCount": 1,
+  "findingsBySeverity": {
+    "medium": 3,
+    "low": 1
+  },
+  "methodologyGaps": [
+    "Initial axe html-has-lang was a diagnostic HTML omission, corrected in a fresh immutable harness; no product finding.",
+    "English-only opener locator was invalid for Ukrainian localization; corrected native-haspopup locator rerun passed.",
+    "Native fieldset min-inline-size enlarged the first mobile fixture and broke tap hit testing; minWidth0 fresh fixture plus actual CSS-viewport/scroll-width guard corrected it.",
+    "Unfocused Firefox fill produces insertCompositionText after focus selects the first section; pre-focus/select-all/real-digit controls are needed before treating fill failure as parser evidence. Duplicate composition change callbacks retained without a new defect claim.",
+    "300ms snapshots can precede native exit completion; await actual hidden/focus handoff before stale-layer conclusions.",
+    "Bounding rectangles and green spatial checks do not explain original native recording paint bands; screenshot-free native control is retained, cause remains unresolved.",
+    "WebKit role-button focus guards need platform/AT investigation; no exclusion or blanket harmlessness assumption applied.",
+    "Existing DateRangePicker tests cover a390px compact case and intentionally forced335/320 preview widths, but omit default narrow calendar fit, cancelled reset, late container callbacks, controlled external baselines and cross-engine entry."
+  ],
+  "unverified": [
+    "Figma parity; physical iOS/Android touch/software keyboards; physical screen readers/VoiceOver focus-guard behavior.",
+    "Original native background paint-band attribution and exact continuous/sub-frame visual behavior; only sampled spatial bounds are PASS.",
+    "Zero-gap Tab burst continuous containment versus queued rAF focus restoration;40ms settled wraps pass.",
+    "Large mixed-script RTL200% endpoint grouping/readability; normal Arabic RTL scope passes.",
+    "Real Firefox IME/paste/autofill composition after explicit user selection beyond retained trusted driver/input controls.",
+    "Direct server-authored DateRangePicker RSC/streaming consumer and full independent production bundle/performance/Node graph validation.",
+    "Exhaustive locale/brand/forced-color engine combinations, calendar1 configuration, loading/custom day slots and default Temporal callback object identity."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/date-range-picker/harness-modal.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/storybook-modal.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/responsive-320x700.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/responsive-844x390.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/responsive-320x480.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/incomplete-multi-input.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/touch-failed.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/firefox-modal.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/webkit-modal.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/cancelled-reset.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/native-frames/normal-0.84.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/native-frames/normal-0.92.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/native-frames/normal-1.04.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/native-frames/normal-2.04.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/native-frames/normal-2.20.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/native-frames/reduced-0.96.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/rtl-large-dark-corrected.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/narrow-320-effective-targets.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/native-frames/normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/native-frames/reduced-native-contact.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/clean-native-frames/no-preference-contact.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/clean-native-frames/reduce-contact.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/arabic-rtl-standard-motion.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/forced-colors.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/container-static-comparison.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/container-late-comparison.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/touch-320-narrow-target.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/touch-corrected-accepted.png",
+    "test-results/ui-review/2026-11-28/date-range-picker/firefox-single-input-filled.png"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/date-range-picker/source-access-control.json"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/date-range-picker/source-local/",
+    "test-results/ui-review/2026-11-28/date-range-picker/story-index-local.json"
+  ],
+  "spatialCriteria": {
+    "tolerancePx": 0.5,
+    "maxFrameGapMs": 100,
+    "minPairedSamples": 2,
+    "maximumObservedFrameGapMs": 95.5,
+    "truncatedRecordings": 0,
+    "knownSpatialViolations": 0,
+    "scope": "Surface viewport containment, paired header/actions/accept containment, resting label y; normal/reduced modal/docked/mode/window/entry interruption. Does not assert no sub-frame violation."
+  },
+  "baselineCandidatesCreated": false,
+  "humanBaselineSignoff": "UNVERIFIED: no baseline candidates or approval performed",
+  "ownedBrowsersAndCommandsClosed": true,
+  "sharedServices": "Left running; no shared builds/servers/config changes",
+  "declaredScenarios": 16,
+  "report": "report.md",
+  "findings": "findings.json"
+}

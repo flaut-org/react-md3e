@@ -1,0 +1,347 @@
+{
+  "component": "SegmentedButton",
+  "slug": "segmented-button",
+  "overall": "FAIL",
+  "status": "FAIL",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "discoverySavedAt": "2026-11-29T18:43:35.349Z",
+  "firstUiCheckAt": "2026-11-29T18:47:05.290Z",
+  "sourceConsultationStartedAt": "2026-11-29T18:41:50.959Z",
+  "completedAt": "2026-11-29T19:03:33.110Z",
+  "reviewer": "/root/qa_segmented_button",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "environment": {
+    "os": "macOS27.2.1 (26B131)",
+    "architecture": "arm64",
+    "node": "26.13.1",
+    "npm": "11.20.0",
+    "playwright": "1.64.1",
+    "browsers": {
+      "chromium": "156.0.8078.4",
+      "firefox": "157.0",
+      "webkit": "27.2"
+    },
+    "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+    "services": {
+      "storybook": 6106,
+      "vite": 6206,
+      "nextProduction": 3100
+    },
+    "firefoxControl": "Isolated CFFIXED_USER_HOME, no real browser profile changes"
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "SB-01",
+        "SB-03",
+        "SB-04",
+        "SB-05"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/segmented-button/raw-audit.json",
+        "test-results/ui-review/2026-11-28/segmented-button/investigation.json",
+        "test-results/ui-review/2026-11-28/segmented-button/settled-controls.json"
+      ],
+      "limits": "Native hidden presentation fails; other exercised state/form contracts pass."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "SB-01",
+        "SB-02",
+        "SB-03",
+        "SB-05"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/segmented-button/raw-audit.json",
+        "test-results/ui-review/2026-11-28/segmented-button/webkit-role-controls.json",
+        "test-results/ui-review/2026-11-28/segmented-button/final-controls.json"
+      ],
+      "limits": "Native WebKit pointer-origin reverse exit remains unresolved; cancellation/reset/repeat/readonly pass."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "SB-04",
+        "SB-06",
+        "SB-07",
+        "SB-08"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/segmented-button/finding-hidden-stable-contact.png",
+        "test-results/ui-review/2026-11-28/segmented-button/contrast-analysis.json",
+        "test-results/ui-review/2026-11-28/segmented-button/stress-320.png"
+      ],
+      "limits": "Hidden row remains visible. Enlarged overflow policy and Figma parity remain unverified."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "PASS",
+      "invariantIds": [
+        "SB-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/segmented-button/motion-complete-analysis.json",
+        "test-results/ui-review/2026-11-28/segmented-button/native-normal-contact.png",
+        "test-results/ui-review/2026-11-28/segmented-button/native-reduced-contact.png",
+        "test-results/ui-review/2026-11-28/segmented-button/native-interruption-contact.png"
+      ],
+      "limits": "Seven real-clock selection/deselection/interruption records; standard scheme only Chromium. No exact curve/velocity/subframe claim."
+    },
+    {
+      "category": "Layout stability",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "SB-06",
+        "SB-07",
+        "SB-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/segmented-button/motion-complete-analysis.json",
+        "test-results/ui-review/2026-11-28/segmented-button/raw-audit.json",
+        "test-results/ui-review/2026-11-28/segmented-button/settled-controls.json"
+      ],
+      "limits": "No selection drift; enlarged-label readability policy unresolved."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "invariantIds": [
+        "SB-04",
+        "SB-08",
+        "SB-10"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/segmented-button/final-controls.json",
+        "test-results/ui-review/2026-11-28/segmented-button/investigation.json",
+        "test-results/ui-review/2026-11-28/segmented-button/contrast-analysis.json"
+      ],
+      "limits": "Hidden content exposed. Corrected axe empty3 engines; physical AT, WebKit reverse exit/actual forced colors remain limits."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "SB-02",
+        "SB-03"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/segmented-button/raw-audit.json",
+        "test-results/ui-review/2026-11-28/segmented-button/investigation.json",
+        "test-results/ui-review/2026-11-28/segmented-button/webkit-focus-controls.json",
+        "test-results/ui-review/2026-11-28/segmented-button/webkit-role-controls.json"
+      ],
+      "limits": "Keyboard-first navigation/exit and pointer forward exit pass; pointer-origin reverse WebKit path unresolved."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "invariantIds": [
+        "SB-01",
+        "SB-07"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/segmented-button/raw-audit.json",
+        "test-results/ui-review/2026-11-28/segmented-button/touch-320.png"
+      ],
+      "limits": "Chromium emulated touch with verified320px viewport and real tap; no physical-device claim."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "SB-06",
+        "SB-07",
+        "SB-11"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/segmented-button/raw-audit.json",
+        "test-results/ui-review/2026-11-28/segmented-button/stress-320.png",
+        "test-results/ui-review/2026-11-28/segmented-button/stress-900.png",
+        "test-results/ui-review/2026-11-28/segmented-button/settled-controls.json"
+      ],
+      "limits": "Compact/full/resize2–5/scroll actions pass; enlarged-label overflow policy unresolved."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "invariantIds": [
+        "SB-04",
+        "SB-05",
+        "SB-11"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/segmented-button/raw-audit.json",
+        "test-results/ui-review/2026-11-28/segmented-button/final-controls.json",
+        "test-results/ui-review/2026-11-28/segmented-button/finding-hidden-stable-contact.png"
+      ],
+      "limits": "Forms/reset/fieldset/overlays pass; accepted native hidden integration fails."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "SB-08",
+        "SB-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/segmented-button/raw-audit.json",
+        "test-results/ui-review/2026-11-28/segmented-button/theme-dark.png",
+        "test-results/ui-review/2026-11-28/segmented-button/theme-forest.png",
+        "test-results/ui-review/2026-11-28/segmented-button/forced-colors.png"
+      ],
+      "limits": "Light/dark/forest and motion schemes tested; WebKit forced-color UA substitution unsupported by emulation."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "invariantIds": [
+        "SB-02",
+        "SB-06",
+        "SB-07"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/segmented-button/raw-audit.json",
+        "test-results/ui-review/2026-11-28/segmented-button/stress-320.png",
+        "test-results/ui-review/2026-11-28/segmented-button/stress-900.png"
+      ],
+      "limits": "Explicit/inherited RTL corners/order and logical ArrowLeft tested; no exhaustive locale/AT claim."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "invariantIds": [
+        "SB-12"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/segmented-button/ssr-native-node.html",
+        "test-results/ui-review/2026-11-28/segmented-button/server-boundaries.json",
+        "test-results/ui-review/2026-11-28/segmented-button/final-controls.json",
+        "test-results/ui-review/2026-11-28/segmented-button/production-no-js.png"
+      ],
+      "limits": "Native package SSR and actual production no-JS/hydrated actions3 engines; no arbitrary-framework guarantee."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "invariantIds": [
+        "SB-12"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/segmented-button/server-boundaries.json",
+        "test-results/ui-review/2026-11-28/segmented-button/production-rsc.txt",
+        "test-results/ui-review/2026-11-28/segmented-button/built-graph.json"
+      ],
+      "limits": "Real Next server-authored composition and client references, emitted boundaries/static CSS; no pure-server promise for interactive component."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "invariantIds": [
+        "SB-04",
+        "SB-02",
+        "SB-08"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/segmented-button/raw-audit.json",
+        "test-results/ui-review/2026-11-28/segmented-button/investigation.json",
+        "test-results/ui-review/2026-11-28/segmented-button/final-controls.json",
+        "test-results/ui-review/2026-11-28/segmented-button/webkit-role-controls.json"
+      ],
+      "limits": "All3 actual engines reproduce hidden defect; WebKit focus/preferences/forced-color and physical Safari limits remain."
+    }
+  ],
+  "findingsCount": 3,
+  "findingsByConfidence": {
+    "confirmed": 1,
+    "investigation": 1,
+    "proposal": 1
+  },
+  "findingsBySeverity": {
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 2
+  },
+  "methodologyGaps": [
+    "No SegmentedButton seed requirement IDs; local SB IDs should inform registered regressions.",
+    "Existing one-tab-stop test initializes keyboard navigation first; no fresh-pointer reverse exit/native-role controls.",
+    "Existing tests lack accepted root hidden semantics, enlarged-label readability and actual paired-rectangle/native-frame selection motion.",
+    "Axe requires explicit browser context; full-page native diagnostic color probes polluted early scans. Original failures retained and corrected without product changes.",
+    "Native role countercontrols can exclude unique library attribution without proving intended behavior; pointer-origin WebKit anomaly remains unverified."
+  ],
+  "unverified": [
+    "Physical Safari/macOS Full Keyboard Access preferences and assistive technologies, especially WebKit pointer-origin reverse exit.",
+    "WebKit actual forced-color UA rendering: media matches but CSS support=false and native auto/none do not diverge.",
+    "Readable compact/enlarged-label fallback policy and actual browser-zoom WCAG conformance.",
+    "Figma nodes/parity, physical devices/keyboards, canonical Linux baseline image comparison and human baseline signoff.",
+    "Exact official motion curve parity, velocity-preserving retargeting and sub-frame certainty; standard motion not executed in Firefox/WebKit.",
+    "No fix or post-fix independent re-verification was performed in this audit-only task."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/segmented-button/storybook-playground.png",
+    "test-results/ui-review/2026-11-28/segmented-button/main-state.png",
+    "test-results/ui-review/2026-11-28/segmented-button/forms-reset.png",
+    "test-results/ui-review/2026-11-28/segmented-button/stress-320.png",
+    "test-results/ui-review/2026-11-28/segmented-button/stress-900.png",
+    "test-results/ui-review/2026-11-28/segmented-button/theme-dark.png",
+    "test-results/ui-review/2026-11-28/segmented-button/theme-forest.png",
+    "test-results/ui-review/2026-11-28/segmented-button/forced-colors.png",
+    "test-results/ui-review/2026-11-28/segmented-button/nested-overlay.png",
+    "test-results/ui-review/2026-11-28/segmented-button/touch-320.png",
+    "test-results/ui-review/2026-11-28/segmented-button/production-no-js.png",
+    "test-results/ui-review/2026-11-28/segmented-button/pressed.png",
+    "test-results/ui-review/2026-11-28/segmented-button/finding-hidden-contact.png",
+    "test-results/ui-review/2026-11-28/segmented-button/finding-hidden-stable-contact.png",
+    "test-results/ui-review/2026-11-28/segmented-button/native-normal-contact.png",
+    "test-results/ui-review/2026-11-28/segmented-button/native-reduced-contact.png",
+    "test-results/ui-review/2026-11-28/segmented-button/native-interruption-contact.png",
+    "test-results/ui-review/2026-11-28/segmented-button/native-frames/webkit-expressive-0.98.png"
+  ],
+  "actuallyViewedImages": [
+    "test-results/ui-review/2026-11-28/segmented-button/storybook-playground.png",
+    "test-results/ui-review/2026-11-28/segmented-button/main-state.png",
+    "test-results/ui-review/2026-11-28/segmented-button/forms-reset.png",
+    "test-results/ui-review/2026-11-28/segmented-button/stress-320.png",
+    "test-results/ui-review/2026-11-28/segmented-button/stress-900.png",
+    "test-results/ui-review/2026-11-28/segmented-button/theme-dark.png",
+    "test-results/ui-review/2026-11-28/segmented-button/theme-forest.png",
+    "test-results/ui-review/2026-11-28/segmented-button/forced-colors.png",
+    "test-results/ui-review/2026-11-28/segmented-button/nested-overlay.png",
+    "test-results/ui-review/2026-11-28/segmented-button/touch-320.png",
+    "test-results/ui-review/2026-11-28/segmented-button/production-no-js.png",
+    "test-results/ui-review/2026-11-28/segmented-button/pressed.png",
+    "test-results/ui-review/2026-11-28/segmented-button/finding-hidden-contact.png",
+    "test-results/ui-review/2026-11-28/segmented-button/finding-hidden-stable-contact.png",
+    "test-results/ui-review/2026-11-28/segmented-button/native-normal-contact.png",
+    "test-results/ui-review/2026-11-28/segmented-button/native-reduced-contact.png",
+    "test-results/ui-review/2026-11-28/segmented-button/native-interruption-contact.png",
+    "test-results/ui-review/2026-11-28/segmented-button/native-frames/webkit-expressive-0.98.png"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/segmented-button/source-access-control.json"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/segmented-button/source-local/"
+  ],
+  "artifacts": {
+    "report": "test-results/ui-review/2026-11-28/segmented-button/report.md",
+    "inventory": "test-results/ui-review/2026-11-28/segmented-button/initial-inventory.md",
+    "amendments": "test-results/ui-review/2026-11-28/segmented-button/amendments.md",
+    "findings": "test-results/ui-review/2026-11-28/segmented-button/findings.json",
+    "raw": "test-results/ui-review/2026-11-28/segmented-button/raw-audit.json",
+    "motion": "test-results/ui-review/2026-11-28/segmented-button/motion-complete-analysis.json"
+  },
+  "baselineApproval": "UNVERIFIED; no candidates generated or approvals submitted",
+  "ownedBrowsersClosed": true,
+  "sharedServicesModified": false,
+  "issuesPublished": 0
+}

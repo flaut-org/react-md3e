@@ -1,0 +1,339 @@
+{
+  "time": "2026-11-28T21:08:19.849Z",
+  "runs": [
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "console": [],
+      "hidden": [
+        {
+          "id": "minimal-hidden-surface",
+          "attr": true,
+          "display": "block",
+          "clientRects": 1,
+          "width": 936,
+          "height": 24
+        },
+        {
+          "id": "minimal-hidden-div",
+          "attr": true,
+          "display": "none",
+          "clientRects": 0,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "hiddenFocus": true,
+      "hiddenSnapshot": "- heading \"Surface native attribute control\" [level=1]\n- button \"Toggle native hidden (true)\"\n- paragraph: Surface below receives hidden=true. The plain div uses the identical native attribute.\n- button \"This Surface action should be hidden\"\n- 'heading \"Clipped corners: Surface and native CSS\" [level=2]'\n- paragraph: Surface clip=true\n- button \"Surface child\"\n- paragraph: Native CSS control\n- button \"Native child\"\n- heading \"Native keyboard controls\" [level=2]\n- button \"Before\"\n- button \"Plain button\"\n- link \"Plain link\":\n  - /url: \"#native-heading\"\n- textbox \"Plain input\"\n- button \"Surface button\"\n- link \"Surface link\":\n  - /url: \"#native-heading\"\n- textbox \"Surface input\"\n- button \"After\"\n- heading \"Inline semantics\" [level=2]\n- paragraph: Before native inline span after\n- paragraph: Before Surface span after",
+      "hiddenFalse": {
+        "attr": false,
+        "display": "block",
+        "clientRects": 1
+      },
+      "cornerProbes": [
+        {
+          "id": "minimal-clip-surface",
+          "point": {
+            "x": 34,
+            "y": 326.6875
+          },
+          "hit": "",
+          "background": {
+            "radius": "28px",
+            "overflow": "hidden"
+          },
+          "events": [
+            "hidden-action"
+          ]
+        },
+        {
+          "id": "minimal-clip-native",
+          "point": {
+            "x": 254,
+            "y": 330.6875
+          },
+          "hit": "",
+          "background": {
+            "radius": "28px",
+            "overflow": "hidden"
+          },
+          "events": [
+            "hidden-action"
+          ]
+        }
+      ],
+      "tab": [
+        "plain-button",
+        "plain-link",
+        "plain-input",
+        "surface-button",
+        "surface-link",
+        "surface-input",
+        "keyboard-after",
+        ""
+      ],
+      "altTab": [
+        "plain-button",
+        "plain-link",
+        "plain-input",
+        "surface-button",
+        "surface-link",
+        "surface-input",
+        "keyboard-after",
+        ""
+      ],
+      "explicitKeyboard": [
+        {
+          "id": "plain-button",
+          "focus": "plain-button",
+          "events": [
+            "hidden-action",
+            "plain-button",
+            "plain-button"
+          ]
+        },
+        {
+          "id": "surface-button",
+          "focus": "surface-button",
+          "events": [
+            "hidden-action",
+            "plain-button",
+            "plain-button",
+            "surface-button",
+            "surface-button"
+          ]
+        }
+      ],
+      "clipKeyboardFocus": {
+        "id": "clip-child-false",
+        "focusVisible": true
+      },
+      "popupClosed": true,
+      "popupFocusSettled": "popover-trigger",
+      "constrainedPopup": {
+        "hit": true,
+        "rect": {
+          "x": 55.68000030517578,
+          "y": 725.52001953125,
+          "width": 282.2400131225586,
+          "height": 101.91998291015625
+        }
+      }
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "console": [],
+      "hidden": [
+        {
+          "id": "minimal-hidden-surface",
+          "attr": true,
+          "display": "block",
+          "clientRects": 1,
+          "width": 936,
+          "height": 24
+        },
+        {
+          "id": "minimal-hidden-div",
+          "attr": true,
+          "display": "none",
+          "clientRects": 0,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "hiddenFocus": true,
+      "hiddenSnapshot": "- heading \"Surface native attribute control\" [level=1]\n- button \"Toggle native hidden (true)\"\n- paragraph: Surface below receives hidden=true. The plain div uses the identical native attribute.\n- button \"This Surface action should be hidden\"\n- 'heading \"Clipped corners: Surface and native CSS\" [level=2]'\n- paragraph: Surface clip=true\n- button \"Surface child\"\n- paragraph: Native CSS control\n- button \"Native child\"\n- heading \"Native keyboard controls\" [level=2]\n- button \"Before\"\n- button \"Plain button\"\n- link \"Plain link\":\n  - /url: \"#native-heading\"\n- textbox \"Plain input\"\n- button \"Surface button\"\n- link \"Surface link\":\n  - /url: \"#native-heading\"\n- textbox \"Surface input\"\n- button \"After\"\n- heading \"Inline semantics\" [level=2]\n- paragraph: Before native inline span after\n- paragraph: Before Surface span after",
+      "hiddenFalse": {
+        "attr": false,
+        "display": "block",
+        "clientRects": 1
+      },
+      "cornerProbes": [
+        {
+          "id": "minimal-clip-surface",
+          "point": {
+            "x": 34,
+            "y": 331.5666809082031
+          },
+          "hit": "",
+          "background": {
+            "radius": "28px",
+            "overflow": "hidden"
+          },
+          "events": [
+            "hidden-action"
+          ]
+        },
+        {
+          "id": "minimal-clip-native",
+          "point": {
+            "x": 254,
+            "y": 335.5666809082031
+          },
+          "hit": "",
+          "background": {
+            "radius": "28px",
+            "overflow": "hidden"
+          },
+          "events": [
+            "hidden-action"
+          ]
+        }
+      ],
+      "tab": [
+        "plain-button",
+        "plain-link",
+        "plain-input",
+        "surface-button",
+        "surface-link",
+        "surface-input",
+        "keyboard-after",
+        "keyboard-after"
+      ],
+      "altTab": [
+        "keyboard-before",
+        "keyboard-before",
+        "keyboard-before",
+        "keyboard-before",
+        "keyboard-before",
+        "keyboard-before",
+        "keyboard-before",
+        "keyboard-before"
+      ],
+      "explicitKeyboard": [
+        {
+          "id": "plain-button",
+          "focus": "plain-button",
+          "events": [
+            "hidden-action",
+            "plain-button",
+            "plain-button"
+          ]
+        },
+        {
+          "id": "surface-button",
+          "focus": "surface-button",
+          "events": [
+            "hidden-action",
+            "plain-button",
+            "plain-button",
+            "surface-button",
+            "surface-button"
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "console": [],
+      "hidden": [
+        {
+          "id": "minimal-hidden-surface",
+          "attr": true,
+          "display": "block",
+          "clientRects": 1,
+          "width": 936,
+          "height": 24
+        },
+        {
+          "id": "minimal-hidden-div",
+          "attr": true,
+          "display": "none",
+          "clientRects": 0,
+          "width": 0,
+          "height": 0
+        }
+      ],
+      "hiddenFocus": true,
+      "hiddenSnapshot": "- heading \"Surface native attribute control\" [level=1]\n- button \"Toggle native hidden (true)\"\n- paragraph: Surface below receives hidden=true. The plain div uses the identical native attribute.\n- button \"This Surface action should be hidden\"\n- 'heading \"Clipped corners: Surface and native CSS\" [level=2]'\n- paragraph: Surface clip=true\n- button \"Surface child\"\n- paragraph: Native CSS control\n- button \"Native child\"\n- heading \"Native keyboard controls\" [level=2]\n- button \"Before\"\n- button \"Plain button\"\n- link \"Plain link\":\n  - /url: \"#native-heading\"\n- textbox \"Plain input\"\n- button \"Surface button\"\n- link \"Surface link\":\n  - /url: \"#native-heading\"\n- textbox \"Surface input\"\n- button \"After\"\n- heading \"Inline semantics\" [level=2]\n- paragraph: Before native inline span after\n- paragraph: Before Surface span after",
+      "hiddenFalse": {
+        "attr": false,
+        "display": "block",
+        "clientRects": 1
+      },
+      "cornerProbes": [
+        {
+          "id": "minimal-clip-surface",
+          "point": {
+            "x": 34,
+            "y": 325.578125
+          },
+          "hit": "minimal-surface-child",
+          "background": {
+            "radius": "28px",
+            "overflow": "hidden"
+          },
+          "events": [
+            "hidden-action",
+            "surface-corner"
+          ]
+        },
+        {
+          "id": "minimal-clip-native",
+          "point": {
+            "x": 254,
+            "y": 329.578125
+          },
+          "hit": "minimal-native-child",
+          "background": {
+            "radius": "28px",
+            "overflow": "hidden"
+          },
+          "events": [
+            "hidden-action",
+            "surface-corner",
+            "native-corner"
+          ]
+        }
+      ],
+      "tab": [
+        "plain-input",
+        "surface-input",
+        "",
+        "plain-input",
+        "surface-input",
+        "",
+        "plain-input",
+        "surface-input"
+      ],
+      "altTab": [
+        "plain-button",
+        "plain-link",
+        "plain-input",
+        "surface-button",
+        "surface-link",
+        "surface-input",
+        "keyboard-after",
+        ""
+      ],
+      "explicitKeyboard": [
+        {
+          "id": "plain-button",
+          "focus": "plain-button",
+          "events": [
+            "hidden-action",
+            "surface-corner",
+            "native-corner",
+            "plain-button",
+            "plain-button"
+          ]
+        },
+        {
+          "id": "surface-button",
+          "focus": "surface-button",
+          "events": [
+            "hidden-action",
+            "surface-corner",
+            "native-corner",
+            "plain-button",
+            "plain-button",
+            "surface-button",
+            "surface-button"
+          ]
+        }
+      ]
+    }
+  ]
+}

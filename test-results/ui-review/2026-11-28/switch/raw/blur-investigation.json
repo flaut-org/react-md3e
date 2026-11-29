@@ -1,0 +1,3773 @@
+{
+  "startedAt": "2026-11-28T22:56:55.041Z",
+  "cases": [
+    {
+      "engine": "chromium",
+      "initial": false,
+      "mode": "normal-drag",
+      "during": {
+        "checked": false,
+        "dragging": true,
+        "offset": "12px"
+      },
+      "afterBlur": {
+        "checked": false,
+        "dragging": true,
+        "active": "plain"
+      },
+      "after": {
+        "checked": true,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": true,
+            "time": 402.7000000476837
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 189.70000004768372
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 221.60000002384186
+          },
+          {
+            "type": "focusin",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 222.80000001192093
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 238.70000004768372
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 255.60000002384186
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 272
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 288.80000001192093
+          },
+          {
+            "type": "pointerup",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 402.10000002384186
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 402.4000000357628
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 405.60000002384186
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 405.7000000476837
+          }
+        ],
+        "active": "plain"
+      }
+    },
+    {
+      "engine": "chromium",
+      "initial": false,
+      "mode": "blur-release-inside",
+      "during": {
+        "checked": false,
+        "dragging": true,
+        "offset": "12px"
+      },
+      "afterBlur": {
+        "checked": false,
+        "dragging": false,
+        "active": "before"
+      },
+      "after": {
+        "checked": true,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": true,
+            "time": 333.30000001192093
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 149.9000000357628
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 151.10000002384186
+          },
+          {
+            "type": "focusin",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 151.9000000357628
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 166.10000002384186
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 182.9000000357628
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 199.4000000357628
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 216.30000001192093
+          },
+          {
+            "type": "blur",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": true,
+            "time": 326.69999998807907
+          },
+          {
+            "type": "focusout",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": true,
+            "time": 326.69999998807907
+          },
+          {
+            "type": "focusin",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 327.4000000357628
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 332.69999998807907
+          },
+          {
+            "type": "pointerup",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 332.9000000357628
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 332.9000000357628
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 333.19999998807907
+          }
+        ],
+        "active": "before"
+      }
+    },
+    {
+      "engine": "chromium",
+      "initial": false,
+      "mode": "blur-release-outside",
+      "during": {
+        "checked": false,
+        "dragging": true,
+        "offset": "12px"
+      },
+      "afterBlur": {
+        "checked": false,
+        "dragging": false,
+        "active": "before"
+      },
+      "after": {
+        "checked": false,
+        "logs": [],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 130
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 130.89999997615814
+          },
+          {
+            "type": "focusin",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 131.60000002384186
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 144.80000001192093
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 163.30000001192093
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 179
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 196
+          },
+          {
+            "type": "blur",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": true,
+            "time": 307.60000002384186
+          },
+          {
+            "type": "focusout",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": true,
+            "time": 307.60000002384186
+          },
+          {
+            "type": "focusin",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 308.30000001192093
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 312.60000002384186
+          },
+          {
+            "type": "pointermove",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 330
+          },
+          {
+            "type": "pointerup",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 332.10000002384186
+          },
+          {
+            "type": "click",
+            "target": "core",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 332.19999998807907
+          }
+        ],
+        "active": "before"
+      }
+    },
+    {
+      "engine": "chromium",
+      "initial": false,
+      "mode": "tab-while-held",
+      "during": {
+        "checked": false,
+        "dragging": true,
+        "offset": "12px"
+      },
+      "afterBlur": {
+        "checked": false,
+        "dragging": false,
+        "active": "selected"
+      },
+      "after": {
+        "checked": true,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": true,
+            "time": 313.69999998807907
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 113.09999996423721
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 113.89999997615814
+          },
+          {
+            "type": "focusin",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 114.5
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 128.29999995231628
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 145.19999998807907
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 161.79999995231628
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 178.39999997615814
+          },
+          {
+            "type": "blur",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": true,
+            "time": 307.19999998807907
+          },
+          {
+            "type": "focusout",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": true,
+            "time": 307.2999999523163
+          },
+          {
+            "type": "focusin",
+            "target": "selected",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "selected",
+            "dragging": false,
+            "time": 307.69999998807907
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "selected",
+            "dragging": false,
+            "time": 312.5
+          },
+          {
+            "type": "pointerup",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "selected",
+            "dragging": false,
+            "time": 313.39999997615814
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": "selected",
+            "dragging": false,
+            "time": 313.5
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": true,
+            "active": "selected",
+            "dragging": false,
+            "time": 313.5999999642372
+          }
+        ],
+        "active": "selected"
+      }
+    },
+    {
+      "engine": "chromium",
+      "initial": true,
+      "mode": "normal-drag",
+      "during": {
+        "checked": true,
+        "dragging": true,
+        "offset": "8px"
+      },
+      "afterBlur": {
+        "checked": true,
+        "dragging": true,
+        "active": "plain"
+      },
+      "after": {
+        "checked": false,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": false,
+            "time": 852.3000000119209
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 672.2000000476837
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 673
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 688.2000000476837
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 703.7000000476837
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 720.7000000476837
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 737.6000000238419
+          },
+          {
+            "type": "pointerup",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 852.1000000238419
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 852.2000000476837
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 854.2000000476837
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 854.3000000119209
+          }
+        ],
+        "active": "plain"
+      }
+    },
+    {
+      "engine": "chromium",
+      "initial": true,
+      "mode": "blur-release-inside",
+      "during": {
+        "checked": true,
+        "dragging": true,
+        "offset": "8px"
+      },
+      "afterBlur": {
+        "checked": true,
+        "dragging": false,
+        "active": "before"
+      },
+      "after": {
+        "checked": false,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": false,
+            "time": 855.8000000119209
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 670.1999999880791
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 670.8999999761581
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 690.3999999761581
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 707.1999999880791
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 723.5999999642372
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 739.0999999642372
+          },
+          {
+            "type": "blur",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": null,
+            "dragging": true,
+            "time": 850.8999999761581
+          },
+          {
+            "type": "focusout",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": null,
+            "dragging": true,
+            "time": 850.8999999761581
+          },
+          {
+            "type": "focusin",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 851.5999999642372
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 855.5
+          },
+          {
+            "type": "pointerup",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 855.5999999642372
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 855.5999999642372
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 855.6999999880791
+          }
+        ],
+        "active": "before"
+      }
+    },
+    {
+      "engine": "chromium",
+      "initial": true,
+      "mode": "blur-release-outside",
+      "during": {
+        "checked": true,
+        "dragging": true,
+        "offset": "8px"
+      },
+      "afterBlur": {
+        "checked": true,
+        "dragging": false,
+        "active": "before"
+      },
+      "after": {
+        "checked": true,
+        "logs": [],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 683.1999999880791
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 684.3000000119209
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 697.6000000238419
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 713.9000000357628
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 731.1000000238419
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 747.9000000357628
+          },
+          {
+            "type": "blur",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": null,
+            "dragging": true,
+            "time": 860
+          },
+          {
+            "type": "focusout",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": null,
+            "dragging": true,
+            "time": 860
+          },
+          {
+            "type": "focusin",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 860.6000000238419
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 863.6999999880791
+          },
+          {
+            "type": "pointermove",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 882.1999999880791
+          },
+          {
+            "type": "pointerup",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 884.6000000238419
+          },
+          {
+            "type": "click",
+            "target": "core",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 884.6999999880791
+          }
+        ],
+        "active": "before"
+      }
+    },
+    {
+      "engine": "chromium",
+      "initial": true,
+      "mode": "tab-while-held",
+      "during": {
+        "checked": true,
+        "dragging": true,
+        "offset": "8px"
+      },
+      "afterBlur": {
+        "checked": true,
+        "dragging": false,
+        "active": "selected"
+      },
+      "after": {
+        "checked": false,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": false,
+            "time": 836.2000000476837
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 659.2000000476837
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 659.6000000238419
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 665.9000000357628
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 683.3000000119209
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 699.9000000357628
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 717.2000000476837
+          },
+          {
+            "type": "blur",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": null,
+            "dragging": true,
+            "time": 827.3000000119209
+          },
+          {
+            "type": "focusout",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": null,
+            "dragging": true,
+            "time": 827.3000000119209
+          },
+          {
+            "type": "focusin",
+            "target": "selected",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "selected",
+            "dragging": false,
+            "time": 827.9000000357628
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "selected",
+            "dragging": false,
+            "time": 833.2000000476837
+          },
+          {
+            "type": "pointerup",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "selected",
+            "dragging": false,
+            "time": 836
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "selected",
+            "dragging": false,
+            "time": 836
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": false,
+            "active": "selected",
+            "dragging": false,
+            "time": 836.2000000476837
+          }
+        ],
+        "active": "selected"
+      }
+    },
+    {
+      "engine": "firefox",
+      "initial": false,
+      "mode": "normal-drag",
+      "during": {
+        "checked": false,
+        "dragging": true,
+        "offset": "12px"
+      },
+      "afterBlur": {
+        "checked": false,
+        "dragging": true,
+        "active": "plain"
+      },
+      "after": {
+        "checked": true,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": true,
+            "time": 555
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 408
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 410
+          },
+          {
+            "type": "focusin",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 415
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 420
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 429
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 434
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 443
+          },
+          {
+            "type": "pointerup",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 554
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 555
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 556
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 556
+          }
+        ],
+        "active": "plain"
+      }
+    },
+    {
+      "engine": "firefox",
+      "initial": false,
+      "mode": "blur-release-inside",
+      "during": {
+        "checked": false,
+        "dragging": true,
+        "offset": "12px"
+      },
+      "afterBlur": {
+        "checked": false,
+        "dragging": false,
+        "active": "before"
+      },
+      "after": {
+        "checked": true,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": true,
+            "time": 417
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 266
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 267
+          },
+          {
+            "type": "focusin",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 269
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 274
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 282
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 290
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 299
+          },
+          {
+            "type": "blur",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": true,
+            "time": 409
+          },
+          {
+            "type": "focusout",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": true,
+            "time": 409
+          },
+          {
+            "type": "focusin",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 410
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 416
+          },
+          {
+            "type": "pointerup",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 416
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 417
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 417
+          }
+        ],
+        "active": "before"
+      }
+    },
+    {
+      "engine": "firefox",
+      "initial": false,
+      "mode": "blur-release-outside",
+      "during": {
+        "checked": false,
+        "dragging": true,
+        "offset": "12px"
+      },
+      "afterBlur": {
+        "checked": false,
+        "dragging": false,
+        "active": "before"
+      },
+      "after": {
+        "checked": false,
+        "logs": [],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 248
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 250
+          },
+          {
+            "type": "focusin",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 250
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 256
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 265
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 273
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 282
+          },
+          {
+            "type": "blur",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": true,
+            "time": 390
+          },
+          {
+            "type": "focusout",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": true,
+            "time": 390
+          },
+          {
+            "type": "focusin",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 390
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 398
+          },
+          {
+            "type": "pointermove",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 399
+          },
+          {
+            "type": "pointerup",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 400
+          },
+          {
+            "type": "click",
+            "target": "core",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 400
+          }
+        ],
+        "active": "before"
+      }
+    },
+    {
+      "engine": "firefox",
+      "initial": false,
+      "mode": "tab-while-held",
+      "during": {
+        "checked": false,
+        "dragging": true,
+        "offset": "12px"
+      },
+      "afterBlur": {
+        "checked": false,
+        "dragging": false,
+        "active": "selected"
+      },
+      "after": {
+        "checked": true,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": true,
+            "time": 416
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 269
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 270
+          },
+          {
+            "type": "focusin",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 271
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 278
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 286
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 294
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 302
+          },
+          {
+            "type": "blur",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": true,
+            "time": 410
+          },
+          {
+            "type": "focusout",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": true,
+            "time": 410
+          },
+          {
+            "type": "focusin",
+            "target": "selected",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "selected",
+            "dragging": false,
+            "time": 410
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "selected",
+            "dragging": false,
+            "time": 415
+          },
+          {
+            "type": "pointerup",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "selected",
+            "dragging": false,
+            "time": 415
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": "selected",
+            "dragging": false,
+            "time": 416
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": true,
+            "active": "selected",
+            "dragging": false,
+            "time": 416
+          }
+        ],
+        "active": "selected"
+      }
+    },
+    {
+      "engine": "firefox",
+      "initial": true,
+      "mode": "normal-drag",
+      "during": {
+        "checked": true,
+        "dragging": true,
+        "offset": "8px"
+      },
+      "afterBlur": {
+        "checked": true,
+        "dragging": true,
+        "active": "plain"
+      },
+      "after": {
+        "checked": false,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": false,
+            "time": 971
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 818
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 819
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 836
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 845
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 853
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 861
+          },
+          {
+            "type": "pointerup",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 970
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 970
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 971
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 972
+          }
+        ],
+        "active": "plain"
+      }
+    },
+    {
+      "engine": "firefox",
+      "initial": true,
+      "mode": "blur-release-inside",
+      "during": {
+        "checked": true,
+        "dragging": true,
+        "offset": "8px"
+      },
+      "afterBlur": {
+        "checked": true,
+        "dragging": false,
+        "active": "before"
+      },
+      "after": {
+        "checked": false,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": false,
+            "time": 961
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 799
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 799
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 819
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 826
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 835
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 843
+          },
+          {
+            "type": "blur",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": null,
+            "dragging": true,
+            "time": 954
+          },
+          {
+            "type": "focusout",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": null,
+            "dragging": true,
+            "time": 954
+          },
+          {
+            "type": "focusin",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 955
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 960
+          },
+          {
+            "type": "pointerup",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 960
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 961
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 961
+          }
+        ],
+        "active": "before"
+      }
+    },
+    {
+      "engine": "firefox",
+      "initial": true,
+      "mode": "blur-release-outside",
+      "during": {
+        "checked": true,
+        "dragging": true,
+        "offset": "8px"
+      },
+      "afterBlur": {
+        "checked": true,
+        "dragging": false,
+        "active": "before"
+      },
+      "after": {
+        "checked": true,
+        "logs": [],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 780
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 780
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 798
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 808
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 817
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 825
+          },
+          {
+            "type": "blur",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": null,
+            "dragging": true,
+            "time": 936
+          },
+          {
+            "type": "focusout",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": null,
+            "dragging": true,
+            "time": 936
+          },
+          {
+            "type": "focusin",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 937
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 950
+          },
+          {
+            "type": "pointermove",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 950
+          },
+          {
+            "type": "pointerup",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 951
+          },
+          {
+            "type": "click",
+            "target": "core",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 951
+          }
+        ],
+        "active": "before"
+      }
+    },
+    {
+      "engine": "firefox",
+      "initial": true,
+      "mode": "tab-while-held",
+      "during": {
+        "checked": true,
+        "dragging": true,
+        "offset": "8px"
+      },
+      "afterBlur": {
+        "checked": true,
+        "dragging": false,
+        "active": "selected"
+      },
+      "after": {
+        "checked": false,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": false,
+            "time": 945
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 782
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 783
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 802
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 811
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 820
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 827
+          },
+          {
+            "type": "blur",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": null,
+            "dragging": true,
+            "time": 939
+          },
+          {
+            "type": "focusout",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": null,
+            "dragging": true,
+            "time": 939
+          },
+          {
+            "type": "focusin",
+            "target": "selected",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "selected",
+            "dragging": false,
+            "time": 940
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "selected",
+            "dragging": false,
+            "time": 944
+          },
+          {
+            "type": "pointerup",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "selected",
+            "dragging": false,
+            "time": 944
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "selected",
+            "dragging": false,
+            "time": 945
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": false,
+            "active": "selected",
+            "dragging": false,
+            "time": 945
+          }
+        ],
+        "active": "selected"
+      }
+    },
+    {
+      "engine": "webkit",
+      "initial": false,
+      "mode": "normal-drag",
+      "during": {
+        "checked": false,
+        "dragging": true,
+        "offset": "12px"
+      },
+      "afterBlur": {
+        "checked": false,
+        "dragging": true,
+        "active": "plain"
+      },
+      "after": {
+        "checked": true,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": true,
+            "time": 512
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 391
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 398
+          },
+          {
+            "type": "focusin",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 399
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 400
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 400
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 401
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 401
+          },
+          {
+            "type": "pointerup",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 511
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 512
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 513
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 513
+          }
+        ],
+        "active": "plain"
+      }
+    },
+    {
+      "engine": "webkit",
+      "initial": false,
+      "mode": "blur-release-inside",
+      "during": {
+        "checked": false,
+        "dragging": true,
+        "offset": "12px"
+      },
+      "afterBlur": {
+        "checked": false,
+        "dragging": false,
+        "active": "before"
+      },
+      "after": {
+        "checked": true,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": true,
+            "time": 369
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 241
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 253
+          },
+          {
+            "type": "focusin",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 254
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 255
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 255
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 256
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 256
+          },
+          {
+            "type": "blur",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": true,
+            "time": 364
+          },
+          {
+            "type": "focusout",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": true,
+            "time": 364
+          },
+          {
+            "type": "focusin",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 364
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 368
+          },
+          {
+            "type": "pointerup",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 368
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 368
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 368
+          }
+        ],
+        "active": "before"
+      }
+    },
+    {
+      "engine": "webkit",
+      "initial": false,
+      "mode": "blur-release-outside",
+      "during": {
+        "checked": false,
+        "dragging": true,
+        "offset": "12px"
+      },
+      "afterBlur": {
+        "checked": false,
+        "dragging": false,
+        "active": "before"
+      },
+      "after": {
+        "checked": true,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": true,
+            "time": 374
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 244
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 256
+          },
+          {
+            "type": "focusin",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 257
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 257
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 261
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 262
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 262
+          },
+          {
+            "type": "blur",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": true,
+            "time": 367
+          },
+          {
+            "type": "focusout",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": true,
+            "time": 367
+          },
+          {
+            "type": "focusin",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 368
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 373
+          },
+          {
+            "type": "pointermove",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 373
+          },
+          {
+            "type": "pointerup",
+            "target": "before",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 374
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 374
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 374
+          }
+        ],
+        "active": "before"
+      }
+    },
+    {
+      "engine": "webkit",
+      "initial": false,
+      "mode": "tab-while-held",
+      "during": {
+        "checked": false,
+        "dragging": true,
+        "offset": "12px"
+      },
+      "afterBlur": {
+        "checked": false,
+        "dragging": false,
+        "active": "selected"
+      },
+      "after": {
+        "checked": true,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": true,
+            "time": 367
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 243
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": null,
+            "dragging": false,
+            "time": 251
+          },
+          {
+            "type": "focusin",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 252
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 253
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 255
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 256
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 256
+          },
+          {
+            "type": "blur",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": true,
+            "time": 363
+          },
+          {
+            "type": "focusout",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": null,
+            "dragging": true,
+            "time": 363
+          },
+          {
+            "type": "focusin",
+            "target": "selected",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "selected",
+            "dragging": false,
+            "time": 363
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "selected",
+            "dragging": false,
+            "time": 367
+          },
+          {
+            "type": "pointerup",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": "selected",
+            "dragging": false,
+            "time": 367
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": "selected",
+            "dragging": false,
+            "time": 367
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": true,
+            "active": "selected",
+            "dragging": false,
+            "time": 367
+          }
+        ],
+        "active": "selected"
+      }
+    },
+    {
+      "engine": "webkit",
+      "initial": true,
+      "mode": "normal-drag",
+      "during": {
+        "checked": true,
+        "dragging": true,
+        "offset": "8px"
+      },
+      "afterBlur": {
+        "checked": true,
+        "dragging": true,
+        "active": "plain"
+      },
+      "after": {
+        "checked": false,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": false,
+            "time": 906
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 785
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 787
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 790
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 790
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 791
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 792
+          },
+          {
+            "type": "pointerup",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 905
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": true,
+            "time": 905
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 907
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": false,
+            "active": "plain",
+            "dragging": false,
+            "time": 907
+          }
+        ],
+        "active": "plain"
+      }
+    },
+    {
+      "engine": "webkit",
+      "initial": true,
+      "mode": "blur-release-inside",
+      "during": {
+        "checked": true,
+        "dragging": true,
+        "offset": "8px"
+      },
+      "afterBlur": {
+        "checked": true,
+        "dragging": false,
+        "active": "before"
+      },
+      "after": {
+        "checked": false,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": false,
+            "time": 875
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 760
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 765
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 766
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 767
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 767
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 768
+          },
+          {
+            "type": "blur",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": null,
+            "dragging": true,
+            "time": 873
+          },
+          {
+            "type": "focusout",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": null,
+            "dragging": true,
+            "time": 873
+          },
+          {
+            "type": "focusin",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 873
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 875
+          },
+          {
+            "type": "pointerup",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 875
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 875
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 875
+          }
+        ],
+        "active": "before"
+      }
+    },
+    {
+      "engine": "webkit",
+      "initial": true,
+      "mode": "blur-release-outside",
+      "during": {
+        "checked": true,
+        "dragging": true,
+        "offset": "8px"
+      },
+      "afterBlur": {
+        "checked": true,
+        "dragging": false,
+        "active": "before"
+      },
+      "after": {
+        "checked": false,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": false,
+            "time": 923
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 792
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 794
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 796
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 796
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 797
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 797
+          },
+          {
+            "type": "blur",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": null,
+            "dragging": true,
+            "time": 905
+          },
+          {
+            "type": "focusout",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": null,
+            "dragging": true,
+            "time": 905
+          },
+          {
+            "type": "focusin",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 906
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 922
+          },
+          {
+            "type": "pointermove",
+            "target": "before",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 922
+          },
+          {
+            "type": "pointerup",
+            "target": "before",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 923
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "before",
+            "dragging": false,
+            "time": 923
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": false,
+            "active": "before",
+            "dragging": false,
+            "time": 923
+          }
+        ],
+        "active": "before"
+      }
+    },
+    {
+      "engine": "webkit",
+      "initial": true,
+      "mode": "tab-while-held",
+      "during": {
+        "checked": true,
+        "dragging": true,
+        "offset": "8px"
+      },
+      "afterBlur": {
+        "checked": true,
+        "dragging": false,
+        "active": "selected"
+      },
+      "after": {
+        "checked": false,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": false,
+            "time": 907
+          }
+        ],
+        "events": [
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 780
+          },
+          {
+            "type": "pointerdown",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 781
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 784
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": false,
+            "time": 785
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 786
+          },
+          {
+            "type": "pointermove",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "plain",
+            "dragging": true,
+            "time": 786
+          },
+          {
+            "type": "blur",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": null,
+            "dragging": true,
+            "time": 896
+          },
+          {
+            "type": "focusout",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": null,
+            "dragging": true,
+            "time": 896
+          },
+          {
+            "type": "focusin",
+            "target": "selected",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "selected",
+            "dragging": false,
+            "time": 897
+          },
+          {
+            "type": "lostpointercapture",
+            "target": "plain",
+            "trusted": true,
+            "detail": 0,
+            "checked": true,
+            "active": "selected",
+            "dragging": false,
+            "time": 906
+          },
+          {
+            "type": "pointerup",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "selected",
+            "dragging": false,
+            "time": 906
+          },
+          {
+            "type": "click",
+            "target": "plain",
+            "trusted": true,
+            "detail": 1,
+            "checked": true,
+            "active": "selected",
+            "dragging": false,
+            "time": 906
+          },
+          {
+            "type": "click",
+            "target": null,
+            "trusted": false,
+            "detail": 0,
+            "checked": false,
+            "active": "selected",
+            "dragging": false,
+            "time": 907
+          }
+        ],
+        "active": "selected"
+      }
+    }
+  ]
+}

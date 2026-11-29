@@ -1,0 +1,105 @@
+{
+  "path": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/card-actions/video/page@84c4cb1d49676b4c03eca710306b07c5.webm",
+  "motion": {
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "CA-M01-row-contained",
+          "samples": 62
+        },
+        {
+          "rule": "CA-M01-row-x-coupled",
+          "samples": 62
+        },
+        {
+          "rule": "CA-M01-a-x-coupled",
+          "samples": 62
+        },
+        {
+          "rule": "CA-M01-b-x-coupled",
+          "samples": 62
+        },
+        {
+          "rule": "CA-M01-envelope",
+          "samples": 62
+        },
+        {
+          "rule": "CA-M01-gap",
+          "samples": 62
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 28,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "frames": 62,
+    "uniqueInterior": 0,
+    "reducedMotion": "reduce",
+    "origin": {
+      "x": 20,
+      "y": 760.84375,
+      "width": 360,
+      "height": 76
+    },
+    "pOrigin": {
+      "x": 20,
+      "y": 760.84375,
+      "width": 360,
+      "height": 76
+    },
+    "rules": [
+      {
+        "id": "CA-M01-row-contained",
+        "kind": "containment",
+        "target": "row",
+        "boundary": "parent"
+      },
+      {
+        "id": "CA-M01-row-x-coupled",
+        "kind": "relative",
+        "target": "row",
+        "other": "parent",
+        "metric": "x",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "id": "CA-M01-a-x-coupled",
+        "kind": "relative",
+        "target": "a",
+        "other": "row",
+        "metric": "x",
+        "min": 193,
+        "max": 193
+      },
+      {
+        "id": "CA-M01-b-x-coupled",
+        "kind": "relative",
+        "target": "b",
+        "other": "row",
+        "metric": "x",
+        "min": 261.21875,
+        "max": 261.21875
+      },
+      {
+        "id": "CA-M01-envelope",
+        "kind": "range",
+        "target": "parent",
+        "metric": "x",
+        "min": 20,
+        "max": 140
+      },
+      {
+        "id": "CA-M01-gap",
+        "kind": "gap",
+        "target": "a",
+        "other": "b",
+        "axis": "x",
+        "min": 8,
+        "max": 8
+      }
+    ]
+  }
+}

@@ -1,0 +1,5467 @@
+{
+  "started": "2026-11-28T20:45:56.636Z",
+  "contract": "CAL-17 amendment v2",
+  "engines": {
+    "chromium": {
+      "version": "156.0.8078.4",
+      "errors": [],
+      "cases": [
+        {
+          "scenario": "normal-completed-preference-cycle",
+          "before": {
+            "marker": "calendar-motion-pref-v1",
+            "media": false,
+            "reduce": "false",
+            "active": "false",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 245.875,
+                "width": 336,
+                "height": 288,
+                "top": 245.875,
+                "right": 364,
+                "bottom": 533.875,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": null,
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 344.60000002384186
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 345.10000002384186
+              }
+            ]
+          },
+          "after": {
+            "marker": "calendar-motion-pref-v1",
+            "media": false,
+            "reduce": "false",
+            "active": "false",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 245.875,
+                "width": 336,
+                "height": 288,
+                "top": 245.875,
+                "right": 364,
+                "bottom": 533.875,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": null,
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 344.60000002384186
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 345.10000002384186
+              }
+            ]
+          },
+          "rest": {
+            "root": {
+              "x": 16,
+              "y": 129.875,
+              "width": 360,
+              "height": 416
+            },
+            "header": {
+              "x": 28,
+              "y": 141.875,
+              "width": 336,
+              "height": 56
+            },
+            "viewport": {
+              "x": 28,
+              "y": 245.875,
+              "width": 336,
+              "height": 288
+            },
+            "incoming": {
+              "x": 28,
+              "y": 245.875,
+              "width": 336,
+              "height": 288
+            },
+            "after": {
+              "x": 16,
+              "y": 545.875,
+              "width": 968,
+              "height": 24
+            }
+          },
+          "spatial": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "CAL17-root-x",
+                "samples": 55
+              },
+              {
+                "rule": "CAL17-root-y",
+                "samples": 55
+              },
+              {
+                "rule": "CAL17-root-width",
+                "samples": 55
+              },
+              {
+                "rule": "CAL17-root-height",
+                "samples": 55
+              },
+              {
+                "rule": "CAL17-header-x",
+                "samples": 55
+              },
+              {
+                "rule": "CAL17-header-y",
+                "samples": 55
+              },
+              {
+                "rule": "CAL17-header-width",
+                "samples": 55
+              },
+              {
+                "rule": "CAL17-header-height",
+                "samples": 55
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "samples": 55
+              },
+              {
+                "rule": "CAL17-incoming-y",
+                "samples": 55
+              },
+              {
+                "rule": "CAL17-incoming-width",
+                "samples": 55
+              },
+              {
+                "rule": "CAL17-incoming-height",
+                "samples": 55
+              },
+              {
+                "rule": "CAL17-after-x",
+                "samples": 55
+              },
+              {
+                "rule": "CAL17-after-y",
+                "samples": 55
+              },
+              {
+                "rule": "CAL17-after-width",
+                "samples": 55
+              },
+              {
+                "rule": "CAL17-after-height",
+                "samples": 55
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "samples": 55
+              },
+              {
+                "rule": "CAL17-current-viewport-y",
+                "samples": 55
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 24.200000047683716,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "movedFrames": 0,
+          "distinctMovedX": 0,
+          "maxDisplacement": 0,
+          "visibleOutgoingFrames": 0,
+          "eventCountsBefore": 1,
+          "eventCountsAfter": 1
+        },
+        {
+          "scenario": "reduced-completed-to-normal",
+          "before": {
+            "marker": "calendar-motion-pref-v1",
+            "media": true,
+            "reduce": "false",
+            "active": "true",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 245.875,
+                "width": 336,
+                "height": 288,
+                "top": 245.875,
+                "right": 364,
+                "bottom": 533.875,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": {
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "display": "none",
+              "inert": true,
+              "hidden": "true",
+              "dates": [
+                "2026-11-01",
+                "2026-11-02",
+                "2026-11-03"
+              ]
+            },
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 2226.400000035763
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 2226.800000011921
+              }
+            ]
+          },
+          "after": {
+            "marker": "calendar-motion-pref-v1",
+            "media": false,
+            "reduce": "false",
+            "active": "false",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 245.875,
+                "width": 336,
+                "height": 288,
+                "top": 245.875,
+                "right": 364,
+                "bottom": 533.875,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": null,
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 2226.400000035763
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 2226.800000011921
+              }
+            ]
+          },
+          "rest": {
+            "root": {
+              "x": 16,
+              "y": 129.875,
+              "width": 360,
+              "height": 416
+            },
+            "header": {
+              "x": 28,
+              "y": 141.875,
+              "width": 336,
+              "height": 56
+            },
+            "viewport": {
+              "x": 28,
+              "y": 245.875,
+              "width": 336,
+              "height": 288
+            },
+            "incoming": {
+              "x": 28,
+              "y": 245.875,
+              "width": 336,
+              "height": 288
+            },
+            "after": {
+              "x": 16,
+              "y": 545.875,
+              "width": 968,
+              "height": 24
+            }
+          },
+          "spatial": {
+            "violations": [
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 2974.800000011921,
+                "value": 364,
+                "excess": 336
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 2974.800000011921,
+                "value": 336,
+                "excess": 336
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 2989.5,
+                "value": 329.671875,
+                "excess": 301.671875
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 2989.5,
+                "value": 301.671875,
+                "excess": 301.671875
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3005.900000035763,
+                "value": 295.46875,
+                "excess": 267.46875
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3005.900000035763,
+                "value": 267.46875,
+                "excess": 267.46875
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3022.100000023842,
+                "value": 261.328125,
+                "excess": 233.328125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3022.100000023842,
+                "value": 233.328125,
+                "excess": 233.328125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3039,
+                "value": 227.984375,
+                "excess": 199.984375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3039,
+                "value": 199.984375,
+                "excess": 199.984375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3056,
+                "value": 196.28125,
+                "excess": 168.28125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3056,
+                "value": 168.28125,
+                "excess": 168.28125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3072,
+                "value": 166.640625,
+                "excess": 138.640625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3072,
+                "value": 138.640625,
+                "excess": 138.640625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3089.400000035763,
+                "value": 140.015625,
+                "excess": 112.015625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3089.400000035763,
+                "value": 112.015625,
+                "excess": 112.015625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3105.400000035763,
+                "value": 116.90625,
+                "excess": 88.90625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3105.400000035763,
+                "value": 88.90625,
+                "excess": 88.90625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3122.100000023842,
+                "value": 97.515625,
+                "excess": 69.515625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3122.100000023842,
+                "value": 69.515625,
+                "excess": 69.515625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3138.900000035763,
+                "value": 81.828125,
+                "excess": 53.828125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3138.900000035763,
+                "value": 53.828125,
+                "excess": 53.828125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3155.800000011921,
+                "value": 68.984375,
+                "excess": 40.984375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3155.800000011921,
+                "value": 40.984375,
+                "excess": 40.984375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3171.900000035763,
+                "value": 58.921875,
+                "excess": 30.921875
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3171.900000035763,
+                "value": 30.921875,
+                "excess": 30.921875
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3188.400000035763,
+                "value": 51,
+                "excess": 23
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3188.400000035763,
+                "value": 23,
+                "excess": 23
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3205.100000023842,
+                "value": 44.765625,
+                "excess": 16.765625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3205.100000023842,
+                "value": 16.765625,
+                "excess": 16.765625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3222.300000011921,
+                "value": 39.90625,
+                "excess": 11.90625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3222.300000011921,
+                "value": 11.90625,
+                "excess": 11.90625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3238.5,
+                "value": 36.234375,
+                "excess": 8.234375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3238.5,
+                "value": 8.234375,
+                "excess": 8.234375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3255.699999988079,
+                "value": 33.4375,
+                "excess": 5.4375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3255.699999988079,
+                "value": 5.4375,
+                "excess": 5.4375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3271.900000035763,
+                "value": 31.375,
+                "excess": 3.375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3271.900000035763,
+                "value": 3.375,
+                "excess": 3.375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3288.600000023842,
+                "value": 29.890625,
+                "excess": 1.890625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3288.600000023842,
+                "value": 1.890625,
+                "excess": 1.890625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3305,
+                "value": 28.890625,
+                "excess": 0.890625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3305,
+                "value": 0.890625,
+                "excess": 0.890625
+              }
+            ],
+            "coverage": [
+              {
+                "rule": "CAL17-root-x",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-root-y",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-root-width",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-root-height",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-header-x",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-header-y",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-header-width",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-header-height",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-incoming-y",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-incoming-width",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-incoming-height",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-after-x",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-after-y",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-after-width",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-after-height",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-current-viewport-y",
+                "samples": 44
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 18,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "movedFrames": 21,
+          "distinctMovedX": 21,
+          "maxDisplacement": 336,
+          "visibleOutgoingFrames": 24,
+          "eventCountsBefore": 1,
+          "eventCountsAfter": 1
+        },
+        {
+          "scenario": "prop-true-media-control",
+          "before": {
+            "marker": "calendar-motion-pref-v1",
+            "media": true,
+            "reduce": "true",
+            "active": "true",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 245.875,
+                "width": 336,
+                "height": 288,
+                "top": 245.875,
+                "right": 364,
+                "bottom": 533.875,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": {
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "display": "none",
+              "inert": true,
+              "hidden": "true",
+              "dates": [
+                "2026-11-01",
+                "2026-11-02",
+                "2026-11-03"
+              ]
+            },
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 3874.800000011921
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 3875
+              }
+            ]
+          },
+          "after": {
+            "marker": "calendar-motion-pref-v1",
+            "media": false,
+            "reduce": "true",
+            "active": "true",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 245.875,
+                "width": 336,
+                "height": 288,
+                "top": 245.875,
+                "right": 364,
+                "bottom": 533.875,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": {
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "display": "none",
+              "inert": true,
+              "hidden": "true",
+              "dates": [
+                "2026-11-01",
+                "2026-11-02",
+                "2026-11-03"
+              ]
+            },
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 3874.800000011921
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 3875
+              }
+            ]
+          },
+          "rest": {
+            "root": {
+              "x": 16,
+              "y": 129.875,
+              "width": 360,
+              "height": 416
+            },
+            "header": {
+              "x": 28,
+              "y": 141.875,
+              "width": 336,
+              "height": 56
+            },
+            "viewport": {
+              "x": 28,
+              "y": 245.875,
+              "width": 336,
+              "height": 288
+            },
+            "incoming": {
+              "x": 28,
+              "y": 245.875,
+              "width": 336,
+              "height": 288
+            },
+            "after": {
+              "x": 16,
+              "y": 545.875,
+              "width": 968,
+              "height": 24
+            }
+          },
+          "spatial": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "CAL17-root-x",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-root-y",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-root-width",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-root-height",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-header-x",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-header-y",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-header-width",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-header-height",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-incoming-y",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-incoming-width",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-incoming-height",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-after-x",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-after-y",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-after-width",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-after-height",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-current-viewport-y",
+                "samples": 43
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 17.30000001192093,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "movedFrames": 0,
+          "distinctMovedX": 0,
+          "maxDisplacement": 0,
+          "visibleOutgoingFrames": 0,
+          "eventCountsBefore": 1,
+          "eventCountsAfter": 1
+        },
+        {
+          "scenario": "prop-true-to-false",
+          "before": {
+            "marker": "calendar-motion-pref-v1",
+            "media": false,
+            "reduce": "true",
+            "active": "true",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 245.875,
+                "width": 336,
+                "height": 288,
+                "top": 245.875,
+                "right": 364,
+                "bottom": 533.875,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": {
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "display": "none",
+              "inert": true,
+              "hidden": "true",
+              "dates": [
+                "2026-11-01",
+                "2026-11-02",
+                "2026-11-03"
+              ]
+            },
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 5558.900000035763
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 5559.199999988079
+              }
+            ]
+          },
+          "after": {
+            "marker": "calendar-motion-pref-v1",
+            "media": false,
+            "reduce": "false",
+            "active": "false",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 245.875,
+                "width": 336,
+                "height": 288,
+                "top": 245.875,
+                "right": 364,
+                "bottom": 533.875,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": null,
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 5558.900000035763
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 5559.199999988079
+              }
+            ]
+          },
+          "rest": {
+            "root": {
+              "x": 16,
+              "y": 129.875,
+              "width": 360,
+              "height": 416
+            },
+            "header": {
+              "x": 28,
+              "y": 141.875,
+              "width": 336,
+              "height": 56
+            },
+            "viewport": {
+              "x": 28,
+              "y": 245.875,
+              "width": 336,
+              "height": 288
+            },
+            "incoming": {
+              "x": 28,
+              "y": 245.875,
+              "width": 336,
+              "height": 288
+            },
+            "after": {
+              "x": 16,
+              "y": 545.875,
+              "width": 968,
+              "height": 24
+            }
+          },
+          "spatial": {
+            "violations": [
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6306.199999988079,
+                "value": 364,
+                "excess": 336
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6306.199999988079,
+                "value": 336,
+                "excess": 336
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6322.100000023842,
+                "value": 329.671875,
+                "excess": 301.671875
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6322.100000023842,
+                "value": 301.671875,
+                "excess": 301.671875
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6338.600000023842,
+                "value": 295.265625,
+                "excess": 267.265625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6338.600000023842,
+                "value": 267.265625,
+                "excess": 267.265625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6355.5,
+                "value": 261.328125,
+                "excess": 233.328125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6355.5,
+                "value": 233.328125,
+                "excess": 233.328125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6372.199999988079,
+                "value": 227.984375,
+                "excess": 199.984375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6372.199999988079,
+                "value": 199.984375,
+                "excess": 199.984375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6388.699999988079,
+                "value": 196.28125,
+                "excess": 168.28125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6388.699999988079,
+                "value": 168.28125,
+                "excess": 168.28125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6405.5,
+                "value": 166.640625,
+                "excess": 138.640625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6405.5,
+                "value": 138.640625,
+                "excess": 138.640625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6422,
+                "value": 140.015625,
+                "excess": 112.015625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6422,
+                "value": 112.015625,
+                "excess": 112.015625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6439,
+                "value": 116.90625,
+                "excess": 88.90625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6439,
+                "value": 88.90625,
+                "excess": 88.90625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6455.5,
+                "value": 97.515625,
+                "excess": 69.515625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6455.5,
+                "value": 69.515625,
+                "excess": 69.515625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6472,
+                "value": 81.75,
+                "excess": 53.75
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6472,
+                "value": 53.75,
+                "excess": 53.75
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6488.600000023842,
+                "value": 69.046875,
+                "excess": 41.046875
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6488.600000023842,
+                "value": 41.046875,
+                "excess": 41.046875
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6505.100000023842,
+                "value": 58.921875,
+                "excess": 30.921875
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6505.100000023842,
+                "value": 30.921875,
+                "excess": 30.921875
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6521.800000011921,
+                "value": 50.953125,
+                "excess": 22.953125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6521.800000011921,
+                "value": 22.953125,
+                "excess": 22.953125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6538.5,
+                "value": 44.765625,
+                "excess": 16.765625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6538.5,
+                "value": 16.765625,
+                "excess": 16.765625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6555.199999988079,
+                "value": 39.9375,
+                "excess": 11.9375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6555.199999988079,
+                "value": 11.9375,
+                "excess": 11.9375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6571.800000011921,
+                "value": 36.234375,
+                "excess": 8.234375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6571.800000011921,
+                "value": 8.234375,
+                "excess": 8.234375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6588.400000035763,
+                "value": 33.4375,
+                "excess": 5.4375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6588.400000035763,
+                "value": 5.4375,
+                "excess": 5.4375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6605.199999988079,
+                "value": 31.375,
+                "excess": 3.375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6605.199999988079,
+                "value": 3.375,
+                "excess": 3.375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6622,
+                "value": 29.890625,
+                "excess": 1.890625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6622,
+                "value": 1.890625,
+                "excess": 1.890625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6638.5,
+                "value": 28.890625,
+                "excess": 0.890625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6638.5,
+                "value": 0.890625,
+                "excess": 0.890625
+              }
+            ],
+            "coverage": [
+              {
+                "rule": "CAL17-root-x",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-root-y",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-root-width",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-root-height",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-header-x",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-header-y",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-header-width",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-header-height",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-incoming-y",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-incoming-width",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-incoming-height",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-after-x",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-after-y",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-after-width",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-after-height",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "samples": 44
+              },
+              {
+                "rule": "CAL17-current-viewport-y",
+                "samples": 44
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 18.100000023841858,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "movedFrames": 21,
+          "distinctMovedX": 21,
+          "maxDisplacement": 336,
+          "visibleOutgoingFrames": 24,
+          "eventCountsBefore": 1,
+          "eventCountsAfter": 1
+        }
+      ]
+    },
+    "firefox": {
+      "version": "157.0",
+      "errors": [],
+      "cases": [
+        {
+          "scenario": "normal-completed-preference-cycle",
+          "before": {
+            "marker": "calendar-motion-pref-v1",
+            "media": false,
+            "reduce": "false",
+            "active": "false",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 245.86666870117188,
+                "width": 336,
+                "height": 288,
+                "top": 245.86666870117188,
+                "right": 364,
+                "bottom": 533.8666687011719,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": null,
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 577
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 578
+              }
+            ]
+          },
+          "after": {
+            "marker": "calendar-motion-pref-v1",
+            "media": false,
+            "reduce": "false",
+            "active": "false",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 245.86666870117188,
+                "width": 336,
+                "height": 288,
+                "top": 245.86666870117188,
+                "right": 364,
+                "bottom": 533.8666687011719,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": null,
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 577
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 578
+              }
+            ]
+          },
+          "rest": {
+            "root": {
+              "x": 16,
+              "y": 129.86666870117188,
+              "width": 360,
+              "height": 416.0000305175781
+            },
+            "header": {
+              "x": 28,
+              "y": 141.86666870117188,
+              "width": 336,
+              "height": 56
+            },
+            "viewport": {
+              "x": 28,
+              "y": 245.86666870117188,
+              "width": 336,
+              "height": 288.0000305175781
+            },
+            "incoming": {
+              "x": 28,
+              "y": 245.86666870117188,
+              "width": 336,
+              "height": 288.0000305175781
+            },
+            "after": {
+              "x": 16,
+              "y": 545.8666381835938,
+              "width": 968,
+              "height": 24
+            }
+          },
+          "spatial": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "CAL17-root-x",
+                "samples": 93
+              },
+              {
+                "rule": "CAL17-root-y",
+                "samples": 93
+              },
+              {
+                "rule": "CAL17-root-width",
+                "samples": 93
+              },
+              {
+                "rule": "CAL17-root-height",
+                "samples": 93
+              },
+              {
+                "rule": "CAL17-header-x",
+                "samples": 93
+              },
+              {
+                "rule": "CAL17-header-y",
+                "samples": 93
+              },
+              {
+                "rule": "CAL17-header-width",
+                "samples": 93
+              },
+              {
+                "rule": "CAL17-header-height",
+                "samples": 93
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "samples": 93
+              },
+              {
+                "rule": "CAL17-incoming-y",
+                "samples": 93
+              },
+              {
+                "rule": "CAL17-incoming-width",
+                "samples": 93
+              },
+              {
+                "rule": "CAL17-incoming-height",
+                "samples": 93
+              },
+              {
+                "rule": "CAL17-after-x",
+                "samples": 93
+              },
+              {
+                "rule": "CAL17-after-y",
+                "samples": 93
+              },
+              {
+                "rule": "CAL17-after-width",
+                "samples": 93
+              },
+              {
+                "rule": "CAL17-after-height",
+                "samples": 93
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "samples": 93
+              },
+              {
+                "rule": "CAL17-current-viewport-y",
+                "samples": 93
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 17,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "movedFrames": 0,
+          "distinctMovedX": 0,
+          "maxDisplacement": 0,
+          "visibleOutgoingFrames": 0,
+          "eventCountsBefore": 1,
+          "eventCountsAfter": 1
+        },
+        {
+          "scenario": "reduced-completed-to-normal",
+          "before": {
+            "marker": "calendar-motion-pref-v1",
+            "media": true,
+            "reduce": "false",
+            "active": "true",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 245.86666870117188,
+                "width": 336,
+                "height": 288,
+                "top": 245.86666870117188,
+                "right": 364,
+                "bottom": 533.8666687011719,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": {
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "display": "none",
+              "inert": true,
+              "hidden": "true",
+              "dates": [
+                "2026-11-01",
+                "2026-11-02",
+                "2026-11-03"
+              ]
+            },
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 2439
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 2440
+              }
+            ]
+          },
+          "after": {
+            "marker": "calendar-motion-pref-v1",
+            "media": false,
+            "reduce": "false",
+            "active": "false",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 245.86666870117188,
+                "width": 336,
+                "height": 288,
+                "top": 245.86666870117188,
+                "right": 364,
+                "bottom": 533.8666687011719,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": null,
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 2439
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 2440
+              }
+            ]
+          },
+          "rest": {
+            "root": {
+              "x": 16,
+              "y": 129.86666870117188,
+              "width": 360,
+              "height": 416.0000305175781
+            },
+            "header": {
+              "x": 28,
+              "y": 141.86666870117188,
+              "width": 336,
+              "height": 56
+            },
+            "viewport": {
+              "x": 28,
+              "y": 245.86666870117188,
+              "width": 336,
+              "height": 288.0000305175781
+            },
+            "incoming": {
+              "x": 28,
+              "y": 245.86666870117188,
+              "width": 336,
+              "height": 288.0000305175781
+            },
+            "after": {
+              "x": 16,
+              "y": 545.8666381835938,
+              "width": 968,
+              "height": 24
+            }
+          },
+          "spatial": {
+            "violations": [
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3190,
+                "value": 364,
+                "excess": 336
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3190,
+                "value": 336,
+                "excess": 336
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3196,
+                "value": 333.816650390625,
+                "excess": 305.816650390625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3196,
+                "value": 305.816650390625,
+                "excess": 305.816650390625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3204,
+                "value": 316.95001220703125,
+                "excess": 288.95001220703125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3204,
+                "value": 288.95001220703125,
+                "excess": 288.95001220703125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3211,
+                "value": 301.08331298828125,
+                "excess": 273.08331298828125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3211,
+                "value": 273.08331298828125,
+                "excess": 273.08331298828125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3220,
+                "value": 282.2833251953125,
+                "excess": 254.2833251953125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3220,
+                "value": 254.2833251953125,
+                "excess": 254.2833251953125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3229,
+                "value": 265.70001220703125,
+                "excess": 237.70001220703125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3229,
+                "value": 237.70001220703125,
+                "excess": 237.70001220703125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3236,
+                "value": 252.0833282470703,
+                "excess": 224.0833282470703
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3236,
+                "value": 224.0833282470703,
+                "excess": 224.0833282470703
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3246,
+                "value": 231.53334045410156,
+                "excess": 203.53334045410156
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3246,
+                "value": 203.53334045410156,
+                "excess": 203.53334045410156
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3253,
+                "value": 216.11666870117188,
+                "excess": 188.11666870117188
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3253,
+                "value": 188.11666870117188,
+                "excess": 188.11666870117188
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3263,
+                "value": 200.1666717529297,
+                "excess": 172.1666717529297
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3263,
+                "value": 172.1666717529297,
+                "excess": 172.1666717529297
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3271,
+                "value": 184.85000610351562,
+                "excess": 156.85000610351562
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3271,
+                "value": 156.85000610351562,
+                "excess": 156.85000610351562
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3279,
+                "value": 170.21665954589844,
+                "excess": 142.21665954589844
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3279,
+                "value": 142.21665954589844,
+                "excess": 142.21665954589844
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3287,
+                "value": 156.31666564941406,
+                "excess": 128.31666564941406
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3287,
+                "value": 128.31666564941406,
+                "excess": 128.31666564941406
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3296,
+                "value": 143.23333740234375,
+                "excess": 115.23333740234375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3296,
+                "value": 115.23333740234375,
+                "excess": 115.23333740234375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3303,
+                "value": 131,
+                "excess": 103
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3303,
+                "value": 103,
+                "excess": 103
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3313,
+                "value": 119.69999694824219,
+                "excess": 91.69999694824219
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3313,
+                "value": 91.69999694824219,
+                "excess": 91.69999694824219
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3320,
+                "value": 109.33332824707031,
+                "excess": 81.33332824707031
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3320,
+                "value": 81.33332824707031,
+                "excess": 81.33332824707031
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3329,
+                "value": 99.86666870117188,
+                "excess": 71.86666870117188
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3329,
+                "value": 71.86666870117188,
+                "excess": 71.86666870117188
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3337,
+                "value": 91.31666564941406,
+                "excess": 63.31666564941406
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3337,
+                "value": 63.31666564941406,
+                "excess": 63.31666564941406
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3346,
+                "value": 83.60000610351562,
+                "excess": 55.600006103515625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3346,
+                "value": 55.600006103515625,
+                "excess": 55.600006103515625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3354,
+                "value": 76.68333435058594,
+                "excess": 48.68333435058594
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3354,
+                "value": 48.68333435058594,
+                "excess": 48.68333435058594
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3363,
+                "value": 70.48333740234375,
+                "excess": 42.48333740234375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3363,
+                "value": 42.48333740234375,
+                "excess": 42.48333740234375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3370,
+                "value": 65.01666259765625,
+                "excess": 37.01666259765625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3370,
+                "value": 37.01666259765625,
+                "excess": 37.01666259765625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3380,
+                "value": 60.06666564941406,
+                "excess": 32.06666564941406
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3380,
+                "value": 32.06666564941406,
+                "excess": 32.06666564941406
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3387,
+                "value": 55.71665954589844,
+                "excess": 27.716659545898438
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3387,
+                "value": 27.716659545898438,
+                "excess": 27.716659545898438
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3396,
+                "value": 51.899993896484375,
+                "excess": 23.899993896484375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3396,
+                "value": 23.899993896484375,
+                "excess": 23.899993896484375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3404,
+                "value": 48.44999694824219,
+                "excess": 20.449996948242188
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3404,
+                "value": 20.449996948242188,
+                "excess": 20.449996948242188
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3412,
+                "value": 45.44999694824219,
+                "excess": 17.449996948242188
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3412,
+                "value": 17.449996948242188,
+                "excess": 17.449996948242188
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3421,
+                "value": 42.80000305175781,
+                "excess": 14.800003051757812
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3421,
+                "value": 14.800003051757812,
+                "excess": 14.800003051757812
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3428,
+                "value": 40.75,
+                "excess": 12.75
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3428,
+                "value": 12.75,
+                "excess": 12.75
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3438,
+                "value": 38.383331298828125,
+                "excess": 10.383331298828125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3438,
+                "value": 10.383331298828125,
+                "excess": 10.383331298828125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3445,
+                "value": 36.66667175292969,
+                "excess": 8.666671752929688
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3445,
+                "value": 8.666671752929688,
+                "excess": 8.666671752929688
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3454,
+                "value": 35.100006103515625,
+                "excess": 7.100006103515625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3454,
+                "value": 7.100006103515625,
+                "excess": 7.100006103515625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3462,
+                "value": 33.75,
+                "excess": 5.75
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3462,
+                "value": 5.75,
+                "excess": 5.75
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3471,
+                "value": 32.58332824707031,
+                "excess": 4.5833282470703125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3471,
+                "value": 4.5833282470703125,
+                "excess": 4.5833282470703125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3479,
+                "value": 31.600006103515625,
+                "excess": 3.600006103515625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3479,
+                "value": 3.600006103515625,
+                "excess": 3.600006103515625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3488,
+                "value": 30.75,
+                "excess": 2.75
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3488,
+                "value": 2.75,
+                "excess": 2.75
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3496,
+                "value": 30.050003051757812,
+                "excess": 2.0500030517578125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3496,
+                "value": 2.0500030517578125,
+                "excess": 2.0500030517578125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3504,
+                "value": 29.466659545898438,
+                "excess": 1.4666595458984375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3504,
+                "value": 1.4666595458984375,
+                "excess": 1.4666595458984375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3512,
+                "value": 29,
+                "excess": 1
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3512,
+                "value": 1,
+                "excess": 1
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3521,
+                "value": 28.633331298828125,
+                "excess": 0.633331298828125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3521,
+                "value": 0.633331298828125,
+                "excess": 0.633331298828125
+              }
+            ],
+            "coverage": [
+              {
+                "rule": "CAL17-root-x",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-root-y",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-root-width",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-root-height",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-header-x",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-header-y",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-header-width",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-header-height",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-incoming-y",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-incoming-width",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-incoming-height",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-after-x",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-after-y",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-after-width",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-after-height",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-current-viewport-y",
+                "samples": 73
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 10,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "movedFrames": 41,
+          "distinctMovedX": 41,
+          "maxDisplacement": 336,
+          "visibleOutgoingFrames": 46,
+          "eventCountsBefore": 1,
+          "eventCountsAfter": 1
+        },
+        {
+          "scenario": "prop-true-media-control",
+          "before": {
+            "marker": "calendar-motion-pref-v1",
+            "media": true,
+            "reduce": "true",
+            "active": "true",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 245.86666870117188,
+                "width": 336,
+                "height": 288,
+                "top": 245.86666870117188,
+                "right": 364,
+                "bottom": 533.8666687011719,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": {
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "display": "none",
+              "inert": true,
+              "hidden": "true",
+              "dates": [
+                "2026-11-01",
+                "2026-11-02",
+                "2026-11-03"
+              ]
+            },
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 4072
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 4074
+              }
+            ]
+          },
+          "after": {
+            "marker": "calendar-motion-pref-v1",
+            "media": false,
+            "reduce": "true",
+            "active": "true",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 245.86666870117188,
+                "width": 336,
+                "height": 288,
+                "top": 245.86666870117188,
+                "right": 364,
+                "bottom": 533.8666687011719,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": {
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "display": "none",
+              "inert": true,
+              "hidden": "true",
+              "dates": [
+                "2026-11-01",
+                "2026-11-02",
+                "2026-11-03"
+              ]
+            },
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 4072
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 4074
+              }
+            ]
+          },
+          "rest": {
+            "root": {
+              "x": 16,
+              "y": 129.86666870117188,
+              "width": 360,
+              "height": 416.0000305175781
+            },
+            "header": {
+              "x": 28,
+              "y": 141.86666870117188,
+              "width": 336,
+              "height": 56
+            },
+            "viewport": {
+              "x": 28,
+              "y": 245.86666870117188,
+              "width": 336,
+              "height": 288.0000305175781
+            },
+            "incoming": {
+              "x": 28,
+              "y": 245.86666870117188,
+              "width": 336,
+              "height": 288.0000305175781
+            },
+            "after": {
+              "x": 16,
+              "y": 545.8666381835938,
+              "width": 968,
+              "height": 24
+            }
+          },
+          "spatial": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "CAL17-root-x",
+                "samples": 65
+              },
+              {
+                "rule": "CAL17-root-y",
+                "samples": 65
+              },
+              {
+                "rule": "CAL17-root-width",
+                "samples": 65
+              },
+              {
+                "rule": "CAL17-root-height",
+                "samples": 65
+              },
+              {
+                "rule": "CAL17-header-x",
+                "samples": 65
+              },
+              {
+                "rule": "CAL17-header-y",
+                "samples": 65
+              },
+              {
+                "rule": "CAL17-header-width",
+                "samples": 65
+              },
+              {
+                "rule": "CAL17-header-height",
+                "samples": 65
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "samples": 65
+              },
+              {
+                "rule": "CAL17-incoming-y",
+                "samples": 65
+              },
+              {
+                "rule": "CAL17-incoming-width",
+                "samples": 65
+              },
+              {
+                "rule": "CAL17-incoming-height",
+                "samples": 65
+              },
+              {
+                "rule": "CAL17-after-x",
+                "samples": 65
+              },
+              {
+                "rule": "CAL17-after-y",
+                "samples": 65
+              },
+              {
+                "rule": "CAL17-after-width",
+                "samples": 65
+              },
+              {
+                "rule": "CAL17-after-height",
+                "samples": 65
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "samples": 65
+              },
+              {
+                "rule": "CAL17-current-viewport-y",
+                "samples": 65
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 86,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "movedFrames": 0,
+          "distinctMovedX": 0,
+          "maxDisplacement": 0,
+          "visibleOutgoingFrames": 0,
+          "eventCountsBefore": 1,
+          "eventCountsAfter": 1
+        },
+        {
+          "scenario": "prop-true-to-false",
+          "before": {
+            "marker": "calendar-motion-pref-v1",
+            "media": false,
+            "reduce": "true",
+            "active": "true",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 245.86666870117188,
+                "width": 336,
+                "height": 288,
+                "top": 245.86666870117188,
+                "right": 364,
+                "bottom": 533.8666687011719,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": {
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "display": "none",
+              "inert": true,
+              "hidden": "true",
+              "dates": [
+                "2026-11-01",
+                "2026-11-02",
+                "2026-11-03"
+              ]
+            },
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 5699
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 5700
+              }
+            ]
+          },
+          "after": {
+            "marker": "calendar-motion-pref-v1",
+            "media": false,
+            "reduce": "false",
+            "active": "false",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 245.86666870117188,
+                "width": 336,
+                "height": 288,
+                "top": 245.86666870117188,
+                "right": 364,
+                "bottom": 533.8666687011719,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": null,
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 5699
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 5700
+              }
+            ]
+          },
+          "rest": {
+            "root": {
+              "x": 16,
+              "y": 129.86666870117188,
+              "width": 360,
+              "height": 416.0000305175781
+            },
+            "header": {
+              "x": 28,
+              "y": 141.86666870117188,
+              "width": 336,
+              "height": 56
+            },
+            "viewport": {
+              "x": 28,
+              "y": 245.86666870117188,
+              "width": 336,
+              "height": 288.0000305175781
+            },
+            "incoming": {
+              "x": 28,
+              "y": 245.86666870117188,
+              "width": 336,
+              "height": 288.0000305175781
+            },
+            "after": {
+              "x": 16,
+              "y": 545.8666381835938,
+              "width": 968,
+              "height": 24
+            }
+          },
+          "spatial": {
+            "violations": [
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6455,
+                "value": 364,
+                "excess": 336
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6455,
+                "value": 336,
+                "excess": 336
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6462,
+                "value": 332.8833312988281,
+                "excess": 304.8833312988281
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6462,
+                "value": 304.8833312988281,
+                "excess": 304.8833312988281
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6471,
+                "value": 315.95001220703125,
+                "excess": 287.95001220703125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6471,
+                "value": 287.95001220703125,
+                "excess": 287.95001220703125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6479,
+                "value": 298.75,
+                "excess": 270.75
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6479,
+                "value": 270.75,
+                "excess": 270.75
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6487,
+                "value": 281.6166687011719,
+                "excess": 253.61666870117188
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6487,
+                "value": 253.61666870117188,
+                "excess": 253.61666870117188
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6495,
+                "value": 264.6499938964844,
+                "excess": 236.64999389648438
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6495,
+                "value": 236.64999389648438,
+                "excess": 236.64999389648438
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6504,
+                "value": 247.78334045410156,
+                "excess": 219.78334045410156
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6504,
+                "value": 219.78334045410156,
+                "excess": 219.78334045410156
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6512,
+                "value": 231.23333740234375,
+                "excess": 203.23333740234375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6512,
+                "value": 203.23333740234375,
+                "excess": 203.23333740234375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6520,
+                "value": 216.64999389648438,
+                "excess": 188.64999389648438
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6520,
+                "value": 188.64999389648438,
+                "excess": 188.64999389648438
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6528,
+                "value": 200.93333435058594,
+                "excess": 172.93333435058594
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6528,
+                "value": 172.93333435058594,
+                "excess": 172.93333435058594
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6537,
+                "value": 184.9166717529297,
+                "excess": 156.9166717529297
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6537,
+                "value": 156.9166717529297,
+                "excess": 156.9166717529297
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6546,
+                "value": 169.18333435058594,
+                "excess": 141.18333435058594
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6546,
+                "value": 141.18333435058594,
+                "excess": 141.18333435058594
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6554,
+                "value": 155.60000610351562,
+                "excess": 127.60000610351562
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6554,
+                "value": 127.60000610351562,
+                "excess": 127.60000610351562
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6561,
+                "value": 144.5,
+                "excess": 116.5
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6561,
+                "value": 116.5,
+                "excess": 116.5
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6571,
+                "value": 129.88333129882812,
+                "excess": 101.88333129882812
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6571,
+                "value": 101.88333129882812,
+                "excess": 101.88333129882812
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6579,
+                "value": 119.18333435058594,
+                "excess": 91.18333435058594
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6579,
+                "value": 91.18333435058594,
+                "excess": 91.18333435058594
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6588,
+                "value": 108.75,
+                "excess": 80.75
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6588,
+                "value": 80.75,
+                "excess": 80.75
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6595,
+                "value": 99.35000610351562,
+                "excess": 71.35000610351562
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6595,
+                "value": 71.35000610351562,
+                "excess": 71.35000610351562
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6604,
+                "value": 90.83332824707031,
+                "excess": 62.83332824707031
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6604,
+                "value": 62.83332824707031,
+                "excess": 62.83332824707031
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6612,
+                "value": 83.18333435058594,
+                "excess": 55.18333435058594
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6612,
+                "value": 55.18333435058594,
+                "excess": 55.18333435058594
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6621,
+                "value": 76.28334045410156,
+                "excess": 48.28334045410156
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6621,
+                "value": 48.28334045410156,
+                "excess": 48.28334045410156
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6629,
+                "value": 70.14999389648438,
+                "excess": 42.149993896484375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6629,
+                "value": 42.149993896484375,
+                "excess": 42.149993896484375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6638,
+                "value": 64.66667175292969,
+                "excess": 36.66667175292969
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6638,
+                "value": 36.66667175292969,
+                "excess": 36.66667175292969
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6644,
+                "value": 60.600006103515625,
+                "excess": 32.600006103515625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6644,
+                "value": 32.600006103515625,
+                "excess": 32.600006103515625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6654,
+                "value": 55.31666564941406,
+                "excess": 27.316665649414062
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6654,
+                "value": 27.316665649414062,
+                "excess": 27.316665649414062
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6662,
+                "value": 51.68333435058594,
+                "excess": 23.683334350585938
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6662,
+                "value": 23.683334350585938,
+                "excess": 23.683334350585938
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6671,
+                "value": 48.26666259765625,
+                "excess": 20.26666259765625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6671,
+                "value": 20.26666259765625,
+                "excess": 20.26666259765625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6679,
+                "value": 45.30000305175781,
+                "excess": 17.300003051757812
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6679,
+                "value": 17.300003051757812,
+                "excess": 17.300003051757812
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6688,
+                "value": 42.66667175292969,
+                "excess": 14.666671752929688
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6688,
+                "value": 14.666671752929688,
+                "excess": 14.666671752929688
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6695,
+                "value": 40.350006103515625,
+                "excess": 12.350006103515625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6695,
+                "value": 12.350006103515625,
+                "excess": 12.350006103515625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6704,
+                "value": 38.33332824707031,
+                "excess": 10.333328247070312
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6704,
+                "value": 10.333328247070312,
+                "excess": 10.333328247070312
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6712,
+                "value": 36.55000305175781,
+                "excess": 8.550003051757812
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6712,
+                "value": 8.550003051757812,
+                "excess": 8.550003051757812
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6721,
+                "value": 35.01666259765625,
+                "excess": 7.01666259765625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6721,
+                "value": 7.01666259765625,
+                "excess": 7.01666259765625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6730,
+                "value": 33.66667175292969,
+                "excess": 5.6666717529296875
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6730,
+                "value": 5.6666717529296875,
+                "excess": 5.6666717529296875
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6737,
+                "value": 32.53334045410156,
+                "excess": 4.5333404541015625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6737,
+                "value": 4.5333404541015625,
+                "excess": 4.5333404541015625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6747,
+                "value": 31.533340454101562,
+                "excess": 3.5333404541015625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6747,
+                "value": 3.5333404541015625,
+                "excess": 3.5333404541015625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6754,
+                "value": 30.716659545898438,
+                "excess": 2.7166595458984375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6754,
+                "value": 2.7166595458984375,
+                "excess": 2.7166595458984375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6762,
+                "value": 30.01666259765625,
+                "excess": 2.01666259765625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6762,
+                "value": 2.01666259765625,
+                "excess": 2.01666259765625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6772,
+                "value": 29.433334350585938,
+                "excess": 1.4333343505859375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6772,
+                "value": 1.4333343505859375,
+                "excess": 1.4333343505859375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6779,
+                "value": 29.033340454101562,
+                "excess": 1.0333404541015625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6779,
+                "value": 1.0333404541015625,
+                "excess": 1.0333404541015625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6787,
+                "value": 28.649993896484375,
+                "excess": 0.649993896484375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6787,
+                "value": 0.649993896484375,
+                "excess": 0.649993896484375
+              }
+            ],
+            "coverage": [
+              {
+                "rule": "CAL17-root-x",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-root-y",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-root-width",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-root-height",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-header-x",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-header-y",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-header-width",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-header-height",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-incoming-y",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-incoming-width",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-incoming-height",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-after-x",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-after-y",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-after-width",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-after-height",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "samples": 73
+              },
+              {
+                "rule": "CAL17-current-viewport-y",
+                "samples": 73
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 11,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "movedFrames": 41,
+          "distinctMovedX": 41,
+          "maxDisplacement": 336,
+          "visibleOutgoingFrames": 46,
+          "eventCountsBefore": 1,
+          "eventCountsAfter": 1
+        }
+      ]
+    },
+    "webkit": {
+      "version": "27.2",
+      "errors": [],
+      "cases": [
+        {
+          "scenario": "normal-completed-preference-cycle",
+          "before": {
+            "marker": "calendar-motion-pref-v1",
+            "media": false,
+            "reduce": "false",
+            "active": "false",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 244.875,
+                "width": 336,
+                "height": 288,
+                "top": 244.875,
+                "right": 364,
+                "bottom": 532.875,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": null,
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 525
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 526
+              }
+            ]
+          },
+          "after": {
+            "marker": "calendar-motion-pref-v1",
+            "media": false,
+            "reduce": "false",
+            "active": "false",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 244.875,
+                "width": 336,
+                "height": 288,
+                "top": 244.875,
+                "right": 364,
+                "bottom": 532.875,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": null,
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 525
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 526
+              }
+            ]
+          },
+          "rest": {
+            "root": {
+              "x": 16,
+              "y": 128.875,
+              "width": 360,
+              "height": 416
+            },
+            "header": {
+              "x": 28,
+              "y": 140.875,
+              "width": 336,
+              "height": 56
+            },
+            "viewport": {
+              "x": 28,
+              "y": 244.875,
+              "width": 336,
+              "height": 288
+            },
+            "incoming": {
+              "x": 28,
+              "y": 244.875,
+              "width": 336,
+              "height": 288
+            },
+            "after": {
+              "x": 16,
+              "y": 544.875,
+              "width": 968,
+              "height": 24
+            }
+          },
+          "spatial": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "CAL17-root-x",
+                "samples": 51
+              },
+              {
+                "rule": "CAL17-root-y",
+                "samples": 51
+              },
+              {
+                "rule": "CAL17-root-width",
+                "samples": 51
+              },
+              {
+                "rule": "CAL17-root-height",
+                "samples": 51
+              },
+              {
+                "rule": "CAL17-header-x",
+                "samples": 51
+              },
+              {
+                "rule": "CAL17-header-y",
+                "samples": 51
+              },
+              {
+                "rule": "CAL17-header-width",
+                "samples": 51
+              },
+              {
+                "rule": "CAL17-header-height",
+                "samples": 51
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "samples": 51
+              },
+              {
+                "rule": "CAL17-incoming-y",
+                "samples": 51
+              },
+              {
+                "rule": "CAL17-incoming-width",
+                "samples": 51
+              },
+              {
+                "rule": "CAL17-incoming-height",
+                "samples": 51
+              },
+              {
+                "rule": "CAL17-after-x",
+                "samples": 51
+              },
+              {
+                "rule": "CAL17-after-y",
+                "samples": 51
+              },
+              {
+                "rule": "CAL17-after-width",
+                "samples": 51
+              },
+              {
+                "rule": "CAL17-after-height",
+                "samples": 51
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "samples": 51
+              },
+              {
+                "rule": "CAL17-current-viewport-y",
+                "samples": 51
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 26,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "movedFrames": 0,
+          "distinctMovedX": 0,
+          "maxDisplacement": 0,
+          "visibleOutgoingFrames": 0,
+          "eventCountsBefore": 1,
+          "eventCountsAfter": 1
+        },
+        {
+          "scenario": "reduced-completed-to-normal",
+          "before": {
+            "marker": "calendar-motion-pref-v1",
+            "media": true,
+            "reduce": "false",
+            "active": "true",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 244.875,
+                "width": 336,
+                "height": 288,
+                "top": 244.875,
+                "right": 364,
+                "bottom": 532.875,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": {
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "display": "none",
+              "inert": true,
+              "hidden": "true",
+              "dates": [
+                "2026-11-01",
+                "2026-11-02",
+                "2026-11-03"
+              ]
+            },
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 2294
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 2294
+              }
+            ]
+          },
+          "after": {
+            "marker": "calendar-motion-pref-v1",
+            "media": false,
+            "reduce": "false",
+            "active": "false",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 244.875,
+                "width": 336,
+                "height": 288,
+                "top": 244.875,
+                "right": 364,
+                "bottom": 532.875,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": null,
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 2294
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 2294
+              }
+            ]
+          },
+          "rest": {
+            "root": {
+              "x": 16,
+              "y": 128.875,
+              "width": 360,
+              "height": 416
+            },
+            "header": {
+              "x": 28,
+              "y": 140.875,
+              "width": 336,
+              "height": 56
+            },
+            "viewport": {
+              "x": 28,
+              "y": 244.875,
+              "width": 336,
+              "height": 288
+            },
+            "incoming": {
+              "x": 28,
+              "y": 244.875,
+              "width": 336,
+              "height": 288
+            },
+            "after": {
+              "x": 16,
+              "y": 544.875,
+              "width": 968,
+              "height": 24
+            }
+          },
+          "spatial": {
+            "violations": [
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3034,
+                "value": 364,
+                "excess": 336
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3034,
+                "value": 336,
+                "excess": 336
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3054,
+                "value": 324.921875,
+                "excess": 296.921875
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3054,
+                "value": 296.921875,
+                "excess": 296.921875
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3067,
+                "value": 296.078125,
+                "excess": 268.078125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3067,
+                "value": 268.078125,
+                "excess": 268.078125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3085,
+                "value": 261.328125,
+                "excess": 233.328125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3085,
+                "value": 233.328125,
+                "excess": 233.328125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3101,
+                "value": 229.359375,
+                "excess": 201.359375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3101,
+                "value": 201.359375,
+                "excess": 201.359375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3117,
+                "value": 196.84375,
+                "excess": 168.84375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3117,
+                "value": 168.84375,
+                "excess": 168.84375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3134,
+                "value": 168.34375,
+                "excess": 140.34375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3134,
+                "value": 140.34375,
+                "excess": 140.34375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3152,
+                "value": 139.5625,
+                "excess": 111.5625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3152,
+                "value": 111.5625,
+                "excess": 111.5625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3167,
+                "value": 118.703125,
+                "excess": 90.703125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3167,
+                "value": 90.703125,
+                "excess": 90.703125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3184,
+                "value": 98.6875,
+                "excess": 70.6875
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3184,
+                "value": 70.6875,
+                "excess": 70.6875
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3201,
+                "value": 82.34375,
+                "excess": 54.34375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3201,
+                "value": 54.34375,
+                "excess": 54.34375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3217,
+                "value": 69.265625,
+                "excess": 41.265625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3217,
+                "value": 41.265625,
+                "excess": 41.265625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3232,
+                "value": 60.015625,
+                "excess": 32.015625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3232,
+                "value": 32.015625,
+                "excess": 32.015625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3251,
+                "value": 51.25,
+                "excess": 23.25
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3251,
+                "value": 23.25,
+                "excess": 23.25
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3268,
+                "value": 44.859375,
+                "excess": 16.859375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3268,
+                "value": 16.859375,
+                "excess": 16.859375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3283,
+                "value": 40.1875,
+                "excess": 12.1875
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3283,
+                "value": 12.1875,
+                "excess": 12.1875
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3301,
+                "value": 36.171875,
+                "excess": 8.171875
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3301,
+                "value": 8.171875,
+                "excess": 8.171875
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3317,
+                "value": 33.484375,
+                "excess": 5.484375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3317,
+                "value": 5.484375,
+                "excess": 5.484375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3336,
+                "value": 31.265625,
+                "excess": 3.265625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3336,
+                "value": 3.265625,
+                "excess": 3.265625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3351,
+                "value": 29.9375,
+                "excess": 1.9375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3351,
+                "value": 1.9375,
+                "excess": 1.9375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 3367,
+                "value": 28.90625,
+                "excess": 0.90625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 3367,
+                "value": 0.90625,
+                "excess": 0.90625
+              }
+            ],
+            "coverage": [
+              {
+                "rule": "CAL17-root-x",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-root-y",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-root-width",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-root-height",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-header-x",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-header-y",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-header-width",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-header-height",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-incoming-y",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-incoming-width",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-incoming-height",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-after-x",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-after-y",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-after-width",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-after-height",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-current-viewport-y",
+                "samples": 43
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 20,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "movedFrames": 21,
+          "distinctMovedX": 21,
+          "maxDisplacement": 336,
+          "visibleOutgoingFrames": 24,
+          "eventCountsBefore": 1,
+          "eventCountsAfter": 1
+        },
+        {
+          "scenario": "prop-true-media-control",
+          "before": {
+            "marker": "calendar-motion-pref-v1",
+            "media": true,
+            "reduce": "true",
+            "active": "true",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 244.875,
+                "width": 336,
+                "height": 288,
+                "top": 244.875,
+                "right": 364,
+                "bottom": 532.875,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": {
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "display": "none",
+              "inert": true,
+              "hidden": "true",
+              "dates": [
+                "2026-11-01",
+                "2026-11-02",
+                "2026-11-03"
+              ]
+            },
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 3921
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 3926
+              }
+            ]
+          },
+          "after": {
+            "marker": "calendar-motion-pref-v1",
+            "media": false,
+            "reduce": "true",
+            "active": "true",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 244.875,
+                "width": 336,
+                "height": 288,
+                "top": 244.875,
+                "right": 364,
+                "bottom": 532.875,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": {
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "display": "none",
+              "inert": true,
+              "hidden": "true",
+              "dates": [
+                "2026-11-01",
+                "2026-11-02",
+                "2026-11-03"
+              ]
+            },
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 3921
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 3926
+              }
+            ]
+          },
+          "rest": {
+            "root": {
+              "x": 16,
+              "y": 128.875,
+              "width": 360,
+              "height": 416
+            },
+            "header": {
+              "x": 28,
+              "y": 140.875,
+              "width": 336,
+              "height": 56
+            },
+            "viewport": {
+              "x": 28,
+              "y": 244.875,
+              "width": 336,
+              "height": 288
+            },
+            "incoming": {
+              "x": 28,
+              "y": 244.875,
+              "width": 336,
+              "height": 288
+            },
+            "after": {
+              "x": 16,
+              "y": 544.875,
+              "width": 968,
+              "height": 24
+            }
+          },
+          "spatial": {
+            "violations": [],
+            "coverage": [
+              {
+                "rule": "CAL17-root-x",
+                "samples": 42
+              },
+              {
+                "rule": "CAL17-root-y",
+                "samples": 42
+              },
+              {
+                "rule": "CAL17-root-width",
+                "samples": 42
+              },
+              {
+                "rule": "CAL17-root-height",
+                "samples": 42
+              },
+              {
+                "rule": "CAL17-header-x",
+                "samples": 42
+              },
+              {
+                "rule": "CAL17-header-y",
+                "samples": 42
+              },
+              {
+                "rule": "CAL17-header-width",
+                "samples": 42
+              },
+              {
+                "rule": "CAL17-header-height",
+                "samples": 42
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "samples": 42
+              },
+              {
+                "rule": "CAL17-incoming-y",
+                "samples": 42
+              },
+              {
+                "rule": "CAL17-incoming-width",
+                "samples": 42
+              },
+              {
+                "rule": "CAL17-incoming-height",
+                "samples": 42
+              },
+              {
+                "rule": "CAL17-after-x",
+                "samples": 42
+              },
+              {
+                "rule": "CAL17-after-y",
+                "samples": 42
+              },
+              {
+                "rule": "CAL17-after-width",
+                "samples": 42
+              },
+              {
+                "rule": "CAL17-after-height",
+                "samples": 42
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "samples": 42
+              },
+              {
+                "rule": "CAL17-current-viewport-y",
+                "samples": 42
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 19,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "movedFrames": 0,
+          "distinctMovedX": 0,
+          "maxDisplacement": 0,
+          "visibleOutgoingFrames": 0,
+          "eventCountsBefore": 1,
+          "eventCountsAfter": 1
+        },
+        {
+          "scenario": "prop-true-to-false",
+          "before": {
+            "marker": "calendar-motion-pref-v1",
+            "media": false,
+            "reduce": "true",
+            "active": "true",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 244.875,
+                "width": 336,
+                "height": 288,
+                "top": 244.875,
+                "right": 364,
+                "bottom": 532.875,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": {
+              "rect": {
+                "x": 0,
+                "y": 0,
+                "width": 0,
+                "height": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0,
+                "left": 0
+              },
+              "display": "none",
+              "inert": true,
+              "hidden": "true",
+              "dates": [
+                "2026-11-01",
+                "2026-11-02",
+                "2026-11-03"
+              ]
+            },
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 5539
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 5541
+              }
+            ]
+          },
+          "after": {
+            "marker": "calendar-motion-pref-v1",
+            "media": false,
+            "reduce": "false",
+            "active": "false",
+            "rootSame": true,
+            "heading": "December 2026",
+            "current": {
+              "rect": {
+                "x": 28,
+                "y": 244.875,
+                "width": 336,
+                "height": 288,
+                "top": 244.875,
+                "right": 364,
+                "bottom": 532.875,
+                "left": 28
+              },
+              "dates": [
+                "2026-12-01",
+                "2026-12-02",
+                "2026-12-03",
+                "2026-12-04",
+                "2026-12-05",
+                "2026-12-06",
+                "2026-12-07",
+                "2026-12-08",
+                "2026-12-09",
+                "2026-12-10",
+                "2026-12-11",
+                "2026-12-12",
+                "2026-12-13",
+                "2026-12-14",
+                "2026-12-15",
+                "2026-12-16",
+                "2026-12-17",
+                "2026-12-18",
+                "2026-12-19",
+                "2026-12-20",
+                "2026-12-21",
+                "2026-12-22",
+                "2026-12-23",
+                "2026-12-24",
+                "2026-12-25",
+                "2026-12-26",
+                "2026-12-27",
+                "2026-12-28",
+                "2026-12-29",
+                "2026-12-30",
+                "2026-12-31"
+              ],
+              "animations": [],
+              "computed": "none"
+            },
+            "outgoing": null,
+            "events": [
+              {
+                "type": "focusView",
+                "args": [
+                  "day",
+                  true
+                ],
+                "time": 5539
+              },
+              {
+                "type": "month",
+                "args": [
+                  "2026-12-01"
+                ],
+                "time": 5541
+              }
+            ]
+          },
+          "rest": {
+            "root": {
+              "x": 16,
+              "y": 128.875,
+              "width": 360,
+              "height": 416
+            },
+            "header": {
+              "x": 28,
+              "y": 140.875,
+              "width": 336,
+              "height": 56
+            },
+            "viewport": {
+              "x": 28,
+              "y": 244.875,
+              "width": 336,
+              "height": 288
+            },
+            "incoming": {
+              "x": 28,
+              "y": 244.875,
+              "width": 336,
+              "height": 288
+            },
+            "after": {
+              "x": 16,
+              "y": 544.875,
+              "width": 968,
+              "height": 24
+            }
+          },
+          "spatial": {
+            "violations": [
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6283,
+                "value": 364,
+                "excess": 336
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6283,
+                "value": 336,
+                "excess": 336
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6300,
+                "value": 329.046875,
+                "excess": 301.046875
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6300,
+                "value": 301.046875,
+                "excess": 301.046875
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6317,
+                "value": 294.03125,
+                "excess": 266.03125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6317,
+                "value": 266.03125,
+                "excess": 266.03125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6334,
+                "value": 261.328125,
+                "excess": 233.328125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6334,
+                "value": 233.328125,
+                "excess": 233.328125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6350,
+                "value": 227.390625,
+                "excess": 199.390625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6350,
+                "value": 199.390625,
+                "excess": 199.390625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6367,
+                "value": 194.984375,
+                "excess": 166.984375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6367,
+                "value": 166.984375,
+                "excess": 166.984375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6384,
+                "value": 166.640625,
+                "excess": 138.640625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6384,
+                "value": 138.640625,
+                "excess": 138.640625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6401,
+                "value": 139.5625,
+                "excess": 111.5625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6401,
+                "value": 111.5625,
+                "excess": 111.5625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6417,
+                "value": 116.15625,
+                "excess": 88.15625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6417,
+                "value": 88.15625,
+                "excess": 88.15625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6434,
+                "value": 96.578125,
+                "excess": 68.578125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6434,
+                "value": 68.578125,
+                "excess": 68.578125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6451,
+                "value": 81.484375,
+                "excess": 53.484375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6451,
+                "value": 53.484375,
+                "excess": 53.484375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6467,
+                "value": 68.578125,
+                "excess": 40.578125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6467,
+                "value": 40.578125,
+                "excess": 40.578125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6485,
+                "value": 57.859375,
+                "excess": 29.859375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6485,
+                "value": 29.859375,
+                "excess": 29.859375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6501,
+                "value": 50.828125,
+                "excess": 22.828125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6501,
+                "value": 22.828125,
+                "excess": 22.828125
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6516,
+                "value": 44.859375,
+                "excess": 16.859375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6516,
+                "value": 16.859375,
+                "excess": 16.859375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6535,
+                "value": 39.4375,
+                "excess": 11.4375
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6535,
+                "value": 11.4375,
+                "excess": 11.4375
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6550,
+                "value": 36.171875,
+                "excess": 8.171875
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6550,
+                "value": 8.171875,
+                "excess": 8.171875
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6569,
+                "value": 33.0625,
+                "excess": 5.0625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6569,
+                "value": 5.0625,
+                "excess": 5.0625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6582,
+                "value": 31.46875,
+                "excess": 3.46875
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6582,
+                "value": 3.46875,
+                "excess": 3.46875
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6599,
+                "value": 30.015625,
+                "excess": 2.015625
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6599,
+                "value": 2.015625,
+                "excess": 2.015625
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "time": 6616,
+                "value": 28.953125,
+                "excess": 0.953125
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "time": 6616,
+                "value": 0.953125,
+                "excess": 0.953125
+              }
+            ],
+            "coverage": [
+              {
+                "rule": "CAL17-root-x",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-root-y",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-root-width",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-root-height",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-header-x",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-header-y",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-header-width",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-header-height",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-incoming-x",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-incoming-y",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-incoming-width",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-incoming-height",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-after-x",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-after-y",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-after-width",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-after-height",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-current-viewport-x",
+                "samples": 43
+              },
+              {
+                "rule": "CAL17-current-viewport-y",
+                "samples": 43
+              }
+            ],
+            "insufficient": [],
+            "maxFrameGapMs": 19,
+            "truncated": false,
+            "samplingAdequate": true
+          },
+          "movedFrames": 21,
+          "distinctMovedX": 21,
+          "maxDisplacement": 336,
+          "visibleOutgoingFrames": 24,
+          "eventCountsBefore": 1,
+          "eventCountsAfter": 1
+        }
+      ]
+    }
+  },
+  "finished": "2026-11-28T20:46:19.547Z"
+}

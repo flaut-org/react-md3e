@@ -1,0 +1,86 @@
+import {chromium,firefox,webkit} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
+import path from 'node:path';
+import {recordMotion} from '../../../../packages/react-md3e/tests/browser/ui-quality/motion.ts';
+import {analyzeSpatialConstraints} from '../../../../packages/react-md3e/tests/browser/ui-quality/spatial.ts';
+
+const dir=path.resolve('test-results/ui-review/2026-11-28/menu-item');
+const base='http://127.0.0.1:6206/test-results/ui-review/2026-11-28/menu-item/harness.html';
+const results:any={startedAt:new Date().toISOString(),versions:{},cases:[],console:[],errors:[]};
+const save=async(name,data)=>writeFile(path.join(dir,name),JSON.stringify(data,null,2));
+const info=(subdir)=>({outputDir:path.join(dir,subdir),outputPath:n=>path.join(dir,subdir,n),attach:async()=>{}});
+const snapshot=async page=>page.evaluate(()=>({events:window.qaEvents,ref:window.qaRef,hash:location.hash,focused:document.activeElement?.id||document.activeElement?.getAttribute('data-testid')||document.activeElement?.tagName,popups:[...document.querySelectorAll('[role="menu"]')].map(e=>({id:e.getAttribute('data-testid'),hidden:e.getAttribute('hidden'),rects:e.getClientRects().length})),viewport:{innerWidth,clientWidth:document.documentElement.clientWidth,coarse:matchMedia('(pointer: coarse)').matches}}));
+async function fresh(context,query='') {
+ const page=await context.newPage();
+ page.on('pageerror',e=>results.errors.push({query,error:e.message}));
+ page.on('console',m=>{if(['error','warning'].includes(m.type()))results.console.push({query,type:m.type(),text:m.text()});});
+ await page.goto(`${base}?${query}`,{waitUntil:'networkidle'});
+ await page.waitForFunction(()=>document.querySelector('[data-harness-version="1"]'));
+ await page.evaluate(()=>document.fonts.ready);
+ return page;
+}
+async function open(page,keyboard=false,id='opener') {
+ if(keyboard){await page.locator(`#${id}`).focus();await page.keyboard.press('ArrowDown');}else await page.locator(`#${id}`).click();
+ await page.locator('[role="menu"]:visible').first().waitFor();
+ await page.waitForTimeout(600);
+}
+async function caseRun(name,fn){try {const detail=await fn();results.cases.push({name,completed:true,detail});}catch(e){results.cases.push({name,completed:false,error:String(e)});}await save('run-results.json',results);}
+async function measure(page){return page.evaluate(()=>{
+ const rect=e=>{const b=e.getBoundingClientRect();return {x:b.x,y:b.y,width:b.width,height:b.height,right:b.right,bottom:b.bottom};};
+ return [...document.querySelectorAll('[data-md3-menu-item]')].map(e=>{
+ const c=getComputedStyle(e),primary=e.querySelector('[data-md3-list-primary]'),secondary=e.querySelector('[data-md3-list-secondary]'),leading=e.querySelector('[data-leading-kind]'),trailing=e.querySelector('[data-trailing-kind]');
+ return {id:e.dataset.testid,tag:e.tagName,rect:rect(e),display:c.display,hidden:e.hidden,ariaDisabled:e.getAttribute('aria-disabled'),ariaSelected:e.getAttribute('aria-selected'),ariaChecked:e.getAttribute('aria-checked'),nameRef:e.getAttribute('aria-labelledby'),descriptionRef:e.getAttribute('aria-describedby'),fontSize:c.fontSize,lineHeight:c.lineHeight,padding:c.padding,gap:c.gap,color:c.color,bg:c.backgroundColor,radius:c.borderRadius,outline:c.outline,primary:primary?{rect:rect(primary),font:getComputedStyle(primary).fontSize,line:getComputedStyle(primary).lineHeight,text:primary.textContent}:null,secondary:secondary?{rect:rect(secondary),font:getComputedStyle(secondary).fontSize,text:secondary.textContent}:null,leading:leading?rect(leading):null,trailing:trailing?rect(trailing):null,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth};
+ });
+ });}
+
+await mkdir(path.join(dir,'motion'),{recursive:true});
+await mkdir('/private/tmp/react-md3e-qa-firefox-menu-item',{recursive:true});
+const metadata=JSON.parse(await readFile(path.join(dir,'discovery-metadata.json'),'utf8'));
+metadata.firstUiCheckAt=new Date().toISOString();await save('discovery-metadata.json',metadata);
+
+// Built Storybook is the first library-component observation.
+{
+ const browser=await chromium.launch();try{
+ results.versions.chromium=browser.version();const context=await browser.newContext({viewport:{width:1000,height:800}});const page=await context.newPage();
+ page.on('pageerror',e=>results.errors.push({query:'storybook',error:e.message}));
+ await caseRun('S1 Storybook MenuItem',async()=>{await page.goto('http://127.0.0.1:6106/iframe.html?id=components-menu--playground&viewMode=story',{waitUntil:'networkidle'});await page.getByRole('button',{name:'Open menu',exact:true}).click();await page.getByRole('menu').waitFor();await page.waitForTimeout(700);await page.screenshot({path:path.join(dir,'images/storybook.png')});const ax=await page.getByRole('menu').ariaSnapshot();await writeFile(path.join(dir,'storybook-aria.yml'),ax);await page.getByRole('menuitem',{name:'New document',exact:true}).click();return {ax,remaining:await page.getByRole('menu').count()};});
+ await context.close();}finally{await browser.close();}
+}
+
+for(const [name,engine]of Object.entries({chromium,firefox,webkit})) {
+ const browser=await engine.launch(name==='firefox'?{env:{...process.env,CFFIXED_USER_HOME:'/private/tmp/react-md3e-qa-firefox-menu-item'}}:{});
+ results.versions[name]=browser.version();const context=await browser.newContext({viewport:{width:1000,height:800},reducedMotion:'no-preference'});
+ try {
+ await caseRun(`${name} pointer-first Tab exit`,async()=>{const p=await fresh(context);await open(p);const before=await snapshot(p);await p.keyboard.press('Tab');await p.waitForTimeout(600);const after=await snapshot(p);await p.close();return{before,after};});
+ await caseRun(`${name} pointer-first ShiftTab exit`,async()=>{const p=await fresh(context);await open(p);await p.keyboard.press('Shift+Tab');await p.waitForTimeout(600);const after=await snapshot(p);await p.close();return after;});
+ await caseRun(`${name} keyboard disabled, endpoints,typeahead`,async()=>{const p=await fresh(context);await open(p,true);const first=await snapshot(p);await p.keyboard.press('ArrowDown');const disabled=await snapshot(p);await p.keyboard.press('Enter');await p.keyboard.press('Space');const disabledAfter=await snapshot(p);await p.keyboard.press('Home');const home=await snapshot(p);await p.keyboard.press('End');const end=await snapshot(p);await p.keyboard.press('Home');await p.keyboard.press('z');const typeahead=await snapshot(p);await p.keyboard.press('Enter');await p.waitForTimeout(600);const activated=await snapshot(p);await p.close();return{first,disabled,disabledAfter,home,end,typeahead,activated};});
+ await caseRun(`${name} cancellation,persistent,selection,disabledlink`,async()=>{const p=await fresh(context);await open(p);const states=[];for(const id of ['veto','prevent','cancel-link','persistent','persistent','selected']){await p.getByTestId(id).click();states.push({id,state:await snapshot(p)});}await p.getByTestId('persistent').focus();await p.keyboard.press('Enter');await p.keyboard.press('Space');states.push({id:'persistent-keys',state:await snapshot(p)});await p.getByTestId('disabled-link').scrollIntoViewIfNeeded();const b=await p.getByTestId('disabled-link').boundingBox();await p.mouse.click(b.x+b.width/2,b.y+b.height/2);states.push({id:'disabled-link',state:await snapshot(p)});const selected=await p.getByTestId('selected').getAttribute('data-selected');await p.keyboard.press('Escape');await p.waitForTimeout(600);const closed=await snapshot(p);await p.close();return{states,selected,closed};});
+ await caseRun(`${name} default-action`,async()=>{const p=await fresh(context);await open(p);await p.getByTestId('action').click();await p.waitForTimeout(600);const state=await snapshot(p);await p.close();return state;});
+ await caseRun(`${name} native-link`,async()=>{const p=await fresh(context);await open(p);const attrs=await p.getByTestId('link').evaluate(e=>({tag:e.tagName,href:e.getAttribute('href'),target:e.getAttribute('target'),rel:e.getAttribute('rel'),download:e.getAttribute('download')}));await p.getByTestId('link').click();await p.waitForTimeout(600);const state=await snapshot(p);await p.close();return{attrs,state};});
+ await caseRun(`${name} native-hidden`,async()=>{const p=await fresh(context,'scenario=hidden');await open(p);const measurements=await measure(p);const bare=await p.getByTestId('bare-hidden').evaluate(e=>({hidden:e.hidden,display:getComputedStyle(e).display,rects:e.getClientRects().length}));const ax=await p.getByRole('menu').ariaSnapshot();await p.close();return{measurements,bare,ax};});
+ await caseRun(`${name} densities`,async()=>{const rows=[];for(const density of [0,-1,-2,-3]){const p=await fresh(context,`scenario=visual&density=${density}`);await open(p);rows.push({density,measurements:await measure(p)});await p.close();}return rows;});
+ await caseRun(`${name} RTL visual/semantic`,async()=>{const p=await fresh(context,'scenario=visual&rtl&variant=vibrant&scheme=dark');await open(p,true);const m=await measure(p);await p.screenshot({path:path.join(dir,`images/${name}-rtl-dark.png`)});const ax=await p.getByRole('menu').ariaSnapshot();await p.getByTestId('plain').click();const state=await snapshot(p);await p.close();return{m,ax,state};});
+ await caseRun(`${name} long-constrained resize`,async()=>{const p=await fresh(context,'scenario=layout&width=180&clipped');await open(p);const initial=await measure(p);await p.screenshot({path:path.join(dir,`images/${name}-narrow.png`)});await p.setViewportSize({width:320,height:380});await p.waitForTimeout(500);await p.keyboard.press('End');await p.waitForTimeout(300);const lastBox=await p.getByTestId('row-15').boundingBox();const hit=await p.getByTestId('row-15').evaluate(e=>{const b=e.getBoundingClientRect();return e.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));});await p.getByTestId('row-15').click();const state=await snapshot(p);await p.close();return{initial,lastBox,hit,state};});
+ await caseRun(`${name} 200percent text`,async()=>{const p=await fresh(context,'scenario=layout&width=280&largeText');await open(p);const m=await measure(p);await p.screenshot({path:path.join(dir,`images/${name}-large-text.png`)});await p.close();return m;});
+ await caseRun(`${name} nested-Dialog-and-submenu`,async()=>{const p=await fresh(context,'scenario=nested&clipped');await p.locator('#dialog-opener').click();await p.getByTestId('dialog').waitFor();await open(p,true,'nested-opener');await p.keyboard.press('End');await p.keyboard.press('ArrowRight');await p.getByTestId('nested-action').waitFor();await p.waitForTimeout(600);await p.screenshot({path:path.join(dir,`images/${name}-nested.png`)});await p.getByTestId('nested-action').click();await p.waitForTimeout(600);const state=await snapshot(p);const dialog=await p.getByTestId('dialog').isVisible();await p.close();return{state,dialog};});
+ if(name==='chromium') {
+  await caseRun('Chromium axe unfiltered + states',async()=>{const p=await fresh(context,'scenario=visual');await open(p,true);const m=await measure(p),ax=await p.getByRole('menu').ariaSnapshot();await p.screenshot({path:path.join(dir,'images/chromium-light-focus.png')});const axe=await new AxeBuilder({page:p}).analyze();await save('axe-unfiltered.json',axe);await writeFile(path.join(dir,'consumer-aria.yml'),ax);await p.close();return{m,ax,violations:axe.violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)}))};});
+  for(const scheme of ['light','dark'])for(const variant of ['standard','vibrant']) await caseRun(`Chromium ${scheme} ${variant} visual`,async()=>{const p=await fresh(context,`scenario=visual&scheme=${scheme}&variant=${variant}`);await open(p,true);await p.screenshot({path:path.join(dir,`images/chromium-${scheme}-${variant}.png`)});const m=await measure(p);await p.close();return m;});
+  await caseRun('Chromium forcedcolors with native controls',async()=>{const p=await fresh(context,'scenario=visual');await p.emulateMedia({forcedColors:'active'});await open(p,true);await p.screenshot({path:path.join(dir,'images/chromium-forced.png')});const m=await measure(p),control=await p.evaluate(()=>({media:matchMedia('(forced-colors: active)').matches,support:CSS.supports('forced-color-adjust','none'),auto:getComputedStyle(document.querySelector('#forced-auto')).color,none:getComputedStyle(document.querySelector('#forced-none')).color}));await p.close();return{m,control};});
+ }
+ } finally {await context.close();}
+ for(const reducedMotion of ['no-preference','reduce']) {
+  const context=await browser.newContext({viewport:{width:1000,height:800},reducedMotion,recordVideo:{dir:path.join(dir,'videos'),size:{width:1000,height:800}}});
+  await caseRun(`${name} motion ${reducedMotion}`,async()=>{const p=await fresh(context,'scenario=motion');await open(p);const settled=await p.evaluate(()=>{const pop=document.querySelector('[data-testid="popup"]').getBoundingClientRect();const label=document.querySelector('.label-marker').getBoundingClientRect();return{pop:{x:pop.x,y:pop.y,width:pop.width,height:pop.height},label:{height:label.height}};});await p.keyboard.press('Escape');await p.waitForTimeout(600);const rec=await recordMotion(p,{popup:'[data-testid="popup"]',row:'[data-testid="action"]',label:'.label-marker',plain:'[data-testid="plain"]'});await p.locator('#opener').click();await p.waitForTimeout(650);await p.keyboard.press('Escape');await p.waitForTimeout(650);const recording=await rec.stop(info('motion'),`${name}-${reducedMotion}`);const rules=[{id:'MI08-row-x',kind:'relative',target:'row',other:'popup',metric:'x',min:4,max:4},{id:'MI08-row-width',kind:'relative',target:'row',other:'popup',metric:'width',min:-8,max:-8},{id:'MI08-label-height',kind:'range',target:'label',metric:'height',min:settled.label.height,max:settled.label.height},{id:'MI08-popup-envelope',kind:'range',target:'popup',metric:'height',min:settled.pop.height*.001,max:settled.pop.height*1.05}];const spatial=analyzeSpatialConstraints(recording,rules as any,{tolerancePx:.75,maxFrameGapMs:50,minSamples:3});const nativeIntermediate=recording.frames.filter(f=>f.elements.popup&&f.elements.popup.rendered&&f.elements.popup.visibility!=='hidden'&&f.elements.popup.height>settled.pop.height*.02&&f.elements.popup.height<settled.pop.height*.95);const summary={settled,spatial,nativeIntermediate:nativeIntermediate.map(f=>({time:f.time,height:f.elements.popup.height,labelHeight:f.elements.label?.height})),transitions:await p.getByTestId('popup').evaluate(e=>({transition:getComputedStyle(e).transition,scale:getComputedStyle(e).getPropertyValue('--md3e-menu-scale')})),state:await snapshot(p),video:await p.video().path()};await p.close();return summary;});
+  await context.close();
+ }
+ await browser.close();
+}
+
+// Emulated touch is a separate real context; viewport meta and coarse-pointer match are asserted by evidence.
+{const b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:700},isMobile:true,hasTouch:true});try{await caseRun('Chromium emulated touch density-3',async()=>{const p=await fresh(c,'scenario=visual&density=-3');await p.locator('#opener').tap();await p.waitForTimeout(650);const state=await snapshot(p),m=await measure(p);await p.screenshot({path:path.join(dir,'images/chromium-touch.png')});await p.getByTestId('plain').tap();await p.waitForTimeout(600);const activated=await snapshot(p);await p.close();return{state,m,activated};});}finally{await c.close();await b.close();}}
+
+// Production framework evidence: no standalone react-server condition oracle.
+{const b=await chromium.launch();const c=await b.newContext({viewport:{width:1000,height:800}});try{await caseRun('Production Next server composition/hydration',async()=>{const p=await c.newPage();const console=[];p.on('pageerror',e=>console.push(e.message));p.on('console',m=>{if(m.type()==='error')console.push(m.text());});const response=await p.goto('http://127.0.0.1:3100/menus',{waitUntil:'networkidle'});const html=await response.text();await writeFile(path.join(dir,'next-server.html'),html);await p.getByRole('button',{name:'Server menu',exact:true}).click();await p.waitForTimeout(600);const ax=await p.getByTestId('server-menu').ariaSnapshot();await p.screenshot({path:path.join(dir,'images/next-server.png')});await p.getByRole('menuitem',{name:'Go to destination',exact:true}).click();await p.waitForTimeout(500);const hash=await p.evaluate(()=>location.hash);const rsc=await p.request.get('http://127.0.0.1:3100/menus?_rsc=menu-item-qa',{headers:{RSC:'1'}});const body=await rsc.text();await writeFile(path.join(dir,'next-rsc.txt'),body);await p.close();return{http:response.status(),htmlHasServerButton:html.includes('Server menu'),htmlHasRscReference:html.includes('react-md3e'),ax,console,hash,rscStatus:rsc.status(),rscType:rsc.headers()['content-type'],rscContainsItem:body.includes('Create document')};});}finally{await c.close();await b.close();}}
+results.finishedAt=new Date().toISOString();await save('run-results.json',results);console.log(JSON.stringify({versions:results.versions,cases:results.cases.map(c=>({name:c.name,completed:c.completed,error:c.error})),console:results.console,errors:results.errors},null,2));

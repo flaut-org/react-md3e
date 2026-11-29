@@ -1,0 +1,16 @@
+{
+  "at": "2026-11-28T23:15:35.123Z",
+  "script": "supplement.mjs",
+  "engine": "chromium",
+  "stage": "single 30000px wheel plus 250ms wait after font resize",
+  "assertion": "last text bottom <= content.bottom + 0.5",
+  "expectedMax": 410.5,
+  "observed": 1809.5,
+  "classification": "unconfirmed measurement/input timing anomaly; keepMounted checks had passed before abort; no raw scroll state persisted, thus must reproduce",
+  "amendments": [
+    {
+      "at": "2026-11-28T23:16:36.538Z",
+      "correction": "The initial engine label was a transcription assumption, not captured by the aborted script. Geometry 410px and loop order support Firefox; do not claim Chromium attribution. Retain original raw assertion. Native Firefox comparator in wheel-control.json discriminates the input assumption."
+    }
+  ]
+}

@@ -1,0 +1,5225 @@
+{
+  "startedAt": "2026-11-28T23:26:26.558Z",
+  "engines": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "os": "darwin",
+      "arch": "arm64"
+    }
+  ],
+  "checks": [
+    {
+      "id": "chromium:DA-02:normal:containment",
+      "ok": true,
+      "details": {
+        "id": "normal",
+        "rect": {
+          "x": 17,
+          "y": 112.15625,
+          "width": 480,
+          "height": 64,
+          "right": 497,
+          "bottom": 176.15625
+        },
+        "scrollWidth": 480,
+        "clientWidth": 480,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "normal-cancel",
+            "rect": {
+              "x": 322.84375,
+              "y": 112.15625,
+              "width": 77.46875,
+              "height": 40,
+              "right": 400.3125,
+              "bottom": 152.15625
+            },
+            "text": "Cancel",
+            "textRects": [
+              {
+                "x": 322.84375,
+                "y": 112.15625,
+                "width": 77.46875,
+                "height": 40
+              },
+              {
+                "x": 339.84375,
+                "y": 122.15625,
+                "width": 43.46875,
+                "height": 20
+              },
+              {
+                "x": 339.84375,
+                "y": 124.15625,
+                "width": 43.46875,
+                "height": 16
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "normal-confirm",
+            "rect": {
+              "x": 408.3125,
+              "y": 112.15625,
+              "width": 64.6875,
+              "height": 40,
+              "right": 473,
+              "bottom": 152.15625
+            },
+            "text": "Save",
+            "textRects": [
+              {
+                "x": 408.3125,
+                "y": 112.15625,
+                "width": 64.6875,
+                "height": 40
+              },
+              {
+                "x": 425.3125,
+                "y": 122.15625,
+                "width": 30.6875,
+                "height": 20
+              },
+              {
+                "x": 425.3125,
+                "y": 124.15625,
+                "width": 30.6875,
+                "height": 16
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "chromium:DA-01:normal:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": true
+      }
+    },
+    {
+      "id": "chromium:DA-02:normal:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": true,
+        "cancel": {
+          "x": 322.84375,
+          "y": 112.15625,
+          "width": 77.46875,
+          "height": 40,
+          "right": 400.3125,
+          "bottom": 152.15625
+        },
+        "confirm": {
+          "x": 408.3125,
+          "y": 112.15625,
+          "width": 64.6875,
+          "height": 40,
+          "right": 473,
+          "bottom": 152.15625
+        }
+      }
+    },
+    {
+      "id": "chromium:DA-01:normal:trailing-inset",
+      "ok": true,
+      "details": {
+        "id": "normal",
+        "rect": {
+          "x": 17,
+          "y": 112.15625,
+          "width": 480,
+          "height": 64,
+          "right": 497,
+          "bottom": 176.15625
+        },
+        "scrollWidth": 480,
+        "clientWidth": 480,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "normal-cancel",
+            "rect": {
+              "x": 322.84375,
+              "y": 112.15625,
+              "width": 77.46875,
+              "height": 40,
+              "right": 400.3125,
+              "bottom": 152.15625
+            },
+            "text": "Cancel",
+            "textRects": [
+              {
+                "x": 322.84375,
+                "y": 112.15625,
+                "width": 77.46875,
+                "height": 40
+              },
+              {
+                "x": 339.84375,
+                "y": 122.15625,
+                "width": 43.46875,
+                "height": 20
+              },
+              {
+                "x": 339.84375,
+                "y": 124.15625,
+                "width": 43.46875,
+                "height": 16
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "normal-confirm",
+            "rect": {
+              "x": 408.3125,
+              "y": 112.15625,
+              "width": 64.6875,
+              "height": 40,
+              "right": 473,
+              "bottom": 152.15625
+            },
+            "text": "Save",
+            "textRects": [
+              {
+                "x": 408.3125,
+                "y": 112.15625,
+                "width": 64.6875,
+                "height": 40
+              },
+              {
+                "x": 425.3125,
+                "y": 122.15625,
+                "width": 30.6875,
+                "height": 20
+              },
+              {
+                "x": 425.3125,
+                "y": 124.15625,
+                "width": 30.6875,
+                "height": 16
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "chromium:DA-02:stacked:containment",
+      "ok": true,
+      "details": {
+        "id": "stacked",
+        "rect": {
+          "x": 515,
+          "y": 112.15625,
+          "width": 480,
+          "height": 112,
+          "right": 995,
+          "bottom": 224.15625
+        },
+        "scrollWidth": 480,
+        "clientWidth": 480,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "column-reverse",
+        "flexWrap": "nowrap",
+        "children": [
+          {
+            "id": "stacked-cancel",
+            "rect": {
+              "x": 893.53125,
+              "y": 160.15625,
+              "width": 77.46875,
+              "height": 40,
+              "right": 971,
+              "bottom": 200.15625
+            },
+            "text": "Cancel",
+            "textRects": [
+              {
+                "x": 893.53125,
+                "y": 160.15625,
+                "width": 77.46875,
+                "height": 40
+              },
+              {
+                "x": 910.53125,
+                "y": 170.15625,
+                "width": 43.46875,
+                "height": 20
+              },
+              {
+                "x": 910.53125,
+                "y": 172.15625,
+                "width": 43.46875,
+                "height": 16
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "stacked-confirm",
+            "rect": {
+              "x": 906.3125,
+              "y": 112.15625,
+              "width": 64.6875,
+              "height": 40,
+              "right": 971,
+              "bottom": 152.15625
+            },
+            "text": "Save",
+            "textRects": [
+              {
+                "x": 906.3125,
+                "y": 112.15625,
+                "width": 64.6875,
+                "height": 40
+              },
+              {
+                "x": 923.3125,
+                "y": 122.15625,
+                "width": 30.6875,
+                "height": 20
+              },
+              {
+                "x": 923.3125,
+                "y": 124.15625,
+                "width": 30.6875,
+                "height": 16
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "chromium:DA-01:stacked:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": false
+      }
+    },
+    {
+      "id": "chromium:DA-02:stacked:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": false,
+        "cancel": {
+          "x": 893.53125,
+          "y": 160.15625,
+          "width": 77.46875,
+          "height": 40,
+          "right": 971,
+          "bottom": 200.15625
+        },
+        "confirm": {
+          "x": 906.3125,
+          "y": 112.15625,
+          "width": 64.6875,
+          "height": 40,
+          "right": 971,
+          "bottom": 152.15625
+        }
+      }
+    },
+    {
+      "id": "chromium:DA-02:wrap240:containment",
+      "ok": true,
+      "details": {
+        "id": "wrap240",
+        "rect": {
+          "x": 17,
+          "y": 277.15625,
+          "width": 240,
+          "height": 116,
+          "right": 257,
+          "bottom": 393.15625
+        },
+        "scrollWidth": 240,
+        "clientWidth": 240,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "wrap240-cancel",
+            "rect": {
+              "x": 100.796875,
+              "y": 327.15625,
+              "width": 132.203125,
+              "height": 42,
+              "right": 233,
+              "bottom": 369.15625
+            },
+            "text": "Nicht speichern",
+            "textRects": [
+              {
+                "x": 117.796875,
+                "y": 340.15625,
+                "width": 98.203125,
+                "height": 16
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(52, 49, 58) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "wrap240-confirm",
+            "rect": {
+              "x": 57.953125,
+              "y": 277.15625,
+              "width": 175.046875,
+              "height": 42,
+              "right": 233,
+              "bottom": 319.15625
+            },
+            "text": "Änderungen speichern",
+            "textRects": [
+              {
+                "x": 74.953125,
+                "y": 290.15625,
+                "width": 141.046875,
+                "height": 16
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(52, 49, 58) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "chromium:DA-01:wrap240:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": false
+      }
+    },
+    {
+      "id": "chromium:DA-02:wrap240:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": false,
+        "cancel": {
+          "x": 100.796875,
+          "y": 327.15625,
+          "width": 132.203125,
+          "height": 42,
+          "right": 233,
+          "bottom": 369.15625
+        },
+        "confirm": {
+          "x": 57.953125,
+          "y": 277.15625,
+          "width": 175.046875,
+          "height": 42,
+          "right": 233,
+          "bottom": 319.15625
+        }
+      }
+    },
+    {
+      "id": "chromium:DA-02:wrap320:containment",
+      "ok": true,
+      "details": {
+        "id": "wrap320",
+        "rect": {
+          "x": 275,
+          "y": 277.15625,
+          "width": 320,
+          "height": 64,
+          "right": 595,
+          "bottom": 341.15625
+        },
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "wrap320-cancel",
+            "rect": {
+              "x": 301.4375,
+              "y": 277.15625,
+              "width": 139.53125,
+              "height": 40,
+              "right": 440.96875,
+              "bottom": 317.15625
+            },
+            "text": "Discard changes",
+            "textRects": [
+              {
+                "x": 301.4375,
+                "y": 277.15625,
+                "width": 139.53125,
+                "height": 40
+              },
+              {
+                "x": 318.4375,
+                "y": 287.15625,
+                "width": 105.53125,
+                "height": 20
+              },
+              {
+                "x": 318.4375,
+                "y": 289.15625,
+                "width": 105.53125,
+                "height": 16
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "wrap320-confirm",
+            "rect": {
+              "x": 448.96875,
+              "y": 277.15625,
+              "width": 122.03125,
+              "height": 40,
+              "right": 571,
+              "bottom": 317.15625
+            },
+            "text": "Save changes",
+            "textRects": [
+              {
+                "x": 448.96875,
+                "y": 277.15625,
+                "width": 122.03125,
+                "height": 40
+              },
+              {
+                "x": 465.96875,
+                "y": 287.15625,
+                "width": 88.03125,
+                "height": 20
+              },
+              {
+                "x": 465.96875,
+                "y": 289.15625,
+                "width": 88.03125,
+                "height": 16
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "chromium:DA-01:wrap320:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": true
+      }
+    },
+    {
+      "id": "chromium:DA-02:wrap320:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": true,
+        "cancel": {
+          "x": 301.4375,
+          "y": 277.15625,
+          "width": 139.53125,
+          "height": 40,
+          "right": 440.96875,
+          "bottom": 317.15625
+        },
+        "confirm": {
+          "x": 448.96875,
+          "y": 277.15625,
+          "width": 122.03125,
+          "height": 40,
+          "right": 571,
+          "bottom": 317.15625
+        }
+      }
+    },
+    {
+      "id": "chromium:DA-02:rtl:containment",
+      "ok": true,
+      "details": {
+        "id": "rtl",
+        "rect": {
+          "x": 613,
+          "y": 277.15625,
+          "width": 320,
+          "height": 64,
+          "right": 933,
+          "bottom": 341.15625
+        },
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "rtl",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "rtl-cancel",
+            "rect": {
+              "x": 721.96875,
+              "y": 277.15625,
+              "width": 70.140625,
+              "height": 40,
+              "right": 792.109375,
+              "bottom": 317.15625
+            },
+            "text": "ביטול",
+            "textRects": [
+              {
+                "x": 721.96875,
+                "y": 277.15625,
+                "width": 70.140625,
+                "height": 40
+              },
+              {
+                "x": 738.96875,
+                "y": 287.15625,
+                "width": 36.140625,
+                "height": 20
+              },
+              {
+                "x": 738.96875,
+                "y": 289.15625,
+                "width": 36.140625,
+                "height": 16
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "rtl-confirm",
+            "rect": {
+              "x": 637,
+              "y": 277.15625,
+              "width": 76.96875,
+              "height": 40,
+              "right": 713.96875,
+              "bottom": 317.15625
+            },
+            "text": "שמירה",
+            "textRects": [
+              {
+                "x": 637,
+                "y": 277.15625,
+                "width": 76.96875,
+                "height": 40
+              },
+              {
+                "x": 654,
+                "y": 287.15625,
+                "width": 42.96875,
+                "height": 20
+              },
+              {
+                "x": 654,
+                "y": 289.15625,
+                "width": 42.96875,
+                "height": 16
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "chromium:DA-01:rtl:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": true
+      }
+    },
+    {
+      "id": "chromium:DA-02:rtl:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": true,
+        "cancel": {
+          "x": 721.96875,
+          "y": 277.15625,
+          "width": 70.140625,
+          "height": 40,
+          "right": 792.109375,
+          "bottom": 317.15625
+        },
+        "confirm": {
+          "x": 637,
+          "y": 277.15625,
+          "width": 76.96875,
+          "height": 40,
+          "right": 713.96875,
+          "bottom": 317.15625
+        }
+      }
+    },
+    {
+      "id": "chromium:DA-01:rtl:trailing-inset",
+      "ok": true,
+      "details": {
+        "id": "rtl",
+        "rect": {
+          "x": 613,
+          "y": 277.15625,
+          "width": 320,
+          "height": 64,
+          "right": 933,
+          "bottom": 341.15625
+        },
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "rtl",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "rtl-cancel",
+            "rect": {
+              "x": 721.96875,
+              "y": 277.15625,
+              "width": 70.140625,
+              "height": 40,
+              "right": 792.109375,
+              "bottom": 317.15625
+            },
+            "text": "ביטול",
+            "textRects": [
+              {
+                "x": 721.96875,
+                "y": 277.15625,
+                "width": 70.140625,
+                "height": 40
+              },
+              {
+                "x": 738.96875,
+                "y": 287.15625,
+                "width": 36.140625,
+                "height": 20
+              },
+              {
+                "x": 738.96875,
+                "y": 289.15625,
+                "width": 36.140625,
+                "height": 16
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "rtl-confirm",
+            "rect": {
+              "x": 637,
+              "y": 277.15625,
+              "width": 76.96875,
+              "height": 40,
+              "right": 713.96875,
+              "bottom": 317.15625
+            },
+            "text": "שמירה",
+            "textRects": [
+              {
+                "x": 637,
+                "y": 277.15625,
+                "width": 76.96875,
+                "height": 40
+              },
+              {
+                "x": 654,
+                "y": 287.15625,
+                "width": 42.96875,
+                "height": 20
+              },
+              {
+                "x": 654,
+                "y": 289.15625,
+                "width": 42.96875,
+                "height": 16
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "chromium:DA-02:enlarged:containment",
+      "ok": true,
+      "details": {
+        "id": "enlarged",
+        "rect": {
+          "x": 17,
+          "y": 446.15625,
+          "width": 320,
+          "height": 156,
+          "right": 337,
+          "bottom": 602.15625
+        },
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "enlarged-cancel",
+            "rect": {
+              "x": 70.953125,
+              "y": 516.15625,
+              "width": 242.046875,
+              "height": 62,
+              "right": 313,
+              "bottom": 578.15625
+            },
+            "text": "Discard changes",
+            "textRects": [
+              {
+                "x": 87.953125,
+                "y": 530.15625,
+                "width": 208.046875,
+                "height": 33
+              }
+            ],
+            "fontSize": "28px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(52, 49, 58) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "enlarged-confirm",
+            "rect": {
+              "x": 105.34375,
+              "y": 446.15625,
+              "width": 207.65625,
+              "height": 62,
+              "right": 313,
+              "bottom": 508.15625
+            },
+            "text": "Save changes",
+            "textRects": [
+              {
+                "x": 122.34375,
+                "y": 460.15625,
+                "width": 173.65625,
+                "height": 33
+              }
+            ],
+            "fontSize": "28px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(52, 49, 58) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "chromium:DA-01:enlarged:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": false
+      }
+    },
+    {
+      "id": "chromium:DA-02:enlarged:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": false,
+        "cancel": {
+          "x": 70.953125,
+          "y": 516.15625,
+          "width": 242.046875,
+          "height": 62,
+          "right": 313,
+          "bottom": 578.15625
+        },
+        "confirm": {
+          "x": 105.34375,
+          "y": 446.15625,
+          "width": 207.65625,
+          "height": 62,
+          "right": 313,
+          "bottom": 508.15625
+        }
+      }
+    },
+    {
+      "id": "chromium:DA-02:native-medium:containment",
+      "ok": true,
+      "details": {
+        "id": "native-medium",
+        "rect": {
+          "x": 355,
+          "y": 446.15625,
+          "width": 320,
+          "height": 66,
+          "right": 675,
+          "bottom": 512.15625
+        },
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "native-medium-cancel",
+            "rect": {
+              "x": 384.140625,
+              "y": 446.15625,
+              "width": 138.03125,
+              "height": 42,
+              "right": 522.171875,
+              "bottom": 488.15625
+            },
+            "text": "Discard changes",
+            "textRects": [
+              {
+                "x": 401.140625,
+                "y": 459.15625,
+                "width": 104.03125,
+                "height": 16
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(52, 49, 58) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "native-medium-confirm",
+            "rect": {
+              "x": 530.171875,
+              "y": 446.15625,
+              "width": 120.828125,
+              "height": 42,
+              "right": 651,
+              "bottom": 488.15625
+            },
+            "text": "Save changes",
+            "textRects": [
+              {
+                "x": 547.171875,
+                "y": 459.15625,
+                "width": 86.828125,
+                "height": 16
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(52, 49, 58) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "chromium:DA-01:native-medium:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": true
+      }
+    },
+    {
+      "id": "chromium:DA-02:native-medium:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": true,
+        "cancel": {
+          "x": 384.140625,
+          "y": 446.15625,
+          "width": 138.03125,
+          "height": 42,
+          "right": 522.171875,
+          "bottom": 488.15625
+        },
+        "confirm": {
+          "x": 530.171875,
+          "y": 446.15625,
+          "width": 120.828125,
+          "height": 42,
+          "right": 651,
+          "bottom": 488.15625
+        }
+      }
+    },
+    {
+      "id": "chromium:DA-02:single:containment",
+      "ok": true,
+      "details": {
+        "id": "single",
+        "rect": {
+          "x": 693,
+          "y": 456.6875,
+          "width": 240,
+          "height": 66,
+          "right": 933,
+          "bottom": 522.6875
+        },
+        "scrollWidth": 240,
+        "clientWidth": 240,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "ack",
+            "rect": {
+              "x": 790.578125,
+              "y": 456.6875,
+              "width": 118.421875,
+              "height": 42,
+              "right": 909,
+              "bottom": 498.6875
+            },
+            "text": "Acknowledge",
+            "textRects": [
+              {
+                "x": 807.578125,
+                "y": 469.6875,
+                "width": 84.421875,
+                "height": 16
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(52, 49, 58) none 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "chromium:DA-02:empty:containment",
+      "ok": true,
+      "details": {
+        "id": "empty",
+        "rect": {
+          "x": 693,
+          "y": 522.6875,
+          "width": 240,
+          "height": 24,
+          "right": 933,
+          "bottom": 546.6875
+        },
+        "scrollWidth": 240,
+        "clientWidth": 240,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": []
+      }
+    },
+    {
+      "id": "chromium:DA-03:axe-static",
+      "ok": true,
+      "details": []
+    },
+    {
+      "id": "chromium:DA-03:viewport",
+      "ok": true,
+      "details": {
+        "innerWidth": 360,
+        "clientWidth": 360,
+        "scrollWidth": 360
+      }
+    },
+    {
+      "id": "chromium:DA-04:hidden-native",
+      "ok": false,
+      "details": {
+        "ref": {
+          "tag": "DIV",
+          "id": "hidden-actions"
+        },
+        "component": {
+          "id": "hidden-actions",
+          "tag": "DIV",
+          "hidden": true,
+          "inert": false,
+          "display": "flex",
+          "rect": {
+            "x": 16,
+            "y": 163.6875,
+            "width": 968,
+            "height": 66,
+            "top": 163.6875,
+            "right": 984,
+            "bottom": 229.6875,
+            "left": 16
+          },
+          "renderedRects": 1,
+          "outerHTML": "<div hidden=\"\" id=\"hidden-actions\" title=\"native-title\" aria-label=\"Hidden actions\" data-probe=\"forwarded\" class=\"dqkktij custom-probe\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" id=\"hidden-action\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Hidden component child</button></div>"
+        },
+        "control": {
+          "id": "hidden-bare",
+          "tag": "DIV",
+          "hidden": true,
+          "inert": false,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "renderedRects": 0,
+          "outerHTML": "<div hidden=\"\" id=\"hidden-bare\"><button type=\"button\" id=\"hidden-control\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Hidden bare div child</button></div>"
+        },
+        "inertComponent": {
+          "id": "inert-actions",
+          "tag": "DIV",
+          "hidden": false,
+          "inert": true,
+          "display": "flex",
+          "rect": {
+            "x": 16,
+            "y": 275.21875,
+            "width": 968,
+            "height": 66,
+            "top": 275.21875,
+            "right": 984,
+            "bottom": 341.21875,
+            "left": 16
+          },
+          "renderedRects": 1,
+          "outerHTML": "<div inert=\"\" id=\"inert-actions\" class=\"dqkktij\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" id=\"inert-action\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Inert component child</button></div>"
+        },
+        "inertControl": {
+          "id": "inert-bare",
+          "tag": "DIV",
+          "hidden": false,
+          "inert": true,
+          "display": "block",
+          "rect": {
+            "x": 16,
+            "y": 341.21875,
+            "width": 968,
+            "height": 42,
+            "top": 341.21875,
+            "right": 984,
+            "bottom": 383.21875,
+            "left": 16
+          },
+          "renderedRects": 1,
+          "outerHTML": "<div inert=\"\" id=\"inert-bare\"><button type=\"button\" id=\"inert-control\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Inert native child</button></div>"
+        }
+      }
+    },
+    {
+      "id": "chromium:DA-04:ref-props",
+      "ok": true,
+      "details": {
+        "ref": {
+          "tag": "DIV",
+          "id": "hidden-actions"
+        },
+        "component": {
+          "id": "hidden-actions",
+          "tag": "DIV",
+          "hidden": true,
+          "inert": false,
+          "display": "flex",
+          "rect": {
+            "x": 16,
+            "y": 163.6875,
+            "width": 968,
+            "height": 66,
+            "top": 163.6875,
+            "right": 984,
+            "bottom": 229.6875,
+            "left": 16
+          },
+          "renderedRects": 1,
+          "outerHTML": "<div hidden=\"\" id=\"hidden-actions\" title=\"native-title\" aria-label=\"Hidden actions\" data-probe=\"forwarded\" class=\"dqkktij custom-probe\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" id=\"hidden-action\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Hidden component child</button></div>"
+        },
+        "control": {
+          "id": "hidden-bare",
+          "tag": "DIV",
+          "hidden": true,
+          "inert": false,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "renderedRects": 0,
+          "outerHTML": "<div hidden=\"\" id=\"hidden-bare\"><button type=\"button\" id=\"hidden-control\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Hidden bare div child</button></div>"
+        },
+        "inertComponent": {
+          "id": "inert-actions",
+          "tag": "DIV",
+          "hidden": false,
+          "inert": true,
+          "display": "flex",
+          "rect": {
+            "x": 16,
+            "y": 275.21875,
+            "width": 968,
+            "height": 66,
+            "top": 275.21875,
+            "right": 984,
+            "bottom": 341.21875,
+            "left": 16
+          },
+          "renderedRects": 1,
+          "outerHTML": "<div inert=\"\" id=\"inert-actions\" class=\"dqkktij\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" id=\"inert-action\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Inert component child</button></div>"
+        },
+        "inertControl": {
+          "id": "inert-bare",
+          "tag": "DIV",
+          "hidden": false,
+          "inert": true,
+          "display": "block",
+          "rect": {
+            "x": 16,
+            "y": 341.21875,
+            "width": 968,
+            "height": 42,
+            "top": 341.21875,
+            "right": 984,
+            "bottom": 383.21875,
+            "left": 16
+          },
+          "renderedRects": 1,
+          "outerHTML": "<div inert=\"\" id=\"inert-bare\"><button type=\"button\" id=\"inert-control\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Inert native child</button></div>"
+        }
+      }
+    },
+    {
+      "id": "chromium:DA-04:hidden-inert-tab",
+      "ok": false,
+      "details": [
+        "toggle-hidden",
+        "hidden-action",
+        "after",
+        "toggle-stacked",
+        "form-name"
+      ]
+    },
+    {
+      "id": "chromium:DA-04:hidden-activation",
+      "ok": false,
+      "details": [
+        {
+          "type": "hidden-activation"
+        }
+      ]
+    },
+    {
+      "id": "chromium:DA-05:tab-order",
+      "ok": true,
+      "details": {
+        "focus1": "event-cancel",
+        "focus2": "event-confirm",
+        "focusBack": "event-cancel"
+      }
+    },
+    {
+      "id": "chromium:DA-05:native-event-form",
+      "ok": true,
+      "details": [
+        {
+          "type": "cancel"
+        },
+        {
+          "type": "bubble",
+          "target": "event-cancel"
+        },
+        {
+          "type": "confirm"
+        },
+        {
+          "type": "bubble",
+          "target": "event-confirm"
+        },
+        {
+          "type": "submit",
+          "submitter": "event-confirm",
+          "payload": "journey"
+        },
+        {
+          "type": "confirm"
+        },
+        {
+          "type": "bubble",
+          "target": "event-confirm"
+        },
+        {
+          "type": "submit",
+          "submitter": "event-confirm",
+          "payload": "journey"
+        },
+        {
+          "type": "bare-submit",
+          "submitter": "bare-confirm",
+          "payload": "journey"
+        }
+      ]
+    },
+    {
+      "id": "chromium-no-preference:DA-07:pinned-scroll",
+      "ok": true,
+      "details": {
+        "beforeScroll": {
+          "x": 100,
+          "y": 498,
+          "width": 560,
+          "height": 66
+        },
+        "afterScroll": {
+          "x": 100,
+          "y": 498,
+          "width": 560,
+          "height": 66
+        }
+      }
+    },
+    {
+      "id": "chromium-no-preference:DA-07:nested-row-usable",
+      "ok": true,
+      "details": {
+        "restored": "overlay-confirm",
+        "logs": [
+          {
+            "type": "overlay-confirm"
+          },
+          {
+            "type": "nested-confirm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chromium-no-preference:DA-05:repeat",
+      "ok": true,
+      "details": [
+        {
+          "type": "overlay-confirm"
+        },
+        {
+          "type": "nested-confirm"
+        },
+        {
+          "type": "overlay-cancel"
+        },
+        {
+          "type": "overlay-cancel"
+        },
+        {
+          "type": "overlay-cancel"
+        },
+        {
+          "type": "overlay-cancel"
+        }
+      ]
+    },
+    {
+      "id": "chromium-reduce:DA-07:pinned-scroll",
+      "ok": true,
+      "details": {
+        "beforeScroll": {
+          "x": 100,
+          "y": 498,
+          "width": 560,
+          "height": 66
+        },
+        "afterScroll": {
+          "x": 100,
+          "y": 498,
+          "width": 560,
+          "height": 66
+        }
+      }
+    },
+    {
+      "id": "chromium-reduce:DA-07:nested-row-usable",
+      "ok": true,
+      "details": {
+        "restored": "overlay-confirm",
+        "logs": [
+          {
+            "type": "overlay-confirm"
+          },
+          {
+            "type": "nested-confirm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chromium-reduce:DA-05:repeat",
+      "ok": true,
+      "details": [
+        {
+          "type": "overlay-confirm"
+        },
+        {
+          "type": "nested-confirm"
+        },
+        {
+          "type": "overlay-cancel"
+        },
+        {
+          "type": "overlay-cancel"
+        },
+        {
+          "type": "overlay-cancel"
+        },
+        {
+          "type": "overlay-cancel"
+        }
+      ]
+    },
+    {
+      "id": "firefox:DA-02:normal:containment",
+      "ok": true,
+      "details": {
+        "id": "normal",
+        "rect": {
+          "x": 17,
+          "y": 113.16667175292969,
+          "width": 480,
+          "height": 64,
+          "right": 497,
+          "bottom": 177.1666717529297
+        },
+        "scrollWidth": 480,
+        "clientWidth": 480,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "normal-cancel",
+            "rect": {
+              "x": 322.8666687011719,
+              "y": 113.16667175292969,
+              "width": 77.44999694824219,
+              "height": 40,
+              "right": 400.31666564941406,
+              "bottom": 153.1666717529297
+            },
+            "text": "Cancel",
+            "textRects": [
+              {
+                "x": 322.8666687011719,
+                "y": 113.16667175292969,
+                "width": 77.44999694824219,
+                "height": 40
+              },
+              {
+                "x": 339.8666687011719,
+                "y": 123.16667175292969,
+                "width": 43.44999694824219,
+                "height": 20
+              },
+              {
+                "x": 339.8666687011719,
+                "y": 124.66667175292969,
+                "width": 43.44999694824219,
+                "height": 17
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "normal-confirm",
+            "rect": {
+              "x": 408.316650390625,
+              "y": 113.16667175292969,
+              "width": 64.68333435058594,
+              "height": 40,
+              "right": 472.99998474121094,
+              "bottom": 153.1666717529297
+            },
+            "text": "Save",
+            "textRects": [
+              {
+                "x": 408.316650390625,
+                "y": 113.16667175292969,
+                "width": 64.68333435058594,
+                "height": 40
+              },
+              {
+                "x": 425.316650390625,
+                "y": 123.16667175292969,
+                "width": 30.683334350585938,
+                "height": 20
+              },
+              {
+                "x": 425.316650390625,
+                "y": 124.66667175292969,
+                "width": 30.683334350585938,
+                "height": 17
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "firefox:DA-01:normal:gap8",
+      "ok": true,
+      "details": {
+        "gap": 7.9999847412109375,
+        "row": true
+      }
+    },
+    {
+      "id": "firefox:DA-02:normal:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": true,
+        "cancel": {
+          "x": 322.8666687011719,
+          "y": 113.16667175292969,
+          "width": 77.44999694824219,
+          "height": 40,
+          "right": 400.31666564941406,
+          "bottom": 153.1666717529297
+        },
+        "confirm": {
+          "x": 408.316650390625,
+          "y": 113.16667175292969,
+          "width": 64.68333435058594,
+          "height": 40,
+          "right": 472.99998474121094,
+          "bottom": 153.1666717529297
+        }
+      }
+    },
+    {
+      "id": "firefox:DA-01:normal:trailing-inset",
+      "ok": true,
+      "details": {
+        "id": "normal",
+        "rect": {
+          "x": 17,
+          "y": 113.16667175292969,
+          "width": 480,
+          "height": 64,
+          "right": 497,
+          "bottom": 177.1666717529297
+        },
+        "scrollWidth": 480,
+        "clientWidth": 480,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "normal-cancel",
+            "rect": {
+              "x": 322.8666687011719,
+              "y": 113.16667175292969,
+              "width": 77.44999694824219,
+              "height": 40,
+              "right": 400.31666564941406,
+              "bottom": 153.1666717529297
+            },
+            "text": "Cancel",
+            "textRects": [
+              {
+                "x": 322.8666687011719,
+                "y": 113.16667175292969,
+                "width": 77.44999694824219,
+                "height": 40
+              },
+              {
+                "x": 339.8666687011719,
+                "y": 123.16667175292969,
+                "width": 43.44999694824219,
+                "height": 20
+              },
+              {
+                "x": 339.8666687011719,
+                "y": 124.66667175292969,
+                "width": 43.44999694824219,
+                "height": 17
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "normal-confirm",
+            "rect": {
+              "x": 408.316650390625,
+              "y": 113.16667175292969,
+              "width": 64.68333435058594,
+              "height": 40,
+              "right": 472.99998474121094,
+              "bottom": 153.1666717529297
+            },
+            "text": "Save",
+            "textRects": [
+              {
+                "x": 408.316650390625,
+                "y": 113.16667175292969,
+                "width": 64.68333435058594,
+                "height": 40
+              },
+              {
+                "x": 425.316650390625,
+                "y": 123.16667175292969,
+                "width": 30.683334350585938,
+                "height": 20
+              },
+              {
+                "x": 425.316650390625,
+                "y": 124.66667175292969,
+                "width": 30.683334350585938,
+                "height": 17
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "firefox:DA-02:stacked:containment",
+      "ok": true,
+      "details": {
+        "id": "stacked",
+        "rect": {
+          "x": 515,
+          "y": 113.16667175292969,
+          "width": 480,
+          "height": 112,
+          "right": 995,
+          "bottom": 225.1666717529297
+        },
+        "scrollWidth": 480,
+        "clientWidth": 480,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "column-reverse",
+        "flexWrap": "nowrap",
+        "children": [
+          {
+            "id": "stacked-cancel",
+            "rect": {
+              "x": 893.5499877929688,
+              "y": 161.1666717529297,
+              "width": 77.44999694824219,
+              "height": 40,
+              "right": 970.9999847412109,
+              "bottom": 201.1666717529297
+            },
+            "text": "Cancel",
+            "textRects": [
+              {
+                "x": 893.5499877929688,
+                "y": 161.1666717529297,
+                "width": 77.44999694824219,
+                "height": 40
+              },
+              {
+                "x": 910.5499877929688,
+                "y": 171.1666717529297,
+                "width": 43.44999694824219,
+                "height": 20
+              },
+              {
+                "x": 910.5499877929688,
+                "y": 172.6666717529297,
+                "width": 43.44999694824219,
+                "height": 17
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "stacked-confirm",
+            "rect": {
+              "x": 906.316650390625,
+              "y": 113.16667175292969,
+              "width": 64.68333435058594,
+              "height": 40,
+              "right": 970.9999847412109,
+              "bottom": 153.1666717529297
+            },
+            "text": "Save",
+            "textRects": [
+              {
+                "x": 906.316650390625,
+                "y": 113.16667175292969,
+                "width": 64.68333435058594,
+                "height": 40
+              },
+              {
+                "x": 923.316650390625,
+                "y": 123.16667175292969,
+                "width": 30.683334350585938,
+                "height": 20
+              },
+              {
+                "x": 923.316650390625,
+                "y": 124.66667175292969,
+                "width": 30.683334350585938,
+                "height": 17
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "firefox:DA-01:stacked:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": false
+      }
+    },
+    {
+      "id": "firefox:DA-02:stacked:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": false,
+        "cancel": {
+          "x": 893.5499877929688,
+          "y": 161.1666717529297,
+          "width": 77.44999694824219,
+          "height": 40,
+          "right": 970.9999847412109,
+          "bottom": 201.1666717529297
+        },
+        "confirm": {
+          "x": 906.316650390625,
+          "y": 113.16667175292969,
+          "width": 64.68333435058594,
+          "height": 40,
+          "right": 970.9999847412109,
+          "bottom": 153.1666717529297
+        }
+      }
+    },
+    {
+      "id": "firefox:DA-02:wrap240:containment",
+      "ok": true,
+      "details": {
+        "id": "wrap240",
+        "rect": {
+          "x": 17,
+          "y": 278.16668701171875,
+          "width": 240,
+          "height": 116,
+          "right": 257,
+          "bottom": 394.16668701171875
+        },
+        "scrollWidth": 240,
+        "clientWidth": 240,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "wrap240-cancel",
+            "rect": {
+              "x": 100.80000305175781,
+              "y": 328.16668701171875,
+              "width": 132.1999969482422,
+              "height": 42,
+              "right": 233,
+              "bottom": 370.16668701171875
+            },
+            "text": "Nicht speichern",
+            "textRects": [
+              {
+                "x": 117.80000305175781,
+                "y": 340.66668701171875,
+                "width": 98.19999694824219,
+                "height": 17
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(52, 49, 58) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "wrap240-confirm",
+            "rect": {
+              "x": 57.93333435058594,
+              "y": 278.16668701171875,
+              "width": 175.06666564941406,
+              "height": 42,
+              "right": 233,
+              "bottom": 320.16668701171875
+            },
+            "text": "Änderungen speichern",
+            "textRects": [
+              {
+                "x": 74.93333435058594,
+                "y": 290.66668701171875,
+                "width": 141.06666564941406,
+                "height": 17
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(52, 49, 58) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "firefox:DA-01:wrap240:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": false
+      }
+    },
+    {
+      "id": "firefox:DA-02:wrap240:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": false,
+        "cancel": {
+          "x": 100.80000305175781,
+          "y": 328.16668701171875,
+          "width": 132.1999969482422,
+          "height": 42,
+          "right": 233,
+          "bottom": 370.16668701171875
+        },
+        "confirm": {
+          "x": 57.93333435058594,
+          "y": 278.16668701171875,
+          "width": 175.06666564941406,
+          "height": 42,
+          "right": 233,
+          "bottom": 320.16668701171875
+        }
+      }
+    },
+    {
+      "id": "firefox:DA-02:wrap320:containment",
+      "ok": true,
+      "details": {
+        "id": "wrap320",
+        "rect": {
+          "x": 275,
+          "y": 278.16668701171875,
+          "width": 320,
+          "height": 64,
+          "right": 595,
+          "bottom": 342.16668701171875
+        },
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "wrap320-cancel",
+            "rect": {
+              "x": 301.4666748046875,
+              "y": 278.16668701171875,
+              "width": 139.5,
+              "height": 40,
+              "right": 440.9666748046875,
+              "bottom": 318.16668701171875
+            },
+            "text": "Discard changes",
+            "textRects": [
+              {
+                "x": 301.4666748046875,
+                "y": 278.16668701171875,
+                "width": 139.5,
+                "height": 40
+              },
+              {
+                "x": 318.4666748046875,
+                "y": 288.16668701171875,
+                "width": 105.5,
+                "height": 20
+              },
+              {
+                "x": 318.4666748046875,
+                "y": 289.66668701171875,
+                "width": 105.5,
+                "height": 17
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "wrap320-confirm",
+            "rect": {
+              "x": 448.9666748046875,
+              "y": 278.16668701171875,
+              "width": 122.03334045410156,
+              "height": 40,
+              "right": 571.0000152587891,
+              "bottom": 318.16668701171875
+            },
+            "text": "Save changes",
+            "textRects": [
+              {
+                "x": 448.9666748046875,
+                "y": 278.16668701171875,
+                "width": 122.03334045410156,
+                "height": 40
+              },
+              {
+                "x": 465.9666748046875,
+                "y": 288.16668701171875,
+                "width": 88.03334045410156,
+                "height": 20
+              },
+              {
+                "x": 465.9666748046875,
+                "y": 289.66668701171875,
+                "width": 88.03334045410156,
+                "height": 17
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "firefox:DA-01:wrap320:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": true
+      }
+    },
+    {
+      "id": "firefox:DA-02:wrap320:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": true,
+        "cancel": {
+          "x": 301.4666748046875,
+          "y": 278.16668701171875,
+          "width": 139.5,
+          "height": 40,
+          "right": 440.9666748046875,
+          "bottom": 318.16668701171875
+        },
+        "confirm": {
+          "x": 448.9666748046875,
+          "y": 278.16668701171875,
+          "width": 122.03334045410156,
+          "height": 40,
+          "right": 571.0000152587891,
+          "bottom": 318.16668701171875
+        }
+      }
+    },
+    {
+      "id": "firefox:DA-02:rtl:containment",
+      "ok": true,
+      "details": {
+        "id": "rtl",
+        "rect": {
+          "x": 613,
+          "y": 278.16668701171875,
+          "width": 320,
+          "height": 64,
+          "right": 933,
+          "bottom": 342.16668701171875
+        },
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "rtl",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "rtl-cancel",
+            "rect": {
+              "x": 716.6500244140625,
+              "y": 278.16668701171875,
+              "width": 63.7166748046875,
+              "height": 40,
+              "right": 780.36669921875,
+              "bottom": 318.16668701171875
+            },
+            "text": "ביטול",
+            "textRects": [
+              {
+                "x": 716.6500244140625,
+                "y": 278.16668701171875,
+                "width": 63.7166748046875,
+                "height": 40
+              },
+              {
+                "x": 733.6500244140625,
+                "y": 288.16668701171875,
+                "width": 29.7166748046875,
+                "height": 20
+              },
+              {
+                "x": 733.6500244140625,
+                "y": 289.66668701171875,
+                "width": 29.7166748046875,
+                "height": 17
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "rtl-confirm",
+            "rect": {
+              "x": 637,
+              "y": 278.16668701171875,
+              "width": 71.64999389648438,
+              "height": 40,
+              "right": 708.6499938964844,
+              "bottom": 318.16668701171875
+            },
+            "text": "שמירה",
+            "textRects": [
+              {
+                "x": 637,
+                "y": 278.16668701171875,
+                "width": 71.64999389648438,
+                "height": 40
+              },
+              {
+                "x": 654,
+                "y": 288.16668701171875,
+                "width": 37.649993896484375,
+                "height": 20
+              },
+              {
+                "x": 654,
+                "y": 289.66668701171875,
+                "width": 37.649993896484375,
+                "height": 17
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "firefox:DA-01:rtl:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8.000030517578125,
+        "row": true
+      }
+    },
+    {
+      "id": "firefox:DA-02:rtl:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": true,
+        "cancel": {
+          "x": 716.6500244140625,
+          "y": 278.16668701171875,
+          "width": 63.7166748046875,
+          "height": 40,
+          "right": 780.36669921875,
+          "bottom": 318.16668701171875
+        },
+        "confirm": {
+          "x": 637,
+          "y": 278.16668701171875,
+          "width": 71.64999389648438,
+          "height": 40,
+          "right": 708.6499938964844,
+          "bottom": 318.16668701171875
+        }
+      }
+    },
+    {
+      "id": "firefox:DA-01:rtl:trailing-inset",
+      "ok": true,
+      "details": {
+        "id": "rtl",
+        "rect": {
+          "x": 613,
+          "y": 278.16668701171875,
+          "width": 320,
+          "height": 64,
+          "right": 933,
+          "bottom": 342.16668701171875
+        },
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "rtl",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "rtl-cancel",
+            "rect": {
+              "x": 716.6500244140625,
+              "y": 278.16668701171875,
+              "width": 63.7166748046875,
+              "height": 40,
+              "right": 780.36669921875,
+              "bottom": 318.16668701171875
+            },
+            "text": "ביטול",
+            "textRects": [
+              {
+                "x": 716.6500244140625,
+                "y": 278.16668701171875,
+                "width": 63.7166748046875,
+                "height": 40
+              },
+              {
+                "x": 733.6500244140625,
+                "y": 288.16668701171875,
+                "width": 29.7166748046875,
+                "height": 20
+              },
+              {
+                "x": 733.6500244140625,
+                "y": 289.66668701171875,
+                "width": 29.7166748046875,
+                "height": 17
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "rtl-confirm",
+            "rect": {
+              "x": 637,
+              "y": 278.16668701171875,
+              "width": 71.64999389648438,
+              "height": 40,
+              "right": 708.6499938964844,
+              "bottom": 318.16668701171875
+            },
+            "text": "שמירה",
+            "textRects": [
+              {
+                "x": 637,
+                "y": 278.16668701171875,
+                "width": 71.64999389648438,
+                "height": 40
+              },
+              {
+                "x": 654,
+                "y": 288.16668701171875,
+                "width": 37.649993896484375,
+                "height": 20
+              },
+              {
+                "x": 654,
+                "y": 289.66668701171875,
+                "width": 37.649993896484375,
+                "height": 17
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(101, 87, 137) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "firefox:DA-02:enlarged:containment",
+      "ok": true,
+      "details": {
+        "id": "enlarged",
+        "rect": {
+          "x": 17,
+          "y": 447.16668701171875,
+          "width": 320,
+          "height": 156,
+          "right": 337,
+          "bottom": 603.1666870117188
+        },
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "enlarged-cancel",
+            "rect": {
+              "x": 70.91667175292969,
+              "y": 517.1666870117188,
+              "width": 242.0833282470703,
+              "height": 62,
+              "right": 313,
+              "bottom": 579.1666870117188
+            },
+            "text": "Discard changes",
+            "textRects": [
+              {
+                "x": 87.91667175292969,
+                "y": 531.6666870117188,
+                "width": 208.0833282470703,
+                "height": 33
+              }
+            ],
+            "fontSize": "28px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(52, 49, 58) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "enlarged-confirm",
+            "rect": {
+              "x": 105.33332824707031,
+              "y": 447.16668701171875,
+              "width": 207.6666717529297,
+              "height": 62,
+              "right": 313,
+              "bottom": 509.16668701171875
+            },
+            "text": "Save changes",
+            "textRects": [
+              {
+                "x": 122.33332824707031,
+                "y": 461.66668701171875,
+                "width": 173.6666717529297,
+                "height": 33
+              }
+            ],
+            "fontSize": "28px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(52, 49, 58) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "firefox:DA-01:enlarged:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": false
+      }
+    },
+    {
+      "id": "firefox:DA-02:enlarged:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": false,
+        "cancel": {
+          "x": 70.91667175292969,
+          "y": 517.1666870117188,
+          "width": 242.0833282470703,
+          "height": 62,
+          "right": 313,
+          "bottom": 579.1666870117188
+        },
+        "confirm": {
+          "x": 105.33332824707031,
+          "y": 447.16668701171875,
+          "width": 207.6666717529297,
+          "height": 62,
+          "right": 313,
+          "bottom": 509.16668701171875
+        }
+      }
+    },
+    {
+      "id": "firefox:DA-02:native-medium:containment",
+      "ok": true,
+      "details": {
+        "id": "native-medium",
+        "rect": {
+          "x": 355,
+          "y": 447.16668701171875,
+          "width": 320,
+          "height": 66,
+          "right": 675,
+          "bottom": 513.1666870117188
+        },
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "native-medium-cancel",
+            "rect": {
+              "x": 384.16668701171875,
+              "y": 447.16668701171875,
+              "width": 138,
+              "height": 42,
+              "right": 522.1666870117188,
+              "bottom": 489.16668701171875
+            },
+            "text": "Discard changes",
+            "textRects": [
+              {
+                "x": 401.16668701171875,
+                "y": 459.66668701171875,
+                "width": 104,
+                "height": 17
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(52, 49, 58) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "native-medium-confirm",
+            "rect": {
+              "x": 530.1666870117188,
+              "y": 447.16668701171875,
+              "width": 120.83332824707031,
+              "height": 42,
+              "right": 651.0000152587891,
+              "bottom": 489.16668701171875
+            },
+            "text": "Save changes",
+            "textRects": [
+              {
+                "x": 547.1666870117188,
+                "y": 459.66668701171875,
+                "width": 86.83332824707031,
+                "height": 17
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(52, 49, 58) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "firefox:DA-01:native-medium:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": true
+      }
+    },
+    {
+      "id": "firefox:DA-02:native-medium:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": true,
+        "cancel": {
+          "x": 384.16668701171875,
+          "y": 447.16668701171875,
+          "width": 138,
+          "height": 42,
+          "right": 522.1666870117188,
+          "bottom": 489.16668701171875
+        },
+        "confirm": {
+          "x": 530.1666870117188,
+          "y": 447.16668701171875,
+          "width": 120.83332824707031,
+          "height": 42,
+          "right": 651.0000152587891,
+          "bottom": 489.16668701171875
+        }
+      }
+    },
+    {
+      "id": "firefox:DA-02:single:containment",
+      "ok": true,
+      "details": {
+        "id": "single",
+        "rect": {
+          "x": 693,
+          "y": 457.73333740234375,
+          "width": 240,
+          "height": 66,
+          "right": 933,
+          "bottom": 523.7333374023438
+        },
+        "scrollWidth": 240,
+        "clientWidth": 240,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "ack",
+            "rect": {
+              "x": 790.5999755859375,
+              "y": 457.73333740234375,
+              "width": 118.39999389648438,
+              "height": 42,
+              "right": 908.9999694824219,
+              "bottom": 499.73333740234375
+            },
+            "text": "Acknowledge",
+            "textRects": [
+              {
+                "x": 807.5999755859375,
+                "y": 470.23333740234375,
+                "width": 84.39999389648438,
+                "height": 17
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(52, 49, 58) 3px",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "firefox:DA-02:empty:containment",
+      "ok": true,
+      "details": {
+        "id": "empty",
+        "rect": {
+          "x": 693,
+          "y": 523.7333374023438,
+          "width": 240,
+          "height": 24,
+          "right": 933,
+          "bottom": 547.7333374023438
+        },
+        "scrollWidth": 240,
+        "clientWidth": 240,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": []
+      }
+    },
+    {
+      "id": "firefox:DA-03:axe-static",
+      "ok": true,
+      "details": []
+    },
+    {
+      "id": "firefox:DA-03:viewport",
+      "ok": true,
+      "details": {
+        "innerWidth": 360,
+        "clientWidth": 360,
+        "scrollWidth": 360
+      }
+    },
+    {
+      "id": "firefox:DA-04:hidden-native",
+      "ok": false,
+      "details": {
+        "ref": {
+          "tag": "DIV",
+          "id": "hidden-actions"
+        },
+        "component": {
+          "id": "hidden-actions",
+          "tag": "DIV",
+          "hidden": true,
+          "inert": false,
+          "display": "flex",
+          "rect": {
+            "x": 16,
+            "y": 164.73333740234375,
+            "width": 968,
+            "height": 66,
+            "top": 164.73333740234375,
+            "right": 984,
+            "bottom": 230.73333740234375,
+            "left": 16
+          },
+          "renderedRects": 1,
+          "outerHTML": "<div hidden=\"\" id=\"hidden-actions\" title=\"native-title\" aria-label=\"Hidden actions\" data-probe=\"forwarded\" class=\"dqkktij custom-probe\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" id=\"hidden-action\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Hidden component child</button></div>"
+        },
+        "control": {
+          "id": "hidden-bare",
+          "tag": "DIV",
+          "hidden": true,
+          "inert": false,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "renderedRects": 0,
+          "outerHTML": "<div hidden=\"\" id=\"hidden-bare\"><button type=\"button\" id=\"hidden-control\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Hidden bare div child</button></div>"
+        },
+        "inertComponent": {
+          "id": "inert-actions",
+          "tag": "DIV",
+          "hidden": false,
+          "inert": true,
+          "display": "flex",
+          "rect": {
+            "x": 16,
+            "y": 276.29998779296875,
+            "width": 968,
+            "height": 66,
+            "top": 276.29998779296875,
+            "right": 984,
+            "bottom": 342.29998779296875,
+            "left": 16
+          },
+          "renderedRects": 1,
+          "outerHTML": "<div inert=\"\" id=\"inert-actions\" class=\"dqkktij\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" id=\"inert-action\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Inert component child</button></div>"
+        },
+        "inertControl": {
+          "id": "inert-bare",
+          "tag": "DIV",
+          "hidden": false,
+          "inert": true,
+          "display": "block",
+          "rect": {
+            "x": 16,
+            "y": 342.29998779296875,
+            "width": 968,
+            "height": 42,
+            "top": 342.29998779296875,
+            "right": 984,
+            "bottom": 384.29998779296875,
+            "left": 16
+          },
+          "renderedRects": 1,
+          "outerHTML": "<div inert=\"\" id=\"inert-bare\"><button type=\"button\" id=\"inert-control\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Inert native child</button></div>"
+        }
+      }
+    },
+    {
+      "id": "firefox:DA-04:ref-props",
+      "ok": true,
+      "details": {
+        "ref": {
+          "tag": "DIV",
+          "id": "hidden-actions"
+        },
+        "component": {
+          "id": "hidden-actions",
+          "tag": "DIV",
+          "hidden": true,
+          "inert": false,
+          "display": "flex",
+          "rect": {
+            "x": 16,
+            "y": 164.73333740234375,
+            "width": 968,
+            "height": 66,
+            "top": 164.73333740234375,
+            "right": 984,
+            "bottom": 230.73333740234375,
+            "left": 16
+          },
+          "renderedRects": 1,
+          "outerHTML": "<div hidden=\"\" id=\"hidden-actions\" title=\"native-title\" aria-label=\"Hidden actions\" data-probe=\"forwarded\" class=\"dqkktij custom-probe\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" id=\"hidden-action\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Hidden component child</button></div>"
+        },
+        "control": {
+          "id": "hidden-bare",
+          "tag": "DIV",
+          "hidden": true,
+          "inert": false,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "renderedRects": 0,
+          "outerHTML": "<div hidden=\"\" id=\"hidden-bare\"><button type=\"button\" id=\"hidden-control\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Hidden bare div child</button></div>"
+        },
+        "inertComponent": {
+          "id": "inert-actions",
+          "tag": "DIV",
+          "hidden": false,
+          "inert": true,
+          "display": "flex",
+          "rect": {
+            "x": 16,
+            "y": 276.29998779296875,
+            "width": 968,
+            "height": 66,
+            "top": 276.29998779296875,
+            "right": 984,
+            "bottom": 342.29998779296875,
+            "left": 16
+          },
+          "renderedRects": 1,
+          "outerHTML": "<div inert=\"\" id=\"inert-actions\" class=\"dqkktij\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" id=\"inert-action\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Inert component child</button></div>"
+        },
+        "inertControl": {
+          "id": "inert-bare",
+          "tag": "DIV",
+          "hidden": false,
+          "inert": true,
+          "display": "block",
+          "rect": {
+            "x": 16,
+            "y": 342.29998779296875,
+            "width": 968,
+            "height": 42,
+            "top": 342.29998779296875,
+            "right": 984,
+            "bottom": 384.29998779296875,
+            "left": 16
+          },
+          "renderedRects": 1,
+          "outerHTML": "<div inert=\"\" id=\"inert-bare\"><button type=\"button\" id=\"inert-control\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Inert native child</button></div>"
+        }
+      }
+    },
+    {
+      "id": "firefox:DA-04:hidden-inert-tab",
+      "ok": false,
+      "details": [
+        "toggle-hidden",
+        "hidden-action",
+        "after",
+        "toggle-stacked",
+        "form-name"
+      ]
+    },
+    {
+      "id": "firefox:DA-04:hidden-activation",
+      "ok": false,
+      "details": [
+        {
+          "type": "hidden-activation"
+        }
+      ]
+    },
+    {
+      "id": "firefox:DA-05:tab-order",
+      "ok": true,
+      "details": {
+        "focus1": "event-cancel",
+        "focus2": "event-confirm",
+        "focusBack": "event-cancel"
+      }
+    },
+    {
+      "id": "firefox:DA-05:native-event-form",
+      "ok": true,
+      "details": [
+        {
+          "type": "cancel"
+        },
+        {
+          "type": "bubble",
+          "target": "event-cancel"
+        },
+        {
+          "type": "confirm"
+        },
+        {
+          "type": "bubble",
+          "target": "event-confirm"
+        },
+        {
+          "type": "submit",
+          "submitter": "event-confirm",
+          "payload": "journey"
+        },
+        {
+          "type": "confirm"
+        },
+        {
+          "type": "bubble",
+          "target": "event-confirm"
+        },
+        {
+          "type": "submit",
+          "submitter": "event-confirm",
+          "payload": "journey"
+        },
+        {
+          "type": "bare-submit",
+          "submitter": "bare-confirm",
+          "payload": "journey"
+        }
+      ]
+    },
+    {
+      "id": "firefox-no-preference:DA-07:pinned-scroll",
+      "ok": true,
+      "details": {
+        "beforeScroll": {
+          "x": 100,
+          "y": 498,
+          "width": 560,
+          "height": 66
+        },
+        "afterScroll": {
+          "x": 100,
+          "y": 498,
+          "width": 560,
+          "height": 66
+        }
+      }
+    },
+    {
+      "id": "firefox-no-preference:DA-07:nested-row-usable",
+      "ok": true,
+      "details": {
+        "restored": "overlay-confirm",
+        "logs": [
+          {
+            "type": "overlay-confirm"
+          },
+          {
+            "type": "nested-confirm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "firefox-no-preference:DA-05:repeat",
+      "ok": true,
+      "details": [
+        {
+          "type": "overlay-confirm"
+        },
+        {
+          "type": "nested-confirm"
+        },
+        {
+          "type": "overlay-cancel"
+        },
+        {
+          "type": "overlay-cancel"
+        },
+        {
+          "type": "overlay-cancel"
+        },
+        {
+          "type": "overlay-cancel"
+        }
+      ]
+    },
+    {
+      "id": "firefox-reduce:DA-07:pinned-scroll",
+      "ok": true,
+      "details": {
+        "beforeScroll": {
+          "x": 100,
+          "y": 498,
+          "width": 560,
+          "height": 66
+        },
+        "afterScroll": {
+          "x": 100,
+          "y": 498,
+          "width": 560,
+          "height": 66
+        }
+      }
+    },
+    {
+      "id": "firefox-reduce:DA-07:nested-row-usable",
+      "ok": true,
+      "details": {
+        "restored": "overlay-confirm",
+        "logs": [
+          {
+            "type": "overlay-confirm"
+          },
+          {
+            "type": "nested-confirm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "firefox-reduce:DA-05:repeat",
+      "ok": true,
+      "details": [
+        {
+          "type": "overlay-confirm"
+        },
+        {
+          "type": "nested-confirm"
+        },
+        {
+          "type": "overlay-cancel"
+        },
+        {
+          "type": "overlay-cancel"
+        },
+        {
+          "type": "overlay-cancel"
+        },
+        {
+          "type": "overlay-cancel"
+        }
+      ]
+    },
+    {
+      "id": "webkit:DA-02:normal:containment",
+      "ok": true,
+      "details": {
+        "id": "normal",
+        "rect": {
+          "x": 17,
+          "y": 112.15625,
+          "width": 480,
+          "height": 64,
+          "right": 497,
+          "bottom": 176.15625
+        },
+        "scrollWidth": 480,
+        "clientWidth": 480,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "normal-cancel",
+            "rect": {
+              "x": 322.84375,
+              "y": 112.15625,
+              "width": 77.46875,
+              "height": 40,
+              "right": 400.3125,
+              "bottom": 152.15625
+            },
+            "text": "Cancel",
+            "textRects": [
+              {
+                "x": 322.84375,
+                "y": 112.15625,
+                "width": 77.46875,
+                "height": 40
+              },
+              {
+                "x": 339.84375,
+                "y": 122.15625,
+                "width": 43.46875,
+                "height": 20
+              },
+              {
+                "x": 339.85089111328125,
+                "y": 123.953125,
+                "width": 43.4544677734375,
+                "height": 16.40625
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(101, 87, 137)",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "normal-confirm",
+            "rect": {
+              "x": 408.3125,
+              "y": 112.15625,
+              "width": 64.6875,
+              "height": 40,
+              "right": 473,
+              "bottom": 152.15625
+            },
+            "text": "Save",
+            "textRects": [
+              {
+                "x": 408.3125,
+                "y": 112.15625,
+                "width": 64.6875,
+                "height": 40
+              },
+              {
+                "x": 425.3125,
+                "y": 122.15625,
+                "width": 30.6875,
+                "height": 20
+              },
+              {
+                "x": 425.31805419921875,
+                "y": 123.953125,
+                "width": 30.6763916015625,
+                "height": 16.40625
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(101, 87, 137)",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "webkit:DA-01:normal:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": true
+      }
+    },
+    {
+      "id": "webkit:DA-02:normal:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": true,
+        "cancel": {
+          "x": 322.84375,
+          "y": 112.15625,
+          "width": 77.46875,
+          "height": 40,
+          "right": 400.3125,
+          "bottom": 152.15625
+        },
+        "confirm": {
+          "x": 408.3125,
+          "y": 112.15625,
+          "width": 64.6875,
+          "height": 40,
+          "right": 473,
+          "bottom": 152.15625
+        }
+      }
+    },
+    {
+      "id": "webkit:DA-01:normal:trailing-inset",
+      "ok": true,
+      "details": {
+        "id": "normal",
+        "rect": {
+          "x": 17,
+          "y": 112.15625,
+          "width": 480,
+          "height": 64,
+          "right": 497,
+          "bottom": 176.15625
+        },
+        "scrollWidth": 480,
+        "clientWidth": 480,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "normal-cancel",
+            "rect": {
+              "x": 322.84375,
+              "y": 112.15625,
+              "width": 77.46875,
+              "height": 40,
+              "right": 400.3125,
+              "bottom": 152.15625
+            },
+            "text": "Cancel",
+            "textRects": [
+              {
+                "x": 322.84375,
+                "y": 112.15625,
+                "width": 77.46875,
+                "height": 40
+              },
+              {
+                "x": 339.84375,
+                "y": 122.15625,
+                "width": 43.46875,
+                "height": 20
+              },
+              {
+                "x": 339.85089111328125,
+                "y": 123.953125,
+                "width": 43.4544677734375,
+                "height": 16.40625
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(101, 87, 137)",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "normal-confirm",
+            "rect": {
+              "x": 408.3125,
+              "y": 112.15625,
+              "width": 64.6875,
+              "height": 40,
+              "right": 473,
+              "bottom": 152.15625
+            },
+            "text": "Save",
+            "textRects": [
+              {
+                "x": 408.3125,
+                "y": 112.15625,
+                "width": 64.6875,
+                "height": 40
+              },
+              {
+                "x": 425.3125,
+                "y": 122.15625,
+                "width": 30.6875,
+                "height": 20
+              },
+              {
+                "x": 425.31805419921875,
+                "y": 123.953125,
+                "width": 30.6763916015625,
+                "height": 16.40625
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(101, 87, 137)",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "webkit:DA-02:stacked:containment",
+      "ok": true,
+      "details": {
+        "id": "stacked",
+        "rect": {
+          "x": 515,
+          "y": 112.15625,
+          "width": 480,
+          "height": 112,
+          "right": 995,
+          "bottom": 224.15625
+        },
+        "scrollWidth": 480,
+        "clientWidth": 480,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "column-reverse",
+        "flexWrap": "nowrap",
+        "children": [
+          {
+            "id": "stacked-cancel",
+            "rect": {
+              "x": 893.53125,
+              "y": 160.15625,
+              "width": 77.46875,
+              "height": 40,
+              "right": 971,
+              "bottom": 200.15625
+            },
+            "text": "Cancel",
+            "textRects": [
+              {
+                "x": 893.53125,
+                "y": 160.15625,
+                "width": 77.46875,
+                "height": 40
+              },
+              {
+                "x": 910.53125,
+                "y": 170.15625,
+                "width": 43.46875,
+                "height": 20
+              },
+              {
+                "x": 910.5383911132812,
+                "y": 171.953125,
+                "width": 43.4544677734375,
+                "height": 16.40625
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(101, 87, 137)",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "stacked-confirm",
+            "rect": {
+              "x": 906.3125,
+              "y": 112.15625,
+              "width": 64.6875,
+              "height": 40,
+              "right": 971,
+              "bottom": 152.15625
+            },
+            "text": "Save",
+            "textRects": [
+              {
+                "x": 906.3125,
+                "y": 112.15625,
+                "width": 64.6875,
+                "height": 40
+              },
+              {
+                "x": 923.3125,
+                "y": 122.15625,
+                "width": 30.6875,
+                "height": 20
+              },
+              {
+                "x": 923.3180541992188,
+                "y": 123.953125,
+                "width": 30.6763916015625,
+                "height": 16.40625
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(101, 87, 137)",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "webkit:DA-01:stacked:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": false
+      }
+    },
+    {
+      "id": "webkit:DA-02:stacked:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": false,
+        "cancel": {
+          "x": 893.53125,
+          "y": 160.15625,
+          "width": 77.46875,
+          "height": 40,
+          "right": 971,
+          "bottom": 200.15625
+        },
+        "confirm": {
+          "x": 906.3125,
+          "y": 112.15625,
+          "width": 64.6875,
+          "height": 40,
+          "right": 971,
+          "bottom": 152.15625
+        }
+      }
+    },
+    {
+      "id": "webkit:DA-02:wrap240:containment",
+      "ok": true,
+      "details": {
+        "id": "wrap240",
+        "rect": {
+          "x": 17,
+          "y": 277.15625,
+          "width": 240,
+          "height": 116,
+          "right": 257,
+          "bottom": 393.15625
+        },
+        "scrollWidth": 240,
+        "clientWidth": 240,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "wrap240-cancel",
+            "rect": {
+              "x": 100.796875,
+              "y": 327.15625,
+              "width": 132.203125,
+              "height": 42,
+              "right": 233,
+              "bottom": 369.15625
+            },
+            "text": "Nicht speichern",
+            "textRects": [
+              {
+                "x": 117.79931640625,
+                "y": 339.953125,
+                "width": 98.1982421875,
+                "height": 16.40625
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(52, 49, 58)",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "wrap240-confirm",
+            "rect": {
+              "x": 57.953125,
+              "y": 277.15625,
+              "width": 175.046875,
+              "height": 42,
+              "right": 233,
+              "bottom": 319.15625
+            },
+            "text": "Änderungen speichern",
+            "textRects": [
+              {
+                "x": 74.95361328125,
+                "y": 289.953125,
+                "width": 141.0458984375,
+                "height": 16.40625
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(52, 49, 58)",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "webkit:DA-01:wrap240:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": false
+      }
+    },
+    {
+      "id": "webkit:DA-02:wrap240:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": false,
+        "cancel": {
+          "x": 100.796875,
+          "y": 327.15625,
+          "width": 132.203125,
+          "height": 42,
+          "right": 233,
+          "bottom": 369.15625
+        },
+        "confirm": {
+          "x": 57.953125,
+          "y": 277.15625,
+          "width": 175.046875,
+          "height": 42,
+          "right": 233,
+          "bottom": 319.15625
+        }
+      }
+    },
+    {
+      "id": "webkit:DA-02:wrap320:containment",
+      "ok": true,
+      "details": {
+        "id": "wrap320",
+        "rect": {
+          "x": 275,
+          "y": 277.15625,
+          "width": 320,
+          "height": 64,
+          "right": 595,
+          "bottom": 341.15625
+        },
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "wrap320-cancel",
+            "rect": {
+              "x": 301.4375,
+              "y": 277.15625,
+              "width": 139.53125,
+              "height": 40,
+              "right": 440.96875,
+              "bottom": 317.15625
+            },
+            "text": "Discard changes",
+            "textRects": [
+              {
+                "x": 301.4375,
+                "y": 277.15625,
+                "width": 139.53125,
+                "height": 40
+              },
+              {
+                "x": 318.4375,
+                "y": 287.15625,
+                "width": 105.53125,
+                "height": 20
+              },
+              {
+                "x": 318.44189453125,
+                "y": 288.953125,
+                "width": 105.5224609375,
+                "height": 16.40625
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(101, 87, 137)",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "wrap320-confirm",
+            "rect": {
+              "x": 448.96875,
+              "y": 277.15625,
+              "width": 122.03125,
+              "height": 40,
+              "right": 571,
+              "bottom": 317.15625
+            },
+            "text": "Save changes",
+            "textRects": [
+              {
+                "x": 448.96875,
+                "y": 277.15625,
+                "width": 122.03125,
+                "height": 40
+              },
+              {
+                "x": 465.96875,
+                "y": 287.15625,
+                "width": 88.03125,
+                "height": 20
+              },
+              {
+                "x": 465.9727783203125,
+                "y": 288.953125,
+                "width": 88.023193359375,
+                "height": 16.40625
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(101, 87, 137)",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "webkit:DA-01:wrap320:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": true
+      }
+    },
+    {
+      "id": "webkit:DA-02:wrap320:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": true,
+        "cancel": {
+          "x": 301.4375,
+          "y": 277.15625,
+          "width": 139.53125,
+          "height": 40,
+          "right": 440.96875,
+          "bottom": 317.15625
+        },
+        "confirm": {
+          "x": 448.96875,
+          "y": 277.15625,
+          "width": 122.03125,
+          "height": 40,
+          "right": 571,
+          "bottom": 317.15625
+        }
+      }
+    },
+    {
+      "id": "webkit:DA-02:rtl:containment",
+      "ok": true,
+      "details": {
+        "id": "rtl",
+        "rect": {
+          "x": 613,
+          "y": 277.15625,
+          "width": 320,
+          "height": 64,
+          "right": 933,
+          "bottom": 341.15625
+        },
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "rtl",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "rtl-cancel",
+            "rect": {
+              "x": 719.546875,
+              "y": 277.15625,
+              "width": 67.3125,
+              "height": 40,
+              "right": 786.859375,
+              "bottom": 317.15625
+            },
+            "text": "ביטול",
+            "textRects": [
+              {
+                "x": 719.546875,
+                "y": 277.15625,
+                "width": 67.3125,
+                "height": 40
+              },
+              {
+                "x": 736.546875,
+                "y": 287.15625,
+                "width": 33.3125,
+                "height": 20
+              },
+              {
+                "x": 736.5485229492188,
+                "y": 288.953125,
+                "width": 33.3092041015625,
+                "height": 16.40625
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(101, 87, 137)",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "rtl-confirm",
+            "rect": {
+              "x": 637,
+              "y": 277.15625,
+              "width": 74.546875,
+              "height": 40,
+              "right": 711.546875,
+              "bottom": 317.15625
+            },
+            "text": "שמירה",
+            "textRects": [
+              {
+                "x": 637,
+                "y": 277.15625,
+                "width": 74.546875,
+                "height": 40
+              },
+              {
+                "x": 654,
+                "y": 287.15625,
+                "width": 40.546875,
+                "height": 20
+              },
+              {
+                "x": 654.0060424804688,
+                "y": 288.953125,
+                "width": 40.5347900390625,
+                "height": 16.40625
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(101, 87, 137)",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "webkit:DA-01:rtl:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": true
+      }
+    },
+    {
+      "id": "webkit:DA-02:rtl:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": true,
+        "cancel": {
+          "x": 719.546875,
+          "y": 277.15625,
+          "width": 67.3125,
+          "height": 40,
+          "right": 786.859375,
+          "bottom": 317.15625
+        },
+        "confirm": {
+          "x": 637,
+          "y": 277.15625,
+          "width": 74.546875,
+          "height": 40,
+          "right": 711.546875,
+          "bottom": 317.15625
+        }
+      }
+    },
+    {
+      "id": "webkit:DA-01:rtl:trailing-inset",
+      "ok": true,
+      "details": {
+        "id": "rtl",
+        "rect": {
+          "x": 613,
+          "y": 277.15625,
+          "width": 320,
+          "height": 64,
+          "right": 933,
+          "bottom": 341.15625
+        },
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "rtl",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "rtl-cancel",
+            "rect": {
+              "x": 719.546875,
+              "y": 277.15625,
+              "width": 67.3125,
+              "height": 40,
+              "right": 786.859375,
+              "bottom": 317.15625
+            },
+            "text": "ביטול",
+            "textRects": [
+              {
+                "x": 719.546875,
+                "y": 277.15625,
+                "width": 67.3125,
+                "height": 40
+              },
+              {
+                "x": 736.546875,
+                "y": 287.15625,
+                "width": 33.3125,
+                "height": 20
+              },
+              {
+                "x": 736.5485229492188,
+                "y": 288.953125,
+                "width": 33.3092041015625,
+                "height": 16.40625
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(101, 87, 137)",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "rtl-confirm",
+            "rect": {
+              "x": 637,
+              "y": 277.15625,
+              "width": 74.546875,
+              "height": 40,
+              "right": 711.546875,
+              "bottom": 317.15625
+            },
+            "text": "שמירה",
+            "textRects": [
+              {
+                "x": 637,
+                "y": 277.15625,
+                "width": 74.546875,
+                "height": 40
+              },
+              {
+                "x": 654,
+                "y": 287.15625,
+                "width": 40.546875,
+                "height": 20
+              },
+              {
+                "x": 654.0060424804688,
+                "y": 288.953125,
+                "width": 40.5347900390625,
+                "height": 16.40625
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(101, 87, 137)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(101, 87, 137)",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "webkit:DA-02:enlarged:containment",
+      "ok": true,
+      "details": {
+        "id": "enlarged",
+        "rect": {
+          "x": 17,
+          "y": 446.15625,
+          "width": 320,
+          "height": 156,
+          "right": 337,
+          "bottom": 602.15625
+        },
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "enlarged-cancel",
+            "rect": {
+              "x": 70.953125,
+              "y": 516.15625,
+              "width": 242.046875,
+              "height": 62,
+              "right": 313,
+              "bottom": 578.15625
+            },
+            "text": "Discard changes",
+            "textRects": [
+              {
+                "x": 87.9541015625,
+                "y": 530.75,
+                "width": 208.044921875,
+                "height": 32.8125
+              }
+            ],
+            "fontSize": "28px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(52, 49, 58)",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "enlarged-confirm",
+            "rect": {
+              "x": 105.34375,
+              "y": 446.15625,
+              "width": 207.65625,
+              "height": 62,
+              "right": 313,
+              "bottom": 508.15625
+            },
+            "text": "Save changes",
+            "textRects": [
+              {
+                "x": 122.3486328125,
+                "y": 460.75,
+                "width": 173.646484375,
+                "height": 32.8125
+              }
+            ],
+            "fontSize": "28px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(52, 49, 58)",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "webkit:DA-01:enlarged:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": false
+      }
+    },
+    {
+      "id": "webkit:DA-02:enlarged:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": false,
+        "cancel": {
+          "x": 70.953125,
+          "y": 516.15625,
+          "width": 242.046875,
+          "height": 62,
+          "right": 313,
+          "bottom": 578.15625
+        },
+        "confirm": {
+          "x": 105.34375,
+          "y": 446.15625,
+          "width": 207.65625,
+          "height": 62,
+          "right": 313,
+          "bottom": 508.15625
+        }
+      }
+    },
+    {
+      "id": "webkit:DA-02:native-medium:containment",
+      "ok": true,
+      "details": {
+        "id": "native-medium",
+        "rect": {
+          "x": 355,
+          "y": 446.15625,
+          "width": 320,
+          "height": 66,
+          "right": 675,
+          "bottom": 512.15625
+        },
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "native-medium-cancel",
+            "rect": {
+              "x": 384.140625,
+              "y": 446.15625,
+              "width": 138.03125,
+              "height": 42,
+              "right": 522.171875,
+              "bottom": 488.15625
+            },
+            "text": "Discard changes",
+            "textRects": [
+              {
+                "x": 401.14501953125,
+                "y": 458.953125,
+                "width": 104.0224609375,
+                "height": 16.40625
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(52, 49, 58)",
+            "tabIndex": 0,
+            "disabled": false
+          },
+          {
+            "id": "native-medium-confirm",
+            "rect": {
+              "x": 530.171875,
+              "y": 446.15625,
+              "width": 120.828125,
+              "height": 42,
+              "right": 651,
+              "bottom": 488.15625
+            },
+            "text": "Save changes",
+            "textRects": [
+              {
+                "x": 547.17431640625,
+                "y": 458.953125,
+                "width": 86.8232421875,
+                "height": 16.40625
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(52, 49, 58)",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "webkit:DA-01:native-medium:gap8",
+      "ok": true,
+      "details": {
+        "gap": 8,
+        "row": true
+      }
+    },
+    {
+      "id": "webkit:DA-02:native-medium:confirmation-order",
+      "ok": true,
+      "details": {
+        "row": true,
+        "cancel": {
+          "x": 384.140625,
+          "y": 446.15625,
+          "width": 138.03125,
+          "height": 42,
+          "right": 522.171875,
+          "bottom": 488.15625
+        },
+        "confirm": {
+          "x": 530.171875,
+          "y": 446.15625,
+          "width": 120.828125,
+          "height": 42,
+          "right": 651,
+          "bottom": 488.15625
+        }
+      }
+    },
+    {
+      "id": "webkit:DA-02:single:containment",
+      "ok": true,
+      "details": {
+        "id": "single",
+        "rect": {
+          "x": 693,
+          "y": 456.6875,
+          "width": 240,
+          "height": 66,
+          "right": 933,
+          "bottom": 522.6875
+        },
+        "scrollWidth": 240,
+        "clientWidth": 240,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": [
+          {
+            "id": "ack",
+            "rect": {
+              "x": 790.578125,
+              "y": 456.6875,
+              "width": 118.421875,
+              "height": 42,
+              "right": 909,
+              "bottom": 498.6875
+            },
+            "text": "Acknowledge",
+            "textRects": [
+              {
+                "x": 807.583984375,
+                "y": 469.484375,
+                "width": 84.41015625,
+                "height": 16.40625
+              }
+            ],
+            "fontSize": "14px",
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(52, 49, 58)",
+            "tabIndex": 0,
+            "disabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "webkit:DA-02:empty:containment",
+      "ok": true,
+      "details": {
+        "id": "empty",
+        "rect": {
+          "x": 693,
+          "y": 522.6875,
+          "width": 240,
+          "height": 24,
+          "right": 933,
+          "bottom": 546.6875
+        },
+        "scrollWidth": 240,
+        "clientWidth": 240,
+        "padding": [
+          "0px",
+          "24px",
+          "24px",
+          "24px"
+        ],
+        "gap": "8px",
+        "direction": "ltr",
+        "flexDirection": "row",
+        "flexWrap": "wrap-reverse",
+        "children": []
+      }
+    },
+    {
+      "id": "webkit:DA-03:axe-static",
+      "ok": true,
+      "details": []
+    },
+    {
+      "id": "webkit:DA-03:viewport",
+      "ok": true,
+      "details": {
+        "innerWidth": 360,
+        "clientWidth": 360,
+        "scrollWidth": 360
+      }
+    },
+    {
+      "id": "webkit:DA-04:hidden-native",
+      "ok": false,
+      "details": {
+        "ref": {
+          "tag": "DIV",
+          "id": "hidden-actions"
+        },
+        "component": {
+          "id": "hidden-actions",
+          "tag": "DIV",
+          "hidden": true,
+          "inert": false,
+          "display": "flex",
+          "rect": {
+            "x": 16,
+            "y": 163.6875,
+            "width": 968,
+            "height": 66,
+            "top": 163.6875,
+            "right": 984,
+            "bottom": 229.6875,
+            "left": 16
+          },
+          "renderedRects": 1,
+          "outerHTML": "<div hidden=\"\" id=\"hidden-actions\" title=\"native-title\" aria-label=\"Hidden actions\" data-probe=\"forwarded\" class=\"dqkktij custom-probe\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" id=\"hidden-action\" style=\"font-style: normal; font-variant-caps: normal; font-weight: 500; font-width: normal; font-size: 14px; line-height: 20px; font-family: Roboto, sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: none; color: inherit; white-space: nowrap; min-height: 40px;\">Hidden component child</button></div>"
+        },
+        "control": {
+          "id": "hidden-bare",
+          "tag": "DIV",
+          "hidden": true,
+          "inert": false,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "renderedRects": 0,
+          "outerHTML": "<div hidden=\"\" id=\"hidden-bare\"><button type=\"button\" id=\"hidden-control\" style=\"font-style: normal; font-variant-caps: normal; font-weight: 500; font-width: normal; font-size: 14px; line-height: 20px; font-family: Roboto, sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: none; color: inherit; white-space: nowrap; min-height: 40px;\">Hidden bare div child</button></div>"
+        },
+        "inertComponent": {
+          "id": "inert-actions",
+          "tag": "DIV",
+          "hidden": false,
+          "inert": true,
+          "display": "flex",
+          "rect": {
+            "x": 16,
+            "y": 275.21875,
+            "width": 968,
+            "height": 66,
+            "top": 275.21875,
+            "right": 984,
+            "bottom": 341.21875,
+            "left": 16
+          },
+          "renderedRects": 1,
+          "outerHTML": "<div inert=\"\" id=\"inert-actions\" class=\"dqkktij\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" id=\"inert-action\" style=\"font-style: normal; font-variant-caps: normal; font-weight: 500; font-width: normal; font-size: 14px; line-height: 20px; font-family: Roboto, sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: none; color: inherit; white-space: nowrap; min-height: 40px;\">Inert component child</button></div>"
+        },
+        "inertControl": {
+          "id": "inert-bare",
+          "tag": "DIV",
+          "hidden": false,
+          "inert": true,
+          "display": "block",
+          "rect": {
+            "x": 16,
+            "y": 341.21875,
+            "width": 968,
+            "height": 42,
+            "top": 341.21875,
+            "right": 984,
+            "bottom": 383.21875,
+            "left": 16
+          },
+          "renderedRects": 1,
+          "outerHTML": "<div inert=\"\" id=\"inert-bare\"><button type=\"button\" id=\"inert-control\" style=\"font-style: normal; font-variant-caps: normal; font-weight: 500; font-width: normal; font-size: 14px; line-height: 20px; font-family: Roboto, sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: none; color: inherit; white-space: nowrap; min-height: 40px;\">Inert native child</button></div>"
+        }
+      }
+    },
+    {
+      "id": "webkit:DA-04:ref-props",
+      "ok": true,
+      "details": {
+        "ref": {
+          "tag": "DIV",
+          "id": "hidden-actions"
+        },
+        "component": {
+          "id": "hidden-actions",
+          "tag": "DIV",
+          "hidden": true,
+          "inert": false,
+          "display": "flex",
+          "rect": {
+            "x": 16,
+            "y": 163.6875,
+            "width": 968,
+            "height": 66,
+            "top": 163.6875,
+            "right": 984,
+            "bottom": 229.6875,
+            "left": 16
+          },
+          "renderedRects": 1,
+          "outerHTML": "<div hidden=\"\" id=\"hidden-actions\" title=\"native-title\" aria-label=\"Hidden actions\" data-probe=\"forwarded\" class=\"dqkktij custom-probe\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" id=\"hidden-action\" style=\"font-style: normal; font-variant-caps: normal; font-weight: 500; font-width: normal; font-size: 14px; line-height: 20px; font-family: Roboto, sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: none; color: inherit; white-space: nowrap; min-height: 40px;\">Hidden component child</button></div>"
+        },
+        "control": {
+          "id": "hidden-bare",
+          "tag": "DIV",
+          "hidden": true,
+          "inert": false,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "renderedRects": 0,
+          "outerHTML": "<div hidden=\"\" id=\"hidden-bare\"><button type=\"button\" id=\"hidden-control\" style=\"font-style: normal; font-variant-caps: normal; font-weight: 500; font-width: normal; font-size: 14px; line-height: 20px; font-family: Roboto, sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: none; color: inherit; white-space: nowrap; min-height: 40px;\">Hidden bare div child</button></div>"
+        },
+        "inertComponent": {
+          "id": "inert-actions",
+          "tag": "DIV",
+          "hidden": false,
+          "inert": true,
+          "display": "flex",
+          "rect": {
+            "x": 16,
+            "y": 275.21875,
+            "width": 968,
+            "height": 66,
+            "top": 275.21875,
+            "right": 984,
+            "bottom": 341.21875,
+            "left": 16
+          },
+          "renderedRects": 1,
+          "outerHTML": "<div inert=\"\" id=\"inert-actions\" class=\"dqkktij\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" id=\"inert-action\" style=\"font-style: normal; font-variant-caps: normal; font-weight: 500; font-width: normal; font-size: 14px; line-height: 20px; font-family: Roboto, sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: none; color: inherit; white-space: nowrap; min-height: 40px;\">Inert component child</button></div>"
+        },
+        "inertControl": {
+          "id": "inert-bare",
+          "tag": "DIV",
+          "hidden": false,
+          "inert": true,
+          "display": "block",
+          "rect": {
+            "x": 16,
+            "y": 341.21875,
+            "width": 968,
+            "height": 42,
+            "top": 341.21875,
+            "right": 984,
+            "bottom": 383.21875,
+            "left": 16
+          },
+          "renderedRects": 1,
+          "outerHTML": "<div inert=\"\" id=\"inert-bare\"><button type=\"button\" id=\"inert-control\" style=\"font-style: normal; font-variant-caps: normal; font-weight: 500; font-width: normal; font-size: 14px; line-height: 20px; font-family: Roboto, sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: none; color: inherit; white-space: nowrap; min-height: 40px;\">Inert native child</button></div>"
+        }
+      }
+    },
+    {
+      "id": "webkit:DA-04:hidden-inert-tab",
+      "ok": true,
+      "details": [
+        "form-name",
+        "",
+        "",
+        "form-name",
+        ""
+      ]
+    },
+    {
+      "id": "webkit:DA-04:hidden-activation",
+      "ok": false,
+      "details": [
+        {
+          "type": "hidden-activation"
+        }
+      ]
+    },
+    {
+      "id": "webkit:DA-05:tab-order",
+      "ok": false,
+      "details": {
+        "focus1": "",
+        "focus2": "",
+        "focusBack": ""
+      }
+    },
+    {
+      "id": "webkit:DA-05:native-event-form",
+      "ok": false,
+      "details": [
+        {
+          "type": "confirm"
+        },
+        {
+          "type": "bubble",
+          "target": "event-confirm"
+        },
+        {
+          "type": "submit",
+          "submitter": "event-confirm",
+          "payload": "journey"
+        },
+        {
+          "type": "confirm"
+        },
+        {
+          "type": "bubble",
+          "target": "event-confirm"
+        },
+        {
+          "type": "submit",
+          "submitter": "event-confirm",
+          "payload": "journey"
+        },
+        {
+          "type": "bare-submit",
+          "submitter": "bare-confirm",
+          "payload": " "
+        }
+      ]
+    },
+    {
+      "id": "webkit-no-preference:DA-07:pinned-scroll",
+      "ok": true,
+      "details": {
+        "beforeScroll": {
+          "x": 100,
+          "y": 498,
+          "width": 560,
+          "height": 66
+        },
+        "afterScroll": {
+          "x": 100,
+          "y": 498,
+          "width": 560,
+          "height": 66
+        }
+      }
+    },
+    {
+      "id": "webkit-no-preference:DA-07:nested-row-usable",
+      "ok": false,
+      "details": {
+        "restored": "toggle-overlay-stack",
+        "logs": [
+          {
+            "type": "overlay-confirm"
+          },
+          {
+            "type": "nested-confirm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "webkit-no-preference:DA-05:repeat",
+      "ok": true,
+      "details": [
+        {
+          "type": "overlay-confirm"
+        },
+        {
+          "type": "nested-confirm"
+        },
+        {
+          "type": "overlay-cancel"
+        },
+        {
+          "type": "overlay-cancel"
+        },
+        {
+          "type": "overlay-cancel"
+        },
+        {
+          "type": "overlay-cancel"
+        }
+      ]
+    },
+    {
+      "id": "webkit-reduce:DA-07:pinned-scroll",
+      "ok": true,
+      "details": {
+        "beforeScroll": {
+          "x": 100,
+          "y": 498,
+          "width": 560,
+          "height": 66
+        },
+        "afterScroll": {
+          "x": 100,
+          "y": 498,
+          "width": 560,
+          "height": 66
+        }
+      }
+    },
+    {
+      "id": "webkit-reduce:DA-07:nested-row-usable",
+      "ok": false,
+      "details": {
+        "restored": "toggle-overlay-stack",
+        "logs": [
+          {
+            "type": "overlay-confirm"
+          },
+          {
+            "type": "nested-confirm"
+          }
+        ]
+      }
+    },
+    {
+      "id": "webkit-reduce:DA-05:repeat",
+      "ok": true,
+      "details": [
+        {
+          "type": "overlay-confirm"
+        },
+        {
+          "type": "nested-confirm"
+        },
+        {
+          "type": "overlay-cancel"
+        },
+        {
+          "type": "overlay-cancel"
+        },
+        {
+          "type": "overlay-cancel"
+        },
+        {
+          "type": "overlay-cancel"
+        }
+      ]
+    },
+    {
+      "id": "chromium:DA-05:touch",
+      "ok": true,
+      "details": {
+        "viewport": {
+          "innerWidth": 360,
+          "clientWidth": 360
+        },
+        "logs": [
+          {
+            "type": "cancel"
+          },
+          {
+            "type": "bubble",
+            "target": "event-cancel"
+          },
+          {
+            "type": "confirm"
+          },
+          {
+            "type": "bubble",
+            "target": "event-confirm"
+          },
+          {
+            "type": "submit",
+            "submitter": "event-confirm",
+            "payload": "journey"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chromium:DA-08:production-hydration",
+      "ok": true,
+      "details": {
+        "status": 200,
+        "errors": [],
+        "production": {
+          "html": "<div class=\"dqkktij\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Cancel dialog</span></button><button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Check dialog ref</span></button></div>",
+          "rect": {
+            "x": 220,
+            "y": 470,
+            "width": 560,
+            "height": 64,
+            "top": 470,
+            "right": 780,
+            "bottom": 534,
+            "left": 220
+          },
+          "children": [
+            {
+              "text": "Cancel dialog",
+              "rect": {
+                "x": 491.09375,
+                "y": 470,
+                "width": 120.140625,
+                "height": 40,
+                "top": 470,
+                "right": 611.234375,
+                "bottom": 510,
+                "left": 491.09375
+              }
+            },
+            {
+              "text": "Check dialog ref",
+              "rect": {
+                "x": 619.234375,
+                "y": 470,
+                "width": 136.765625,
+                "height": 40,
+                "top": 470,
+                "right": 756,
+                "bottom": 510,
+                "left": 619.234375
+              }
+            }
+          ]
+        },
+        "submitted": "Independent QA"
+      }
+    }
+  ],
+  "errors": [],
+  "storybook": [
+    {
+      "story": "playground",
+      "data": {
+        "html": "<div class=\"dqkktij\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Cancel</span></button><button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Save collection</span></button></div>",
+        "text": "CancelSave collection",
+        "rect": {
+          "x": 285.734375,
+          "y": 410,
+          "width": 452.515625,
+          "height": 64,
+          "top": 410,
+          "right": 738.25,
+          "bottom": 474,
+          "left": 285.734375
+        }
+      }
+    },
+    {
+      "story": "stacked-actions",
+      "data": {
+        "html": "<div class=\"dqkktij\" data-md3-dialog-actions=\"\" data-stacked=\"true\"><button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Cancel</span></button><button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Save collection</span></button></div>",
+        "text": "CancelSave collection",
+        "rect": {
+          "x": 285.734375,
+          "y": 386,
+          "width": 452.515625,
+          "height": 112,
+          "top": 386,
+          "right": 738.25,
+          "bottom": 498,
+          "left": 285.734375
+        }
+      }
+    }
+  ],
+  "motion": [
+    {
+      "name": "chromium-no-preference",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 56
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 56
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 56
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 42.5,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 59,
+      "actionDistinctY": 15,
+      "poses": [
+        "498.48",
+        "498.46",
+        "498.41",
+        "498.35",
+        "498.28",
+        "498.22",
+        "498.16",
+        "498.12",
+        "498.08",
+        "498.05",
+        "498.03",
+        "498.02",
+        "498.01",
+        "498.00",
+        "497.99"
+      ],
+      "runningFrames": 31
+    },
+    {
+      "name": "chromium-no-preference-resize",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 18
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 18
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 18
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 16.899999976158142,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 18
+    },
+    {
+      "name": "chromium-reduce",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 55
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 55
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 55
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 49,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 58,
+      "actionDistinctY": 2,
+      "poses": [
+        "498.48",
+        "498.00"
+      ],
+      "runningFrames": 0
+    },
+    {
+      "name": "chromium-reduce-resize",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 18
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 18
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 18
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 16.80000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 18
+    },
+    {
+      "name": "firefox-no-preference",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 111
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 111
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 111
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 20,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 116,
+      "actionDistinctY": 22,
+      "poses": [
+        "498.48",
+        "498.47",
+        "498.45",
+        "498.43",
+        "498.40",
+        "498.38",
+        "498.35",
+        "498.32",
+        "498.28",
+        "498.25",
+        "498.22",
+        "498.18",
+        "498.17",
+        "498.13",
+        "498.12",
+        "498.10",
+        "498.08",
+        "498.07",
+        "498.05",
+        "498.03",
+        "498.02",
+        "498.00"
+      ],
+      "runningFrames": 60
+    },
+    {
+      "name": "firefox-no-preference-resize",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 35
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 35
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 35
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 12,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 35
+    },
+    {
+      "name": "firefox-reduce",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 111
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 111
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 111
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 20,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 117,
+      "actionDistinctY": 2,
+      "poses": [
+        "498.48",
+        "498.00"
+      ],
+      "runningFrames": 0
+    },
+    {
+      "name": "firefox-reduce-resize",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 34
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 34
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 34
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 14,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 34
+    },
+    {
+      "name": "webkit-no-preference",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 56
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 56
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 56
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 27,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 59,
+      "actionDistinctY": 14,
+      "poses": [
+        "498.48",
+        "498.46",
+        "498.39",
+        "498.35",
+        "498.27",
+        "498.21",
+        "498.16",
+        "498.11",
+        "498.08",
+        "498.05",
+        "498.03",
+        "498.01",
+        "498.00",
+        "497.99"
+      ],
+      "runningFrames": 30
+    },
+    {
+      "name": "webkit-no-preference-resize",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 18
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 18
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 18
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 23,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 18
+    },
+    {
+      "name": "webkit-reduce",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 55
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 55
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 55
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 27,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 60,
+      "actionDistinctY": 2,
+      "poses": [
+        "498.48",
+        "498.00"
+      ],
+      "runningFrames": 0
+    },
+    {
+      "name": "webkit-reduce-resize",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 18
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 18
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 18
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 26,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 18
+    }
+  ],
+  "touch": {
+    "viewport": {
+      "innerWidth": 360,
+      "clientWidth": 360
+    },
+    "logs": [
+      {
+        "type": "cancel"
+      },
+      {
+        "type": "bubble",
+        "target": "event-cancel"
+      },
+      {
+        "type": "confirm"
+      },
+      {
+        "type": "bubble",
+        "target": "event-confirm"
+      },
+      {
+        "type": "submit",
+        "submitter": "event-confirm",
+        "payload": "journey"
+      }
+    ]
+  },
+  "production": {
+    "status": 200,
+    "errors": [],
+    "production": {
+      "html": "<div class=\"dqkktij\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Cancel dialog</span></button><button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Check dialog ref</span></button></div>",
+      "rect": {
+        "x": 220,
+        "y": 470,
+        "width": 560,
+        "height": 64,
+        "top": 470,
+        "right": 780,
+        "bottom": 534,
+        "left": 220
+      },
+      "children": [
+        {
+          "text": "Cancel dialog",
+          "rect": {
+            "x": 491.09375,
+            "y": 470,
+            "width": 120.140625,
+            "height": 40,
+            "top": 470,
+            "right": 611.234375,
+            "bottom": 510,
+            "left": 491.09375
+          }
+        },
+        {
+          "text": "Check dialog ref",
+          "rect": {
+            "x": 619.234375,
+            "y": 470,
+            "width": 136.765625,
+            "height": 40,
+            "top": 470,
+            "right": 756,
+            "bottom": 510,
+            "left": 619.234375
+          }
+        }
+      ]
+    },
+    "submitted": "Independent QA"
+  },
+  "finishedAt": "2026-11-28T23:27:16.804Z"
+}

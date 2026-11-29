@@ -1,0 +1,460 @@
+{
+  "firstUiCheckAt": "2026-11-28T21:19:58.994Z",
+  "module": "hidden-native-v3.tsx",
+  "sha256": "c8436ba6b0953ae6b038dafa171afb557231bf25855a352426993e270bc1f407",
+  "runs": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "harnessVersion": "button-native-hidden-v3",
+      "controls": {
+        "native-hidden": {
+          "tag": "BUTTON",
+          "hidden": true,
+          "hiddenAttribute": "",
+          "display": "none",
+          "clientRects": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "before",
+          "ariaSnapshot": ""
+        },
+        "native-anchor-hidden": {
+          "tag": "A",
+          "hidden": true,
+          "hiddenAttribute": "",
+          "display": "none",
+          "clientRects": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "before",
+          "ariaSnapshot": ""
+        },
+        "library-hidden": {
+          "tag": "BUTTON",
+          "hidden": true,
+          "hiddenAttribute": "",
+          "display": "inline-flex",
+          "clientRects": 1,
+          "rect": {
+            "x": 32,
+            "y": 284.59375,
+            "width": 167.375,
+            "height": 40
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "library-hidden",
+          "ariaSnapshot": "- button \"Hidden library button\""
+        },
+        "fullwidth-hidden": {
+          "tag": "BUTTON",
+          "hidden": true,
+          "hiddenAttribute": "",
+          "display": "inline-flex",
+          "clientRects": 1,
+          "rect": {
+            "x": 32,
+            "y": 324.59375,
+            "width": 836,
+            "height": 40
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "fullwidth-hidden",
+          "ariaSnapshot": "- button \"Hidden fullWidth button\""
+        },
+        "link-hidden": {
+          "tag": "A",
+          "hidden": true,
+          "hiddenAttribute": "",
+          "display": "inline-flex",
+          "clientRects": 1,
+          "rect": {
+            "x": 32,
+            "y": 364.59375,
+            "width": 148.84375,
+            "height": 40
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "link-hidden",
+          "ariaSnapshot": "- link \"Hidden library link\":\n  - /url: \"#\""
+        },
+        "native-visible": {
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "inline-block",
+          "clientRects": 1,
+          "rect": {
+            "x": 32,
+            "y": 481.640625,
+            "width": 135.078125,
+            "height": 21
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "native-visible",
+          "ariaSnapshot": "- button \"Visible native button\""
+        },
+        "library-visible": {
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "inline-flex",
+          "clientRects": 1,
+          "rect": {
+            "x": 167.078125,
+            "y": 472.40625,
+            "width": 165.21875,
+            "height": 40
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "library-visible",
+          "ariaSnapshot": "- button \"Visible library button\""
+        },
+        "link-visible": {
+          "tag": "A",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "inline-flex",
+          "clientRects": 1,
+          "rect": {
+            "x": 332.296875,
+            "y": 472.40625,
+            "width": 146.6875,
+            "height": 40
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "link-visible",
+          "ariaSnapshot": "- link \"Visible library link\":\n  - /url: \"#\""
+        }
+      },
+      "tabSequence": [
+        "library-hidden",
+        "fullwidth-hidden",
+        "link-hidden",
+        "native-visible",
+        "library-visible",
+        "link-visible",
+        "after",
+        null
+      ],
+      "pointerEvents": [
+        "library-hidden",
+        "fullwidth-hidden",
+        "link-hidden"
+      ],
+      "bodyAriaSnapshot": "- heading \"Button native hidden control\" [level=1]\n- paragraph: No consumer display overrides. Hidden=true controls should not appear.\n- button \"Start navigation\"\n- heading \"Hidden native controls\" [level=2]\n- heading \"Hidden library controls\" [level=2]\n- button \"Hidden library button\"\n- button \"Hidden fullWidth button\"\n- link \"Hidden library link\":\n  - /url: \"#\"\n- heading \"Visible controls\" [level=2]\n- button \"Visible native button\"\n- button \"Visible library button\"\n- link \"Visible library link\":\n  - /url: \"#\"\n- button \"End navigation\""
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "harnessVersion": "button-native-hidden-v3",
+      "controls": {
+        "native-hidden": {
+          "tag": "BUTTON",
+          "hidden": true,
+          "hiddenAttribute": "",
+          "display": "none",
+          "clientRects": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "before",
+          "ariaSnapshot": ""
+        },
+        "native-anchor-hidden": {
+          "tag": "A",
+          "hidden": true,
+          "hiddenAttribute": "",
+          "display": "none",
+          "clientRects": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "before",
+          "ariaSnapshot": ""
+        },
+        "library-hidden": {
+          "tag": "BUTTON",
+          "hidden": true,
+          "hiddenAttribute": "",
+          "display": "inline-flex",
+          "clientRects": 1,
+          "rect": {
+            "x": 32,
+            "y": 287.6166687011719,
+            "width": 167.36666870117188,
+            "height": 40
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "library-hidden",
+          "ariaSnapshot": "- button \"Hidden library button\""
+        },
+        "fullwidth-hidden": {
+          "tag": "BUTTON",
+          "hidden": true,
+          "hiddenAttribute": "",
+          "display": "inline-flex",
+          "clientRects": 1,
+          "rect": {
+            "x": 32,
+            "y": 327.6166687011719,
+            "width": 836,
+            "height": 40
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "fullwidth-hidden",
+          "ariaSnapshot": "- button \"Hidden fullWidth button\""
+        },
+        "link-hidden": {
+          "tag": "A",
+          "hidden": true,
+          "hiddenAttribute": "",
+          "display": "inline-flex",
+          "clientRects": 1,
+          "rect": {
+            "x": 32,
+            "y": 367.6166687011719,
+            "width": 148.8333282470703,
+            "height": 40
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "link-hidden",
+          "ariaSnapshot": "- link \"Hidden library link\":\n  - /url: \"#\""
+        },
+        "native-visible": {
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "inline-block",
+          "clientRects": 1,
+          "rect": {
+            "x": 32,
+            "y": 484.66668701171875,
+            "width": 138.43333435058594,
+            "height": 22
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "native-visible",
+          "ariaSnapshot": "- button \"Visible native button\""
+        },
+        "library-visible": {
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "inline-flex",
+          "clientRects": 1,
+          "rect": {
+            "x": 170.43333435058594,
+            "y": 476.45001220703125,
+            "width": 165.1999969482422,
+            "height": 40
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "library-visible",
+          "ariaSnapshot": "- button \"Visible library button\""
+        },
+        "link-visible": {
+          "tag": "A",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "inline-flex",
+          "clientRects": 1,
+          "rect": {
+            "x": 335.6333312988281,
+            "y": 476.45001220703125,
+            "width": 146.6666717529297,
+            "height": 40
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "link-visible",
+          "ariaSnapshot": "- link \"Visible library link\":\n  - /url: \"#\""
+        }
+      },
+      "tabSequence": [
+        "library-hidden",
+        "fullwidth-hidden",
+        "link-hidden",
+        "native-visible",
+        "library-visible",
+        "link-visible",
+        "after",
+        "after"
+      ],
+      "pointerEvents": [
+        "library-hidden",
+        "fullwidth-hidden",
+        "link-hidden"
+      ],
+      "bodyAriaSnapshot": "- heading \"Button native hidden control\" [level=1]\n- paragraph: No consumer display overrides. Hidden=true controls should not appear.\n- button \"Start navigation\"\n- heading \"Hidden native controls\" [level=2]\n- heading \"Hidden library controls\" [level=2]\n- button \"Hidden library button\"\n- button \"Hidden fullWidth button\"\n- link \"Hidden library link\":\n  - /url: \"#\"\n- heading \"Visible controls\" [level=2]\n- button \"Visible native button\"\n- button \"Visible library button\"\n- link \"Visible library link\":\n  - /url: \"#\"\n- button \"End navigation\""
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "harnessVersion": "button-native-hidden-v3",
+      "controls": {
+        "native-hidden": {
+          "tag": "BUTTON",
+          "hidden": true,
+          "hiddenAttribute": "",
+          "display": "none",
+          "clientRects": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "before",
+          "ariaSnapshot": ""
+        },
+        "native-anchor-hidden": {
+          "tag": "A",
+          "hidden": true,
+          "hiddenAttribute": "",
+          "display": "none",
+          "clientRects": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "before",
+          "ariaSnapshot": ""
+        },
+        "library-hidden": {
+          "tag": "BUTTON",
+          "hidden": true,
+          "hiddenAttribute": "",
+          "display": "inline-flex",
+          "clientRects": 1,
+          "rect": {
+            "x": 32,
+            "y": 283.90625,
+            "width": 167.375,
+            "height": 40
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "library-hidden",
+          "ariaSnapshot": "- button \"Hidden library button\""
+        },
+        "fullwidth-hidden": {
+          "tag": "BUTTON",
+          "hidden": true,
+          "hiddenAttribute": "",
+          "display": "inline-flex",
+          "clientRects": 1,
+          "rect": {
+            "x": 32,
+            "y": 323.90625,
+            "width": 836,
+            "height": 40
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "fullwidth-hidden",
+          "ariaSnapshot": "- button \"Hidden fullWidth button\""
+        },
+        "link-hidden": {
+          "tag": "A",
+          "hidden": true,
+          "hiddenAttribute": "",
+          "display": "inline-flex",
+          "clientRects": 1,
+          "rect": {
+            "x": 32,
+            "y": 363.90625,
+            "width": 148.84375,
+            "height": 40
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "link-hidden",
+          "ariaSnapshot": "- link \"Hidden library link\":\n  - /url: \"#\""
+        },
+        "native-visible": {
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "inline-block",
+          "clientRects": 1,
+          "rect": {
+            "x": 32,
+            "y": 483.28125,
+            "width": 123.21875,
+            "height": 18
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "native-visible",
+          "ariaSnapshot": "- button \"Visible native button\""
+        },
+        "library-visible": {
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "inline-flex",
+          "clientRects": 1,
+          "rect": {
+            "x": 155.21875,
+            "y": 471.71875,
+            "width": 165.21875,
+            "height": 40
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "library-visible",
+          "ariaSnapshot": "- button \"Visible library button\""
+        },
+        "link-visible": {
+          "tag": "A",
+          "hidden": false,
+          "hiddenAttribute": null,
+          "display": "inline-flex",
+          "clientRects": 1,
+          "rect": {
+            "x": 320.4375,
+            "y": 471.71875,
+            "width": 146.6875,
+            "height": 40
+          },
+          "style": null,
+          "focusedAfterNativeFocus": "link-visible",
+          "ariaSnapshot": "- link \"Visible library link\":\n  - /url: \"#\""
+        }
+      },
+      "tabSequence": [
+        "library-hidden",
+        "fullwidth-hidden",
+        "library-visible",
+        null,
+        "library-hidden",
+        "fullwidth-hidden",
+        "library-visible",
+        null
+      ],
+      "pointerEvents": [
+        "library-hidden",
+        "fullwidth-hidden",
+        "link-hidden"
+      ],
+      "bodyAriaSnapshot": "- heading \"Button native hidden control\" [level=1]\n- paragraph: No consumer display overrides. Hidden=true controls should not appear.\n- button \"Start navigation\"\n- heading \"Hidden native controls\" [level=2]\n- heading \"Hidden library controls\" [level=2]\n- button \"Hidden library button\"\n- button \"Hidden fullWidth button\"\n- link \"Hidden library link\":\n  - /url: \"#\"\n- heading \"Visible controls\" [level=2]\n- button \"Visible native button\"\n- button \"Visible library button\"\n- link \"Visible library link\":\n  - /url: \"#\"\n- button \"End navigation\""
+    }
+  ]
+}

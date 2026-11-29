@@ -1,0 +1,15 @@
+{
+  "nativeExtractionAttempt": {
+    "command": "asdf exec node test-results/ui-review/2026-11-28/button-group-button/extract-frames.mjs",
+    "status": "failed recorder/postprocessing tool, not component",
+    "error": "Cached ffmpeg-1011 has no VP9 decoder for Playwright's WebM recording",
+    "originalScriptPreserved": "extract-frames.mjs",
+    "fallback": "Native Chromium video-element seek screenshots, extract-browser-frames.mjs; retain original WebM"
+  },
+  "contactToolProbe": {
+    "command": "python3 -c 'import PIL; print(PIL.__version__)'",
+    "status": "unavailable local optional tool",
+    "error": "ModuleNotFoundError: No module named PIL",
+    "fallback": "Labelled HTML contact composition from unchanged native frame PNGs"
+  }
+}

@@ -1,0 +1,317 @@
+[
+  {
+    "id": "FAB-QA-001",
+    "component": "Fab",
+    "title": "Text icons are clipped when the root text size is enlarged",
+    "category": "visual defect",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "At 200% root text size, a standard text plus or span-wrapped plus loses most of its glyph while the SVG control remains intact. The fixed 24px icon inherits a 48px typography line height and is clipped by its 24px parent content wrapper. This compromises recognition of the primary action despite its retained accessible name. Reproduced in three engines and in compact dark RTL.",
+    "steps": [
+      "Render <Fab aria-label=\"Create\">+</Fab> and <Fab aria-label=\"Create\"><span>+</span></Fab>, with a same-size SVG Fab as control.",
+      "Load the built public-package diagnostic harness-v2.html and compare its Sizes and icon kinds scene at the default root font size.",
+      "Set document.documentElement.style.fontSize = \"200%\".",
+      "Compare the glyphs in Chromium, Firefox and WebKit; repeat in dark RTL."
+    ],
+    "expected": "Normal text/font icons remain fully recognizable and visually centered when surrounding text size changes; SVG and text icon representations remain usable.",
+    "actual": "At 200%, only lower glyph fragments remain. Icon box/font size stays 24px but inherited line-height becomes 48px; the parent content box clips it. Browser-only line-height:1 control restores the glyph in all engines.",
+    "environment": {
+      "os": "macOS arm64",
+      "browsers": [
+        "Chromium 156.0.8078.4",
+        "Firefox 157.0",
+        "WebKit 27.2"
+      ],
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "node": "26.13.1",
+      "package": "@flaut-travel/react-md3e built public imports",
+      "harness": "harness-v2.html / data-harness-version=fab-harness-v2",
+      "date": "2026-11-28"
+    },
+    "invariantIds": [
+      "FAB-L01",
+      "FAB-G01",
+      "FAB-V01"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/fab.md",
+        "note": "Icon-only public purpose, fixed size-specific icon geometry, native child content and consumer-owned layout contract."
+      },
+      {
+        "url": "https://developer.android.com/develop/ui/compose/components/fab",
+        "note": "Official high-emphasis primary action purpose; source accessed 2026-11-28."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/fab-button/fab-button.styles.ts#L81",
+        "note": "Shared fixed icon box sets fontSize without normalizing inherited lineHeight; clipped content parent at line79."
+      },
+      {
+        "url": "https://m3.material.io/components/floating-action-button/guidelines",
+        "note": "Rendered21:46 UTC and reconciled: primary-action icon should remain clear/recognizable; no source allowance for clipping with enlarged inherited text."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/fab/text-icon-contact.png",
+      "test-results/ui-review/2026-11-28/fab/chromium-text-icons-100.png",
+      "test-results/ui-review/2026-11-28/fab/chromium-text-icons-200.png",
+      "test-results/ui-review/2026-11-28/fab/firefox-text-icons-200.png",
+      "test-results/ui-review/2026-11-28/fab/webkit-text-icons-200.png",
+      "test-results/ui-review/2026-11-28/fab/chromium-dark-rtl-compact-200.png",
+      "test-results/ui-review/2026-11-28/fab/investigation-results.json",
+      "test-results/ui-review/2026-11-28/fab/source-access-control.json"
+    ],
+    "rootCause": "Shared FabButton fixes the icon box/font size in px but inherits a rem-based typography line-height. Enlarging root text makes the line-height48px inside24px clipped content. Three-engine line-height:1 runtime controls restore the full glyph; no source fix was made.",
+    "suggestedSolution": "Normalize the icon line-height to its own icon geometry and ensure text/font glyph paint is centered and not clipped, while preserving SVG sizing and accessibility. Review the shared presentation with related family owners.",
+    "acceptanceCriteria": [
+      "Bare text and ordinary span/font icons remain complete and centered at 100% and 200% root text.",
+      "Current four body sizes and SVG icon sizes remain correct.",
+      "LTR/RTL and light/dark examples work in Chromium, Firefox and WebKit.",
+      "Automatic CSS imports and passive wrapper/server boundaries remain intact."
+    ],
+    "regressionRecommendations": [
+      "Register a stable specification requirement for nontruncation of icon glyph paint at enlarged text.",
+      "Test bare text and span/font icon children with SVG controls; check actual glyph paint or line-box/clipping relationship, not only outer wrapper dimensions.",
+      "Include representative sizes, 200% root text, RTL and three engine controls."
+    ],
+    "affectedComponents": [
+      "Fab"
+    ],
+    "sourceReconciliation": {
+      "accessDate": "2026-11-28",
+      "artifact": "test-results/ui-review/2026-11-28/fab/source-access-control.json",
+      "disposition": "Retained confirmed; no change in severity, priority or invariant criteria."
+    }
+  },
+  {
+    "id": "FAB-QA-002",
+    "component": "Fab",
+    "title": "Pressed Fab retains hover elevation instead of resting elevation",
+    "category": "specification deviation",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "The documented Fab contract keeps resting elevation during focus/press. Holding the pointer after hovering instead leaves default Fab at hover level4 and lowered Fab at hover level2. Both should return to respective resting levels3 and1. This reproduces in all three engines after the effect transition settles.",
+    "steps": [
+      "Render a normal Fab and a lowered Fab with standard icon content.",
+      "Move the pointer away and record settled resting box-shadow.",
+      "Hover each Fab, then hold the primary mouse button for at least240ms.",
+      "Compare held :active=true box-shadow with rest and hover values."
+    ],
+    "expected": "Pressed normal Fab uses resting level3 and pressed lowered Fab uses resting level1, with stable geometry/radius.",
+    "actual": "Pressed shadow equals hover shadow: default level4, lowered level2. Moving the pointer away restores the resting shadow; radius remains correct.",
+    "environment": {
+      "os": "macOS arm64",
+      "browsers": [
+        "Chromium 156.0.8078.4",
+        "Firefox 157.0",
+        "WebKit 27.2"
+      ],
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "node": "26.13.1",
+      "package": "@flaut-travel/react-md3e built public imports",
+      "harness": "harness-v2.html / data-harness-version=fab-harness-v2",
+      "date": "2026-11-28"
+    },
+    "invariantIds": [
+      "FAB-V01"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/fab.md",
+        "note": "Explicit Buttons contract: lowered resting/hover1/2 vs3/4; focus and press retain resting elevation."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/fab-button/fab-button.styles.ts#L89",
+        "note": "Hover elevation selectors do not exclude active or restore resting elevation on press."
+      },
+      {
+        "url": "https://m3.material.io/components/floating-action-button/specs",
+        "note": "Rendered again21:46 UTC; state text identifies hovered elevation4 and focused/pressed10% layers, with full-resolution state image viewed. Numeric resting-elevation press requirement remains explicit in the package contract; no exhaustive token-table parity claimed."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/fab/elevation-contact.png",
+      "test-results/ui-review/2026-11-28/fab/chromium-elevation.json",
+      "test-results/ui-review/2026-11-28/fab/firefox-elevation.json",
+      "test-results/ui-review/2026-11-28/fab/webkit-elevation.json",
+      "test-results/ui-review/2026-11-28/fab/followup-results.json",
+      "test-results/ui-review/2026-11-28/fab/source-access-control.json"
+    ],
+    "rootCause": "Shared FabButton hover selectors continue matching :active, and no pressed elevation rule takes precedence. The settled held shadow is identical to hover in all engines.",
+    "suggestedSolution": "Make pressed/focused elevation precedence follow the documented resting-elevation contract, for default and lowered variants, without changing hover state or press radius.",
+    "acceptanceCriteria": [
+      "Held pointer press uses resting shadow for normal and lowered Fab after transition completion.",
+      "Hover without press remains level4/default and level2/lowered.",
+      "Keyboard focus and combined focus/hover/press states follow documented precedence.",
+      "No regressions to stable press geometry, ripple, reduced motion or disabled styling."
+    ],
+    "regressionRecommendations": [
+      "Add a registered requirement for default/lowered pressed elevation.",
+      "Compare resting, hover and held :active shadows with actual input after native effects settle.",
+      "Do not rely only on hover inequality or pressed border radius; include both lowered states and relevant family integration."
+    ],
+    "affectedComponents": [
+      "Fab"
+    ],
+    "sourceReconciliation": {
+      "accessDate": "2026-11-28",
+      "artifact": "test-results/ui-review/2026-11-28/fab/source-access-control.json",
+      "disposition": "Retained confirmed; no change in severity, priority or invariant criteria."
+    }
+  },
+  {
+    "id": "FAB-QA-003",
+    "component": "Fab",
+    "title": "Native hidden=true leaves Fab buttons and links visible and interactive",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Fab accepts native hidden on both button and href overloads, but its default inline-flex styling overrides ordinary hidden rendering. With no caller display override, hidden Fab button/link remain56x56, visible, role-available, focusable and actionable in three engines. Equivalent bare hidden button/a controls disappear and cannot receive input.",
+    "steps": [
+      "Render <Fab hidden aria-label=\"Hidden action\">+</Fab> and an href variant alongside bare <button hidden> and <a hidden href> controls.",
+      "Use component default styles, with no action-root display override.",
+      "Observe rendered geometry/ordinary ARIA availability, Tab or native focus, and actual pointer/Enter+Space input."
+    ],
+    "expected": "Ordinary hidden=true suppresses layout, visibility, user-facing accessibility availability and user activation as on native controls, unless caller intentionally overrides display.",
+    "actual": "Both Fab roots retain hidden attr but compute display:inline-flex with1clientRect and56x56 body. Both are role-available and receive trusted pointer and Enter activation; the hidden button also receives Space activation. Bare hidden controls compute display:none and zero rectangles/events. Chrome/Firefox Tab visits both hidden roots; WebKit default Tab visits hidden Fab button and has native platform traversal differences for anchors.",
+    "environment": {
+      "os": "macOS arm64",
+      "browsers": [
+        "chromium 156.0.8078.4",
+        "firefox 157.0",
+        "webkit 27.2"
+      ],
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "node": "26.13.1",
+      "package": "@flaut-travel/react-md3e built public imports",
+      "harness": "native-contract-harness.html / fab-native-v1",
+      "dateUTC": "2026-11-28",
+      "dateEuropeKyiv": "2026-11-29"
+    },
+    "invariantIds": [
+      "FAB-NC01",
+      "FAB-I01",
+      "FAB-S01",
+      "FAB-N03"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/fab/fab.types.ts",
+        "note": "Both public overloads accept the native hidden prop."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Ordinary hidden suppresses rendering; CSS author overrides are possible, so default component styles must preserve predictable native prop behavior without a caller override."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/button/button.styles.ts#L25",
+        "note": "Inherited action root display:inline-flex overrides native hidden presentation; observation is independently verified on Fab."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/fab/native-contract-chromium.png",
+      "test-results/ui-review/2026-11-28/fab/native-contract-firefox.png",
+      "test-results/ui-review/2026-11-28/fab/native-contract-webkit.png",
+      "test-results/ui-review/2026-11-28/fab/native-contract-raw.json",
+      "test-results/ui-review/2026-11-28/fab/native-contract-control.json"
+    ],
+    "rootCause": "Fab delegates to the Button action root whose extracted display:inline-flex rule overrides the user-agent ordinary hidden display:none rule; hidden attr is forwarded but no restoring default rule takes precedence.",
+    "suggestedSolution": "Preserve ordinary native hidden behavior in default compiled action-root styles for Fab button and href forms, while treating hidden-until-found and explicit caller display overrides according to their separate contracts.",
+    "acceptanceCriteria": [
+      "hidden=true Fab button and href allocate no rendered geometry under default styles and are unavailable to user focus/hit testing/keyboard/ARIA queries.",
+      "Equivalent visible Fab controls remain styled and operable.",
+      "Three-engine bare native controls and real trusted input prove hidden behavior.",
+      "No unsupported polymorphic action-root fixture or caller display override is used to pass the regression."
+    ],
+    "regressionRecommendations": [
+      "Add a registered native-hidden requirement for both Fab overloads.",
+      "Compare client rects, actual Tab/native focus, ordinary role queries and trusted pointer/keyboard events against bare hidden controls.",
+      "Keep ordinary hidden separate from hidden-until-found and explicit display overrides."
+    ],
+    "affectedComponents": [
+      "Fab"
+    ]
+  },
+  {
+    "id": "FAB-QA-004",
+    "component": "Fab",
+    "title": "Fab disabled by a native fieldset still paints expanding press ripple",
+    "category": "bug",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "A Fab native button inside a disabled fieldset is correctly prevented from focus/click activation, but trusted pointerdown still creates visible expanding ripple ink. Equivalent explicitly disabled Fab suppresses ink. The mismatch reproduces in all three engines, while first-legend Fab and native href positive controls remain intentionally operable.",
+    "steps": [
+      "Place an ordinary Fab button in <fieldset disabled> outside the first legend, alongside a bare button.",
+      "Place an explicitly disabled Fab outside the fieldset and first-legend/href positive controls.",
+      "Hold the pointer on the fieldset-disabled Fab and compare rendered ripple/actual effective disabled state with the explicit-disabled Fab."
+    ],
+    "expected": "Native effective :disabled state suppresses press ripple as documented for disabled Fab/Button behavior; first-legend exemptions and anchors remain enabled.",
+    "actual": "The fieldset Fab matches :disabled=true but ownDisabled=false. Trusted pointerdown starts1visible ripple atopacity0.1 with native running animation and measurable painted darkening. Explicit disabled gets0ink. Native click/action count stays0 for both disabled buttons, and cleanup succeeds; this finding concerns feedback, not activation leakage.",
+    "environment": {
+      "os": "macOS arm64",
+      "browsers": [
+        "chromium 156.0.8078.4",
+        "firefox 157.0",
+        "webkit 27.2"
+      ],
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "node": "26.13.1",
+      "package": "@flaut-travel/react-md3e built public imports",
+      "harness": "native-contract-harness.html / fab-native-v1",
+      "dateUTC": "2026-11-28",
+      "dateEuropeKyiv": "2026-11-29"
+    },
+    "invariantIds": [
+      "FAB-NC02",
+      "FAB-M01",
+      "FAB-S01"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/form-elements.html#the-fieldset-element",
+        "note": "Effective native disabled state includes form controls in disabled fieldset, excluding the first legend."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/fab.md",
+        "note": "Fab reuses Button disabled/native/ripple behavior."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/button.md",
+        "note": "Ripple contract suppresses animation for disabled buttons."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/button/button.component.tsx#L36",
+        "note": "Ripple disable flag uses own disabled/loading/disableRipple booleans, not effective native fieldset state."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/fab/native-fieldset-contact.png",
+      "test-results/ui-review/2026-11-28/fab/native-fieldset-chromium-fieldset-fab-button-held.png",
+      "test-results/ui-review/2026-11-28/fab/native-fieldset-firefox-fieldset-fab-button-held.png",
+      "test-results/ui-review/2026-11-28/fab/native-fieldset-webkit-fieldset-fab-button-held.png",
+      "test-results/ui-review/2026-11-28/fab/native-fieldset-feedback-raw.json",
+      "test-results/ui-review/2026-11-28/fab/native-fieldset-pixel-control.json",
+      "test-results/ui-review/2026-11-28/fab/native-contract-control.json"
+    ],
+    "rootCause": "The inherited ripple controller receives only the component disabled/loading/disableRipple flags. A fieldset can make its native button effectively disabled while its own disabled prop/property remains false, so trusted pointerdown starts ink despite native action blocking.",
+    "suggestedSolution": "Gate ripple entry on the actionable native element's effective disabled state in addition to component flags. Preserve native first-legend exemption and href behavior; do not disable every descendant of a disabled fieldset.",
+    "acceptanceCriteria": [
+      "A Fab native button effectively disabled by fieldset starts no ripple on trusted pointerdown.",
+      "Explicit disabled remains suppressed, while first-legend native Fab buttons and href anchors preserve enabled behavior.",
+      "Native activation/focus blocking and post-release cleanup continue to work.",
+      "Three-engine controls verify actual feedback paint/animation and action counts separately."
+    ],
+    "regressionRecommendations": [
+      "Register fieldset-effective-disabled feedback criterion linked to native form integration.",
+      "Compare explicit disabled with ordinary button in disabled fieldset, first legend and href positive controls.",
+      "Check actual painted ink/state and native trusted input; a native click-blocking assertion alone cannot detect this defect."
+    ],
+    "affectedComponents": [
+      "Fab"
+    ]
+  }
+]

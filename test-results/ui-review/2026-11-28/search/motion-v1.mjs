@@ -1,0 +1,27 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { chromium,firefox,webkit } from '@playwright/test';
+import { recordMotion } from '../../../../packages/react-md3e/tests/browser/ui-quality/motion.ts';
+import { analyzeSpatialConstraints } from '../../../../packages/react-md3e/tests/browser/ui-quality/spatial.ts';
+const dir='test-results/ui-review/2026-11-28/search';const url='http://127.0.0.1:6206/'+dir+'/harness-v1.html';
+const targets={source:'[data-md3-search-anchor] [data-md3-search-bar]',sibling:'#sibling',popup:'[data-md3-search-view]',header:'[data-md3-search-header]',query:'[data-md3-search-view] [data-md3-search-input]',back:'[data-md3-search-back]',results:'[data-md3-search-results]'};
+const rules=[{id:'SRCH-08-query-header',target:'query',kind:'containment',boundary:'header'},{id:'SRCH-08-back-header',target:'back',kind:'containment',boundary:'header'},{id:'SRCH-08-query-viewport',target:'query',kind:'containment',boundary:'viewport'},{id:'SRCH-08-header-viewport',target:'header',kind:'containment',boundary:'viewport'},{id:'SRCH-08-results-below-header',target:'header',kind:'gap',other:'results',axis:'y',min:0,max:1000}];
+const result={startedAt:new Date().toISOString(),rules,options:{tolerancePx:1,maxFrameGapMs:50,minSamples:8},runs:[],errors:[]};
+const testInfo={outputDir:dir+'/raw',outputPath:name=>dir+'/raw/'+name,attach:async()=>{}};
+const analysis=(data,reduced)=>{const r=analyzeSpatialConstraints(data,rules,{tolerancePx:1,maxFrameGapMs:50,minSamples:reduced?2:8});const frames=data.frames.filter(f=>f.elements.header);const first=frames[0]?.elements.header,last=frames.at(-1)?.elements.header;const poses=frames.filter(f=>[f.elements.header.width-first.width,f.elements.header.width-last.width].every(n=>Math.abs(n)>1));return {...r,frames:data.frames.length,paired:frames.length,intermediateWidthPoses:poses.length,distinctWidths:new Set(poses.map(f=>f.elements.header.width.toFixed(2))).size,range:{width:[Math.min(...frames.map(f=>f.elements.header.width)),Math.max(...frames.map(f=>f.elements.header.width))],x:[Math.min(...frames.map(f=>f.elements.header.x)),Math.max(...frames.map(f=>f.elements.header.x))]},siblingExcursion:Math.max(...data.frames.map(f=>f.elements.sibling?Math.abs(f.elements.sibling.y-data.frames[0].elements.sibling.y):0))};};
+for(const [name,type]of Object.entries({chromium,firefox,webkit})){
+ const browser=await type.launch(name==='firefox'?{env:{...process.env,CFFIXED_USER_HOME:'/private/tmp/react-md3e-qa-firefox-search'}}:{});
+ const cases=name==='chromium'?[['docked','expressive',false,1280],['fullScreen','expressive',false,1280],['docked','standard',false,1280],['fullScreen','standard',false,1280],['auto','expressive',true,390],['docked','expressive',true,1280]]:[['docked','expressive',false,1280],['fullScreen','expressive',false,390],['auto','standard',true,390]];
+ for(const [layout,scheme,reduced,width]of cases){
+  const key=`${name}-${layout}-${scheme}-${reduced?'reduced':'normal'}-${width}`;
+  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:reduced?'reduce':'no-preference',recordVideo:{dir:dir+'/videos',size:{width,height:900}}});const page=await context.newPage();const run={key,browser:name,layout,scheme,reduced,width};
+  try{await page.goto(url+`?layout=${layout}&scheme=${scheme}&long`);await page.locator('[data-harness-version="search-v1"]').waitFor();await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(200);
+   let motion=await recordMotion(page,targets,360);run.openActionAt=await page.evaluate(()=>performance.now());await page.locator('[data-md3-search-anchor] [role=searchbox]').click();await page.waitForTimeout(1100);let data=await motion.stop(testInfo,key+'-open');run.open=analysis(data,reduced);run.endpoint=await page.locator('[data-md3-search-view]').evaluate(n=>{const box=n.getBoundingClientRect();return {x:box.x,y:box.y,width:box.width,height:box.height,viewport:{width:innerWidth,height:innerHeight},source:document.querySelector('[data-md3-search-anchor]').getBoundingClientRect().toJSON()};});
+   motion=await recordMotion(page,targets,360);run.closeActionAt=await page.evaluate(()=>performance.now());await page.keyboard.press('Escape');await page.waitForTimeout(1100);data=await motion.stop(testInfo,key+'-close');run.close=analysis(data,reduced);
+   motion=await recordMotion(page,targets,360);await page.keyboard.press('ArrowDown');await page.waitForTimeout(reduced?30:100);await page.keyboard.press('Escape');await page.waitForTimeout(reduced?30:80);await page.keyboard.type('Z');await page.waitForTimeout(1100);data=await motion.stop(testInfo,key+'-interrupt');run.interrupt=analysis(data,reduced);run.interruptedState=await page.evaluate(()=>({open:!!document.querySelector('[data-md3-search-view]:not([hidden])'),value:document.querySelector('[data-md3-search-view] [role=searchbox]')?.value,focus:document.activeElement.id,logs:window.qa.logs}));
+  }catch(e){run.error=e.stack;result.errors.push({key,error:e.stack});}
+  const video=page.video();await context.close();run.video=await video.path();result.runs.push(run);await fs.writeFile(dir+'/raw/motion-v1-summary.json',JSON.stringify(result,null,2));console.log(key,JSON.stringify({open:run.open,close:run.close,interrupt:run.interrupt,error:run.error}));
+ }
+ await browser.close();
+}
+result.finishedAt=new Date().toISOString();await fs.writeFile(dir+'/raw/motion-v1-summary.json',JSON.stringify(result,null,2));

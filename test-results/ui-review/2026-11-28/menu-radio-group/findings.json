@@ -1,0 +1,115 @@
+[
+  {
+    "id": "MRG-F01",
+    "component": "MenuRadioGroup",
+    "title": "Default flex styling overrides MenuRadioGroup’s native hidden attribute",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The public native div prop hidden is accepted and forwarded, but the default group class sets display:flex and leaves the hidden group painted, accessible and operable. This can expose settings a consumer intentionally hides. Reproduced in all three engines, against an equivalent bare hidden div, and through actual keyboard, mouse and emulated-touch input.",
+    "steps": [
+      "Render a Menu with an ordinary group followed by <MenuRadioGroup hidden label=\"Hidden setting\" defaultValue=\"secret\"><MenuRadioItem value=\"secret\">Private hidden choice</MenuRadioItem></MenuRadioGroup>.",
+      "Open the Menu through its button. The retained reproduction uses the built public package in harness.html?case=hidden&stay=1.",
+      "Press End and inspect focus and the menu accessibility snapshot.",
+      "Click the hidden choice, or tap it in a 390px mobile/touch context with a viewport meta tag; compare with an ordinary <div hidden> control."
+    ],
+    "expected": "A group in the native Hidden state has no visible box, is absent from the accessibility tree and menu traversal, and cannot receive ordinary mouse/touch activation; the bare hidden div control behaves that way.",
+    "actual": "All three engines retain hidden=true with computed display:flex and an approximately 209×90 CSS px group box. The named hidden group/item appears in the accessibility snapshot; End focuses secret and center hit testing reaches it. Actual emulated touch produces a trusted click with pointerType=touch. The bare hidden div is display:none and 0×0.",
+    "environment": "macOS arm64; Node26.13.1/Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; desktop1024×768 and Chromium390×640 coarse touch.",
+    "invariantIds": [
+      "MRG-09"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Living Standard updated27Nov2026, read29Nov2026; Hidden state and the author stylesheet responsibility to preserve it."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/menu/menu.types.ts#L91",
+        "note": "MenuRadioGroup inherits native div props through MenuGroupProps."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-radio-group/images/hidden-three-engines-contact.png",
+      "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-touch-hidden.png",
+      "test-results/ui-review/2026-11-28/menu-radio-group/controls-v2.json",
+      "test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.json",
+      "test-results/ui-review/2026-11-28/menu-radio-group/final-controls.json",
+      "test-results/ui-review/2026-11-28/menu-radio-group/harness-v1.tsx"
+    ],
+    "rootCause": "menu.styles.ts groupStyles sets display:flex without a hidden-state override. MenuRadioGroup applies that class while forwarding hidden; the author rule takes precedence over the browser’s ordinary hidden rendering rule. No consumer display override was applied to the hidden group.",
+    "suggestedSolution": "Preserve native hidden rendering in the group’s extracted styles, while keeping ordinary visible groups and grouped surfaces intact. Check shared group-style consumers before consolidating the fix.",
+    "acceptanceCriteria": [
+      "hidden=true groups have no painted layout box, AX entry or menu focus stop.",
+      "Mouse and touch cannot activate a child of a hidden group; hidden=false remains visible.",
+      "Verify both standard/grouped layouts and a runtime hidden toggle in Chromium, Firefox and WebKit."
+    ],
+    "regressionRecommendations": [
+      "Compare with an equivalent bare div hidden control using actual geometry, AX and End/arrow navigation.",
+      "Include an actual touch/mouse attempt rather than relying only on attribute presence.",
+      "Keep tests beside the Menu owner and register a native-visibility requirement."
+    ],
+    "affectedComponents": [
+      "MenuRadioGroup"
+    ]
+  },
+  {
+    "id": "MRG-I02",
+    "component": "MenuRadioGroup",
+    "title": "Investigate stretched menu group captions in WebKit native motion recordings",
+    "category": "investigation",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "investigation",
+    "description": "Screenshot-free WebKit normal-motion recordings repeatedly paint tall/narrow captions and option glyphs during opening. Actual DOM line boxes and text Range bounds remain stable, so green geometry assertions do not establish glyph-paint conformance. Separate screenshots show ordinary glyphs but also change the sampled animation pose, leaving browser/compositor/native-video-capture attribution unresolved. This is not reported as a confirmed product defect.",
+    "steps": [
+      "Run paint-controls.mts against the unmodified v1 harness in WebKit27.2 at640×600 with normal motion and loaded Roboto.",
+      "Review the two real-input opening cycles in the retained native video, decoded without resizing at25fps.",
+      "Compare paint-repeat-webkit-contact.png (e.g. f36/f38 and f68) and native-frames/webkit-normal/frame-030.png through frame-033.png with the settled pose.",
+      "Compare paint-controls.json Range/line-box/transform samples and the separate no-video screenshot controls."
+    ],
+    "expected": "Vertical Menu unfolding keeps group-caption glyph dimensions readable and stable, including expressive surface overshoot; actual paint and layout evidence should agree, or a documented recorder limitation should explain the discrepancy.",
+    "actual": "Native WebKit video shows elongated caption/item glyphs in multiple opening samples and both repeat cycles. The same text Range remains14.0625px tall and caption line box16px with loaded50012pxRoboto, while inverse transforms and menu scale change. Separate screenshots do not reproduce the elongation and cannot be treated as a clean same-pose control. Chromium/Firefox normal native sheets do not show this distortion. A single narrower first-visible Chromium reduced-motion native image also lacked a matching DOM-width change and was not reproduced in its bounded repeat.",
+    "environment": "macOS arm64 WebKit27.2; built public package; real clock; viewport/video/native frame640×600; video25fps; no screenshot activity during native recordings. Chromium reduced-motion control retained separately.",
+    "invariantIds": [
+      "MRG-07",
+      "MRG-06"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/menu.md#expressive-appearance-and-motion",
+        "note": "Public adaptation keeps caption/text dimensions while the surface unfolds vertically; supports the original paint invariant, not a no-overshoot policy."
+      },
+      {
+        "url": "https://m3.material.io/components/menus/guidelines",
+        "note": "Official living menu motion guidance accessed in actual Chromium29Nov2026; no exact Figma/native-video parity is claimed."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-radio-group/images/paint-repeat-webkit-contact.png",
+      "test-results/ui-review/2026-11-28/menu-radio-group/images/native-webkit-normal-contact.png",
+      "test-results/ui-review/2026-11-28/menu-radio-group/native-frames/webkit-normal/frame-031.png",
+      "test-results/ui-review/2026-11-28/menu-radio-group/images/webkit-paint-screenshot-90ms.png",
+      "test-results/ui-review/2026-11-28/menu-radio-group/paint-controls.json",
+      "test-results/ui-review/2026-11-28/menu-radio-group/native-motion-webkit-normal.json",
+      "test-results/ui-review/2026-11-28/menu-radio-group/paint-controls/webkit/page@82007addd400a434245a6d2348447720.webm",
+      "test-results/ui-review/2026-11-28/menu-radio-group/paint-native-metadata.json"
+    ],
+    "rootCause": "Unknown: WebKit paint/compositor behavior, inverse-scale custom-property synchronization, or the native video capture path remain competing explanations. DOM rectangle and Range evidence alone cannot decide.",
+    "suggestedSolution": "Use a headed browser or independent OS-level recording/display capture for the same real-clock fixture. Establish whether users see the distortion before changing implementation; then isolate the inverse-transform path or document a proven recorder limitation.",
+    "acceptanceCriteria": [
+      "Establish product-versus-recorder attribution with independent visual evidence.",
+      "If user-visible, retain a failing native-paint regression and independently reverify caption glyph size through opening/closing after correction.",
+      "Retain the existing allowed1.05 surface overshoot, paired geometry and normal/reduced contracts; do not substitute endpoint screenshots for intermediate review."
+    ],
+    "regressionRecommendations": [
+      "Keep actual text Range bounds and native-frame visual review alongside shared rectangle constraints.",
+      "Separate screenshot and video controls because screenshots changed the sampled WebKit animation pose.",
+      "Do not claim a motion PASS merely from adequate rAF cadence or a stable line box."
+    ],
+    "affectedComponents": [
+      "MenuRadioGroup"
+    ]
+  }
+]

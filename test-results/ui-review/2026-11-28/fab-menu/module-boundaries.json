@@ -1,0 +1,5 @@
+{
+  "rootFirst": "import { Button } from \"./components/button/button.component.js\";\nimport { Fab } from \"./components/fab/fab.component.js\";\nimport { ExtendedFab } from \"./components/extended-fab/extended-fab.component.js\";\nimport { FabMenu } from \"./components/fab-menu/fab-menu.component.js\";\nimport { FabMenuItem } from \"./components/fab-menu/fab-menu-item/fab-menu-item.component.js\";\nimport { SplitButton } from \"",
+  "menuFirst": "\"use client\";\nimport { jsx, jsxs } from \"react/jsx-runtime\";\nimport { useState } from \"react\";\nimport { FabButton } from \"../fab-button/fab-button.component.js\";\nimport { Menu } from \"../menu/menu.component.js\";\nimport { fabMenuItems, indexFabMenuItems } from \"./fab-menu.helpers.js\";\nimport { fabMenuIcons, fabMenuToggle, fabMenuPopup, fabMenuRoot } from \"./fab-menu.styles.js\";\nfunction FabMenu({\n ",
+  "note": "Raw Node react-server dynamic import failed in use-ripple.hook useEffect export; this runtime does not interpret use-client boundaries and is not equivalent to Next RSC bundling. Production Next server composition was exercised separately."
+}

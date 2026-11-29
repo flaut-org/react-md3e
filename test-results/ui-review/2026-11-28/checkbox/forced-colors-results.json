@@ -1,0 +1,537 @@
+{
+  "startedAt": "2026-11-28T22:17:35.444Z",
+  "browsers": {
+    "chromium": {
+      "version": "156.0.8078.4",
+      "forced": true,
+      "colors": {
+        "Canvas": "rgb(255, 255, 255)",
+        "CanvasText": "rgb(0, 0, 0)",
+        "Highlight": "rgba(5, 0, 73, 0.8)",
+        "HighlightText": "rgb(255, 255, 255)",
+        "GrayText": "rgb(96, 0, 0)"
+      },
+      "states": [
+        {
+          "id": "uncontrolled",
+          "selected": "false",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "initial-true",
+          "selected": "true",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(5, 0, 73, 0.8)",
+          "border": "rgba(5, 0, 73, 0.8)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "controlled",
+          "selected": "false",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "fixed-false",
+          "selected": "false",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "fixed-true",
+          "selected": "true",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(5, 0, 73, 0.8)",
+          "border": "rgba(5, 0, 73, 0.8)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "veto",
+          "selected": "false",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "mixed-false",
+          "selected": "true",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(5, 0, 73, 0.8)",
+          "border": "rgba(5, 0, 73, 0.8)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "mixed-true",
+          "selected": "true",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(5, 0, 73, 0.8)",
+          "border": "rgba(5, 0, 73, 0.8)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "mixed-clear",
+          "selected": "true",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(5, 0, 73, 0.8)",
+          "border": "rgba(5, 0, 73, 0.8)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "disabled",
+          "selected": "false",
+          "error": "false",
+          "disabled": "true",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(96, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "disabled-checked",
+          "selected": "true",
+          "error": "false",
+          "disabled": "true",
+          "bg": "rgb(96, 0, 0)",
+          "border": "rgb(96, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "disabled-mixed",
+          "selected": "true",
+          "error": "false",
+          "disabled": "true",
+          "bg": "rgb(96, 0, 0)",
+          "border": "rgb(96, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "readonly",
+          "selected": "true",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(5, 0, 73, 0.8)",
+          "border": "rgba(5, 0, 73, 0.8)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "error",
+          "selected": "false",
+          "error": "true",
+          "disabled": "false",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(168, 54, 75)",
+          "color": "rgb(255, 247, 247)",
+          "adjust": "none"
+        },
+        {
+          "id": "error-checked",
+          "selected": "true",
+          "error": "true",
+          "disabled": "false",
+          "bg": "rgb(168, 54, 75)",
+          "border": "rgb(168, 54, 75)",
+          "color": "rgb(255, 247, 247)",
+          "adjust": "none"
+        },
+        {
+          "id": "error-mixed",
+          "selected": "true",
+          "error": "true",
+          "disabled": "false",
+          "bg": "rgb(168, 54, 75)",
+          "border": "rgb(168, 54, 75)",
+          "color": "rgb(255, 247, 247)",
+          "adjust": "none"
+        },
+        {
+          "id": "no-ripple",
+          "selected": "false",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        }
+      ]
+    },
+    "firefox": {
+      "version": "157.0",
+      "forced": true,
+      "colors": {
+        "Canvas": "rgb(255, 255, 255)",
+        "CanvasText": "rgb(0, 0, 0)",
+        "Highlight": "rgb(51, 153, 255)",
+        "HighlightText": "rgb(255, 255, 255)",
+        "GrayText": "rgb(109, 109, 109)"
+      },
+      "states": [
+        {
+          "id": "uncontrolled",
+          "selected": "false",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "initial-true",
+          "selected": "true",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgb(51, 153, 255)",
+          "border": "rgb(51, 153, 255)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "controlled",
+          "selected": "false",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "fixed-false",
+          "selected": "false",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "fixed-true",
+          "selected": "true",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgb(51, 153, 255)",
+          "border": "rgb(51, 153, 255)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "veto",
+          "selected": "false",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "mixed-false",
+          "selected": "true",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgb(51, 153, 255)",
+          "border": "rgb(51, 153, 255)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "mixed-true",
+          "selected": "true",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgb(51, 153, 255)",
+          "border": "rgb(51, 153, 255)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "mixed-clear",
+          "selected": "true",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgb(51, 153, 255)",
+          "border": "rgb(51, 153, 255)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "disabled",
+          "selected": "false",
+          "error": "false",
+          "disabled": "true",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(109, 109, 109)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "disabled-checked",
+          "selected": "true",
+          "error": "false",
+          "disabled": "true",
+          "bg": "rgb(109, 109, 109)",
+          "border": "rgb(109, 109, 109)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "disabled-mixed",
+          "selected": "true",
+          "error": "false",
+          "disabled": "true",
+          "bg": "rgb(109, 109, 109)",
+          "border": "rgb(109, 109, 109)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "readonly",
+          "selected": "true",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgb(51, 153, 255)",
+          "border": "rgb(51, 153, 255)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        },
+        {
+          "id": "error",
+          "selected": "false",
+          "error": "true",
+          "disabled": "false",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(168, 54, 75)",
+          "color": "rgb(255, 247, 247)",
+          "adjust": "none"
+        },
+        {
+          "id": "error-checked",
+          "selected": "true",
+          "error": "true",
+          "disabled": "false",
+          "bg": "rgb(168, 54, 75)",
+          "border": "rgb(168, 54, 75)",
+          "color": "rgb(255, 247, 247)",
+          "adjust": "none"
+        },
+        {
+          "id": "error-mixed",
+          "selected": "true",
+          "error": "true",
+          "disabled": "false",
+          "bg": "rgb(168, 54, 75)",
+          "border": "rgb(168, 54, 75)",
+          "color": "rgb(255, 247, 247)",
+          "adjust": "none"
+        },
+        {
+          "id": "no-ripple",
+          "selected": "false",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "adjust": "none"
+        }
+      ]
+    },
+    "webkit": {
+      "version": "27.2",
+      "forced": true,
+      "colors": {
+        "Canvas": "rgb(255, 255, 255)",
+        "CanvasText": "rgb(0, 0, 0)",
+        "Highlight": "rgba(128, 188, 254, 0.6)",
+        "HighlightText": "rgb(0, 0, 0)",
+        "GrayText": "rgba(0, 0, 0, 0.247)"
+      },
+      "states": [
+        {
+          "id": "uncontrolled",
+          "selected": "false",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "id": "initial-true",
+          "selected": "true",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(128, 188, 254, 0.6)",
+          "border": "rgba(128, 188, 254, 0.6)",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "id": "controlled",
+          "selected": "false",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "id": "fixed-false",
+          "selected": "false",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "id": "fixed-true",
+          "selected": "true",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(128, 188, 254, 0.6)",
+          "border": "rgba(128, 188, 254, 0.6)",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "id": "veto",
+          "selected": "false",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "id": "mixed-false",
+          "selected": "true",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(128, 188, 254, 0.6)",
+          "border": "rgba(128, 188, 254, 0.6)",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "id": "mixed-true",
+          "selected": "true",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(128, 188, 254, 0.6)",
+          "border": "rgba(128, 188, 254, 0.6)",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "id": "mixed-clear",
+          "selected": "true",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(128, 188, 254, 0.6)",
+          "border": "rgba(128, 188, 254, 0.6)",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "id": "disabled",
+          "selected": "false",
+          "error": "false",
+          "disabled": "true",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgba(0, 0, 0, 0.247)",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "id": "disabled-checked",
+          "selected": "true",
+          "error": "false",
+          "disabled": "true",
+          "bg": "rgba(0, 0, 0, 0.247)",
+          "border": "rgba(0, 0, 0, 0.247)",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "id": "disabled-mixed",
+          "selected": "true",
+          "error": "false",
+          "disabled": "true",
+          "bg": "rgba(0, 0, 0, 0.247)",
+          "border": "rgba(0, 0, 0, 0.247)",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "id": "readonly",
+          "selected": "true",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(128, 188, 254, 0.6)",
+          "border": "rgba(128, 188, 254, 0.6)",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "id": "error",
+          "selected": "false",
+          "error": "true",
+          "disabled": "false",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(168, 54, 75)",
+          "color": "rgb(255, 247, 247)"
+        },
+        {
+          "id": "error-checked",
+          "selected": "true",
+          "error": "true",
+          "disabled": "false",
+          "bg": "rgb(168, 54, 75)",
+          "border": "rgb(168, 54, 75)",
+          "color": "rgb(255, 247, 247)"
+        },
+        {
+          "id": "error-mixed",
+          "selected": "true",
+          "error": "true",
+          "disabled": "false",
+          "bg": "rgb(168, 54, 75)",
+          "border": "rgb(168, 54, 75)",
+          "color": "rgb(255, 247, 247)"
+        },
+        {
+          "id": "no-ripple",
+          "selected": "false",
+          "error": "false",
+          "disabled": "false",
+          "bg": "rgba(0, 0, 0, 0)",
+          "border": "rgb(0, 0, 0)",
+          "color": "rgb(0, 0, 0)"
+        }
+      ]
+    }
+  }
+}

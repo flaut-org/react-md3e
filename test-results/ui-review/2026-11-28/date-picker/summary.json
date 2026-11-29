@@ -1,0 +1,150 @@
+{
+  "component": "DatePicker",
+  "slug": "date-picker",
+  "worktreeHead": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "discoverySavedAt": "2026-11-29T22:13:22.578Z",
+  "firstUiCheckAt": "2026-11-29T22:14:48.319Z",
+  "completedAt": "2026-11-29T22:30:23.820Z",
+  "initialInventorySha256": "fca8c68fa3892abd985040273d3b3422954ca39588c141451bd2b16d14a39062",
+  "overallResult": "FAIL",
+  "browsers": [
+    {
+      "name": "Chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "Firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "WebKit",
+      "version": "27.2"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": "DPK-01/02 core lifecycle/ownership PASS; DPK-03 cancelled reset FAIL (F01). audit-v1/v2.json, cross-browser-v2.json."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": "Draft cancel/accept/invalid modes and settled focus PASS; prevented reset silently reverts date (F01), late container first/reopen wrong scope (F03)."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": "Viewed anatomy/theme/RTL/native frames; compact calendar compresses and circles overlap (F02); exact Figma/image-spec parity UNVERIFIED."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "evidence": "DPK-08: actual15 normal intermediate poses; zero sampled violations. Entry max gaps71.3/69.3ms exceed unchanged50ms; native frames viewed, no sub-frame certainty. Mode/exit/rapid narrower recordings adequate."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": "DPK-05/06 compact full-calendar width FAIL(F02). Roomy motion sampled spatial bounds hold; entry sampling has limits."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": "Corrected-document axe0; names/grid one tab stop/modes tested; compact target size violates MD3/local48px contract(F02). AT/physical-device checks UNVERIFIED."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "UNVERIFIED",
+      "evidence": "Fresh pointer/keyboard entry, Alt+Down, Space, arrows, Escape,100ms Tab/Shift+Tab trails and detached exit return PASS. Unspaced original Tab burst transient guard/body observation not fully attributed."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "FAIL",
+      "evidence": "Actual emulated taps/input/calendar accept succeeded; compact touch targets FAIL(F02). Physical devices/keyboards UNVERIFIED."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "evidence": "320×640/700,359/360/376×700,600×480/700,900×360,1280×900 and open resize tested. Width fit FAIL(F02); short input fallback/recovery PASS."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": "Native cancelled reset F01 and late custom container F03. Hidden transformed ancestor/outer Dialog/portal hit testing and top-first dismissal narrow PASS."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "FAIL",
+      "evidence": "Material light/dark, expressive Arabic RTL and forest standard tested. Late host loses requested theme F03. Forced colors and exhaustive override combinations UNVERIFIED."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": "Arabic inherited RTL screenshot viewed; ArrowRight fromFeb28 focusesFeb27, Enter+OK storesISO2024-02-27 (final-checks.json). Narrow tested scope."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "Production Next/date-pickers HTML has Server picker/date; JS-disabled field02/29/2024/font16/no overlay; real hydrated selection and console clean."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": "Actual server-authored Next route imports public client DatePicker; HTTP200text/x-component contains client reference; streamed DatePicker field02/29/2024. Interactive client boundary only; no server-purity claim."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": "Chromium156.0.8078.4, Firefox157.0, WebKit27.2 core select/accept and compact checks executed; cancelled reset + compact compression corroborated all3. macOS emulation only."
+    }
+  ],
+  "findingsCount": 3,
+  "findingsBySeverity": {
+    "medium": 3
+  },
+  "methodologyGaps": [
+    "Effective pseudo-element hit areas cannot be inferred from visual BCR; corrected after raw failure.",
+    "Native exit completion must precede restoration assertions;350ms was premature.",
+    "Own diagnostic missing html lang caused original axe failure; corrected immutable HTML, rule unchanged.",
+    "Reduced rapid waitForFunction options were originally supplied as argument; original truncated evidence retained; corrected branch runs without requiring reduced animation.",
+    "Vite immutable harness versions and marker/actual viewport/no error-overlay gates used; first host control had ref commit-order mistake, corrected and retained raw results.",
+    "ffmpeg1011 lacked VP9 decoder and system Python lacked PIL; matching installed ffmpeg1013 and browser canvas contact assembly succeeded.",
+    "Initial external-update control obscured by popup; scheduled ordinary consumer update corrects fixture."
+  ],
+  "unverified": [
+    "Entry motion coverage beyond sampled frames: unchanged50ms cadence limit exceeded on original and clean real-clock runs.",
+    "Unspaced Tab burst transient focus guard/body behavior attribution;100ms paced keyboard trails and actual detached return pass.",
+    "Figma parity and official image-embedded detailed numeric parity (not claimed).",
+    "Physical mobile devices/keyboards, assistive-technology matrix, forced colors, exhaustive native attributes/first-legend exception and prop Cartesian product.",
+    "Default Temporal callback representation was not explicitly asserted; ISO callback/lifecycle representation exercised.",
+    "Velocity-preserving retargeting, CI/canonical screenshot equality and baseline human signoff.",
+    "Fixes and post-fix independent re-verification: no fixes authorized/applied."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/date-picker/storybook-modal.png",
+    "test-results/ui-review/2026-11-28/date-picker/harness-modal.png",
+    "test-results/ui-review/2026-11-28/date-picker/cancelled-reset-after.png",
+    "test-results/ui-review/2026-11-28/date-picker/dark-rtl.png",
+    "test-results/ui-review/2026-11-28/date-picker/short.png",
+    "test-results/ui-review/2026-11-28/date-picker/compact.png",
+    "test-results/ui-review/2026-11-28/date-picker/long-uk.png",
+    "test-results/ui-review/2026-11-28/date-picker/compact-320-targets.png",
+    "test-results/ui-review/2026-11-28/date-picker/container-early.png",
+    "test-results/ui-review/2026-11-28/date-picker/container-late.png",
+    "test-results/ui-review/2026-11-28/date-picker/native-normal-contact.png",
+    "test-results/ui-review/2026-11-28/date-picker/native-reduced-contact.png",
+    "test-results/ui-review/2026-11-28/date-picker/native-mode-exit-contact.png",
+    "test-results/ui-review/2026-11-28/date-picker/integration-contact.png",
+    "test-results/ui-review/2026-11-28/date-picker/cross-compact-contact.png",
+    "test-results/ui-review/2026-11-28/date-picker/native-frames/normal-0.64.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/date-picker/source-local/",
+    "test-results/ui-review/2026-11-28/date-picker/production-server.html",
+    "test-results/ui-review/2026-11-28/date-picker/production-rsc.txt"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/date-picker/source-access-control.json"
+  ],
+  "servicesClosed": "All own browser/context processes and bounded diagnostic commands completed; shared services untouched."
+}

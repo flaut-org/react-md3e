@@ -1,0 +1,982 @@
+{
+  "startedAt": "2026-11-29T18:09:05.737Z",
+  "cases": [
+    {
+      "browser": "chromium",
+      "id": "react",
+      "before": "Edited",
+      "expected": "Edited",
+      "status": "FAIL",
+      "states": [
+        {
+          "selector": "react-bar input",
+          "value": "Initial",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "react-bare",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "react-base",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "react-controlled input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        }
+      ],
+      "formData": [
+        [
+          "q",
+          "Initial"
+        ],
+        [
+          "bare",
+          "Edited"
+        ],
+        [
+          "base",
+          "Edited"
+        ],
+        [
+          "controlled",
+          "Edited"
+        ]
+      ],
+      "logs": [
+        {
+          "kind": "after reset dispatch microtask",
+          "defaultPrevented": false
+        },
+        {
+          "time": 375.7999999523163,
+          "kind": "React reset",
+          "id": "react",
+          "defaultPrevented": false
+        },
+        {
+          "time": 375.7999999523163,
+          "kind": "React prevented",
+          "id": "react",
+          "defaultPrevented": true
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "id": "native",
+      "before": "Edited",
+      "expected": "Edited",
+      "status": "FAIL",
+      "states": [
+        {
+          "selector": "native-bar input",
+          "value": "Initial",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "native-bare",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "native-base",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "native-controlled input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        }
+      ],
+      "formData": [
+        [
+          "q",
+          "Initial"
+        ],
+        [
+          "bare",
+          "Edited"
+        ],
+        [
+          "base",
+          "Edited"
+        ],
+        [
+          "controlled",
+          "Edited"
+        ]
+      ],
+      "logs": [
+        {
+          "kind": "native listener before prevent",
+          "defaultPrevented": false
+        },
+        {
+          "kind": "native listener prevented",
+          "defaultPrevented": true
+        },
+        {
+          "kind": "after reset dispatch microtask",
+          "defaultPrevented": true
+        },
+        {
+          "time": 261.80000001192093,
+          "kind": "React reset",
+          "id": "native",
+          "defaultPrevented": true
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "id": "capture",
+      "before": "Edited",
+      "expected": "Edited",
+      "status": "PASS",
+      "states": [
+        {
+          "selector": "capture-bar input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        },
+        {
+          "selector": "capture-bare",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "capture-base",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "capture-controlled input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        }
+      ],
+      "formData": [
+        [
+          "q",
+          "Edited"
+        ],
+        [
+          "bare",
+          "Edited"
+        ],
+        [
+          "base",
+          "Edited"
+        ],
+        [
+          "controlled",
+          "Edited"
+        ]
+      ],
+      "logs": [
+        {
+          "kind": "native listener before prevent",
+          "defaultPrevented": false
+        },
+        {
+          "kind": "native listener prevented",
+          "defaultPrevented": true
+        },
+        {
+          "kind": "after reset dispatch microtask",
+          "defaultPrevented": true
+        },
+        {
+          "time": 260.80000001192093,
+          "kind": "React reset",
+          "id": "capture",
+          "defaultPrevented": true
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "id": "program",
+      "before": "Edited",
+      "expected": "Edited",
+      "status": "PASS",
+      "states": [
+        {
+          "selector": "program-bar input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        },
+        {
+          "selector": "program-bare",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "program-base",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "program-controlled input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        }
+      ],
+      "formData": [
+        [
+          "q",
+          "Edited"
+        ],
+        [
+          "bare",
+          "Edited"
+        ],
+        [
+          "base",
+          "Edited"
+        ],
+        [
+          "controlled",
+          "Edited"
+        ]
+      ],
+      "logs": [
+        {
+          "kind": "native listener before prevent",
+          "defaultPrevented": false
+        },
+        {
+          "kind": "native listener prevented",
+          "defaultPrevented": true
+        },
+        {
+          "time": 240.80000001192093,
+          "kind": "React reset",
+          "id": "program",
+          "defaultPrevented": true
+        },
+        {
+          "kind": "after reset dispatch microtask",
+          "defaultPrevented": true
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "id": "ordinary",
+      "before": "Edited",
+      "expected": "Initial",
+      "status": "PASS",
+      "states": [
+        {
+          "selector": "ordinary-bar input",
+          "value": "Initial",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "ordinary-bare",
+          "value": "Initial",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "ordinary-base",
+          "value": "Initial",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "ordinary-controlled input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        }
+      ],
+      "formData": [
+        [
+          "q",
+          "Initial"
+        ],
+        [
+          "bare",
+          "Initial"
+        ],
+        [
+          "base",
+          "Initial"
+        ],
+        [
+          "controlled",
+          "Edited"
+        ]
+      ],
+      "logs": [
+        {
+          "kind": "after reset dispatch microtask",
+          "defaultPrevented": false
+        },
+        {
+          "time": 261.5,
+          "kind": "React reset",
+          "id": "ordinary",
+          "defaultPrevented": false
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "id": "react",
+      "before": "Edited",
+      "expected": "Edited",
+      "status": "FAIL",
+      "states": [
+        {
+          "selector": "react-bar input",
+          "value": "Initial",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "react-bare",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "react-base",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "react-controlled input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        }
+      ],
+      "formData": [
+        [
+          "q",
+          "Initial"
+        ],
+        [
+          "bare",
+          "Edited"
+        ],
+        [
+          "base",
+          "Edited"
+        ],
+        [
+          "controlled",
+          "Edited"
+        ]
+      ],
+      "logs": [
+        {
+          "kind": "after reset dispatch microtask",
+          "defaultPrevented": false
+        },
+        {
+          "time": 591,
+          "kind": "React reset",
+          "id": "react",
+          "defaultPrevented": false
+        },
+        {
+          "time": 591,
+          "kind": "React prevented",
+          "id": "react",
+          "defaultPrevented": true
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "id": "native",
+      "before": "Edited",
+      "expected": "Edited",
+      "status": "FAIL",
+      "states": [
+        {
+          "selector": "native-bar input",
+          "value": "Initial",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "native-bare",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "native-base",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "native-controlled input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        }
+      ],
+      "formData": [
+        [
+          "q",
+          "Initial"
+        ],
+        [
+          "bare",
+          "Edited"
+        ],
+        [
+          "base",
+          "Edited"
+        ],
+        [
+          "controlled",
+          "Edited"
+        ]
+      ],
+      "logs": [
+        {
+          "kind": "native listener before prevent",
+          "defaultPrevented": false
+        },
+        {
+          "kind": "native listener prevented",
+          "defaultPrevented": true
+        },
+        {
+          "kind": "after reset dispatch microtask",
+          "defaultPrevented": true
+        },
+        {
+          "time": 434,
+          "kind": "React reset",
+          "id": "native",
+          "defaultPrevented": true
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "id": "capture",
+      "before": "Edited",
+      "expected": "Edited",
+      "status": "PASS",
+      "states": [
+        {
+          "selector": "capture-bar input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        },
+        {
+          "selector": "capture-bare",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "capture-base",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "capture-controlled input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        }
+      ],
+      "formData": [
+        [
+          "q",
+          "Edited"
+        ],
+        [
+          "bare",
+          "Edited"
+        ],
+        [
+          "base",
+          "Edited"
+        ],
+        [
+          "controlled",
+          "Edited"
+        ]
+      ],
+      "logs": [
+        {
+          "kind": "native listener before prevent",
+          "defaultPrevented": false
+        },
+        {
+          "kind": "native listener prevented",
+          "defaultPrevented": true
+        },
+        {
+          "kind": "after reset dispatch microtask",
+          "defaultPrevented": true
+        },
+        {
+          "time": 411,
+          "kind": "React reset",
+          "id": "capture",
+          "defaultPrevented": true
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "id": "program",
+      "before": "Edited",
+      "expected": "Edited",
+      "status": "PASS",
+      "states": [
+        {
+          "selector": "program-bar input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        },
+        {
+          "selector": "program-bare",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "program-base",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "program-controlled input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        }
+      ],
+      "formData": [
+        [
+          "q",
+          "Edited"
+        ],
+        [
+          "bare",
+          "Edited"
+        ],
+        [
+          "base",
+          "Edited"
+        ],
+        [
+          "controlled",
+          "Edited"
+        ]
+      ],
+      "logs": [
+        {
+          "kind": "native listener before prevent",
+          "defaultPrevented": false
+        },
+        {
+          "kind": "native listener prevented",
+          "defaultPrevented": true
+        },
+        {
+          "time": 482,
+          "kind": "React reset",
+          "id": "program",
+          "defaultPrevented": true
+        },
+        {
+          "kind": "after reset dispatch microtask",
+          "defaultPrevented": true
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "id": "ordinary",
+      "before": "Edited",
+      "expected": "Initial",
+      "status": "PASS",
+      "states": [
+        {
+          "selector": "ordinary-bar input",
+          "value": "Initial",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "ordinary-bare",
+          "value": "Initial",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "ordinary-base",
+          "value": "Initial",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "ordinary-controlled input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        }
+      ],
+      "formData": [
+        [
+          "q",
+          "Initial"
+        ],
+        [
+          "bare",
+          "Initial"
+        ],
+        [
+          "base",
+          "Initial"
+        ],
+        [
+          "controlled",
+          "Edited"
+        ]
+      ],
+      "logs": [
+        {
+          "kind": "after reset dispatch microtask",
+          "defaultPrevented": false
+        },
+        {
+          "time": 449,
+          "kind": "React reset",
+          "id": "ordinary",
+          "defaultPrevented": false
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "id": "react",
+      "before": "Edited",
+      "expected": "Edited",
+      "status": "FAIL",
+      "states": [
+        {
+          "selector": "react-bar input",
+          "value": "Initial",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "react-bare",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "react-base",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "react-controlled input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        }
+      ],
+      "formData": [
+        [
+          "q",
+          "Initial"
+        ],
+        [
+          "bare",
+          "Edited"
+        ],
+        [
+          "base",
+          "Edited"
+        ],
+        [
+          "controlled",
+          "Edited"
+        ]
+      ],
+      "logs": [
+        {
+          "kind": "after reset dispatch microtask",
+          "defaultPrevented": false
+        },
+        {
+          "time": 573,
+          "kind": "React reset",
+          "id": "react",
+          "defaultPrevented": false
+        },
+        {
+          "time": 573,
+          "kind": "React prevented",
+          "id": "react",
+          "defaultPrevented": true
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "id": "native",
+      "before": "Edited",
+      "expected": "Edited",
+      "status": "FAIL",
+      "states": [
+        {
+          "selector": "native-bar input",
+          "value": "Initial",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "native-bare",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "native-base",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "native-controlled input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        }
+      ],
+      "formData": [
+        [
+          "q",
+          "Initial"
+        ],
+        [
+          "bare",
+          "Edited"
+        ],
+        [
+          "base",
+          "Edited"
+        ],
+        [
+          "controlled",
+          "Edited"
+        ]
+      ],
+      "logs": [
+        {
+          "kind": "native listener before prevent",
+          "defaultPrevented": false
+        },
+        {
+          "kind": "native listener prevented",
+          "defaultPrevented": true
+        },
+        {
+          "kind": "after reset dispatch microtask",
+          "defaultPrevented": true
+        },
+        {
+          "time": 377,
+          "kind": "React reset",
+          "id": "native",
+          "defaultPrevented": true
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "id": "capture",
+      "before": "Edited",
+      "expected": "Edited",
+      "status": "PASS",
+      "states": [
+        {
+          "selector": "capture-bar input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        },
+        {
+          "selector": "capture-bare",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "capture-base",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "capture-controlled input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        }
+      ],
+      "formData": [
+        [
+          "q",
+          "Edited"
+        ],
+        [
+          "bare",
+          "Edited"
+        ],
+        [
+          "base",
+          "Edited"
+        ],
+        [
+          "controlled",
+          "Edited"
+        ]
+      ],
+      "logs": [
+        {
+          "kind": "native listener before prevent",
+          "defaultPrevented": false
+        },
+        {
+          "kind": "native listener prevented",
+          "defaultPrevented": true
+        },
+        {
+          "kind": "after reset dispatch microtask",
+          "defaultPrevented": true
+        },
+        {
+          "time": 412,
+          "kind": "React reset",
+          "id": "capture",
+          "defaultPrevented": true
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "id": "program",
+      "before": "Edited",
+      "expected": "Edited",
+      "status": "PASS",
+      "states": [
+        {
+          "selector": "program-bar input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        },
+        {
+          "selector": "program-bare",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "program-base",
+          "value": "Edited",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "program-controlled input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        }
+      ],
+      "formData": [
+        [
+          "q",
+          "Edited"
+        ],
+        [
+          "bare",
+          "Edited"
+        ],
+        [
+          "base",
+          "Edited"
+        ],
+        [
+          "controlled",
+          "Edited"
+        ]
+      ],
+      "logs": [
+        {
+          "kind": "native listener before prevent",
+          "defaultPrevented": false
+        },
+        {
+          "kind": "native listener prevented",
+          "defaultPrevented": true
+        },
+        {
+          "time": 390,
+          "kind": "React reset",
+          "id": "program",
+          "defaultPrevented": true
+        },
+        {
+          "kind": "after reset dispatch microtask",
+          "defaultPrevented": true
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "id": "ordinary",
+      "before": "Edited",
+      "expected": "Initial",
+      "status": "PASS",
+      "states": [
+        {
+          "selector": "ordinary-bar input",
+          "value": "Initial",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "ordinary-bare",
+          "value": "Initial",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "ordinary-base",
+          "value": "Initial",
+          "defaultValue": "Initial"
+        },
+        {
+          "selector": "ordinary-controlled input",
+          "value": "Edited",
+          "defaultValue": "Edited"
+        }
+      ],
+      "formData": [
+        [
+          "q",
+          "Initial"
+        ],
+        [
+          "bare",
+          "Initial"
+        ],
+        [
+          "base",
+          "Initial"
+        ],
+        [
+          "controlled",
+          "Edited"
+        ]
+      ],
+      "logs": [
+        {
+          "kind": "after reset dispatch microtask",
+          "defaultPrevented": false
+        },
+        {
+          "time": 424,
+          "kind": "React reset",
+          "id": "ordinary",
+          "defaultPrevented": false
+        }
+      ]
+    }
+  ],
+  "console": [],
+  "finishedAt": "2026-11-29T18:09:15.421Z"
+}

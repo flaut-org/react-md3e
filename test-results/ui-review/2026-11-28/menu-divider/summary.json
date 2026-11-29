@@ -1,0 +1,315 @@
+{
+  "component": "MenuDivider",
+  "slug": "menu-divider",
+  "reviewer": "/root/qa_menu_divider",
+  "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "discoverySavedAt": "2026-11-29T17:55:53.279Z",
+  "firstUiCheckAt": "2026-11-29T18:00:39.076Z",
+  "initialInventorySha256": "e512910c4e3c6f8e7b06a689e473862e839e42657d77267adb3460a412fbe208",
+  "completedAt": "2026-11-29T18:16:25.435Z",
+  "overallResult": "UNVERIFIED",
+  "confirmedDefects": 0,
+  "findingsCount": 0,
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "os": "macOS27.2.1 build26B131",
+      "architecture": "arm64",
+      "playwright": "1.64.1"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "os": "macOS27.2.1 build26B131",
+      "architecture": "arm64",
+      "playwright": "1.64.1",
+      "firefoxControl": "Per-agent CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-menu-divider"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "os": "macOS27.2.1 build26B131",
+      "architecture": "arm64",
+      "playwright": "1.64.1"
+    }
+  ],
+  "checklist": {
+    "Functional correctness": {
+      "status": "PASS",
+      "invariantIds": [
+        "MDIV-01",
+        "MDIV-05",
+        "MDIV-06",
+        "MDIV-07"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-divider/raw-results.json",
+        "test-results/ui-review/2026-11-28/menu-divider/investigation-results.json"
+      ],
+      "limits": "Static/native props and consumer hidden/parent lifecycle; form/value/reset/disabled state is not applicable."
+    },
+    "Behavioral correctness": {
+      "status": "PASS",
+      "invariantIds": [
+        "MDIV-05",
+        "MDIV-07",
+        "MDIV-08"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-divider/raw-results.json",
+        "test-results/ui-review/2026-11-28/menu-divider/interruption-results.json"
+      ],
+      "limits": "Own passive behavior; not full Menu/Dialog behavior certification."
+    },
+    "Visual correctness": {
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "MDIV-02",
+        "MDIV-04"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-divider/viewed-images.json",
+        "test-results/ui-review/2026-11-28/menu-divider/forced-line-control.json"
+      ],
+      "limits": "Viewed line appearance proven in exercised states; exact Expressive spacing/vibrant token and genuine WebKit forced palette not established."
+    },
+    "Motion correctness": {
+      "status": "PASS",
+      "invariantIds": [
+        "MDIV-08"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-divider/motion-expressive-normal.json",
+        "test-results/ui-review/2026-11-28/menu-divider/motion-standard-normal.json",
+        "test-results/ui-review/2026-11-28/menu-divider/motion-expressive-reduced.json",
+        "test-results/ui-review/2026-11-28/menu-divider/interruption-results.json",
+        "test-results/ui-review/2026-11-28/menu-divider/native-frame-metadata.json",
+        "test-results/ui-review/2026-11-28/menu-divider/native-frame-phase2-metadata.json",
+        "test-results/ui-review/2026-11-28/menu-divider/native-frame-interruption-metadata.json"
+      ],
+      "limits": "Chromium actual paired parent-coupling with normal/reduced/native-frame evidence. Standalone divider motion N/A. Firefox/WebKit intermediate-motion fidelity and sub-frame behavior UNVERIFIED."
+    },
+    "Layout stability": {
+      "status": "PASS",
+      "invariantIds": [
+        "MDIV-02",
+        "MDIV-03",
+        "MDIV-08"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-divider/raw-results.json",
+        "test-results/ui-review/2026-11-28/menu-divider/investigation-results.json"
+      ],
+      "limits": "Planned settled layouts in3engines and sampled Chromium parent motion; no every-frame/sub-frame claim."
+    },
+    "Accessibility": {
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "MDIV-01",
+        "MDIV-04",
+        "MDIV-06"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-divider/investigation-results.json",
+        "test-results/ui-review/2026-11-28/menu-divider/raw-results.json"
+      ],
+      "limits": "Separator-scoped axe0violations/manual DOM/ARIA/focus/hidden in3engines. Actual AT output and true WebKit forced palette unverified; parent shared FocusGuard investigation retained without attribution."
+    },
+    "Keyboard interaction": {
+      "status": "PASS",
+      "invariantIds": [
+        "MDIV-01",
+        "MDIV-05",
+        "MDIV-07"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-divider/raw-results.json"
+      ],
+      "limits": "Real fresh Tab/Enter/Home/End/arrows/Tabdismissal in3engines; ordinary Tab reached native opener in this scenario."
+    },
+    "Touch interaction": {
+      "status": "PASS",
+      "invariantIds": [
+        "MDIV-05"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-divider/raw-results.json",
+        "test-results/ui-review/2026-11-28/menu-divider/images/chromium-emulated-touch.png"
+      ],
+      "limits": "Chromium emulated390x720, actual CSS viewport verified. Physical devices unverified."
+    },
+    "Responsive behavior": {
+      "status": "PASS",
+      "invariantIds": [
+        "MDIV-03"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-divider/raw-results.json",
+        "test-results/ui-review/2026-11-28/menu-divider/investigation-results.json",
+        "test-results/ui-review/2026-11-28/menu-divider/images/cross-browser-contact.png"
+      ],
+      "limits": "320x568/160px/long/200percent text, open resize768x420 and in-view scroll/hit in3engines."
+    },
+    "Integration": {
+      "status": "PASS",
+      "invariantIds": [
+        "MDIV-03",
+        "MDIV-07",
+        "MDIV-08",
+        "MDIV-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-divider/raw-results.json",
+        "test-results/ui-review/2026-11-28/menu-divider/images/bounded-dialog-menu.png",
+        "test-results/ui-review/2026-11-28/menu-divider/package-boundary-evidence.json"
+      ],
+      "limits": "One bounded transformed/hidden parent in Dialog, own line relationships and built consumers. Surrounding portal/FocusGuard observations remain shared-owner limitations."
+    },
+    "Theme compatibility": {
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "MDIV-04",
+        "MDIV-08"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-divider/investigation-results.json",
+        "test-results/ui-review/2026-11-28/menu-divider/forced-line-control.json",
+        "test-results/ui-review/2026-11-28/menu-divider/images/cross-browser-contact.png"
+      ],
+      "limits": "Light/dark standard, dark vibrant, expressive/standard/reduced exercised. WebKit real substitution and exact vibrant role unresolved."
+    },
+    "RTL": {
+      "status": "PASS",
+      "invariantIds": [
+        "MDIV-03",
+        "MDIV-05"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-divider/investigation-results.json",
+        "test-results/ui-review/2026-11-28/menu-divider/images/cross-browser-contact.png"
+      ],
+      "limits": "Horizontal rule containment/order with long enlarged RTL labels in3engines; no own directional navigation API."
+    },
+    "SSR and hydration": {
+      "status": "PASS",
+      "invariantIds": [
+        "MDIV-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-divider/raw-results.json",
+        "test-results/ui-review/2026-11-28/menu-divider/production-rsc.txt",
+        "test-results/ui-review/2026-11-28/menu-divider/images/production-next-server-menu.png"
+      ],
+      "limits": "Actual production server-authored /menus composition/client boundary. Closed portalled rule absent initial HTML as documented. No captured hydration errors."
+    },
+    "RSC compatibility": {
+      "status": "PASS",
+      "invariantIds": [
+        "MDIV-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-divider/production-rsc.txt",
+        "test-results/ui-review/2026-11-28/menu-divider/package-boundary-evidence.json"
+      ],
+      "limits": "Real text/x-component client reference and server-authored route compatibility only. Pure server-only leaf/no hydration and part streaming unverified."
+    },
+    "Browser compatibility": {
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "MDIV-01",
+        "MDIV-02",
+        "MDIV-03",
+        "MDIV-04",
+        "MDIV-05",
+        "MDIV-06",
+        "MDIV-07",
+        "MDIV-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-divider/raw-results.json",
+        "test-results/ui-review/2026-11-28/menu-divider/investigation-results.json"
+      ],
+      "limits": "Static semantics/layout/keyboard/pointer covered Chromium156.0.8078.4/Firefox157.0/WebKit27.2 on macOS27.2.1. WebKit genuine forced adjustment, other OS/engines and non-Chromium intermediate motion unverified."
+    }
+  },
+  "methodologyGaps": [
+    "Exact Expressive divider spacing/vibrant color-token source not obtained; no numerical spacing oracle invented.",
+    "Whole-page axe failures retained and discriminated from separator via exact nodes, bare HTML control and scoped reruns; shared portal/FocusGuard integration limitations referred to parent.",
+    "Original fixed-delay rapid sequence does not prove native entry; synchronized actual-running pointer control supplies interruption evidence.",
+    "Cached ffmpeg VP9 decoder/Pillow unavailable; original native video decoded by Chromium HTMLMediaElement and composed unscaled with installed sharp."
+  ],
+  "unverified": [
+    "Genuine WebKit forced-color UA substitution unsupported by host controls despite matching media.",
+    "Exact Expressive divider spacing/vibrant color token and full Figma parity.",
+    "Actual screen-reader/VoiceOver output; shared unnamed FocusGuards remain separate owner investigation.",
+    "Physical touch devices, other OS/browser combinations and non-Chromium intermediate-motion fidelity.",
+    "Every displayed/native-video frame or sub-frame certainty.",
+    "Pure RSC/no-hydration leaf and part-specific streaming; actual server-authored client-reference composition verified.",
+    "Visual baseline candidates/human signoff: none generated or approved."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/menu-divider/images/chromium-light-standard.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/chromium-narrow-dark-vibrant-rtl-large.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/chromium-resized-short.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/cross-browser-contact.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/expressive-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/standard-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/expressive-reduced-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/storybook-playground.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/bounded-dialog-menu.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/production-next-server-menu.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/chromium-emulated-touch.png",
+    "test-results/ui-review/2026-11-28/menu-divider/native-frames/expressive-reduced-0.88.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/chromium-forced-line-control.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/firefox-forced-line-control.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/expressive-normal-native-phase2-contact.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/standard-normal-native-phase2-contact.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/expressive-reduced-native-phase2-contact.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/interruption-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/interruption-reduced-native-contact.png"
+  ],
+  "actuallyViewedImages": [
+    "test-results/ui-review/2026-11-28/menu-divider/images/chromium-light-standard.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/chromium-narrow-dark-vibrant-rtl-large.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/chromium-resized-short.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/cross-browser-contact.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/expressive-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/standard-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/expressive-reduced-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/storybook-playground.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/bounded-dialog-menu.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/production-next-server-menu.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/chromium-emulated-touch.png",
+    "test-results/ui-review/2026-11-28/menu-divider/native-frames/expressive-reduced-0.88.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/chromium-forced-line-control.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/firefox-forced-line-control.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/expressive-normal-native-phase2-contact.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/standard-normal-native-phase2-contact.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/expressive-reduced-native-phase2-contact.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/interruption-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-divider/images/interruption-reduced-native-contact.png"
+  ],
+  "sourceAccessMetadata": "test-results/ui-review/2026-11-28/menu-divider/source-access-control.json",
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/menu-divider/source-access-control.json"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/menu-divider/source-local/"
+  ],
+  "report": "test-results/ui-review/2026-11-28/menu-divider/report.md",
+  "findings": "test-results/ui-review/2026-11-28/menu-divider/findings.json",
+  "rawEvidence": [
+    "test-results/ui-review/2026-11-28/menu-divider/raw-results.json",
+    "test-results/ui-review/2026-11-28/menu-divider/investigation-results.json",
+    "test-results/ui-review/2026-11-28/menu-divider/forced-line-control.json",
+    "test-results/ui-review/2026-11-28/menu-divider/visual-anomaly-control.json",
+    "test-results/ui-review/2026-11-28/menu-divider/interruption-results.json",
+    "test-results/ui-review/2026-11-28/menu-divider/diagnostic-attempts.json"
+  ],
+  "allOwnedBrowsersClosed": true,
+  "productEdits": false,
+  "baselineUpdates": false,
+  "issuesCreated": false,
+  "uploads": false
+}

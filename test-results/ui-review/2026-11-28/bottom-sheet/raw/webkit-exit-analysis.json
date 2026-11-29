@@ -1,0 +1,250 @@
+{
+  "violations": [
+    {
+      "rule": "header-coupled",
+      "time": 3495,
+      "value": 79.4658203125,
+      "excess": 2.4658203125
+    },
+    {
+      "rule": "body-coupled",
+      "time": 3495,
+      "value": 115.4658203125,
+      "excess": 2.4658203125
+    },
+    {
+      "rule": "header-coupled",
+      "time": 3594,
+      "value": 77.94952392578125,
+      "excess": 0.94952392578125
+    },
+    {
+      "rule": "body-coupled",
+      "time": 3594,
+      "value": 113.94952392578125,
+      "excess": 0.94952392578125
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 3694,
+      "value": 704.3424072265625,
+      "excess": 4.3424072265625
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 3715,
+      "value": 706.5628051757812,
+      "excess": 6.56280517578125
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 3727,
+      "value": 707.0689697265625,
+      "excess": 7.0689697265625
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 3744,
+      "value": 706.564453125,
+      "excess": 6.564453125
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 3765,
+      "value": 705.5704956054688,
+      "excess": 5.57049560546875
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 3777,
+      "value": 705.0283203125,
+      "excess": 5.0283203125
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 3794,
+      "value": 704.3054809570312,
+      "excess": 4.30548095703125
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 3813,
+      "value": 703.4019165039062,
+      "excess": 3.40191650390625
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 3828,
+      "value": 702.7241821289062,
+      "excess": 2.72418212890625
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 3844,
+      "value": 702.0013427734375,
+      "excess": 2.0013427734375
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 3860,
+      "value": 701.3411865234375,
+      "excess": 1.3411865234375
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 3877,
+      "value": 701.1063232421875,
+      "excess": 1.1063232421875
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 3895,
+      "value": 700.8714599609375,
+      "excess": 0.8714599609375
+    },
+    {
+      "rule": "vertical-envelope",
+      "time": 3911,
+      "value": 700.6365966796875,
+      "excess": 0.6365966796875
+    }
+  ],
+  "coverage": [
+    {
+      "rule": "bottom-attached",
+      "samples": 32
+    },
+    {
+      "rule": "vertical-envelope",
+      "samples": 32
+    },
+    {
+      "rule": "x-fixed",
+      "samples": 32
+    },
+    {
+      "rule": "width-fixed",
+      "samples": 32
+    },
+    {
+      "rule": "scrim-x",
+      "samples": 32
+    },
+    {
+      "rule": "scrim-y",
+      "samples": 32
+    },
+    {
+      "rule": "scrim-width",
+      "samples": 32
+    },
+    {
+      "rule": "scrim-height",
+      "samples": 32
+    },
+    {
+      "rule": "header-coupled",
+      "samples": 32
+    },
+    {
+      "rule": "body-coupled",
+      "samples": 32
+    }
+  ],
+  "insufficient": [],
+  "maxFrameGapMs": 24,
+  "truncated": false,
+  "samplingAdequate": true,
+  "frames": 70,
+  "poses": 29,
+  "intermediatePoses": 12,
+  "minY": 228,
+  "maxY": 707.0689697265625,
+  "restY": 228,
+  "minBottom": 700,
+  "viewportHeight": 700,
+  "rules": [
+    {
+      "id": "bottom-attached",
+      "kind": "attachment",
+      "target": "panel",
+      "boundary": "viewport",
+      "edge": "bottom",
+      "allowOutside": true
+    },
+    {
+      "id": "vertical-envelope",
+      "kind": "range",
+      "target": "panel",
+      "metric": "y",
+      "min": 228,
+      "max": 700
+    },
+    {
+      "id": "x-fixed",
+      "kind": "range",
+      "target": "panel",
+      "metric": "x",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "id": "width-fixed",
+      "kind": "range",
+      "target": "panel",
+      "metric": "width",
+      "min": 390,
+      "max": 390
+    },
+    {
+      "id": "scrim-x",
+      "kind": "range",
+      "target": "backdrop",
+      "metric": "x",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "id": "scrim-y",
+      "kind": "range",
+      "target": "backdrop",
+      "metric": "y",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "id": "scrim-width",
+      "kind": "range",
+      "target": "backdrop",
+      "metric": "width",
+      "min": 390,
+      "max": 390
+    },
+    {
+      "id": "scrim-height",
+      "kind": "range",
+      "target": "backdrop",
+      "metric": "height",
+      "min": 700,
+      "max": 700
+    },
+    {
+      "id": "header-coupled",
+      "kind": "relative",
+      "target": "header",
+      "other": "panel",
+      "metric": "y",
+      "min": 75,
+      "max": 77
+    },
+    {
+      "id": "body-coupled",
+      "kind": "relative",
+      "target": "body",
+      "other": "panel",
+      "metric": "y",
+      "min": 111,
+      "max": 113
+    }
+  ]
+}

@@ -1,0 +1,413 @@
+[
+  {
+    "name": "chromium",
+    "reducedMotion": "no-preference",
+    "version": "156.0.8078.4",
+    "feature": {
+      "intrinsic": true,
+      "motion": false
+    },
+    "analysis": {
+      "violations": [
+        {
+          "rule": "reserved-flow",
+          "time": 1063.2000000476837,
+          "value": 235.578125,
+          "excess": 1.703125
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1079.9000000357628,
+          "value": 236.09375,
+          "excess": 2.21875
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1096.9000000357628,
+          "value": 236.03125,
+          "excess": 2.15625
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1113.2000000476837,
+          "value": 235.625,
+          "excess": 1.75
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1130,
+          "value": 235.109375,
+          "excess": 1.234375
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1146.5,
+          "value": 234.609375,
+          "excess": 0.734375
+        }
+      ],
+      "coverage": [
+        {
+          "rule": "reserved-flow",
+          "samples": 46
+        },
+        {
+          "rule": "fab-frame",
+          "samples": 46
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 53,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "peak": {
+      "time": 1079.9000000357628,
+      "rootHeight": 82.21875,
+      "fabWidth": 82.21875,
+      "fabHeight": 82.21875,
+      "sentinelY": 236.09375
+    },
+    "baseline": {
+      "time": 865.9000000357628,
+      "rootHeight": 80,
+      "fabWidth": 56,
+      "fabHeight": 56,
+      "sentinelY": 233.875
+    },
+    "delta": 2.21875,
+    "distinctPoses": 21
+  },
+  {
+    "name": "chromium",
+    "reducedMotion": "reduce",
+    "version": "156.0.8078.4",
+    "feature": {
+      "intrinsic": true,
+      "motion": true
+    },
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "reserved-flow",
+          "samples": 45
+        },
+        {
+          "rule": "fab-frame",
+          "samples": 45
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 51.09999996423721,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "peak": {
+      "time": 852.5,
+      "rootHeight": 80,
+      "fabWidth": 56,
+      "fabHeight": 56,
+      "sentinelY": 233.875
+    },
+    "baseline": {
+      "time": 852.5,
+      "rootHeight": 80,
+      "fabWidth": 56,
+      "fabHeight": 56,
+      "sentinelY": 233.875
+    },
+    "delta": 0,
+    "distinctPoses": 2
+  },
+  {
+    "name": "firefox",
+    "reducedMotion": "no-preference",
+    "version": "157.0",
+    "feature": {
+      "intrinsic": false,
+      "motion": false
+    },
+    "analysis": {
+      "violations": [
+        {
+          "rule": "reserved-flow",
+          "time": 1229,
+          "value": 235.8333282470703,
+          "excess": 0.9666595458984375
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1239,
+          "value": 236.5833282470703,
+          "excess": 1.7166595458984375
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1247,
+          "value": 236.9166717529297,
+          "excess": 2.0500030517578125
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1255,
+          "value": 237.10000610351562,
+          "excess": 2.23333740234375
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1264,
+          "value": 237.11666870117188,
+          "excess": 2.25
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1271,
+          "value": 237.06666564941406,
+          "excess": 2.1999969482421875
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1281,
+          "value": 236.86666870117188,
+          "excess": 2
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1289,
+          "value": 236.63333129882812,
+          "excess": 1.76666259765625
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1295,
+          "value": 236.4166717529297,
+          "excess": 1.5500030517578125
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1306,
+          "value": 236.11666870117188,
+          "excess": 1.25
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1314,
+          "value": 235.86666870117188,
+          "excess": 1
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1322,
+          "value": 235.61666870117188,
+          "excess": 0.75
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1329,
+          "value": 235.4499969482422,
+          "excess": 0.5833282470703125
+        }
+      ],
+      "coverage": [
+        {
+          "rule": "reserved-flow",
+          "samples": 85
+        },
+        {
+          "rule": "fab-frame",
+          "samples": 85
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 15,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "peak": {
+      "time": 1264,
+      "rootHeight": 82.25,
+      "fabWidth": 82.25,
+      "fabHeight": 82.25,
+      "sentinelY": 237.11666870117188
+    },
+    "baseline": {
+      "time": 1071,
+      "rootHeight": 80,
+      "fabWidth": 56,
+      "fabHeight": 56,
+      "sentinelY": 234.86666870117188
+    },
+    "delta": 2.25,
+    "distinctPoses": 39
+  },
+  {
+    "name": "firefox",
+    "reducedMotion": "reduce",
+    "version": "157.0",
+    "feature": {
+      "intrinsic": false,
+      "motion": true
+    },
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "reserved-flow",
+          "samples": 86
+        },
+        {
+          "rule": "fab-frame",
+          "samples": 86
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 15,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "peak": {
+      "time": 914,
+      "rootHeight": 80,
+      "fabWidth": 56,
+      "fabHeight": 56,
+      "sentinelY": 234.86666870117188
+    },
+    "baseline": {
+      "time": 914,
+      "rootHeight": 80,
+      "fabWidth": 56,
+      "fabHeight": 56,
+      "sentinelY": 234.86666870117188
+    },
+    "delta": 0,
+    "distinctPoses": 2
+  },
+  {
+    "name": "webkit",
+    "reducedMotion": "no-preference",
+    "version": "27.2",
+    "feature": {
+      "intrinsic": false,
+      "motion": false
+    },
+    "analysis": {
+      "violations": [
+        {
+          "rule": "reserved-flow",
+          "time": 1184,
+          "value": 233.78125,
+          "excess": 0.59375
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1204,
+          "value": 235.171875,
+          "excess": 1.984375
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1216,
+          "value": 235.421875,
+          "excess": 2.234375
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1230,
+          "value": 235.359375,
+          "excess": 2.171875
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1255,
+          "value": 234.703125,
+          "excess": 1.515625
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1263,
+          "value": 234.4375,
+          "excess": 1.25
+        },
+        {
+          "rule": "reserved-flow",
+          "time": 1280,
+          "value": 233.953125,
+          "excess": 0.765625
+        }
+      ],
+      "coverage": [
+        {
+          "rule": "reserved-flow",
+          "samples": 46
+        },
+        {
+          "rule": "fab-frame",
+          "samples": 46
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 27,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "peak": {
+      "time": 1216,
+      "rootHeight": 82.234375,
+      "fabWidth": 82.234375,
+      "fabHeight": 82.234375,
+      "sentinelY": 235.421875
+    },
+    "baseline": {
+      "time": 1037,
+      "rootHeight": 80,
+      "fabWidth": 56,
+      "fabHeight": 56,
+      "sentinelY": 233.1875
+    },
+    "delta": 2.234375,
+    "distinctPoses": 22
+  },
+  {
+    "name": "webkit",
+    "reducedMotion": "reduce",
+    "version": "27.2",
+    "feature": {
+      "intrinsic": false,
+      "motion": true
+    },
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "reserved-flow",
+          "samples": 46
+        },
+        {
+          "rule": "fab-frame",
+          "samples": 46
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 27,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "peak": {
+      "time": 992,
+      "rootHeight": 80,
+      "fabWidth": 56,
+      "fabHeight": 56,
+      "sentinelY": 233.1875
+    },
+    "baseline": {
+      "time": 992,
+      "rootHeight": 80,
+      "fabWidth": 56,
+      "fabHeight": 56,
+      "sentinelY": 233.1875
+    },
+    "delta": 0,
+    "distinctPoses": 2
+  }
+]

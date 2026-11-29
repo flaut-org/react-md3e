@@ -1,0 +1,2843 @@
+{
+  "startedAt": "2026-11-28T21:30:57.992Z",
+  "harness": "divider-v1",
+  "engines": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "os": "darwin",
+      "arch": "arm64",
+      "firefoxWorkaround": false
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "os": "darwin",
+      "arch": "arm64",
+      "firefoxWorkaround": true,
+      "videos": [
+        {
+          "key": "firefox-no-preference",
+          "path": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/divider/video/firefox-no-preference/page@dc2961fc89133f27bb3d0722b3b68d7d.webm"
+        },
+        {
+          "key": "firefox-reduce",
+          "path": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/divider/video/firefox-reduce/page@a21411c1cef87c7e88206b1493e3f25e.webm"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "chromium-no-preference/harness",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/divider/harness-v1.html",
+        "firstUi": "2026-11-28T21:30:58.808Z"
+      }
+    },
+    {
+      "name": "chromium-no-preference/DIV-G01/ltr/fullWidth",
+      "pass": true,
+      "detail": {
+        "id": "ltr-fullWidth",
+        "rect": {
+          "x": 33,
+          "y": 144,
+          "width": 398,
+          "height": 1,
+          "right": 431,
+          "bottom": 145
+        },
+        "parent": {
+          "x": 33,
+          "y": 114,
+          "width": 398,
+          "height": 61,
+          "right": 431,
+          "bottom": 175
+        },
+        "attrs": {
+          "data-testid": "ltr-fullWidth",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "fullWidth",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "0px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1,
+        "start": 0,
+        "end": 0
+      }
+    },
+    {
+      "name": "chromium-no-preference/DIV-G01/ltr/inset",
+      "pass": true,
+      "detail": {
+        "id": "ltr-inset",
+        "rect": {
+          "x": 49,
+          "y": 213,
+          "width": 382,
+          "height": 1,
+          "right": 431,
+          "bottom": 214
+        },
+        "parent": {
+          "x": 33,
+          "y": 183,
+          "width": 398,
+          "height": 61,
+          "right": 431,
+          "bottom": 244
+        },
+        "attrs": {
+          "data-testid": "ltr-inset",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "inset",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "16px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1,
+        "start": 16,
+        "end": 0
+      }
+    },
+    {
+      "name": "chromium-no-preference/DIV-G01/ltr/middle",
+      "pass": true,
+      "detail": {
+        "id": "ltr-middle",
+        "rect": {
+          "x": 49,
+          "y": 282,
+          "width": 366,
+          "height": 1,
+          "right": 415,
+          "bottom": 283
+        },
+        "parent": {
+          "x": 33,
+          "y": 252,
+          "width": 398,
+          "height": 61,
+          "right": 431,
+          "bottom": 313
+        },
+        "attrs": {
+          "data-testid": "ltr-middle",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "middle",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "16px",
+          "marginInlineEnd": "16px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1,
+        "start": 16,
+        "end": 16
+      }
+    },
+    {
+      "name": "chromium-no-preference/DIV-G01/rtl/fullWidth",
+      "pass": true,
+      "detail": {
+        "id": "rtl-fullWidth",
+        "rect": {
+          "x": 469,
+          "y": 144,
+          "width": 398,
+          "height": 1,
+          "right": 867,
+          "bottom": 145
+        },
+        "parent": {
+          "x": 469,
+          "y": 114,
+          "width": 398,
+          "height": 61,
+          "right": 867,
+          "bottom": 175
+        },
+        "attrs": {
+          "data-testid": "rtl-fullWidth",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "fullWidth",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "0px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1,
+        "start": 0,
+        "end": 0
+      }
+    },
+    {
+      "name": "chromium-no-preference/DIV-G01/rtl/inset",
+      "pass": true,
+      "detail": {
+        "id": "rtl-inset",
+        "rect": {
+          "x": 469,
+          "y": 213,
+          "width": 382,
+          "height": 1,
+          "right": 851,
+          "bottom": 214
+        },
+        "parent": {
+          "x": 469,
+          "y": 183,
+          "width": 398,
+          "height": 61,
+          "right": 867,
+          "bottom": 244
+        },
+        "attrs": {
+          "data-testid": "rtl-inset",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "inset",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "16px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1,
+        "start": 16,
+        "end": 0
+      }
+    },
+    {
+      "name": "chromium-no-preference/DIV-G01/rtl/middle",
+      "pass": true,
+      "detail": {
+        "id": "rtl-middle",
+        "rect": {
+          "x": 485,
+          "y": 282,
+          "width": 366,
+          "height": 1,
+          "right": 851,
+          "bottom": 283
+        },
+        "parent": {
+          "x": 469,
+          "y": 252,
+          "width": 398,
+          "height": 61,
+          "right": 867,
+          "bottom": 313
+        },
+        "attrs": {
+          "data-testid": "rtl-middle",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "middle",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "16px",
+          "marginInlineEnd": "16px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1,
+        "start": 16,
+        "end": 16
+      }
+    },
+    {
+      "name": "chromium-no-preference/DIV-G02/vertical-fixed",
+      "pass": true,
+      "detail": {
+        "id": "vertical-fixed",
+        "rect": {
+          "x": 231.5,
+          "y": 400,
+          "width": 1,
+          "height": 96,
+          "right": 232.5,
+          "bottom": 496
+        },
+        "parent": {
+          "x": 33,
+          "y": 400,
+          "width": 398,
+          "height": 96,
+          "right": 431,
+          "bottom": 496
+        },
+        "attrs": {
+          "data-testid": "vertical-fixed",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "vertical",
+          "data-md3-divider": "",
+          "data-orientation": "vertical",
+          "data-variant": "fullWidth",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "0px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1
+      }
+    },
+    {
+      "name": "chromium-no-preference/DIV-G02/vertical-flex",
+      "pass": true,
+      "detail": {
+        "id": "vertical-flex",
+        "rect": {
+          "x": 231.5,
+          "y": 496,
+          "width": 1,
+          "height": 114,
+          "right": 232.5,
+          "bottom": 610
+        },
+        "parent": {
+          "x": 33,
+          "y": 496,
+          "width": 398,
+          "height": 114,
+          "right": 431,
+          "bottom": 610
+        },
+        "attrs": {
+          "data-testid": "vertical-flex",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "vertical",
+          "data-md3-divider": "",
+          "data-orientation": "vertical",
+          "data-variant": "fullWidth",
+          "data-flex-item": "true"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "0px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1
+      }
+    },
+    {
+      "name": "chromium-no-preference/DIV-L01/narrow",
+      "pass": true,
+      "detail": {
+        "id": "narrow",
+        "rect": {
+          "x": 49,
+          "y": 785,
+          "width": 32,
+          "height": 1,
+          "right": 81,
+          "bottom": 786
+        },
+        "parent": {
+          "x": 33,
+          "y": 785,
+          "width": 64,
+          "height": 1,
+          "right": 97,
+          "bottom": 786
+        },
+        "attrs": {
+          "data-testid": "narrow",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "middle",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "16px",
+          "marginInlineEnd": "16px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1
+      }
+    },
+    {
+      "name": "chromium-no-preference/DIV-L01/fractional",
+      "pass": true,
+      "detail": {
+        "id": "fractional",
+        "rect": {
+          "x": 49,
+          "y": 794,
+          "width": 303.5,
+          "height": 1,
+          "right": 352.5,
+          "bottom": 795
+        },
+        "parent": {
+          "x": 33,
+          "y": 794,
+          "width": 319.5,
+          "height": 1,
+          "right": 352.5,
+          "bottom": 795
+        },
+        "attrs": {
+          "data-testid": "fractional",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "inset",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "16px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1
+      }
+    },
+    {
+      "name": "chromium-no-preference/DIV-L01/clip",
+      "pass": true,
+      "detail": {
+        "id": "clip",
+        "rect": {
+          "x": 36,
+          "y": 882,
+          "width": 160,
+          "height": 1,
+          "right": 196,
+          "bottom": 883
+        },
+        "parent": {
+          "x": 36,
+          "y": 812,
+          "width": 160,
+          "height": 122,
+          "right": 196,
+          "bottom": 934
+        },
+        "attrs": {
+          "data-testid": "clip",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "fullWidth",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "0px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1
+      }
+    },
+    {
+      "name": "chromium-no-preference/DIV-S01/native-hidden",
+      "pass": true,
+      "detail": {
+        "hidden": {
+          "id": "hidden-divider",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "parent": {
+            "x": 456,
+            "y": 731,
+            "width": 424,
+            "height": 280,
+            "right": 880,
+            "bottom": 1011
+          },
+          "attrs": {
+            "hidden": "",
+            "data-testid": "hidden-divider",
+            "class": "djqmtik",
+            "role": "separator",
+            "aria-orientation": "horizontal",
+            "data-md3-divider": "",
+            "data-orientation": "horizontal",
+            "data-variant": "fullWidth",
+            "data-flex-item": "false"
+          },
+          "style": {
+            "display": "none",
+            "borderTopWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderTopColor": "rgb(128, 128, 128)",
+            "borderLeftColor": "rgb(128, 128, 128)",
+            "marginInlineStart": "0px",
+            "marginInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "color": "rgb(128, 128, 128)"
+          },
+          "rectCount": 0
+        },
+        "hiddenNative": {
+          "id": "hidden-native",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "parent": {
+            "x": 456,
+            "y": 731,
+            "width": 424,
+            "height": 280,
+            "right": 880,
+            "bottom": 1011
+          },
+          "attrs": {
+            "hidden": "",
+            "data-testid": "hidden-native"
+          },
+          "style": {
+            "display": "none",
+            "borderTopWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(128, 128, 128)",
+            "borderLeftColor": "rgb(128, 128, 128)",
+            "marginInlineStart": "auto",
+            "marginInlineEnd": "auto",
+            "marginBlockStart": "8px",
+            "marginBlockEnd": "8px",
+            "color": "rgb(128, 128, 128)"
+          },
+          "rectCount": 0
+        }
+      }
+    },
+    {
+      "name": "chromium-no-preference/DIV-I01/ref",
+      "pass": true,
+      "detail": {
+        "isHr": true,
+        "id": "forwarded",
+        "title": "Native forwarded rule",
+        "css": "djqmtik consumer-divider"
+      }
+    },
+    {
+      "name": "chromium-no-preference/DIV-I01/style",
+      "pass": false,
+      "detail": {
+        "id": "forwarded",
+        "rect": {
+          "x": 469,
+          "y": 897,
+          "width": 398,
+          "height": 1,
+          "right": 867,
+          "bottom": 898
+        },
+        "parent": {
+          "x": 456,
+          "y": 731,
+          "width": 424,
+          "height": 280,
+          "right": 880,
+          "bottom": 1011
+        },
+        "attrs": {
+          "id": "forwarded",
+          "data-testid": "forwarded",
+          "title": "Native forwarded rule",
+          "class": "djqmtik consumer-divider",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "fullWidth",
+          "data-flex-item": "false",
+          "style": "border-color: rgb(221, 0, 0); border-top-width: 3px;"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(221, 0, 0)",
+          "borderLeftColor": "rgb(221, 0, 0)",
+          "marginInlineStart": "0px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1
+      }
+    },
+    {
+      "name": "chromium-no-preference/DIV-I01/keyboard",
+      "pass": true,
+      "detail": {
+        "afterTab": "after",
+        "beforeTab": "before"
+      }
+    },
+    {
+      "name": "firefox-no-preference/harness",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/divider/harness-v1.html",
+        "firstUi": "2026-11-28T21:31:30.545Z"
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-G01/ltr/fullWidth",
+      "pass": true,
+      "detail": {
+        "id": "ltr-fullWidth",
+        "rect": {
+          "x": 33,
+          "y": 145,
+          "width": 398,
+          "height": 1,
+          "right": 431,
+          "bottom": 146
+        },
+        "parent": {
+          "x": 33,
+          "y": 116,
+          "width": 398,
+          "height": 59,
+          "right": 431,
+          "bottom": 175
+        },
+        "attrs": {
+          "data-testid": "ltr-fullWidth",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "fullWidth",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "0px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1,
+        "start": 0,
+        "end": 0
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-G01/ltr/inset",
+      "pass": true,
+      "detail": {
+        "id": "ltr-inset",
+        "rect": {
+          "x": 49,
+          "y": 212,
+          "width": 382,
+          "height": 1,
+          "right": 431,
+          "bottom": 213
+        },
+        "parent": {
+          "x": 33,
+          "y": 183,
+          "width": 398,
+          "height": 59,
+          "right": 431,
+          "bottom": 242
+        },
+        "attrs": {
+          "data-testid": "ltr-inset",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "inset",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "16px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1,
+        "start": 16,
+        "end": 0
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-G01/ltr/middle",
+      "pass": true,
+      "detail": {
+        "id": "ltr-middle",
+        "rect": {
+          "x": 49,
+          "y": 279,
+          "width": 366,
+          "height": 1,
+          "right": 415,
+          "bottom": 280
+        },
+        "parent": {
+          "x": 33,
+          "y": 250,
+          "width": 398,
+          "height": 59,
+          "right": 431,
+          "bottom": 309
+        },
+        "attrs": {
+          "data-testid": "ltr-middle",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "middle",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "16px",
+          "marginInlineEnd": "16px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1,
+        "start": 16,
+        "end": 16
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-G01/rtl/fullWidth",
+      "pass": true,
+      "detail": {
+        "id": "rtl-fullWidth",
+        "rect": {
+          "x": 469,
+          "y": 145,
+          "width": 398,
+          "height": 1,
+          "right": 867,
+          "bottom": 146
+        },
+        "parent": {
+          "x": 469,
+          "y": 116,
+          "width": 398,
+          "height": 59,
+          "right": 867,
+          "bottom": 175
+        },
+        "attrs": {
+          "data-testid": "rtl-fullWidth",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "fullWidth",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "0px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1,
+        "start": 0,
+        "end": 0
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-G01/rtl/inset",
+      "pass": true,
+      "detail": {
+        "id": "rtl-inset",
+        "rect": {
+          "x": 469,
+          "y": 212,
+          "width": 382,
+          "height": 1,
+          "right": 851,
+          "bottom": 213
+        },
+        "parent": {
+          "x": 469,
+          "y": 183,
+          "width": 398,
+          "height": 59,
+          "right": 867,
+          "bottom": 242
+        },
+        "attrs": {
+          "data-testid": "rtl-inset",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "inset",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "16px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1,
+        "start": 16,
+        "end": 0
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-G01/rtl/middle",
+      "pass": true,
+      "detail": {
+        "id": "rtl-middle",
+        "rect": {
+          "x": 485,
+          "y": 279,
+          "width": 366,
+          "height": 1,
+          "right": 851,
+          "bottom": 280
+        },
+        "parent": {
+          "x": 469,
+          "y": 250,
+          "width": 398,
+          "height": 59,
+          "right": 867,
+          "bottom": 309
+        },
+        "attrs": {
+          "data-testid": "rtl-middle",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "middle",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "16px",
+          "marginInlineEnd": "16px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1,
+        "start": 16,
+        "end": 16
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-G02/vertical-fixed",
+      "pass": true,
+      "detail": {
+        "id": "vertical-fixed",
+        "rect": {
+          "x": 231.5,
+          "y": 397,
+          "width": 1,
+          "height": 96,
+          "right": 232.5,
+          "bottom": 493
+        },
+        "parent": {
+          "x": 33,
+          "y": 397,
+          "width": 398,
+          "height": 96,
+          "right": 431,
+          "bottom": 493
+        },
+        "attrs": {
+          "data-testid": "vertical-fixed",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "vertical",
+          "data-md3-divider": "",
+          "data-orientation": "vertical",
+          "data-variant": "fullWidth",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "0px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-G02/vertical-flex",
+      "pass": true,
+      "detail": {
+        "id": "vertical-flex",
+        "rect": {
+          "x": 231.5,
+          "y": 493,
+          "width": 1,
+          "height": 114,
+          "right": 232.5,
+          "bottom": 607
+        },
+        "parent": {
+          "x": 33,
+          "y": 493,
+          "width": 398,
+          "height": 114,
+          "right": 431,
+          "bottom": 607
+        },
+        "attrs": {
+          "data-testid": "vertical-flex",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "vertical",
+          "data-md3-divider": "",
+          "data-orientation": "vertical",
+          "data-variant": "fullWidth",
+          "data-flex-item": "true"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "0px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-L01/narrow",
+      "pass": true,
+      "detail": {
+        "id": "narrow",
+        "rect": {
+          "x": 49,
+          "y": 783,
+          "width": 32,
+          "height": 1,
+          "right": 81,
+          "bottom": 784
+        },
+        "parent": {
+          "x": 33,
+          "y": 783,
+          "width": 64,
+          "height": 1,
+          "right": 97,
+          "bottom": 784
+        },
+        "attrs": {
+          "data-testid": "narrow",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "middle",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "16px",
+          "marginInlineEnd": "16px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-L01/fractional",
+      "pass": true,
+      "detail": {
+        "id": "fractional",
+        "rect": {
+          "x": 49,
+          "y": 792,
+          "width": 303.5,
+          "height": 1,
+          "right": 352.5,
+          "bottom": 793
+        },
+        "parent": {
+          "x": 33,
+          "y": 792,
+          "width": 319.5,
+          "height": 1,
+          "right": 352.5,
+          "bottom": 793
+        },
+        "attrs": {
+          "data-testid": "fractional",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "inset",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "16px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-L01/clip",
+      "pass": true,
+      "detail": {
+        "id": "clip",
+        "rect": {
+          "x": 36,
+          "y": 880,
+          "width": 160,
+          "height": 1,
+          "right": 196,
+          "bottom": 881
+        },
+        "parent": {
+          "x": 36,
+          "y": 810,
+          "width": 160,
+          "height": 122,
+          "right": 196,
+          "bottom": 932
+        },
+        "attrs": {
+          "data-testid": "clip",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "fullWidth",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "0px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-S01/native-hidden",
+      "pass": true,
+      "detail": {
+        "hidden": {
+          "id": "hidden-divider",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "parent": {
+            "x": 456,
+            "y": 728,
+            "width": 424,
+            "height": 281,
+            "right": 880,
+            "bottom": 1009
+          },
+          "attrs": {
+            "hidden": "",
+            "data-testid": "hidden-divider",
+            "class": "djqmtik",
+            "role": "separator",
+            "aria-orientation": "horizontal",
+            "data-md3-divider": "",
+            "data-orientation": "horizontal",
+            "data-variant": "fullWidth",
+            "data-flex-item": "false"
+          },
+          "style": {
+            "display": "none",
+            "borderTopWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderTopColor": "rgb(128, 128, 128)",
+            "borderLeftColor": "rgb(128, 128, 128)",
+            "marginInlineStart": "0px",
+            "marginInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "color": "rgb(128, 128, 128)"
+          },
+          "rectCount": 0
+        },
+        "hiddenNative": {
+          "id": "hidden-native",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "parent": {
+            "x": 456,
+            "y": 728,
+            "width": 424,
+            "height": 281,
+            "right": 880,
+            "bottom": 1009
+          },
+          "attrs": {
+            "hidden": "",
+            "data-testid": "hidden-native"
+          },
+          "style": {
+            "display": "none",
+            "borderTopWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(128, 128, 128)",
+            "borderLeftColor": "rgb(128, 128, 128)",
+            "marginInlineStart": "auto",
+            "marginInlineEnd": "auto",
+            "marginBlockStart": "8px",
+            "marginBlockEnd": "8px",
+            "color": "rgb(128, 128, 128)"
+          },
+          "rectCount": 0
+        }
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-I01/ref",
+      "pass": true,
+      "detail": {
+        "isHr": true,
+        "id": "forwarded",
+        "title": "Native forwarded rule",
+        "css": "djqmtik consumer-divider"
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-I01/style",
+      "pass": false,
+      "detail": {
+        "id": "forwarded",
+        "rect": {
+          "x": 469,
+          "y": 895,
+          "width": 398,
+          "height": 1,
+          "right": 867,
+          "bottom": 896
+        },
+        "parent": {
+          "x": 456,
+          "y": 728,
+          "width": 424,
+          "height": 281,
+          "right": 880,
+          "bottom": 1009
+        },
+        "attrs": {
+          "id": "forwarded",
+          "data-testid": "forwarded",
+          "title": "Native forwarded rule",
+          "style": "border-color: rgb(221, 0, 0); border-top-width: 3px;",
+          "class": "djqmtik consumer-divider",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "fullWidth",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(221, 0, 0)",
+          "borderLeftColor": "rgb(221, 0, 0)",
+          "marginInlineStart": "0px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-I01/keyboard",
+      "pass": true,
+      "detail": {
+        "afterTab": "after",
+        "beforeTab": "before"
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-I01/click",
+      "pass": true,
+      "detail": [
+        "pointerdown",
+        "click"
+      ]
+    },
+    {
+      "name": "firefox-no-preference/DIV-S01/semantics",
+      "pass": true,
+      "detail": {
+        "initialSem": {
+          "role": "separator",
+          "orientation": "horizontal",
+          "aria": "- separator"
+        },
+        "decorativeSem": {
+          "role": "presentation",
+          "hidden": "true",
+          "aria": ""
+        },
+        "vertSem": {
+          "orientation": "vertical",
+          "aria": "- separator"
+        }
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-V01/token",
+      "pass": false,
+      "detail": {
+        "light-probe": {
+          "color": "rgb(181, 176, 187)",
+          "border": "rgb(181, 176, 187)"
+        },
+        "dark-probe": {
+          "color": "rgb(74, 70, 80)",
+          "border": "rgb(74, 70, 80)"
+        },
+        "dark-divider": {
+          "color": "rgb(128, 128, 128)",
+          "border": "rgb(128, 128, 128)"
+        },
+        "ltr-fullWidth": {
+          "color": "rgb(128, 128, 128)",
+          "border": "rgb(128, 128, 128)"
+        },
+        "canvas-probe": {
+          "color": "rgb(0, 0, 0)",
+          "border": "rgb(0, 0, 0)"
+        }
+      }
+    },
+    {
+      "name": "firefox-no-preference/accessibility/axe",
+      "pass": false,
+      "detail": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            [
+              "span[data-testid=\"dark-probe\"]"
+            ],
+            [
+              "span[data-testid=\"light-probe\"]"
+            ]
+          ]
+        },
+        {
+          "id": "scrollable-region-focusable",
+          "impact": "serious",
+          "nodes": [
+            [
+              ".scroll"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "firefox-no-preference/DIV-M01/coupling",
+      "pass": true,
+      "detail": {
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "DIV-M01-contained",
+              "samples": 68
+            },
+            {
+              "rule": "DIV-M01-start",
+              "samples": 68
+            },
+            {
+              "rule": "DIV-M01-width",
+              "samples": 68
+            },
+            {
+              "rule": "DIV-M01-height",
+              "samples": 68
+            },
+            {
+              "rule": "DIV-M01-y",
+              "samples": 68
+            },
+            {
+              "rule": "DIV-M01-follow",
+              "samples": 68
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 9,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateWidthCount": 43
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-M01/poses",
+      "pass": true,
+      "detail": {
+        "motion": "no-preference",
+        "widths": [
+          415.3666687011719,
+          410.75,
+          406.0999755859375,
+          401.48333740234375,
+          396.8500061035156,
+          392.2166748046875,
+          388.066650390625,
+          382.9166564941406,
+          378.3333435058594,
+          373.70001220703125,
+          369.08331298828125,
+          364.41668701171875,
+          359.816650390625,
+          355.183349609375,
+          350.54998779296875,
+          345.91668701171875,
+          341.2833251953125,
+          336.933349609375,
+          332,
+          327.41668701171875,
+          322.7833251953125,
+          318.1499938964844,
+          313.51666259765625,
+          308.88336181640625,
+          304.566650390625,
+          299.5833435058594,
+          295,
+          290.3666687011719,
+          285.73333740234375,
+          281.0999755859375,
+          276.48333740234375,
+          271.8500061035156,
+          267.2166748046875,
+          262.58331298828125,
+          257.9666748046875,
+          253.38333129882812,
+          248.6999969482422,
+          244.06666564941406,
+          239.43333435058594,
+          234.81666564941406,
+          230.18333435058594,
+          225.5500030517578,
+          220.9166717529297
+        ]
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-M01/rapid",
+      "pass": true,
+      "detail": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "DIV-M01-contained",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-start",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-width",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-height",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-y",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-follow",
+            "samples": 90
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-X01/overlays",
+      "pass": true,
+      "detail": {
+        "filtered": [
+          {
+            "id": "dialog-divider",
+            "rect": {
+              "x": 322,
+              "y": 461.5,
+              "width": 236,
+              "height": 1,
+              "right": 558,
+              "bottom": 462.5
+            },
+            "parent": {
+              "x": 310,
+              "y": 401.5,
+              "width": 260,
+              "height": 197,
+              "right": 570,
+              "bottom": 598.5
+            },
+            "attrs": {
+              "data-testid": "dialog-divider",
+              "class": "djqmtik",
+              "role": "separator",
+              "aria-orientation": "horizontal",
+              "data-md3-divider": "",
+              "data-orientation": "horizontal",
+              "data-variant": "fullWidth",
+              "data-flex-item": "false"
+            },
+            "style": {
+              "display": "block",
+              "borderTopWidth": "0px",
+              "borderLeftWidth": "0px",
+              "borderTopColor": "rgb(128, 128, 128)",
+              "borderLeftColor": "rgb(128, 128, 128)",
+              "marginInlineStart": "0px",
+              "marginInlineEnd": "0px",
+              "marginBlockStart": "0px",
+              "marginBlockEnd": "0px",
+              "color": "rgb(128, 128, 128)"
+            },
+            "rectCount": 1
+          },
+          {
+            "id": "popover-divider",
+            "rect": {
+              "x": 338,
+              "y": 629,
+              "width": 288,
+              "height": 1,
+              "right": 626,
+              "bottom": 630
+            },
+            "parent": {
+              "x": 338,
+              "y": 589,
+              "width": 288,
+              "height": 137,
+              "right": 626,
+              "bottom": 726
+            },
+            "attrs": {
+              "data-testid": "popover-divider",
+              "class": "djqmtik",
+              "role": "separator",
+              "aria-orientation": "horizontal",
+              "data-md3-divider": "",
+              "data-orientation": "horizontal",
+              "data-variant": "fullWidth",
+              "data-flex-item": "false"
+            },
+            "style": {
+              "display": "block",
+              "borderTopWidth": "0px",
+              "borderLeftWidth": "0px",
+              "borderTopColor": "rgb(128, 128, 128)",
+              "borderLeftColor": "rgb(128, 128, 128)",
+              "marginInlineStart": "0px",
+              "marginInlineEnd": "0px",
+              "marginBlockStart": "0px",
+              "marginBlockEnd": "0px",
+              "color": "rgb(128, 128, 128)"
+            },
+            "rectCount": 1
+          }
+        ],
+        "hit": true
+      }
+    },
+    {
+      "name": "firefox-no-preference/DIV-L01/viewport320",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "client": 320,
+        "scroll": 320
+      }
+    },
+    {
+      "name": "firefox-no-preference/console",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "firefox-reduce/harness",
+      "pass": true,
+      "detail": {
+        "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/divider/harness-v1.html",
+        "firstUi": "2026-11-28T21:31:35.399Z"
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-G01/ltr/fullWidth",
+      "pass": true,
+      "detail": {
+        "id": "ltr-fullWidth",
+        "rect": {
+          "x": 33,
+          "y": 145,
+          "width": 398,
+          "height": 1,
+          "right": 431,
+          "bottom": 146
+        },
+        "parent": {
+          "x": 33,
+          "y": 116,
+          "width": 398,
+          "height": 59,
+          "right": 431,
+          "bottom": 175
+        },
+        "attrs": {
+          "data-testid": "ltr-fullWidth",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "fullWidth",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "0px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1,
+        "start": 0,
+        "end": 0
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-G01/ltr/inset",
+      "pass": true,
+      "detail": {
+        "id": "ltr-inset",
+        "rect": {
+          "x": 49,
+          "y": 212,
+          "width": 382,
+          "height": 1,
+          "right": 431,
+          "bottom": 213
+        },
+        "parent": {
+          "x": 33,
+          "y": 183,
+          "width": 398,
+          "height": 59,
+          "right": 431,
+          "bottom": 242
+        },
+        "attrs": {
+          "data-testid": "ltr-inset",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "inset",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "16px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1,
+        "start": 16,
+        "end": 0
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-G01/ltr/middle",
+      "pass": true,
+      "detail": {
+        "id": "ltr-middle",
+        "rect": {
+          "x": 49,
+          "y": 279,
+          "width": 366,
+          "height": 1,
+          "right": 415,
+          "bottom": 280
+        },
+        "parent": {
+          "x": 33,
+          "y": 250,
+          "width": 398,
+          "height": 59,
+          "right": 431,
+          "bottom": 309
+        },
+        "attrs": {
+          "data-testid": "ltr-middle",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "middle",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "16px",
+          "marginInlineEnd": "16px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1,
+        "start": 16,
+        "end": 16
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-G01/rtl/fullWidth",
+      "pass": true,
+      "detail": {
+        "id": "rtl-fullWidth",
+        "rect": {
+          "x": 469,
+          "y": 145,
+          "width": 398,
+          "height": 1,
+          "right": 867,
+          "bottom": 146
+        },
+        "parent": {
+          "x": 469,
+          "y": 116,
+          "width": 398,
+          "height": 59,
+          "right": 867,
+          "bottom": 175
+        },
+        "attrs": {
+          "data-testid": "rtl-fullWidth",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "fullWidth",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "0px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1,
+        "start": 0,
+        "end": 0
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-G01/rtl/inset",
+      "pass": true,
+      "detail": {
+        "id": "rtl-inset",
+        "rect": {
+          "x": 469,
+          "y": 212,
+          "width": 382,
+          "height": 1,
+          "right": 851,
+          "bottom": 213
+        },
+        "parent": {
+          "x": 469,
+          "y": 183,
+          "width": 398,
+          "height": 59,
+          "right": 867,
+          "bottom": 242
+        },
+        "attrs": {
+          "data-testid": "rtl-inset",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "inset",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "16px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1,
+        "start": 16,
+        "end": 0
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-G01/rtl/middle",
+      "pass": true,
+      "detail": {
+        "id": "rtl-middle",
+        "rect": {
+          "x": 485,
+          "y": 279,
+          "width": 366,
+          "height": 1,
+          "right": 851,
+          "bottom": 280
+        },
+        "parent": {
+          "x": 469,
+          "y": 250,
+          "width": 398,
+          "height": 59,
+          "right": 867,
+          "bottom": 309
+        },
+        "attrs": {
+          "data-testid": "rtl-middle",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "middle",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "16px",
+          "marginInlineEnd": "16px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1,
+        "start": 16,
+        "end": 16
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-G02/vertical-fixed",
+      "pass": true,
+      "detail": {
+        "id": "vertical-fixed",
+        "rect": {
+          "x": 231.5,
+          "y": 397,
+          "width": 1,
+          "height": 96,
+          "right": 232.5,
+          "bottom": 493
+        },
+        "parent": {
+          "x": 33,
+          "y": 397,
+          "width": 398,
+          "height": 96,
+          "right": 431,
+          "bottom": 493
+        },
+        "attrs": {
+          "data-testid": "vertical-fixed",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "vertical",
+          "data-md3-divider": "",
+          "data-orientation": "vertical",
+          "data-variant": "fullWidth",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "0px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-G02/vertical-flex",
+      "pass": true,
+      "detail": {
+        "id": "vertical-flex",
+        "rect": {
+          "x": 231.5,
+          "y": 493,
+          "width": 1,
+          "height": 114,
+          "right": 232.5,
+          "bottom": 607
+        },
+        "parent": {
+          "x": 33,
+          "y": 493,
+          "width": 398,
+          "height": 114,
+          "right": 431,
+          "bottom": 607
+        },
+        "attrs": {
+          "data-testid": "vertical-flex",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "vertical",
+          "data-md3-divider": "",
+          "data-orientation": "vertical",
+          "data-variant": "fullWidth",
+          "data-flex-item": "true"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "0px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-L01/narrow",
+      "pass": true,
+      "detail": {
+        "id": "narrow",
+        "rect": {
+          "x": 49,
+          "y": 783,
+          "width": 32,
+          "height": 1,
+          "right": 81,
+          "bottom": 784
+        },
+        "parent": {
+          "x": 33,
+          "y": 783,
+          "width": 64,
+          "height": 1,
+          "right": 97,
+          "bottom": 784
+        },
+        "attrs": {
+          "data-testid": "narrow",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "middle",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "16px",
+          "marginInlineEnd": "16px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-L01/fractional",
+      "pass": true,
+      "detail": {
+        "id": "fractional",
+        "rect": {
+          "x": 49,
+          "y": 792,
+          "width": 303.5,
+          "height": 1,
+          "right": 352.5,
+          "bottom": 793
+        },
+        "parent": {
+          "x": 33,
+          "y": 792,
+          "width": 319.5,
+          "height": 1,
+          "right": 352.5,
+          "bottom": 793
+        },
+        "attrs": {
+          "data-testid": "fractional",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "inset",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "16px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-L01/clip",
+      "pass": true,
+      "detail": {
+        "id": "clip",
+        "rect": {
+          "x": 36,
+          "y": 880,
+          "width": 160,
+          "height": 1,
+          "right": 196,
+          "bottom": 881
+        },
+        "parent": {
+          "x": 36,
+          "y": 810,
+          "width": 160,
+          "height": 122,
+          "right": 196,
+          "bottom": 932
+        },
+        "attrs": {
+          "data-testid": "clip",
+          "class": "djqmtik",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "fullWidth",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(128, 128, 128)",
+          "borderLeftColor": "rgb(128, 128, 128)",
+          "marginInlineStart": "0px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-S01/native-hidden",
+      "pass": true,
+      "detail": {
+        "hidden": {
+          "id": "hidden-divider",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "parent": {
+            "x": 456,
+            "y": 728,
+            "width": 424,
+            "height": 281,
+            "right": 880,
+            "bottom": 1009
+          },
+          "attrs": {
+            "hidden": "",
+            "data-testid": "hidden-divider",
+            "class": "djqmtik",
+            "role": "separator",
+            "aria-orientation": "horizontal",
+            "data-md3-divider": "",
+            "data-orientation": "horizontal",
+            "data-variant": "fullWidth",
+            "data-flex-item": "false"
+          },
+          "style": {
+            "display": "none",
+            "borderTopWidth": "0px",
+            "borderLeftWidth": "0px",
+            "borderTopColor": "rgb(128, 128, 128)",
+            "borderLeftColor": "rgb(128, 128, 128)",
+            "marginInlineStart": "0px",
+            "marginInlineEnd": "0px",
+            "marginBlockStart": "0px",
+            "marginBlockEnd": "0px",
+            "color": "rgb(128, 128, 128)"
+          },
+          "rectCount": 0
+        },
+        "hiddenNative": {
+          "id": "hidden-native",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "parent": {
+            "x": 456,
+            "y": 728,
+            "width": 424,
+            "height": 281,
+            "right": 880,
+            "bottom": 1009
+          },
+          "attrs": {
+            "hidden": "",
+            "data-testid": "hidden-native"
+          },
+          "style": {
+            "display": "none",
+            "borderTopWidth": "1px",
+            "borderLeftWidth": "1px",
+            "borderTopColor": "rgb(128, 128, 128)",
+            "borderLeftColor": "rgb(128, 128, 128)",
+            "marginInlineStart": "auto",
+            "marginInlineEnd": "auto",
+            "marginBlockStart": "8px",
+            "marginBlockEnd": "8px",
+            "color": "rgb(128, 128, 128)"
+          },
+          "rectCount": 0
+        }
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-I01/ref",
+      "pass": true,
+      "detail": {
+        "isHr": true,
+        "id": "forwarded",
+        "title": "Native forwarded rule",
+        "css": "djqmtik consumer-divider"
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-I01/style",
+      "pass": false,
+      "detail": {
+        "id": "forwarded",
+        "rect": {
+          "x": 469,
+          "y": 895,
+          "width": 398,
+          "height": 1,
+          "right": 867,
+          "bottom": 896
+        },
+        "parent": {
+          "x": 456,
+          "y": 728,
+          "width": 424,
+          "height": 281,
+          "right": 880,
+          "bottom": 1009
+        },
+        "attrs": {
+          "id": "forwarded",
+          "data-testid": "forwarded",
+          "title": "Native forwarded rule",
+          "style": "border-color: rgb(221, 0, 0); border-top-width: 3px;",
+          "class": "djqmtik consumer-divider",
+          "role": "separator",
+          "aria-orientation": "horizontal",
+          "data-md3-divider": "",
+          "data-orientation": "horizontal",
+          "data-variant": "fullWidth",
+          "data-flex-item": "false"
+        },
+        "style": {
+          "display": "block",
+          "borderTopWidth": "0px",
+          "borderLeftWidth": "0px",
+          "borderTopColor": "rgb(221, 0, 0)",
+          "borderLeftColor": "rgb(221, 0, 0)",
+          "marginInlineStart": "0px",
+          "marginInlineEnd": "0px",
+          "marginBlockStart": "0px",
+          "marginBlockEnd": "0px",
+          "color": "rgb(128, 128, 128)"
+        },
+        "rectCount": 1
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-I01/keyboard",
+      "pass": true,
+      "detail": {
+        "afterTab": "after",
+        "beforeTab": "before"
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-I01/click",
+      "pass": true,
+      "detail": [
+        "pointerdown",
+        "click"
+      ]
+    },
+    {
+      "name": "firefox-reduce/DIV-S01/semantics",
+      "pass": true,
+      "detail": {
+        "initialSem": {
+          "role": "separator",
+          "orientation": "horizontal",
+          "aria": "- separator"
+        },
+        "decorativeSem": {
+          "role": "presentation",
+          "hidden": "true",
+          "aria": ""
+        },
+        "vertSem": {
+          "orientation": "vertical",
+          "aria": "- separator"
+        }
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-V01/token",
+      "pass": false,
+      "detail": {
+        "light-probe": {
+          "color": "rgb(181, 176, 187)",
+          "border": "rgb(181, 176, 187)"
+        },
+        "dark-probe": {
+          "color": "rgb(74, 70, 80)",
+          "border": "rgb(74, 70, 80)"
+        },
+        "dark-divider": {
+          "color": "rgb(128, 128, 128)",
+          "border": "rgb(128, 128, 128)"
+        },
+        "ltr-fullWidth": {
+          "color": "rgb(128, 128, 128)",
+          "border": "rgb(128, 128, 128)"
+        },
+        "canvas-probe": {
+          "color": "rgb(0, 0, 0)",
+          "border": "rgb(0, 0, 0)"
+        }
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-M01/coupling",
+      "pass": true,
+      "detail": {
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "DIV-M01-contained",
+              "samples": 68
+            },
+            {
+              "rule": "DIV-M01-start",
+              "samples": 68
+            },
+            {
+              "rule": "DIV-M01-width",
+              "samples": 68
+            },
+            {
+              "rule": "DIV-M01-height",
+              "samples": 68
+            },
+            {
+              "rule": "DIV-M01-y",
+              "samples": 68
+            },
+            {
+              "rule": "DIV-M01-follow",
+              "samples": 68
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 10,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "intermediateWidthCount": 0
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-M01/poses",
+      "pass": true,
+      "detail": {
+        "motion": "reduce",
+        "widths": []
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-M01/rapid",
+      "pass": true,
+      "detail": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "DIV-M01-contained",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-start",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-width",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-height",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-y",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-follow",
+            "samples": 90
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-X01/overlays",
+      "pass": true,
+      "detail": {
+        "filtered": [
+          {
+            "id": "dialog-divider",
+            "rect": {
+              "x": 322,
+              "y": 461.5,
+              "width": 236,
+              "height": 1,
+              "right": 558,
+              "bottom": 462.5
+            },
+            "parent": {
+              "x": 310,
+              "y": 401.5,
+              "width": 260,
+              "height": 197,
+              "right": 570,
+              "bottom": 598.5
+            },
+            "attrs": {
+              "data-testid": "dialog-divider",
+              "class": "djqmtik",
+              "role": "separator",
+              "aria-orientation": "horizontal",
+              "data-md3-divider": "",
+              "data-orientation": "horizontal",
+              "data-variant": "fullWidth",
+              "data-flex-item": "false"
+            },
+            "style": {
+              "display": "block",
+              "borderTopWidth": "0px",
+              "borderLeftWidth": "0px",
+              "borderTopColor": "rgb(128, 128, 128)",
+              "borderLeftColor": "rgb(128, 128, 128)",
+              "marginInlineStart": "0px",
+              "marginInlineEnd": "0px",
+              "marginBlockStart": "0px",
+              "marginBlockEnd": "0px",
+              "color": "rgb(128, 128, 128)"
+            },
+            "rectCount": 1
+          },
+          {
+            "id": "popover-divider",
+            "rect": {
+              "x": 338,
+              "y": 629,
+              "width": 288,
+              "height": 1,
+              "right": 626,
+              "bottom": 630
+            },
+            "parent": {
+              "x": 338,
+              "y": 589,
+              "width": 288,
+              "height": 137,
+              "right": 626,
+              "bottom": 726
+            },
+            "attrs": {
+              "data-testid": "popover-divider",
+              "class": "djqmtik",
+              "role": "separator",
+              "aria-orientation": "horizontal",
+              "data-md3-divider": "",
+              "data-orientation": "horizontal",
+              "data-variant": "fullWidth",
+              "data-flex-item": "false"
+            },
+            "style": {
+              "display": "block",
+              "borderTopWidth": "0px",
+              "borderLeftWidth": "0px",
+              "borderTopColor": "rgb(128, 128, 128)",
+              "borderLeftColor": "rgb(128, 128, 128)",
+              "marginInlineStart": "0px",
+              "marginInlineEnd": "0px",
+              "marginBlockStart": "0px",
+              "marginBlockEnd": "0px",
+              "color": "rgb(128, 128, 128)"
+            },
+            "rectCount": 1
+          }
+        ],
+        "hit": true
+      }
+    },
+    {
+      "name": "firefox-reduce/DIV-L01/viewport320",
+      "pass": true,
+      "detail": {
+        "width": 320,
+        "client": 320,
+        "scroll": 320
+      }
+    },
+    {
+      "name": "firefox-reduce/console",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "motion": [
+    {
+      "key": "firefox-no-preference",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "DIV-M01-contained",
+            "samples": 68
+          },
+          {
+            "rule": "DIV-M01-start",
+            "samples": 68
+          },
+          {
+            "rule": "DIV-M01-width",
+            "samples": 68
+          },
+          {
+            "rule": "DIV-M01-height",
+            "samples": 68
+          },
+          {
+            "rule": "DIV-M01-y",
+            "samples": 68
+          },
+          {
+            "rule": "DIV-M01-follow",
+            "samples": 68
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 9,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "intermediateWidthCount": 43,
+      "intermediateWidths": [
+        415.3666687011719,
+        410.75,
+        406.0999755859375,
+        401.48333740234375,
+        396.8500061035156,
+        392.2166748046875,
+        388.066650390625,
+        382.9166564941406,
+        378.3333435058594,
+        373.70001220703125,
+        369.08331298828125,
+        364.41668701171875,
+        359.816650390625,
+        355.183349609375,
+        350.54998779296875,
+        345.91668701171875,
+        341.2833251953125,
+        336.933349609375,
+        332,
+        327.41668701171875,
+        322.7833251953125,
+        318.1499938964844,
+        313.51666259765625,
+        308.88336181640625,
+        304.566650390625,
+        299.5833435058594,
+        295,
+        290.3666687011719,
+        285.73333740234375,
+        281.0999755859375,
+        276.48333740234375,
+        271.8500061035156,
+        267.2166748046875,
+        262.58331298828125,
+        257.9666748046875,
+        253.38333129882812,
+        248.6999969482422,
+        244.06666564941406,
+        239.43333435058594,
+        234.81666564941406,
+        230.18333435058594,
+        225.5500030517578,
+        220.9166717529297
+      ],
+      "frames": 68
+    },
+    {
+      "key": "firefox-no-preference-rapid",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "DIV-M01-contained",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-start",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-width",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-height",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-y",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-follow",
+            "samples": 90
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 90
+    },
+    {
+      "key": "firefox-reduce",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "DIV-M01-contained",
+            "samples": 68
+          },
+          {
+            "rule": "DIV-M01-start",
+            "samples": 68
+          },
+          {
+            "rule": "DIV-M01-width",
+            "samples": 68
+          },
+          {
+            "rule": "DIV-M01-height",
+            "samples": 68
+          },
+          {
+            "rule": "DIV-M01-y",
+            "samples": 68
+          },
+          {
+            "rule": "DIV-M01-follow",
+            "samples": 68
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "intermediateWidthCount": 0,
+      "intermediateWidths": [],
+      "frames": 68
+    },
+    {
+      "key": "firefox-reduce-rapid",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "DIV-M01-contained",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-start",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-width",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-height",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-y",
+            "samples": 90
+          },
+          {
+            "rule": "DIV-M01-follow",
+            "samples": 90
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 90
+    }
+  ],
+  "errors": [
+    {
+      "engine": "chromium",
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#forwarded')\u001b[22m\n\u001b[2m    - locator resolved to <hr id=\"forwarded\" role=\"separator\" data-md3-divider=\"\" data-flex-item=\"false\" data-testid=\"forwarded\" data-variant=\"fullWidth\" title=\"Native forwarded rule\" aria-orientation=\"horizontal\" data-orientation=\"horizontal\" class=\"djqmtik consumer-divider\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span>Native hidden controls (hidden by default)</span> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span>Native hidden controls (hidden by default)</span> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <span>Native hidden controls (hidden by default)</span> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#forwarded')\u001b[22m\n\u001b[2m    - locator resolved to <hr id=\"forwarded\" role=\"separator\" data-md3-divider=\"\" data-flex-item=\"false\" data-testid=\"forwarded\" data-variant=\"fullWidth\" title=\"Native forwarded rule\" aria-orientation=\"horizontal\" data-orientation=\"horizontal\" class=\"djqmtik consumer-divider\"/>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span>Native hidden controls (hidden by default)</span> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <span>Native hidden controls (hidden by default)</span> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <span>Native hidden controls (hidden by default)</span> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/divider/audit-v1.ts:84:40"
+    },
+    {
+      "key": "firefox-no-preference",
+      "errors": []
+    },
+    {
+      "key": "firefox-reduce",
+      "errors": []
+    }
+  ],
+  "firstUiCheckAt": "2026-11-28T21:30:58.808Z"
+}

@@ -1,0 +1,2371 @@
+{
+  "startedAt": "2026-11-29T18:13:26.805Z",
+  "runs": [
+    {
+      "label": "chromium-no-preference-standard-blur",
+      "browser": "chromium",
+      "preference": "no-preference",
+      "scheme": "standard",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB-M1-x",
+            "samples": 29
+          },
+          {
+            "rule": "SB-M1-y",
+            "samples": 29
+          },
+          {
+            "rule": "SB-M1-width",
+            "samples": 29
+          },
+          {
+            "rule": "SB-M1-height",
+            "samples": 29
+          },
+          {
+            "rule": "SB-M1-input",
+            "samples": 29
+          },
+          {
+            "rule": "SB-M1-clear",
+            "samples": 29
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.400000035762787,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "sampleCount": 29,
+      "shadows": [
+        "rgb(98, 92, 113) 0px 0px 0px 2px inset",
+        "rgba(98, 92, 113, 0.725) 0px 0px 0px 1.45405px inset",
+        "rgba(98, 92, 113, 0.392) 0px 0px 0px 0.781258px inset",
+        "rgba(98, 92, 113, 0.19) 0px 0px 0px 0.3749px inset",
+        "rgba(98, 92, 113, 0.082) 0px 0px 0px 0.16844px inset",
+        "rgba(98, 92, 113, 0.035) 0px 0px 0px 0.074243px inset",
+        "rgba(98, 92, 113, 0.016) 0px 0px 0px 0.0309277px inset",
+        "rgba(98, 92, 113, 0.008) 0px 0px 0px 0.0131872px inset",
+        "rgba(98, 92, 113, 0.004) 0px 0px 0px 0.00527022px inset",
+        "none"
+      ],
+      "appearance": [
+        {
+          "time": 608.6000000238419,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 611.9000000357628,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 629.3000000119209,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 646.4000000357628,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 662.5,
+          "shadow": "rgba(98, 92, 113, 0.725) 0px 0px 0px 1.45405px inset"
+        },
+        {
+          "time": 679.2000000476837,
+          "shadow": "rgba(98, 92, 113, 0.392) 0px 0px 0px 0.781258px inset"
+        },
+        {
+          "time": 696,
+          "shadow": "rgba(98, 92, 113, 0.19) 0px 0px 0px 0.3749px inset"
+        },
+        {
+          "time": 712.7000000476837,
+          "shadow": "rgba(98, 92, 113, 0.082) 0px 0px 0px 0.16844px inset"
+        },
+        {
+          "time": 729.3000000119209,
+          "shadow": "rgba(98, 92, 113, 0.035) 0px 0px 0px 0.074243px inset"
+        },
+        {
+          "time": 746.1000000238419,
+          "shadow": "rgba(98, 92, 113, 0.016) 0px 0px 0px 0.0309277px inset"
+        },
+        {
+          "time": 762.6000000238419,
+          "shadow": "rgba(98, 92, 113, 0.008) 0px 0px 0px 0.0131872px inset"
+        },
+        {
+          "time": 778.7000000476837,
+          "shadow": "rgba(98, 92, 113, 0.004) 0px 0px 0px 0.00527022px inset"
+        },
+        {
+          "time": 795.6000000238419,
+          "shadow": "none"
+        },
+        {
+          "time": 812.5,
+          "shadow": "none"
+        },
+        {
+          "time": 829.3000000119209,
+          "shadow": "none"
+        },
+        {
+          "time": 845.5,
+          "shadow": "none"
+        },
+        {
+          "time": 862.5,
+          "shadow": "none"
+        },
+        {
+          "time": 879.2000000476837,
+          "shadow": "none"
+        },
+        {
+          "time": 895.8000000119209,
+          "shadow": "none"
+        },
+        {
+          "time": 912.6000000238419,
+          "shadow": "none"
+        },
+        {
+          "time": 929.2000000476837,
+          "shadow": "none"
+        },
+        {
+          "time": 945.9000000357628,
+          "shadow": "none"
+        },
+        {
+          "time": 962.6000000238419,
+          "shadow": "none"
+        },
+        {
+          "time": 978.5,
+          "shadow": "none"
+        },
+        {
+          "time": 996.9000000357628,
+          "shadow": "none"
+        },
+        {
+          "time": 1013,
+          "shadow": "none"
+        },
+        {
+          "time": 1029.7000000476837,
+          "shadow": "none"
+        }
+      ],
+      "videoPath": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/search-bar/artifacts/blur-videos/page@4a474e01bf04df8f49ce5aaa945c9fb1.webm"
+    },
+    {
+      "label": "chromium-no-preference-expressive-blur",
+      "browser": "chromium",
+      "preference": "no-preference",
+      "scheme": "expressive",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB-M1-x",
+            "samples": 29
+          },
+          {
+            "rule": "SB-M1-y",
+            "samples": 29
+          },
+          {
+            "rule": "SB-M1-width",
+            "samples": 29
+          },
+          {
+            "rule": "SB-M1-height",
+            "samples": 29
+          },
+          {
+            "rule": "SB-M1-input",
+            "samples": 29
+          },
+          {
+            "rule": "SB-M1-clear",
+            "samples": 29
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.30000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "sampleCount": 29,
+      "shadows": [
+        "rgb(98, 92, 113) 0px 0px 0px 2px inset",
+        "rgba(98, 92, 113, 0.72) 0px 0px 0px 1.4451px inset",
+        "rgba(98, 92, 113, 0.392) 0px 0px 0px 0.781258px inset",
+        "rgba(98, 92, 113, 0.19) 0px 0px 0px 0.3731px inset",
+        "rgba(98, 92, 113, 0.082) 0px 0px 0px 0.167667px inset",
+        "rgba(98, 92, 113, 0.035) 0px 0px 0px 0.0738645px inset",
+        "rgba(98, 92, 113, 0.016) 0px 0px 0px 0.0307976px inset",
+        "rgba(98, 92, 113, 0.008) 0px 0px 0px 0.0131872px inset",
+        "rgba(98, 92, 113, 0.004) 0px 0px 0px 0.00523866px inset",
+        "none"
+      ],
+      "appearance": [
+        {
+          "time": 558.1999999880791,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 560.6999999880791,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 578.1000000238419,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 594.8000000119209,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 611.4000000357628,
+          "shadow": "rgba(98, 92, 113, 0.72) 0px 0px 0px 1.4451px inset"
+        },
+        {
+          "time": 628.1999999880791,
+          "shadow": "rgba(98, 92, 113, 0.392) 0px 0px 0px 0.781258px inset"
+        },
+        {
+          "time": 644.8000000119209,
+          "shadow": "rgba(98, 92, 113, 0.19) 0px 0px 0px 0.3731px inset"
+        },
+        {
+          "time": 661.5,
+          "shadow": "rgba(98, 92, 113, 0.082) 0px 0px 0px 0.167667px inset"
+        },
+        {
+          "time": 677.9000000357628,
+          "shadow": "rgba(98, 92, 113, 0.035) 0px 0px 0px 0.0738645px inset"
+        },
+        {
+          "time": 694.1000000238419,
+          "shadow": "rgba(98, 92, 113, 0.016) 0px 0px 0px 0.0307976px inset"
+        },
+        {
+          "time": 710.6999999880791,
+          "shadow": "rgba(98, 92, 113, 0.008) 0px 0px 0px 0.0131872px inset"
+        },
+        {
+          "time": 727.5,
+          "shadow": "rgba(98, 92, 113, 0.004) 0px 0px 0px 0.00523866px inset"
+        },
+        {
+          "time": 744.1000000238419,
+          "shadow": "none"
+        },
+        {
+          "time": 761.4000000357628,
+          "shadow": "none"
+        },
+        {
+          "time": 777.9000000357628,
+          "shadow": "none"
+        },
+        {
+          "time": 794,
+          "shadow": "none"
+        },
+        {
+          "time": 810.6999999880791,
+          "shadow": "none"
+        },
+        {
+          "time": 827.5,
+          "shadow": "none"
+        },
+        {
+          "time": 844.1999999880791,
+          "shadow": "none"
+        },
+        {
+          "time": 860.9000000357628,
+          "shadow": "none"
+        },
+        {
+          "time": 878,
+          "shadow": "none"
+        },
+        {
+          "time": 894.6999999880791,
+          "shadow": "none"
+        },
+        {
+          "time": 911.3000000119209,
+          "shadow": "none"
+        },
+        {
+          "time": 928,
+          "shadow": "none"
+        },
+        {
+          "time": 945.3000000119209,
+          "shadow": "none"
+        },
+        {
+          "time": 962,
+          "shadow": "none"
+        },
+        {
+          "time": 978.4000000357628,
+          "shadow": "none"
+        }
+      ],
+      "videoPath": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/search-bar/artifacts/blur-videos/page@26d3929134a1e05a1387ba4bfd19fc35.webm"
+    },
+    {
+      "label": "chromium-reduce-standard-blur",
+      "browser": "chromium",
+      "preference": "reduce",
+      "scheme": "standard",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB-M1-x",
+            "samples": 29
+          },
+          {
+            "rule": "SB-M1-y",
+            "samples": 29
+          },
+          {
+            "rule": "SB-M1-width",
+            "samples": 29
+          },
+          {
+            "rule": "SB-M1-height",
+            "samples": 29
+          },
+          {
+            "rule": "SB-M1-input",
+            "samples": 29
+          },
+          {
+            "rule": "SB-M1-clear",
+            "samples": 29
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.400000035762787,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "sampleCount": 29,
+      "shadows": [
+        "rgb(98, 92, 113) 0px 0px 0px 2px inset",
+        "none"
+      ],
+      "appearance": [
+        {
+          "time": 552.7000000476837,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 555.4000000357628,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 572.2000000476837,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 588.9000000357628,
+          "shadow": "none"
+        },
+        {
+          "time": 605.4000000357628,
+          "shadow": "none"
+        },
+        {
+          "time": 622,
+          "shadow": "none"
+        },
+        {
+          "time": 638.6000000238419,
+          "shadow": "none"
+        },
+        {
+          "time": 655.8000000119209,
+          "shadow": "none"
+        },
+        {
+          "time": 672.7000000476837,
+          "shadow": "none"
+        },
+        {
+          "time": 689.3000000119209,
+          "shadow": "none"
+        },
+        {
+          "time": 705.3000000119209,
+          "shadow": "none"
+        },
+        {
+          "time": 722,
+          "shadow": "none"
+        },
+        {
+          "time": 738.7000000476837,
+          "shadow": "none"
+        },
+        {
+          "time": 755.4000000357628,
+          "shadow": "none"
+        },
+        {
+          "time": 772,
+          "shadow": "none"
+        },
+        {
+          "time": 788.8000000119209,
+          "shadow": "none"
+        },
+        {
+          "time": 805.4000000357628,
+          "shadow": "none"
+        },
+        {
+          "time": 822,
+          "shadow": "none"
+        },
+        {
+          "time": 839.4000000357628,
+          "shadow": "none"
+        },
+        {
+          "time": 855.7000000476837,
+          "shadow": "none"
+        },
+        {
+          "time": 872.2000000476837,
+          "shadow": "none"
+        },
+        {
+          "time": 889.4000000357628,
+          "shadow": "none"
+        },
+        {
+          "time": 905.4000000357628,
+          "shadow": "none"
+        },
+        {
+          "time": 922.3000000119209,
+          "shadow": "none"
+        },
+        {
+          "time": 939,
+          "shadow": "none"
+        },
+        {
+          "time": 955.6000000238419,
+          "shadow": "none"
+        },
+        {
+          "time": 972.2000000476837,
+          "shadow": "none"
+        }
+      ],
+      "videoPath": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/search-bar/artifacts/blur-videos/page@518c55ff42e42f97bc4460fa799ba0ef.webm"
+    },
+    {
+      "label": "chromium-reduce-expressive-blur",
+      "browser": "chromium",
+      "preference": "reduce",
+      "scheme": "expressive",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB-M1-x",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-y",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-width",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-height",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-input",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-clear",
+            "samples": 30
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.69999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "sampleCount": 30,
+      "shadows": [
+        "rgb(98, 92, 113) 0px 0px 0px 2px inset",
+        "none"
+      ],
+      "appearance": [
+        {
+          "time": 553.4000000357628,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 554,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 571.6999999880791,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 587.9000000357628,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 604,
+          "shadow": "none"
+        },
+        {
+          "time": 621.1999999880791,
+          "shadow": "none"
+        },
+        {
+          "time": 638.1999999880791,
+          "shadow": "none"
+        },
+        {
+          "time": 654.5,
+          "shadow": "none"
+        },
+        {
+          "time": 671.1999999880791,
+          "shadow": "none"
+        },
+        {
+          "time": 687.9000000357628,
+          "shadow": "none"
+        },
+        {
+          "time": 704.6000000238419,
+          "shadow": "none"
+        },
+        {
+          "time": 721.1999999880791,
+          "shadow": "none"
+        },
+        {
+          "time": 737.8000000119209,
+          "shadow": "none"
+        },
+        {
+          "time": 754.6000000238419,
+          "shadow": "none"
+        },
+        {
+          "time": 771.1999999880791,
+          "shadow": "none"
+        },
+        {
+          "time": 787.9000000357628,
+          "shadow": "none"
+        },
+        {
+          "time": 804.5,
+          "shadow": "none"
+        },
+        {
+          "time": 821.1999999880791,
+          "shadow": "none"
+        },
+        {
+          "time": 837.9000000357628,
+          "shadow": "none"
+        },
+        {
+          "time": 854.8000000119209,
+          "shadow": "none"
+        },
+        {
+          "time": 870.9000000357628,
+          "shadow": "none"
+        },
+        {
+          "time": 888.1999999880791,
+          "shadow": "none"
+        },
+        {
+          "time": 904.3000000119209,
+          "shadow": "none"
+        },
+        {
+          "time": 921.1000000238419,
+          "shadow": "none"
+        },
+        {
+          "time": 938,
+          "shadow": "none"
+        },
+        {
+          "time": 954.6999999880791,
+          "shadow": "none"
+        },
+        {
+          "time": 971.9000000357628,
+          "shadow": "none"
+        },
+        {
+          "time": 988.1999999880791,
+          "shadow": "none"
+        }
+      ],
+      "videoPath": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/search-bar/artifacts/blur-videos/page@ac12dded70e5c1c230488e29f817e32a.webm"
+    },
+    {
+      "label": "firefox-no-preference-standard-blur",
+      "browser": "firefox",
+      "preference": "no-preference",
+      "scheme": "standard",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB-M1-x",
+            "samples": 56
+          },
+          {
+            "rule": "SB-M1-y",
+            "samples": 56
+          },
+          {
+            "rule": "SB-M1-width",
+            "samples": 56
+          },
+          {
+            "rule": "SB-M1-height",
+            "samples": 56
+          },
+          {
+            "rule": "SB-M1-input",
+            "samples": 56
+          },
+          {
+            "rule": "SB-M1-clear",
+            "samples": 56
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "sampleCount": 56,
+      "shadows": [
+        "rgb(98, 92, 113) 0px 0px 0px 2px inset",
+        "rgba(98, 92, 113, 0.905) 0px 0px 0px 1.81062px inset",
+        "rgba(98, 92, 113, 0.726) 0px 0px 0px 1.45114px inset",
+        "rgba(98, 92, 113, 0.545) 0px 0px 0px 1.08935px inset",
+        "rgba(98, 92, 113, 0.4) 0px 0px 0px 0.798237px inset",
+        "rgba(98, 92, 113, 0.273) 0px 0px 0px 0.546358px inset",
+        "rgba(98, 92, 113, 0.19) 0px 0px 0px 0.375129px inset",
+        "rgba(98, 92, 113, 0.126) 0px 0px 0px 0.25298px inset",
+        "rgba(98, 92, 113, 0.084) 0px 0px 0px 0.167975px inset",
+        "rgba(98, 92, 113, 0.06) 0px 0px 0px 0.113753px inset",
+        "rgba(98, 92, 113, 0.037) 0px 0px 0px 0.0738684px inset",
+        "rgba(98, 92, 113, 0.024) 0px 0px 0px 0.048331px inset",
+        "rgba(98, 92, 113, 0.015) 0px 0px 0px 0.0309349px inset",
+        "rgba(98, 92, 113, 0.01) 0px 0px 0px 0.0209244px inset",
+        "rgba(98, 92, 113, 0.007) 0px 0px 0px 0.0131624px inset",
+        "rgba(98, 92, 113, 0.004) 0px 0px 0px 0.00789452px inset",
+        "rgba(98, 92, 113, 0.003) 0px 0px 0px 0.00525928px inset",
+        "rgba(98, 92, 113, 0) 0px 0px 0px 0.00263095px inset",
+        "rgba(98, 92, 113, 0) 0px 0px 0px 8.34465e-7px inset",
+        "none"
+      ],
+      "appearance": [
+        {
+          "time": 797,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 803,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 811,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 819,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 829,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 837,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 844,
+          "shadow": "rgba(98, 92, 113, 0.905) 0px 0px 0px 1.81062px inset"
+        },
+        {
+          "time": 853,
+          "shadow": "rgba(98, 92, 113, 0.726) 0px 0px 0px 1.45114px inset"
+        },
+        {
+          "time": 861,
+          "shadow": "rgba(98, 92, 113, 0.545) 0px 0px 0px 1.08935px inset"
+        },
+        {
+          "time": 869,
+          "shadow": "rgba(98, 92, 113, 0.4) 0px 0px 0px 0.798237px inset"
+        },
+        {
+          "time": 877,
+          "shadow": "rgba(98, 92, 113, 0.273) 0px 0px 0px 0.546358px inset"
+        },
+        {
+          "time": 886,
+          "shadow": "rgba(98, 92, 113, 0.19) 0px 0px 0px 0.375129px inset"
+        },
+        {
+          "time": 895,
+          "shadow": "rgba(98, 92, 113, 0.126) 0px 0px 0px 0.25298px inset"
+        },
+        {
+          "time": 903,
+          "shadow": "rgba(98, 92, 113, 0.084) 0px 0px 0px 0.167975px inset"
+        },
+        {
+          "time": 910,
+          "shadow": "rgba(98, 92, 113, 0.06) 0px 0px 0px 0.113753px inset"
+        },
+        {
+          "time": 920,
+          "shadow": "rgba(98, 92, 113, 0.037) 0px 0px 0px 0.0738684px inset"
+        },
+        {
+          "time": 928,
+          "shadow": "rgba(98, 92, 113, 0.024) 0px 0px 0px 0.048331px inset"
+        },
+        {
+          "time": 936,
+          "shadow": "rgba(98, 92, 113, 0.015) 0px 0px 0px 0.0309349px inset"
+        },
+        {
+          "time": 944,
+          "shadow": "rgba(98, 92, 113, 0.01) 0px 0px 0px 0.0209244px inset"
+        },
+        {
+          "time": 953,
+          "shadow": "rgba(98, 92, 113, 0.007) 0px 0px 0px 0.0131624px inset"
+        },
+        {
+          "time": 961,
+          "shadow": "rgba(98, 92, 113, 0.004) 0px 0px 0px 0.00789452px inset"
+        },
+        {
+          "time": 969,
+          "shadow": "rgba(98, 92, 113, 0.003) 0px 0px 0px 0.00525928px inset"
+        },
+        {
+          "time": 978,
+          "shadow": "rgba(98, 92, 113, 0) 0px 0px 0px 0.00263095px inset"
+        },
+        {
+          "time": 986,
+          "shadow": "rgba(98, 92, 113, 0) 0px 0px 0px 8.34465e-7px inset"
+        },
+        {
+          "time": 995,
+          "shadow": "none"
+        },
+        {
+          "time": 1002,
+          "shadow": "none"
+        },
+        {
+          "time": 1011,
+          "shadow": "none"
+        },
+        {
+          "time": 1020,
+          "shadow": "none"
+        },
+        {
+          "time": 1028,
+          "shadow": "none"
+        },
+        {
+          "time": 1036,
+          "shadow": "none"
+        },
+        {
+          "time": 1044,
+          "shadow": "none"
+        },
+        {
+          "time": 1053,
+          "shadow": "none"
+        },
+        {
+          "time": 1061,
+          "shadow": "none"
+        },
+        {
+          "time": 1069,
+          "shadow": "none"
+        },
+        {
+          "time": 1077,
+          "shadow": "none"
+        },
+        {
+          "time": 1086,
+          "shadow": "none"
+        },
+        {
+          "time": 1095,
+          "shadow": "none"
+        },
+        {
+          "time": 1103,
+          "shadow": "none"
+        },
+        {
+          "time": 1111,
+          "shadow": "none"
+        },
+        {
+          "time": 1119,
+          "shadow": "none"
+        },
+        {
+          "time": 1128,
+          "shadow": "none"
+        },
+        {
+          "time": 1136,
+          "shadow": "none"
+        },
+        {
+          "time": 1145,
+          "shadow": "none"
+        },
+        {
+          "time": 1152,
+          "shadow": "none"
+        },
+        {
+          "time": 1161,
+          "shadow": "none"
+        },
+        {
+          "time": 1170,
+          "shadow": "none"
+        },
+        {
+          "time": 1178,
+          "shadow": "none"
+        },
+        {
+          "time": 1186,
+          "shadow": "none"
+        },
+        {
+          "time": 1195,
+          "shadow": "none"
+        },
+        {
+          "time": 1203,
+          "shadow": "none"
+        },
+        {
+          "time": 1211,
+          "shadow": "none"
+        },
+        {
+          "time": 1219,
+          "shadow": "none"
+        },
+        {
+          "time": 1228,
+          "shadow": "none"
+        }
+      ],
+      "videoPath": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/search-bar/artifacts/blur-videos/page@1f35d4364519eba5f10d7875fa4f7cdc.webm"
+    },
+    {
+      "label": "firefox-no-preference-expressive-blur",
+      "browser": "firefox",
+      "preference": "no-preference",
+      "scheme": "expressive",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB-M1-x",
+            "samples": 55
+          },
+          {
+            "rule": "SB-M1-y",
+            "samples": 55
+          },
+          {
+            "rule": "SB-M1-width",
+            "samples": 55
+          },
+          {
+            "rule": "SB-M1-height",
+            "samples": 55
+          },
+          {
+            "rule": "SB-M1-input",
+            "samples": 55
+          },
+          {
+            "rule": "SB-M1-clear",
+            "samples": 55
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "sampleCount": 55,
+      "shadows": [
+        "rgb(98, 92, 113) 0px 0px 0px 2px inset",
+        "rgba(98, 92, 113, 0.904) 0px 0px 0px 1.80886px inset",
+        "rgba(98, 92, 113, 0.725) 0px 0px 0px 1.44905px inset",
+        "rgba(98, 92, 113, 0.544) 0px 0px 0px 1.08742px inset",
+        "rgba(98, 92, 113, 0.391) 0px 0px 0px 0.782559px inset",
+        "rgba(98, 92, 113, 0.304) 0px 0px 0px 0.607726px inset",
+        "rgba(98, 92, 113, 0.206) 0px 0px 0px 0.411364px inset",
+        "rgba(98, 92, 113, 0.139) 0px 0px 0px 0.278559px inset",
+        "rgba(98, 92, 113, 0.093) 0px 0px 0px 0.186944px inset",
+        "rgba(98, 92, 113, 0.062) 0px 0px 0px 0.123175px inset",
+        "rgba(98, 92, 113, 0.044) 0px 0px 0px 0.0870816px inset",
+        "rgba(98, 92, 113, 0.028) 0px 0px 0px 0.0568867px inset",
+        "rgba(98, 92, 113, 0.02) 0px 0px 0px 0.0375335px inset",
+        "rgba(98, 92, 113, 0.01) 0px 0px 0px 0.024814px inset",
+        "rgba(98, 92, 113, 0.008) 0px 0px 0px 0.0158025px inset",
+        "rgba(98, 92, 113, 0.005) 0px 0px 0px 0.0105941px inset",
+        "rgba(98, 92, 113, 0.003) 0px 0px 0px 0.00648236px inset",
+        "rgba(98, 92, 113, 0.002) 0px 0px 0px 0.00413227px inset",
+        "rgba(98, 92, 113, 0) 0px 0px 0px 0.00125408px inset",
+        "none"
+      ],
+      "appearance": [
+        {
+          "time": 656,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 661,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 670,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 679,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 687,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 695,
+          "shadow": "rgba(98, 92, 113, 0.904) 0px 0px 0px 1.80886px inset"
+        },
+        {
+          "time": 703,
+          "shadow": "rgba(98, 92, 113, 0.725) 0px 0px 0px 1.44905px inset"
+        },
+        {
+          "time": 712,
+          "shadow": "rgba(98, 92, 113, 0.544) 0px 0px 0px 1.08742px inset"
+        },
+        {
+          "time": 720,
+          "shadow": "rgba(98, 92, 113, 0.391) 0px 0px 0px 0.782559px inset"
+        },
+        {
+          "time": 726,
+          "shadow": "rgba(98, 92, 113, 0.304) 0px 0px 0px 0.607726px inset"
+        },
+        {
+          "time": 735,
+          "shadow": "rgba(98, 92, 113, 0.206) 0px 0px 0px 0.411364px inset"
+        },
+        {
+          "time": 743,
+          "shadow": "rgba(98, 92, 113, 0.139) 0px 0px 0px 0.278559px inset"
+        },
+        {
+          "time": 751,
+          "shadow": "rgba(98, 92, 113, 0.093) 0px 0px 0px 0.186944px inset"
+        },
+        {
+          "time": 759,
+          "shadow": "rgba(98, 92, 113, 0.062) 0px 0px 0px 0.123175px inset"
+        },
+        {
+          "time": 766,
+          "shadow": "rgba(98, 92, 113, 0.044) 0px 0px 0px 0.0870816px inset"
+        },
+        {
+          "time": 774,
+          "shadow": "rgba(98, 92, 113, 0.028) 0px 0px 0px 0.0568867px inset"
+        },
+        {
+          "time": 783,
+          "shadow": "rgba(98, 92, 113, 0.02) 0px 0px 0px 0.0375335px inset"
+        },
+        {
+          "time": 792,
+          "shadow": "rgba(98, 92, 113, 0.01) 0px 0px 0px 0.024814px inset"
+        },
+        {
+          "time": 799,
+          "shadow": "rgba(98, 92, 113, 0.008) 0px 0px 0px 0.0158025px inset"
+        },
+        {
+          "time": 807,
+          "shadow": "rgba(98, 92, 113, 0.005) 0px 0px 0px 0.0105941px inset"
+        },
+        {
+          "time": 816,
+          "shadow": "rgba(98, 92, 113, 0.003) 0px 0px 0px 0.00648236px inset"
+        },
+        {
+          "time": 824,
+          "shadow": "rgba(98, 92, 113, 0.002) 0px 0px 0px 0.00413227px inset"
+        },
+        {
+          "time": 832,
+          "shadow": "rgba(98, 92, 113, 0) 0px 0px 0px 0.00125408px inset"
+        },
+        {
+          "time": 840,
+          "shadow": "none"
+        },
+        {
+          "time": 849,
+          "shadow": "none"
+        },
+        {
+          "time": 858,
+          "shadow": "none"
+        },
+        {
+          "time": 866,
+          "shadow": "none"
+        },
+        {
+          "time": 874,
+          "shadow": "none"
+        },
+        {
+          "time": 882,
+          "shadow": "none"
+        },
+        {
+          "time": 891,
+          "shadow": "none"
+        },
+        {
+          "time": 899,
+          "shadow": "none"
+        },
+        {
+          "time": 909,
+          "shadow": "none"
+        },
+        {
+          "time": 915,
+          "shadow": "none"
+        },
+        {
+          "time": 923,
+          "shadow": "none"
+        },
+        {
+          "time": 933,
+          "shadow": "none"
+        },
+        {
+          "time": 941,
+          "shadow": "none"
+        },
+        {
+          "time": 949,
+          "shadow": "none"
+        },
+        {
+          "time": 958,
+          "shadow": "none"
+        },
+        {
+          "time": 965,
+          "shadow": "none"
+        },
+        {
+          "time": 974,
+          "shadow": "none"
+        },
+        {
+          "time": 982,
+          "shadow": "none"
+        },
+        {
+          "time": 991,
+          "shadow": "none"
+        },
+        {
+          "time": 999,
+          "shadow": "none"
+        },
+        {
+          "time": 1008,
+          "shadow": "none"
+        },
+        {
+          "time": 1016,
+          "shadow": "none"
+        },
+        {
+          "time": 1025,
+          "shadow": "none"
+        },
+        {
+          "time": 1033,
+          "shadow": "none"
+        },
+        {
+          "time": 1040,
+          "shadow": "none"
+        },
+        {
+          "time": 1048,
+          "shadow": "none"
+        },
+        {
+          "time": 1057,
+          "shadow": "none"
+        },
+        {
+          "time": 1065,
+          "shadow": "none"
+        },
+        {
+          "time": 1075,
+          "shadow": "none"
+        },
+        {
+          "time": 1083,
+          "shadow": "none"
+        }
+      ],
+      "videoPath": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/search-bar/artifacts/blur-videos/page@8b5bd480793138888ab19bcba2b02f78.webm"
+    },
+    {
+      "label": "firefox-reduce-standard-blur",
+      "browser": "firefox",
+      "preference": "reduce",
+      "scheme": "standard",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB-M1-x",
+            "samples": 57
+          },
+          {
+            "rule": "SB-M1-y",
+            "samples": 57
+          },
+          {
+            "rule": "SB-M1-width",
+            "samples": 57
+          },
+          {
+            "rule": "SB-M1-height",
+            "samples": 57
+          },
+          {
+            "rule": "SB-M1-input",
+            "samples": 57
+          },
+          {
+            "rule": "SB-M1-clear",
+            "samples": 57
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 56,
+        "truncated": false,
+        "samplingAdequate": false
+      },
+      "sampleCount": 57,
+      "shadows": [
+        "rgb(98, 92, 113) 0px 0px 0px 2px inset",
+        "none"
+      ],
+      "appearance": [
+        {
+          "time": 656,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 661,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 669,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 678,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 685,
+          "shadow": "none"
+        },
+        {
+          "time": 694,
+          "shadow": "none"
+        },
+        {
+          "time": 702,
+          "shadow": "none"
+        },
+        {
+          "time": 710,
+          "shadow": "none"
+        },
+        {
+          "time": 719,
+          "shadow": "none"
+        },
+        {
+          "time": 726,
+          "shadow": "none"
+        },
+        {
+          "time": 735,
+          "shadow": "none"
+        },
+        {
+          "time": 744,
+          "shadow": "none"
+        },
+        {
+          "time": 752,
+          "shadow": "none"
+        },
+        {
+          "time": 761,
+          "shadow": "none"
+        },
+        {
+          "time": 769,
+          "shadow": "none"
+        },
+        {
+          "time": 777,
+          "shadow": "none"
+        },
+        {
+          "time": 785,
+          "shadow": "none"
+        },
+        {
+          "time": 794,
+          "shadow": "none"
+        },
+        {
+          "time": 802,
+          "shadow": "none"
+        },
+        {
+          "time": 811,
+          "shadow": "none"
+        },
+        {
+          "time": 819,
+          "shadow": "none"
+        },
+        {
+          "time": 827,
+          "shadow": "none"
+        },
+        {
+          "time": 836,
+          "shadow": "none"
+        },
+        {
+          "time": 844,
+          "shadow": "none"
+        },
+        {
+          "time": 852,
+          "shadow": "none"
+        },
+        {
+          "time": 861,
+          "shadow": "none"
+        },
+        {
+          "time": 869,
+          "shadow": "none"
+        },
+        {
+          "time": 877,
+          "shadow": "none"
+        },
+        {
+          "time": 886,
+          "shadow": "none"
+        },
+        {
+          "time": 894,
+          "shadow": "none"
+        },
+        {
+          "time": 902,
+          "shadow": "none"
+        },
+        {
+          "time": 910,
+          "shadow": "none"
+        },
+        {
+          "time": 919,
+          "shadow": "none"
+        },
+        {
+          "time": 926,
+          "shadow": "none"
+        },
+        {
+          "time": 935,
+          "shadow": "none"
+        },
+        {
+          "time": 944,
+          "shadow": "none"
+        },
+        {
+          "time": 952,
+          "shadow": "none"
+        },
+        {
+          "time": 960,
+          "shadow": "none"
+        },
+        {
+          "time": 968,
+          "shadow": "none"
+        },
+        {
+          "time": 976,
+          "shadow": "none"
+        },
+        {
+          "time": 986,
+          "shadow": "none"
+        },
+        {
+          "time": 993,
+          "shadow": "none"
+        },
+        {
+          "time": 1002,
+          "shadow": "none"
+        },
+        {
+          "time": 1011,
+          "shadow": "none"
+        },
+        {
+          "time": 1018,
+          "shadow": "none"
+        },
+        {
+          "time": 1027,
+          "shadow": "none"
+        },
+        {
+          "time": 1035,
+          "shadow": "none"
+        },
+        {
+          "time": 1043,
+          "shadow": "none"
+        },
+        {
+          "time": 1052,
+          "shadow": "none"
+        },
+        {
+          "time": 1061,
+          "shadow": "none"
+        },
+        {
+          "time": 1069,
+          "shadow": "none"
+        },
+        {
+          "time": 1078,
+          "shadow": "none"
+        }
+      ],
+      "videoPath": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/search-bar/artifacts/blur-videos/page@a146a9ea75c6a7d1bfc338af96538ee6.webm"
+    },
+    {
+      "label": "firefox-reduce-expressive-blur",
+      "browser": "firefox",
+      "preference": "reduce",
+      "scheme": "expressive",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB-M1-x",
+            "samples": 56
+          },
+          {
+            "rule": "SB-M1-y",
+            "samples": 56
+          },
+          {
+            "rule": "SB-M1-width",
+            "samples": 56
+          },
+          {
+            "rule": "SB-M1-height",
+            "samples": 56
+          },
+          {
+            "rule": "SB-M1-input",
+            "samples": 56
+          },
+          {
+            "rule": "SB-M1-clear",
+            "samples": 56
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "sampleCount": 56,
+      "shadows": [
+        "rgb(98, 92, 113) 0px 0px 0px 2px inset",
+        "none"
+      ],
+      "appearance": [
+        {
+          "time": 681,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 686,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 695,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 705,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 712,
+          "shadow": "none"
+        },
+        {
+          "time": 720,
+          "shadow": "none"
+        },
+        {
+          "time": 728,
+          "shadow": "none"
+        },
+        {
+          "time": 736,
+          "shadow": "none"
+        },
+        {
+          "time": 744,
+          "shadow": "none"
+        },
+        {
+          "time": 754,
+          "shadow": "none"
+        },
+        {
+          "time": 762,
+          "shadow": "none"
+        },
+        {
+          "time": 770,
+          "shadow": "none"
+        },
+        {
+          "time": 779,
+          "shadow": "none"
+        },
+        {
+          "time": 786,
+          "shadow": "none"
+        },
+        {
+          "time": 795,
+          "shadow": "none"
+        },
+        {
+          "time": 804,
+          "shadow": "none"
+        },
+        {
+          "time": 811,
+          "shadow": "none"
+        },
+        {
+          "time": 820,
+          "shadow": "none"
+        },
+        {
+          "time": 829,
+          "shadow": "none"
+        },
+        {
+          "time": 837,
+          "shadow": "none"
+        },
+        {
+          "time": 845,
+          "shadow": "none"
+        },
+        {
+          "time": 853,
+          "shadow": "none"
+        },
+        {
+          "time": 862,
+          "shadow": "none"
+        },
+        {
+          "time": 870,
+          "shadow": "none"
+        },
+        {
+          "time": 879,
+          "shadow": "none"
+        },
+        {
+          "time": 887,
+          "shadow": "none"
+        },
+        {
+          "time": 895,
+          "shadow": "none"
+        },
+        {
+          "time": 903,
+          "shadow": "none"
+        },
+        {
+          "time": 912,
+          "shadow": "none"
+        },
+        {
+          "time": 920,
+          "shadow": "none"
+        },
+        {
+          "time": 929,
+          "shadow": "none"
+        },
+        {
+          "time": 937,
+          "shadow": "none"
+        },
+        {
+          "time": 945,
+          "shadow": "none"
+        },
+        {
+          "time": 954,
+          "shadow": "none"
+        },
+        {
+          "time": 961,
+          "shadow": "none"
+        },
+        {
+          "time": 969,
+          "shadow": "none"
+        },
+        {
+          "time": 978,
+          "shadow": "none"
+        },
+        {
+          "time": 987,
+          "shadow": "none"
+        },
+        {
+          "time": 995,
+          "shadow": "none"
+        },
+        {
+          "time": 1003,
+          "shadow": "none"
+        },
+        {
+          "time": 1012,
+          "shadow": "none"
+        },
+        {
+          "time": 1020,
+          "shadow": "none"
+        },
+        {
+          "time": 1028,
+          "shadow": "none"
+        },
+        {
+          "time": 1036,
+          "shadow": "none"
+        },
+        {
+          "time": 1045,
+          "shadow": "none"
+        },
+        {
+          "time": 1053,
+          "shadow": "none"
+        },
+        {
+          "time": 1061,
+          "shadow": "none"
+        },
+        {
+          "time": 1070,
+          "shadow": "none"
+        },
+        {
+          "time": 1078,
+          "shadow": "none"
+        },
+        {
+          "time": 1087,
+          "shadow": "none"
+        },
+        {
+          "time": 1095,
+          "shadow": "none"
+        },
+        {
+          "time": 1103,
+          "shadow": "none"
+        },
+        {
+          "time": 1112,
+          "shadow": "none"
+        }
+      ],
+      "videoPath": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/search-bar/artifacts/blur-videos/page@a254b5a9a65d82b6258764634c5c9718.webm"
+    },
+    {
+      "label": "webkit-no-preference-standard-blur",
+      "browser": "webkit",
+      "preference": "no-preference",
+      "scheme": "standard",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB-M1-x",
+            "samples": 31
+          },
+          {
+            "rule": "SB-M1-y",
+            "samples": 31
+          },
+          {
+            "rule": "SB-M1-width",
+            "samples": 31
+          },
+          {
+            "rule": "SB-M1-height",
+            "samples": 31
+          },
+          {
+            "rule": "SB-M1-input",
+            "samples": 31
+          },
+          {
+            "rule": "SB-M1-clear",
+            "samples": 31
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 25,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "sampleCount": 31,
+      "shadows": [
+        "rgb(98, 92, 113) 0px 0px 0px 2px inset",
+        "rgba(98, 92, 113, 0.627) 0px 0px 0px 1.257929px inset",
+        "rgba(98, 92, 113, 0.545) 0px 0px 0px 1.088983px inset",
+        "rgba(98, 92, 113, 0.19) 0px 0px 0px 0.3749px inset",
+        "rgba(98, 92, 113, 0.12) 0px 0px 0px 0.244633px inset",
+        "rgba(98, 92, 113, 0.055) 0px 0px 0px 0.110836px inset",
+        "rgba(98, 92, 113, 0.016) 0px 0px 0px 0.030928px inset",
+        "rgba(98, 92, 113, 0.008) 0px 0px 0px 0.019217px inset",
+        "rgba(98, 92, 113, 0.004) 0px 0px 0px 0.00789px inset",
+        "rgba(98, 92, 113, 0) 0px 0px 0px 0.000316px inset",
+        "none"
+      ],
+      "appearance": [
+        {
+          "time": 754,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 767,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 776,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 793,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 794,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 819,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 839,
+          "shadow": "rgba(98, 92, 113, 0.627) 0px 0px 0px 1.257929px inset"
+        },
+        {
+          "time": 843,
+          "shadow": "rgba(98, 92, 113, 0.545) 0px 0px 0px 1.088983px inset"
+        },
+        {
+          "time": 868,
+          "shadow": "rgba(98, 92, 113, 0.19) 0px 0px 0px 0.3749px inset"
+        },
+        {
+          "time": 876,
+          "shadow": "rgba(98, 92, 113, 0.12) 0px 0px 0px 0.244633px inset"
+        },
+        {
+          "time": 893,
+          "shadow": "rgba(98, 92, 113, 0.055) 0px 0px 0px 0.110836px inset"
+        },
+        {
+          "time": 917,
+          "shadow": "rgba(98, 92, 113, 0.016) 0px 0px 0px 0.030928px inset"
+        },
+        {
+          "time": 926,
+          "shadow": "rgba(98, 92, 113, 0.008) 0px 0px 0px 0.019217px inset"
+        },
+        {
+          "time": 943,
+          "shadow": "rgba(98, 92, 113, 0.004) 0px 0px 0px 0.00789px inset"
+        },
+        {
+          "time": 967,
+          "shadow": "rgba(98, 92, 113, 0) 0px 0px 0px 0.000316px inset"
+        },
+        {
+          "time": 975,
+          "shadow": "none"
+        },
+        {
+          "time": 993,
+          "shadow": "none"
+        },
+        {
+          "time": 1015,
+          "shadow": "none"
+        },
+        {
+          "time": 1026,
+          "shadow": "none"
+        },
+        {
+          "time": 1043,
+          "shadow": "none"
+        },
+        {
+          "time": 1068,
+          "shadow": "none"
+        },
+        {
+          "time": 1076,
+          "shadow": "none"
+        },
+        {
+          "time": 1092,
+          "shadow": "none"
+        },
+        {
+          "time": 1117,
+          "shadow": "none"
+        },
+        {
+          "time": 1126,
+          "shadow": "none"
+        },
+        {
+          "time": 1143,
+          "shadow": "none"
+        },
+        {
+          "time": 1165,
+          "shadow": "none"
+        },
+        {
+          "time": 1176,
+          "shadow": "none"
+        },
+        {
+          "time": 1193,
+          "shadow": "none"
+        }
+      ],
+      "videoPath": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/search-bar/artifacts/blur-videos/page@c7d4f9a7c8c1c0e719ddfaa4641aa5fa.webm"
+    },
+    {
+      "label": "webkit-no-preference-expressive-blur",
+      "browser": "webkit",
+      "preference": "no-preference",
+      "scheme": "expressive",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB-M1-x",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-y",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-width",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-height",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-input",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-clear",
+            "samples": 30
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 23,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "sampleCount": 30,
+      "shadows": [
+        "rgb(98, 92, 113) 0px 0px 0px 2px inset",
+        "rgba(98, 92, 113, 0.718) 0px 0px 0px 1.43615px inset",
+        "rgba(98, 92, 113, 0.38) 0px 0px 0px 0.762108px inset",
+        "rgba(98, 92, 113, 0.14) 0px 0px 0px 0.282344px inset",
+        "rgba(98, 92, 113, 0.086) 0px 0px 0px 0.1737px inset",
+        "rgba(98, 92, 113, 0.04) 0px 0px 0px 0.075378px inset",
+        "rgba(98, 92, 113, 0.01) 0px 0px 0px 0.025723px inset",
+        "rgba(98, 92, 113, 0.008) 0px 0px 0px 0.012991px inset",
+        "rgba(98, 92, 113, 0.004) 0px 0px 0px 0.005049px inset",
+        "none"
+      ],
+      "appearance": [
+        {
+          "time": 705,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 710,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 726,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 727,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 743,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 761,
+          "shadow": "rgba(98, 92, 113, 0.718) 0px 0px 0px 1.43615px inset"
+        },
+        {
+          "time": 777,
+          "shadow": "rgba(98, 92, 113, 0.38) 0px 0px 0px 0.762108px inset"
+        },
+        {
+          "time": 800,
+          "shadow": "rgba(98, 92, 113, 0.14) 0px 0px 0px 0.282344px inset"
+        },
+        {
+          "time": 810,
+          "shadow": "rgba(98, 92, 113, 0.086) 0px 0px 0px 0.1737px inset"
+        },
+        {
+          "time": 826,
+          "shadow": "rgba(98, 92, 113, 0.04) 0px 0px 0px 0.075378px inset"
+        },
+        {
+          "time": 848,
+          "shadow": "rgba(98, 92, 113, 0.01) 0px 0px 0px 0.025723px inset"
+        },
+        {
+          "time": 861,
+          "shadow": "rgba(98, 92, 113, 0.008) 0px 0px 0px 0.012991px inset"
+        },
+        {
+          "time": 877,
+          "shadow": "rgba(98, 92, 113, 0.004) 0px 0px 0px 0.005049px inset"
+        },
+        {
+          "time": 897,
+          "shadow": "none"
+        },
+        {
+          "time": 910,
+          "shadow": "none"
+        },
+        {
+          "time": 926,
+          "shadow": "none"
+        },
+        {
+          "time": 947,
+          "shadow": "none"
+        },
+        {
+          "time": 960,
+          "shadow": "none"
+        },
+        {
+          "time": 976,
+          "shadow": "none"
+        },
+        {
+          "time": 999,
+          "shadow": "none"
+        },
+        {
+          "time": 1009,
+          "shadow": "none"
+        },
+        {
+          "time": 1026,
+          "shadow": "none"
+        },
+        {
+          "time": 1047,
+          "shadow": "none"
+        },
+        {
+          "time": 1060,
+          "shadow": "none"
+        },
+        {
+          "time": 1077,
+          "shadow": "none"
+        },
+        {
+          "time": 1097,
+          "shadow": "none"
+        },
+        {
+          "time": 1110,
+          "shadow": "none"
+        },
+        {
+          "time": 1126,
+          "shadow": "none"
+        }
+      ],
+      "videoPath": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/search-bar/artifacts/blur-videos/page@2e8f9e2f46007913a58d641c94cffeba.webm"
+    },
+    {
+      "label": "webkit-reduce-standard-blur",
+      "browser": "webkit",
+      "preference": "reduce",
+      "scheme": "standard",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB-M1-x",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-y",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-width",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-height",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-input",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-clear",
+            "samples": 30
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 20,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "sampleCount": 30,
+      "shadows": [
+        "rgb(98, 92, 113) 0px 0px 0px 2px inset",
+        "none"
+      ],
+      "appearance": [
+        {
+          "time": 700,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 710,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 722,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 739,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 756,
+          "shadow": "none"
+        },
+        {
+          "time": 772,
+          "shadow": "none"
+        },
+        {
+          "time": 789,
+          "shadow": "none"
+        },
+        {
+          "time": 805,
+          "shadow": "none"
+        },
+        {
+          "time": 822,
+          "shadow": "none"
+        },
+        {
+          "time": 839,
+          "shadow": "none"
+        },
+        {
+          "time": 855,
+          "shadow": "none"
+        },
+        {
+          "time": 872,
+          "shadow": "none"
+        },
+        {
+          "time": 889,
+          "shadow": "none"
+        },
+        {
+          "time": 905,
+          "shadow": "none"
+        },
+        {
+          "time": 922,
+          "shadow": "none"
+        },
+        {
+          "time": 939,
+          "shadow": "none"
+        },
+        {
+          "time": 955,
+          "shadow": "none"
+        },
+        {
+          "time": 972,
+          "shadow": "none"
+        },
+        {
+          "time": 992,
+          "shadow": "none"
+        },
+        {
+          "time": 1005,
+          "shadow": "none"
+        },
+        {
+          "time": 1022,
+          "shadow": "none"
+        },
+        {
+          "time": 1042,
+          "shadow": "none"
+        },
+        {
+          "time": 1055,
+          "shadow": "none"
+        },
+        {
+          "time": 1074,
+          "shadow": "none"
+        },
+        {
+          "time": 1090,
+          "shadow": "none"
+        },
+        {
+          "time": 1105,
+          "shadow": "none"
+        },
+        {
+          "time": 1122,
+          "shadow": "none"
+        },
+        {
+          "time": 1139,
+          "shadow": "none"
+        }
+      ],
+      "videoPath": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/search-bar/artifacts/blur-videos/page@a0e0b6e751523aaf7a89a58804a43c85.webm"
+    },
+    {
+      "label": "webkit-reduce-expressive-blur",
+      "browser": "webkit",
+      "preference": "reduce",
+      "scheme": "expressive",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB-M1-x",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-y",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-width",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-height",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-input",
+            "samples": 30
+          },
+          {
+            "rule": "SB-M1-clear",
+            "samples": 30
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 21,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "sampleCount": 30,
+      "shadows": [
+        "rgb(98, 92, 113) 0px 0px 0px 2px inset",
+        "none"
+      ],
+      "appearance": [
+        {
+          "time": 679,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 687,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 705,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 705,
+          "shadow": "rgb(98, 92, 113) 0px 0px 0px 2px inset"
+        },
+        {
+          "time": 721,
+          "shadow": "none"
+        },
+        {
+          "time": 738,
+          "shadow": "none"
+        },
+        {
+          "time": 754,
+          "shadow": "none"
+        },
+        {
+          "time": 771,
+          "shadow": "none"
+        },
+        {
+          "time": 788,
+          "shadow": "none"
+        },
+        {
+          "time": 804,
+          "shadow": "none"
+        },
+        {
+          "time": 821,
+          "shadow": "none"
+        },
+        {
+          "time": 842,
+          "shadow": "none"
+        },
+        {
+          "time": 854,
+          "shadow": "none"
+        },
+        {
+          "time": 871,
+          "shadow": "none"
+        },
+        {
+          "time": 888,
+          "shadow": "none"
+        },
+        {
+          "time": 904,
+          "shadow": "none"
+        },
+        {
+          "time": 921,
+          "shadow": "none"
+        },
+        {
+          "time": 938,
+          "shadow": "none"
+        },
+        {
+          "time": 954,
+          "shadow": "none"
+        },
+        {
+          "time": 971,
+          "shadow": "none"
+        },
+        {
+          "time": 988,
+          "shadow": "none"
+        },
+        {
+          "time": 1005,
+          "shadow": "none"
+        },
+        {
+          "time": 1021,
+          "shadow": "none"
+        },
+        {
+          "time": 1038,
+          "shadow": "none"
+        },
+        {
+          "time": 1055,
+          "shadow": "none"
+        },
+        {
+          "time": 1073,
+          "shadow": "none"
+        },
+        {
+          "time": 1088,
+          "shadow": "none"
+        },
+        {
+          "time": 1104,
+          "shadow": "none"
+        }
+      ],
+      "videoPath": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/search-bar/artifacts/blur-videos/page@40ca49e927af7463f6f22a0acc9fe299.webm"
+    }
+  ],
+  "finishedAt": "2026-11-29T18:13:45.008Z"
+}

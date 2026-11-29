@@ -1,0 +1,110 @@
+{
+  "at": "2026-11-28T22:55:26.545Z",
+  "cases": [
+    {
+      "name": "v2-no-title-empty-keyboard-geometry",
+      "value": {
+        "label": "Journey review",
+        "axe": [],
+        "empty": {
+          "children": 0,
+          "height": 24,
+          "padding": "0px 24px 24px"
+        },
+        "focus": [
+          {
+            "key": "Tab",
+            "active": "content"
+          },
+          {
+            "key": "Tab",
+            "active": "field"
+          },
+          {
+            "key": "Tab",
+            "active": "submit"
+          },
+          {
+            "key": "Shift+Tab",
+            "active": "field"
+          }
+        ],
+        "scrollBefore": 1801,
+        "scrollAfter": {
+          "top": 0,
+          "max": 1801
+        },
+        "events": [
+          {
+            "type": "open",
+            "at": 69.80000001192093
+          },
+          {
+            "type": "submit",
+            "detail": "Ada",
+            "at": 735.5
+          }
+        ],
+        "geometry": {
+          "horizontalInsets": [
+            24,
+            24
+          ],
+          "titleLineBoxBottom": 257.5,
+          "bodyFirstLineTop": 273.5,
+          "titleBodyLineBoxGap": 16,
+          "bodyFont": [
+            "14px",
+            "20px",
+            "Roboto, system-ui, sans-serif"
+          ],
+          "color": "rgb(97, 93, 104)",
+          "themeColor": "light-dark(#615d68, #aea9b4)",
+          "rects": {
+            "popup": {
+              "x": 220,
+              "y": 201.5,
+              "width": 560,
+              "height": 317,
+              "top": 201.5,
+              "right": 780,
+              "bottom": 518.5,
+              "left": 220
+            },
+            "title": {
+              "x": 220,
+              "y": 201.5,
+              "width": 560,
+              "height": 72,
+              "top": 201.5,
+              "right": 780,
+              "bottom": 273.5,
+              "left": 220
+            },
+            "content": {
+              "x": 220,
+              "y": 273.5,
+              "width": 560,
+              "height": 200,
+              "top": 273.5,
+              "right": 780,
+              "bottom": 473.5,
+              "left": 220
+            },
+            "first": {
+              "x": 244,
+              "y": 273.5,
+              "width": 512,
+              "height": 40,
+              "top": 273.5,
+              "right": 756,
+              "bottom": 313.5,
+              "left": 244
+            }
+          }
+        }
+      }
+    }
+  ],
+  "failures": []
+}

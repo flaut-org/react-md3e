@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { chromium,firefox,webkit } from '@playwright/test';
+const root=path.resolve('test-results/ui-review/2026-11-28/calendar-day');const base='http://127.0.0.1:6206/test-results/ui-review/2026-11-28/calendar-day/harness-v2.html';const results={};
+for(const [name,type] of [['chromium',chromium],['firefox',firefox],['webkit',webkit]]){
+ const browser=await type.launch({headless:true,...(name==='firefox'?{env:{...process.env,CFFIXED_USER_HOME:'/private/tmp/react-md3e-qa-firefox-calendar-day'}}:{})});const context=await browser.newContext({viewport:{width:1280,height:1000},locale:'en-US',timezoneId:'UTC'});const page=await context.newPage();await page.goto(base+'?oneDay=1&dir=rtl');await page.locator('[data-harness-version="calendar-day-v2"]').waitFor();await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(300);
+ results[name]={version:await page.locator('[data-harness-version]').getAttribute('data-harness-version'),oneDay:await page.locator('#slot-range [data-date="2024-02-14"]').evaluate(e=>({day:e.outerHTML,cell:e.parentElement.outerHTML,bandDisplay:getComputedStyle(e.parentElement,'::before').display,bandHeight:getComputedStyle(e.parentElement,'::before').height})),mediaBefore:await page.evaluate(()=>matchMedia('(forced-colors: active)').matches)};
+ await page.locator('#slot-range').screenshot({path:path.join(root,`${name}-single-day-rtl.png`),animations:'allow'});await page.locator('#slot-calendar [data-date="2024-02-20"]').click();results[name].rtlChange=await page.evaluate(()=>window.__qaEvents.filter(x=>x.kind==='calendar-change'));
+ await page.goto(base+'?oneDay=1');await page.locator('#ordinary').waitFor();await page.emulateMedia({forcedColors:'active'});await page.waitForTimeout(400);await page.locator('#ordinary').focus();await page.keyboard.press('Tab');await page.keyboard.press('Shift+Tab');results[name].forcedSettled=await page.evaluate(()=>{const e=document.querySelector('#selected'),s=getComputedStyle(e),b=getComputedStyle(e,'::before');return{media:matchMedia('(forced-colors: active)').matches,selectedText:s.color,selectedFill:b.backgroundColor,focusOutline:getComputedStyle(document.getElementById('ordinary')).outline};});await page.screenshot({path:path.join(root,`${name}-forced-colors-settled.png`),clip:{x:0,y:0,width:440,height:350},animations:'allow'});
+ await context.close();await browser.close();
+}
+await fs.writeFile(path.join(root,'finish-results-v4.json'),JSON.stringify(results,null,2));console.log(results);

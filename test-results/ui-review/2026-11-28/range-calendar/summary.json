@@ -1,0 +1,490 @@
+{
+  "component": "RangeCalendar",
+  "slug": "range-calendar",
+  "result": "FAIL",
+  "discoverySavedAt": "2026-11-28T20:33:32.144Z",
+  "firstUiCheckAt": "2026-11-28T20:35:02.822Z",
+  "initialInventorySha256": "96b4f81982711ca626b7ca0404ad9a11b2f0827eb530f9c91c3bdcdfbd32a085",
+  "completedAt": "2026-11-28T22:49:34.250Z",
+  "worktree": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "capabilities": {
+        "temporal": "object",
+        "intlTemporal": "2/29/2024",
+        "weekInfo": "function"
+      }
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "capabilities": {
+        "temporal": "object",
+        "intlTemporal": "2/29/2024",
+        "weekInfo": "function"
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "capabilities": {
+        "temporal": "object",
+        "intlTemporal": "2/29/2024",
+        "weekInfo": "function"
+      }
+    }
+  ],
+  "environment": {
+    "node": "v26.13.1",
+    "arch": "arm64",
+    "platform": "darwin",
+    "recordedAt": "2026-11-28T20:55:52.601Z",
+    "head": "7d51532e4ab8785c9ccca063079a47de7272f435"
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/audit-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/advanced-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/final-checks.json",
+        "test-results/ui-review/2026-11-28/range-calendar/native-contract-control.json"
+      ],
+      "limits": "Finite date/value/validation/API cases; exhaustive Temporal inputs not run. Focused closure: supported native hidden root/day remain UI-activatable/focusable, and nominal week-number target shrinks42px (RC-F03–F05); prior passing scopes retained in report."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/targeted-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/prop-toggle-results.json"
+      ],
+      "limits": "RC-F01 replays completed navigation on preference/prop reenable. Other tested event/controlled/drag paths pass."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/color-native-16.png",
+        "test-results/ui-review/2026-11-28/range-calendar/color-native-17.png",
+        "test-results/ui-review/2026-11-28/range-calendar/color-native-18.png",
+        "test-results/ui-review/2026-11-28/range-calendar/endpoint-color-video-results.json"
+      ],
+      "limits": "RC-F02 endpoint confirmation flash; native review establishes occurrence, not exact duration. No Figma parity."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/motion-next.json",
+        "test-results/ui-review/2026-11-28/range-calendar/motion-prev.json",
+        "test-results/ui-review/2026-11-28/range-calendar/motion-rtl-next.json",
+        "test-results/ui-review/2026-11-28/range-calendar/motion-extra-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/targeted-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/prop-toggle-results.json"
+      ],
+      "limits": "RC-F01 confirmed; ordinary page envelopes/intermediate poses adequate. Color recorder gaps remain; native frames reviewed."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/targeted-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/motion-extra-control-results.json"
+      ],
+      "limits": "RC-F01 displaces already-settled grid336px. Ordinary paging and wrapping stable. Original screenshot1x1 event retained as capture artifact."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/axe.json",
+        "test-results/ui-review/2026-11-28/range-calendar/audit-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/color-native-16.png",
+        "test-results/ui-review/2026-11-28/range-calendar/color-native-17.png"
+      ],
+      "limits": "Static axe0violations and manual semantics/focus pass; selected endpoint legibilityRC-F02 remains. Actual AT unverified; no formal whole-library WCAG verdict."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/audit-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/investigation-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/native-contract-control.json"
+      ],
+      "limits": "Actual Tab/arrows/Home/End/Page/Shift+Page/Enter/Space, skip, RTL and cross-panel focus. Exhaustive clamps delegated to Calendar owner. Focused closure: supported native hidden root/day remain UI-activatable/focusable, and nominal week-number target shrinks42px (RC-F03–F05); prior passing scopes retained in report."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/advanced-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/investigation-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/touch.png",
+        "test-results/ui-review/2026-11-28/range-calendar/native-contract-control.json"
+      ],
+      "limits": "Emulated taps390x844, actual innerWidth/clientWidth390 and viewport meta verified. Physical touch/pen/OS cancellation unverified. Focused closure: supported native hidden root/day remain UI-activatable/focusable, and nominal week-number target shrinks42px (RC-F03–F05); prior passing scopes retained in report."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/audit-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/targeted-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/investigation-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/final-checks.json",
+        "test-results/ui-review/2026-11-28/range-calendar/native-contract-control.json"
+      ],
+      "limits": "Actual320px viewport,360/720/347.5 parents,3-to2-to1 wrapping, resize,32px computed text; finite layouts. Capture-free narrow motion control adequate. Focused closure: supported native hidden root/day remain UI-activatable/focusable, and nominal week-number target shrinks42px (RC-F03–F05); prior passing scopes retained in report."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/investigation-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/targeted-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/advanced-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/final-checks.json",
+        "test-results/ui-review/2026-11-28/range-calendar/nested-scroll-last.png",
+        "test-results/ui-review/2026-11-28/range-calendar/native-contract-control.json"
+      ],
+      "limits": "Public package with Surface/scroll/transform/nested Dialog+Popover/production Next/ref. Parent overlay full exit lifecycle outside independent owner scope. Focused closure: supported native hidden root/day remain UI-activatable/focusable, and nominal week-number target shrinks42px (RC-F03–F05); prior passing scopes retained in report."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/dark.png",
+        "test-results/ui-review/2026-11-28/range-calendar/forced-colors.png",
+        "test-results/ui-review/2026-11-28/range-calendar/forced-preview.png",
+        "test-results/ui-review/2026-11-28/range-calendar/endpoint-color-video-results.json"
+      ],
+      "limits": "Static light/dark/forced-color states inspected; RC-F02 direct light-theme transition defect. No all-theme conformance claim."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/rtl-arabic.png",
+        "test-results/ui-review/2026-11-28/range-calendar/audit-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/motion-rtl-next.json",
+        "test-results/ui-review/2026-11-28/range-calendar/dark-rtl-prev-both-panels.json"
+      ],
+      "limits": "Inherited Arabic RTL controls/keyboard/forward+reverse motion; finite locales/dates."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/production-server.html",
+        "test-results/ui-review/2026-11-28/range-calendar/advanced-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/production-range.png"
+      ],
+      "limits": "Production /calendars server range/date headings and interactive selection; no observed mismatch with fixed ISO today/value."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/production-server.html",
+        "test-results/ui-review/2026-11-28/range-calendar/advanced-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/environment.json"
+      ],
+      "limits": "Existing server route imports built public RangeCalendar client boundary; inspected preserved directive/root barrel. Global package checks not rerun."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/range-calendar/audit-results.json",
+        "test-results/ui-review/2026-11-28/range-calendar/firefox-core.png",
+        "test-results/ui-review/2026-11-28/range-calendar/webkit-core.png"
+      ],
+      "limits": "Core completion and cross-panel keyboard/styles pass Chromium156.0.8078.4/Firefox157/WebKit27.2. Advanced matrix primarily Chromium; no blanket3-engine motion/AT signoff."
+    }
+  ],
+  "findingsCount": 5,
+  "findings": [
+    {
+      "id": "RC-F01",
+      "title": "RangeCalendar replays a completed month slide when reduced motion is disabled",
+      "severity": "low",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "RC-F02",
+      "title": "Selected range endpoint text briefly loses legibility while its circle fills",
+      "severity": "low",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "RC-F03",
+      "title": "Enabling week numbers shrinks RangeCalendar date targets to 42px",
+      "severity": "medium",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "RC-F04",
+      "title": "RangeCalendar hidden root remains visible and interactive under default styles",
+      "severity": "medium",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "RC-F05",
+      "title": "RangeCalendar day-slot hidden prop leaves the day visible and selectable",
+      "severity": "medium",
+      "confidence": "confirmed"
+    }
+  ],
+  "methodologyGaps": [
+    "Static axe/end-state screenshots do not cover foreground/fill synchronization or dynamic reduced-motion reenable.",
+    "Full-page screenshot can transiently produce a1x1 viewport in the shared recorder. Preserve those failures; rerun without concurrent capture and treat viewport continuity as an adequacy signal.",
+    "Assert actual mobile innerWidth/clientWidth and computed enlarged font; parent font-size200% alone does not change rem-based component typography.",
+    "Closed overlay does not mount the calendar, and date bounds/edit position can change the initial visible window. Fixture readiness must follow the intended scenario.",
+    "Existing RangeCalendar browser tests have no seed requirement IDs for these newly discovered contracts; local IDs retained for later registry/regression additions.",
+    "Text-tool JavaScript shells/cache misses do not establish official source unavailability: actual exact-page JS-browser reads/direct pinned HTTPS retrieval are required.",
+    "A nominal target audit must include supported metadata columns and effective hit ownership/activation, not just CSS circle size or a bare DOMRect.",
+    "Accepted native props require meaningful bare-HTML/default-style comparisons; do not invent unsupported polymorphic APIs."
+  ],
+  "unverified": [
+    "Exact56px navigation-button prescription remains ambiguous; actual MD3 articles/pinned tokens are now accessible and support48px minimum targets/40px visual circles.",
+    "Focused hidden controls did not separately scan accessibility-tree exposure or hidden=until-found; visible/hit/focus/event failures are directly evidenced.",
+    "Figma parity, physical touch/pen/OS keyboard/AT and canonical Linux screenshot comparisons.",
+    "Full advanced Firefox/WebKit motion/layout/a11y matrix, exhaustive locales/predicates/Temporal input types and invalid runtime prop combinations.",
+    "Exact duration and continuous interpolation of endpoint color mismatch:55–60ms rAF gaps retained; native frames reviewed establish occurrence only.",
+    "Global packaging/tree-shaking/performance suites and every overlay exit/focus-return lifecycle; diagnostic Vite is not a production performance oracle.",
+    "Post-fix independent re-verification and human baseline approval: no fixes/baseline candidates or approvals were made in this audit-only task."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/range-calendar/storybook-playground.png",
+    "test-results/ui-review/2026-11-28/range-calendar/storybook-right-to-left.png",
+    "test-results/ui-review/2026-11-28/range-calendar/storybook-three-months.png",
+    "test-results/ui-review/2026-11-28/range-calendar/rtl-arabic.png",
+    "test-results/ui-review/2026-11-28/range-calendar/fractional-preview.png",
+    "test-results/ui-review/2026-11-28/range-calendar/narrow320.png",
+    "test-results/ui-review/2026-11-28/range-calendar/dark.png",
+    "test-results/ui-review/2026-11-28/range-calendar/forced-colors.png",
+    "test-results/ui-review/2026-11-28/range-calendar/motion-next-0.png",
+    "test-results/ui-review/2026-11-28/range-calendar/motion-next-1.png",
+    "test-results/ui-review/2026-11-28/range-calendar/motion-prev-0.png",
+    "test-results/ui-review/2026-11-28/range-calendar/motion-rtl-next-0.png",
+    "test-results/ui-review/2026-11-28/range-calendar/motion-reduced-media-0.png",
+    "test-results/ui-review/2026-11-28/range-calendar/storybook-rtl-control.png",
+    "test-results/ui-review/2026-11-28/range-calendar/firefox-core.png",
+    "test-results/ui-review/2026-11-28/range-calendar/webkit-core.png",
+    "test-results/ui-review/2026-11-28/range-calendar/nested-dark.png",
+    "test-results/ui-review/2026-11-28/range-calendar/touch.png",
+    "test-results/ui-review/2026-11-28/range-calendar/forced-preview.png",
+    "test-results/ui-review/2026-11-28/range-calendar/viewport320.png",
+    "test-results/ui-review/2026-11-28/range-calendar/reduced-toggle-70ms.png",
+    "test-results/ui-review/2026-11-28/range-calendar/storybook-rtl-timing-0.png",
+    "test-results/ui-review/2026-11-28/range-calendar/reduced-first-control1-65ms.png",
+    "test-results/ui-review/2026-11-28/range-calendar/normal-first-control-65ms.png",
+    "test-results/ui-review/2026-11-28/range-calendar/reduced-first-control2-65ms.png",
+    "test-results/ui-review/2026-11-28/range-calendar/text200-corrected.png",
+    "test-results/ui-review/2026-11-28/range-calendar/nested-scroll-last.png",
+    "test-results/ui-review/2026-11-28/range-calendar/uk-weeks.png",
+    "test-results/ui-review/2026-11-28/range-calendar/week-year.png",
+    "test-results/ui-review/2026-11-28/range-calendar/large-text-long-controls.png",
+    "test-results/ui-review/2026-11-28/range-calendar/prop-toggle-65ms.png",
+    "test-results/ui-review/2026-11-28/range-calendar/dark-prev-both-panels-60ms.png",
+    "test-results/ui-review/2026-11-28/range-calendar/dark-rtl-prev-both-panels-60ms.png",
+    "test-results/ui-review/2026-11-28/range-calendar/dark-narrow-reduced-60ms.png",
+    "test-results/ui-review/2026-11-28/range-calendar/endpoint-color-intermediate.png",
+    "test-results/ui-review/2026-11-28/range-calendar/endpoint-color-settled.png",
+    "test-results/ui-review/2026-11-28/range-calendar/dark-narrow-reduced-no-capture-after.png",
+    "test-results/ui-review/2026-11-28/range-calendar/complete-light.png",
+    "test-results/ui-review/2026-11-28/range-calendar/wrap720.png",
+    "test-results/ui-review/2026-11-28/range-calendar/wrap360.png",
+    "test-results/ui-review/2026-11-28/range-calendar/scroll-transform.png",
+    "test-results/ui-review/2026-11-28/range-calendar/production-range.png",
+    "test-results/ui-review/2026-11-28/range-calendar/color-native-contact.png",
+    "test-results/ui-review/2026-11-28/range-calendar/color-native-16.png",
+    "test-results/ui-review/2026-11-28/range-calendar/color-native-17.png",
+    "test-results/ui-review/2026-11-28/range-calendar/color-native-18.png",
+    "test-results/ui-review/2026-11-28/range-calendar/chromium-hidden-root-closure.png",
+    "test-results/ui-review/2026-11-28/range-calendar/chromium-hidden-day-slot-closure.png",
+    "test-results/ui-review/2026-11-28/range-calendar/chromium-weeks-false-plus23.png",
+    "test-results/ui-review/2026-11-28/range-calendar/chromium-weeks-true-plus23.png",
+    "test-results/ui-review/2026-11-28/range-calendar/firefox-hidden-root-closure.png",
+    "test-results/ui-review/2026-11-28/range-calendar/firefox-hidden-day-slot-closure.png",
+    "test-results/ui-review/2026-11-28/range-calendar/firefox-weeks-true-plus23.png",
+    "test-results/ui-review/2026-11-28/range-calendar/webkit-hidden-root-closure.png",
+    "test-results/ui-review/2026-11-28/range-calendar/webkit-hidden-day-slot-closure.png",
+    "test-results/ui-review/2026-11-28/range-calendar/webkit-weeks-true-plus23.png",
+    "test-results/ui-review/2026-11-28/range-calendar/official-accessibility-touch-target-crop.png",
+    "test-results/ui-review/2026-11-28/range-calendar/official-accessibility-target-crop-ready.png",
+    "test-results/ui-review/2026-11-28/range-calendar/official-accessibility-contrast-crop-ready.png"
+  ],
+  "references": [
+    {
+      "url": "https://developer.android.com/develop/ui/compose/components/datepickers",
+      "access": "readable official Android range purpose/state; web inline adaptation documented locally"
+    },
+    {
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/",
+      "access": "readable; grid keyboard/announcements only, no inline modal trap"
+    },
+    {
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/grid/",
+      "access": "readable; composite roving focus"
+    },
+    {
+      "url": "https://mui.com/x/api/date-pickers/date-range-calendar/",
+      "access": "readable v9.18 API behavior reference; local differences preserved"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+      "access": "readable;2D-layout exception retained"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+      "access": "readable; documented library48px target stronger in ordinary layout"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "access": "readable during A9; supports readability rationale/calculation without universal transient oracle"
+    },
+    {
+      "url": "https://m3.material.io/components/date-pickers/specs",
+      "access": "Actual Chromium article read;200;2026-11-28T22:40:47.045Z"
+    },
+    {
+      "url": "https://m3.material.io/components/date-pickers/guidelines",
+      "access": "Actual Chromium article read;SPA client navigation, initial document200;2026-11-28T22:40:48.595Z"
+    },
+    {
+      "url": "https://m3.material.io/components/date-pickers/accessibility",
+      "access": "Actual Chromium article read;SPA client navigation, initial document200;2026-11-28T22:40:48.650Z"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/DatePickerModalTokens.kt",
+      "access": "Direct HTTPS200; exact pinned revision009564af4f3f92df06e213711cb5327ceabc4e47 inspected."
+    },
+    {
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+      "access": "Primary HTML hidden semantics/CSS override warning; post-control corroboration."
+    }
+  ],
+  "baselineApproval": "UNVERIFIED; none generated/submitted",
+  "issueCreation": "Parent only; this agent created no Issues.",
+  "focusedClosure": {
+    "scope": "Only exposed ordinary hidden root/day-slot and nominal360px week-number effective-target controls; no broad reruns.",
+    "sourceContractSavedAt": "2026-11-28T22:43:59.269Z",
+    "firstComponentUiAt": "2026-11-28T22:44:03.598Z",
+    "contractOrderingValid": true,
+    "initialInventoryUnchanged": true,
+    "sourceAccessControl": "test-results/ui-review/2026-11-28/range-calendar/source-access-control.json",
+    "nativeControl": "test-results/ui-review/2026-11-28/range-calendar/native-contract-control.json",
+    "outcomes": {
+      "root": {
+        "id": "RC-NATIVE01",
+        "status": "FAIL",
+        "engines": [
+          {
+            "engine": "chromium",
+            "libraryDisplay": "flex",
+            "bareDisplay": "none",
+            "changeCount": 1,
+            "keyboardReachedDay": true
+          },
+          {
+            "engine": "firefox",
+            "libraryDisplay": "flex",
+            "bareDisplay": "none",
+            "changeCount": 1,
+            "keyboardReachedDay": true
+          },
+          {
+            "engine": "webkit",
+            "libraryDisplay": "flex",
+            "bareDisplay": "none",
+            "changeCount": 1,
+            "keyboardReachedDay": true
+          }
+        ]
+      },
+      "daySlot": {
+        "id": "RC-NATIVE03",
+        "status": "FAIL",
+        "engines": [
+          {
+            "engine": "chromium",
+            "libraryDisplay": "inline-flex",
+            "bareDisplay": "none",
+            "changeCount": 1,
+            "keyboardReachedDay": true
+          },
+          {
+            "engine": "firefox",
+            "libraryDisplay": "inline-flex",
+            "bareDisplay": "none",
+            "changeCount": 1,
+            "keyboardReachedDay": true
+          },
+          {
+            "engine": "webkit",
+            "libraryDisplay": "inline-flex",
+            "bareDisplay": "none",
+            "changeCount": 1,
+            "keyboardReachedDay": true
+          }
+        ]
+      },
+      "weekNumber": {
+        "id": "RC-G03",
+        "status": "FAIL",
+        "engines": [
+          {
+            "engine": "chromium",
+            "panelWidth": 360,
+            "dateWidth": 42,
+            "pseudoWidth": "40px",
+            "chosenAtPlus23": "2024-02-15"
+          },
+          {
+            "engine": "firefox",
+            "panelWidth": 360,
+            "dateWidth": 42,
+            "pseudoWidth": "40px",
+            "chosenAtPlus23": "2024-02-15"
+          },
+          {
+            "engine": "webkit",
+            "panelWidth": 360,
+            "dateWidth": 42,
+            "pseudoWidth": "40px",
+            "chosenAtPlus23": "2024-02-15"
+          }
+        ]
+      },
+      "functionActionRoot": {
+        "id": "RC-NATIVE02",
+        "status": "NOT APPLICABLE",
+        "reason": "No public polymorphic action-root API; no unsupported casts used."
+      }
+    },
+    "browsers": [
+      {
+        "engine": "chromium",
+        "version": "156.0.8078.4"
+      },
+      {
+        "engine": "firefox",
+        "version": "157.0"
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2"
+      }
+    ],
+    "delta": "3additional confirmed direct findings: nominal week-number effective targets, ordinary hidden root, supported hidden day slot. Existing2findings unchanged."
+  },
+  "publicEvidenceExcluded": [
+    "Wholesale official-* source downloads and source-capture metadata/crops remain local reference material; no wholesale third-party content attached to findings."
+  ]
+}

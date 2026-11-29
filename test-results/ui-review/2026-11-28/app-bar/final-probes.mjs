@@ -1,0 +1,22 @@
+import {chromium,firefox,webkit} from '@playwright/test';
+import {mkdir,writeFile} from 'node:fs/promises';
+import path from 'node:path';
+import {recordMotion,captureFrames} from '../../../../packages/react-md3e/tests/browser/ui-quality/motion.ts';
+import {analyzeSpatialConstraints} from '../../../../packages/react-md3e/tests/browser/ui-quality/spatial.ts';
+const dir=path.resolve('test-results/ui-review/2026-11-28/app-bar');
+const results={startedAt:new Date().toISOString(),hidden:[],gap:[],sources:[],errors:[]};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const save=()=>writeFile(path.join(dir,'raw/final-probes.json'),JSON.stringify(results,null,2));
+for(const [name,type] of Object.entries({chromium,firefox,webkit})){
+ let browser;try{const f='/private/tmp/react-md3e-qa-firefox-app-bar';await mkdir(f,{recursive:true});browser=await type.launch(name==='firefox'?{env:{...process.env,CFFIXED_USER_HOME:f}}:{});const ctx=await browser.newContext({viewport:{width:900,height:760},recordVideo:{dir:path.join(dir,'video/final-'+name),size:{width:900,height:760}}});const p=await ctx.newPage();p.setDefaultTimeout(7000);await p.goto('http://127.0.0.1:6206/test-results/ui-review/2026-11-28/app-bar/hidden.html');await p.waitForSelector('[data-harness-version="app-bar-hidden-v1"]');await p.evaluate(()=>document.fonts.ready);await wait(200);const boxes=await p.locator('header').evaluateAll(ns=>ns.map(n=>({id:n.id,hidden:n.hidden,display:getComputedStyle(n).display,rect:n.getBoundingClientRect().toJSON(),rects:n.getClientRects().length,visible:n.checkVisibility()})));await p.locator('#before').focus();const tabs=[];for(let i=0;i<4;i++){await p.keyboard.press('Tab');tabs.push(await p.evaluate(()=>document.activeElement.id));}const snapshot=await p.locator('main').ariaSnapshot();await p.screenshot({path:path.join(dir,'images',name+'-native-hidden-contract.png')});results.hidden.push({browser:name,version:browser.version(),boxes,tabs,snapshot});console.log(JSON.stringify({hidden:name,boxes,tabs}));
+ if(name==='chromium'){
+  for(const mode of ['no-preference','reduce']){
+   await p.emulateMedia({reducedMotion:mode});await p.goto('http://127.0.0.1:6206/test-results/ui-review/2026-11-28/app-bar/harness.html?b=enterAlways');await p.waitForSelector('#bar[data-scroll-ready="true"]');await p.evaluate(()=>document.fonts.ready);await wait(200);await p.mouse.move(480,260);await p.mouse.wheel(0,450);await wait(500);
+   const rec=await recordMotion(p,{bar:'#bar',frame:'[data-md3-app-bar-scroll-frame]',panel:'#panel',nav:'#nav',action:'#increment'},300);const adapter={outputDir:path.join(dir,'raw'),outputPath:n=>path.join(dir,'raw',n),attach:async()=>{}};await p.mouse.wheel(0,-40);await captureFrames(p,adapter,'gap-'+mode+'-native',12,1);await wait(450);const r=await rec.stop(adapter,'gap-'+mode);const analysis=analyzeSpatialConstraints(r,[{id:'AB06-top-covered',kind:'attachment',target:'bar',boundary:'frame',edge:'top',allowOutside:true},{id:'AB06-horizontal',kind:'relative',target:'bar',other:'frame',metric:'x',min:0,max:0},{id:'AB06-nav',kind:'containment',target:'nav',boundary:'bar'}],{tolerancePx:.5,maxFrameGapMs:100,minSamples:2});const peak=r.frames.reduce((a,f)=>{const gap=f.elements.bar.y-f.elements.frame.y;return gap>a.gap?{gap,time:f.time,bar:f.elements.bar,frame:f.elements.frame}:a},{gap:-Infinity});results.gap.push({mode,analysis,peak,frames:r.frames.length});console.log(JSON.stringify({gap:mode,peak:peak.gap,violations:analysis.violations.length,maxGap:analysis.maxFrameGapMs}));
+  }
+  const ref=await ctx.newPage();try{await ref.goto('https://m3.material.io/components/app-bars/specs',{waitUntil:'domcontentloaded',timeout:20000});await wait(1500);const text=await ref.locator('body').innerText();results.sources.push({url:ref.url(),accessedAt:new Date().toISOString(),title:await ref.title(),textLength:text.length,hasAppBar:text.includes('app bar'),numericalMentions:['64','56','136','152'].filter(n=>text.includes(n)),initialExcerpt:text.slice(0,140)});await ref.screenshot({path:path.join(dir,'images/official-m3-specs-access.png')});}catch(e){results.sources.push({url:'https://m3.material.io/components/app-bars/specs',access:'failed',error:e.message})}await ref.close();
+ }
+ await ctx.close();await browser.close();browser=null;
+ }catch(e){results.errors.push({browser:name,text:e.stack});if(browser)await browser.close();}await save();
+}
+results.finishedAt=new Date().toISOString();await save();

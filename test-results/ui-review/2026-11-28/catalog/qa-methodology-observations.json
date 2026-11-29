@@ -1,0 +1,170 @@
+[
+  {
+    "id": "QA-M01",
+    "kind": "coverage gap",
+    "title": "Public requirement registry remains a small seed rather than a catalog inventory",
+    "basis": [
+      "catalog/registry-inventory.json",
+      "fab/summary.json",
+      "typography/summary.json",
+      "app-bar/summary.json"
+    ],
+    "scope": "Existing colocated tests are separate from registry coverage; do not call registry ratio total test coverage.",
+    "next": "Reconcile every public component with stable requirement IDs and attach discovered regressions in owner tests."
+  },
+  {
+    "id": "QA-M02",
+    "kind": "shared regression strategy gap",
+    "title": "Endpoint and paused-animation tests miss native intermediate paint and lifecycle",
+    "basis": [
+      "calendar/summary.json",
+      "calendar-day/summary.json",
+      "menu/summary.json",
+      "fab-menu/summary.json",
+      "navigation-rail/summary.json",
+      "navigation-rail/bounds-control-v1-results.json"
+    ],
+    "scope": "The workflow already requires native motion QA; this is execution/regression coverage, not an absent workflow instruction. Aggregate intermediate-pose counts can hide instant entry followed by a smooth collapse or endpoint overshoot. NavigationRail strict per-direction interior-width and same-bound native controls separated the WebKit-only opening limitation from healthy Chromium/Firefox entry.",
+    "next": "Retain default-clock coupled geometry/paint and motion-policy-change controls alongside deterministic endpoint checks. Segment entry, exit and retargeting before counting meaningful interior poses; preserve legitimate endpoint overshoot instead of treating every non-endpoint sample as proof of the full trajectory."
+  },
+  {
+    "id": "QA-M03",
+    "kind": "diagnostic infrastructure gap",
+    "title": "Fixture freshness and effective CSS viewport need mechanically verified preconditions",
+    "basis": [
+      "button/cache-control-results.json",
+      "text-field/freshness-control.json",
+      "catalog/evidence-controls.json",
+      "orchestration/agent-brief.md",
+      "catalog/shared-vite-overlay-control.json"
+    ],
+    "scope": "Vite ignores test-results watcher; mobile without viewport meta can use980px. Invalid attempts were retained and rerun before confirmation. A transient Vite error overlay intercepted a separate optional Panel control while a parallel diagnostic module had a JSX error; exact cross-client causality remains unverified. Built static Storybook supplied clean controls. Artifact-directory isolation alone is not a ready/overlay check.",
+    "next": "Provide reusable versioned fixture loader, runtime DOM/version/prop proof, viewport meta and measured viewport assertions. Gate diagnostic readiness/overlay absence before real input and native recording; preserve errors rather than disabling overlays globally."
+  },
+  {
+    "id": "QA-M04",
+    "kind": "capture limitation",
+    "title": "Screenshot/video interference and recorder capacity can invalidate otherwise passing motion evidence",
+    "basis": [
+      "icon-button/summary.json",
+      "calendar-day/summary.json",
+      "range-calendar/summary.json",
+      "tooltip/summary.json",
+      "dialog-actions/summary.json",
+      "menu/summary.json",
+      "tab-list/initial-inventory.md",
+      "navigation-drawer/canonical-followup/classification.json"
+    ],
+    "scope": "Not a license to weaken cadence. Native screenshot-free controls, explicit page/video mapping and actual viewed frames distinguish failures. Component sampling contracts differ: TabList predeclared the documented100ms default. Parent mistakenly imposed50ms from other owners, then verified original inventory/workflow and withdrew that post-observation instruction. No original criteria or raw gaps were rewritten; stricter50ms contracts elsewhere remain unchanged. Supplementary unchanged Linux ND-001/ND-002 failed cadence253/251ms>100 with zero sampled spatial violations. Both gaps precede the first mounted offscreen pose; screenshot APIs are not their common cause. Installed Playwright setFixedTime installs a realtime-synchronized clock controller, so canonical timing must not be described as literal native callback identity. Cold mount, trace/load, clock or genuine runtime cost remain competing explanations; no rerun or relaxed threshold replaces the failure.",
+    "next": "Make capture adequacy/capacity and video-to-page/scenario provenance a reusable first-class diagnostic. For the retained canonical mount gap, a same-environment real-clock observation/profile is the discriminating causal follow-up; unchanged source/test/threshold evidence remains required."
+  },
+  {
+    "id": "QA-M05",
+    "kind": "oracle limitation",
+    "title": "DOM attributes, axe and outer rectangles alone do not prove native semantics, focus visibility or effective painted reachability",
+    "basis": [
+      "button/summary.json",
+      "surface/summary.json",
+      "split-button/summary.json",
+      "tooltip/summary.json",
+      "app-bar/summary.json",
+      "button-group/report.md",
+      "button-group/completion-results.json",
+      "button-group/label-selected-control.json",
+      "bottom-sheet/summary.json",
+      "side-sheet/summary.json",
+      "snackbar/summary.json",
+      "toolbar/palette-control-v1-results.json"
+    ],
+    "scope": "Native/AT browser policies and legitimate transparent hit regions need controls and declared exceptions; no universal clipping or overshoot ban. ButtonGroup also corrected a rectangle-only CSS-clipping claim after viewing matched selected controls, and distinguished many computed9999px corner values from only two effective painted poses. Chromium forced-color Highlight/HighlightText failures reproduce in equivalent bare controls, so generic media/CSS.supports checks are insufficient for semantic-palette attribution. Locator auto-scroll can programmatically move overflow:hidden surfaces and mask content unreachable by ordinary wheel/touch; focus can also scroll a transformed positioning ancestor and cancel apparent CSS entry. Container typography may differ from actual UA heading typography. Toolbar later discriminated a different Chromium forced-color text-backplate case: Highlight was dark/translucent and HighlightText white, yet an equivalent bare native aria-pressed button/inner span with auto adjustment reproduced the white plate; none adjustment and SVG controls were readable. Equal system colors must not be assumed for every superficially similar plate.",
+    "next": "Use equivalent bare HTML, real pointer/keyboard callbacks, actual slot hit tests, composite-paint and named/manual semantics controls. Record actual ancestor scroll, real wheel/touch reachability and used typography of message/title nodes; do not let locator auto-scroll substitute for user recovery."
+  },
+  {
+    "id": "QA-M06",
+    "kind": "external verification limitation",
+    "title": "AT compatibility branches need real assistive-technology evidence",
+    "basis": [
+      "dialog/summary.json",
+      "tooltip/summary.json"
+    ],
+    "scope": "The unnamed WebKit guards are an intentional upstream compatibility branch; DOM/axe findings do not establish actual VoiceOver harm.",
+    "next": "Keep one shared investigation and run actual Safari/VoiceOver navigation before a semantic workaround."
+  },
+  {
+    "id": "QA-M07",
+    "kind": "corrected source-access methodology gap",
+    "title": "A JavaScript shell or web cache miss does not establish that an official source is inaccessible",
+    "basis": [
+      "catalog/official-source-access-control.json",
+      "orchestration/agent-brief.md"
+    ],
+    "scope": "Actual Chromium rendered the official Material articles after the web text tool exposed only a JavaScript shell; direct HTTPS retrieved documented pinned sources. All17 earlier independent owners individually reconciled exact relevant sources, preserving initial records and running only newly affected bounded controls. Genuine per-page/media/source-revision gaps remain separately scoped.",
+    "next": "Use real-browser official-page access and direct pinned-source HTTPS controls before marking source unavailable; preserve discovery chronology and append any new source-supported criteria before affected reruns."
+  },
+  {
+    "id": "QA-M08",
+    "kind": "corrected oracle / source-anatomy mapping",
+    "title": "Map specification measurements to equivalent anatomy before declaring a visual deviation",
+    "basis": [
+      "checkbox/report.md",
+      "calendar/report.md",
+      "catalog/pending-owner-observations.md",
+      "navigation-rail/summary.json"
+    ],
+    "scope": "An18px checkbox icon token denotes the canvas/control rather than necessarily its inner SVG viewport; the candidate was withdrawn after normalized path/stroke review. Likewise a calendar header dimension is not automatically its button size, and target size requires actual hit-region evidence rather than visual BCR alone. Preserve original failed oracle and source-backed correction. Current expanded-rail tests intentionally assert content-only targets matching a documented local adaptation; green assertions therefore do not establish the separate official full-row-target conformance claim. Keep target versus visual-indicator anatomy and adaptation rationale explicit.",
+    "next": "Record border/content/paint/hit anatomy, viewBox/path/stroke transforms and target platform adaptations before numeric assertions. Retain real boundary-input controls and treat unsupported parity questions as limits, not manufactured defects."
+  },
+  {
+    "id": "QA-M09",
+    "kind": "native form regression and missed-anomaly gap",
+    "title": "Native input, visible model and successful form data must be asserted separately after reset",
+    "basis": [
+      "radio/report.md",
+      "catalog/native-form-reset-followups.json",
+      "text-field/report.md",
+      "checkbox/report.md",
+      "checkbox/native-form-reset-control.json"
+    ],
+    "scope": "Radio independently observed a native uncontrolled reset restoring submitted input values while the visible selected model stayed stale. An app reset/remount or a controlled-state assumption is not equivalent. Earlier owners with ambiguous coverage receive bounded original-owner controls; positive outcomes remain scope counterexamples. Checkbox original raw immediate reset already showed aria/native disagreement but the initial report did not investigate it. Bounded settled/default/FormData controls later confirmed the defect; the owner explicitly corrected affected claims and recorded the missed anomaly. This is an actual audit-execution weakness, not only a missing test.",
+    "next": "Add actual native reset-button/form.reset consumers with uncontrolled defaults, native-equivalent controls, visible/ARIA state, successful FormData and callback assertions. Preserve controlled state ownership and avoid applying reset requirements to unrelated non-form widgets."
+  },
+  {
+    "id": "QA-M10",
+    "kind": "corrected evidence chronology gap",
+    "title": "Mechanical chronology and immutable filenames must cover inventories and diagnostic captures",
+    "basis": [
+      "tooltip/source-access-control.json",
+      "catalog/initial-inventory-integrity.json",
+      "orchestration/agent-brief.md",
+      "date-picker/report.md"
+    ],
+    "scope": "Tooltip preserved its original header and corrected discoverySavedAt from the pre-write clock label to actual filesystem birth/mtime, still before first component UI. The parent first-observation hash detects later inventory mutation but alone cannot prove pre-observation timing. This is an evidence-execution gap under an already explicit workflow requirement. DatePicker disclosed that a corrected early-host control reused an image filename, so its initial invalid-control screenshot was overwritten. Initial raw attempt/fixture records remain, and only the corrected valid image is used as evidence; the lost original image is not claimed preserved.",
+    "next": "Record mechanical write completion, immutable inventory hash and first-library-UI timestamp in the harness handoff, preserving approximate labels and any corrections rather than retroactively rewriting initial content. Use immutable per-attempt image/video filenames and an explicit scenario/version mapping; disclose overwritten or missing captures instead of implying a complete original-image archive."
+  },
+  {
+    "id": "QA-M11",
+    "kind": "server-boundary oracle gap",
+    "title": "SSR output and bare Node react-server linking are not interchangeable with real RSC execution",
+    "basis": [
+      "surface/report.md",
+      "card-content/report.md",
+      "theme-provider/report.md",
+      "orchestration/agent-brief.md"
+    ],
+    "scope": "Native Node does not transform client directives into references; eager mixed root/family imports can fail under the React server condition without proving a framework RSC defect. Pure server-only subpaths differ. Conversely client components also render SSR HTML, so HTML existence does not prove server-component purity. CardContent actual Next text/x-component expansion provides the relevant scoped control.",
+    "next": "Use real server-authored built-package imports and framework RSC/streaming evidence plus emitted module/directive/CSS boundaries, keeping native Node CSS-free and SSR tests separately scoped."
+  },
+  {
+    "id": "QA-M12",
+    "kind": "trusted-event and cancellation coverage gap",
+    "title": "Programmatic form reset cannot substitute for trusted reset-button cancellation",
+    "basis": [
+      "search-bar/report.md",
+      "search-bar/artifacts/reset-investigation-v1.json",
+      "search-bar/artifacts/search-reset-comparator-v1.json",
+      "orchestration/agent-brief.md"
+    ],
+    "scope": "SearchBar reset cancellation passes when invoked by form.reset() or early capture but fails after an actual reset-button click with React/later native cancellation. Source/log controls infer a microtask checkpoint before later trusted-event listeners; bare and direct Base UI inputs pass. The shared Search hook is corroborated by one Chromium integration, not assumed across untested consumers.",
+    "next": "Cover actual trusted reset-button, programmatic, React/native and capture/bubble cancellation separately; record isTrusted, event order/defaultPrevented, visible/native/FormData values and callbacks. Preserve controlled ownership and do not assume queueMicrotask means end-of-dispatch."
+  }
+]

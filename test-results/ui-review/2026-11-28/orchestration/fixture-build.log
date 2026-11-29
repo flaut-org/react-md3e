@@ -1,0 +1,67 @@
+
+> react-md3e-workspace@0.0.0 build:fixture
+> npm run build --workspace=@react-md3e/next-fixture
+
+
+> @react-md3e/next-fixture@0.0.0 build
+> next build --turbopack
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 63ms
+- Experiments (use with caution):
+  · optimizePackageImports
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 858ms
+  Running TypeScript ...
+  Finished TypeScript in 825ms ...
+  Collecting page data using 13 workers ...
+  Generating static pages using 13 workers (0/37) ...
+  Generating static pages using 13 workers (9/37) 
+  Generating static pages using 13 workers (18/37) 
+  Generating static pages using 13 workers (27/37) 
+✓ Generating static pages using 13 workers (37/37) in 402ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /app-bar-scroll
+├ ○ /automatic-css
+├ ○ /automatic-css/server
+├ ○ /automatic-css/subpath
+├ ○ /badges
+├ ○ /breakpoints
+├ ○ /calendars
+├ ○ /chips
+├ ○ /chips/server
+├ ○ /components
+├ ○ /date-pickers
+├ ○ /dialog
+├ ○ /essentials
+├ ○ /fabs
+├ ○ /fields
+├ ○ /indicators
+├ ○ /lists
+├ ○ /menus
+├ ○ /motion
+├ ƒ /navigation
+├ ○ /popovers
+├ ○ /search
+├ ○ /segmented-buttons
+├ ○ /selection-controls
+├ ○ /sliders
+├ ○ /split-buttons
+├ ƒ /streaming
+├ ○ /surfaces
+├ ○ /switches
+├ ○ /tabs
+├ ○ /toolbars
+├ ○ /toolbars/server
+├ ○ /tooltips
+└ ○ /typography
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

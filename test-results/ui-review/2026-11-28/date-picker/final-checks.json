@@ -1,0 +1,187 @@
+[
+  {
+    "scenario": "compact cross chromium",
+    "version": "156.0.8078.4",
+    "compact": {
+      "marker": "date-picker-v3",
+      "overlay": false,
+      "width": 320,
+      "clientWidth": 320,
+      "calendar": {
+        "x": 24,
+        "y": 176,
+        "width": 272,
+        "height": 416,
+        "top": 176,
+        "right": 296,
+        "bottom": 592,
+        "left": 24
+      },
+      "day": {
+        "x": 177.703125,
+        "y": 340,
+        "width": 35.4375,
+        "height": 48,
+        "top": 340,
+        "right": 213.140625,
+        "bottom": 388,
+        "left": 177.703125
+      }
+    },
+    "value": "2024-02-29"
+  },
+  {
+    "scenario": "RTL navigation and forest-standard",
+    "focused": "2024-02-27",
+    "value": "2024-02-27",
+    "events": [
+      {
+        "type": "error",
+        "error": null,
+        "value": "2024-02-28",
+        "time": 142.80000001192093
+      },
+      {
+        "type": "focus",
+        "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, الأربعاء، ٢٨ فبراير\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><s",
+        "time": 197.30000001192093
+      },
+      {
+        "type": "open",
+        "time": 197.5
+      },
+      {
+        "type": "focus",
+        "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"الأربعاء، ٢٨ فبراير ٢٠٢٤\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">٢٨</button>",
+        "time": 219.70000004768372
+      },
+      {
+        "type": "focus",
+        "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-27\" data-outside=\"false\" aria-label=\"الثلاثاء، ٢٧ فبراير ٢٠٢٤\" data-selected=\"false\" data-today=\"false\" class=\"ct9olcq\">٢٧</button>",
+        "time": 980.9000000357628
+      },
+      {
+        "type": "change",
+        "value": "2024-02-27",
+        "context": {
+          "validationError": null,
+          "source": "calendar",
+          "selectionState": "finish"
+        },
+        "time": 993.7000000476837
+      },
+      {
+        "type": "focus",
+        "target": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"",
+        "time": 1046
+      },
+      {
+        "type": "accept",
+        "value": "2024-02-27",
+        "context": {
+          "validationError": null,
+          "source": "accept"
+        },
+        "time": 1046.4000000357628
+      },
+      {
+        "type": "close",
+        "reason": "accept",
+        "time": 1046.4000000357628
+      },
+      {
+        "type": "focus",
+        "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, الثلاثاء، ٢٧ فبراير\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><s",
+        "time": 1581.7000000476837
+      }
+    ]
+  },
+  {
+    "scenario": "DPK-11 retained rerun early",
+    "actual": {
+      "inside": true,
+      "scheme": "dark"
+    },
+    "hostPresent": 1
+  },
+  {
+    "scenario": "DPK-11 retained rerun late",
+    "actual": {
+      "inside": false,
+      "scheme": "light"
+    },
+    "hostPresent": 1
+  },
+  {
+    "scenario": "production streaming",
+    "value": "02/29/2024"
+  },
+  {
+    "scenario": "production no JavaScript SSR",
+    "value": "02/29/2024",
+    "fontSize": "16px",
+    "overlayCount": 0
+  },
+  {
+    "scenario": "compact cross firefox",
+    "version": "157.0",
+    "compact": {
+      "marker": "date-picker-v3",
+      "overlay": false,
+      "width": 320,
+      "clientWidth": 320,
+      "calendar": {
+        "x": 24,
+        "y": 176,
+        "width": 272,
+        "height": 416,
+        "top": 176,
+        "right": 296,
+        "bottom": 592,
+        "left": 24
+      },
+      "day": {
+        "x": 177.73333740234375,
+        "y": 340,
+        "width": 35.43333435058594,
+        "height": 48,
+        "top": 340,
+        "right": 213.1666717529297,
+        "bottom": 388,
+        "left": 177.73333740234375
+      }
+    },
+    "value": "2024-02-29"
+  },
+  {
+    "scenario": "compact cross webkit",
+    "version": "27.2",
+    "compact": {
+      "marker": "date-picker-v3",
+      "overlay": false,
+      "width": 320,
+      "clientWidth": 320,
+      "calendar": {
+        "x": 24,
+        "y": 176,
+        "width": 272,
+        "height": 416,
+        "top": 176,
+        "right": 296,
+        "bottom": 592,
+        "left": 24
+      },
+      "day": {
+        "x": 177.703125,
+        "y": 340,
+        "width": 35.4375,
+        "height": 48,
+        "top": 340,
+        "right": 213.140625,
+        "bottom": 388,
+        "left": 177.703125
+      }
+    },
+    "value": "2024-02-29"
+  }
+]

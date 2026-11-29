@@ -1,0 +1,944 @@
+[
+  {
+    "engine": "chromium",
+    "version": "156.0.8078.4",
+    "at": "2026-11-29T18:31:46.000Z",
+    "checks": [],
+    "long": {
+      "group": [
+        {
+          "id": "subject-a",
+          "text": "First destination with extra information",
+          "box": {
+            "x": 24,
+            "y": 105,
+            "width": 212,
+            "height": 40
+          },
+          "label": {
+            "x": 6.546875,
+            "width": 246.90625
+          },
+          "textRange": {
+            "x": 6.546875,
+            "width": 246.90625
+          },
+          "overflowLeft": 17.453125,
+          "overflowRight": 17.453125,
+          "padding": "16px",
+          "flex": "1 1 0px",
+          "font": "14px"
+        },
+        {
+          "id": "subject-b",
+          "text": "Київ – 東京",
+          "box": {
+            "x": 238,
+            "y": 105,
+            "width": 212,
+            "height": 40
+          },
+          "label": {
+            "x": 307.03125,
+            "width": 73.9375
+          },
+          "textRange": {
+            "x": 307.03125,
+            "width": 73.9375
+          },
+          "overflowLeft": 0,
+          "overflowRight": 0,
+          "padding": "16px",
+          "flex": "1 1 0px",
+          "font": "14px"
+        },
+        {
+          "id": "subject-c",
+          "text": "Return flight",
+          "box": {
+            "x": 452,
+            "y": 105,
+            "width": 212,
+            "height": 40
+          },
+          "label": {
+            "x": 518.625,
+            "width": 78.75
+          },
+          "textRange": {
+            "x": 518.625,
+            "width": 78.75
+          },
+          "overflowLeft": 0,
+          "overflowRight": 0,
+          "padding": "16px",
+          "flex": "1 1 0px",
+          "font": "14px"
+        }
+      ],
+      "plain": [
+        {
+          "id": "plain-0",
+          "text": "First destination with extra information",
+          "box": {
+            "x": 24,
+            "y": 161,
+            "width": 280.90625,
+            "height": 40
+          },
+          "label": {
+            "x": 41,
+            "width": 246.90625
+          },
+          "textRange": {
+            "x": 41,
+            "width": 246.90625
+          },
+          "overflowLeft": 0,
+          "overflowRight": 0,
+          "padding": "16px",
+          "flex": "0 1 auto",
+          "font": "14px"
+        },
+        {
+          "id": "plain-1",
+          "text": "Київ – 東京",
+          "box": {
+            "x": 306.90625,
+            "y": 161,
+            "width": 107.9375,
+            "height": 40
+          },
+          "label": {
+            "x": 323.90625,
+            "width": 73.9375
+          },
+          "textRange": {
+            "x": 323.90625,
+            "width": 73.9375
+          },
+          "overflowLeft": 0,
+          "overflowRight": 0,
+          "padding": "16px",
+          "flex": "0 1 auto",
+          "font": "14px"
+        },
+        {
+          "id": "plain-2",
+          "text": "Return flight",
+          "box": {
+            "x": 416.84375,
+            "y": 161,
+            "width": 112.75,
+            "height": 40
+          },
+          "label": {
+            "x": 433.84375,
+            "width": 78.75
+          },
+          "textRange": {
+            "x": 433.84375,
+            "width": 78.75
+          },
+          "overflowLeft": 0,
+          "overflowRight": 0,
+          "padding": "16px",
+          "flex": "0 1 auto",
+          "font": "14px"
+        }
+      ],
+      "parentWidth": 640
+    },
+    "hidden": {
+      "focus": "hidden-child",
+      "before": "false",
+      "after": "true"
+    },
+    "nested": {
+      "focusBefore": "nested-b",
+      "afterFirst": {
+        "focus": "open-popover",
+        "dialogVisible": true
+      },
+      "afterSecond": {
+        "focus": "open-dialog",
+        "dialogVisible": false
+      }
+    },
+    "square": [
+      {
+        "id": "connected-extraSmall",
+        "first": [
+          {
+            "id": "connected-extraSmall-a",
+            "shape": "square",
+            "tl": "9999px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "9999px"
+          },
+          {
+            "id": "connected-extraSmall-b",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "8px",
+            "br": "8px",
+            "bl": "8px"
+          },
+          {
+            "id": "connected-extraSmall-c",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "8px"
+          }
+        ]
+      },
+      {
+        "id": "connected-small",
+        "first": [
+          {
+            "id": "connected-small-a",
+            "shape": "square",
+            "tl": "9999px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "9999px"
+          },
+          {
+            "id": "connected-small-b",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "8px",
+            "br": "8px",
+            "bl": "8px"
+          },
+          {
+            "id": "connected-small-c",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "8px"
+          }
+        ]
+      },
+      {
+        "id": "connected-medium",
+        "first": [
+          {
+            "id": "connected-medium-a",
+            "shape": "square",
+            "tl": "9999px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "9999px"
+          },
+          {
+            "id": "connected-medium-b",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "8px",
+            "br": "8px",
+            "bl": "8px"
+          },
+          {
+            "id": "connected-medium-c",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "8px"
+          }
+        ]
+      },
+      {
+        "id": "connected-large",
+        "first": [
+          {
+            "id": "connected-large-a",
+            "shape": "square",
+            "tl": "9999px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "9999px"
+          },
+          {
+            "id": "connected-large-b",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "8px",
+            "br": "8px",
+            "bl": "8px"
+          },
+          {
+            "id": "connected-large-c",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "8px"
+          }
+        ]
+      },
+      {
+        "id": "connected-extraLarge",
+        "first": [
+          {
+            "id": "connected-extraLarge-a",
+            "shape": "square",
+            "tl": "9999px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "9999px"
+          },
+          {
+            "id": "connected-extraLarge-b",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "8px",
+            "br": "8px",
+            "bl": "8px"
+          },
+          {
+            "id": "connected-extraLarge-c",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "8px"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "firefox",
+    "version": "157.0",
+    "at": "2026-11-29T18:31:49.239Z",
+    "checks": [],
+    "long": {
+      "group": [
+        {
+          "id": "subject-a",
+          "text": "First destination with extra information",
+          "box": {
+            "x": 24,
+            "y": 107,
+            "width": 212,
+            "height": 40
+          },
+          "label": {
+            "x": 6.51666259765625,
+            "width": 246.98333740234375
+          },
+          "textRange": {
+            "x": 6.51666259765625,
+            "width": 246.98333740234375
+          },
+          "overflowLeft": 17.48333740234375,
+          "overflowRight": 17.5,
+          "padding": "16px",
+          "flex": "1 1 0px",
+          "font": "14px"
+        },
+        {
+          "id": "subject-b",
+          "text": "Київ – 東京",
+          "box": {
+            "x": 238,
+            "y": 107,
+            "width": 212,
+            "height": 40
+          },
+          "label": {
+            "x": 307.01666259765625,
+            "width": 73.9666748046875
+          },
+          "textRange": {
+            "x": 307.01666259765625,
+            "width": 73.9666748046875
+          },
+          "overflowLeft": 0,
+          "overflowRight": 0,
+          "padding": "16px",
+          "flex": "1 1 0px",
+          "font": "14px"
+        },
+        {
+          "id": "subject-c",
+          "text": "Return flight",
+          "box": {
+            "x": 452,
+            "y": 107,
+            "width": 212,
+            "height": 40
+          },
+          "label": {
+            "x": 518.61669921875,
+            "width": 78.76666259765625
+          },
+          "textRange": {
+            "x": 518.61669921875,
+            "width": 78.76666259765625
+          },
+          "overflowLeft": 0,
+          "overflowRight": 0,
+          "padding": "16px",
+          "flex": "1 1 0px",
+          "font": "14px"
+        }
+      ],
+      "plain": [
+        {
+          "id": "plain-0",
+          "text": "First destination with extra information",
+          "box": {
+            "x": 24,
+            "y": 163,
+            "width": 280.98333740234375,
+            "height": 40
+          },
+          "label": {
+            "x": 41,
+            "width": 246.98333740234375
+          },
+          "textRange": {
+            "x": 41,
+            "width": 246.98333740234375
+          },
+          "overflowLeft": 0,
+          "overflowRight": 0,
+          "padding": "16px",
+          "flex": "0 1 auto",
+          "font": "14px"
+        },
+        {
+          "id": "plain-1",
+          "text": "Київ – 東京",
+          "box": {
+            "x": 306.98333740234375,
+            "y": 163,
+            "width": 107.96665954589844,
+            "height": 40
+          },
+          "label": {
+            "x": 323.98333740234375,
+            "width": 73.96665954589844
+          },
+          "textRange": {
+            "x": 323.98333740234375,
+            "width": 73.96665954589844
+          },
+          "overflowLeft": 0,
+          "overflowRight": 0,
+          "padding": "16px",
+          "flex": "0 1 auto",
+          "font": "14px"
+        },
+        {
+          "id": "plain-2",
+          "text": "Return flight",
+          "box": {
+            "x": 416.95001220703125,
+            "y": 163,
+            "width": 112.76666259765625,
+            "height": 40
+          },
+          "label": {
+            "x": 433.95001220703125,
+            "width": 78.76666259765625
+          },
+          "textRange": {
+            "x": 433.95001220703125,
+            "width": 78.76666259765625
+          },
+          "overflowLeft": 0,
+          "overflowRight": 0,
+          "padding": "16px",
+          "flex": "0 1 auto",
+          "font": "14px"
+        }
+      ],
+      "parentWidth": 640
+    },
+    "hidden": {
+      "focus": "hidden-child",
+      "before": "false",
+      "after": "true"
+    },
+    "nested": {
+      "focusBefore": "nested-b",
+      "afterFirst": {
+        "focus": "open-popover",
+        "dialogVisible": true
+      },
+      "afterSecond": {
+        "focus": "open-dialog",
+        "dialogVisible": false
+      }
+    },
+    "square": [
+      {
+        "id": "connected-extraSmall",
+        "first": [
+          {
+            "id": "connected-extraSmall-a",
+            "shape": "square",
+            "tl": "9999px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "9999px"
+          },
+          {
+            "id": "connected-extraSmall-b",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "8px",
+            "br": "8px",
+            "bl": "8px"
+          },
+          {
+            "id": "connected-extraSmall-c",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "8px"
+          }
+        ]
+      },
+      {
+        "id": "connected-small",
+        "first": [
+          {
+            "id": "connected-small-a",
+            "shape": "square",
+            "tl": "9999px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "9999px"
+          },
+          {
+            "id": "connected-small-b",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "8px",
+            "br": "8px",
+            "bl": "8px"
+          },
+          {
+            "id": "connected-small-c",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "8px"
+          }
+        ]
+      },
+      {
+        "id": "connected-medium",
+        "first": [
+          {
+            "id": "connected-medium-a",
+            "shape": "square",
+            "tl": "9999px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "9999px"
+          },
+          {
+            "id": "connected-medium-b",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "8px",
+            "br": "8px",
+            "bl": "8px"
+          },
+          {
+            "id": "connected-medium-c",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "8px"
+          }
+        ]
+      },
+      {
+        "id": "connected-large",
+        "first": [
+          {
+            "id": "connected-large-a",
+            "shape": "square",
+            "tl": "9999px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "9999px"
+          },
+          {
+            "id": "connected-large-b",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "8px",
+            "br": "8px",
+            "bl": "8px"
+          },
+          {
+            "id": "connected-large-c",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "8px"
+          }
+        ]
+      },
+      {
+        "id": "connected-extraLarge",
+        "first": [
+          {
+            "id": "connected-extraLarge-a",
+            "shape": "square",
+            "tl": "9999px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "9999px"
+          },
+          {
+            "id": "connected-extraLarge-b",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "8px",
+            "br": "8px",
+            "bl": "8px"
+          },
+          {
+            "id": "connected-extraLarge-c",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "8px"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "at": "2026-11-29T18:31:54.080Z",
+    "checks": [],
+    "long": {
+      "group": [
+        {
+          "id": "subject-a",
+          "text": "First destination with extra information",
+          "box": {
+            "x": 24,
+            "y": 105,
+            "width": 212,
+            "height": 40
+          },
+          "label": {
+            "x": 6.546875,
+            "width": 246.90625
+          },
+          "textRange": {
+            "x": 6.5493316650390625,
+            "width": 246.90133666992188
+          },
+          "overflowLeft": 17.450668334960938,
+          "overflowRight": 17.450668334960938,
+          "padding": "16px",
+          "flex": "1 1 0px",
+          "font": "14px"
+        },
+        {
+          "id": "subject-b",
+          "text": "Київ – 東京",
+          "box": {
+            "x": 238,
+            "y": 105,
+            "width": 212,
+            "height": 40
+          },
+          "label": {
+            "x": 307.40625,
+            "width": 73.171875
+          },
+          "textRange": {
+            "x": 307.4138488769531,
+            "width": 73.15670776367188
+          },
+          "overflowLeft": 0,
+          "overflowRight": 0,
+          "padding": "16px",
+          "flex": "1 1 0px",
+          "font": "14px"
+        },
+        {
+          "id": "subject-c",
+          "text": "Return flight",
+          "box": {
+            "x": 452,
+            "y": 105,
+            "width": 212,
+            "height": 40
+          },
+          "label": {
+            "x": 518.625,
+            "width": 78.75
+          },
+          "textRange": {
+            "x": 518.6312866210938,
+            "width": 78.73748779296875
+          },
+          "overflowLeft": 0,
+          "overflowRight": 0,
+          "padding": "16px",
+          "flex": "1 1 0px",
+          "font": "14px"
+        }
+      ],
+      "plain": [
+        {
+          "id": "plain-0",
+          "text": "First destination with extra information",
+          "box": {
+            "x": 24,
+            "y": 161,
+            "width": 280.90625,
+            "height": 40
+          },
+          "label": {
+            "x": 41,
+            "width": 246.90625
+          },
+          "textRange": {
+            "x": 41.00245666503906,
+            "width": 246.90135192871094
+          },
+          "overflowLeft": 0,
+          "overflowRight": 0,
+          "padding": "16px",
+          "flex": "0 1 auto",
+          "font": "14px"
+        },
+        {
+          "id": "plain-1",
+          "text": "Київ – 東京",
+          "box": {
+            "x": 306.90625,
+            "y": 161,
+            "width": 107.171875,
+            "height": 40
+          },
+          "label": {
+            "x": 323.90625,
+            "width": 73.171875
+          },
+          "textRange": {
+            "x": 323.9138488769531,
+            "width": 73.15670776367188
+          },
+          "overflowLeft": 0,
+          "overflowRight": 0,
+          "padding": "16px",
+          "flex": "0 1 auto",
+          "font": "14px"
+        },
+        {
+          "id": "plain-2",
+          "text": "Return flight",
+          "box": {
+            "x": 416.078125,
+            "y": 161,
+            "width": 112.75,
+            "height": 40
+          },
+          "label": {
+            "x": 433.078125,
+            "width": 78.75
+          },
+          "textRange": {
+            "x": 433.0843811035156,
+            "width": 78.73748779296875
+          },
+          "overflowLeft": 0,
+          "overflowRight": 0,
+          "padding": "16px",
+          "flex": "0 1 auto",
+          "font": "14px"
+        }
+      ],
+      "parentWidth": 640
+    },
+    "hidden": {
+      "focus": "hidden-child",
+      "before": "false",
+      "after": "true"
+    },
+    "nested": {
+      "focusBefore": "nested-b",
+      "afterFirst": {
+        "focus": "open-popover",
+        "dialogVisible": true
+      },
+      "afterSecond": {
+        "focus": "open-dialog",
+        "dialogVisible": false
+      }
+    },
+    "square": [
+      {
+        "id": "connected-extraSmall",
+        "first": [
+          {
+            "id": "connected-extraSmall-a",
+            "shape": "square",
+            "tl": "9999px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "9999px"
+          },
+          {
+            "id": "connected-extraSmall-b",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "8px",
+            "br": "8px",
+            "bl": "8px"
+          },
+          {
+            "id": "connected-extraSmall-c",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "8px"
+          }
+        ]
+      },
+      {
+        "id": "connected-small",
+        "first": [
+          {
+            "id": "connected-small-a",
+            "shape": "square",
+            "tl": "9999px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "9999px"
+          },
+          {
+            "id": "connected-small-b",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "8px",
+            "br": "8px",
+            "bl": "8px"
+          },
+          {
+            "id": "connected-small-c",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "8px"
+          }
+        ]
+      },
+      {
+        "id": "connected-medium",
+        "first": [
+          {
+            "id": "connected-medium-a",
+            "shape": "square",
+            "tl": "9999px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "9999px"
+          },
+          {
+            "id": "connected-medium-b",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "8px",
+            "br": "8px",
+            "bl": "8px"
+          },
+          {
+            "id": "connected-medium-c",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "8px"
+          }
+        ]
+      },
+      {
+        "id": "connected-large",
+        "first": [
+          {
+            "id": "connected-large-a",
+            "shape": "square",
+            "tl": "9999px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "9999px"
+          },
+          {
+            "id": "connected-large-b",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "8px",
+            "br": "8px",
+            "bl": "8px"
+          },
+          {
+            "id": "connected-large-c",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "8px"
+          }
+        ]
+      },
+      {
+        "id": "connected-extraLarge",
+        "first": [
+          {
+            "id": "connected-extraLarge-a",
+            "shape": "square",
+            "tl": "9999px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "9999px"
+          },
+          {
+            "id": "connected-extraLarge-b",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "8px",
+            "br": "8px",
+            "bl": "8px"
+          },
+          {
+            "id": "connected-extraLarge-c",
+            "shape": "square",
+            "tl": "8px",
+            "tr": "9999px",
+            "br": "9999px",
+            "bl": "8px"
+          }
+        ]
+      }
+    ]
+  }
+]

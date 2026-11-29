@@ -1,0 +1,48 @@
+ffmpeg version n7.0.1-playwright-build-1013 Copyright (c) 2000-2024 the FFmpeg developers
+  built with Apple clang version 17.0.0 (clang-1700.6.4.2)
+  configuration: --pkg-config=pkg-config --pkg-config-flags=--static --extra-cflags=-I//Users/runner/work/playwright-browsers/playwright-browsers/browser_patches/ffmpeg/build/osx_prefix/include --extra-ldflags=-L//Users/runner/work/playwright-browsers/playwright-browsers/browser_patches/ffmpeg/build/osx_prefix/lib --prefix=/Users/runner/work/playwright-browsers/playwright-browsers/browser_patches/ffmpeg/build/osx_prefix --bindir=/Users/runner/work/playwright-browsers/playwright-browsers/browser_patches/ffmpeg/build/ffmpeg/bin --extra-version=playwright-build-1013 --disable-debug --disable-autodetect --disable-everything --enable-ffmpeg --enable-protocol=pipe --enable-protocol=file --enable-parser=mjpeg --enable-decoder=mjpeg --enable-demuxer=image2pipe --enable-filter=pad --enable-filter=crop --enable-filter=scale --enable-muxer=webm --enable-libvpx --enable-static --enable-encoder=libvpx_vp9 --enable-decoder=libvpx_vp9 --enable-bsf=vp9_superframe --enable-demuxer=matroska --enable-encoder=png --enable-zlib --enable-muxer=image2 --disable-iconv --disable-bzlib
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+[libvpx-vp9 @ 0x768b060000] v1.14.1
+Input #0, matroska,webm, from '/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/native-motion/firefox-normal/page@82bb584f9dee96b3369bcedf3f1142b0.webm':
+  Metadata:
+    creation_time   : 2026-11-29T20:21:34.728000Z
+    ENCODER         : Lavf61.1.100
+  Duration: 00:00:03.56, start: 0.000000, bitrate: 259 kb/s
+  Stream #0:0(eng): Video: vp9 (libvpx-vp9) (Profile 0), yuv420p(tv, progressive), 640x600, SAR 1:1 DAR 16:15, 25 fps, 25 tbr, 1k tbn (default)
+      Metadata:
+        ENCODER         : Lavc61.3.100 libvpx-vp9
+        DURATION        : 00:00:03.560000000
+[libvpx-vp9 @ 0x768b060700] v1.14.1
+Stream mapping:
+  Stream #0:0 -> #0:0 (vp9 (libvpx-vp9) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0x768ab14000] [swscaler @ 0x768ab24000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x768ab14000] [swscaler @ 0x768ab34000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x768ab14000] [swscaler @ 0x768ab44000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x768ab14000] [swscaler @ 0x768ab68000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x768ab14000] [swscaler @ 0x768ab78000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x768ab14000] [swscaler @ 0x768ab88000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x768ab14000] [swscaler @ 0x768ab98000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x768ab14000] [swscaler @ 0x768aba8000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x768ab14000] [swscaler @ 0x768abb8000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x768ab14000] [swscaler @ 0x768abc8000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x768ab14000] [swscaler @ 0x768abd8000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x768ab14000] [swscaler @ 0x768abe8000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x768ab14000] [swscaler @ 0x768a4ac000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x768ab14000] [swscaler @ 0x768a4bc000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x768ab14000] [swscaler @ 0x768a4cc000] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to '/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-radio-group/native-frames/firefox-normal/frame-%03d.png':
+  Metadata:
+    encoder         : Lavf61.1.100
+  Stream #0:0(eng): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 640x600 [SAR 1:1 DAR 16:15], q=2-31, 200 kb/s, 25 fps, 25 tbn (default)
+      Metadata:
+        DURATION        : 00:00:03.560000000
+        encoder         : Lavc61.3.100 png
+[out#0/image2 @ 0x768b010540] video:3726KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=   89 fps=0.0 q=-0.0 Lsize=N/A time=00:00:03.56 bitrate=N/A speed=53.6x    

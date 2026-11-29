@@ -1,0 +1,466 @@
+{
+  "startedAt": "2026-11-29T21:30:17.581Z",
+  "cases": [
+    {
+      "label": "ltr-normal-enabled",
+      "beforeRelease": {
+        "x": -228,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "anchor",
+            "samples": 37
+          },
+          {
+            "rule": "range",
+            "samples": 37
+          },
+          {
+            "rule": "coupling",
+            "samples": 37
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 30.69999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "visible": false,
+      "events": [
+        {
+          "type": "openChange",
+          "data": {
+            "next": true,
+            "event": "click"
+          },
+          "time": 764.1000000238419
+        },
+        {
+          "type": "complete",
+          "data": true,
+          "time": 1329.2000000476837
+        },
+        {
+          "type": "close",
+          "data": {
+            "reason": "swipe",
+            "event": "touchend"
+          },
+          "time": 1932.5
+        },
+        {
+          "type": "openChange",
+          "data": {
+            "next": false,
+            "event": "touchend"
+          },
+          "time": 1932.5
+        },
+        {
+          "type": "complete",
+          "data": false,
+          "time": 2112.7000000476837
+        }
+      ],
+      "pass": true
+    },
+    {
+      "label": "ltr-normal-disabled",
+      "beforeRelease": {
+        "x": 0,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "anchor",
+            "samples": 72
+          },
+          {
+            "rule": "range",
+            "samples": 72
+          },
+          {
+            "rule": "coupling",
+            "samples": 72
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 32.10000002384186,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "visible": true,
+      "events": [
+        {
+          "type": "openChange",
+          "data": {
+            "next": true,
+            "event": "click"
+          },
+          "time": 707.8000000119209
+        },
+        {
+          "type": "complete",
+          "data": true,
+          "time": 1255.1000000238419
+        }
+      ],
+      "pass": true
+    },
+    {
+      "label": "ltr-reduce-enabled",
+      "beforeRelease": {
+        "x": -228,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "anchor",
+            "samples": 27
+          },
+          {
+            "rule": "range",
+            "samples": 27
+          },
+          {
+            "rule": "coupling",
+            "samples": 27
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 31.700000047683716,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "visible": false,
+      "events": [
+        {
+          "type": "openChange",
+          "data": {
+            "next": true,
+            "event": "click"
+          },
+          "time": 708.3000000119209
+        },
+        {
+          "type": "complete",
+          "data": true,
+          "time": 738.5999999642372
+        },
+        {
+          "type": "close",
+          "data": {
+            "reason": "swipe",
+            "event": "touchend"
+          },
+          "time": 1858.300000011921
+        },
+        {
+          "type": "openChange",
+          "data": {
+            "next": false,
+            "event": "touchend"
+          },
+          "time": 1858.3999999761581
+        },
+        {
+          "type": "complete",
+          "data": false,
+          "time": 1872.800000011921
+        }
+      ],
+      "pass": true
+    },
+    {
+      "label": "ltr-reduce-disabled",
+      "beforeRelease": {
+        "x": 0,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "anchor",
+            "samples": 72
+          },
+          {
+            "rule": "range",
+            "samples": 72
+          },
+          {
+            "rule": "coupling",
+            "samples": 72
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 32.30000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "visible": true,
+      "events": [
+        {
+          "type": "openChange",
+          "data": {
+            "next": true,
+            "event": "click"
+          },
+          "time": 742.6999999880791
+        },
+        {
+          "type": "complete",
+          "data": true,
+          "time": 763.8999999761581
+        }
+      ],
+      "pass": true
+    },
+    {
+      "label": "rtl-normal-enabled",
+      "beforeRelease": {
+        "x": 284,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "anchor",
+            "samples": 36
+          },
+          {
+            "rule": "range",
+            "samples": 36
+          },
+          {
+            "rule": "coupling",
+            "samples": 36
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 32.30000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "visible": false,
+      "events": [
+        {
+          "type": "openChange",
+          "data": {
+            "next": true,
+            "event": "click"
+          },
+          "time": 725.6000000238419
+        },
+        {
+          "type": "complete",
+          "data": true,
+          "time": 1257.4000000357628
+        },
+        {
+          "type": "close",
+          "data": {
+            "reason": "swipe",
+            "event": "touchend"
+          },
+          "time": 1859.300000011921
+        },
+        {
+          "type": "openChange",
+          "data": {
+            "next": false,
+            "event": "touchend"
+          },
+          "time": 1859.300000011921
+        },
+        {
+          "type": "complete",
+          "data": false,
+          "time": 2039.4000000357628
+        }
+      ],
+      "pass": true
+    },
+    {
+      "label": "rtl-normal-disabled",
+      "beforeRelease": {
+        "x": 56,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "anchor",
+            "samples": 72
+          },
+          {
+            "rule": "range",
+            "samples": 72
+          },
+          {
+            "rule": "coupling",
+            "samples": 72
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 32.39999997615814,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "visible": true,
+      "events": [
+        {
+          "type": "openChange",
+          "data": {
+            "next": true,
+            "event": "click"
+          },
+          "time": 691.5
+        },
+        {
+          "type": "complete",
+          "data": true,
+          "time": 1221.4000000357628
+        }
+      ],
+      "pass": true
+    },
+    {
+      "label": "rtl-reduce-enabled",
+      "beforeRelease": {
+        "x": 284,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "anchor",
+            "samples": 27
+          },
+          {
+            "rule": "range",
+            "samples": 27
+          },
+          {
+            "rule": "coupling",
+            "samples": 27
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 32.30000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "visible": false,
+      "events": [
+        {
+          "type": "openChange",
+          "data": {
+            "next": true,
+            "event": "click"
+          },
+          "time": 713.4000000357628
+        },
+        {
+          "type": "complete",
+          "data": true,
+          "time": 746.6000000238419
+        },
+        {
+          "type": "close",
+          "data": {
+            "reason": "swipe",
+            "event": "touchend"
+          },
+          "time": 1862.5
+        },
+        {
+          "type": "openChange",
+          "data": {
+            "next": false,
+            "event": "touchend"
+          },
+          "time": 1862.5
+        },
+        {
+          "type": "complete",
+          "data": false,
+          "time": 1876.7000000476837
+        }
+      ],
+      "pass": true
+    },
+    {
+      "label": "rtl-reduce-disabled",
+      "beforeRelease": {
+        "x": 56,
+        "y": 0,
+        "width": 334,
+        "height": 844
+      },
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "anchor",
+            "samples": 72
+          },
+          {
+            "rule": "range",
+            "samples": 72
+          },
+          {
+            "rule": "coupling",
+            "samples": 72
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 33.10000002384186,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "visible": true,
+      "events": [
+        {
+          "type": "openChange",
+          "data": {
+            "next": true,
+            "event": "click"
+          },
+          "time": 709
+        },
+        {
+          "type": "complete",
+          "data": true,
+          "time": 734.8999999761581
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "finishedAt": "2026-11-29T21:30:39.638Z"
+}

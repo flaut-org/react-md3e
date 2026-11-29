@@ -1,0 +1,5936 @@
+[
+  {
+    "id": "chromium-standard-normal",
+    "browser": "156.0.8078.4",
+    "startedAt": "2026-11-29T19:17:18.764Z",
+    "errors": [],
+    "rest": {
+      "root": {
+        "x": 302.578125,
+        "y": 601.15625,
+        "width": 394.828125,
+        "height": 82.84375
+      },
+      "message": {
+        "x": 318.578125,
+        "y": 618.578125,
+        "width": 239.640625,
+        "height": 48
+      },
+      "action": {
+        "x": 566.21875,
+        "y": 622.578125,
+        "width": 67.1875,
+        "height": 40
+      },
+      "close": {
+        "x": 641.40625,
+        "y": 618.578125,
+        "width": 48,
+        "height": 48
+      },
+      "sentinel": {
+        "x": 16,
+        "y": 96.875,
+        "width": 968,
+        "height": 40
+      }
+    },
+    "entry": {
+      "actionAt": 1332.7000000476837,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 36
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 31
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.600000023841858,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 36,
+      "poseCount": 31,
+      "uniqueYs": [
+        "609.156",
+        "608.086",
+        "606.166",
+        "604.416",
+        "603.109",
+        "602.235",
+        "601.711",
+        "601.420",
+        "601.260",
+        "601.185",
+        "601.155",
+        "601.148",
+        "601.145",
+        "601.146",
+        "601.147",
+        "601.149",
+        "601.150",
+        "601.151",
+        "601.152",
+        "601.154",
+        "601.156"
+      ],
+      "intermediate": [
+        {
+          "time": 1384.7000000476837,
+          "y": 609.15625,
+          "opacity": 0,
+          "animations": 2
+        },
+        {
+          "time": 1400.7000000476837,
+          "y": 608.0858154296875,
+          "opacity": 0.273737,
+          "animations": 2
+        },
+        {
+          "time": 1417.6000000238419,
+          "y": 606.1663208007812,
+          "opacity": 0.608318,
+          "animations": 2
+        },
+        {
+          "time": 1434.1000000238419,
+          "y": 604.4161987304688,
+          "opacity": 0.811956,
+          "animations": 2
+        },
+        {
+          "time": 1450.800000011921,
+          "y": 603.10888671875,
+          "opacity": 0.915911,
+          "animations": 2
+        },
+        {
+          "time": 1467.6000000238419,
+          "y": 602.2349243164062,
+          "opacity": 0.962943,
+          "animations": 2
+        },
+        {
+          "time": 1484.4000000357628,
+          "y": 601.7108154296875,
+          "opacity": 0.984493,
+          "animations": 2
+        },
+        {
+          "time": 1500.800000011921,
+          "y": 601.4195556640625,
+          "opacity": 0.993418,
+          "animations": 2
+        },
+        {
+          "time": 1517.6000000238419,
+          "y": 601.2603149414062,
+          "opacity": 0.99737,
+          "animations": 2
+        },
+        {
+          "time": 1533.5,
+          "y": 601.184814453125,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1584.1000000238419,
+          "y": 601.1448364257812,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1600.9000000357628,
+          "y": 601.1461181640625,
+          "opacity": 1,
+          "animations": 1
+        }
+      ],
+      "truncated": false
+    },
+    "exit": {
+      "actionAt": 1925.7000000476837,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 34
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 25
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.5,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 34,
+      "poseCount": 25,
+      "uniqueYs": [
+        "601.156",
+        "602.226",
+        "604.145",
+        "605.905",
+        "607.210",
+        "608.077",
+        "608.601",
+        "608.891",
+        "609.052",
+        "609.128",
+        "609.157",
+        "609.165",
+        "609.168",
+        "609.166",
+        "609.164",
+        "609.163",
+        "609.161",
+        "609.160",
+        "609.159",
+        "609.158",
+        "609.156"
+      ],
+      "intermediate": [
+        {
+          "time": 1984.2000000476837,
+          "y": 602.2255859375,
+          "opacity": 0.726487,
+          "animations": 2
+        },
+        {
+          "time": 2000.9000000357628,
+          "y": 604.1449584960938,
+          "opacity": 0.391842,
+          "animations": 2
+        },
+        {
+          "time": 2017.5,
+          "y": 605.9046630859375,
+          "opacity": 0.187234,
+          "animations": 2
+        },
+        {
+          "time": 2034.2000000476837,
+          "y": 607.2095947265625,
+          "opacity": 0.0837405,
+          "animations": 2
+        },
+        {
+          "time": 2050.800000011921,
+          "y": 608.0772094726562,
+          "opacity": 0.0370761,
+          "animations": 2
+        },
+        {
+          "time": 2067.400000035763,
+          "y": 608.6014404296875,
+          "opacity": 0.0155133,
+          "animations": 2
+        },
+        {
+          "time": 2084.100000023842,
+          "y": 608.8914794921875,
+          "opacity": 0.00661841,
+          "animations": 2
+        },
+        {
+          "time": 2100.800000011921,
+          "y": 609.0521240234375,
+          "opacity": 0.00263132,
+          "animations": 2
+        },
+        {
+          "time": 2116.600000023842,
+          "y": 609.1275024414062,
+          "opacity": 0.0000119921,
+          "animations": 2
+        },
+        {
+          "time": 2133.800000011921,
+          "y": 609.1574096679688,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2150.800000011921,
+          "y": 609.1647338867188,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2166.600000023842,
+          "y": 609.1676635742188,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2184.100000023842,
+          "y": 609.1663818359375,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2200.800000011921,
+          "y": 609.1651611328125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2217.400000035763,
+          "y": 609.1638793945312,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2234.100000023842,
+          "y": 609.16259765625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2250.7000000476837,
+          "y": 609.1613159179688,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2267.5,
+          "y": 609.1600341796875,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2283.300000011921,
+          "y": 609.1588134765625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2300.5,
+          "y": 609.1575317382812,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2317.300000011921,
+          "y": 609.15625,
+          "opacity": 0,
+          "animations": 1
+        }
+      ],
+      "truncated": false
+    },
+    "interruptRunning": [
+      {
+        "state": "running",
+        "time": 16.679999977815996
+      },
+      {
+        "state": "running",
+        "time": 16.679999977815996
+      }
+    ],
+    "interrupt": {
+      "actionAt": 2494.5,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 43
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 39
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.69999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 43,
+      "poseCount": 39,
+      "uniqueYs": [
+        "609.156",
+        "608.081",
+        "606.173",
+        "604.403",
+        "605.794",
+        "607.530",
+        "608.530",
+        "608.964",
+        "607.879",
+        "605.956",
+        "604.220",
+        "602.957",
+        "602.132",
+        "601.646",
+        "601.378",
+        "601.239",
+        "601.178",
+        "601.153",
+        "601.146",
+        "601.145",
+        "601.147",
+        "601.148",
+        "601.149",
+        "601.151",
+        "601.152",
+        "601.154",
+        "601.156"
+      ],
+      "intermediate": [
+        {
+          "time": 2533.600000023842,
+          "y": 609.15625,
+          "opacity": 0,
+          "animations": 2
+        },
+        {
+          "time": 2550.400000035763,
+          "y": 608.080810546875,
+          "opacity": 0.274766,
+          "animations": 2
+        },
+        {
+          "time": 2567.5,
+          "y": 606.1726684570312,
+          "opacity": 0.607456,
+          "animations": 2
+        },
+        {
+          "time": 2584.2000000476837,
+          "y": 604.4026489257812,
+          "opacity": 0.81327,
+          "animations": 2
+        },
+        {
+          "time": 2601.100000023842,
+          "y": 605.7941284179688,
+          "opacity": 0.524158,
+          "animations": 2
+        },
+        {
+          "time": 2616.800000011921,
+          "y": 607.5300903320312,
+          "opacity": 0.231199,
+          "animations": 2
+        },
+        {
+          "time": 2634,
+          "y": 608.5302124023438,
+          "opacity": 0.0888145,
+          "animations": 2
+        },
+        {
+          "time": 2650.800000011921,
+          "y": 608.9638061523438,
+          "opacity": 0.0323574,
+          "animations": 2
+        },
+        {
+          "time": 2667.7000000476837,
+          "y": 607.8792724609375,
+          "opacity": 0.308518,
+          "animations": 2
+        },
+        {
+          "time": 2683.300000011921,
+          "y": 605.9564208984375,
+          "opacity": 0.637662,
+          "animations": 2
+        },
+        {
+          "time": 2700.100000023842,
+          "y": 604.220458984375,
+          "opacity": 0.832129,
+          "animations": 2
+        },
+        {
+          "time": 2717,
+          "y": 602.9573364257812,
+          "opacity": 0.926838,
+          "animations": 2
+        },
+        {
+          "time": 2734.100000023842,
+          "y": 602.1323852539062,
+          "opacity": 0.969181,
+          "animations": 2
+        },
+        {
+          "time": 2750.900000035763,
+          "y": 601.6463623046875,
+          "opacity": 0.987142,
+          "animations": 2
+        },
+        {
+          "time": 2767.400000035763,
+          "y": 601.37841796875,
+          "opacity": 0.994819,
+          "animations": 2
+        },
+        {
+          "time": 2784.2000000476837,
+          "y": 601.2391357421875,
+          "opacity": 0.998131,
+          "animations": 2
+        },
+        {
+          "time": 2800.800000011921,
+          "y": 601.177734375,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2849.7000000476837,
+          "y": 601.1454467773438,
+          "opacity": 1,
+          "animations": 1
+        }
+      ],
+      "truncated": false
+    },
+    "final": {
+      "root": "<div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_8_\"><h2 id=\"_r_8_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div>",
+      "active": "<button type=\"button\" tabindex=\"0\" data-testid=\"opener\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" dat",
+      "events": [
+        {
+          "type": "open",
+          "time": 290.7000000476837
+        },
+        {
+          "type": "hide",
+          "time": 821.3000000119209
+        },
+        {
+          "type": "open",
+          "time": 1370.1000000238419
+        },
+        {
+          "type": "hide",
+          "time": 1953
+        },
+        {
+          "type": "open",
+          "time": 2519.900000035763
+        },
+        {
+          "type": "hide",
+          "time": 2586.600000023842
+        },
+        {
+          "type": "open",
+          "time": 2652.7000000476837
+        }
+      ]
+    },
+    "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/snackbar/motion/videos/page@c4e154bcf849c2959a7518d549ac0a85.webm"
+  },
+  {
+    "id": "chromium-expressive-normal",
+    "browser": "156.0.8078.4",
+    "startedAt": "2026-11-29T19:17:22.091Z",
+    "errors": [],
+    "rest": {
+      "root": {
+        "x": 302.578125,
+        "y": 601.15625,
+        "width": 394.828125,
+        "height": 82.84375
+      },
+      "message": {
+        "x": 318.578125,
+        "y": 618.578125,
+        "width": 239.640625,
+        "height": 48
+      },
+      "action": {
+        "x": 566.21875,
+        "y": 622.578125,
+        "width": 67.1875,
+        "height": 40
+      },
+      "close": {
+        "x": 641.40625,
+        "y": 618.578125,
+        "width": 48,
+        "height": 48
+      },
+      "sentinel": {
+        "x": 16,
+        "y": 96.875,
+        "width": 968,
+        "height": 40
+      }
+    },
+    "entry": {
+      "actionAt": 1249.199999988079,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 35
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 31
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.600000023841858,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 35,
+      "poseCount": 31,
+      "uniqueYs": [
+        "609.156",
+        "608.414",
+        "606.795",
+        "604.942",
+        "603.251",
+        "601.949",
+        "601.075",
+        "600.586",
+        "600.412",
+        "600.434",
+        "600.573",
+        "600.740",
+        "600.908",
+        "601.038",
+        "601.131",
+        "601.197",
+        "601.216",
+        "601.224",
+        "601.210",
+        "601.184",
+        "601.157",
+        "601.156"
+      ],
+      "intermediate": [
+        {
+          "time": 1288.5,
+          "y": 609.15625,
+          "opacity": 0,
+          "animations": 2
+        },
+        {
+          "time": 1305.0999999642372,
+          "y": 608.4141845703125,
+          "opacity": 0.274923,
+          "animations": 2
+        },
+        {
+          "time": 1320.699999988079,
+          "y": 606.7952270507812,
+          "opacity": 0.607568,
+          "animations": 2
+        },
+        {
+          "time": 1338.300000011921,
+          "y": 604.9418334960938,
+          "opacity": 0.812433,
+          "animations": 2
+        },
+        {
+          "time": 1355,
+          "y": 603.2508544921875,
+          "opacity": 0.916116,
+          "animations": 2
+        },
+        {
+          "time": 1371.5999999642372,
+          "y": 601.94873046875,
+          "opacity": 0.962854,
+          "animations": 2
+        },
+        {
+          "time": 1387.800000011921,
+          "y": 601.0751342773438,
+          "opacity": 0.984528,
+          "animations": 2
+        },
+        {
+          "time": 1405,
+          "y": 600.586181640625,
+          "opacity": 0.993402,
+          "animations": 2
+        },
+        {
+          "time": 1420.699999988079,
+          "y": 600.4124755859375,
+          "opacity": 0.997363,
+          "animations": 2
+        },
+        {
+          "time": 1437.3999999761581,
+          "y": 600.4338989257812,
+          "opacity": 0.999998,
+          "animations": 2
+        },
+        {
+          "time": 1454.0999999642372,
+          "y": 600.573486328125,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1471.0999999642372,
+          "y": 600.7401733398438,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1488.199999988079,
+          "y": 600.9078979492188,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1505,
+          "y": 601.0375366210938,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1520.8999999761581,
+          "y": 601.1312866210938,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1537.3999999761581,
+          "y": 601.1971435546875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1554.199999988079,
+          "y": 601.2160034179688,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1571.300000011921,
+          "y": 601.2236938476562,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1588.199999988079,
+          "y": 601.2103271484375,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1605,
+          "y": 601.1970825195312,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1621.3999999761581,
+          "y": 601.1836547851562,
+          "opacity": 1,
+          "animations": 1
+        }
+      ],
+      "truncated": false
+    },
+    "exit": {
+      "actionAt": 1816.199999988079,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 35
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 25
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.5,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 35,
+      "poseCount": 25,
+      "uniqueYs": [
+        "601.156",
+        "601.895",
+        "603.512",
+        "605.366",
+        "607.058",
+        "608.368",
+        "609.236",
+        "609.726",
+        "609.900",
+        "609.879",
+        "609.739",
+        "609.573",
+        "609.404",
+        "609.275",
+        "609.181",
+        "609.115",
+        "609.097",
+        "609.089",
+        "609.102",
+        "609.129"
+      ],
+      "intermediate": [
+        {
+          "time": 1870.800000011921,
+          "y": 601.8948364257812,
+          "opacity": 0.726062,
+          "animations": 2
+        },
+        {
+          "time": 1888.300000011921,
+          "y": 603.5123901367188,
+          "opacity": 0.393135,
+          "animations": 2
+        },
+        {
+          "time": 1904.5,
+          "y": 605.3657836914062,
+          "opacity": 0.187963,
+          "animations": 2
+        },
+        {
+          "time": 1921.699999988079,
+          "y": 607.0575561523438,
+          "opacity": 0.0840537,
+          "animations": 2
+        },
+        {
+          "time": 1937.5,
+          "y": 608.3675537109375,
+          "opacity": 0.0370401,
+          "animations": 2
+        },
+        {
+          "time": 1954.8999999761581,
+          "y": 609.235595703125,
+          "opacity": 0.0155009,
+          "animations": 2
+        },
+        {
+          "time": 1971.5999999642372,
+          "y": 609.7256469726562,
+          "opacity": 0.00661221,
+          "animations": 2
+        },
+        {
+          "time": 1988.199999988079,
+          "y": 609.900146484375,
+          "opacity": 0.00262832,
+          "animations": 2
+        },
+        {
+          "time": 2004.8999999761581,
+          "y": 609.87890625,
+          "opacity": 0.00000899408,
+          "animations": 2
+        },
+        {
+          "time": 2021.5999999642372,
+          "y": 609.7394409179688,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2038.300000011921,
+          "y": 609.57275390625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2054.899999976158,
+          "y": 609.404052734375,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2071.599999964237,
+          "y": 609.2753295898438,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2088.199999988079,
+          "y": 609.181396484375,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2104.199999988079,
+          "y": 609.1154174804688,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2121.599999964237,
+          "y": 609.0965576171875,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2138.199999988079,
+          "y": 609.0888671875,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2154.899999976158,
+          "y": 609.1021118164062,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2171.5,
+          "y": 609.115478515625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2188.199999988079,
+          "y": 609.1287231445312,
+          "opacity": 0,
+          "animations": 1
+        }
+      ],
+      "truncated": false
+    },
+    "interruptRunning": [
+      {
+        "state": "running",
+        "time": 16.599000052642143
+      },
+      {
+        "state": "running",
+        "time": 16.599000052642143
+      }
+    ],
+    "interrupt": {
+      "actionAt": 2372.199999988079,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 43
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 39
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 39
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.400000035762787,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 43,
+      "poseCount": 39,
+      "uniqueYs": [
+        "609.156",
+        "608.421",
+        "606.794",
+        "604.940",
+        "606.091",
+        "607.881",
+        "609.082",
+        "609.525",
+        "608.748",
+        "607.054",
+        "605.115",
+        "603.356",
+        "601.984",
+        "601.071",
+        "600.561",
+        "600.378",
+        "600.400",
+        "600.547",
+        "600.720",
+        "600.896",
+        "601.032",
+        "601.130",
+        "601.199",
+        "601.219",
+        "601.227",
+        "601.213",
+        "601.185",
+        "601.156"
+      ],
+      "intermediate": [
+        {
+          "time": 2421.699999988079,
+          "y": 609.15625,
+          "opacity": 0,
+          "animations": 2
+        },
+        {
+          "time": 2438.300000011921,
+          "y": 608.4210815429688,
+          "opacity": 0.272954,
+          "animations": 2
+        },
+        {
+          "time": 2454.899999976158,
+          "y": 606.7939453125,
+          "opacity": 0.607759,
+          "animations": 2
+        },
+        {
+          "time": 2471.599999964237,
+          "y": 604.9404907226562,
+          "opacity": 0.812541,
+          "animations": 2
+        },
+        {
+          "time": 2488.399999976158,
+          "y": 606.09130859375,
+          "opacity": 0.518883,
+          "animations": 2
+        },
+        {
+          "time": 2505,
+          "y": 607.8809204101562,
+          "opacity": 0.229394,
+          "animations": 2
+        },
+        {
+          "time": 2521.599999964237,
+          "y": 609.0817260742188,
+          "opacity": 0.0879586,
+          "animations": 2
+        },
+        {
+          "time": 2538.300000011921,
+          "y": 609.5253295898438,
+          "opacity": 0.0320262,
+          "animations": 2
+        },
+        {
+          "time": 2554.800000011921,
+          "y": 608.7479858398438,
+          "opacity": 0.310391,
+          "animations": 2
+        },
+        {
+          "time": 2571.599999964237,
+          "y": 607.0538940429688,
+          "opacity": 0.637356,
+          "animations": 2
+        },
+        {
+          "time": 2588.399999976158,
+          "y": 605.114990234375,
+          "opacity": 0.831934,
+          "animations": 2
+        },
+        {
+          "time": 2604.899999976158,
+          "y": 603.35595703125,
+          "opacity": 0.926725,
+          "animations": 2
+        },
+        {
+          "time": 2621.599999964237,
+          "y": 601.984375,
+          "opacity": 0.969116,
+          "animations": 2
+        },
+        {
+          "time": 2638.300000011921,
+          "y": 601.0708618164062,
+          "opacity": 0.987115,
+          "animations": 2
+        },
+        {
+          "time": 2655,
+          "y": 600.561279296875,
+          "opacity": 0.994804,
+          "animations": 2
+        },
+        {
+          "time": 2671.599999964237,
+          "y": 600.3781127929688,
+          "opacity": 0.998123,
+          "animations": 2
+        },
+        {
+          "time": 2688.300000011921,
+          "y": 600.3999633789062,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2705,
+          "y": 600.5467529296875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2721.599999964237,
+          "y": 600.7200927734375,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2738.199999988079,
+          "y": 600.8955078125,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2755,
+          "y": 601.0321655273438,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2771.699999988079,
+          "y": 601.1301879882812,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2788.300000011921,
+          "y": 601.1990356445312,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2804.899999976158,
+          "y": 601.2186279296875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2821.5,
+          "y": 601.2267456054688,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2838.300000011921,
+          "y": 601.212890625,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2854.899999976158,
+          "y": 601.1989135742188,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2871.599999964237,
+          "y": 601.18505859375,
+          "opacity": 1,
+          "animations": 1
+        }
+      ],
+      "truncated": false
+    },
+    "final": {
+      "root": "<div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_8_\"><h2 id=\"_r_8_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div>",
+      "active": "<button type=\"button\" tabindex=\"0\" data-testid=\"opener\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" dat",
+      "events": [
+        {
+          "type": "open",
+          "time": 208.5
+        },
+        {
+          "type": "hide",
+          "time": 740.6999999880791
+        },
+        {
+          "type": "open",
+          "time": 1276.699999988079
+        },
+        {
+          "type": "hide",
+          "time": 1840.0999999642372
+        },
+        {
+          "type": "open",
+          "time": 2406.800000011921
+        },
+        {
+          "type": "hide",
+          "time": 2473.699999988079
+        },
+        {
+          "type": "open",
+          "time": 2540.300000011921
+        }
+      ]
+    },
+    "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/snackbar/motion/videos/page@5834d434e8d2885184ddb538525b464e.webm"
+  },
+  {
+    "id": "chromium-expressive-reduced",
+    "browser": "156.0.8078.4",
+    "startedAt": "2026-11-29T19:17:25.292Z",
+    "errors": [],
+    "rest": {
+      "root": {
+        "x": 302.578125,
+        "y": 601.15625,
+        "width": 394.828125,
+        "height": 82.84375
+      },
+      "message": {
+        "x": 318.578125,
+        "y": 618.578125,
+        "width": 239.640625,
+        "height": 48
+      },
+      "action": {
+        "x": 566.21875,
+        "y": 622.578125,
+        "width": 67.1875,
+        "height": 40
+      },
+      "close": {
+        "x": 641.40625,
+        "y": 618.578125,
+        "width": 48,
+        "height": 48
+      },
+      "sentinel": {
+        "x": 16,
+        "y": 96.875,
+        "width": 968,
+        "height": 40
+      }
+    },
+    "entry": {
+      "actionAt": 1273.199999988079,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 35
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 31
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.69999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 35,
+      "poseCount": 31,
+      "uniqueYs": [
+        "601.156"
+      ],
+      "intermediate": [],
+      "truncated": false
+    },
+    "exit": {
+      "actionAt": 1859.199999988079,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 35
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 5
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.5,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 35,
+      "poseCount": 5,
+      "uniqueYs": [
+        "601.156",
+        "609.156"
+      ],
+      "intermediate": [],
+      "truncated": false
+    },
+    "interruptRunning": [],
+    "interrupt": {
+      "actionAt": 2414.199999988079,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 36
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 36
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 36
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 36
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 36
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 42
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 36
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 36
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 36
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 36
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 36
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 36
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.600000023841858,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 42,
+      "poseCount": 36,
+      "uniqueYs": [
+        "601.156",
+        "609.156"
+      ],
+      "intermediate": [],
+      "truncated": false
+    },
+    "final": {
+      "root": "<div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" aria-labelledby=\"_r_9_\"><h2 id=\"_r_9_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div>",
+      "active": "<button type=\"button\" tabindex=\"0\" data-testid=\"opener\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" dat",
+      "events": [
+        {
+          "type": "open",
+          "time": 224.69999998807907
+        },
+        {
+          "type": "hide",
+          "time": 760.4000000357628
+        },
+        {
+          "type": "open",
+          "time": 1309.800000011921
+        },
+        {
+          "type": "hide",
+          "time": 1889.199999988079
+        },
+        {
+          "type": "open",
+          "time": 2439
+        },
+        {
+          "type": "hide",
+          "time": 2505
+        },
+        {
+          "type": "open",
+          "time": 2571.600000023842
+        }
+      ]
+    },
+    "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/snackbar/motion/videos/page@85cad631c912b1397559140755545506.webm"
+  },
+  {
+    "id": "firefox-standard-normal",
+    "browser": "157.0",
+    "startedAt": "2026-11-29T19:17:29.402Z",
+    "errors": [],
+    "rest": {
+      "root": {
+        "x": 295.58331298828125,
+        "y": 601.13330078125,
+        "width": 408.816650390625,
+        "height": 82.86666870117188
+      },
+      "message": {
+        "x": 311.58331298828125,
+        "y": 618.566650390625,
+        "width": 253.61666870117188,
+        "height": 48
+      },
+      "action": {
+        "x": 573.2000122070312,
+        "y": 622.566650390625,
+        "width": 67.19999694824219,
+        "height": 40
+      },
+      "close": {
+        "x": 648.4000244140625,
+        "y": 618.566650390625,
+        "width": 48,
+        "height": 48
+      },
+      "sentinel": {
+        "x": 16,
+        "y": 96.86666870117188,
+        "width": 968,
+        "height": 40
+      }
+    },
+    "entry": {
+      "actionAt": 1491,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 67
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 62
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 67,
+      "poseCount": 62,
+      "uniqueYs": [
+        "609.133",
+        "608.800",
+        "608.050",
+        "607.100",
+        "606.133",
+        "605.200",
+        "604.383",
+        "603.667",
+        "603.100",
+        "602.583",
+        "602.217",
+        "601.917",
+        "601.683",
+        "601.517",
+        "601.400",
+        "601.300",
+        "601.233",
+        "601.200",
+        "601.167",
+        "601.150",
+        "601.133",
+        "601.117"
+      ],
+      "intermediate": [
+        {
+          "time": 1525,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 2
+        },
+        {
+          "time": 1534,
+          "y": 608.7999877929688,
+          "opacity": 0.0974087,
+          "animations": 2
+        },
+        {
+          "time": 1542,
+          "y": 608.0499877929688,
+          "opacity": 0.277177,
+          "animations": 2
+        },
+        {
+          "time": 1550,
+          "y": 607.0999755859375,
+          "opacity": 0.45807,
+          "animations": 2
+        },
+        {
+          "time": 1559,
+          "y": 606.13330078125,
+          "opacity": 0.610266,
+          "animations": 2
+        },
+        {
+          "time": 1567,
+          "y": 605.2000122070312,
+          "opacity": 0.727087,
+          "animations": 2
+        },
+        {
+          "time": 1575,
+          "y": 604.38330078125,
+          "opacity": 0.812852,
+          "animations": 2
+        },
+        {
+          "time": 1583,
+          "y": 603.6666870117188,
+          "opacity": 0.874121,
+          "animations": 2
+        },
+        {
+          "time": 1591,
+          "y": 603.0999755859375,
+          "opacity": 0.914648,
+          "animations": 2
+        },
+        {
+          "time": 1600,
+          "y": 602.5833129882812,
+          "opacity": 0.94498,
+          "animations": 2
+        },
+        {
+          "time": 1608,
+          "y": 602.2166748046875,
+          "opacity": 0.962948,
+          "animations": 2
+        },
+        {
+          "time": 1617,
+          "y": 601.9166870117188,
+          "opacity": 0.975875,
+          "animations": 2
+        },
+        {
+          "time": 1626,
+          "y": 601.683349609375,
+          "opacity": 0.984588,
+          "animations": 2
+        },
+        {
+          "time": 1634,
+          "y": 601.5166625976562,
+          "opacity": 0.98997,
+          "animations": 2
+        },
+        {
+          "time": 1642,
+          "y": 601.4000244140625,
+          "opacity": 0.993435,
+          "animations": 2
+        },
+        {
+          "time": 1650,
+          "y": 601.2999877929688,
+          "opacity": 0.996052,
+          "animations": 2
+        },
+        {
+          "time": 1659,
+          "y": 601.2333374023438,
+          "opacity": 0.997382,
+          "animations": 2
+        },
+        {
+          "time": 1667,
+          "y": 601.2000122070312,
+          "opacity": 0.998705,
+          "animations": 2
+        },
+        {
+          "time": 1675,
+          "y": 601.1666870117188,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1683,
+          "y": 601.1500244140625,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1708,
+          "y": 601.11669921875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1717,
+          "y": 601.11669921875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1726,
+          "y": 601.11669921875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1733,
+          "y": 601.11669921875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1741,
+          "y": 601.11669921875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1749,
+          "y": 601.11669921875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1758,
+          "y": 601.11669921875,
+          "opacity": 1,
+          "animations": 1
+        }
+      ],
+      "truncated": false
+    },
+    "exit": {
+      "actionAt": 2114,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 67
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 48
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 67,
+      "poseCount": 48,
+      "uniqueYs": [
+        "601.133",
+        "601.450",
+        "602.217",
+        "603.083",
+        "604.133",
+        "605.050",
+        "605.883",
+        "606.583",
+        "607.183",
+        "607.667",
+        "608.050",
+        "608.350",
+        "608.583",
+        "608.750",
+        "608.867",
+        "608.967",
+        "609.033",
+        "609.067",
+        "609.100",
+        "609.117",
+        "609.133",
+        "609.150"
+      ],
+      "intermediate": [
+        {
+          "time": 2155,
+          "y": 601.4500122070312,
+          "opacity": 0.907104,
+          "animations": 2
+        },
+        {
+          "time": 2163,
+          "y": 602.2166748046875,
+          "opacity": 0.723643,
+          "animations": 2
+        },
+        {
+          "time": 2170,
+          "y": 603.0833129882812,
+          "opacity": 0.55699,
+          "animations": 2
+        },
+        {
+          "time": 2179,
+          "y": 604.13330078125,
+          "opacity": 0.389465,
+          "animations": 2
+        },
+        {
+          "time": 2188,
+          "y": 605.0499877929688,
+          "opacity": 0.274809,
+          "animations": 2
+        },
+        {
+          "time": 2196,
+          "y": 605.88330078125,
+          "opacity": 0.187527,
+          "animations": 2
+        },
+        {
+          "time": 2204,
+          "y": 606.5833129882812,
+          "opacity": 0.127778,
+          "animations": 2
+        },
+        {
+          "time": 2213,
+          "y": 607.183349609375,
+          "opacity": 0.0835847,
+          "animations": 2
+        },
+        {
+          "time": 2221,
+          "y": 607.6666870117188,
+          "opacity": 0.0556567,
+          "animations": 2
+        },
+        {
+          "time": 2230,
+          "y": 608.0499877929688,
+          "opacity": 0.0368974,
+          "animations": 2
+        },
+        {
+          "time": 2238,
+          "y": 608.3499755859375,
+          "opacity": 0.0240892,
+          "animations": 2
+        },
+        {
+          "time": 2246,
+          "y": 608.5833129882812,
+          "opacity": 0.0154195,
+          "animations": 2
+        },
+        {
+          "time": 2254,
+          "y": 608.75,
+          "opacity": 0.00999981,
+          "animations": 2
+        },
+        {
+          "time": 2262,
+          "y": 608.86669921875,
+          "opacity": 0.00662458,
+          "animations": 2
+        },
+        {
+          "time": 2272,
+          "y": 608.9666748046875,
+          "opacity": 0.00393236,
+          "animations": 2
+        },
+        {
+          "time": 2279,
+          "y": 609.0333251953125,
+          "opacity": 0.0026201,
+          "animations": 2
+        },
+        {
+          "time": 2288,
+          "y": 609.066650390625,
+          "opacity": 0.00130534,
+          "animations": 2
+        },
+        {
+          "time": 2297,
+          "y": 609.0999755859375,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2304,
+          "y": 609.11669921875,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2313,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2321,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2329,
+          "y": 609.1500244140625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2337,
+          "y": 609.1500244140625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2347,
+          "y": 609.1500244140625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2355,
+          "y": 609.1500244140625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2363,
+          "y": 609.1500244140625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2371,
+          "y": 609.1500244140625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2380,
+          "y": 609.1500244140625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2387,
+          "y": 609.1500244140625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2396,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2404,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2413,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2422,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2429,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2438,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2446,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2455,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2462,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2471,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2479,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2487,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2496,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 1
+        }
+      ],
+      "truncated": false
+    },
+    "interruptRunning": [
+      {
+        "state": "running",
+        "time": 33.44
+      },
+      {
+        "state": "running",
+        "time": 33.44
+      }
+    ],
+    "interrupt": {
+      "actionAt": 2741,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 83
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 78
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 11,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 83,
+      "poseCount": 78,
+      "uniqueYs": [
+        "609.133",
+        "608.800",
+        "608.067",
+        "607.100",
+        "606.133",
+        "605.200",
+        "604.400",
+        "603.667",
+        "603.050",
+        "603.417",
+        "604.300",
+        "605.283",
+        "606.200",
+        "607.000",
+        "607.600",
+        "608.050",
+        "608.400",
+        "607.967",
+        "606.067",
+        "605.083",
+        "604.183",
+        "602.817",
+        "602.333",
+        "601.967",
+        "601.700",
+        "601.517",
+        "601.383",
+        "601.283",
+        "601.217",
+        "601.183",
+        "601.150",
+        "601.133",
+        "601.117"
+      ],
+      "intermediate": [
+        {
+          "time": 2771,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 2
+        },
+        {
+          "time": 2780,
+          "y": 608.7999877929688,
+          "opacity": 0.0974103,
+          "animations": 2
+        },
+        {
+          "time": 2788,
+          "y": 608.066650390625,
+          "opacity": 0.273862,
+          "animations": 2
+        },
+        {
+          "time": 2796,
+          "y": 607.0999755859375,
+          "opacity": 0.458424,
+          "animations": 2
+        },
+        {
+          "time": 2805,
+          "y": 606.13330078125,
+          "opacity": 0.610166,
+          "animations": 2
+        },
+        {
+          "time": 2813,
+          "y": 605.2000122070312,
+          "opacity": 0.727665,
+          "animations": 2
+        },
+        {
+          "time": 2821,
+          "y": 604.4000244140625,
+          "opacity": 0.811384,
+          "animations": 2
+        },
+        {
+          "time": 2831,
+          "y": 603.6666870117188,
+          "opacity": 0.873476,
+          "animations": 2
+        },
+        {
+          "time": 2838,
+          "y": 603.0499877929688,
+          "opacity": 0.918106,
+          "animations": 2
+        },
+        {
+          "time": 2846,
+          "y": 603.4166870117188,
+          "opacity": 0.818809,
+          "animations": 2
+        },
+        {
+          "time": 2854,
+          "y": 604.2999877929688,
+          "opacity": 0.633917,
+          "animations": 2
+        },
+        {
+          "time": 2862,
+          "y": 605.2833251953125,
+          "opacity": 0.457089,
+          "animations": 2
+        },
+        {
+          "time": 2871,
+          "y": 606.2000122070312,
+          "opacity": 0.316606,
+          "animations": 2
+        },
+        {
+          "time": 2880,
+          "y": 607,
+          "opacity": 0.211042,
+          "animations": 2
+        },
+        {
+          "time": 2887,
+          "y": 607.5999755859375,
+          "opacity": 0.140721,
+          "animations": 2
+        },
+        {
+          "time": 2897,
+          "y": 608.0499877929688,
+          "opacity": 0.0934566,
+          "animations": 2
+        },
+        {
+          "time": 2904,
+          "y": 608.4000244140625,
+          "opacity": 0.0609003,
+          "animations": 2
+        },
+        {
+          "time": 2913,
+          "y": 607.9666748046875,
+          "opacity": 0.183965,
+          "animations": 2
+        },
+        {
+          "time": 2921,
+          "y": 607.0999755859375,
+          "opacity": 0.37387,
+          "animations": 2
+        },
+        {
+          "time": 2929,
+          "y": 606.066650390625,
+          "opacity": 0.55257,
+          "animations": 2
+        },
+        {
+          "time": 2938,
+          "y": 605.0833129882812,
+          "opacity": 0.694237,
+          "animations": 2
+        },
+        {
+          "time": 2946,
+          "y": 604.183349609375,
+          "opacity": 0.796725,
+          "animations": 2
+        },
+        {
+          "time": 2954,
+          "y": 603.4166870117188,
+          "opacity": 0.867974,
+          "animations": 2
+        },
+        {
+          "time": 2962,
+          "y": 602.816650390625,
+          "opacity": 0.914657,
+          "animations": 2
+        },
+        {
+          "time": 2971,
+          "y": 602.3333129882812,
+          "opacity": 0.946643,
+          "animations": 2
+        },
+        {
+          "time": 2980,
+          "y": 601.9666748046875,
+          "opacity": 0.965755,
+          "animations": 2
+        },
+        {
+          "time": 2988,
+          "y": 601.7000122070312,
+          "opacity": 0.978584,
+          "animations": 2
+        },
+        {
+          "time": 2996,
+          "y": 601.5166625976562,
+          "opacity": 0.986715,
+          "animations": 2
+        },
+        {
+          "time": 3005,
+          "y": 601.38330078125,
+          "opacity": 0.992119,
+          "animations": 2
+        },
+        {
+          "time": 3012,
+          "y": 601.2833251953125,
+          "opacity": 0.994942,
+          "animations": 2
+        },
+        {
+          "time": 3021,
+          "y": 601.2166748046875,
+          "opacity": 0.996974,
+          "animations": 2
+        },
+        {
+          "time": 3028,
+          "y": 601.183349609375,
+          "opacity": 0.99821,
+          "animations": 2
+        },
+        {
+          "time": 3038,
+          "y": 601.1500244140625,
+          "opacity": 0.999718,
+          "animations": 2
+        },
+        {
+          "time": 3071,
+          "y": 601.11669921875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 3080,
+          "y": 601.11669921875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 3087,
+          "y": 601.11669921875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 3096,
+          "y": 601.11669921875,
+          "opacity": 1,
+          "animations": 1
+        }
+      ],
+      "truncated": false
+    },
+    "final": {
+      "root": "<div role=\"group\" tabindex=\"0\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" aria-labelledby=\"_r_8_\"><h2 id=\"_r_8_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div>",
+      "active": "<button type=\"button\" tabindex=\"0\" data-testid=\"opener\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" dat",
+      "events": [
+        {
+          "type": "open",
+          "time": 444
+        },
+        {
+          "type": "hide",
+          "time": 983
+        },
+        {
+          "type": "open",
+          "time": 1519
+        },
+        {
+          "type": "hide",
+          "time": 2141
+        },
+        {
+          "type": "open",
+          "time": 2766
+        },
+        {
+          "type": "hide",
+          "time": 2833
+        },
+        {
+          "type": "open",
+          "time": 2898
+        }
+      ]
+    },
+    "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/snackbar/motion/videos/page@ffbd3b8911857e9043d9f9fd23360a35.webm"
+  },
+  {
+    "id": "firefox-expressive-normal",
+    "browser": "157.0",
+    "startedAt": "2026-11-29T19:17:33.147Z",
+    "errors": [],
+    "rest": {
+      "root": {
+        "x": 295.58331298828125,
+        "y": 601.13330078125,
+        "width": 408.816650390625,
+        "height": 82.86666870117188
+      },
+      "message": {
+        "x": 311.58331298828125,
+        "y": 618.566650390625,
+        "width": 253.61666870117188,
+        "height": 48
+      },
+      "action": {
+        "x": 573.2000122070312,
+        "y": 622.566650390625,
+        "width": 67.19999694824219,
+        "height": 40
+      },
+      "close": {
+        "x": 648.4000244140625,
+        "y": 618.566650390625,
+        "width": 48,
+        "height": 48
+      },
+      "sentinel": {
+        "x": 16,
+        "y": 96.86666870117188,
+        "width": 968,
+        "height": 40
+      }
+    },
+    "entry": {
+      "actionAt": 1397,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 67
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 62
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 67,
+      "poseCount": 62,
+      "uniqueYs": [
+        "609.133",
+        "608.883",
+        "608.317",
+        "607.567",
+        "606.667",
+        "605.733",
+        "604.817",
+        "603.967",
+        "603.133",
+        "602.450",
+        "601.867",
+        "601.383",
+        "601.017",
+        "600.750",
+        "600.550",
+        "600.433",
+        "600.383",
+        "600.417",
+        "600.483",
+        "600.567",
+        "600.650",
+        "600.733",
+        "600.800",
+        "600.900",
+        "600.950",
+        "601.083",
+        "601.117",
+        "601.150",
+        "601.167",
+        "601.183",
+        "601.200",
+        "601.133"
+      ],
+      "intermediate": [
+        {
+          "time": 1433,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 2
+        },
+        {
+          "time": 1438,
+          "y": 608.88330078125,
+          "opacity": 0.112351,
+          "animations": 2
+        },
+        {
+          "time": 1446,
+          "y": 608.316650390625,
+          "opacity": 0.295144,
+          "animations": 2
+        },
+        {
+          "time": 1455,
+          "y": 607.566650390625,
+          "opacity": 0.47415,
+          "animations": 2
+        },
+        {
+          "time": 1464,
+          "y": 606.6666870117188,
+          "opacity": 0.623257,
+          "animations": 2
+        },
+        {
+          "time": 1472,
+          "y": 605.7333374023438,
+          "opacity": 0.737605,
+          "animations": 2
+        },
+        {
+          "time": 1480,
+          "y": 604.816650390625,
+          "opacity": 0.82059,
+          "animations": 2
+        },
+        {
+          "time": 1488,
+          "y": 603.9666748046875,
+          "opacity": 0.877331,
+          "animations": 2
+        },
+        {
+          "time": 1497,
+          "y": 603.13330078125,
+          "opacity": 0.919804,
+          "animations": 2
+        },
+        {
+          "time": 1505,
+          "y": 602.4500122070312,
+          "opacity": 0.947046,
+          "animations": 2
+        },
+        {
+          "time": 1513,
+          "y": 601.86669921875,
+          "opacity": 0.964705,
+          "animations": 2
+        },
+        {
+          "time": 1522,
+          "y": 601.38330078125,
+          "opacity": 0.976907,
+          "animations": 2
+        },
+        {
+          "time": 1530,
+          "y": 601.0166625976562,
+          "opacity": 0.985132,
+          "animations": 2
+        },
+        {
+          "time": 1537,
+          "y": 600.75,
+          "opacity": 0.990297,
+          "animations": 2
+        },
+        {
+          "time": 1547,
+          "y": 600.5499877929688,
+          "opacity": 0.99371,
+          "animations": 2
+        },
+        {
+          "time": 1555,
+          "y": 600.433349609375,
+          "opacity": 0.996199,
+          "animations": 2
+        },
+        {
+          "time": 1564,
+          "y": 600.38330078125,
+          "opacity": 0.997516,
+          "animations": 2
+        },
+        {
+          "time": 1572,
+          "y": 600.38330078125,
+          "opacity": 0.998827,
+          "animations": 2
+        },
+        {
+          "time": 1580,
+          "y": 600.4166870117188,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1589,
+          "y": 600.4833374023438,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1597,
+          "y": 600.566650390625,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1605,
+          "y": 600.6500244140625,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1614,
+          "y": 600.7333374023438,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1621,
+          "y": 600.7999877929688,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1631,
+          "y": 600.9000244140625,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1638,
+          "y": 600.9500122070312,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1647,
+          "y": 601.0166625976562,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1656,
+          "y": 601.0833129882812,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1663,
+          "y": 601.11669921875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1672,
+          "y": 601.1500244140625,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1680,
+          "y": 601.1666870117188,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1687,
+          "y": 601.183349609375,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1697,
+          "y": 601.2000122070312,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1704,
+          "y": 601.2000122070312,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1712,
+          "y": 601.2000122070312,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1721,
+          "y": 601.2000122070312,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1730,
+          "y": 601.183349609375,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1737,
+          "y": 601.183349609375,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1747,
+          "y": 601.1666870117188,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1755,
+          "y": 601.1666870117188,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1764,
+          "y": 601.1666870117188,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1771,
+          "y": 601.1500244140625,
+          "opacity": 1,
+          "animations": 1
+        }
+      ],
+      "truncated": false
+    },
+    "exit": {
+      "actionAt": 2030,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 67
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 48
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 67,
+      "poseCount": 48,
+      "uniqueYs": [
+        "601.133",
+        "601.333",
+        "601.867",
+        "602.617",
+        "603.483",
+        "604.350",
+        "605.250",
+        "606.233",
+        "607.033",
+        "607.750",
+        "608.350",
+        "608.783",
+        "609.183",
+        "609.500",
+        "609.700",
+        "609.817",
+        "609.883",
+        "609.850",
+        "609.800",
+        "609.717",
+        "609.633",
+        "609.550",
+        "609.467",
+        "609.383",
+        "609.317",
+        "609.250",
+        "609.200",
+        "609.150",
+        "609.117",
+        "609.100",
+        "609.083",
+        "609.067"
+      ],
+      "intermediate": [
+        {
+          "time": 2072,
+          "y": 601.3333129882812,
+          "opacity": 0.904783,
+          "animations": 2
+        },
+        {
+          "time": 2080,
+          "y": 601.86669921875,
+          "opacity": 0.725275,
+          "animations": 2
+        },
+        {
+          "time": 2088,
+          "y": 602.61669921875,
+          "opacity": 0.544505,
+          "animations": 2
+        },
+        {
+          "time": 2096,
+          "y": 603.4833374023438,
+          "opacity": 0.395034,
+          "animations": 2
+        },
+        {
+          "time": 2104,
+          "y": 604.3499755859375,
+          "opacity": 0.281784,
+          "animations": 2
+        },
+        {
+          "time": 2113,
+          "y": 605.25,
+          "opacity": 0.195438,
+          "animations": 2
+        },
+        {
+          "time": 2122,
+          "y": 606.2333374023438,
+          "opacity": 0.125892,
+          "animations": 2
+        },
+        {
+          "time": 2130,
+          "y": 607.0333251953125,
+          "opacity": 0.0839274,
+          "animations": 2
+        },
+        {
+          "time": 2139,
+          "y": 607.75,
+          "opacity": 0.0553275,
+          "animations": 2
+        },
+        {
+          "time": 2146,
+          "y": 608.3499755859375,
+          "opacity": 0.037032,
+          "animations": 2
+        },
+        {
+          "time": 2155,
+          "y": 608.7833251953125,
+          "opacity": 0.0251951,
+          "animations": 2
+        },
+        {
+          "time": 2163,
+          "y": 609.183349609375,
+          "opacity": 0.0160473,
+          "animations": 2
+        },
+        {
+          "time": 2173,
+          "y": 609.5,
+          "opacity": 0.00997812,
+          "animations": 2
+        },
+        {
+          "time": 2181,
+          "y": 609.7000122070312,
+          "opacity": 0.00660116,
+          "animations": 2
+        },
+        {
+          "time": 2188,
+          "y": 609.816650390625,
+          "opacity": 0.003941,
+          "animations": 2
+        },
+        {
+          "time": 2196,
+          "y": 609.88330078125,
+          "opacity": 0.00273174,
+          "animations": 2
+        },
+        {
+          "time": 2206,
+          "y": 609.88330078125,
+          "opacity": 0.00130069,
+          "animations": 2
+        },
+        {
+          "time": 2213,
+          "y": 609.8499755859375,
+          "opacity": 0.00000232458,
+          "animations": 2
+        },
+        {
+          "time": 2222,
+          "y": 609.7999877929688,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2230,
+          "y": 609.7166748046875,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2239,
+          "y": 609.63330078125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2247,
+          "y": 609.5499877929688,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2254,
+          "y": 609.4666748046875,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2263,
+          "y": 609.38330078125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2272,
+          "y": 609.316650390625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2280,
+          "y": 609.25,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2288,
+          "y": 609.2000122070312,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2296,
+          "y": 609.1500244140625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2305,
+          "y": 609.11669921875,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2313,
+          "y": 609.0999755859375,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2322,
+          "y": 609.0833129882812,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2330,
+          "y": 609.066650390625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2338,
+          "y": 609.066650390625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2347,
+          "y": 609.066650390625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2355,
+          "y": 609.066650390625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2364,
+          "y": 609.0833129882812,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2371,
+          "y": 609.0833129882812,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2379,
+          "y": 609.0999755859375,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2389,
+          "y": 609.0999755859375,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2397,
+          "y": 609.0999755859375,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2405,
+          "y": 609.11669921875,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2413,
+          "y": 609.11669921875,
+          "opacity": 0,
+          "animations": 1
+        }
+      ],
+      "truncated": false
+    },
+    "interruptRunning": [
+      {
+        "state": "running",
+        "time": 33.32
+      },
+      {
+        "state": "running",
+        "time": 33.32
+      }
+    ],
+    "interrupt": {
+      "actionAt": 2636,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 83
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 78
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 78
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 11,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 83,
+      "poseCount": 78,
+      "uniqueYs": [
+        "609.133",
+        "608.933",
+        "608.400",
+        "607.650",
+        "606.767",
+        "605.833",
+        "604.917",
+        "604.033",
+        "603.233",
+        "602.550",
+        "602.817",
+        "603.450",
+        "604.317",
+        "605.250",
+        "606.183",
+        "607.050",
+        "607.817",
+        "608.283",
+        "608.200",
+        "607.550",
+        "606.667",
+        "605.633",
+        "604.633",
+        "603.667",
+        "602.883",
+        "602.083",
+        "601.533",
+        "601.067",
+        "600.767",
+        "600.567",
+        "600.467",
+        "600.433",
+        "600.533",
+        "600.617",
+        "600.717",
+        "600.800",
+        "600.900",
+        "600.967",
+        "601.033",
+        "601.100",
+        "601.133",
+        "601.167",
+        "601.183",
+        "601.200",
+        "601.150"
+      ],
+      "intermediate": [
+        {
+          "time": 2672,
+          "y": 609.13330078125,
+          "opacity": 0,
+          "animations": 2
+        },
+        {
+          "time": 2680,
+          "y": 608.933349609375,
+          "opacity": 0.0951055,
+          "animations": 2
+        },
+        {
+          "time": 2688,
+          "y": 608.4000244140625,
+          "opacity": 0.274582,
+          "animations": 2
+        },
+        {
+          "time": 2697,
+          "y": 607.6500244140625,
+          "opacity": 0.45603,
+          "animations": 2
+        },
+        {
+          "time": 2705,
+          "y": 606.7666625976562,
+          "opacity": 0.608407,
+          "animations": 2
+        },
+        {
+          "time": 2714,
+          "y": 605.8333129882812,
+          "opacity": 0.726209,
+          "animations": 2
+        },
+        {
+          "time": 2721,
+          "y": 604.9166870117188,
+          "opacity": 0.81262,
+          "animations": 2
+        },
+        {
+          "time": 2730,
+          "y": 604.0333251953125,
+          "opacity": 0.873486,
+          "animations": 2
+        },
+        {
+          "time": 2739,
+          "y": 603.2333374023438,
+          "opacity": 0.916078,
+          "animations": 2
+        },
+        {
+          "time": 2746,
+          "y": 602.5499877929688,
+          "opacity": 0.943441,
+          "animations": 2
+        },
+        {
+          "time": 2755,
+          "y": 602.816650390625,
+          "opacity": 0.826801,
+          "animations": 2
+        },
+        {
+          "time": 2763,
+          "y": 603.4500122070312,
+          "opacity": 0.644059,
+          "animations": 2
+        },
+        {
+          "time": 2772,
+          "y": 604.316650390625,
+          "opacity": 0.467878,
+          "animations": 2
+        },
+        {
+          "time": 2780,
+          "y": 605.25,
+          "opacity": 0.326261,
+          "animations": 2
+        },
+        {
+          "time": 2788,
+          "y": 606.183349609375,
+          "opacity": 0.22101,
+          "animations": 2
+        },
+        {
+          "time": 2797,
+          "y": 607.0499877929688,
+          "opacity": 0.146576,
+          "animations": 2
+        },
+        {
+          "time": 2806,
+          "y": 607.816650390625,
+          "opacity": 0.0955332,
+          "animations": 2
+        },
+        {
+          "time": 2814,
+          "y": 608.2833251953125,
+          "opacity": 0.0698515,
+          "animations": 2
+        },
+        {
+          "time": 2822,
+          "y": 608.2000122070312,
+          "opacity": 0.164736,
+          "animations": 2
+        },
+        {
+          "time": 2830,
+          "y": 607.5499877929688,
+          "opacity": 0.355285,
+          "animations": 2
+        },
+        {
+          "time": 2838,
+          "y": 606.6666870117188,
+          "opacity": 0.536542,
+          "animations": 2
+        },
+        {
+          "time": 2847,
+          "y": 605.63330078125,
+          "opacity": 0.682639,
+          "animations": 2
+        },
+        {
+          "time": 2855,
+          "y": 604.63330078125,
+          "opacity": 0.7884,
+          "animations": 2
+        },
+        {
+          "time": 2864,
+          "y": 603.6666870117188,
+          "opacity": 0.862316,
+          "animations": 2
+        },
+        {
+          "time": 2870,
+          "y": 602.88330078125,
+          "opacity": 0.908326,
+          "animations": 2
+        },
+        {
+          "time": 2880,
+          "y": 602.0833129882812,
+          "opacity": 0.944619,
+          "animations": 2
+        },
+        {
+          "time": 2888,
+          "y": 601.5333251953125,
+          "opacity": 0.963607,
+          "animations": 2
+        },
+        {
+          "time": 2896,
+          "y": 601.066650390625,
+          "opacity": 0.97784,
+          "animations": 2
+        },
+        {
+          "time": 2905,
+          "y": 600.7666625976562,
+          "opacity": 0.986244,
+          "animations": 2
+        },
+        {
+          "time": 2913,
+          "y": 600.566650390625,
+          "opacity": 0.991906,
+          "animations": 2
+        },
+        {
+          "time": 2922,
+          "y": 600.4666748046875,
+          "opacity": 0.994723,
+          "animations": 2
+        },
+        {
+          "time": 2930,
+          "y": 600.433349609375,
+          "opacity": 0.996879,
+          "animations": 2
+        },
+        {
+          "time": 2938,
+          "y": 600.4666748046875,
+          "opacity": 0.99824,
+          "animations": 2
+        },
+        {
+          "time": 2947,
+          "y": 600.5333251953125,
+          "opacity": 0.999601,
+          "animations": 2
+        },
+        {
+          "time": 2954,
+          "y": 600.61669921875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2964,
+          "y": 600.7166748046875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2971,
+          "y": 600.7999877929688,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2980,
+          "y": 600.9000244140625,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2988,
+          "y": 600.9666748046875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2996,
+          "y": 601.0333251953125,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 3005,
+          "y": 601.0999755859375,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 3022,
+          "y": 601.1666870117188,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 3030,
+          "y": 601.183349609375,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 3038,
+          "y": 601.183349609375,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 3047,
+          "y": 601.2000122070312,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 3055,
+          "y": 601.183349609375,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 3064,
+          "y": 601.183349609375,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 3072,
+          "y": 601.183349609375,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 3080,
+          "y": 601.1666870117188,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 3088,
+          "y": 601.1666870117188,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 3097,
+          "y": 601.1500244140625,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 3105,
+          "y": 601.1500244140625,
+          "opacity": 1,
+          "animations": 1
+        }
+      ],
+      "truncated": false
+    },
+    "final": {
+      "root": "<div role=\"group\" tabindex=\"0\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" aria-labelledby=\"_r_8_\"><h2 id=\"_r_8_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div>",
+      "active": "<button type=\"button\" tabindex=\"0\" data-testid=\"opener\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" dat",
+      "events": [
+        {
+          "type": "open",
+          "time": 346
+        },
+        {
+          "type": "hide",
+          "time": 883
+        },
+        {
+          "type": "open",
+          "time": 1426
+        },
+        {
+          "type": "hide",
+          "time": 2058
+        },
+        {
+          "type": "open",
+          "time": 2666
+        },
+        {
+          "type": "hide",
+          "time": 2741
+        },
+        {
+          "type": "open",
+          "time": 2808
+        }
+      ]
+    },
+    "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/snackbar/motion/videos/page@3d5ce173d79d91e70f78af383ea58981.webm"
+  },
+  {
+    "id": "firefox-expressive-reduced",
+    "browser": "157.0",
+    "startedAt": "2026-11-29T19:17:36.760Z",
+    "errors": [],
+    "rest": {
+      "root": {
+        "x": 295.58331298828125,
+        "y": 601.13330078125,
+        "width": 408.816650390625,
+        "height": 82.86666870117188
+      },
+      "message": {
+        "x": 311.58331298828125,
+        "y": 618.566650390625,
+        "width": 253.61666870117188,
+        "height": 48
+      },
+      "action": {
+        "x": 573.2000122070312,
+        "y": 622.566650390625,
+        "width": 67.19999694824219,
+        "height": 40
+      },
+      "close": {
+        "x": 648.4000244140625,
+        "y": 618.566650390625,
+        "width": 48,
+        "height": 48
+      },
+      "sentinel": {
+        "x": 16,
+        "y": 96.86666870117188,
+        "width": 968,
+        "height": 40
+      }
+    },
+    "entry": {
+      "actionAt": 1370,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 67
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 62
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 62
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 67,
+      "poseCount": 62,
+      "uniqueYs": [
+        "601.133"
+      ],
+      "intermediate": [],
+      "truncated": false
+    },
+    "exit": {
+      "actionAt": 2016,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 6
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 6
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 6
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 6
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 6
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 67
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 6
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 6
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 6
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 6
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 6
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 6
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 14,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 67,
+      "poseCount": 6,
+      "uniqueYs": [
+        "601.133",
+        "609.133"
+      ],
+      "intermediate": [],
+      "truncated": false
+    },
+    "interruptRunning": [],
+    "interrupt": {
+      "actionAt": 2584,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 72
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 72
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 72
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 72
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 72
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 84
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 72
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 72
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 72
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 72
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 72
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 72
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 12,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 84,
+      "poseCount": 72,
+      "uniqueYs": [
+        "601.133",
+        "609.133"
+      ],
+      "intermediate": [],
+      "truncated": false
+    },
+    "final": {
+      "root": "<div role=\"group\" tabindex=\"0\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" aria-labelledby=\"_r_9_\"><h2 id=\"_r_9_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div>",
+      "active": "<button type=\"button\" tabindex=\"0\" data-testid=\"opener\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" dat",
+      "events": [
+        {
+          "type": "open",
+          "time": 318
+        },
+        {
+          "type": "hide",
+          "time": 857
+        },
+        {
+          "type": "open",
+          "time": 1397
+        },
+        {
+          "type": "hide",
+          "time": 2048
+        },
+        {
+          "type": "open",
+          "time": 2615
+        },
+        {
+          "type": "hide",
+          "time": 2689
+        },
+        {
+          "type": "open",
+          "time": 2756
+        }
+      ]
+    },
+    "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/snackbar/motion/videos/page@aa0d9c89e39ac77ff36c8ab5dad0acde.webm"
+  },
+  {
+    "id": "webkit-standard-normal",
+    "browser": "27.2",
+    "startedAt": "2026-11-29T19:17:40.987Z",
+    "errors": [],
+    "rest": {
+      "root": {
+        "x": 302.578125,
+        "y": 601.15625,
+        "width": 394.828125,
+        "height": 82.84375
+      },
+      "message": {
+        "x": 318.578125,
+        "y": 618.578125,
+        "width": 239.640625,
+        "height": 48
+      },
+      "action": {
+        "x": 566.21875,
+        "y": 622.578125,
+        "width": 67.1875,
+        "height": 40
+      },
+      "close": {
+        "x": 641.40625,
+        "y": 618.578125,
+        "width": 48,
+        "height": 48
+      },
+      "sentinel": {
+        "x": 16,
+        "y": 96.875,
+        "width": 968,
+        "height": 40
+      }
+    },
+    "entry": {
+      "actionAt": 1511,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 37
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 32
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 23,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 37,
+      "poseCount": 32,
+      "uniqueYs": [
+        "609.156",
+        "608.151",
+        "606.089",
+        "604.410",
+        "603.084",
+        "602.291",
+        "601.734",
+        "601.416",
+        "601.271",
+        "601.188",
+        "601.154",
+        "601.147",
+        "601.145",
+        "601.146",
+        "601.149",
+        "601.150",
+        "601.151",
+        "601.153",
+        "601.155",
+        "601.156"
+      ],
+      "intermediate": [
+        {
+          "time": 1559,
+          "y": 609.15625,
+          "opacity": 0,
+          "animations": 2
+        },
+        {
+          "time": 1577,
+          "y": 608.1507568359375,
+          "opacity": 0.259554,
+          "animations": 2
+        },
+        {
+          "time": 1593,
+          "y": 606.0888061523438,
+          "opacity": 0.618946,
+          "animations": 2
+        },
+        {
+          "time": 1609,
+          "y": 604.4100952148438,
+          "opacity": 0.81255,
+          "animations": 2
+        },
+        {
+          "time": 1626,
+          "y": 603.08447265625,
+          "opacity": 0.917327,
+          "animations": 2
+        },
+        {
+          "time": 1642,
+          "y": 602.2910766601562,
+          "opacity": 0.960418,
+          "animations": 2
+        },
+        {
+          "time": 1658,
+          "y": 601.7343139648438,
+          "opacity": 0.983886,
+          "animations": 2
+        },
+        {
+          "time": 1676,
+          "y": 601.4161376953125,
+          "opacity": 0.993504,
+          "animations": 2
+        },
+        {
+          "time": 1692,
+          "y": 601.2708740234375,
+          "opacity": 0.99716,
+          "animations": 2
+        },
+        {
+          "time": 1709,
+          "y": 601.1878051757812,
+          "opacity": 1,
+          "animations": 2
+        },
+        {
+          "time": 1759,
+          "y": 601.1448364257812,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1776,
+          "y": 601.1461181640625,
+          "opacity": 1,
+          "animations": 1
+        }
+      ],
+      "truncated": false
+    },
+    "exit": {
+      "actionAt": 2102,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 26
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 26
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 26
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 26
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 26
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 36
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 26
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 26
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 26
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 26
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 26
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 26
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 26,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 36,
+      "poseCount": 26,
+      "uniqueYs": [
+        "601.156",
+        "602.266",
+        "604.224",
+        "606.430",
+        "607.228",
+        "608.142",
+        "608.704",
+        "608.909",
+        "609.057",
+        "609.144",
+        "609.159",
+        "609.165",
+        "609.167",
+        "609.166",
+        "609.163",
+        "609.161",
+        "609.157"
+      ],
+      "intermediate": [
+        {
+          "time": 2159,
+          "y": 602.2664794921875,
+          "opacity": 0.718075,
+          "animations": 2
+        },
+        {
+          "time": 2176,
+          "y": 604.2236938476562,
+          "opacity": 0.381054,
+          "animations": 2
+        },
+        {
+          "time": 2197,
+          "y": 606.4297485351562,
+          "opacity": 0.141172,
+          "animations": 2
+        },
+        {
+          "time": 2208,
+          "y": 607.22802734375,
+          "opacity": 0.082673,
+          "animations": 2
+        },
+        {
+          "time": 2226,
+          "y": 608.142333984375,
+          "opacity": 0.033904,
+          "animations": 2
+        },
+        {
+          "time": 2246,
+          "y": 608.70361328125,
+          "opacity": 0.012211,
+          "animations": 2
+        },
+        {
+          "time": 2259,
+          "y": 608.909423828125,
+          "opacity": 0.00617,
+          "animations": 2
+        },
+        {
+          "time": 2275,
+          "y": 609.0574951171875,
+          "opacity": 0.002525,
+          "animations": 2
+        },
+        {
+          "time": 2301,
+          "y": 609.143798828125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2309,
+          "y": 609.158935546875,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2326,
+          "y": 609.1650390625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2349,
+          "y": 609.1670532226562,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2358,
+          "y": 609.1663818359375,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2376,
+          "y": 609.1650390625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2400,
+          "y": 609.1632690429688,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2408,
+          "y": 609.16259765625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2425,
+          "y": 609.1612548828125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2450,
+          "y": 609.1593627929688,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2459,
+          "y": 609.15869140625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2476,
+          "y": 609.1574096679688,
+          "opacity": 0,
+          "animations": 1
+        }
+      ],
+      "truncated": false
+    },
+    "interruptRunning": [
+      {
+        "state": "running",
+        "time": 23
+      },
+      {
+        "state": "running",
+        "time": 23
+      }
+    ],
+    "interrupt": {
+      "actionAt": 2675,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 42
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 42
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 42
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 42
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 42
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 47
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 42
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 42
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 42
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 42
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 42
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 42
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 27,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 47,
+      "poseCount": 42,
+      "uniqueYs": [
+        "609.156",
+        "607.370",
+        "606.089",
+        "604.318",
+        "602.675",
+        "602.619",
+        "603.987",
+        "606.511",
+        "607.331",
+        "608.229",
+        "607.729",
+        "605.873",
+        "603.608",
+        "602.810",
+        "602.019",
+        "601.431",
+        "601.319",
+        "601.209",
+        "601.153",
+        "601.150",
+        "601.146",
+        "601.148",
+        "601.149",
+        "601.151",
+        "601.152",
+        "601.154",
+        "601.155",
+        "601.156"
+      ],
+      "intermediate": [
+        {
+          "time": 2726,
+          "y": 609.15625,
+          "opacity": 0,
+          "animations": 2
+        },
+        {
+          "time": 2749,
+          "y": 607.369873046875,
+          "opacity": 0.413272,
+          "animations": 2
+        },
+        {
+          "time": 2760,
+          "y": 606.0888061523438,
+          "opacity": 0.618946,
+          "animations": 2
+        },
+        {
+          "time": 2776,
+          "y": 604.3175048828125,
+          "opacity": 0.821116,
+          "animations": 2
+        },
+        {
+          "time": 2799,
+          "y": 602.6754760742188,
+          "opacity": 0.941804,
+          "animations": 2
+        },
+        {
+          "time": 2800,
+          "y": 602.6194458007812,
+          "opacity": 0.944582,
+          "animations": 2
+        },
+        {
+          "time": 2809,
+          "y": 602.6194458007812,
+          "opacity": 0.944582,
+          "animations": 2
+        },
+        {
+          "time": 2827,
+          "y": 603.9867553710938,
+          "opacity": 0.634833,
+          "animations": 2
+        },
+        {
+          "time": 2849,
+          "y": 606.510986328125,
+          "opacity": 0.239355,
+          "animations": 2
+        },
+        {
+          "time": 2859,
+          "y": 607.3310546875,
+          "opacity": 0.146791,
+          "animations": 2
+        },
+        {
+          "time": 2875,
+          "y": 608.2288818359375,
+          "opacity": 0.064205,
+          "animations": 2
+        },
+        {
+          "time": 2900,
+          "y": 608.2288818359375,
+          "opacity": 0.064205,
+          "animations": 2
+        },
+        {
+          "time": 2909,
+          "y": 607.7294311523438,
+          "opacity": 0.197071,
+          "animations": 2
+        },
+        {
+          "time": 2926,
+          "y": 605.8732299804688,
+          "opacity": 0.560553,
+          "animations": 2
+        },
+        {
+          "time": 2949,
+          "y": 603.6078491210938,
+          "opacity": 0.842842,
+          "animations": 2
+        },
+        {
+          "time": 2959,
+          "y": 602.8098754882812,
+          "opacity": 0.910697,
+          "animations": 2
+        },
+        {
+          "time": 2975,
+          "y": 602.0194702148438,
+          "opacity": 0.961568,
+          "animations": 2
+        },
+        {
+          "time": 2999,
+          "y": 601.4307250976562,
+          "opacity": 0.989706,
+          "animations": 2
+        },
+        {
+          "time": 3008,
+          "y": 601.3186645507812,
+          "opacity": 0.993762,
+          "animations": 2
+        },
+        {
+          "time": 3025,
+          "y": 601.208740234375,
+          "opacity": 0.997733,
+          "animations": 2
+        },
+        {
+          "time": 3075,
+          "y": 601.1460571289062,
+          "opacity": 1,
+          "animations": 1
+        }
+      ],
+      "truncated": false
+    },
+    "final": {
+      "root": "<div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" aria-labelledby=\"_r_8_\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\"><h2 id=\"_r_8_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div>",
+      "active": "<button type=\"button\" tabindex=\"0\" data-testid=\"opener\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" dat",
+      "events": [
+        {
+          "type": "open",
+          "time": 438
+        },
+        {
+          "type": "hide",
+          "time": 997
+        },
+        {
+          "type": "open",
+          "time": 1551
+        },
+        {
+          "type": "hide",
+          "time": 2133
+        },
+        {
+          "type": "open",
+          "time": 2712
+        },
+        {
+          "type": "hide",
+          "time": 2806
+        },
+        {
+          "type": "open",
+          "time": 2878
+        }
+      ]
+    },
+    "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/snackbar/motion/videos/page@086d5d0a1984734e915908946ae2121c.webm"
+  },
+  {
+    "id": "webkit-expressive-normal",
+    "browser": "27.2",
+    "startedAt": "2026-11-29T19:17:44.670Z",
+    "errors": [],
+    "rest": {
+      "root": {
+        "x": 302.578125,
+        "y": 601.15625,
+        "width": 394.828125,
+        "height": 82.84375
+      },
+      "message": {
+        "x": 318.578125,
+        "y": 618.578125,
+        "width": 239.640625,
+        "height": 48
+      },
+      "action": {
+        "x": 566.21875,
+        "y": 622.578125,
+        "width": 67.1875,
+        "height": 40
+      },
+      "close": {
+        "x": 641.40625,
+        "y": 618.578125,
+        "width": 48,
+        "height": 48
+      },
+      "sentinel": {
+        "x": 16,
+        "y": 96.875,
+        "width": 968,
+        "height": 40
+      }
+    },
+    "entry": {
+      "actionAt": 1421,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 38
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 32
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 32
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 24,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 38,
+      "poseCount": 32,
+      "uniqueYs": [
+        "609.156",
+        "608.546",
+        "606.494",
+        "605.051",
+        "603.408",
+        "601.719",
+        "601.115",
+        "600.623",
+        "600.398",
+        "600.427",
+        "600.567",
+        "600.798",
+        "600.898",
+        "601.025",
+        "601.147",
+        "601.196",
+        "601.214",
+        "601.222",
+        "601.211",
+        "601.198",
+        "601.182",
+        "601.172",
+        "601.156"
+      ],
+      "intermediate": [
+        {
+          "time": 1466,
+          "y": 609.15625,
+          "opacity": 0,
+          "animations": 2
+        },
+        {
+          "time": 1482,
+          "y": 608.5460815429688,
+          "opacity": 0.237182,
+          "animations": 2
+        },
+        {
+          "time": 1502,
+          "y": 606.494140625,
+          "opacity": 0.664446,
+          "animations": 2
+        },
+        {
+          "time": 1514,
+          "y": 605.0513916015625,
+          "opacity": 0.80355,
+          "animations": 2
+        },
+        {
+          "time": 1530,
+          "y": 603.407958984375,
+          "opacity": 0.908594,
+          "animations": 2
+        },
+        {
+          "time": 1553,
+          "y": 601.718505859375,
+          "opacity": 0.969881,
+          "animations": 2
+        },
+        {
+          "time": 1564,
+          "y": 601.114501953125,
+          "opacity": 0.983886,
+          "animations": 2
+        },
+        {
+          "time": 1581,
+          "y": 600.6234741210938,
+          "opacity": 0.992852,
+          "animations": 2
+        },
+        {
+          "time": 1604,
+          "y": 600.39794921875,
+          "opacity": 0.998264,
+          "animations": 2
+        },
+        {
+          "time": 1614,
+          "y": 600.4273681640625,
+          "opacity": 0.999842,
+          "animations": 2
+        },
+        {
+          "time": 1631,
+          "y": 600.5665893554688,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1655,
+          "y": 600.7975463867188,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1664,
+          "y": 600.89794921875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1681,
+          "y": 601.024658203125,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1714,
+          "y": 601.196044921875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1731,
+          "y": 601.2140502929688,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1750,
+          "y": 601.2222900390625,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1764,
+          "y": 601.2111206054688,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1781,
+          "y": 601.1983032226562,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1801,
+          "y": 601.1815795898438,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 1813,
+          "y": 601.1719970703125,
+          "opacity": 1,
+          "animations": 1
+        }
+      ],
+      "truncated": false
+    },
+    "exit": {
+      "actionAt": 2003,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 35
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 25
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 25
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 23,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 35,
+      "poseCount": 25,
+      "uniqueYs": [
+        "601.156",
+        "601.923",
+        "603.596",
+        "605.483",
+        "606.998",
+        "608.344",
+        "609.278",
+        "609.731",
+        "609.899",
+        "609.872",
+        "609.736",
+        "609.555",
+        "609.404",
+        "609.280",
+        "609.182",
+        "609.116",
+        "609.096",
+        "609.089",
+        "609.102",
+        "609.129"
+      ],
+      "intermediate": [
+        {
+          "time": 2064,
+          "y": 601.9227905273438,
+          "opacity": 0.718075,
+          "animations": 2
+        },
+        {
+          "time": 2081,
+          "y": 603.5963745117188,
+          "opacity": 0.381054,
+          "animations": 2
+        },
+        {
+          "time": 2099,
+          "y": 605.4830932617188,
+          "opacity": 0.178884,
+          "animations": 2
+        },
+        {
+          "time": 2113,
+          "y": 606.9976806640625,
+          "opacity": 0.08685,
+          "animations": 2
+        },
+        {
+          "time": 2130,
+          "y": 608.3443603515625,
+          "opacity": 0.037689,
+          "animations": 2
+        },
+        {
+          "time": 2148,
+          "y": 609.2777099609375,
+          "opacity": 0.014813,
+          "animations": 2
+        },
+        {
+          "time": 2164,
+          "y": 609.7310791015625,
+          "opacity": 0.006496,
+          "animations": 2
+        },
+        {
+          "time": 2181,
+          "y": 609.8992919921875,
+          "opacity": 0.002682,
+          "animations": 2
+        },
+        {
+          "time": 2198,
+          "y": 609.8719482421875,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2214,
+          "y": 609.7359008789062,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2232,
+          "y": 609.5551147460938,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2248,
+          "y": 609.4044799804688,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2263,
+          "y": 609.2802124023438,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2280,
+          "y": 609.1824340820312,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2297,
+          "y": 609.116455078125,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2314,
+          "y": 609.09619140625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2331,
+          "y": 609.088623046875,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2347,
+          "y": 609.1021728515625,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2364,
+          "y": 609.1157836914062,
+          "opacity": 0,
+          "animations": 1
+        },
+        {
+          "time": 2381,
+          "y": 609.1293334960938,
+          "opacity": 0,
+          "animations": 1
+        }
+      ],
+      "truncated": false
+    },
+    "interruptRunning": [
+      {
+        "state": "running",
+        "time": 33
+      },
+      {
+        "state": "running",
+        "time": 33
+      }
+    ],
+    "interrupt": {
+      "actionAt": 2571,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 43
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 43
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 43
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 43
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 43
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 48
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 43
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 43
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 43
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 43
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 43
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 43
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 24,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 48,
+      "poseCount": 43,
+      "uniqueYs": [
+        "609.156",
+        "608.390",
+        "606.827",
+        "604.940",
+        "603.315",
+        "603.222",
+        "603.129",
+        "603.977",
+        "605.898",
+        "607.556",
+        "607.649",
+        "606.757",
+        "604.958",
+        "603.244",
+        "601.840",
+        "600.948",
+        "600.613",
+        "600.552",
+        "600.680",
+        "600.841",
+        "601.000",
+        "601.113",
+        "601.195",
+        "601.205",
+        "601.208",
+        "601.190",
+        "601.181",
+        "601.159",
+        "601.156"
+      ],
+      "intermediate": [
+        {
+          "time": 2610,
+          "y": 609.15625,
+          "opacity": 0,
+          "animations": 2
+        },
+        {
+          "time": 2629,
+          "y": 608.3897094726562,
+          "opacity": 0.281925,
+          "animations": 2
+        },
+        {
+          "time": 2644,
+          "y": 606.8270874023438,
+          "opacity": 0.602988,
+          "animations": 2
+        },
+        {
+          "time": 2660,
+          "y": 604.9403686523438,
+          "opacity": 0.81255,
+          "animations": 2
+        },
+        {
+          "time": 2677,
+          "y": 603.3148193359375,
+          "opacity": 0.91315,
+          "animations": 2
+        },
+        {
+          "time": 2677,
+          "y": 603.2216796875,
+          "opacity": 0.917327,
+          "animations": 2
+        },
+        {
+          "time": 2678,
+          "y": 603.1293334960938,
+          "opacity": 0.921193,
+          "animations": 2
+        },
+        {
+          "time": 2694,
+          "y": 603.1293334960938,
+          "opacity": 0.921193,
+          "animations": 2
+        },
+        {
+          "time": 2709,
+          "y": 603.9772338867188,
+          "opacity": 0.653886,
+          "animations": 2
+        },
+        {
+          "time": 2727,
+          "y": 605.8983154296875,
+          "opacity": 0.310348,
+          "animations": 2
+        },
+        {
+          "time": 2743,
+          "y": 607.5559692382812,
+          "opacity": 0.141294,
+          "animations": 2
+        },
+        {
+          "time": 2744,
+          "y": 607.6491088867188,
+          "opacity": 0.134206,
+          "animations": 2
+        },
+        {
+          "time": 2760,
+          "y": 607.6491088867188,
+          "opacity": 0.134206,
+          "animations": 2
+        },
+        {
+          "time": 2777,
+          "y": 606.7574462890625,
+          "opacity": 0.429336,
+          "animations": 2
+        },
+        {
+          "time": 2794,
+          "y": 604.957763671875,
+          "opacity": 0.736523,
+          "animations": 2
+        },
+        {
+          "time": 2809,
+          "y": 603.2443237304688,
+          "opacity": 0.887378,
+          "animations": 2
+        },
+        {
+          "time": 2827,
+          "y": 601.8397827148438,
+          "opacity": 0.957478,
+          "animations": 2
+        },
+        {
+          "time": 2844,
+          "y": 600.9476928710938,
+          "opacity": 0.985584,
+          "animations": 2
+        },
+        {
+          "time": 2859,
+          "y": 600.613037109375,
+          "opacity": 0.993953,
+          "animations": 2
+        },
+        {
+          "time": 2876,
+          "y": 600.551513671875,
+          "opacity": 0.997969,
+          "animations": 2
+        },
+        {
+          "time": 2894,
+          "y": 600.680419921875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2910,
+          "y": 600.841064453125,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2927,
+          "y": 600.9998779296875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2943,
+          "y": 601.1134643554688,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2967,
+          "y": 601.1951904296875,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2977,
+          "y": 601.2053833007812,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 2992,
+          "y": 601.20849609375,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 3015,
+          "y": 601.1901245117188,
+          "opacity": 1,
+          "animations": 1
+        },
+        {
+          "time": 3028,
+          "y": 601.1805419921875,
+          "opacity": 1,
+          "animations": 1
+        }
+      ],
+      "truncated": false
+    },
+    "final": {
+      "root": "<div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" aria-labelledby=\"_r_8_\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\"><h2 id=\"_r_8_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div>",
+      "active": "<button type=\"button\" tabindex=\"0\" data-testid=\"opener\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" dat",
+      "events": [
+        {
+          "type": "open",
+          "time": 377
+        },
+        {
+          "type": "hide",
+          "time": 904
+        },
+        {
+          "type": "open",
+          "time": 1458
+        },
+        {
+          "type": "hide",
+          "time": 2034
+        },
+        {
+          "type": "open",
+          "time": 2598
+        },
+        {
+          "type": "hide",
+          "time": 2683
+        },
+        {
+          "type": "open",
+          "time": 2750
+        }
+      ]
+    },
+    "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/snackbar/motion/videos/page@ae10708bb5e7efe1b3ad5d7dda938747.webm"
+  },
+  {
+    "id": "webkit-expressive-reduced",
+    "browser": "27.2",
+    "startedAt": "2026-11-29T19:17:48.228Z",
+    "errors": [],
+    "rest": {
+      "root": {
+        "x": 302.578125,
+        "y": 601.15625,
+        "width": 394.828125,
+        "height": 82.84375
+      },
+      "message": {
+        "x": 318.578125,
+        "y": 618.578125,
+        "width": 239.640625,
+        "height": 48
+      },
+      "action": {
+        "x": 566.21875,
+        "y": 622.578125,
+        "width": 67.1875,
+        "height": 40
+      },
+      "close": {
+        "x": 641.40625,
+        "y": 618.578125,
+        "width": 48,
+        "height": 48
+      },
+      "sentinel": {
+        "x": 16,
+        "y": 96.875,
+        "width": 968,
+        "height": 40
+      }
+    },
+    "entry": {
+      "actionAt": 1416,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 36
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 31
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 31
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 28,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 36,
+      "poseCount": 31,
+      "uniqueYs": [
+        "601.156"
+      ],
+      "intermediate": [],
+      "truncated": false
+    },
+    "exit": {
+      "actionAt": 1997,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 35
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 5
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 5
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 23,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 35,
+      "poseCount": 5,
+      "uniqueYs": [
+        "601.156",
+        "609.156"
+      ],
+      "intermediate": [],
+      "truncated": false
+    },
+    "interruptRunning": [],
+    "interrupt": {
+      "actionAt": 2550,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SB08-x",
+            "samples": 37
+          },
+          {
+            "rule": "SB08-right",
+            "samples": 37
+          },
+          {
+            "rule": "SB08-y-envelope",
+            "samples": 37
+          },
+          {
+            "rule": "SB08-width",
+            "samples": 37
+          },
+          {
+            "rule": "SB08-height",
+            "samples": 37
+          },
+          {
+            "rule": "SB08-sentinel-y",
+            "samples": 45
+          },
+          {
+            "rule": "SB08-coupled-message-x",
+            "samples": 37
+          },
+          {
+            "rule": "SB08-coupled-message-y",
+            "samples": 37
+          },
+          {
+            "rule": "SB08-coupled-action-x",
+            "samples": 37
+          },
+          {
+            "rule": "SB08-coupled-action-y",
+            "samples": 37
+          },
+          {
+            "rule": "SB08-coupled-close-x",
+            "samples": 37
+          },
+          {
+            "rule": "SB08-coupled-close-y",
+            "samples": 37
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 26,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "assertion": "PASS",
+      "frames": 45,
+      "poseCount": 37,
+      "uniqueYs": [
+        "601.156",
+        "609.156"
+      ],
+      "intermediate": [],
+      "truncated": false
+    },
+    "final": {
+      "root": "<div role=\"group\" tabindex=\"0\" id=\"notice\" data-testid=\"notice\" title=\"QA message\" data-md3-snackbar=\"\" dir=\"ltr\" class=\"s1o2fbkt\" aria-labelledby=\"_r_9_\" style=\"--toast-swipe-movement-x: 0px; --toast-swipe-movement-y: 0px; --toast-index: 0; --toast-offset-y: 0px; --toast-height: 83px;\"><h2 id=\"_r_9_\" class=\"s13edsl8\">Travel preferences saved</h2><div class=\"s3lde0g\"><button type=\"button\" tabindex=\"0\" data-testid=\"action\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Undo</span></button><button type=\"button\" tabindex=\"0\" aria-label=\"Close notification test\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" focusable=\"false\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"></path></svg></span></span></button></div></div>",
+      "active": "<button type=\"button\" tabindex=\"0\" data-testid=\"opener\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" dat",
+      "events": [
+        {
+          "type": "open",
+          "time": 356
+        },
+        {
+          "type": "hide",
+          "time": 904
+        },
+        {
+          "type": "open",
+          "time": 1454
+        },
+        {
+          "type": "hide",
+          "time": 2020
+        },
+        {
+          "type": "open",
+          "time": 2588
+        },
+        {
+          "type": "hide",
+          "time": 2670
+        },
+        {
+          "type": "open",
+          "time": 2737
+        }
+      ]
+    },
+    "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/snackbar/motion/videos/page@5bdda95c62aba4f5aa2f43789bf96138.webm"
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "directory": "/private/tmp/react-md3e-qa-canonical-fA4Oyb",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "createdAt": "2026-11-28T21:29:46.554Z",
+  "purpose": "Isolated original-HEAD source for canonical unchanged Linux baseline comparison after all independent agents; avoids global build mutation in active consumer.",
+  "comparison": "30/32 tests PASS; 2 NavigationDrawer cadence assertions FAIL (253ms/251ms > unchanged100ms); affected Linux motion UNVERIFIED, cause unresolved. No sampled spatial violations; no new geometry defect established.",
+  "baselineUpdates": false,
+  "imagePreparation": {
+    "startedAt": "2026-11-29T00:37:10.756Z",
+    "lastLogWriteAt": "2026-11-29T00:37:12.350Z",
+    "completionObservedAt": "2026-11-29T00:37:43.627Z",
+    "log": "test-results/ui-review/2026-11-28/orchestration/canonical-image.log",
+    "status": "PASS: pinned Docker image build only; UI comparison NOT EXECUTED",
+    "exitCode": 0,
+    "image": "react-md3e-independent-audit:1.64.1-amd64",
+    "imageId": "sha256:0c432633aaf647cebcc9e862b0dc60f77399b2daba0f8f8d66aac5ce80140a59",
+    "architecture": "linux/amd64",
+    "cache": "All Dockerfile layers cached"
+  },
+  "startedAt": "2026-11-29T22:51:15.533Z",
+  "log": "test-results/ui-review/2026-11-28/orchestration/canonical-container.log",
+  "image": "react-md3e-independent-audit:1.64.1-amd64",
+  "platform": "linux/amd64",
+  "dependencyVolume": "react-md3e-independent-audit-20261128-dependencies",
+  "finishedAt": "2026-11-29T22:53:39.088Z",
+  "exitCode": 1,
+  "retainedDiagnostics": [
+    {
+      "source": "/private/tmp/react-md3e-qa-canonical-fA4Oyb/test-results/ui",
+      "artifact": "test-results/ui-review/2026-11-28/canonical-comparison/output"
+    },
+    {
+      "source": "/private/tmp/react-md3e-qa-canonical-fA4Oyb/playwright-report/ui",
+      "artifact": "test-results/ui-review/2026-11-28/canonical-comparison/html-report"
+    }
+  ],
+  "baselineIntegrity": "PASS: 22 baseline files retain exact SHA-256 bytes",
+  "tests": {
+    "total": 32,
+    "passed": 30,
+    "failed": 2,
+    "skipped": 0,
+    "failureScope": "ND-001/ND-002 cadence; subsequent loop scopes did not execute"
+  },
+  "failureTriage": {
+    "at": "2026-11-29T23:04:10.083663+00:00",
+    "owner": "qa_navigation_drawer",
+    "classification": "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/classification.json",
+    "report": "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/report.md",
+    "newConfirmedProductDefects": 0,
+    "thresholdsChanged": false,
+    "rerun": false
+  }
+}

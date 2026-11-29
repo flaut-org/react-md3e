@@ -1,0 +1,335 @@
+[
+  {
+    "name": "select",
+    "startedClock": 1795978361063,
+    "frames": 43,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "fixed-group-x",
+          "samples": 43
+        },
+        {
+          "rule": "fixed-group-y",
+          "samples": 43
+        },
+        {
+          "rule": "fixed-group-width",
+          "samples": 43
+        },
+        {
+          "rule": "fixed-group-height",
+          "samples": 43
+        },
+        {
+          "rule": "fixed-a-x",
+          "samples": 43
+        },
+        {
+          "rule": "fixed-a-y",
+          "samples": 43
+        },
+        {
+          "rule": "fixed-a-width",
+          "samples": 43
+        },
+        {
+          "rule": "fixed-a-height",
+          "samples": 43
+        },
+        {
+          "rule": "fixed-b-x",
+          "samples": 43
+        },
+        {
+          "rule": "fixed-b-y",
+          "samples": 43
+        },
+        {
+          "rule": "fixed-b-width",
+          "samples": 43
+        },
+        {
+          "rule": "fixed-b-height",
+          "samples": 43
+        },
+        {
+          "rule": "neighbor-gap",
+          "samples": 43
+        },
+        {
+          "rule": "a-content-contained",
+          "samples": 43
+        },
+        {
+          "rule": "b-content-contained",
+          "samples": 43
+        },
+        {
+          "rule": "a-check-contained",
+          "samples": 43
+        },
+        {
+          "rule": "b-check-contained",
+          "samples": 43
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 55.19999998807907,
+      "truncated": false,
+      "samplingAdequate": false
+    },
+    "assertion": "rAF gaps must fit the component sampling contract; inspect video if they do not\n\nexpect(received).toBeLessThanOrEqual(expected)\n\nExpected: <= 50\nReceived:    55.19999998807907",
+    "poses": [
+      248.97,
+      250.17,
+      252.81,
+      255.83,
+      258.57,
+      260.69,
+      262.1,
+      262.89,
+      263.18,
+      263.14,
+      262.92,
+      262.64,
+      262.37,
+      262.16,
+      262.01,
+      261.9,
+      261.87,
+      261.86,
+      261.88,
+      261.92,
+      261.97
+    ],
+    "normalIntermediate": true
+  },
+  {
+    "name": "deselect",
+    "startedClock": 1795978361889,
+    "frames": 44,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "fixed-group-x",
+          "samples": 44
+        },
+        {
+          "rule": "fixed-group-y",
+          "samples": 44
+        },
+        {
+          "rule": "fixed-group-width",
+          "samples": 44
+        },
+        {
+          "rule": "fixed-group-height",
+          "samples": 44
+        },
+        {
+          "rule": "fixed-a-x",
+          "samples": 44
+        },
+        {
+          "rule": "fixed-a-y",
+          "samples": 44
+        },
+        {
+          "rule": "fixed-a-width",
+          "samples": 44
+        },
+        {
+          "rule": "fixed-a-height",
+          "samples": 44
+        },
+        {
+          "rule": "fixed-b-x",
+          "samples": 44
+        },
+        {
+          "rule": "fixed-b-y",
+          "samples": 44
+        },
+        {
+          "rule": "fixed-b-width",
+          "samples": 44
+        },
+        {
+          "rule": "fixed-b-height",
+          "samples": 44
+        },
+        {
+          "rule": "neighbor-gap",
+          "samples": 44
+        },
+        {
+          "rule": "a-content-contained",
+          "samples": 44
+        },
+        {
+          "rule": "b-content-contained",
+          "samples": 44
+        },
+        {
+          "rule": "a-check-contained",
+          "samples": 44
+        },
+        {
+          "rule": "b-check-contained",
+          "samples": 44
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 17.5,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "assertion": "PASS",
+    "poses": [
+      261.97,
+      260.76,
+      258.12,
+      255.12,
+      252.37,
+      250.25,
+      248.84,
+      248.05,
+      247.76,
+      247.79,
+      248.02,
+      248.29,
+      248.56,
+      248.78,
+      248.93,
+      249.04,
+      249.07,
+      249.08,
+      249.06,
+      249.03,
+      249.01,
+      248.97
+    ],
+    "normalIntermediate": true
+  },
+  {
+    "name": "interrupt",
+    "startedClock": 1795978362655,
+    "frames": 56,
+    "spatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "fixed-group-x",
+          "samples": 56
+        },
+        {
+          "rule": "fixed-group-y",
+          "samples": 56
+        },
+        {
+          "rule": "fixed-group-width",
+          "samples": 56
+        },
+        {
+          "rule": "fixed-group-height",
+          "samples": 56
+        },
+        {
+          "rule": "fixed-a-x",
+          "samples": 56
+        },
+        {
+          "rule": "fixed-a-y",
+          "samples": 56
+        },
+        {
+          "rule": "fixed-a-width",
+          "samples": 56
+        },
+        {
+          "rule": "fixed-a-height",
+          "samples": 56
+        },
+        {
+          "rule": "fixed-b-x",
+          "samples": 56
+        },
+        {
+          "rule": "fixed-b-y",
+          "samples": 56
+        },
+        {
+          "rule": "fixed-b-width",
+          "samples": 56
+        },
+        {
+          "rule": "fixed-b-height",
+          "samples": 56
+        },
+        {
+          "rule": "neighbor-gap",
+          "samples": 56
+        },
+        {
+          "rule": "a-content-contained",
+          "samples": 56
+        },
+        {
+          "rule": "b-content-contained",
+          "samples": 56
+        },
+        {
+          "rule": "a-check-contained",
+          "samples": 56
+        },
+        {
+          "rule": "b-check-contained",
+          "samples": 56
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 17.600000023841858,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "assertion": "PASS",
+    "poses": [
+      248.97,
+      250.18,
+      252.81,
+      255.83,
+      258.57,
+      260.69,
+      259.39,
+      256.63,
+      253.65,
+      251.12,
+      249.34,
+      248.32,
+      249.58,
+      252.35,
+      255.51,
+      258.4,
+      260.62,
+      262.11,
+      262.94,
+      263.24,
+      263.2,
+      262.96,
+      262.68,
+      262.39,
+      262.17,
+      262.01,
+      261.9,
+      261.87,
+      261.85,
+      261.88,
+      261.92,
+      261.97
+    ],
+    "normalIntermediate": true
+  }
+]

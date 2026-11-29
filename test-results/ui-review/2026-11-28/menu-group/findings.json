@@ -1,0 +1,120 @@
+[
+  {
+    "id": "MG-F01",
+    "component": "MenuGroup",
+    "title": "MenuGroup overrides native hidden and leaves its commands visible and actionable",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The accepted native hidden prop is forwarded to the group div, but the component display:flex rule overrides the UA hiding rule. Both grouped and standard Menu layouts still show the group, expose it in the browser accessibility tree, focus its child command with Home, and invoke its command. An equivalent bare div hidden has display:none and zero geometry. Confirmed in all three engines; Chromium emulated touch also activates the hidden command.",
+    "steps": [
+      "Open the retained public-package harness /test-results/ui-review/2026-11-28/menu-group/harness.html?hidden=1 on the diagnostic Vite service.",
+      "Open grouped actions. Compare the first hidden group with the equivalent hidden bare native div.",
+      "Press Home or click Alpha command; the hidden command receives focus and invokes its action.",
+      "Repeat with harness-v2.html?hidden=1&layout=standard; repeat touch with harness-v3.html?hidden=1."
+    ],
+    "expected": "Without a consumer CSS override, native hidden removes MenuGroup and its descendants from presentation, hit testing, keyboard navigation and the browser accessibility tree, matching the equivalent bare div.",
+    "actual": "The hidden group is display:flex with a240×140px rendered rectangle in grouped layout (232×132px in standard), is named Document actions in ariaSnapshot, receives child focus item-1, and logs one Alpha command action. Bare hidden div is display:none with0×0 geometry.",
+    "environment": "macOS Darwin27.2.0 arm64; Node26.13.1; Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0, WebKit27.2; public built package HEAD7d51532e4ab8785c9ccca063079a47de7272f435.",
+    "invariantIds": [
+      "MG-S1",
+      "MG-I1",
+      "MG-X1"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Ordinary native hidden presentation semantics; public MenuGroupProps accepts native div attributes except role."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/menu/menu.types.ts#L87",
+        "note": "MenuGroupProps extends native div props and ref."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-hidden.png",
+      "test-results/ui-review/2026-11-28/menu-group/artifacts/chromium-hidden.png",
+      "test-results/ui-review/2026-11-28/menu-group/artifacts/audit.json",
+      "test-results/ui-review/2026-11-28/menu-group/artifacts/followups.json",
+      "test-results/ui-review/2026-11-28/menu-group/artifacts/validation.json"
+    ],
+    "rootCause": "menu.styles.ts groupStyles applies display:flex without an equivalent group [hidden] display:none rule. The authored display declaration wins over the native UA hidden rule. The hidden prop itself reaches the actual DOM/ref.",
+    "suggestedSolution": "Preserve ordinary hidden semantics in the group styles while retaining visible flex layout and native prop/ref forwarding. Verify shared-style consumers separately rather than assuming their behavior.",
+    "acceptanceCriteria": [
+      "A hidden group has no rendered layout/hit region or accessibility-tree entry in standard and grouped layouts.",
+      "Keyboard navigation skips all hidden child commands; real pointer/touch cannot invoke them.",
+      "Toggling hidden back to false restores the group and correct name/content.",
+      "Bare-native comparisons and Chromium, Firefox and WebKit controls pass."
+    ],
+    "regressionRecommendations": [
+      "Register a requirement for native-hidden MenuGroup semantics.",
+      "Add a public consumer regression with hidden, visible-toggle, standard/grouped layouts, equivalent bare div, actual Home/Arrow navigation and pointer activation.",
+      "Include a coarse-pointer tap and preserve normal group navigation/name/ref tests."
+    ],
+    "affectedComponents": [
+      "MenuGroup"
+    ]
+  },
+  {
+    "id": "MG-F02",
+    "component": "MenuGroup",
+    "title": "Long localized group captions introduce two-dimensional scrolling in compact menus",
+    "category": "visual defect",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "A normal textual German compound caption does not wrap in MenuGroup while the same word wraps in a MenuItem. At a320×240 CSS-pixel viewport the popup needs vertical scrolling and the caption adds a separate horizontal scroll range. This violates the explicitly amended derived reflow requirement for ordinary vertical menu content. Horizontal scrolling can recover the caption suffix, so this is not claimed as irreversible text loss.",
+    "steps": [
+      "Open /test-results/ui-review/2026-11-28/menu-group/harness-v3.html?unbroken=1 with a320×240 CSS-pixel viewport.",
+      "Open grouped actions. The first caption and first command both contain Dokumentenfreigabeberechtigungseinstellungen.",
+      "Observe the caption cut at the popup edge while the command wraps. Use real horizontal and vertical wheel input on the popup.",
+      "Compare ?unbroken=1&wrap=1: consumer overflowWrap:anywhere on the group wraps the caption and removes the horizontal scroll range."
+    ],
+    "expected": "Under default textual caption styles, ordinary localized words remain readable through wrapping/growth without adding a horizontal scroll axis when the menu already scrolls vertically. Vertical scrolling remains permitted.",
+    "actual": "All engines produce popup clientWidth240 and scrollWidth304. The caption Range extends to about327.5px while popup.right=264px. Real wheel input reaches scrollLeft64 plus scrollTop75–80. The wrapping control has scrollWidth=clientWidth=240 and scrollLeft0, with two caption lines and vertical scrolling only.",
+    "environment": "macOS Darwin27.2.0 arm64; Node26.13.1; Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0, WebKit27.2; public built package HEAD7d51532e4ab8785c9ccca063079a47de7272f435. Scenario320×240 CSSpx, DPR1, breakable source control and native wheel input; viewport meta and innerWidth/clientWidth asserted.",
+    "invariantIds": [
+      "MG-L2",
+      "MG-L1",
+      "MG-V1"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/menus/guidelines",
+        "note": "Grouping bundles related actions and makes menus scannable; caption identifies the group."
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+        "note": "Source for the derived320CSSpx no-two-dimensional-scrolling vertical-content contract. This isolated finding is not a whole-application WCAG conformance verdict."
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+        "note": "Readability and content growth rationale; the broader matrix also tested200% caption text."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-reflow-final.png",
+      "test-results/ui-review/2026-11-28/menu-group/artifacts/reflow.json",
+      "test-results/ui-review/2026-11-28/menu-group/artifacts/validation.json",
+      "test-results/ui-review/2026-11-28/menu-group/artifacts/chromium-followup-unbroken.png",
+      "test-results/ui-review/2026-11-28/menu-group/inventory-amendments.md"
+    ],
+    "rootCause": "The default group caption/body permits normal unbroken-word overflow; unlike MenuItem, it does not establish overflowWrap:anywhere. Its flex child exceeds the caption body, increasing the parent popup scrollWidth. The supported inherited wrapping override discriminates this presentation gap from a browser or fixture limitation.",
+    "suggestedSolution": "Give default text captions an appropriate word-wrapping fallback and natural height, preserving the inverse unfolding compensation and rich ReactNode content.",
+    "acceptanceCriteria": [
+      "At320CSSpx and a short viewport, the localized caption wraps within its group and the popup has no caption-induced horizontal scroll range.",
+      "The same content remains fully named, readable and reachable at200% text and in RTL.",
+      "Caption growth does not overlap the first command or adjacent group.",
+      "Normal/reduced native-motion caption compensation and sibling-gap constraints remain valid."
+    ],
+    "regressionRecommendations": [
+      "Register the caption reflow requirement with its derived rationale and preconditions.",
+      "Use a realistic long localized word in both caption and item, actual Range geometry, client/scroll dimensions, and a short viewport.",
+      "Keep a wrapping consumer control and inspect a screenshot so an axe-only pass cannot conceal horizontal presentation loss."
+    ],
+    "affectedComponents": [
+      "MenuGroup"
+    ]
+  }
+]

@@ -1,0 +1,50 @@
+ffmpeg version n7.0.1-playwright-build-1013 Copyright (c) 2000-2024 the FFmpeg developers
+  built with Apple clang version 17.0.0 (clang-1700.6.4.2)
+  configuration: --pkg-config=pkg-config --pkg-config-flags=--static --extra-cflags=-I//Users/runner/work/playwright-browsers/playwright-browsers/browser_patches/ffmpeg/build/osx_prefix/include --extra-ldflags=-L//Users/runner/work/playwright-browsers/playwright-browsers/browser_patches/ffmpeg/build/osx_prefix/lib --prefix=/Users/runner/work/playwright-browsers/playwright-browsers/browser_patches/ffmpeg/build/osx_prefix --bindir=/Users/runner/work/playwright-browsers/playwright-browsers/browser_patches/ffmpeg/build/ffmpeg/bin --extra-version=playwright-build-1013 --disable-debug --disable-autodetect --disable-everything --enable-ffmpeg --enable-protocol=pipe --enable-protocol=file --enable-parser=mjpeg --enable-decoder=mjpeg --enable-demuxer=image2pipe --enable-filter=pad --enable-filter=crop --enable-filter=scale --enable-muxer=webm --enable-libvpx --enable-static --enable-encoder=libvpx_vp9 --enable-decoder=libvpx_vp9 --enable-bsf=vp9_superframe --enable-demuxer=matroska --enable-encoder=png --enable-zlib --enable-muxer=image2 --disable-iconv --disable-bzlib
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+[libvpx-vp9 @ 0x7667040000] v1.14.1
+Input #0, matroska,webm, from 'test-results/ui-review/2026-11-28/list/raw/theme-original-avatar-static-no-preference.webm':
+  Metadata:
+    creation_time   : 2026-11-28T22:08:31.497000Z
+    ENCODER         : Lavf61.1.100
+  Duration: 00:00:01.76, start: 0.000000, bitrate: 879 kb/s
+  Stream #0:0(eng): Video: vp9 (libvpx-vp9) (Profile 0), yuv420p(tv, progressive), 600x1200, SAR 1:1 DAR 1:2, 25 fps, 25 tbr, 1k tbn (default)
+      Metadata:
+        ENCODER         : Lavc61.3.100 libvpx-vp9
+        DURATION        : 00:00:01.760000000
+[libvpx-vp9 @ 0x7667040700] v1.14.1
+Stream mapping:
+  Stream #0:0 -> #0:0 (vp9 (libvpx-vp9) -> png (native))
+Press [q] to stop, [?] for help
+[swscaler @ 0x7666b80000] [swscaler @ 0x7666b90000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x7666b80000] [swscaler @ 0x7666ba0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x7666b80000] [swscaler @ 0x7666bb0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x7666b80000] [swscaler @ 0x7666be4000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x7666b80000] [swscaler @ 0x7666670000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x7666b80000] [swscaler @ 0x7666680000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x7666b80000] [swscaler @ 0x7666690000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x7666b80000] [swscaler @ 0x76666a0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x7666b80000] [swscaler @ 0x76666b0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x7666b80000] [swscaler @ 0x76666c0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x7666b80000] [swscaler @ 0x76666d0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x7666b80000] [swscaler @ 0x76666e0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x7666b80000] [swscaler @ 0x76666f0000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x7666b80000] [swscaler @ 0x7666700000] No accelerated colorspace conversion found from yuv420p to rgb24.
+[swscaler @ 0x7666b80000] [swscaler @ 0x7666710000] No accelerated colorspace conversion found from yuv420p to rgb24.
+Output #0, image2, to 'test-results/ui-review/2026-11-28/list/images/native-theme-060-control.png':
+  Metadata:
+    encoder         : Lavf61.1.100
+  Stream #0:0(eng): Video: png, rgb24(pc, gbr/unknown/unknown, progressive), 600x1200 [SAR 1:1 DAR 1:2], q=2-31, 200 kb/s, 25 fps, 25 tbn (default)
+      Metadata:
+        DURATION        : 00:00:01.760000000
+        encoder         : Lavc61.3.100 png
+[image2 @ 0x7666c14280] The specified filename 'test-results/ui-review/2026-11-28/list/images/native-theme-060-control.png' does not contain an image sequence pattern or a pattern is invalid.
+[image2 @ 0x7666c14280] Use a pattern such as %03d for an image sequence or use the -update option (with -frames:v 1 if needed) to write a single image.
+[out#0/image2 @ 0x7667028240] video:13KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.04 bitrate=N/A speed= 1.4x    

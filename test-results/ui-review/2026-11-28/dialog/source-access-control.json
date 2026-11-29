@@ -1,0 +1,216 @@
+{
+  "component": "Dialog",
+  "owner": "/root/qa_dialog",
+  "startedAt": "2026-11-28T23:26:15.336Z",
+  "completedAt": "2026-11-28T23:26:26.970Z",
+  "auditHead": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "initialDiscoveryPreserved": true,
+  "previousAccessLimitCorrection": "Initial web-tool JavaScript shell/raw cache miss were tool limits; direct actual-browser/direct-HTTPS access is now checked. Exact page availability is established by article readiness, not homepage access.",
+  "sources": [
+    {
+      "requestedUrl": "https://m3.material.io/components/dialogs/specs",
+      "finalUrl": "https://m3.material.io/components/dialogs/specs",
+      "accessedAt": "2026-11-28T23:26:19.462Z",
+      "httpStatus": 200,
+      "title": "Dialogs – Material Design 3",
+      "engine": "Chromium 156.0.8078.4",
+      "visibleBodyCharacters": 3404,
+      "visibleArticleCharacters": 2584,
+      "articleReady": true,
+      "headings": [
+        "Dialogs",
+        "Tokens & specs",
+        "Basic dialogs",
+        "Basic dialog color",
+        "Basic dialog measurements",
+        "Full-screen dialogs",
+        "Full-screen dialog color",
+        "Full-screen dialog measurements"
+      ],
+      "revision": "No immutable page revision exposed; live official article accessed at recorded timestamp.",
+      "sha256": "ee755b074efcc9bf0e26ebc0716d776e55748177cb860edbae236f34c0f18df3",
+      "fullDownloadLocalOnly": true,
+      "localConsultationPath": "test-results/ui-review/2026-11-28/dialog/source-local/md3-specs-local.txt",
+      "failedRequestCount": 0,
+      "consultedFacts": [
+        "Basic dialog width280–560dp, dynamic height,28dp corners,24dp outer padding,16dp title/body gap,8dp button spacing.",
+        "Full-screen anatomy includes close affordance,56dp header and bottom action bar. Live table lists a560dp width cap while guideline says fill the compact screen; this is a documented source/platform interpretation gap, not a new asserted CSS rule."
+      ]
+    },
+    {
+      "requestedUrl": "https://m3.material.io/components/dialogs/guidelines",
+      "finalUrl": "https://m3.material.io/components/dialogs/guidelines",
+      "accessedAt": "2026-11-28T23:26:22.364Z",
+      "httpStatus": 200,
+      "title": "Dialogs – Material Design 3",
+      "engine": "Chromium 156.0.8078.4",
+      "visibleBodyCharacters": 12205,
+      "visibleArticleCharacters": 11384,
+      "articleReady": true,
+      "headings": [
+        "Dialogs",
+        "Usage",
+        "Similar components",
+        "Anatomy",
+        "Basic dialog",
+        "Full-screen dialog",
+        "Container and scrim",
+        "Headline (optional)",
+        "Buttons ",
+        "Basic dialog",
+        "Full-screen dialog",
+        "Saving selections",
+        "Confirmation",
+        "Dismissing",
+        "Error messages",
+        "Dialog windows",
+        "Navigation",
+        "Adaptive design",
+        "Medium breakpoint",
+        "Expanded breakpoint",
+        "Behavior",
+        "Appearing",
+        "Position",
+        "Scrolling"
+      ],
+      "revision": "No immutable page revision exposed; live official article accessed at recorded timestamp.",
+      "sha256": "04791df4215996e1d43dbd4b2b6fbd454b6207e53231f3b258089252c6ab414e",
+      "fullDownloadLocalOnly": true,
+      "localConsultationPath": "test-results/ui-review/2026-11-28/dialog/source-local/md3-guidelines-local.txt",
+      "failedRequestCount": 4,
+      "consultedFacts": [
+        "The active modal retains focus until dismissal or an action; basic surfaces should remain unobscured and not partial on screen.",
+        "Scrollable dialog content keeps the title/actions available; background scrolling is separate.",
+        "Full-screen usage targets compact breakpoints, may host a basic confirmation, and may adapt to basic at larger widths.",
+        "Headlines are concise; long full-screen headlines can move into content. This does not justify silently clipping a dismissive control."
+      ],
+      "mediaLimit": "Some requests aborted/failed during bounded navigation; complete text article, headings and measurement table were rendered. Not every source animation/media asset was loaded or reviewed."
+    },
+    {
+      "requestedUrl": "https://m3.material.io/components/dialogs/accessibility",
+      "finalUrl": "https://m3.material.io/components/dialogs/accessibility",
+      "accessedAt": "2026-11-28T23:26:26.145Z",
+      "httpStatus": 200,
+      "title": "Dialogs – Material Design 3",
+      "engine": "Chromium 156.0.8078.4",
+      "visibleBodyCharacters": 4184,
+      "visibleArticleCharacters": 3363,
+      "articleReady": true,
+      "headings": [
+        "Dialogs",
+        "Use cases",
+        "Interaction & style",
+        "Use sparingly",
+        "200% text size",
+        "Elements within dialogs",
+        "Initial focus",
+        "Keyboard navigation",
+        "Labeling elements"
+      ],
+      "revision": "No immutable page revision exposed; live official article accessed at recorded timestamp.",
+      "sha256": "c52c4d45860bdc8a3cb6dc09861f8c0b36a705a75e380f7e39bec66c09844e66",
+      "fullDownloadLocalOnly": true,
+      "localConsultationPath": "test-results/ui-review/2026-11-28/dialog/source-local/md3-accessibility-local.txt",
+      "failedRequestCount": 0,
+      "consultedFacts": [
+        "Initial focus is inside the modal and Tab/Shift+Tab cycle its interactive controls.",
+        "At200% text, Android headline guidance allows up to4lines with another route if truncated beyond that. The retained doubled-theme fixture has a3line headline, so its hidden title/Cancel cannot be excused by the exceeding4lines case.",
+        "Web basic prompts use alertdialog; rich form role adaptations remain explicitly consumer-controlled in this library."
+      ]
+    },
+    {
+      "requestedUrl": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/DialogTokens.kt",
+      "finalUrl": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/DialogTokens.kt",
+      "accessedAt": "2026-11-28T23:26:26.469Z",
+      "httpStatus": 200,
+      "revision": "89d9aa6a5b9fc6e4847002be42f3c6891b091c9e",
+      "path": "tokens/DialogTokens.kt",
+      "characters": 2126,
+      "sha256": "40a1599a7d774d801c8e244eb665382f43e3204fc07a4dc3faf4e2c6044ee30b",
+      "tokenVersion": "v0_210",
+      "fullDownloadLocalOnly": true,
+      "localConsultationPath": "test-results/ui-review/2026-11-28/dialog/source-local/tokens-DialogTokens.kt-local.txt",
+      "consultedFacts": [
+        "v0_210: SurfaceContainerHigh,Level3,CornerExtraLarge; HeadlineSmall/OnSurface; BodyMedium/OnSurfaceVariant; Primary label;24dp Secondary icon."
+      ]
+    },
+    {
+      "requestedUrl": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ScrimTokens.kt",
+      "finalUrl": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ScrimTokens.kt",
+      "accessedAt": "2026-11-28T23:26:26.721Z",
+      "httpStatus": 200,
+      "revision": "89d9aa6a5b9fc6e4847002be42f3c6891b091c9e",
+      "path": "tokens/ScrimTokens.kt",
+      "characters": 878,
+      "sha256": "820fde7f74bef2738b89e152c7a695d2946ccff084bb7c12b1e4dce8cc5e6f3c",
+      "tokenVersion": "v0_117",
+      "fullDownloadLocalOnly": true,
+      "localConsultationPath": "test-results/ui-review/2026-11-28/dialog/source-local/tokens-ScrimTokens.kt-local.txt",
+      "consultedFacts": [
+        "v0_117: scrim role with0.32opacity."
+      ]
+    },
+    {
+      "requestedUrl": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/AlertDialog.kt",
+      "finalUrl": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/AlertDialog.kt",
+      "accessedAt": "2026-11-28T23:26:26.970Z",
+      "httpStatus": 200,
+      "revision": "89d9aa6a5b9fc6e4847002be42f3c6891b091c9e",
+      "path": "AlertDialog.kt",
+      "characters": 16976,
+      "sha256": "4b5d670bc94af8f80ea9886d571437d5226ff99661ee251b8135274a6e78ff13",
+      "tokenVersion": null,
+      "fullDownloadLocalOnly": true,
+      "localConsultationPath": "test-results/ui-review/2026-11-28/dialog/source-local/AlertDialog.kt-local.txt",
+      "consultedFacts": [
+        "Pinned Android reference bounds280/560dp and8dp action spacing. Android platform implementation informs nominal design; it is not an oracle for every web focus/viewport detail."
+      ]
+    }
+  ],
+  "findingsDelta": {
+    "before": 4,
+    "after": 4,
+    "added": [],
+    "removed": [],
+    "confidenceChanges": [],
+    "strengthenedSources": [
+      "DLG-F01: official modal focus-retention guidance corroborates original public/APG contract.",
+      "DLG-F02: official scrolling/accessibility guidance corroborates original reachability/readability invariant; doubled-theme3line headline is inside the source4line example allowance."
+    ],
+    "unchanged": [
+      "DLG-F03 remains upstream investigation absent actual VoiceOver.",
+      "DLG-F04 maxWidth documentation inconsistency unchanged."
+    ]
+  },
+  "fullThirdPartyDownloadsLocalOnly": true,
+  "optionalAriaLead": {
+    "exposureAt": "2026-11-28T23:26:15.336Z",
+    "status": "UNVERIFIED policy/contract; not added to confirmed backlog",
+    "reviewedAt": "2026-11-28T23:28:08.792Z",
+    "observationEvidence": "test-results/ui-review/2026-11-28/dialog-content-text/raw/controls.json (independent owner; omitted/undefined/explicit-string controls in Chromium/WebKit)",
+    "publicContract": "Dialog accepts native div/ARIA props and explicit description attributes; docs recommend simple auto-registered paragraph and allow omitting description for rich content. They do not define omitted-key versus explicit-undefined semantics.",
+    "sourceDisposition": "Explicit string override is legitimate. Neither exact MD3 accessibility guidance, WAI APG nor the accessed Base UI public Dialog guide mandates that a supplied undefined key behave like no prop key. Installed merging explains the observation but does not establish policy. Optional-spread surprise remains an open API/documentation policy question; no DialogContentText defect or universal missing-description violation is inferred.",
+    "extraUiRerun": "Not performed: independent DCT owner already supplies discriminating controls and the unresolved question is normative policy, not reproduction."
+  },
+  "limits": [
+    "No Figma access/parity.",
+    "No actual VoiceOver run; WebKit guard remains upstream investigation.",
+    "Official source availability alone is not component conformance."
+  ],
+  "reconciledAt": "2026-11-28T23:28:08.792Z",
+  "contractReview": {
+    "initialInventoryPreserved": true,
+    "newUiCriteriaApplied": false,
+    "affectedUiRerunsRequired": false,
+    "reason": "New source access corroborates the independently declared DLG-01..13 contract and retained actual observations. No numerical threshold, exception or new product behavior rule was changed; no full matrix repetition is warranted.",
+    "lastLibraryUiCheckFromThisFollowup": null
+  },
+  "remainingLimits": [
+    "Live official article immutable revision unavailable; exact access timestamps/hashes retained.",
+    "No Figma/full-pixel-conformance certification; no new full specification matrix claimed.",
+    "Not every external figure/video was viewed; article text/tables and pinned source were read.",
+    "Actual VoiceOver remains unexecuted; existing upstream investigation stays UNVERIFIED.",
+    "Optional undefined-ARIA semantics not prescribed by the examined public/source contract."
+  ],
+  "publicationNote": "Sanitized URLs/statuses/times/hashes/headings and short paraphrased facts only. Wholesale downloads under source-local/** are local consultation only and must not be uploaded as public issue evidence."
+}

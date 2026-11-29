@@ -1,0 +1,7 @@
+# Avatar inventory amendments (initial inventory remains immutable)
+
+2026-11-28, after first observation, before native-v2 rerun: AV-I1 oracle refinement. The initial inventory requires default Avatar not to add a Tab stop; the runner over-specified the next stop as the scheme button. WebKit/macOS instead reached the explicitly tabindex=0 Avatar, skipping native buttons. This does not by itself violate AV-I1. Preserve both original failures and compare a bare native keyboard group under Tab and Alt+Tab. Revised decision criterion is equivalent native ordering with default Avatar excluded, rather than a browser-independent assumption that all buttons participate in plain Tab. No component threshold changed.
+
+2026-11-28, after first observation: AV-N1 deeper control. In all six engine/motion runs the hidden root painted40×40; bare native span hidden had no box; hidden imgProps worked. Native-v2 uses a fresh immutable module and subpath imports with no diagnostic CSS to discriminate component display override from shared harness styling. Test both initials and image branches and dynamic hidden toggling; retain all initial failure evidence.
+
+2026-11-28, recorder metadata correction, no UI contract change: run-audit.mts stored the reduced-motion preference in a property later overwritten by the spatial summary. The per-run filenames and browser context launch code retain the actual preference; motion labels will be reconstructed from the known run order/filenames in consolidated reporting. The raw records remain unchanged.

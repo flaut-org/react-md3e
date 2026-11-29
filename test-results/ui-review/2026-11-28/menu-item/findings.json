@@ -1,0 +1,138 @@
+[
+  {
+    "id": "MENUITEM-01",
+    "component": "MenuItem",
+    "title": "Long shortcuts collapse the primary label at enlarged text and narrow widths",
+    "category": "visual defect",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "With default popup sizing, a realistic command label and a long keyboard shortcut compete for the item row. At a 320px CSS viewport and 200% root text size, the nonshrinking icon/shortcut consume all available width: primary and supporting blocks measure 0px wide and the command becomes a single-character vertical column. This is a readability/layout defect; the command remains activatable and later commands are reachable by scrolling. Normal-size and shortened/removed-shortcut controls establish the finite scope.",
+    "steps": [
+      "Load the built-public-package consumer harness-v3.html?scenario=layout.",
+      "Use a 320px CSS viewport, set document.documentElement.style.fontSize=\"32px\" (200% text; actual item text 28px/40px). Do not set popup width.",
+      "Open commands. The first item has primary \"New document\", supporting \"Create a fresh document\", leading ☆ and trailing Ctrl+Shift+Alt+N.",
+      "Compare with the same default-sized item at 16px root text and with ?scenario=layout&shortShortcut or &noShortcut at 32px."
+    ],
+    "expected": "The primary command remains readable in a usable multiline layout. Optional accessories should reflow or otherwise leave meaningful primary-label width; wrapping/growth may increase height without reducing the primary content column to 0px.",
+    "actual": "All three engines: default popup 280px, item 272px, primary/support widths0px, item height 1096px at 320px/200%text. At ordinary 16px root text the same item has 91.875px primary width and 88px height (Firefox 91.883px). At200% text Ctrl+N yields 114.75px primary width / 232px itemheight; no shortcut yields 208px/ 120px. At180px viewport and normal text default popup 164px also produces0px primary and shortcut overflow. No caller popup-width override is needed for these controls.",
+    "environment": {
+      "os": "macOS arm64",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "consumer": "Built @flaut-travel/react-md3e via diagnostic Vite6206",
+      "viewport": "320×800 CSSpx, plus1000×800 positive and180×800 exploratory",
+      "text": "root 32px vs16px; actual label 28px/40px vs14px/20px"
+    },
+    "invariantIds": [
+      "MI-02",
+      "A1"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/menus/guidelines",
+        "note": "Distinct primary text/accessory anatomy and preserving accessible single-action slots; official page rendered200 on2026-11-29."
+      },
+      {
+        "url": "https://m3.material.io/components/menus/accessibility",
+        "note": "Menu commands must remain usable and labels intelligible; this is a derived web readability obligation, not an assertion of exact Figma parity."
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+        "note": "Enlarged text rationale. A specific WCAG conformance verdict is not inferred solely from this layout measurement."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-item/images/chromium-320-text200-default.png",
+      "test-results/ui-review/2026-11-28/menu-item/images/firefox-320-text200-default.png",
+      "test-results/ui-review/2026-11-28/menu-item/images/webkit-320-text200-default.png",
+      "test-results/ui-review/2026-11-28/menu-item/images/chromium-normal-default.png",
+      "test-results/ui-review/2026-11-28/menu-item/images/chromium-320-text200-shortcut-short.png",
+      "test-results/ui-review/2026-11-28/menu-item/images/chromium-320-text200-no-shortcut.png",
+      "test-results/ui-review/2026-11-28/menu-item/investigation-results.json",
+      "test-results/ui-review/2026-11-28/menu-item/harness-v3.tsx"
+    ],
+    "rootCause": "MenuItem uses the shared ListItemContent flex layout: primary content has minInlineSize0 and may shrink to0, while leading and trailing slots have flexShrink0. At fixed default popup max width 280px, a long enlarged shortcut exhausts the row. Source inspected only after invariant discovery; no other owner is asserted affected without its evidence.",
+    "suggestedSolution": "Preserve a usable primary-label allocation when accessory content grows. Allow an appropriate shortcut/accessory reflow or overflow strategy while retaining the full command label and accessible description. Verify default and constrained layouts without relying on consumer-written CSS.",
+    "acceptanceCriteria": [
+      "The realistic320px/200%text reproduction retains nonzero usable primary/supporting width and a readable multiline command.",
+      "Long shortcuts do not force a one-character column or overflow the visible row.",
+      "Normal-size, short-shortcut, no-shortcut and wrapping controls keep their command names, callbacks and target sizes.",
+      "Verify Chromium, Firefox and WebKit, RTL, ordinary and enlarged text; independently rerun retained MI-02 contract."
+    ],
+    "regressionRecommendations": [
+      "Add a requirement ID and a browser regression for default popup sizing with leading+supporting+long shortcut at 320px/200%text.",
+      "Assert actual primary/accessory rectangles and readable wrapping, then visually inspect the reproduction.",
+      "Retain positive controls so a blanket nowrap, smaller font, or clipped-label workaround cannot satisfy the test."
+    ],
+    "affectedComponents": [
+      "MenuItem"
+    ]
+  },
+  {
+    "id": "MENUITEM-02",
+    "component": "MenuItem",
+    "title": "Investigate visible-text and accessible-name mismatches for supporting and trailing slots",
+    "category": "investigation",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "investigation",
+    "description": "Unfiltered axe-core4.14 flags label-content-name-mismatch for supporting-only, shortcut-only, combined, and trailing-badge MenuItems. A primary-only control passes that rule. Chromium AX confirms the primary name is New document and supporting text is correctly exposed as a separate description. Official Material anatomy separates primary text from supporting/shortcut content, and W3C label-identification guidance cautions against treating every relevant string as the label. The automated failure is retained, but this audit does not establish a WCAG violation or a voice-control failure. A source/AT-informed disposition is needed rather than a blanket clean accessibility claim.",
+    "steps": [
+      "Load harness-v4.html?scenario=visual and open commands.",
+      "Run unfiltered axe-core4.14. Compare primary-only, supporting-only, shortcut-only, combined and trailing-badge controls.",
+      "Inspect the Chromium AX name/description and the viewed slot-isolation image."
+    ],
+    "expected": "The actual visible label is included in the accessible name; descriptions and shortcuts have an appropriate, documented accessible treatment. The scope of the automated rule must be adjudicated against actual label anatomy and assistive-technology use.",
+    "actual": "Four non-primary-only configurations produce serious axe label-content-name-mismatch results. Primary names match the visible primary text; supporting descriptions are correctly exposed. No voice-control or screen-reader session was available, so actual impact and whether this is an invalid automated oracle remain unresolved.",
+    "environment": {
+      "os": "macOS arm64",
+      "browser": "156.0.8078.4",
+      "axe": "4.14.0",
+      "consumer": "Built package diagnostic consumer, default scheme"
+    },
+    "invariantIds": [
+      "MI-07",
+      "A4"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/menus/accessibility",
+        "note": "Primary menu text supplies accessibility label; icons decorative."
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html",
+        "note": "Identifying the actual visible label is necessary; other relevant strings can be distinct."
+      },
+      {
+        "url": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch",
+        "note": "Unfiltered rule associates complete visible descendant text with accessible name; reported normative label-in-name outcome retained."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-item/images/axe-slot-isolation.png",
+      "test-results/ui-review/2026-11-28/menu-item/name-triage.json",
+      "test-results/ui-review/2026-11-28/menu-item/axe-slot-isolation-unfiltered.json",
+      "test-results/ui-review/2026-11-28/menu-item/axe-unfiltered.json",
+      "test-results/ui-review/2026-11-28/menu-item/harness-v4.tsx"
+    ],
+    "rootCause": "MenuItem explicitly labels from its primary span and describes from supporting text. Axe compares a broader visible descendant string. Whether additional trailing content needs a separate accessible channel or this is a rule-applicability false positive is unresolved.",
+    "suggestedSolution": "Adjudicate each slot using the official anatomy, applicable ACT/WCAG guidance and real speech/screen-reader controls. Document a reasoned false-positive disposition if supported, or revise slot semantics if a real label/accessibility gap is confirmed. Do not disable the rule globally or add all accessory text to names merely to silence it.",
+    "acceptanceCriteria": [
+      "Retain an unfiltered scan and primary-only/description/shortcut/badge controls.",
+      "Record the chosen actual-label definition with authoritative support and expected accessible name/description.",
+      "Verify meaningful slot content remains available to relevant assistive technologies and voice activation matches the visible primary command.",
+      "Only claim conformance after the normative/rule-applicability uncertainty is resolved."
+    ],
+    "regressionRecommendations": [
+      "Exercise supporting/trailing content in accessibility scans rather than only plain dark-menu items.",
+      "Keep AX name/description assertions and an explicit disposition for the unfiltered rule result."
+    ],
+    "affectedComponents": [
+      "MenuItem"
+    ]
+  }
+]

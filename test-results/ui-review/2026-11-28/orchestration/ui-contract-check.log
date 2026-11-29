@@ -1,0 +1,21 @@
+
+> react-md3e-workspace@0.0.0 check:ui-contract
+> node scripts/ui-quality/check-contract.mjs && node --test scripts/ui-quality/tests/*.test.mjs
+
+UI contract: 26 requirements; no focused, skipped or expected-failure UI tests.
+✔ independent approval still requires a current human collaborator review (415.375125ms)
+✔ a maintainer can confirm their own current-head baselines through an explicit comment review (122.488625ms)
+✔ maintainer confirmation requires the exact command, current commit and a submitted human author review (365.105167ms)
+✔ author association alone does not grant maintainer confirmation permission (225.218875ms)
+✔ editing or superseding the author confirmation revokes it until explicitly confirmed again (190.6445ms)
+✔ baseline changes after the first API page and renamed images still require human signoff (115.083041ms)
+✔ contract rejects stale exact titles and hidden UI tests without touching the real inventory (845.780666ms)
+✔ known-defect proof rejects startup failures, generic timeouts and missing healthy baselines (1.499209ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1474.880084

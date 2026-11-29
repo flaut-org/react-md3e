@@ -1,0 +1,544 @@
+{
+  "at": "2026-11-28T23:30:20.348Z",
+  "native": [
+    {
+      "bare": false,
+      "entry": "pointer-first",
+      "tabs": [
+        {
+          "id": "",
+          "tag": "INPUT"
+        },
+        {
+          "id": "",
+          "tag": "BODY"
+        },
+        {
+          "id": "",
+          "tag": "INPUT"
+        }
+      ],
+      "altTabs": [
+        {
+          "id": "event-cancel",
+          "tag": "BUTTON"
+        },
+        {
+          "id": "event-confirm",
+          "tag": "BUTTON"
+        },
+        {
+          "id": "event-cancel",
+          "tag": "BUTTON"
+        }
+      ],
+      "logs": [
+        {
+          "type": "cancel"
+        },
+        {
+          "type": "bubble",
+          "target": "event-cancel"
+        },
+        {
+          "type": "confirm"
+        },
+        {
+          "type": "bubble",
+          "target": "event-confirm"
+        },
+        {
+          "type": "submit",
+          "submitter": "event-confirm",
+          "payload": "journey"
+        },
+        {
+          "type": "confirm"
+        },
+        {
+          "type": "bubble",
+          "target": "event-confirm"
+        },
+        {
+          "type": "submit",
+          "submitter": "event-confirm",
+          "payload": "journey"
+        }
+      ]
+    },
+    {
+      "bare": false,
+      "entry": "keyboard-first",
+      "tabs": [
+        {
+          "id": "",
+          "tag": "INPUT"
+        },
+        {
+          "id": "",
+          "tag": "BODY"
+        },
+        {
+          "id": "",
+          "tag": "INPUT"
+        }
+      ],
+      "altTabs": [
+        {
+          "id": "event-cancel",
+          "tag": "BUTTON"
+        },
+        {
+          "id": "event-confirm",
+          "tag": "BUTTON"
+        },
+        {
+          "id": "event-cancel",
+          "tag": "BUTTON"
+        }
+      ],
+      "logs": [
+        {
+          "type": "cancel"
+        },
+        {
+          "type": "bubble",
+          "target": "event-cancel"
+        },
+        {
+          "type": "confirm"
+        },
+        {
+          "type": "bubble",
+          "target": "event-confirm"
+        },
+        {
+          "type": "submit",
+          "submitter": "event-confirm",
+          "payload": "journey"
+        },
+        {
+          "type": "confirm"
+        },
+        {
+          "type": "bubble",
+          "target": "event-confirm"
+        },
+        {
+          "type": "submit",
+          "submitter": "event-confirm",
+          "payload": "journey"
+        }
+      ]
+    },
+    {
+      "bare": false,
+      "nested": true,
+      "initial": "earlier",
+      "pointer": {
+        "focus": "earlier",
+        "logs": [
+          {
+            "type": "opener-click",
+            "id": "opener",
+            "active": "_r_0_"
+          }
+        ]
+      },
+      "keyboard": {
+        "focus": "opener",
+        "logs": [
+          {
+            "type": "opener-click",
+            "id": "opener",
+            "active": "_r_0_"
+          },
+          {
+            "type": "opener-click",
+            "id": "opener",
+            "active": "opener"
+          }
+        ]
+      }
+    },
+    {
+      "bare": true,
+      "entry": "pointer-first",
+      "tabs": [
+        {
+          "id": "",
+          "tag": "INPUT"
+        },
+        {
+          "id": "",
+          "tag": "BODY"
+        },
+        {
+          "id": "",
+          "tag": "INPUT"
+        }
+      ],
+      "altTabs": [
+        {
+          "id": "event-cancel",
+          "tag": "BUTTON"
+        },
+        {
+          "id": "event-confirm",
+          "tag": "BUTTON"
+        },
+        {
+          "id": "event-cancel",
+          "tag": "BUTTON"
+        }
+      ],
+      "logs": [
+        {
+          "type": "cancel"
+        },
+        {
+          "type": "bubble",
+          "target": "event-cancel"
+        },
+        {
+          "type": "confirm"
+        },
+        {
+          "type": "bubble",
+          "target": "event-confirm"
+        },
+        {
+          "type": "submit",
+          "submitter": "event-confirm",
+          "payload": "journey"
+        },
+        {
+          "type": "confirm"
+        },
+        {
+          "type": "bubble",
+          "target": "event-confirm"
+        },
+        {
+          "type": "submit",
+          "submitter": "event-confirm",
+          "payload": "journey"
+        }
+      ]
+    },
+    {
+      "bare": true,
+      "entry": "keyboard-first",
+      "tabs": [
+        {
+          "id": "",
+          "tag": "INPUT"
+        },
+        {
+          "id": "",
+          "tag": "BODY"
+        },
+        {
+          "id": "",
+          "tag": "INPUT"
+        }
+      ],
+      "altTabs": [
+        {
+          "id": "event-cancel",
+          "tag": "BUTTON"
+        },
+        {
+          "id": "event-confirm",
+          "tag": "BUTTON"
+        },
+        {
+          "id": "event-cancel",
+          "tag": "BUTTON"
+        }
+      ],
+      "logs": [
+        {
+          "type": "cancel"
+        },
+        {
+          "type": "bubble",
+          "target": "event-cancel"
+        },
+        {
+          "type": "confirm"
+        },
+        {
+          "type": "bubble",
+          "target": "event-confirm"
+        },
+        {
+          "type": "submit",
+          "submitter": "event-confirm",
+          "payload": "journey"
+        },
+        {
+          "type": "confirm"
+        },
+        {
+          "type": "bubble",
+          "target": "event-confirm"
+        },
+        {
+          "type": "submit",
+          "submitter": "event-confirm",
+          "payload": "journey"
+        }
+      ]
+    },
+    {
+      "bare": true,
+      "nested": true,
+      "initial": "earlier",
+      "pointer": {
+        "focus": "earlier",
+        "logs": [
+          {
+            "type": "opener-click",
+            "id": "opener",
+            "active": "_r_0_"
+          }
+        ]
+      },
+      "keyboard": {
+        "focus": "opener",
+        "logs": [
+          {
+            "type": "opener-click",
+            "id": "opener",
+            "active": "_r_0_"
+          },
+          {
+            "type": "opener-click",
+            "id": "opener",
+            "active": "opener"
+          }
+        ]
+      }
+    }
+  ],
+  "hiddenIsolation": [
+    {
+      "state": "original",
+      "hidden": true,
+      "display": "flex",
+      "rects": 1
+    },
+    {
+      "state": "class-removed",
+      "hidden": true,
+      "display": "none",
+      "rects": 0
+    },
+    {
+      "state": "class-restored",
+      "hidden": true,
+      "display": "flex",
+      "rects": 1
+    },
+    {
+      "deliberateDisplayNone": false
+    }
+  ],
+  "fullscreen": [
+    {
+      "reducedMotion": "no-preference",
+      "before": {
+        "x": 0,
+        "y": 424,
+        "width": 360,
+        "height": 56
+      },
+      "after": {
+        "x": 0,
+        "y": 424,
+        "width": 360,
+        "height": 56
+      },
+      "hit": true,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 21
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 21
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 21
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.400000035762787,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "axe": []
+    },
+    {
+      "reducedMotion": "reduce",
+      "before": {
+        "x": 0,
+        "y": 424,
+        "width": 360,
+        "height": 56
+      },
+      "after": {
+        "x": 0,
+        "y": 424,
+        "width": 360,
+        "height": 56
+      },
+      "hit": true,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 22
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 22
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 22
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.80000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "axe": []
+    }
+  ],
+  "hydration": {
+    "recoverable": [],
+    "markup": "<div id=\"ssr-actions\" data-probe=\"ssr\" class=\"dqkktij\" data-md3-dialog-actions=\"\" data-stacked=\"true\"><button id=\"ssr-cancel\" type=\"button\">Cancel</button><button id=\"ssr-confirm\" type=\"button\">Save</button></div>",
+    "display": "flex",
+    "stacked": "true",
+    "pageErrors": []
+  },
+  "videoFrames": [
+    {
+      "time": 0.001,
+      "file": "native-video-00.png"
+    },
+    {
+      "time": 0.121,
+      "file": "native-video-01.png"
+    },
+    {
+      "time": 0.241,
+      "file": "native-video-02.png"
+    },
+    {
+      "time": 0.361,
+      "file": "native-video-03.png"
+    },
+    {
+      "time": 0.481,
+      "file": "native-video-04.png"
+    },
+    {
+      "time": 0.601,
+      "file": "native-video-05.png"
+    },
+    {
+      "time": 0.721,
+      "file": "native-video-06.png"
+    },
+    {
+      "time": 0.841,
+      "file": "native-video-07.png"
+    },
+    {
+      "time": 0.961,
+      "file": "native-video-08.png"
+    },
+    {
+      "time": 1.081,
+      "file": "native-video-09.png"
+    },
+    {
+      "time": 1.201,
+      "file": "native-video-10.png"
+    },
+    {
+      "time": 1.3210000000000002,
+      "file": "native-video-11.png"
+    },
+    {
+      "time": 1.4410000000000003,
+      "file": "native-video-12.png"
+    },
+    {
+      "time": 1.5610000000000004,
+      "file": "native-video-13.png"
+    },
+    {
+      "time": 1.6810000000000005,
+      "file": "native-video-14.png"
+    },
+    {
+      "time": 1.8010000000000006,
+      "file": "native-video-15.png"
+    },
+    {
+      "time": 1.9210000000000007,
+      "file": "native-video-16.png"
+    },
+    {
+      "time": 2.041000000000001,
+      "file": "native-video-17.png"
+    },
+    {
+      "time": 2.161000000000001,
+      "file": "native-video-18.png"
+    },
+    {
+      "time": 2.281000000000001,
+      "file": "native-video-19.png"
+    }
+  ],
+  "sources": [
+    {
+      "tab": "guidelines",
+      "at": "2026-11-28T23:30:38.930Z",
+      "title": "Dialogs – Material Design 3",
+      "heading": "Buttons",
+      "bodyChars": 11305
+    },
+    {
+      "tab": "specs",
+      "at": "2026-11-28T23:30:41.086Z",
+      "title": "Dialogs – Material Design 3",
+      "heading": "Basic dialog measurements",
+      "bodyChars": 3061
+    },
+    {
+      "tab": "accessibility",
+      "at": "2026-11-28T23:30:43.768Z",
+      "title": "Dialogs – Material Design 3",
+      "heading": "200% text size",
+      "bodyChars": 3866
+    }
+  ],
+  "forcedColors": {
+    "active": "normal-confirm",
+    "color": "rgb(0, 0, 0)",
+    "outline": "rgba(5, 0, 73, 0.8) solid 3px"
+  },
+  "videoDuration": 7.2
+}

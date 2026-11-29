@@ -1,0 +1,219 @@
+[
+  {
+    "id": "NDQ-F01",
+    "component": "NavigationDrawer",
+    "title": "A stable late portal-container callback is not refreshed when the drawer opens",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "When the accepted container callback initially returns null, then its host is mounted before the user opens the drawer, NavigationDrawer retains the fallback theme host. Reopening still ignores the now-existing custom container. An early host placed before the drawer is honored in all three engines. A host-scoped surface color proves that the wrong placement also loses expected container theming.",
+    "steps": [
+      "Open the isolated harness-v3.html?host=late consumer with a stable callback returning hostRef.current.",
+      "Press Mount custom host; verify the custom element exists before opening.",
+      "Open the drawer; inspect ancestry and computed surface color.",
+      "Close and reopen. Compare harness-v3.html?host=early with host present before the drawer mounts."
+    ],
+    "expected": "Opening resolves the current container callback result and mounts the modal under that existing host; host theme and stacking context apply.",
+    "actual": "The late host remains empty on first and subsequent opens in Chromium, Firefox and WebKit. Early host is used. In the color control, early surface is rgb(208,255,208), late surface remains default rgb(248,241,250).",
+    "environment": {
+      "os": "darwin 27.2.0 arm64",
+      "node": "v26.13.1",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "viewport": "1200×900; 1200×800; 390×700/844; 320×568; 390×320; resize to 1024×768",
+      "inputs": "real mouse/keyboard; emulated touchscreen taps; Chromium native CDP touch swipes",
+      "themes": "material light, forest dark RTL; expressive and standard motion; normal/reduced motion; forced-colors with native controls"
+    },
+    "invariantIds": [
+      "NDQ-08",
+      "NDQ-11"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/navigation.md",
+        "note": "Public modal container API and portal theme-scope contract; local contents read at audit HEAD."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/navigation/navigation-panel/navigation-panel.component.tsx",
+        "note": "Calls usePortalContainer(container) without open; shared hook effect depends on container and open."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3/portal-host-comparison.png",
+      "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2.json",
+      "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3.json",
+      "test-results/ui-review/2026-11-28/navigation-drawer/harness-v3.tsx"
+    ],
+    "rootCause": "NavigationPanel does not supply open to usePortalContainer. Its stable container callback is evaluated during the initial layout effect; later opening does not refresh the resolver dependency.",
+    "suggestedSolution": "Refresh the resolved container at the drawer opening lifecycle using the existing resolver contract, preserving explicit container and fallback theme/direction behavior.",
+    "acceptanceCriteria": [
+      "Stable late-host callback is honored when the host exists before opening and on reopen.",
+      "Early-host and initially-null fallback cases continue to work.",
+      "Portal theme, RTL, focus containment/restoration and exit retention remain correct in all three engines."
+    ],
+    "regressionRecommendations": [
+      "Add an early-host versus late-host stable-callback browser regression with real opening, ancestry and inherited-color checks.",
+      "Run affected NavigationPanel and other independently evidenced shared resolver callers after the fix."
+    ],
+    "affectedComponents": [
+      "NavigationDrawer"
+    ]
+  },
+  {
+    "id": "NDQ-F02",
+    "component": "NavigationDrawer",
+    "title": "Baseline drawer labels wrap instead of following the MD3 single-line label guidance",
+    "category": "specification deviation",
+    "severity": "low",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Ordinary plain-text destination labels wrap by default in both drawer variants. At the documented 360px width and normal 14px typography, the long label occupies 40px with a 20px line-height. The exact accessible official drawer guideline directs overlong labels to truncate and explicitly discourages wrapping. This is a baseline conformance difference; no inaccessible label or inaccessible destination was demonstrated.",
+    "steps": [
+      "Load harness-v2.html?long or harness-v2.html?variant=standard&long at 1200×900.",
+      "Observe the plain text International journeys and travel reservations across the entire world.",
+      "Measure the inner label height and computed line-height.",
+      "Compare normal typography with enlarged typography and compact width controls."
+    ],
+    "expected": "Default baseline drawer destination labels remain one line and truncate when they exceed available width, with full accessible text preserved.",
+    "actual": "Both standard and modal render the normal-font string across two lines: 40px label height / 20px line-height, while the row remains 56px. At enlarged typography/compact width labels wrap further. All three engines reproduce; accessible name remains complete and announced once in AX snapshots.",
+    "environment": {
+      "os": "darwin 27.2.0 arm64",
+      "node": "v26.13.1",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "viewport": "1200×900; 1200×800; 390×700/844; 320×568; 390×320; resize to 1024×768",
+      "inputs": "real mouse/keyboard; emulated touchscreen taps; Chromium native CDP touch swipes",
+      "themes": "material light, forest dark RTL; expressive and standard motion; normal/reduced motion; forced-colors with native controls"
+    },
+    "invariantIds": [
+      "NDQ-02",
+      "NDQ-07"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/navigation-drawer/guidelines",
+        "note": "Exact official page rendered with JavaScript, HTTP 200; Label text and icons section gives single-line/truncation guidance. Live revision not exposed; source-access-control.json records access."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/navigation-drawer/navigation-drawer.styles.ts",
+        "note": "Drawer-specific inner label rule sets whiteSpace normal and overflowWrap anywhere; this is not a rail-wrapping oracle."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2/chromium-long.png",
+      "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2/chromium-variant-standard-long.png",
+      "test-results/ui-review/2026-11-28/navigation-drawer/artifacts-v1/chromium-compact-long-large.png",
+      "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2.json",
+      "test-results/ui-review/2026-11-28/navigation-drawer/source-access-control.json"
+    ],
+    "rootCause": "NavigationDrawer styles explicitly enable normal white-space and arbitrary wrapping on the inner inline-label span.",
+    "suggestedSolution": "Use baseline single-line truncation by default while keeping the full accessible name. If multiline labels are an intentional web capability, make the opt-in behavior and deviation explicit and independently justify its enlarged-text handling.",
+    "acceptanceCriteria": [
+      "Normal-font standard/modal drawer labels remain one line when overlong, and full accessible text is retained.",
+      "Default 360px geometry and compact/RTL usability remain intact.",
+      "An intentional multiline extension, if retained, has an explicit contract rather than implied baseline parity."
+    ],
+    "regressionRecommendations": [
+      "Add default-width normal-font plain-string long-label checks, separate from enlarged-text controls.",
+      "Verify line count, accessible name and actually viewed normal/compact/RTL screenshots rather than comparing only row endpoints."
+    ],
+    "affectedComponents": [
+      "NavigationDrawer"
+    ]
+  },
+  {
+    "id": "NDQ-F03",
+    "component": "NavigationDrawer",
+    "title": "Investigate unnamed WebKit focus-guard buttons exposed around the modal drawer",
+    "category": "investigation",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "investigation",
+    "description": "The unfiltered WebKit accessibility snapshot exposes two unnamed buttons around the named drawer dialog. Unfiltered axe reports aria-command-name on Base UI focus guards. Installed Base UI 1.9.0 deliberately assigns their button role to support VoiceOver cursor containment; actual spoken impact has not been tested. This is an assistive-technology investigation, not a confirmed speech or focus-trap defect.",
+    "steps": [
+      "Open the modal drawer in WebKit 27.2.",
+      "Capture an unfiltered body AX snapshot and run axe without excluding data-base-ui-focus-guard.",
+      "Reproduce with VoiceOver on a real Safari/WebKit setup and navigate through both edges of the modal."
+    ],
+    "expected": "Determine whether real VoiceOver users encounter unnamed controls or whether the compatibility guards are silent and correctly redirect the cursor; any resolution must preserve modal containment.",
+    "actual": "WebKit AX lists an unnamed button before and after the dialog; axe flags two role-button spans without names. Chromium/Firefox unfiltered scans have no violations. Keyboard focus containment/restoration works in the tested WebKit path. Actual speech is UNVERIFIED.",
+    "environment": {
+      "os": "darwin 27.2.0 arm64",
+      "node": "v26.13.1",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "viewport": "1200×900; 1200×800; 390×700/844; 320×568; 390×320; resize to 1024×768",
+      "inputs": "real mouse/keyboard; emulated touchscreen taps; Chromium native CDP touch swipes",
+      "themes": "material light, forest dark RTL; expressive and standard motion; normal/reduced motion; forced-colors with native controls"
+    },
+    "invariantIds": [
+      "NDQ-05",
+      "NDQ-07"
+    ],
+    "sources": [
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+        "note": "Modal dialog focus containment/naming guidance; does not prescribe Base UI guard implementation."
+      },
+      {
+        "url": "https://www.npmjs.com/package/@base-ui/react/v/1.9.0",
+        "note": "Installed primary package version; local utils/FocusGuard.mjs explicitly explains VoiceOver/WebKit compatibility role. No real VoiceOver run performed."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/navigation-drawer/audit-v1.json",
+      "test-results/ui-review/2026-11-28/navigation-drawer/artifacts-v1/webkit-modal-focus.png"
+    ],
+    "rootCause": "The installed Base UI FocusGuard intentionally sets role=button and omits aria-hidden for its WebKit/VoiceOver compatibility path. Whether this produces unwanted speech is unknown.",
+    "suggestedSolution": "Perform real VoiceOver validation and compare a minimal upstream Base UI drawer before changing guard semantics or exclusions. Retain unfiltered diagnostic evidence alongside any justified compatibility exception.",
+    "acceptanceCriteria": [
+      "Record actual VoiceOver traversal/speech and containment on affected WebKit.",
+      "Compare equivalent upstream Base UI behavior.",
+      "Resolve confirmed unwanted unnamed announcements, or document an evidenced compatibility exception without breaking cursor containment."
+    ],
+    "regressionRecommendations": [
+      "Keep unfiltered AX/axe diagnostics for the modal on WebKit.",
+      "Add manual assistive-technology steps; an axe exclusion or screenshot alone cannot resolve the question."
+    ],
+    "affectedComponents": [
+      "NavigationDrawer"
+    ]
+  }
+]

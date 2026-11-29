@@ -1,0 +1,2889 @@
+{
+  "results": [
+    {
+      "name": "chromium full axe attribution and scoped theme scans",
+      "status": "PASS",
+      "data": [
+        {
+          "q": "scene=colors",
+          "all": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "tags": [
+                "cat.color",
+                "wcag2aa",
+                "wcag143",
+                "TTv5",
+                "TT13.c",
+                "EN-301-549",
+                "EN-9.1.4.3",
+                "ACT",
+                "RGAAv4",
+                "RGAA-3.2.1"
+              ],
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+              "nodes": [
+                {
+                  "any": [
+                    {
+                      "id": "color-contrast",
+                      "data": {
+                        "fgColor": "#ff0000",
+                        "bgColor": "#ffff00",
+                        "contrastRatio": 3.72,
+                        "fontSize": "10.0pt (13.3333px)",
+                        "fontWeight": "normal",
+                        "messageKey": null,
+                        "expectedContrastRatio": "4.5:1"
+                      },
+                      "relatedNodes": [
+                        {
+                          "html": "<button id=\"native-fc\" style=\"color: red; background: yellow;\">Native forced color</button>",
+                          "target": [
+                            "#native-fc"
+                          ]
+                        }
+                      ],
+                      "impact": "serious",
+                      "message": "Element has insufficient color contrast of 3.72 (foreground color: #ff0000, background color: #ffff00, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1"
+                    }
+                  ],
+                  "all": [],
+                  "none": [],
+                  "impact": "serious",
+                  "html": "<button id=\"native-fc\" style=\"color: red; background: yellow;\">Native forced color</button>",
+                  "target": [
+                    "#native-fc"
+                  ],
+                  "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.72 (foreground color: #ff0000, background color: #ffff00, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            }
+          ],
+          "toolbar": [],
+          "roles": "- toolbar \"Color commands\":\n  - button \"Standard action\"\n  - button \"Selected action\" [pressed]\n  - button \"Unselected action\"\n  - button \"Disabled action\" [disabled]\n  - button \"Text action\"\n  - separator\n  - button \"Create\""
+        },
+        {
+          "q": "scene=colors&dark=1&color=vibrant&brand=custom",
+          "all": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "tags": [
+                "cat.color",
+                "wcag2aa",
+                "wcag143",
+                "TTv5",
+                "TT13.c",
+                "EN-301-549",
+                "EN-9.1.4.3",
+                "ACT",
+                "RGAAv4",
+                "RGAA-3.2.1"
+              ],
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+              "nodes": [
+                {
+                  "any": [
+                    {
+                      "id": "color-contrast",
+                      "data": {
+                        "fgColor": "#ff0000",
+                        "bgColor": "#ffff00",
+                        "contrastRatio": 3.72,
+                        "fontSize": "10.0pt (13.3333px)",
+                        "fontWeight": "normal",
+                        "messageKey": null,
+                        "expectedContrastRatio": "4.5:1"
+                      },
+                      "relatedNodes": [
+                        {
+                          "html": "<button id=\"native-fc\" style=\"color: red; background: yellow;\">Native forced color</button>",
+                          "target": [
+                            "#native-fc"
+                          ]
+                        }
+                      ],
+                      "impact": "serious",
+                      "message": "Element has insufficient color contrast of 3.72 (foreground color: #ff0000, background color: #ffff00, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1"
+                    }
+                  ],
+                  "all": [],
+                  "none": [],
+                  "impact": "serious",
+                  "html": "<button id=\"native-fc\" style=\"color: red; background: yellow;\">Native forced color</button>",
+                  "target": [
+                    "#native-fc"
+                  ],
+                  "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.72 (foreground color: #ff0000, background color: #ffff00, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            }
+          ],
+          "toolbar": [],
+          "roles": "- toolbar \"Color commands\":\n  - button \"Standard action\"\n  - button \"Selected action\" [pressed]\n  - button \"Unselected action\"\n  - button \"Disabled action\" [disabled]\n  - button \"Text action\"\n  - separator\n  - button \"Create\""
+        }
+      ]
+    },
+    {
+      "name": "chromium constrained-label same-width attribution controls",
+      "status": "PASS",
+      "data": [
+        {
+          "label": "same-width",
+          "q": "scene=compare&width=220",
+          "data": [
+            {
+              "row": "middle",
+              "x": 44,
+              "y": 160.78125,
+              "width": 172,
+              "height": 40,
+              "right": 216,
+              "bottom": 200.78125,
+              "scrollWidth": 196,
+              "clientWidth": 172,
+              "controls": [
+                {
+                  "name": "Undo changes",
+                  "x": 44,
+                  "y": 160.78125,
+                  "width": 53.734375,
+                  "height": 40,
+                  "right": 97.734375,
+                  "bottom": 200.78125,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Undo changes",
+                      "x": 25.59375,
+                      "y": 172.78125,
+                      "width": 90.546875,
+                      "height": 16,
+                      "right": 116.140625,
+                      "bottom": 188.78125
+                    }
+                  ]
+                },
+                {
+                  "name": "Redo changes",
+                  "x": 101.734375,
+                  "y": 160.78125,
+                  "width": 53.578125,
+                  "height": 40,
+                  "right": 155.3125,
+                  "bottom": 200.78125,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Redo changes",
+                      "x": 83.578125,
+                      "y": 172.78125,
+                      "width": 89.890625,
+                      "height": 16,
+                      "right": 173.46875,
+                      "bottom": 188.78125
+                    }
+                  ]
+                },
+                {
+                  "name": "Share document",
+                  "x": 159.3125,
+                  "y": 160.78125,
+                  "width": 56.6875,
+                  "height": 40,
+                  "right": 216,
+                  "bottom": 200.78125,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Share document",
+                      "x": 135.625,
+                      "y": 172.78125,
+                      "width": 104.078125,
+                      "height": 16,
+                      "right": 239.703125,
+                      "bottom": 188.78125
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "row": "bare-flex",
+              "x": 20,
+              "y": 308.59375,
+              "width": 174,
+              "height": 42,
+              "right": 194,
+              "bottom": 350.59375,
+              "scrollWidth": 196,
+              "clientWidth": 172,
+              "controls": [
+                {
+                  "name": "Undo changes",
+                  "x": 21,
+                  "y": 309.59375,
+                  "width": 53.734375,
+                  "height": 40,
+                  "right": 74.734375,
+                  "bottom": 349.59375,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Undo changes",
+                      "x": 2.59375,
+                      "y": 321.59375,
+                      "width": 90.546875,
+                      "height": 16,
+                      "right": 93.140625,
+                      "bottom": 337.59375
+                    }
+                  ]
+                },
+                {
+                  "name": "Redo changes",
+                  "x": 78.734375,
+                  "y": 309.59375,
+                  "width": 53.578125,
+                  "height": 40,
+                  "right": 132.3125,
+                  "bottom": 349.59375,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Redo changes",
+                      "x": 60.578125,
+                      "y": 321.59375,
+                      "width": 89.890625,
+                      "height": 16,
+                      "right": 150.46875,
+                      "bottom": 337.59375
+                    }
+                  ]
+                },
+                {
+                  "name": "Share document",
+                  "x": 136.3125,
+                  "y": 309.59375,
+                  "width": 56.6875,
+                  "height": 40,
+                  "right": 193,
+                  "bottom": 349.59375,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Share document",
+                      "x": 112.625,
+                      "y": 321.59375,
+                      "width": 104.078125,
+                      "height": 16,
+                      "right": 216.703125,
+                      "bottom": 337.59375
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "row": "native-flex",
+              "x": 20,
+              "y": 478.5,
+              "width": 174,
+              "height": 50,
+              "right": 194,
+              "bottom": 528.5,
+              "scrollWidth": 326,
+              "clientWidth": 172,
+              "controls": [
+                {
+                  "name": "Undo changes",
+                  "x": 21,
+                  "y": 479.5,
+                  "width": 101.96875,
+                  "height": 48,
+                  "right": 122.96875,
+                  "bottom": 527.5,
+                  "fontSize": "13.3333px",
+                  "minWidth": "auto",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Undo changes",
+                      "x": 29,
+                      "y": 496,
+                      "width": 85.96875,
+                      "height": 15,
+                      "right": 114.96875,
+                      "bottom": 511
+                    }
+                  ]
+                },
+                {
+                  "name": "Redo changes",
+                  "x": 126.96875,
+                  "y": 479.5,
+                  "width": 101.96875,
+                  "height": 48,
+                  "right": 228.9375,
+                  "bottom": 527.5,
+                  "fontSize": "13.3333px",
+                  "minWidth": "auto",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Redo changes",
+                      "x": 134.96875,
+                      "y": 496,
+                      "width": 85.96875,
+                      "height": 15,
+                      "right": 220.9375,
+                      "bottom": 511
+                    }
+                  ]
+                },
+                {
+                  "name": "Share document",
+                  "x": 232.9375,
+                  "y": 479.5,
+                  "width": 113.828125,
+                  "height": 48,
+                  "right": 346.765625,
+                  "bottom": 527.5,
+                  "fontSize": "13.3333px",
+                  "minWidth": "auto",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Share document",
+                      "x": 240.9375,
+                      "y": 496,
+                      "width": 97.828125,
+                      "height": 15,
+                      "right": 338.765625,
+                      "bottom": 511
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "row": "native-48-flex",
+              "x": 20,
+              "y": 656.40625,
+              "width": 174,
+              "height": 50,
+              "right": 194,
+              "bottom": 706.40625,
+              "scrollWidth": 220,
+              "clientWidth": 172,
+              "controls": [
+                {
+                  "name": "Undo changes",
+                  "x": 21,
+                  "y": 657.40625,
+                  "width": 52.96875,
+                  "height": 48,
+                  "right": 73.96875,
+                  "bottom": 705.40625,
+                  "fontSize": "13.3333px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Undo changes",
+                      "x": 29,
+                      "y": 673.90625,
+                      "width": 85.96875,
+                      "height": 15,
+                      "right": 114.96875,
+                      "bottom": 688.90625
+                    }
+                  ]
+                },
+                {
+                  "name": "Redo changes",
+                  "x": 77.96875,
+                  "y": 657.40625,
+                  "width": 52.96875,
+                  "height": 48,
+                  "right": 130.9375,
+                  "bottom": 705.40625,
+                  "fontSize": "13.3333px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Redo changes",
+                      "x": 85.96875,
+                      "y": 673.90625,
+                      "width": 85.96875,
+                      "height": 15,
+                      "right": 171.9375,
+                      "bottom": 688.90625
+                    }
+                  ]
+                },
+                {
+                  "name": "Share document",
+                  "x": 134.9375,
+                  "y": 657.40625,
+                  "width": 58.0625,
+                  "height": 48,
+                  "right": 193,
+                  "bottom": 705.40625,
+                  "fontSize": "13.3333px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Share document",
+                      "x": 142.9375,
+                      "y": 673.90625,
+                      "width": 97.828125,
+                      "height": 15,
+                      "right": 240.765625,
+                      "bottom": 688.90625
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "roomy",
+          "q": "scene=layout&width=650&long=1&floating=1&english=1",
+          "data": [
+            {
+              "row": "middle",
+              "x": 45,
+              "y": 150.875,
+              "width": 394.515625,
+              "height": 40,
+              "right": 439.515625,
+              "bottom": 190.875,
+              "scrollWidth": 395,
+              "clientWidth": 395,
+              "controls": [
+                {
+                  "name": "Undo changes",
+                  "x": 45,
+                  "y": 150.875,
+                  "width": 124.546875,
+                  "height": 40,
+                  "right": 169.546875,
+                  "bottom": 190.875,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Undo changes",
+                      "x": 62,
+                      "y": 162.875,
+                      "width": 90.546875,
+                      "height": 16,
+                      "right": 152.546875,
+                      "bottom": 178.875
+                    }
+                  ]
+                },
+                {
+                  "name": "Redo changes",
+                  "x": 173.546875,
+                  "y": 150.875,
+                  "width": 123.890625,
+                  "height": 40,
+                  "right": 297.4375,
+                  "bottom": 190.875,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Redo changes",
+                      "x": 190.546875,
+                      "y": 162.875,
+                      "width": 89.890625,
+                      "height": 16,
+                      "right": 280.4375,
+                      "bottom": 178.875
+                    }
+                  ]
+                },
+                {
+                  "name": "Share document",
+                  "x": 301.4375,
+                  "y": 150.875,
+                  "width": 138.078125,
+                  "height": 40,
+                  "right": 439.515625,
+                  "bottom": 190.875,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Share document",
+                      "x": 318.4375,
+                      "y": 162.875,
+                      "width": 104.078125,
+                      "height": 16,
+                      "right": 422.515625,
+                      "bottom": 178.875
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "noshink",
+          "q": "scene=layout&width=220&long=1&floating=1&english=1&noshink=1",
+          "data": [
+            {
+              "row": "middle",
+              "x": 45,
+              "y": 150.875,
+              "width": 172,
+              "height": 40,
+              "right": 217,
+              "bottom": 190.875,
+              "scrollWidth": 395,
+              "clientWidth": 172,
+              "controls": [
+                {
+                  "name": "Undo changes",
+                  "x": 45,
+                  "y": 150.875,
+                  "width": 124.546875,
+                  "height": 40,
+                  "right": 169.546875,
+                  "bottom": 190.875,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "0",
+                  "text": [
+                    {
+                      "value": "Undo changes",
+                      "x": 62,
+                      "y": 162.875,
+                      "width": 90.546875,
+                      "height": 16,
+                      "right": 152.546875,
+                      "bottom": 178.875
+                    }
+                  ]
+                },
+                {
+                  "name": "Redo changes",
+                  "x": 173.546875,
+                  "y": 150.875,
+                  "width": 123.890625,
+                  "height": 40,
+                  "right": 297.4375,
+                  "bottom": 190.875,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "0",
+                  "text": [
+                    {
+                      "value": "Redo changes",
+                      "x": 190.546875,
+                      "y": 162.875,
+                      "width": 89.890625,
+                      "height": 16,
+                      "right": 280.4375,
+                      "bottom": 178.875
+                    }
+                  ]
+                },
+                {
+                  "name": "Share document",
+                  "x": 301.4375,
+                  "y": 150.875,
+                  "width": 138.078125,
+                  "height": 40,
+                  "right": 439.515625,
+                  "bottom": 190.875,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "0",
+                  "text": [
+                    {
+                      "value": "Share document",
+                      "x": 318.4375,
+                      "y": 162.875,
+                      "width": 104.078125,
+                      "height": 16,
+                      "right": 422.515625,
+                      "bottom": 178.875
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "revealed": {
+            "right": 224.515625,
+            "surfaceRight": 225,
+            "hit": true,
+            "pageY": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "chromium actual enlarged text and forced-color capability",
+      "status": "PASS",
+      "data": {
+        "data": [
+          {
+            "row": "leading",
+            "x": 37,
+            "y": 575.5,
+            "width": 110.578125,
+            "height": 184,
+            "right": 147.578125,
+            "bottom": 759.5,
+            "scrollWidth": 218,
+            "clientWidth": 111,
+            "controls": [
+              {
+                "name": "Rückgängig machen",
+                "x": 37,
+                "y": 575.5,
+                "width": 110.578125,
+                "height": 40,
+                "right": 147.578125,
+                "bottom": 615.5,
+                "fontSize": "28px",
+                "minWidth": "48px",
+                "flexShrink": "1",
+                "text": [
+                  {
+                    "value": "Rückgängig machen",
+                    "x": -36.796875,
+                    "y": 578.5,
+                    "width": 258.1875,
+                    "height": 33,
+                    "right": 221.390625,
+                    "bottom": 611.5
+                  }
+                ]
+              },
+              {
+                "name": "Wiederherstellen",
+                "x": 37,
+                "y": 623.5,
+                "width": 110.578125,
+                "height": 40,
+                "right": 147.578125,
+                "bottom": 663.5,
+                "fontSize": "28px",
+                "minWidth": "48px",
+                "flexShrink": "1",
+                "text": [
+                  {
+                    "value": "Wiederherstellen",
+                    "x": -15.0625,
+                    "y": 626.5,
+                    "width": 214.71875,
+                    "height": 33,
+                    "right": 199.65625,
+                    "bottom": 659.5
+                  }
+                ]
+              },
+              {
+                "name": "Докладні налаштування",
+                "x": 37,
+                "y": 671.5,
+                "width": 110.578125,
+                "height": 40,
+                "right": 147.578125,
+                "bottom": 711.5,
+                "fontSize": "28px",
+                "minWidth": "48px",
+                "flexShrink": "1",
+                "text": [
+                  {
+                    "value": "Докладні налаштування",
+                    "x": -70.875,
+                    "y": 674.5,
+                    "width": 326.328125,
+                    "height": 33,
+                    "right": 255.453125,
+                    "bottom": 707.5
+                  }
+                ]
+              },
+              {
+                "name": "حفظ المستند",
+                "x": 37,
+                "y": 719.5,
+                "width": 110.578125,
+                "height": 40,
+                "right": 147.578125,
+                "bottom": 759.5,
+                "fontSize": "28px",
+                "minWidth": "48px",
+                "flexShrink": "1",
+                "text": [
+                  {
+                    "value": "حفظ المستند",
+                    "x": 23.140625,
+                    "y": 722.5,
+                    "width": 138.296875,
+                    "height": 33,
+                    "right": 161.4375,
+                    "bottom": 755.5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "row": "primary",
+            "x": 151.578125,
+            "y": 647.5,
+            "width": 128.828125,
+            "height": 40,
+            "right": 280.40625,
+            "bottom": 687.5,
+            "scrollWidth": 129,
+            "clientWidth": 129,
+            "controls": [
+              {
+                "name": "Publish",
+                "x": 151.578125,
+                "y": 647.5,
+                "width": 128.828125,
+                "height": 40,
+                "right": 280.40625,
+                "bottom": 687.5,
+                "fontSize": "28px",
+                "minWidth": "48px",
+                "flexShrink": "1",
+                "text": [
+                  {
+                    "value": "Publish",
+                    "x": 168.578125,
+                    "y": 650.5,
+                    "width": 94.828125,
+                    "height": 33,
+                    "right": 263.40625,
+                    "bottom": 683.5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "row": "trailing",
+            "x": 284.40625,
+            "y": 647.5,
+            "width": 110.59375,
+            "height": 40,
+            "right": 395,
+            "bottom": 687.5,
+            "scrollWidth": 111,
+            "clientWidth": 111,
+            "controls": [
+              {
+                "name": "Settings",
+                "x": 284.40625,
+                "y": 647.5,
+                "width": 110.59375,
+                "height": 40,
+                "right": 395,
+                "bottom": 687.5,
+                "fontSize": "28px",
+                "minWidth": "48px",
+                "flexShrink": "1",
+                "text": [
+                  {
+                    "value": "Settings",
+                    "x": 287.09375,
+                    "y": 650.5,
+                    "width": 105.21875,
+                    "height": 33,
+                    "right": 392.3125,
+                    "bottom": 683.5
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "forced": {
+          "matches": true,
+          "support": true,
+          "native": "rgb(0, 0, 0)",
+          "subject": "rgb(255, 255, 255)",
+          "outline": "rgb(0, 0, 0)"
+        }
+      }
+    },
+    {
+      "name": "scroll threshold, reverse, focused pause, popup pause, veto and held control",
+      "status": "PASS",
+      "data": [
+        {
+          "q": "scene=scroll&width=500",
+          "mode": "collapse",
+          "traces": [
+            {
+              "top": 10,
+              "state": {
+                "expanded": "true",
+                "hidden": "false",
+                "inert": false
+              }
+            },
+            {
+              "top": 20,
+              "state": {
+                "expanded": "true",
+                "hidden": "false",
+                "inert": false
+              }
+            },
+            {
+              "top": 39,
+              "state": {
+                "expanded": "true",
+                "hidden": "false",
+                "inert": false
+              }
+            },
+            {
+              "top": 41,
+              "state": {
+                "expanded": "false",
+                "hidden": "false",
+                "inert": false
+              }
+            }
+          ],
+          "reversed": {
+            "expanded": "true",
+            "hidden": "false",
+            "inert": false
+          },
+          "focused": {
+            "expanded": "true",
+            "hidden": "false",
+            "inert": false
+          },
+          "popup": {
+            "expanded": "true",
+            "hidden": "false",
+            "inert": false
+          },
+          "final": {
+            "expanded": "false",
+            "hidden": "false",
+            "inert": false
+          },
+          "events": [
+            {
+              "name": "request",
+              "value": false,
+              "type": "scroll",
+              "at": 1061.5
+            },
+            {
+              "name": "request",
+              "value": true,
+              "type": "scroll",
+              "at": 1140.5999999642372
+            },
+            {
+              "name": "One",
+              "at": 1646.3999999761581
+            },
+            {
+              "name": "request",
+              "value": false,
+              "type": "scroll",
+              "at": 1924.5999999642372
+            }
+          ]
+        },
+        {
+          "q": "scene=scroll&width=500&cancel=1",
+          "mode": "collapse",
+          "traces": [
+            {
+              "top": 10,
+              "state": {
+                "expanded": "true",
+                "hidden": "false",
+                "inert": false
+              }
+            },
+            {
+              "top": 20,
+              "state": {
+                "expanded": "true",
+                "hidden": "false",
+                "inert": false
+              }
+            },
+            {
+              "top": 39,
+              "state": {
+                "expanded": "true",
+                "hidden": "false",
+                "inert": false
+              }
+            },
+            {
+              "top": 41,
+              "state": {
+                "expanded": "true",
+                "hidden": "false",
+                "inert": false
+              }
+            }
+          ],
+          "reversed": {
+            "expanded": "true",
+            "hidden": "false",
+            "inert": false
+          },
+          "focused": {
+            "expanded": "true",
+            "hidden": "false",
+            "inert": false
+          },
+          "popup": {
+            "expanded": "true",
+            "hidden": "false",
+            "inert": false
+          },
+          "final": {
+            "expanded": "true",
+            "hidden": "false",
+            "inert": false
+          },
+          "events": [
+            {
+              "name": "request",
+              "value": false,
+              "type": "scroll",
+              "at": 1072.5999999642372
+            },
+            {
+              "name": "One",
+              "at": 1663.5999999642372
+            },
+            {
+              "name": "request",
+              "value": false,
+              "type": "scroll",
+              "at": 1940.5999999642372
+            }
+          ]
+        },
+        {
+          "q": "scene=scroll&width=500&held=1",
+          "mode": "collapse",
+          "traces": [
+            {
+              "top": 10,
+              "state": {
+                "expanded": "true",
+                "hidden": "false",
+                "inert": false
+              }
+            },
+            {
+              "top": 20,
+              "state": {
+                "expanded": "true",
+                "hidden": "false",
+                "inert": false
+              }
+            },
+            {
+              "top": 39,
+              "state": {
+                "expanded": "true",
+                "hidden": "false",
+                "inert": false
+              }
+            },
+            {
+              "top": 41,
+              "state": {
+                "expanded": "true",
+                "hidden": "false",
+                "inert": false
+              }
+            }
+          ],
+          "reversed": {
+            "expanded": "true",
+            "hidden": "false",
+            "inert": false
+          },
+          "focused": {
+            "expanded": "true",
+            "hidden": "false",
+            "inert": false
+          },
+          "popup": {
+            "expanded": "true",
+            "hidden": "false",
+            "inert": false
+          },
+          "final": {
+            "expanded": "true",
+            "hidden": "false",
+            "inert": false
+          },
+          "events": [
+            {
+              "name": "request",
+              "value": false,
+              "type": "scroll",
+              "at": 1049.300000011921
+            },
+            {
+              "name": "One",
+              "at": 1646.6000000238419
+            },
+            {
+              "name": "request",
+              "value": false,
+              "type": "scroll",
+              "at": 1923.6000000238419
+            }
+          ]
+        },
+        {
+          "q": "scene=scroll&width=500&behavior=hide",
+          "mode": "hide",
+          "traces": [
+            {
+              "top": 10,
+              "state": {
+                "expanded": "true",
+                "hidden": "false",
+                "inert": false
+              }
+            },
+            {
+              "top": 20,
+              "state": {
+                "expanded": "true",
+                "hidden": "false",
+                "inert": false
+              }
+            },
+            {
+              "top": 39,
+              "state": {
+                "expanded": "true",
+                "hidden": "false",
+                "inert": false
+              }
+            },
+            {
+              "top": 41,
+              "state": {
+                "expanded": "true",
+                "hidden": "true",
+                "inert": true
+              }
+            }
+          ],
+          "reversed": {
+            "expanded": "true",
+            "hidden": "false",
+            "inert": false
+          },
+          "focused": {
+            "expanded": "true",
+            "hidden": "false",
+            "inert": false
+          },
+          "popup": {
+            "expanded": "true",
+            "hidden": "false",
+            "inert": false
+          },
+          "final": {
+            "expanded": "true",
+            "hidden": "true",
+            "inert": true
+          },
+          "events": [
+            {
+              "name": "One",
+              "at": 1645.3999999761581
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "native resize while menu open and nested dialog menu activation",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'Close dialog'\n- 'Open dialog'\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/toolbar/followup-v3.mjs:22:955\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/toolbar/followup-v3.mjs:9:46)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/toolbar/followup-v3.mjs:22:4"
+    },
+    {
+      "name": "actual production server HTML Flight and hydration",
+      "status": "PASS",
+      "data": [
+        {
+          "route": "/toolbars/server",
+          "status": 200,
+          "flightStatus": 200,
+          "flightType": "text/x-component",
+          "behaviorReference": false,
+          "errors": []
+        },
+        {
+          "route": "/toolbars",
+          "status": 200,
+          "flightStatus": 200,
+          "flightType": "text/x-component",
+          "behaviorReference": false,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "name": "firefox full axe attribution and scoped theme scans",
+      "status": "PASS",
+      "data": [
+        {
+          "q": "scene=colors",
+          "all": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "tags": [
+                "cat.color",
+                "wcag2aa",
+                "wcag143",
+                "TTv5",
+                "TT13.c",
+                "EN-301-549",
+                "EN-9.1.4.3",
+                "ACT",
+                "RGAAv4",
+                "RGAA-3.2.1"
+              ],
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+              "nodes": [
+                {
+                  "any": [
+                    {
+                      "id": "color-contrast",
+                      "data": {
+                        "fgColor": "#ff0000",
+                        "bgColor": "#ffff00",
+                        "contrastRatio": 3.72,
+                        "fontSize": "10.0pt (13.3281px)",
+                        "fontWeight": "normal",
+                        "messageKey": null,
+                        "expectedContrastRatio": "4.5:1"
+                      },
+                      "relatedNodes": [
+                        {
+                          "html": "<button id=\"native-fc\" style=\"color: red; background: yellow;\">Native forced color</button>",
+                          "target": [
+                            "#native-fc"
+                          ]
+                        }
+                      ],
+                      "impact": "serious",
+                      "message": "Element has insufficient color contrast of 3.72 (foreground color: #ff0000, background color: #ffff00, font size: 10.0pt (13.3281px), font weight: normal). Expected contrast ratio of 4.5:1"
+                    }
+                  ],
+                  "all": [],
+                  "none": [],
+                  "impact": "serious",
+                  "html": "<button id=\"native-fc\" style=\"color: red; background: yellow;\">Native forced color</button>",
+                  "target": [
+                    "#native-fc"
+                  ],
+                  "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.72 (foreground color: #ff0000, background color: #ffff00, font size: 10.0pt (13.3281px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            }
+          ],
+          "toolbar": [],
+          "roles": "- toolbar \"Color commands\":\n  - button \"Standard action\"\n  - button \"Selected action\" [pressed]\n  - button \"Unselected action\"\n  - button \"Disabled action\" [disabled]\n  - button \"Text action\"\n  - separator\n  - button \"Create\""
+        },
+        {
+          "q": "scene=colors&dark=1&color=vibrant&brand=custom",
+          "all": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "tags": [
+                "cat.color",
+                "wcag2aa",
+                "wcag143",
+                "TTv5",
+                "TT13.c",
+                "EN-301-549",
+                "EN-9.1.4.3",
+                "ACT",
+                "RGAAv4",
+                "RGAA-3.2.1"
+              ],
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+              "nodes": [
+                {
+                  "any": [
+                    {
+                      "id": "color-contrast",
+                      "data": {
+                        "fgColor": "#ff0000",
+                        "bgColor": "#ffff00",
+                        "contrastRatio": 3.72,
+                        "fontSize": "10.0pt (13.3281px)",
+                        "fontWeight": "normal",
+                        "messageKey": null,
+                        "expectedContrastRatio": "4.5:1"
+                      },
+                      "relatedNodes": [
+                        {
+                          "html": "<button id=\"native-fc\" style=\"color: red; background: yellow;\">Native forced color</button>",
+                          "target": [
+                            "#native-fc"
+                          ]
+                        }
+                      ],
+                      "impact": "serious",
+                      "message": "Element has insufficient color contrast of 3.72 (foreground color: #ff0000, background color: #ffff00, font size: 10.0pt (13.3281px), font weight: normal). Expected contrast ratio of 4.5:1"
+                    }
+                  ],
+                  "all": [],
+                  "none": [],
+                  "impact": "serious",
+                  "html": "<button id=\"native-fc\" style=\"color: red; background: yellow;\">Native forced color</button>",
+                  "target": [
+                    "#native-fc"
+                  ],
+                  "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.72 (foreground color: #ff0000, background color: #ffff00, font size: 10.0pt (13.3281px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            }
+          ],
+          "toolbar": [],
+          "roles": "- toolbar \"Color commands\":\n  - button \"Standard action\"\n  - button \"Selected action\" [pressed]\n  - button \"Unselected action\"\n  - button \"Disabled action\" [disabled]\n  - button \"Text action\"\n  - separator\n  - button \"Create\""
+        }
+      ]
+    },
+    {
+      "name": "firefox constrained-label same-width attribution controls",
+      "status": "PASS",
+      "data": [
+        {
+          "label": "same-width",
+          "q": "scene=compare&width=220",
+          "data": [
+            {
+              "row": "middle",
+              "x": 44,
+              "y": 161.78334045410156,
+              "width": 172,
+              "height": 40,
+              "right": 216,
+              "bottom": 201.78334045410156,
+              "scrollWidth": 196,
+              "clientWidth": 172,
+              "controls": [
+                {
+                  "name": "Undo changes",
+                  "x": 44,
+                  "y": 161.78334045410156,
+                  "width": 53.73333740234375,
+                  "height": 40,
+                  "right": 97.73333740234375,
+                  "bottom": 201.78334045410156,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Undo changes",
+                      "x": 25.600006103515625,
+                      "y": 173.28334045410156,
+                      "width": 90.54998779296875,
+                      "height": 17,
+                      "right": 116.14999389648438,
+                      "bottom": 190.28334045410156
+                    }
+                  ]
+                },
+                {
+                  "name": "Redo changes",
+                  "x": 101.73333740234375,
+                  "y": 161.78334045410156,
+                  "width": 53.58332824707031,
+                  "height": 40,
+                  "right": 155.31666564941406,
+                  "bottom": 201.78334045410156,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Redo changes",
+                      "x": 83.58332824707031,
+                      "y": 173.28334045410156,
+                      "width": 89.90000915527344,
+                      "height": 17,
+                      "right": 173.48333740234375,
+                      "bottom": 190.28334045410156
+                    }
+                  ]
+                },
+                {
+                  "name": "Share document",
+                  "x": 159.31666564941406,
+                  "y": 161.78334045410156,
+                  "width": 56.68333435058594,
+                  "height": 40,
+                  "right": 216,
+                  "bottom": 201.78334045410156,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Share document",
+                      "x": 135.61666870117188,
+                      "y": 173.28334045410156,
+                      "width": 104.09999084472656,
+                      "height": 17,
+                      "right": 239.71665954589844,
+                      "bottom": 190.28334045410156
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "row": "bare-flex",
+              "x": 20,
+              "y": 340.6166687011719,
+              "width": 174,
+              "height": 42,
+              "right": 194,
+              "bottom": 382.6166687011719,
+              "scrollWidth": 196,
+              "clientWidth": 172,
+              "controls": [
+                {
+                  "name": "Undo changes",
+                  "x": 21,
+                  "y": 341.6166687011719,
+                  "width": 53.73333740234375,
+                  "height": 40,
+                  "right": 74.73333740234375,
+                  "bottom": 381.6166687011719,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Undo changes",
+                      "x": 2.600006103515625,
+                      "y": 353.1166687011719,
+                      "width": 90.54998779296875,
+                      "height": 17,
+                      "right": 93.14999389648438,
+                      "bottom": 370.1166687011719
+                    }
+                  ]
+                },
+                {
+                  "name": "Redo changes",
+                  "x": 78.73333740234375,
+                  "y": 341.6166687011719,
+                  "width": 53.58332824707031,
+                  "height": 40,
+                  "right": 132.31666564941406,
+                  "bottom": 381.6166687011719,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Redo changes",
+                      "x": 60.58332824707031,
+                      "y": 353.1166687011719,
+                      "width": 89.90000915527344,
+                      "height": 17,
+                      "right": 150.48333740234375,
+                      "bottom": 370.1166687011719
+                    }
+                  ]
+                },
+                {
+                  "name": "Share document",
+                  "x": 136.31666564941406,
+                  "y": 341.6166687011719,
+                  "width": 56.68333435058594,
+                  "height": 40,
+                  "right": 193,
+                  "bottom": 381.6166687011719,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Share document",
+                      "x": 112.61666870117188,
+                      "y": 353.1166687011719,
+                      "width": 104.09999084472656,
+                      "height": 17,
+                      "right": 216.71665954589844,
+                      "bottom": 370.1166687011719
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "row": "native-flex",
+              "x": 20,
+              "y": 513.5333251953125,
+              "width": 174,
+              "height": 50,
+              "right": 194,
+              "bottom": 563.5333251953125,
+              "scrollWidth": 323,
+              "clientWidth": 172,
+              "controls": [
+                {
+                  "name": "Undo changes",
+                  "x": 21,
+                  "y": 514.5333251953125,
+                  "width": 101.51666259765625,
+                  "height": 48,
+                  "right": 122.51666259765625,
+                  "bottom": 562.5333251953125,
+                  "fontSize": "13.3281px",
+                  "minWidth": "auto",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Undo changes",
+                      "x": 27,
+                      "y": 530.5333251953125,
+                      "width": 89.51666259765625,
+                      "height": 16,
+                      "right": 116.51666259765625,
+                      "bottom": 546.5333251953125
+                    }
+                  ]
+                },
+                {
+                  "name": "Redo changes",
+                  "x": 126.51666259765625,
+                  "y": 514.5333251953125,
+                  "width": 100.03334045410156,
+                  "height": 48,
+                  "right": 226.5500030517578,
+                  "bottom": 562.5333251953125,
+                  "fontSize": "13.3281px",
+                  "minWidth": "auto",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Redo changes",
+                      "x": 132.51666259765625,
+                      "y": 530.5333251953125,
+                      "width": 88.03334045410156,
+                      "height": 16,
+                      "right": 220.5500030517578,
+                      "bottom": 546.5333251953125
+                    }
+                  ]
+                },
+                {
+                  "name": "Share document",
+                  "x": 230.5500030517578,
+                  "y": 514.5333251953125,
+                  "width": 113.81666564941406,
+                  "height": 48,
+                  "right": 344.3666687011719,
+                  "bottom": 562.5333251953125,
+                  "fontSize": "13.3281px",
+                  "minWidth": "auto",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Share document",
+                      "x": 236.5500030517578,
+                      "y": 530.5333251953125,
+                      "width": 101.81666564941406,
+                      "height": 16,
+                      "right": 338.3666687011719,
+                      "bottom": 546.5333251953125
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "row": "native-48-flex",
+              "x": 20,
+              "y": 694.4500122070312,
+              "width": 174,
+              "height": 50,
+              "right": 194,
+              "bottom": 744.4500122070312,
+              "scrollWidth": 221,
+              "clientWidth": 172,
+              "controls": [
+                {
+                  "name": "Undo changes",
+                  "x": 21,
+                  "y": 695.4500122070312,
+                  "width": 53.01666259765625,
+                  "height": 48,
+                  "right": 74.01666259765625,
+                  "bottom": 743.4500122070312,
+                  "fontSize": "13.3281px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Undo changes",
+                      "x": 27,
+                      "y": 711.4500122070312,
+                      "width": 89.51666259765625,
+                      "height": 16,
+                      "right": 116.51666259765625,
+                      "bottom": 727.4500122070312
+                    }
+                  ]
+                },
+                {
+                  "name": "Redo changes",
+                  "x": 78.01666259765625,
+                  "y": 695.4500122070312,
+                  "width": 52.333343505859375,
+                  "height": 48,
+                  "right": 130.35000610351562,
+                  "bottom": 743.4500122070312,
+                  "fontSize": "13.3281px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Redo changes",
+                      "x": 84.01666259765625,
+                      "y": 711.4500122070312,
+                      "width": 88.03334045410156,
+                      "height": 16,
+                      "right": 172.0500030517578,
+                      "bottom": 727.4500122070312
+                    }
+                  ]
+                },
+                {
+                  "name": "Share document",
+                  "x": 134.35000610351562,
+                  "y": 695.4500122070312,
+                  "width": 58.649993896484375,
+                  "height": 48,
+                  "right": 193,
+                  "bottom": 743.4500122070312,
+                  "fontSize": "13.3281px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Share document",
+                      "x": 140.35000610351562,
+                      "y": 711.4500122070312,
+                      "width": 101.81666564941406,
+                      "height": 16,
+                      "right": 242.1666717529297,
+                      "bottom": 727.4500122070312
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "roomy",
+          "q": "scene=layout&width=650&long=1&floating=1&english=1",
+          "data": [
+            {
+              "row": "middle",
+              "x": 45,
+              "y": 151.86666870117188,
+              "width": 394.54998779296875,
+              "height": 40,
+              "right": 439.54998779296875,
+              "bottom": 191.86666870117188,
+              "scrollWidth": 395,
+              "clientWidth": 395,
+              "controls": [
+                {
+                  "name": "Undo changes",
+                  "x": 45,
+                  "y": 151.86666870117188,
+                  "width": 124.55000305175781,
+                  "height": 40,
+                  "right": 169.5500030517578,
+                  "bottom": 191.86666870117188,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Undo changes",
+                      "x": 62,
+                      "y": 163.36666870117188,
+                      "width": 90.55000305175781,
+                      "height": 17,
+                      "right": 152.5500030517578,
+                      "bottom": 180.36666870117188
+                    }
+                  ]
+                },
+                {
+                  "name": "Redo changes",
+                  "x": 173.5500030517578,
+                  "y": 151.86666870117188,
+                  "width": 123.89999389648438,
+                  "height": 40,
+                  "right": 297.4499969482422,
+                  "bottom": 191.86666870117188,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Redo changes",
+                      "x": 190.5500030517578,
+                      "y": 163.36666870117188,
+                      "width": 89.89999389648438,
+                      "height": 17,
+                      "right": 280.4499969482422,
+                      "bottom": 180.36666870117188
+                    }
+                  ]
+                },
+                {
+                  "name": "Share document",
+                  "x": 301.45001220703125,
+                  "y": 151.86666870117188,
+                  "width": 138.10000610351562,
+                  "height": 40,
+                  "right": 439.5500183105469,
+                  "bottom": 191.86666870117188,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Share document",
+                      "x": 318.45001220703125,
+                      "y": 163.36666870117188,
+                      "width": 104.10000610351562,
+                      "height": 17,
+                      "right": 422.5500183105469,
+                      "bottom": 180.36666870117188
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "noshink",
+          "q": "scene=layout&width=220&long=1&floating=1&english=1&noshink=1",
+          "data": [
+            {
+              "row": "middle",
+              "x": 45,
+              "y": 151.86666870117188,
+              "width": 172,
+              "height": 40,
+              "right": 217,
+              "bottom": 191.86666870117188,
+              "scrollWidth": 395,
+              "clientWidth": 172,
+              "controls": [
+                {
+                  "name": "Undo changes",
+                  "x": 45,
+                  "y": 151.86666870117188,
+                  "width": 124.55000305175781,
+                  "height": 40,
+                  "right": 169.5500030517578,
+                  "bottom": 191.86666870117188,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "0",
+                  "text": [
+                    {
+                      "value": "Undo changes",
+                      "x": 62,
+                      "y": 163.36666870117188,
+                      "width": 90.55000305175781,
+                      "height": 17,
+                      "right": 152.5500030517578,
+                      "bottom": 180.36666870117188
+                    }
+                  ]
+                },
+                {
+                  "name": "Redo changes",
+                  "x": 173.5500030517578,
+                  "y": 151.86666870117188,
+                  "width": 123.89999389648438,
+                  "height": 40,
+                  "right": 297.4499969482422,
+                  "bottom": 191.86666870117188,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "0",
+                  "text": [
+                    {
+                      "value": "Redo changes",
+                      "x": 190.5500030517578,
+                      "y": 163.36666870117188,
+                      "width": 89.89999389648438,
+                      "height": 17,
+                      "right": 280.4499969482422,
+                      "bottom": 180.36666870117188
+                    }
+                  ]
+                },
+                {
+                  "name": "Share document",
+                  "x": 301.45001220703125,
+                  "y": 151.86666870117188,
+                  "width": 138.10000610351562,
+                  "height": 40,
+                  "right": 439.5500183105469,
+                  "bottom": 191.86666870117188,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "0",
+                  "text": [
+                    {
+                      "value": "Share document",
+                      "x": 318.45001220703125,
+                      "y": 163.36666870117188,
+                      "width": 104.10000610351562,
+                      "height": 17,
+                      "right": 422.5500183105469,
+                      "bottom": 180.36666870117188
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "revealed": {
+            "right": 224.5500030517578,
+            "surfaceRight": 225,
+            "hit": true,
+            "pageY": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "firefox actual enlarged text and forced-color capability",
+      "status": "PASS",
+      "data": {
+        "data": [
+          {
+            "row": "leading",
+            "x": 37,
+            "y": 578.5333251953125,
+            "width": 110.60000610351562,
+            "height": 184,
+            "right": 147.60000610351562,
+            "bottom": 762.5333251953125,
+            "scrollWidth": 218,
+            "clientWidth": 111,
+            "controls": [
+              {
+                "name": "Rückgängig machen",
+                "x": 37,
+                "y": 578.5333251953125,
+                "width": 110.60000610351562,
+                "height": 40,
+                "right": 147.60000610351562,
+                "bottom": 618.5333251953125,
+                "fontSize": "28px",
+                "minWidth": "48px",
+                "flexShrink": "1",
+                "text": [
+                  {
+                    "value": "Rückgängig machen",
+                    "x": -36.78334045410156,
+                    "y": 582.0333251953125,
+                    "width": 258.16668701171875,
+                    "height": 33,
+                    "right": 221.3833465576172,
+                    "bottom": 615.0333251953125
+                  }
+                ]
+              },
+              {
+                "name": "Wiederherstellen",
+                "x": 37,
+                "y": 626.5333251953125,
+                "width": 110.60000610351562,
+                "height": 40,
+                "right": 147.60000610351562,
+                "bottom": 666.5333251953125,
+                "fontSize": "28px",
+                "minWidth": "48px",
+                "flexShrink": "1",
+                "text": [
+                  {
+                    "value": "Wiederherstellen",
+                    "x": -15.050003051757812,
+                    "y": 630.0333251953125,
+                    "width": 214.7166748046875,
+                    "height": 33,
+                    "right": 199.6666717529297,
+                    "bottom": 663.0333251953125
+                  }
+                ]
+              },
+              {
+                "name": "Докладні налаштування",
+                "x": 37,
+                "y": 674.5333251953125,
+                "width": 110.60000610351562,
+                "height": 40,
+                "right": 147.60000610351562,
+                "bottom": 714.5333251953125,
+                "fontSize": "28px",
+                "minWidth": "48px",
+                "flexShrink": "1",
+                "text": [
+                  {
+                    "value": "Докладні налаштування",
+                    "x": -70.88333129882812,
+                    "y": 678.0333251953125,
+                    "width": 326.3666687011719,
+                    "height": 33,
+                    "right": 255.48333740234375,
+                    "bottom": 711.0333251953125
+                  }
+                ]
+              },
+              {
+                "name": "حفظ المستند",
+                "x": 37,
+                "y": 722.5333251953125,
+                "width": 110.60000610351562,
+                "height": 40,
+                "right": 147.60000610351562,
+                "bottom": 762.5333251953125,
+                "fontSize": "28px",
+                "minWidth": "48px",
+                "flexShrink": "1",
+                "text": [
+                  {
+                    "value": "حفظ المستند",
+                    "x": 39.18333435058594,
+                    "y": 726.0333251953125,
+                    "width": 106.25,
+                    "height": 33,
+                    "right": 145.43333435058594,
+                    "bottom": 759.0333251953125
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "row": "primary",
+            "x": 151.60000610351562,
+            "y": 650.5333251953125,
+            "width": 128.81666564941406,
+            "height": 40,
+            "right": 280.4166717529297,
+            "bottom": 690.5333251953125,
+            "scrollWidth": 129,
+            "clientWidth": 129,
+            "controls": [
+              {
+                "name": "Publish",
+                "x": 151.60000610351562,
+                "y": 650.5333251953125,
+                "width": 128.81666564941406,
+                "height": 40,
+                "right": 280.4166717529297,
+                "bottom": 690.5333251953125,
+                "fontSize": "28px",
+                "minWidth": "48px",
+                "flexShrink": "1",
+                "text": [
+                  {
+                    "value": "Publish",
+                    "x": 168.60000610351562,
+                    "y": 654.0333251953125,
+                    "width": 94.81666564941406,
+                    "height": 33,
+                    "right": 263.4166717529297,
+                    "bottom": 687.0333251953125
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "row": "trailing",
+            "x": 284.41668701171875,
+            "y": 650.5333251953125,
+            "width": 110.59999084472656,
+            "height": 40,
+            "right": 395.0166778564453,
+            "bottom": 690.5333251953125,
+            "scrollWidth": 111,
+            "clientWidth": 111,
+            "controls": [
+              {
+                "name": "Settings",
+                "x": 284.41668701171875,
+                "y": 650.5333251953125,
+                "width": 110.59999084472656,
+                "height": 40,
+                "right": 395.0166778564453,
+                "bottom": 690.5333251953125,
+                "fontSize": "28px",
+                "minWidth": "48px",
+                "flexShrink": "1",
+                "text": [
+                  {
+                    "value": "Settings",
+                    "x": 287.1333312988281,
+                    "y": 654.0333251953125,
+                    "width": 105.18333435058594,
+                    "height": 33,
+                    "right": 392.31666564941406,
+                    "bottom": 687.0333251953125
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "forced": {
+          "matches": true,
+          "support": true,
+          "native": "rgb(0, 0, 0)",
+          "subject": "rgb(255, 255, 255)",
+          "outline": "rgb(0, 0, 0)"
+        }
+      }
+    },
+    {
+      "name": "webkit full axe attribution and scoped theme scans",
+      "status": "PASS",
+      "data": [
+        {
+          "q": "scene=colors",
+          "all": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "tags": [
+                "cat.color",
+                "wcag2aa",
+                "wcag143",
+                "TTv5",
+                "TT13.c",
+                "EN-301-549",
+                "EN-9.1.4.3",
+                "ACT",
+                "RGAAv4",
+                "RGAA-3.2.1"
+              ],
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+              "nodes": [
+                {
+                  "any": [
+                    {
+                      "id": "color-contrast",
+                      "data": {
+                        "fgColor": "#ff0000",
+                        "bgColor": "#ffff00",
+                        "contrastRatio": 3.72,
+                        "fontSize": "8.3pt (11px)",
+                        "fontWeight": "normal",
+                        "messageKey": null,
+                        "expectedContrastRatio": "4.5:1"
+                      },
+                      "relatedNodes": [
+                        {
+                          "html": "<button id=\"native-fc\" style=\"color: red; background: yellow;\">Native forced color</button>",
+                          "target": [
+                            "#native-fc"
+                          ]
+                        }
+                      ],
+                      "impact": "serious",
+                      "message": "Element has insufficient color contrast of 3.72 (foreground color: #ff0000, background color: #ffff00, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+                    }
+                  ],
+                  "all": [],
+                  "none": [],
+                  "impact": "serious",
+                  "html": "<button id=\"native-fc\" style=\"color: red; background: yellow;\">Native forced color</button>",
+                  "target": [
+                    "#native-fc"
+                  ],
+                  "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.72 (foreground color: #ff0000, background color: #ffff00, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            }
+          ],
+          "toolbar": [],
+          "roles": "- toolbar \"Color commands\":\n  - button \"Standard action\"\n  - button \"Selected action\" [pressed]\n  - button \"Unselected action\"\n  - button \"Disabled action\" [disabled]\n  - button \"Text action\"\n  - separator\n  - button \"Create\""
+        },
+        {
+          "q": "scene=colors&dark=1&color=vibrant&brand=custom",
+          "all": [
+            {
+              "id": "color-contrast",
+              "impact": "serious",
+              "tags": [
+                "cat.color",
+                "wcag2aa",
+                "wcag143",
+                "TTv5",
+                "TT13.c",
+                "EN-301-549",
+                "EN-9.1.4.3",
+                "ACT",
+                "RGAAv4",
+                "RGAA-3.2.1"
+              ],
+              "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+              "help": "Elements must meet minimum color contrast ratio thresholds",
+              "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+              "nodes": [
+                {
+                  "any": [
+                    {
+                      "id": "color-contrast",
+                      "data": {
+                        "fgColor": "#ff0000",
+                        "bgColor": "#ffff00",
+                        "contrastRatio": 3.72,
+                        "fontSize": "8.3pt (11px)",
+                        "fontWeight": "normal",
+                        "messageKey": null,
+                        "expectedContrastRatio": "4.5:1"
+                      },
+                      "relatedNodes": [
+                        {
+                          "html": "<button id=\"native-fc\" style=\"color: red; background: yellow;\">Native forced color</button>",
+                          "target": [
+                            "#native-fc"
+                          ]
+                        }
+                      ],
+                      "impact": "serious",
+                      "message": "Element has insufficient color contrast of 3.72 (foreground color: #ff0000, background color: #ffff00, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+                    }
+                  ],
+                  "all": [],
+                  "none": [],
+                  "impact": "serious",
+                  "html": "<button id=\"native-fc\" style=\"color: red; background: yellow;\">Native forced color</button>",
+                  "target": [
+                    "#native-fc"
+                  ],
+                  "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.72 (foreground color: #ff0000, background color: #ffff00, font size: 8.3pt (11px), font weight: normal). Expected contrast ratio of 4.5:1"
+                }
+              ]
+            }
+          ],
+          "toolbar": [],
+          "roles": "- toolbar \"Color commands\":\n  - button \"Standard action\"\n  - button \"Selected action\" [pressed]\n  - button \"Unselected action\"\n  - button \"Disabled action\" [disabled]\n  - button \"Text action\"\n  - separator\n  - button \"Create\""
+        }
+      ]
+    },
+    {
+      "name": "webkit constrained-label same-width attribution controls",
+      "status": "PASS",
+      "data": [
+        {
+          "label": "same-width",
+          "q": "scene=compare&width=220",
+          "data": [
+            {
+              "row": "middle",
+              "x": 44,
+              "y": 160.78125,
+              "width": 172,
+              "height": 40,
+              "right": 216,
+              "bottom": 200.78125,
+              "scrollWidth": 196,
+              "clientWidth": 172,
+              "controls": [
+                {
+                  "name": "Undo changes",
+                  "x": 44,
+                  "y": 160.78125,
+                  "width": 53.734375,
+                  "height": 40,
+                  "right": 97.734375,
+                  "bottom": 200.78125,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Undo changes",
+                      "x": 25.601181030273438,
+                      "y": 172.578125,
+                      "width": 90.53201293945312,
+                      "height": 16.40625,
+                      "right": 116.13319396972656,
+                      "bottom": 188.984375
+                    }
+                  ]
+                },
+                {
+                  "name": "Redo changes",
+                  "x": 101.734375,
+                  "y": 160.78125,
+                  "width": 53.59375,
+                  "height": 40,
+                  "right": 155.328125,
+                  "bottom": 200.78125,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Redo changes",
+                      "x": 83.59434509277344,
+                      "y": 172.578125,
+                      "width": 89.88943481445312,
+                      "height": 16.40625,
+                      "right": 173.48377990722656,
+                      "bottom": 188.984375
+                    }
+                  ]
+                },
+                {
+                  "name": "Share document",
+                  "x": 159.328125,
+                  "y": 160.78125,
+                  "width": 56.6875,
+                  "height": 40,
+                  "right": 216.015625,
+                  "bottom": 200.78125,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Share document",
+                      "x": 135.64181518554688,
+                      "y": 172.578125,
+                      "width": 104.07574462890625,
+                      "height": 16.40625,
+                      "right": 239.71755981445312,
+                      "bottom": 188.984375
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "row": "bare-flex",
+              "x": 20,
+              "y": 308.59375,
+              "width": 174,
+              "height": 42,
+              "right": 194,
+              "bottom": 350.59375,
+              "scrollWidth": 196,
+              "clientWidth": 172,
+              "controls": [
+                {
+                  "name": "Undo changes",
+                  "x": 21,
+                  "y": 309.59375,
+                  "width": 53.734375,
+                  "height": 40,
+                  "right": 74.734375,
+                  "bottom": 349.59375,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Undo changes",
+                      "x": 2.6011810302734375,
+                      "y": 321.390625,
+                      "width": 90.53201293945312,
+                      "height": 16.40625,
+                      "right": 93.13319396972656,
+                      "bottom": 337.796875
+                    }
+                  ]
+                },
+                {
+                  "name": "Redo changes",
+                  "x": 78.734375,
+                  "y": 309.59375,
+                  "width": 53.59375,
+                  "height": 40,
+                  "right": 132.328125,
+                  "bottom": 349.59375,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Redo changes",
+                      "x": 60.59434509277344,
+                      "y": 321.390625,
+                      "width": 89.88943481445312,
+                      "height": 16.40625,
+                      "right": 150.48377990722656,
+                      "bottom": 337.796875
+                    }
+                  ]
+                },
+                {
+                  "name": "Share document",
+                  "x": 136.328125,
+                  "y": 309.59375,
+                  "width": 56.6875,
+                  "height": 40,
+                  "right": 193.015625,
+                  "bottom": 349.59375,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Share document",
+                      "x": 112.64180755615234,
+                      "y": 321.390625,
+                      "width": 104.07575225830078,
+                      "height": 16.40625,
+                      "right": 216.71755981445312,
+                      "bottom": 337.796875
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "row": "native-flex",
+              "x": 20,
+              "y": 478.5,
+              "width": 174,
+              "height": 50,
+              "right": 194,
+              "bottom": 528.5,
+              "scrollWidth": 292,
+              "clientWidth": 172,
+              "controls": [
+                {
+                  "name": "Undo changes",
+                  "x": 21,
+                  "y": 479.5,
+                  "width": 91.515625,
+                  "height": 48,
+                  "right": 112.515625,
+                  "bottom": 527.5,
+                  "fontSize": "11px",
+                  "minWidth": "auto",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Undo changes",
+                      "x": 29.001708984375,
+                      "y": 496.5224609375,
+                      "width": 75.51220703125,
+                      "height": 12.955078125,
+                      "right": 104.513916015625,
+                      "bottom": 509.4775390625
+                    }
+                  ]
+                },
+                {
+                  "name": "Redo changes",
+                  "x": 116.515625,
+                  "y": 479.5,
+                  "width": 90.296875,
+                  "height": 48,
+                  "right": 206.8125,
+                  "bottom": 527.5,
+                  "fontSize": "11px",
+                  "minWidth": "auto",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Redo changes",
+                      "x": 124.517578125,
+                      "y": 496.5224609375,
+                      "width": 74.29296875,
+                      "height": 12.955078125,
+                      "right": 198.810546875,
+                      "bottom": 509.4775390625
+                    }
+                  ]
+                },
+                {
+                  "name": "Share document",
+                  "x": 210.8125,
+                  "y": 479.5,
+                  "width": 101.96875,
+                  "height": 48,
+                  "right": 312.78125,
+                  "bottom": 527.5,
+                  "fontSize": "11px",
+                  "minWidth": "auto",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Share document",
+                      "x": 218.8173828125,
+                      "y": 496.5224609375,
+                      "width": 85.958984375,
+                      "height": 12.955078125,
+                      "right": 304.7763671875,
+                      "bottom": 509.4775390625
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "row": "native-48-flex",
+              "x": 20,
+              "y": 656.40625,
+              "width": 174,
+              "height": 50,
+              "right": 194,
+              "bottom": 706.40625,
+              "scrollWidth": 208,
+              "clientWidth": 172,
+              "controls": [
+                {
+                  "name": "Undo changes",
+                  "x": 21,
+                  "y": 657.40625,
+                  "width": 53.15625,
+                  "height": 48,
+                  "right": 74.15625,
+                  "bottom": 705.40625,
+                  "fontSize": "11px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Undo changes",
+                      "x": 29,
+                      "y": 674.4287109375,
+                      "width": 75.51220703125,
+                      "height": 12.955078125,
+                      "right": 104.51220703125,
+                      "bottom": 687.3837890625
+                    }
+                  ]
+                },
+                {
+                  "name": "Redo changes",
+                  "x": 78.15625,
+                  "y": 657.40625,
+                  "width": 52.546875,
+                  "height": 48,
+                  "right": 130.703125,
+                  "bottom": 705.40625,
+                  "fontSize": "11px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Redo changes",
+                      "x": 86.15625,
+                      "y": 674.4287109375,
+                      "width": 74.29296875,
+                      "height": 12.955078125,
+                      "right": 160.44921875,
+                      "bottom": 687.3837890625
+                    }
+                  ]
+                },
+                {
+                  "name": "Share document",
+                  "x": 134.703125,
+                  "y": 657.40625,
+                  "width": 58.296875,
+                  "height": 48,
+                  "right": 193,
+                  "bottom": 705.40625,
+                  "fontSize": "11px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Share document",
+                      "x": 142.703125,
+                      "y": 674.4287109375,
+                      "width": 85.958984375,
+                      "height": 12.955078125,
+                      "right": 228.662109375,
+                      "bottom": 687.3837890625
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "roomy",
+          "q": "scene=layout&width=650&long=1&floating=1&english=1",
+          "data": [
+            {
+              "row": "middle",
+              "x": 45,
+              "y": 150.1875,
+              "width": 394.515625,
+              "height": 40,
+              "right": 439.515625,
+              "bottom": 190.1875,
+              "scrollWidth": 395,
+              "clientWidth": 395,
+              "controls": [
+                {
+                  "name": "Undo changes",
+                  "x": 45,
+                  "y": 150.1875,
+                  "width": 124.546875,
+                  "height": 40,
+                  "right": 169.546875,
+                  "bottom": 190.1875,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Undo changes",
+                      "x": 62.00743103027344,
+                      "y": 161.984375,
+                      "width": 90.53201293945312,
+                      "height": 16.40625,
+                      "right": 152.53944396972656,
+                      "bottom": 178.390625
+                    }
+                  ]
+                },
+                {
+                  "name": "Redo changes",
+                  "x": 173.546875,
+                  "y": 150.1875,
+                  "width": 123.890625,
+                  "height": 40,
+                  "right": 297.4375,
+                  "bottom": 190.1875,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Redo changes",
+                      "x": 190.54747009277344,
+                      "y": 161.984375,
+                      "width": 89.88941955566406,
+                      "height": 16.40625,
+                      "right": 280.4368896484375,
+                      "bottom": 178.390625
+                    }
+                  ]
+                },
+                {
+                  "name": "Share document",
+                  "x": 301.4375,
+                  "y": 150.1875,
+                  "width": 138.078125,
+                  "height": 40,
+                  "right": 439.515625,
+                  "bottom": 190.1875,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "1",
+                  "text": [
+                    {
+                      "value": "Share document",
+                      "x": 318.4386901855469,
+                      "y": 161.984375,
+                      "width": 104.07574462890625,
+                      "height": 16.40625,
+                      "right": 422.5144348144531,
+                      "bottom": 178.390625
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "label": "noshink",
+          "q": "scene=layout&width=220&long=1&floating=1&english=1&noshink=1",
+          "data": [
+            {
+              "row": "middle",
+              "x": 45,
+              "y": 150.1875,
+              "width": 172,
+              "height": 40,
+              "right": 217,
+              "bottom": 190.1875,
+              "scrollWidth": 395,
+              "clientWidth": 172,
+              "controls": [
+                {
+                  "name": "Undo changes",
+                  "x": 45,
+                  "y": 150.1875,
+                  "width": 124.546875,
+                  "height": 40,
+                  "right": 169.546875,
+                  "bottom": 190.1875,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "0",
+                  "text": [
+                    {
+                      "value": "Undo changes",
+                      "x": 62.00743103027344,
+                      "y": 161.984375,
+                      "width": 90.53201293945312,
+                      "height": 16.40625,
+                      "right": 152.53944396972656,
+                      "bottom": 178.390625
+                    }
+                  ]
+                },
+                {
+                  "name": "Redo changes",
+                  "x": 173.546875,
+                  "y": 150.1875,
+                  "width": 123.890625,
+                  "height": 40,
+                  "right": 297.4375,
+                  "bottom": 190.1875,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "0",
+                  "text": [
+                    {
+                      "value": "Redo changes",
+                      "x": 190.54747009277344,
+                      "y": 161.984375,
+                      "width": 89.88941955566406,
+                      "height": 16.40625,
+                      "right": 280.4368896484375,
+                      "bottom": 178.390625
+                    }
+                  ]
+                },
+                {
+                  "name": "Share document",
+                  "x": 301.4375,
+                  "y": 150.1875,
+                  "width": 138.078125,
+                  "height": 40,
+                  "right": 439.515625,
+                  "bottom": 190.1875,
+                  "fontSize": "14px",
+                  "minWidth": "48px",
+                  "flexShrink": "0",
+                  "text": [
+                    {
+                      "value": "Share document",
+                      "x": 318.4386901855469,
+                      "y": 161.984375,
+                      "width": 104.07574462890625,
+                      "height": 16.40625,
+                      "right": 422.5144348144531,
+                      "bottom": 178.390625
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "revealed": {
+            "right": 225.515625,
+            "surfaceRight": 225,
+            "hit": true,
+            "pageY": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "webkit actual enlarged text and forced-color capability",
+      "status": "PASS",
+      "data": {
+        "data": [
+          {
+            "row": "leading",
+            "x": 37,
+            "y": 575.5,
+            "width": 110.578125,
+            "height": 184,
+            "right": 147.578125,
+            "bottom": 759.5,
+            "scrollWidth": 218,
+            "clientWidth": 111,
+            "controls": [
+              {
+                "name": "Rückgängig machen",
+                "x": 37,
+                "y": 575.5,
+                "width": 110.578125,
+                "height": 40,
+                "right": 147.578125,
+                "bottom": 615.5,
+                "fontSize": "28px",
+                "minWidth": "48px",
+                "flexShrink": "1",
+                "text": [
+                  {
+                    "value": "Rückgängig machen",
+                    "x": -36.790802001953125,
+                    "y": 579.09375,
+                    "width": 258.17535400390625,
+                    "height": 32.8125,
+                    "right": 221.38455200195312,
+                    "bottom": 611.90625
+                  }
+                ]
+              },
+              {
+                "name": "Wiederherstellen",
+                "x": 37,
+                "y": 623.5,
+                "width": 110.578125,
+                "height": 40,
+                "right": 147.578125,
+                "bottom": 663.5,
+                "fontSize": "28px",
+                "minWidth": "48px",
+                "flexShrink": "1",
+                "text": [
+                  {
+                    "value": "Wiederherstellen",
+                    "x": -15.0550537109375,
+                    "y": 627.09375,
+                    "width": 214.703857421875,
+                    "height": 32.8125,
+                    "right": 199.6488037109375,
+                    "bottom": 659.90625
+                  }
+                ]
+              },
+              {
+                "name": "Докладні налаштування",
+                "x": 37,
+                "y": 671.5,
+                "width": 110.578125,
+                "height": 40,
+                "right": 147.578125,
+                "bottom": 711.5,
+                "fontSize": "28px",
+                "minWidth": "48px",
+                "flexShrink": "1",
+                "text": [
+                  {
+                    "value": "Докладні налаштування",
+                    "x": -70.8724365234375,
+                    "y": 675.09375,
+                    "width": 326.322998046875,
+                    "height": 32.8125,
+                    "right": 255.4505615234375,
+                    "bottom": 707.90625
+                  }
+                ]
+              },
+              {
+                "name": "حفظ المستند",
+                "x": 37,
+                "y": 719.5,
+                "width": 110.578125,
+                "height": 40,
+                "right": 147.578125,
+                "bottom": 759.5,
+                "fontSize": "28px",
+                "minWidth": "48px",
+                "flexShrink": "1",
+                "text": [
+                  {
+                    "value": "حفظ المستند",
+                    "x": 16.533363342285156,
+                    "y": 723.09375,
+                    "width": 151.52703857421875,
+                    "height": 32.8125,
+                    "right": 168.0604019165039,
+                    "bottom": 755.90625
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "row": "primary",
+            "x": 151.578125,
+            "y": 647.5,
+            "width": 128.828125,
+            "height": 40,
+            "right": 280.40625,
+            "bottom": 687.5,
+            "scrollWidth": 129,
+            "clientWidth": 129,
+            "controls": [
+              {
+                "name": "Publish",
+                "x": 151.578125,
+                "y": 647.5,
+                "width": 128.828125,
+                "height": 40,
+                "right": 280.40625,
+                "bottom": 687.5,
+                "fontSize": "28px",
+                "minWidth": "48px",
+                "flexShrink": "1",
+                "text": [
+                  {
+                    "value": "Publish",
+                    "x": 168.58224487304688,
+                    "y": 651.09375,
+                    "width": 94.81988525390625,
+                    "height": 32.8125,
+                    "right": 263.4021301269531,
+                    "bottom": 683.90625
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "row": "trailing",
+            "x": 284.40625,
+            "y": 647.5,
+            "width": 110.59375,
+            "height": 40,
+            "right": 395,
+            "bottom": 687.5,
+            "scrollWidth": 111,
+            "clientWidth": 111,
+            "controls": [
+              {
+                "name": "Settings",
+                "x": 284.40625,
+                "y": 647.5,
+                "width": 110.59375,
+                "height": 40,
+                "right": 395,
+                "bottom": 687.5,
+                "fontSize": "28px",
+                "minWidth": "48px",
+                "flexShrink": "1",
+                "text": [
+                  {
+                    "value": "Settings",
+                    "x": 287.10040283203125,
+                    "y": 651.09375,
+                    "width": 105.2054443359375,
+                    "height": 32.8125,
+                    "right": 392.30584716796875,
+                    "bottom": 683.90625
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "forced": {
+          "matches": true,
+          "support": false,
+          "native": "rgb(255, 0, 0)",
+          "subject": "rgb(255, 255, 255)",
+          "outline": "rgb(0, 0, 0)"
+        }
+      }
+    },
+    {
+      "name": "emulated touch activation and actual CSS viewport",
+      "status": "PASS",
+      "data": {
+        "vp": {
+          "innerWidth": 390,
+          "clientWidth": 390,
+          "scrollWidth": 390
+        },
+        "events": [
+          {
+            "name": "Two",
+            "at": 882.3000000119209
+          },
+          {
+            "name": "One",
+            "at": 932
+          }
+        ]
+      }
+    }
+  ],
+  "consoleLog": []
+}

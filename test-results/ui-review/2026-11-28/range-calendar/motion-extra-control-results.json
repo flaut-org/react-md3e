@@ -1,0 +1,323 @@
+[
+  {
+    "name": "dark-narrow-reduced-no-capture",
+    "config": {
+      "scheme": "dark",
+      "parentWidth": 320,
+      "reduce": true
+    },
+    "before": {
+      "1": {
+        "x": 28,
+        "y": 189,
+        "width": 296,
+        "height": 288
+      },
+      "2": {
+        "x": 28,
+        "y": 605,
+        "width": 296,
+        "height": 288
+      }
+    },
+    "rules": [
+      {
+        "id": "envelope1",
+        "kind": "range",
+        "target": "incoming1",
+        "metric": "x",
+        "min": 28,
+        "max": 324
+      },
+      {
+        "id": "y1",
+        "kind": "range",
+        "target": "incoming1",
+        "metric": "y",
+        "min": 189,
+        "max": 189
+      },
+      {
+        "id": "width1",
+        "kind": "range",
+        "target": "incoming1",
+        "metric": "width",
+        "min": 296,
+        "max": 296
+      },
+      {
+        "id": "coupled-day1",
+        "kind": "containment",
+        "target": "day1",
+        "boundary": "incoming1"
+      },
+      {
+        "id": "fixed-header-x1",
+        "kind": "range",
+        "target": "header1",
+        "metric": "x",
+        "min": 28,
+        "max": 28
+      },
+      {
+        "id": "fixed-header-y1",
+        "kind": "range",
+        "target": "header1",
+        "metric": "y",
+        "min": 85,
+        "max": 85
+      },
+      {
+        "id": "fixed-header-width1",
+        "kind": "range",
+        "target": "header1",
+        "metric": "width",
+        "min": 296,
+        "max": 296
+      },
+      {
+        "id": "fixed-header-height1",
+        "kind": "range",
+        "target": "header1",
+        "metric": "height",
+        "min": 56,
+        "max": 56
+      },
+      {
+        "id": "fixed-weekdays-x1",
+        "kind": "range",
+        "target": "weekdays1",
+        "metric": "x",
+        "min": 28,
+        "max": 28
+      },
+      {
+        "id": "fixed-weekdays-y1",
+        "kind": "range",
+        "target": "weekdays1",
+        "metric": "y",
+        "min": 141,
+        "max": 141
+      },
+      {
+        "id": "fixed-weekdays-width1",
+        "kind": "range",
+        "target": "weekdays1",
+        "metric": "width",
+        "min": 296,
+        "max": 296
+      },
+      {
+        "id": "fixed-weekdays-height1",
+        "kind": "range",
+        "target": "weekdays1",
+        "metric": "height",
+        "min": 48,
+        "max": 48
+      },
+      {
+        "id": "envelope2",
+        "kind": "range",
+        "target": "incoming2",
+        "metric": "x",
+        "min": 28,
+        "max": 324
+      },
+      {
+        "id": "y2",
+        "kind": "range",
+        "target": "incoming2",
+        "metric": "y",
+        "min": 605,
+        "max": 605
+      },
+      {
+        "id": "width2",
+        "kind": "range",
+        "target": "incoming2",
+        "metric": "width",
+        "min": 296,
+        "max": 296
+      },
+      {
+        "id": "coupled-day2",
+        "kind": "containment",
+        "target": "day2",
+        "boundary": "incoming2"
+      },
+      {
+        "id": "fixed-header-x2",
+        "kind": "range",
+        "target": "header2",
+        "metric": "x",
+        "min": 28,
+        "max": 28
+      },
+      {
+        "id": "fixed-header-y2",
+        "kind": "range",
+        "target": "header2",
+        "metric": "y",
+        "min": 501,
+        "max": 501
+      },
+      {
+        "id": "fixed-header-width2",
+        "kind": "range",
+        "target": "header2",
+        "metric": "width",
+        "min": 296,
+        "max": 296
+      },
+      {
+        "id": "fixed-header-height2",
+        "kind": "range",
+        "target": "header2",
+        "metric": "height",
+        "min": 56,
+        "max": 56
+      },
+      {
+        "id": "fixed-weekdays-x2",
+        "kind": "range",
+        "target": "weekdays2",
+        "metric": "x",
+        "min": 28,
+        "max": 28
+      },
+      {
+        "id": "fixed-weekdays-y2",
+        "kind": "range",
+        "target": "weekdays2",
+        "metric": "y",
+        "min": 557,
+        "max": 557
+      },
+      {
+        "id": "fixed-weekdays-width2",
+        "kind": "range",
+        "target": "weekdays2",
+        "metric": "width",
+        "min": 296,
+        "max": 296
+      },
+      {
+        "id": "fixed-weekdays-height2",
+        "kind": "range",
+        "target": "weekdays2",
+        "metric": "height",
+        "min": 48,
+        "max": 48
+      }
+    ],
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "envelope1",
+          "samples": 50
+        },
+        {
+          "rule": "y1",
+          "samples": 50
+        },
+        {
+          "rule": "width1",
+          "samples": 50
+        },
+        {
+          "rule": "coupled-day1",
+          "samples": 50
+        },
+        {
+          "rule": "fixed-header-x1",
+          "samples": 50
+        },
+        {
+          "rule": "fixed-header-y1",
+          "samples": 50
+        },
+        {
+          "rule": "fixed-header-width1",
+          "samples": 50
+        },
+        {
+          "rule": "fixed-header-height1",
+          "samples": 50
+        },
+        {
+          "rule": "fixed-weekdays-x1",
+          "samples": 50
+        },
+        {
+          "rule": "fixed-weekdays-y1",
+          "samples": 50
+        },
+        {
+          "rule": "fixed-weekdays-width1",
+          "samples": 50
+        },
+        {
+          "rule": "fixed-weekdays-height1",
+          "samples": 50
+        },
+        {
+          "rule": "envelope2",
+          "samples": 50
+        },
+        {
+          "rule": "y2",
+          "samples": 50
+        },
+        {
+          "rule": "width2",
+          "samples": 50
+        },
+        {
+          "rule": "coupled-day2",
+          "samples": 50
+        },
+        {
+          "rule": "fixed-header-x2",
+          "samples": 50
+        },
+        {
+          "rule": "fixed-header-y2",
+          "samples": 50
+        },
+        {
+          "rule": "fixed-header-width2",
+          "samples": 50
+        },
+        {
+          "rule": "fixed-header-height2",
+          "samples": 50
+        },
+        {
+          "rule": "fixed-weekdays-x2",
+          "samples": 50
+        },
+        {
+          "rule": "fixed-weekdays-y2",
+          "samples": 50
+        },
+        {
+          "rule": "fixed-weekdays-width2",
+          "samples": 50
+        },
+        {
+          "rule": "fixed-weekdays-height2",
+          "samples": 50
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 46.5,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "poses": [
+      0,
+      0
+    ]
+  }
+]

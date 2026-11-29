@@ -1,0 +1,141 @@
+[
+  {
+    "id": "SB-F01",
+    "component": "SplitButton",
+    "title": "SplitButton primary label overflows its surface when text is enlarged",
+    "category": "visual defect",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "A 240px fullWidth SplitButton with the recommended two-word label Schedule delivery and a start icon loses visible label/icon content when label typography grows from 14px to 28px. The primary surface remains190px while text grows to about221.9px and extends31.95px beyond its right edge, under the separate trailing action or onto the pale background. The same-width standalone Button reproduces this in all three engines. This is an established shared Button content-layout failure, not an independently demonstrated SplitButton-specific mechanism. Parent should consolidate with BTN-F02 and retain the SplitButton regression. The check enlarges supported typography tokens; it does not alone establish formal WCAG1.4.4 nonconformance because other browser zoom mechanisms were not assessed.",
+    "steps": [
+      "Serve the built package through the authorized diagnostic Vite service at127.0.0.1:6206.",
+      "Open /test-results/ui-review/2026-11-28/split-button/comparison.html in Chromium, Firefox or WebKit.",
+      "Compare the240px fullWidth pair at100% and200% label typography (14px\u219228px).",
+      "Inspect the same190px standalone Button control; compare the label Range rectangle with the actual button rectangle."
+    ],
+    "expected": "The leading label and icon remain legible within a coherent usable action surface when supported typography grows, or a documented intentional overflow/truncation strategy preserves the meaning and makes any hidden content discoverable. The trailing action remains separate and operable.",
+    "actual": "The pair and trailing action retain their width, but leading text and icon overflow the primary paint. The trailing action occludes the end of the text and white text outside the filled surface loses contrast. There is no ellipsis or focus disclosure. This also reproduces with the same-width standalone Button. Basic mouse/menu actions still work.",
+    "environment": {
+      "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "os": "macOS arm64",
+      "browsers": [
+        "Chromium156.0.8078.4",
+        "Firefox157.0",
+        "WebKit27.2"
+      ],
+      "viewport": "760\u00d7600",
+      "theme": "default light; small filled SplitButton;240px fullWidth pair;14px/28px label typography",
+      "fixture": "comparison-v1, built public package"
+    },
+    "invariantIds": [
+      "SB-L1",
+      "SB-V1"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/split-button/guidelines",
+        "note": "Rendered official guidance recommends a brief one/two-word leading label; the reproduction uses two words."
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+        "note": "Rationale for preserving readable enlarged text; this diagnostic alone is not a complete conformance test."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/split-button.md",
+        "note": "fullWidth/startIcon and inherited Button typography are public contracts."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/split-button/chromium-comparison.png",
+      "test-results/ui-review/2026-11-28/split-button/firefox-comparison.png",
+      "test-results/ui-review/2026-11-28/split-button/webkit-comparison.png",
+      "test-results/ui-review/2026-11-28/split-button/comparison.json",
+      "test-results/ui-review/2026-11-28/split-button/comparison-v1.tsx",
+      "test-results/ui-review/2026-11-28/split-button/comparison.mjs",
+      "test-results/ui-review/2026-11-28/split-button/boundary-3.png"
+    ],
+    "rootCause": "Shared Button styles use centered inline-flex content, whiteSpace:nowrap, a fixed visual block size and a label with no wrapping/overflow policy. SplitButton allocates the primary action with flex:1 and reserves a fixed trailing action; it does not supply a content-overflow strategy. Same-label/same-action-width standalone controls reproduce. Computed button overflow is visible; this is visual overflow/occlusion rather than an assumed overflow:hidden mechanism.",
+    "suggestedSolution": "Resolve the content-layout/typography accommodation in the shared Button family, explicitly define behavior for constrained SplitButton primary actions, and retain both consumer regressions. Do not modify only this diagnostic width or hide text without an accessible discoverable overflow policy.",
+    "acceptanceCriteria": [
+      "The two-word label and start icon remain meaningfully readable at14px and28px in the240px pair fixture, or a reviewed documented alternative preserves access to the full label.",
+      "Primary content does not paint into the trailing action or become unreadable outside its action surface.",
+      "Independent actions,48px targets, logical Tab order,2px gap and native form semantics remain intact.",
+      "Verify normal/enlarged typography, constrained widths and RTL in Chromium, Firefox and WebKit."
+    ],
+    "regressionRecommendations": [
+      "Add a shared Button content-containment/overflow regression with actual label Range rectangles and viewed images.",
+      "Retain a SplitButton fullWidth regression with fixed trailing geometry, SVG start icon and two-word label at supported larger typography.",
+      "Use requirement IDs for these boundaries; do not rely on the existing short Send label viewport assertion."
+    ],
+    "affectedComponents": [
+      "Button",
+      "SplitButton"
+    ]
+  },
+  {
+    "id": "SB-I02",
+    "component": "SplitButton",
+    "title": "Investigate Firefox menu focus indication after switching from pointer to keyboard",
+    "category": "investigation",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "investigation",
+    "description": "When this SplitButton Menu is opened by mouse, Firefox157 keeps :focus-visible=false after actual ArrowDown or End keyboard navigation. The expected3px ring is absent; an8% highlighted background remains. Pure keyboard Tab\u2192open\u2192End has the ring. Chromium/WebKit show the ring in all compared paths. The observation is reproducible, but adequacy of the remaining highlight and attribution to browser/Base UI/Menu rather than SplitButton remain unresolved. It must not be presented as a confirmed accessibility or SplitButton defect.",
+    "steps": [
+      "Open harness-v4.html in Firefox157 with the isolated browser app-data directory documented in agent-brief.md.",
+      "Click More send options with the mouse and wait for entry motion to finish.",
+      "Press ArrowDown or End using real browser keyboard input.",
+      "Inspect actual focus, :focus-visible, outline and screenshot; compare keyboard Tab\u2192trailing\u2192ArrowDown\u2192End and Chromium/WebKit controls."
+    ],
+    "expected": "Switching to keyboard navigation gives a clearly perceivable current focus indication. The precise required form/contrast and responsible layer need confirmation with native and isolated Base UI controls.",
+    "actual": "The correct menuitem receives focus, but Firefox pointer-open\u2192keyboard paths report :focus-visible=false and no outline-style; only a faint highlighted state remains. Keyboard-open control and other engines render a3px outline.",
+    "environment": {
+      "os": "macOS arm64",
+      "browser": "Firefox157.0",
+      "controls": [
+        "Chromium156.0.8078.4",
+        "WebKit27.2"
+      ],
+      "viewport": "1000\u00d7820; resize control320\u00d7480",
+      "fixture": "harness-v4, built public SplitButton+Menu"
+    },
+    "invariantIds": [
+      "SB-V1",
+      "SB-I1",
+      "SB-N4"
+    ],
+    "sources": [
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+        "note": "Perceivable keyboard focus rationale; this observation alone does not prove nonconformance."
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
+        "note": "Meaningful state-indicator contrast needs a discriminating check."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/split-button/firefox-pointer-arrow.png",
+      "test-results/ui-review/2026-11-28/split-button/firefox-keyboard-end.png",
+      "test-results/ui-review/2026-11-28/split-button/chromium-pointer-arrow.png",
+      "test-results/ui-review/2026-11-28/split-button/focus-modality.json",
+      "test-results/ui-review/2026-11-28/split-button/focus-modality.mjs"
+    ],
+    "rootCause": "unknown; reproducible browser input-modality difference. Native/isolated Base UI controls and remaining-highlight adequacy were not established.",
+    "suggestedSolution": "Route to the Menu/browser-modality owner. Compare a native focus target and minimal Base UI Menu under the same real input, measure the remaining indicator contrast, then decide whether a Menu focus-indication fallback is required. Consolidate with any existing Menu finding; no independent SplitButton-specific fix is justified yet.",
+    "acceptanceCriteria": [
+      "Establish whether native Firefox or Base UI exhibits the same pointer-to-keyboard focus-visible behavior.",
+      "Assess whether the actual remaining highlight provides an adequate focus indication against adjacent colors.",
+      "If a library violation is confirmed, preserve real pointer\u2192keyboard navigation evidence and verify a fix independently in all three engines."
+    ],
+    "regressionRecommendations": [
+      "Include mixed pointer-open\u2192keyboard-arrow/End paths in focus-visibility coverage, in addition to pure keyboard focus assertions.",
+      "Inspect focus styles and native images; toBeFocused alone does not establish visible focus."
+    ],
+    "affectedComponents": [
+      "Menu",
+      "SplitButton"
+    ]
+  }
+]

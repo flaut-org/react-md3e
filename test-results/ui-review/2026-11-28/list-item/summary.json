@@ -1,0 +1,174 @@
+{
+  "component": "ListItem",
+  "slug": "list-item",
+  "overall": "FAIL",
+  "discoverySavedAt": "2026-11-28T22:24:35.298Z",
+  "firstUiCheckAt": "2026-11-28T22:28:52.268Z",
+  "finishedAt": "2026-11-28T22:46:12.375Z",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "browsers": [
+    {
+      "name": "Chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "Firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "WebKit",
+      "version": "27.2"
+    }
+  ],
+  "os": "macOS arm64",
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "note": "LI-001: accepted hidden prop does not suppress content/actions. Primary/default button, explicit submit, link Space/Enter/refocus, native download/target, selection controlled/readOnly/disabled and expansion cancellation/state cases otherwise passed.",
+      "evidence": "raw/audit-v2.json; raw/investigate-v3.json; raw/native-contract-check.json"
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "note": "LI-002 blocks supplementary input journey. Disclosure controlled/fixed/unmount/keepMounted/cancel/closing inert and rapid reversal passed in stated scope.",
+      "evidence": "raw/audit-v2.json; raw/investigate-v3.json; raw/*-rapid.json"
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "note": "LI-001 hidden content visibly present. Core token roles/shapes/media/normal states inspected; no Figma or approved pixel-baseline parity claimed. Font200 Avatar child clipping remains owner lead.",
+      "evidence": "images/chromium-static-desktop.png; images/chromium-hidden-option.png; raw/final-checks.json"
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "note": "LI-003 radio fade violates explicit reduce promise in all3. Disclosure normal all3 and Chromium reduce/standard dark RTL satisfy paired sampled contract with native frames viewed.",
+      "evidence": "raw/audit-v1.json; raw/final-checks.json; images/*native-contact*.png"
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "note": "LI-001 hidden rows occupy layout. Sampled disclosure panel/header/following relationships pass; wrapped text containment tested240px without page overflow.",
+      "evidence": "raw/audit-v1.json; raw/native-contract-check.json; raw/remaining-probes.json"
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "note": "LI-002 keyboard-unreachable textbox; LI-001 hidden content exposed. Corrected action/static/selection/disclosure axe scopes show0 violations, which do not detect this keyboard defect. Physical AT unverified.",
+      "evidence": "raw/investigate-v3.json; raw/audit-v2.json"
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "note": "LI-002 skips native input across all3. Action ordinary controls and typeahead/commit pass; WebKit native Tab preference discriminated with bare controls; its pointer-first full-keyboard model remains unverified.",
+      "evidence": "raw/investigate-v3.json; raw/remaining-probes.json"
+    },
+    {
+      "category": "Touch interaction",
+      "status": "UNVERIFIED",
+      "note": "Chromium emulated320px normal actions/selection/disclosure passed with actual innerWidth/clientWidth320 and48px slots. Disabled and hidden touch controls, long-press/cancel and physical devices not executed.",
+      "evidence": "raw/investigate-v3.json; images/chromium-touch-actions.png"
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "UNVERIFIED",
+      "note": "Default/long content240/180RTL,320px touch, font200 and nested overlays resized400×600 inspected. Font200 Avatar lettering clips; routed to owner with attribution unresolved in this audit. Other ListItem labels wrap and grow.",
+      "evidence": "raw/audit-v1.json; raw/remaining-probes.json; images/chromium-static-font200.png"
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "note": "LI-002 supplementary native input and LI-001 hidden native li contract. Constrained240px scroll/RTL nested Popover hit testing and Dialog→Popover action/resize passed; disabled areas inert with real mouse.",
+      "evidence": "raw/investigate-v3.json; raw/audit-v2.json"
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "note": "Settled material/forest light/dark and expressive-brand forced-colors roles checked; standard/expressive motion exercised. Live light↔dark transient legibility remains parent-relayed LI-H1 hypothesis, independently unexecuted here.",
+      "evidence": "raw/final-checks.json; images/chromium-static-dark-forest.png"
+    },
+    {
+      "category": "RTL",
+      "status": "UNVERIFIED",
+      "note": "Static mirrored slots, constrained RTL popover, forced-colors and standard dark disclosure spatial contract passed. Full RTL four-arrow/focus matrix not executed; do not inherit LTR checks.",
+      "evidence": "images/chromium-static-180-rtl.png; raw/final-checks.json; images/chromium-forced-colors-rtl.png"
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "note": "Narrow production fixture scope: HTTP200 server ListItem content; JS-disabled56/72/88px rows and styled actions; hydrated /lists no errors; streamed action/disclosure actual state and arrow response. No full deployment/browser SSR claim.",
+      "evidence": "raw/next-lists-server.html; raw/investigate-v3.json; raw/final-checks.json"
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "UNVERIFIED",
+      "note": "Server/static wrapper directives inspected and production server-created/streamed rows render; full package module graph/bundler/consumer validation was not rerun by this agent.",
+      "evidence": "packages/react-md3e/dist/components/list/list-item/list-item.component.js; raw/final-checks.json"
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "note": "LI-001/LI-002 and reduced radio fade reproduced Chromium156.0.8078.4/Firefox157.0/WebKit27.2 on macOSarm64. This is installed browser-engine evidence, not real iOS, Linux baseline or physical AT.",
+      "evidence": "raw/audit-v2.json; raw/investigate-v3.json; raw/final-checks.json"
+    }
+  ],
+  "findingsCount": 3,
+  "confirmedFindings": 3,
+  "newIndependentFindings": 2,
+  "duplicateContribution": "LI-003 consolidates with parent LIST-003",
+  "methodologyGaps": [
+    "Native hidden attribute forwarding needs actual native-control semantics, not attribute presence.",
+    "Action input navigation discovery must include ordinary inputs alongside checkbox/switch/radio and fresh keyboard entry.",
+    "Computed reduced-motion style on wrapper does not cover more-specific pseudo-elements.",
+    "Checkbox native input id/public callback mismatch invalidated v1 harness; preserved and corrected immutable v2.",
+    "WebKit native keyboard preference and normal hash-focus handoff require bare/native controls, not arbitrary sentinel or repeated-key assumptions.",
+    "Bundled ffmpeg1011 cannot decode captured VP9; use installed1013. RTL contact extraction must follow actual RTL location."
+  ],
+  "unverified": [
+    "Figma parity and canonical Linux baseline/human signoff; no baseline candidates or approval generated.",
+    "Physical touch, assistive technology and native mobile Safari/Firefox products.",
+    "Live theme-switch transient contrast LI-H1; no independent theme-switch run here.",
+    "Font200 Avatar child lettering clipping attribution; routed to Avatar owner.",
+    "Complete RTL keyboard matrix and disabled/hidden emulated-touch scenarios.",
+    "Whole package RSC/bundler/native-node graph validation, production performance/tree-shaking, velocity-preserving interruption.",
+    "WebKit pointer-first complete keyboard-access model beyond the native-control discrimination.",
+    "Earlier harness heading appears partially cropped in some screenshots; fresh geometry/control captures normal and ListItem content unaffected; cause not established."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/list-item/images/storybook-playground.png",
+    "test-results/ui-review/2026-11-28/list-item/images/chromium-static-desktop.png",
+    "test-results/ui-review/2026-11-28/list-item/images/chromium-static-180-rtl.png",
+    "test-results/ui-review/2026-11-28/list-item/images/chromium-static-font200.png",
+    "test-results/ui-review/2026-11-28/list-item/images/chromium-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/list-item/images/chromium-reduced-native-contact.png",
+    "test-results/ui-review/2026-11-28/list-item/images/firefox-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/list-item/images/webkit-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/list-item/images/native/chromium-normal-010.png",
+    "test-results/ui-review/2026-11-28/list-item/images/v2-chromium-actions.png",
+    "test-results/ui-review/2026-11-28/list-item/images/v2-chromium-selection.png",
+    "test-results/ui-review/2026-11-28/list-item/images/v2-chromium-nested-overlays.png",
+    "test-results/ui-review/2026-11-28/list-item/images/v2-firefox-actions.png",
+    "test-results/ui-review/2026-11-28/list-item/images/v2-webkit-nested-overlays.png",
+    "test-results/ui-review/2026-11-28/list-item/images/chromium-hidden-action.png",
+    "test-results/ui-review/2026-11-28/list-item/images/chromium-hidden-option.png",
+    "test-results/ui-review/2026-11-28/list-item/images/chromium-supplementary-input.png",
+    "test-results/ui-review/2026-11-28/list-item/images/chromium-forced-colors-rtl.png",
+    "test-results/ui-review/2026-11-28/list-item/images/chromium-touch-actions.png",
+    "test-results/ui-review/2026-11-28/list-item/images/input-keyboard-primary.png",
+    "test-results/ui-review/2026-11-28/list-item/images/input-keyboard-skipped.png",
+    "test-results/ui-review/2026-11-28/list-item/images/reverified-reduced-radio-native-contact.png",
+    "test-results/ui-review/2026-11-28/list-item/images/standard-dark-rtl-native-contact.png",
+    "test-results/ui-review/2026-11-28/list-item/images/standard-dark-rtl-native-contact-v2.png",
+    "test-results/ui-review/2026-11-28/list-item/images/production-next-lists.png",
+    "test-results/ui-review/2026-11-28/list-item/images/production-streaming.png",
+    "test-results/ui-review/2026-11-28/list-item/images/chromium-static-dark-forest.png",
+    "test-results/ui-review/2026-11-28/list-item/images/firefox-static-desktop.png",
+    "test-results/ui-review/2026-11-28/list-item/images/webkit-static-desktop.png",
+    "test-results/ui-review/2026-11-28/list-item/images/title-scroll-control-before.png",
+    "test-results/ui-review/2026-11-28/list-item/images/title-scroll-control-reset.png",
+    "test-results/ui-review/2026-11-28/list-item/images/input-keyboard-contact.png",
+    "test-results/ui-review/2026-11-28/list-item/images/native-contracts.png"
+  ],
+  "artifactPolicy": "Only component diagnostic directory changed. Local whole-source reference captures and server HTML are not proposed public issue attachments; publish scoped images/JSON listed by findings. No Issues posted by this agent."
+}

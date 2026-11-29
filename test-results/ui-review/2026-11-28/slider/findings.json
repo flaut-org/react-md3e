@@ -1,0 +1,225 @@
+[
+  {
+    "id": "SLIDER-F01",
+    "component": "Slider",
+    "title": "Slider track clicks bypass disabled fieldset state",
+    "category": "bug",
+    "severity": "high",
+    "priority": "P1",
+    "confidence": "confirmed",
+    "description": "A Slider outside the first legend of a disabled fieldset is still pointer operable. Its native range input correctly matches :disabled and is omitted from FormData, yet clicking the visible track updates the selected value and fires both consumer change and commit callbacks. A bare native range in the same fieldset remains unchanged. This also reproduces after dynamically disabling an enabled fieldset.",
+    "steps": [
+      "Render a named Slider with defaultValue={30} inside <fieldset disabled>, outside its first legend, alongside an ordinary input[type=range] with value30.",
+      "Click the Slider track at80% using a real pointer.",
+      "Inspect native input.matches(\":disabled\"), selected value, onChange/onChangeCommitted logs and FormData.",
+      "Enable the fieldset, select60, disable it again and click20%."
+    ],
+    "expected": "Both disabled descendants remain unchanged, invoke no user-change callbacks and are excluded from native submission. The first-legend exception and explicit disabled prop continue working.",
+    "actual": "Chromium156/Firefox157/WebKit27.2 all change30→80 and emit change(pointerdown,80) then commit(pointerup,80) despite effective native disabled state. Dynamic disabling still allows60→20. Bare native range remains30. Native Tab/Option-Tab correctly skips these inputs: this finding is a pointer bypass, not a claim of keyboard focusability.",
+    "environment": "macOS arm64; Chromium156.0.8078.4, Firefox157.0 with isolated CFFIXED_USER_HOME, WebKit27.2; built public package at HEAD7d51532; real coordinate mouse input.",
+    "invariantIds": [
+      "SL-05",
+      "SL-06",
+      "SL-18"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#enabling-and-disabling-form-controls:-the-disabled-attribute",
+        "note": "Native fieldset-disabled semantics; first-legend exemption included."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/slider.md#accessibility-forms-and-rendering",
+        "note": "Slider intentionally uses named native range inputs and supports native forms/disabled behavior."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/slider/images/fieldset-pointer-proof.png",
+      "test-results/ui-review/2026-11-28/slider/images/chromium-fieldset-disabled.png",
+      "test-results/ui-review/2026-11-28/slider/images/firefox-fieldset-disabled.png",
+      "test-results/ui-review/2026-11-28/slider/images/webkit-fieldset-disabled.png",
+      "test-results/ui-review/2026-11-28/slider/raw/core-results.json",
+      "test-results/ui-review/2026-11-28/slider/raw/last-evidence.json",
+      "test-results/ui-review/2026-11-28/slider/raw/final-controls.json",
+      "test-results/ui-review/2026-11-28/slider/scripts/audit-core.mjs"
+    ],
+    "rootCause": "The visible pointer interaction path does not respect the native input effective :disabled state inherited from fieldset. Exact internal cause is not established; explicit disabled prop is honored.",
+    "suggestedSolution": "Resolve effective disabled fieldset state for the interaction/presentation owner and suppress pointer changes/commits while disabled, including dynamic changes and the first-legend exception.",
+    "acceptanceCriteria": [
+      "Outside the first legend, pointer/touch/keyboard actions cannot change a Slider in a disabled fieldset or invoke change/commit callbacks.",
+      "Dynamic enable/disable transitions update interaction and disabled presentation consistently.",
+      "First-legend Sliders and explicitly enabled controls remain operable; explicit disabled remains inoperable.",
+      "Native form entries and accessible disabled state agree with visible state."
+    ],
+    "regressionRecommendations": [
+      "Add actual track-click and drag regressions beside Slider tests with bare native controls and first-legend positives.",
+      "Cover initial and dynamically toggled disabled fieldsets in all three browser engines.",
+      "Keep Tab/Option-Tab traversal and FormData checks separate from pointer checks; omission from submission alone did not catch this defect."
+    ],
+    "affectedComponents": [
+      "Slider"
+    ]
+  },
+  {
+    "id": "SLIDER-P01",
+    "component": "Slider",
+    "title": "Keep the built-in Slider caption readable near minimum-value indicators",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "With the ordinary visible Volume label and automatic value pill, selecting0 or a low value paints the pill over part of the built-in label. The effect is visible in the production Next Slider fixture as well as the isolated consumer. It is proposed as a readability improvement: no accessible official source establishes that a temporary value overlay must preserve the caption at every instant, and the native accessible name remains intact.",
+    "steps": [
+      "Open the production /sliders fixture and focus the Volume Slider.",
+      "Press Home and wait for the automatic0% pill to settle.",
+      "Observe that the pill covers the leading text of Volume."
+    ],
+    "expected": "Proposed design outcome: the built-in caption and current value both remain readable at min/low values, using reserved indicator space or a documented placement choice.",
+    "actual": "The settled pill partially obscures the caption at0; emulated touch at20 and the120px/long-label boundary also demonstrate overlap. This is not classified as a confirmed specification violation.",
+    "environment": "Built public package and production Next /sliders, Chromium156; isolated minimal reproduction also observed in Firefox157/WebKit27.2.",
+    "invariantIds": [
+      "SL-09",
+      "SL-11",
+      "SL-19"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/sliders/accessibility",
+        "note": "Adjacent visible text should identify the slider; it does not prescribe the placement/temporary overlay policy."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/slider.md",
+        "note": "Public label and valueLabelDisplay props are supported together."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/slider/images/next-minimum-label-occlusion.png",
+      "test-results/ui-review/2026-11-28/slider/images/touch-390.png",
+      "test-results/ui-review/2026-11-28/slider/images/stress-320.png",
+      "test-results/ui-review/2026-11-28/slider/raw/final-controls.json"
+    ],
+    "rootCause": "The handle-anchored pill extends upward through the same vertical area as the built-in caption. Whether that temporary overlay is intended remains unresolved.",
+    "suggestedSolution": "Review caption/indicator coexistence and either reserve enough space or choose a placement that preserves both texts for ordinary labels.",
+    "acceptanceCriteria": [
+      "Document the intended temporary overlay policy.",
+      "If caption preservation is accepted, verify min/low values with keyboard and touch, default and narrow layouts, and both motion preferences.",
+      "Keep the selected value and accessible name consistent."
+    ],
+    "regressionRecommendations": [
+      "Use an actual viewed production/minimal-consumer image and text/pill geometry; axe alone ignores decorative pill text.",
+      "Do not globally prohibit overlapping decorative/outgoing surfaces."
+    ],
+    "affectedComponents": [
+      "Slider"
+    ]
+  },
+  {
+    "id": "SLIDER-P02",
+    "component": "Slider",
+    "title": "Avoid duplicate onChange work for the same emulated touch value",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "In actual Chromium emulated touch drags, each moved-to value is delivered twice to onChange: once from pointermove and once from touchmove, in both controlled and uncontrolled consumers. The final value and one release commit are correct. The public contract does not state callback cardinality per physical move, so deduplication is an efficiency/API proposal rather than a confirmed callback-contract defect.",
+    "steps": [
+      "Render a scalar Slider with an onChange event/value log in a touch-enabled390px Chromium context with viewport meta.",
+      "Start a real emulated touch drag and move through40,50,60 with a frame delay between moves.",
+      "Compare callback values/types and the final commit."
+    ],
+    "expected": "Proposed outcome: notify a consumer once per accepted value transition while still preserving touch fallback behavior.",
+    "actual": "Values40,50,60 each produce pointermove and touchmove change callbacks; the gesture ends with one commit60. The same pattern occurs for uncontrolled dragging through60,50,40,30,20.",
+    "environment": "Chromium156.0.8078.4 via Playwright1.64.1 CDP Input.dispatchTouchEvent, viewport390×844 with actual innerWidth/clientWidth390; no physical-device claim.",
+    "invariantIds": [
+      "SL-02",
+      "SL-04",
+      "SL-20"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/slider.md#values-and-interaction",
+        "note": "Public callback exposes native events and runs during input; unique-per-value cardinality is not explicit."
+      },
+      {
+        "url": "https://m3.material.io/components/sliders/overview",
+        "note": "Selection takes effect immediately; duplicated consumer work is not needed to meet this purpose."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/slider/raw/rest-results.json",
+      "test-results/ui-review/2026-11-28/slider/raw/investigation-results.json",
+      "test-results/ui-review/2026-11-28/slider/scripts/audit-rest.mjs",
+      "test-results/ui-review/2026-11-28/slider/scripts/investigate.mjs"
+    ],
+    "rootCause": "Both pointermove and touchmove paths reach the public callback for the same value; internal attribution is not established.",
+    "suggestedSolution": "Evaluate deduplicating accepted-value notifications across the overlapping touch/pointer event paths without removing touch fallback support.",
+    "acceptanceCriteria": [
+      "Choose and document accepted-value callback cardinality.",
+      "If deduplication is accepted, controlled and uncontrolled emulated touch drag notify once per newly accepted value and commit once on release.",
+      "Preserve pointer/keyboard behavior, cancellation and range activeThumb values."
+    ],
+    "regressionRecommendations": [
+      "Log native event type and value for real emulated touch in both state ownership modes.",
+      "Keep final-value and commit checks, and add a separate cardinality check only after the contract is agreed."
+    ],
+    "affectedComponents": [
+      "Slider"
+    ]
+  },
+  {
+    "id": "SLIDER-P03",
+    "component": "Slider",
+    "title": "Support native form reset for uncontrolled Slider defaults",
+    "category": "missing feature",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "Uncontrolled Slider selections do not restore their original defaultValue through a native reset button or form.reset(). This is explicitly documented: consumers must remount when restoring defaults is required. Unlike the native-reset stale-state leads in other controls, Slider remains internally consistent: its native value/defaultValue, ARIA, value pill, handle/track and submitted FormData all retain the edited selection. This is a documented capability gap, not a regression against the current contract.",
+    "steps": [
+      "Render scalar defaultValue={30} and range defaultValue={[20,80]} Sliders in a native form alongside equivalent bare range controls.",
+      "Use real pointer input to select80 and[35,90], then click the native type=reset button.",
+      "Edit again to65 and[30,75], then invoke the native form.reset() method.",
+      "Compare native values/defaultValue, ARIA, visible pills, handle/track geometry, FormData and callback logs; remount the uncontrolled Sliders as documented."
+    ],
+    "expected": "Proposed additional capability: native reset restores the original uncontrolled defaultValue consistently across native input, selected state, ARIA, geometry and form entries. Current docs explicitly require consumer remount; controlled state remains consumer-owned.",
+    "actual": "All three engines retain80/[35,90] after the reset button and65/[30,75] after form.reset(), consistently in UI/ARIA/native value/FormData. Bare controls restore30/[20,80]. Only the native reset event is logged; no synthetic input/change or Slider change/commit is fabricated. Documented remount restores30/[20,80].",
+    "environment": "macOS arm64; Chromium156.0.8078.4, Firefox157.0, WebKit27.2; built public package at7d51532; fresh isolated followup-v1 harness, reduced motion for settled observations.",
+    "invariantIds": [
+      "SL-06",
+      "SL-21"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/slider.md#accessibility-forms-and-rendering",
+        "note": "Explicitly documents remounting uncontrolled sliders to restore defaultValue; no internal reset policy."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#resetting-a-form",
+        "note": "Native form-reset comparator; not treated as a promise overriding the explicit component exclusion."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/slider/raw/native-form-reset-control.json",
+      "test-results/ui-review/2026-11-28/slider/images/chromium-native-reset-button.png",
+      "test-results/ui-review/2026-11-28/slider/images/firefox-native-reset-button.png",
+      "test-results/ui-review/2026-11-28/slider/images/webkit-native-reset-button.png",
+      "test-results/ui-review/2026-11-28/slider/scripts/followup-controls.mjs",
+      "test-results/ui-review/2026-11-28/slider/followup-v1.tsx"
+    ],
+    "rootCause": "The native input defaultValue/value attribute follows the current selected state, observed30→80, so native form reset retains80. The component explicitly has no internal reset policy. Full implementation attribution was not required for this documented gap.",
+    "suggestedSolution": "Consider adding native reset support for the uncontrolled scalar/range state while preserving documented controlled consumer ownership and ordinary reset event semantics.",
+    "acceptanceCriteria": [
+      "If native reset support is accepted, native reset-button activation and form.reset() restore original scalar/range defaults consistently in native values, ARIA, pills, handle/track and FormData.",
+      "Do not fabricate change/commit/input/change events solely because a native reset occurred.",
+      "Controlled values remain application-owned, and canceled reset behavior is preserved.",
+      "Update the documented remount limitation only after the new capability and regressions are verified."
+    ],
+    "regressionRecommendations": [
+      "Use bare native range comparators and both reset-button/form.reset paths in Chromium/Firefox/WebKit.",
+      "Capture value/defaultValue/value attribute plus ARIA, geometry, visible label and actual FormData so future stale UI/native divergence cannot be hidden by a value-only assertion.",
+      "Keep documentation-excluded capability gaps separate from confirmed current-contract defects."
+    ],
+    "affectedComponents": [
+      "Slider"
+    ]
+  }
+]

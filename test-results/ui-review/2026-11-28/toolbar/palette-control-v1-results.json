@@ -1,0 +1,226 @@
+{
+  "media": true,
+  "support": true,
+  "system": {
+    "fg": "rgb(255, 255, 255)",
+    "bg": "rgba(5, 0, 73, 0.8)"
+  },
+  "controls": [
+    {
+      "label": "Inside text",
+      "pressed": "true",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgba(255, 255, 255, 0)",
+      "adjust": "auto",
+      "children": [
+        {
+          "tag": "SPAN",
+          "text": "T",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(5, 0, 73, 0.8)",
+          "fill": "rgb(0, 0, 0)",
+          "stroke": "none",
+          "adjust": "auto"
+        },
+        {
+          "tag": "SPAN",
+          "text": "",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(255, 255, 255, 0)",
+          "fill": "rgb(0, 0, 0)",
+          "stroke": "none",
+          "adjust": "auto"
+        },
+        {
+          "tag": "SPAN",
+          "text": "T",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(255, 255, 255, 0)",
+          "fill": "rgb(255, 255, 255)",
+          "stroke": "none",
+          "adjust": "auto"
+        }
+      ]
+    },
+    {
+      "label": "Inside SVG",
+      "pressed": "true",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgba(255, 255, 255, 0)",
+      "adjust": "auto",
+      "children": [
+        {
+          "tag": "SPAN",
+          "text": "",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(5, 0, 73, 0.8)",
+          "fill": "rgb(0, 0, 0)",
+          "stroke": "none",
+          "adjust": "auto"
+        },
+        {
+          "tag": "SPAN",
+          "text": "",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(255, 255, 255, 0)",
+          "fill": "rgb(0, 0, 0)",
+          "stroke": "none",
+          "adjust": "auto"
+        },
+        {
+          "tag": "SPAN",
+          "text": "",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(255, 255, 255, 0)",
+          "fill": "rgb(255, 255, 255)",
+          "stroke": "none",
+          "adjust": "auto"
+        },
+        {
+          "tag": "svg",
+          "text": "",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "rgb(255, 255, 255)",
+          "stroke": "none",
+          "adjust": "preserve-parent-color"
+        },
+        {
+          "tag": "path",
+          "text": "",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "stroke": "rgb(255, 255, 255)",
+          "adjust": "preserve-parent-color"
+        }
+      ]
+    },
+    {
+      "label": "Outside text",
+      "pressed": "true",
+      "fg": "rgb(0, 0, 0)",
+      "bg": "rgba(255, 255, 255, 0)",
+      "adjust": "auto",
+      "children": [
+        {
+          "tag": "SPAN",
+          "text": "T",
+          "color": "rgb(0, 0, 0)",
+          "bg": "rgb(255, 255, 255)",
+          "fill": "rgb(0, 0, 0)",
+          "stroke": "none",
+          "adjust": "auto"
+        },
+        {
+          "tag": "SPAN",
+          "text": "",
+          "color": "rgb(0, 0, 0)",
+          "bg": "rgba(255, 255, 255, 0)",
+          "fill": "rgb(0, 0, 0)",
+          "stroke": "none",
+          "adjust": "auto"
+        },
+        {
+          "tag": "SPAN",
+          "text": "T",
+          "color": "rgb(0, 0, 0)",
+          "bg": "rgba(255, 255, 255, 0)",
+          "fill": "rgb(253, 247, 255)",
+          "stroke": "none",
+          "adjust": "auto"
+        }
+      ]
+    },
+    {
+      "label": "Outside SVG",
+      "pressed": "true",
+      "fg": "rgb(0, 0, 0)",
+      "bg": "rgba(255, 255, 255, 0)",
+      "adjust": "auto",
+      "children": [
+        {
+          "tag": "SPAN",
+          "text": "",
+          "color": "rgb(0, 0, 0)",
+          "bg": "rgb(255, 255, 255)",
+          "fill": "rgb(0, 0, 0)",
+          "stroke": "none",
+          "adjust": "auto"
+        },
+        {
+          "tag": "SPAN",
+          "text": "",
+          "color": "rgb(0, 0, 0)",
+          "bg": "rgba(255, 255, 255, 0)",
+          "fill": "rgb(0, 0, 0)",
+          "stroke": "none",
+          "adjust": "auto"
+        },
+        {
+          "tag": "SPAN",
+          "text": "",
+          "color": "rgb(0, 0, 0)",
+          "bg": "rgba(255, 255, 255, 0)",
+          "fill": "rgb(253, 247, 255)",
+          "stroke": "none",
+          "adjust": "auto"
+        },
+        {
+          "tag": "svg",
+          "text": "",
+          "color": "rgb(0, 0, 0)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "rgb(0, 0, 0)",
+          "stroke": "none",
+          "adjust": "preserve-parent-color"
+        },
+        {
+          "tag": "path",
+          "text": "",
+          "color": "rgb(0, 0, 0)",
+          "bg": "rgba(0, 0, 0, 0)",
+          "fill": "none",
+          "stroke": "rgb(0, 0, 0)",
+          "adjust": "preserve-parent-color"
+        }
+      ]
+    },
+    {
+      "label": "Native text auto",
+      "pressed": "true",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgba(255, 255, 255, 0)",
+      "adjust": "auto",
+      "children": [
+        {
+          "tag": "SPAN",
+          "text": "T",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(5, 0, 73, 0.8)",
+          "fill": "rgb(0, 0, 0)",
+          "stroke": "none",
+          "adjust": "auto"
+        }
+      ]
+    },
+    {
+      "label": "Native text none",
+      "pressed": "true",
+      "fg": "rgb(255, 255, 255)",
+      "bg": "rgba(0, 0, 0, 0)",
+      "adjust": "none",
+      "children": [
+        {
+          "tag": "SPAN",
+          "text": "T",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(5, 0, 73, 0.8)",
+          "fill": "rgb(0, 0, 0)",
+          "stroke": "none",
+          "adjust": "none"
+        }
+      ]
+    }
+  ]
+}

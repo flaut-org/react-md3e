@@ -1,0 +1,828 @@
+{
+  "summary": [
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "checks": [
+        {
+          "id": "CM-06",
+          "description": "Corrected immutable scrolling fixture verified",
+          "status": "PASS",
+          "actual": {
+            "tabIndex": 0,
+            "role": "region",
+            "name": "Scrollable portrait image"
+          }
+        },
+        {
+          "id": "CM-08",
+          "description": "CSS class isolates hidden violation",
+          "status": "PASS",
+          "actual": {
+            "withClass": {
+              "outer": "<img id=\"hidden-library\" hidden=\"\" alt=\"Hidden library image\" class=\"c12jtcmf\" data-md3-card-media=\"\" src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=\">",
+              "inlineDisplay": "",
+              "computedDisplay": "block",
+              "rect": {
+                "x": 28,
+                "y": 1227.15625,
+                "width": 244,
+                "height": 122,
+                "top": 1227.15625,
+                "right": 272,
+                "bottom": 1349.15625,
+                "left": 28
+              }
+            },
+            "withoutClass": {
+              "display": "none",
+              "rendered": 0
+            },
+            "names": "- paragraph: CardMedia hidden=true\n- img \"Hidden library image\"\n- paragraph: Following content\n- paragraph: Bare img hidden=true\n- paragraph: Following content\n- paragraph: Bare img with matching display CSS\n- img \"Hidden styled control\"\n- paragraph: Author display control"
+          }
+        },
+        {
+          "id": "CM-03-v2",
+          "description": "Explicit height and opt-in auto sizing match native semantics",
+          "status": "PASS",
+          "actual": {
+            "explicit": [
+              {
+                "id": "reserved",
+                "width": 320,
+                "height": 200,
+                "attrHeight": "200",
+                "computedHeight": "200px"
+              },
+              {
+                "id": "native-reserved",
+                "width": 320,
+                "height": 200,
+                "attrHeight": "200",
+                "computedHeight": "200px"
+              }
+            ],
+            "responsive": [
+              {
+                "id": "reserved",
+                "width": 320,
+                "height": 160,
+                "attrHeight": "200",
+                "computedHeight": "160px"
+              },
+              {
+                "id": "native-reserved",
+                "width": 320,
+                "height": 160,
+                "attrHeight": "200",
+                "computedHeight": "160px"
+              }
+            ]
+          }
+        },
+        {
+          "id": "CM-06",
+          "description": "Axe corrected fixture",
+          "status": "PASS",
+          "actual": []
+        },
+        {
+          "id": "CM-06",
+          "description": "Narrow failed image retains complete accessible name",
+          "status": "PASS",
+          "actual": {
+            "rect": {
+              "width": 160,
+              "height": 200,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "scrollWidth": 160,
+              "clientWidth": 160,
+              "naturalWidth": 0
+            },
+            "name": "- img \"بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.\""
+          }
+        },
+        {
+          "id": "CM-03",
+          "description": "Rapid source replacement matches native outcomes",
+          "status": "PASS",
+          "actual": {
+            "events": [
+              {
+                "type": "load",
+                "id": "reserved",
+                "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+                "time": 199.9000000357628
+              },
+              {
+                "type": "load",
+                "id": "native-reserved",
+                "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+                "time": 199.9000000357628
+              },
+              {
+                "type": "error",
+                "id": "reserved",
+                "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913544484",
+                "time": 1007.2000000476837
+              },
+              {
+                "type": "error",
+                "id": "native-reserved",
+                "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913544484",
+                "time": 1007.3000000119209
+              },
+              {
+                "type": "load",
+                "id": "reserved",
+                "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913545367",
+                "time": 1884
+              },
+              {
+                "type": "load",
+                "id": "native-reserved",
+                "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913545367",
+                "time": 1884.1000000238419
+              }
+            ],
+            "images": [
+              {
+                "id": "reserved",
+                "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913545367",
+                "loaded": true
+              },
+              {
+                "id": "native-reserved",
+                "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913545367",
+                "loaded": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "CM-07",
+          "description": "Card clip excludes corner image hit",
+          "status": "PASS",
+          "actual": {
+            "corner": "",
+            "center": "natural"
+          }
+        },
+        {
+          "id": "CM-09",
+          "description": "Production Next styled server images and Flight host output",
+          "status": "PASS",
+          "actual": {
+            "status": 200,
+            "images": [
+              {
+                "tag": "IMG",
+                "alt": "Mountain lake",
+                "src": "/card-landscape.svg",
+                "loaded": true,
+                "display": "block",
+                "width": 250.65625,
+                "clientMarkers": 0
+              },
+              {
+                "tag": "IMG",
+                "alt": "Mountain lake",
+                "src": "/card-landscape.svg",
+                "loaded": true,
+                "display": "block",
+                "width": 250.671875,
+                "clientMarkers": 0
+              },
+              {
+                "tag": "IMG",
+                "alt": "Mountain lake",
+                "src": "/card-landscape.svg",
+                "loaded": true,
+                "display": "block",
+                "width": 248.671875,
+                "clientMarkers": 0
+              }
+            ],
+            "styleCount": 0,
+            "serverHtmlHasImg": true,
+            "serverHtmlHasFlight": true,
+            "rsc": {
+              "status": 200,
+              "contentType": "text/x-component",
+              "mediaHostOutput": true,
+              "mediaClientReference": false
+            },
+            "noJsImages": [
+              {
+                "tag": "IMG",
+                "alt": "Mountain lake",
+                "loaded": true,
+                "display": "block"
+              },
+              {
+                "tag": "IMG",
+                "alt": "Mountain lake",
+                "loaded": true,
+                "display": "block"
+              },
+              {
+                "tag": "IMG",
+                "alt": "Mountain lake",
+                "loaded": true,
+                "display": "block"
+              }
+            ]
+          }
+        },
+        {
+          "id": "CM-09",
+          "description": "Images work with JavaScript disabled",
+          "status": "PASS",
+          "actual": [
+            {
+              "tag": "IMG",
+              "alt": "Mountain lake",
+              "loaded": true,
+              "display": "block"
+            },
+            {
+              "tag": "IMG",
+              "alt": "Mountain lake",
+              "loaded": true,
+              "display": "block"
+            },
+            {
+              "tag": "IMG",
+              "alt": "Mountain lake",
+              "loaded": true,
+              "display": "block"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "checks": [
+        {
+          "id": "CM-06",
+          "description": "Corrected immutable scrolling fixture verified",
+          "status": "PASS",
+          "actual": {
+            "tabIndex": 0,
+            "role": "region",
+            "name": "Scrollable portrait image"
+          }
+        },
+        {
+          "id": "CM-08",
+          "description": "CSS class isolates hidden violation",
+          "status": "PASS",
+          "actual": {
+            "withClass": {
+              "outer": "<img id=\"hidden-library\" hidden=\"\" alt=\"Hidden library image\" class=\"c12jtcmf\" data-md3-card-media=\"\" src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=\">",
+              "inlineDisplay": "",
+              "computedDisplay": "block",
+              "rect": {
+                "x": 28,
+                "y": 1295.1666259765625,
+                "width": 244,
+                "height": 122,
+                "top": 1295.1666259765625,
+                "right": 272,
+                "bottom": 1417.1666259765625,
+                "left": 28
+              }
+            },
+            "withoutClass": {
+              "display": "none",
+              "rendered": 0
+            },
+            "names": "- paragraph: CardMedia hidden=true\n- img \"Hidden library image\"\n- paragraph: Following content\n- paragraph: Bare img hidden=true\n- paragraph: Following content\n- paragraph: Bare img with matching display CSS\n- img \"Hidden styled control\"\n- paragraph: Author display control"
+          }
+        },
+        {
+          "id": "CM-03-v2",
+          "description": "Explicit height and opt-in auto sizing match native semantics",
+          "status": "PASS",
+          "actual": {
+            "explicit": [
+              {
+                "id": "reserved",
+                "width": 320,
+                "height": 200,
+                "attrHeight": "200",
+                "computedHeight": "200px"
+              },
+              {
+                "id": "native-reserved",
+                "width": 320,
+                "height": 200,
+                "attrHeight": "200",
+                "computedHeight": "200px"
+              }
+            ],
+            "responsive": [
+              {
+                "id": "reserved",
+                "width": 320,
+                "height": 160,
+                "attrHeight": "200",
+                "computedHeight": "160px"
+              },
+              {
+                "id": "native-reserved",
+                "width": 320,
+                "height": 160,
+                "attrHeight": "200",
+                "computedHeight": "160px"
+              }
+            ]
+          }
+        },
+        {
+          "id": "CM-06",
+          "description": "Axe corrected fixture",
+          "status": "PASS",
+          "actual": []
+        },
+        {
+          "id": "CM-06",
+          "description": "Narrow failed image retains complete accessible name",
+          "status": "PASS",
+          "actual": {
+            "rect": {
+              "width": 160,
+              "height": 200,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "scrollWidth": 160,
+              "clientWidth": 160,
+              "naturalWidth": 0
+            },
+            "name": "- img \"بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.\""
+          }
+        },
+        {
+          "id": "CM-03",
+          "description": "Rapid source replacement matches native outcomes",
+          "status": "PASS",
+          "actual": {
+            "events": [
+              {
+                "type": "load",
+                "id": "reserved",
+                "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+                "time": 405
+              },
+              {
+                "type": "load",
+                "id": "native-reserved",
+                "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+                "time": 405
+              },
+              {
+                "type": "error",
+                "id": "reserved",
+                "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913548103",
+                "time": 1340
+              },
+              {
+                "type": "error",
+                "id": "native-reserved",
+                "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913548103",
+                "time": 1340
+              },
+              {
+                "type": "load",
+                "id": "native-reserved",
+                "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913548890",
+                "time": 2123
+              },
+              {
+                "type": "load",
+                "id": "reserved",
+                "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913548890",
+                "time": 2123
+              }
+            ],
+            "images": [
+              {
+                "id": "reserved",
+                "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913548890",
+                "loaded": true
+              },
+              {
+                "id": "native-reserved",
+                "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913548890",
+                "loaded": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "CM-07",
+          "description": "Card clip excludes corner image hit",
+          "status": "PASS",
+          "actual": {
+            "corner": "",
+            "center": "natural"
+          }
+        },
+        {
+          "id": "CM-09",
+          "description": "Production Next styled server images and Flight host output",
+          "status": "PASS",
+          "actual": {
+            "status": 200,
+            "images": [
+              {
+                "tag": "IMG",
+                "alt": "Mountain lake",
+                "src": "/card-landscape.svg",
+                "loaded": true,
+                "display": "block",
+                "width": 250.6666717529297,
+                "clientMarkers": 0
+              },
+              {
+                "tag": "IMG",
+                "alt": "Mountain lake",
+                "src": "/card-landscape.svg",
+                "loaded": true,
+                "display": "block",
+                "width": 250.66665649414062,
+                "clientMarkers": 0
+              },
+              {
+                "tag": "IMG",
+                "alt": "Mountain lake",
+                "src": "/card-landscape.svg",
+                "loaded": true,
+                "display": "block",
+                "width": 248.6666717529297,
+                "clientMarkers": 0
+              }
+            ],
+            "styleCount": 0,
+            "serverHtmlHasImg": true,
+            "serverHtmlHasFlight": true,
+            "rsc": {
+              "status": 200,
+              "contentType": "text/x-component",
+              "mediaHostOutput": true,
+              "mediaClientReference": false
+            },
+            "noJsImages": [
+              {
+                "tag": "IMG",
+                "alt": "Mountain lake",
+                "loaded": true,
+                "display": "block"
+              },
+              {
+                "tag": "IMG",
+                "alt": "Mountain lake",
+                "loaded": true,
+                "display": "block"
+              },
+              {
+                "tag": "IMG",
+                "alt": "Mountain lake",
+                "loaded": true,
+                "display": "block"
+              }
+            ]
+          }
+        },
+        {
+          "id": "CM-09",
+          "description": "Images work with JavaScript disabled",
+          "status": "PASS",
+          "actual": [
+            {
+              "tag": "IMG",
+              "alt": "Mountain lake",
+              "loaded": true,
+              "display": "block"
+            },
+            {
+              "tag": "IMG",
+              "alt": "Mountain lake",
+              "loaded": true,
+              "display": "block"
+            },
+            {
+              "tag": "IMG",
+              "alt": "Mountain lake",
+              "loaded": true,
+              "display": "block"
+            }
+          ]
+        }
+      ],
+      "diagnostics": []
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "checks": [
+        {
+          "id": "CM-06",
+          "description": "Corrected immutable scrolling fixture verified",
+          "status": "PASS",
+          "actual": {
+            "tabIndex": 0,
+            "role": "region",
+            "name": "Scrollable portrait image"
+          }
+        },
+        {
+          "id": "CM-08",
+          "description": "CSS class isolates hidden violation",
+          "status": "PASS",
+          "actual": {
+            "withClass": {
+              "outer": "<img id=\"hidden-library\" hidden=\"\" alt=\"Hidden library image\" class=\"c12jtcmf\" data-md3-card-media=\"\" src=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=\">",
+              "inlineDisplay": "",
+              "computedDisplay": "block",
+              "rect": {
+                "x": 28,
+                "y": 1289.15625,
+                "width": 244,
+                "height": 122,
+                "top": 1289.15625,
+                "right": 272,
+                "bottom": 1411.15625,
+                "left": 28
+              }
+            },
+            "withoutClass": {
+              "display": "none",
+              "rendered": 0
+            },
+            "names": "- paragraph: CardMedia hidden=true\n- img \"Hidden library image\"\n- paragraph: Following content\n- paragraph: Bare img hidden=true\n- paragraph: Following content\n- paragraph: Bare img with matching display CSS\n- img \"Hidden styled control\"\n- paragraph: Author display control"
+          }
+        },
+        {
+          "id": "CM-03-v2",
+          "description": "Explicit height and opt-in auto sizing match native semantics",
+          "status": "PASS",
+          "actual": {
+            "explicit": [
+              {
+                "id": "reserved",
+                "width": 320,
+                "height": 200,
+                "attrHeight": "200",
+                "computedHeight": "200px"
+              },
+              {
+                "id": "native-reserved",
+                "width": 320,
+                "height": 200,
+                "attrHeight": "200",
+                "computedHeight": "200px"
+              }
+            ],
+            "responsive": [
+              {
+                "id": "reserved",
+                "width": 320,
+                "height": 160,
+                "attrHeight": "200",
+                "computedHeight": "160px"
+              },
+              {
+                "id": "native-reserved",
+                "width": 320,
+                "height": 160,
+                "attrHeight": "200",
+                "computedHeight": "160px"
+              }
+            ]
+          }
+        },
+        {
+          "id": "CM-06",
+          "description": "Axe corrected fixture",
+          "status": "PASS",
+          "actual": []
+        },
+        {
+          "id": "CM-06",
+          "description": "Narrow failed image retains complete accessible name",
+          "status": "PASS",
+          "actual": {
+            "rect": {
+              "width": 160,
+              "height": 200,
+              "alt": "بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.",
+              "scrollWidth": 160,
+              "clientWidth": 160,
+              "naturalWidth": 0
+            },
+            "name": "- img \"بحيرة جبلية عند غروب الشمس — Alpine lake with a long complete alternative description retained even in a narrow broken image frame.\""
+          }
+        },
+        {
+          "id": "CM-03",
+          "description": "Rapid source replacement matches native outcomes",
+          "status": "PASS",
+          "actual": {
+            "events": [
+              {
+                "type": "load",
+                "id": "native-reserved",
+                "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+                "time": 360
+              },
+              {
+                "type": "load",
+                "id": "reserved",
+                "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+                "time": 360
+              },
+              {
+                "type": "error",
+                "id": "reserved",
+                "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913551479",
+                "time": 1258
+              },
+              {
+                "type": "error",
+                "id": "native-reserved",
+                "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=bad&seq=1795913551479",
+                "time": 1258
+              },
+              {
+                "type": "load",
+                "id": "reserved",
+                "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913552314",
+                "time": 2081
+              },
+              {
+                "type": "load",
+                "id": "native-reserved",
+                "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913552314",
+                "time": 2081
+              }
+            ],
+            "images": [
+              {
+                "id": "reserved",
+                "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913552314",
+                "loaded": true
+              },
+              {
+                "id": "native-reserved",
+                "src": "http://127.0.0.1:6206/qa-media/image.svg?kind=recover&seq=1795913552314",
+                "loaded": true
+              }
+            ]
+          }
+        },
+        {
+          "id": "CM-07",
+          "description": "Card clip excludes corner image hit",
+          "status": "FAIL",
+          "actual": {
+            "corner": "natural",
+            "center": "natural"
+          }
+        },
+        {
+          "id": "CM-09",
+          "description": "Production Next styled server images and Flight host output",
+          "status": "PASS",
+          "actual": {
+            "status": 200,
+            "images": [
+              {
+                "tag": "IMG",
+                "alt": "Mountain lake",
+                "src": "/card-landscape.svg",
+                "loaded": true,
+                "display": "block",
+                "width": 250.65625,
+                "clientMarkers": 0
+              },
+              {
+                "tag": "IMG",
+                "alt": "Mountain lake",
+                "src": "/card-landscape.svg",
+                "loaded": true,
+                "display": "block",
+                "width": 250.671875,
+                "clientMarkers": 0
+              },
+              {
+                "tag": "IMG",
+                "alt": "Mountain lake",
+                "src": "/card-landscape.svg",
+                "loaded": true,
+                "display": "block",
+                "width": 248.65625,
+                "clientMarkers": 0
+              }
+            ],
+            "styleCount": 0,
+            "serverHtmlHasImg": true,
+            "serverHtmlHasFlight": true,
+            "rsc": {
+              "status": 200,
+              "contentType": "text/x-component",
+              "mediaHostOutput": true,
+              "mediaClientReference": false
+            },
+            "noJsImages": [
+              {
+                "tag": "IMG",
+                "alt": "Mountain lake",
+                "loaded": true,
+                "display": "block"
+              },
+              {
+                "tag": "IMG",
+                "alt": "Mountain lake",
+                "loaded": true,
+                "display": "block"
+              },
+              {
+                "tag": "IMG",
+                "alt": "Mountain lake",
+                "loaded": true,
+                "display": "block"
+              }
+            ]
+          }
+        },
+        {
+          "id": "CM-09",
+          "description": "Images work with JavaScript disabled",
+          "status": "PASS",
+          "actual": [
+            {
+              "tag": "IMG",
+              "alt": "Mountain lake",
+              "loaded": true,
+              "display": "block"
+            },
+            {
+              "tag": "IMG",
+              "alt": "Mountain lake",
+              "loaded": true,
+              "display": "block"
+            },
+            {
+              "tag": "IMG",
+              "alt": "Mountain lake",
+              "loaded": true,
+              "display": "block"
+            }
+          ]
+        }
+      ],
+      "diagnostics": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        }
+      ]
+    }
+  ],
+  "touch": {
+    "innerWidth": 390,
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "maxTouchPoints": 1,
+    "events": [
+      {
+        "type": "click",
+        "id": "opt-in",
+        "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMjAwIiB2aWV3Qm94PSIwIDAgNDAwIDIwMCI+PHJlY3Qgd2lkdGg9IjEzNCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNjODNlM2UiLz48cmVjdCB4PSIxMzQiIHdpZHRoPSIxMzMiIGhlaWdodD0iMjAwIiBmaWxsPSIjMjg3NjNiIi8+PHJlY3QgeD0iMjY3IiB3aWR0aD0iMTMzIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzIzNTdiMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEwMCIgcj0iNjIiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxMDAiIHI9IjQ4IiBmaWxsPSIjZmZlNjgxIi8+PGcgZmlsbD0iI2ZmZiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj48dGV4dCB4PSI2NiIgeT0iMTEwIj5MRUZUPC90ZXh0Pjx0ZXh0IHg9IjMzNCIgeT0iMTEwIj5SSUdIVDwvdGV4dD48L2c+PHRleHQgeD0iMjAwIiB5PSIxMDYiIGZpbGw9IiMxMTEiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+Q0VOVEVSPC90ZXh0Pjwvc3ZnPgo=",
+        "time": 229.19999998807907
+      },
+      {
+        "type": "action",
+        "id": "decorative-action",
+        "time": 273.0999999642372
+      }
+    ],
+    "status": "PASS"
+  }
+}

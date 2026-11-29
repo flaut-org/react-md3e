@@ -1,0 +1,1293 @@
+{
+  "browser": "webkit",
+  "version": "27.2",
+  "motion": {
+    "violations": [],
+    "coverage": [
+      {
+        "rule": "stable-root-x",
+        "samples": 18
+      },
+      {
+        "rule": "stable-root-y",
+        "samples": 18
+      },
+      {
+        "rule": "stable-root-width",
+        "samples": 18
+      },
+      {
+        "rule": "stable-root-height",
+        "samples": 18
+      },
+      {
+        "rule": "neighbor-x",
+        "samples": 18
+      },
+      {
+        "rule": "image-root-x",
+        "samples": 10
+      },
+      {
+        "rule": "image-root-y",
+        "samples": 10
+      },
+      {
+        "rule": "image-contained",
+        "samples": 10
+      }
+    ],
+    "insufficient": [],
+    "maxFrameGapMs": 18,
+    "truncated": false,
+    "samplingAdequate": true,
+    "frames": 18,
+    "nativeAnimations": 0
+  },
+  "checks": [
+    {
+      "id": "fixture-version",
+      "pass": true,
+      "actual": "avatar-v1",
+      "expected": "avatar-v1"
+    },
+    {
+      "id": "AV-G1-small-circular",
+      "pass": true,
+      "actual": {
+        "x": 35,
+        "y": 187.15625,
+        "width": 32,
+        "height": 32,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "role": "img",
+        "label": "small circular",
+        "hidden": null,
+        "text": "AM",
+        "borderRadius": "9999px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgb(212, 195, 253)",
+        "border": "0px",
+        "objectFit": "fill"
+      },
+      "expected": "32px square"
+    },
+    {
+      "id": "AV-G1-small-rounded",
+      "pass": true,
+      "actual": {
+        "x": 227.796875,
+        "y": 187.15625,
+        "width": 32,
+        "height": 32,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "role": "img",
+        "label": "small rounded",
+        "hidden": null,
+        "text": "AM",
+        "borderRadius": "8px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgb(212, 195, 253)",
+        "border": "0px",
+        "objectFit": "fill"
+      },
+      "expected": "32px square"
+    },
+    {
+      "id": "AV-G1-small-square",
+      "pass": true,
+      "actual": {
+        "x": 420.59375,
+        "y": 187.15625,
+        "width": 32,
+        "height": 32,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "role": "img",
+        "label": "small square",
+        "hidden": null,
+        "text": "AM",
+        "borderRadius": "0px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgb(212, 195, 253)",
+        "border": "0px",
+        "objectFit": "fill"
+      },
+      "expected": "32px square"
+    },
+    {
+      "id": "AV-G1-medium-circular",
+      "pass": true,
+      "actual": {
+        "x": 613.390625,
+        "y": 187.15625,
+        "width": 40,
+        "height": 40,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "role": "img",
+        "label": "medium circular",
+        "hidden": null,
+        "text": "AM",
+        "borderRadius": "9999px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgb(212, 195, 253)",
+        "border": "0px",
+        "objectFit": "fill"
+      },
+      "expected": "40px square"
+    },
+    {
+      "id": "AV-G1-medium-rounded",
+      "pass": true,
+      "actual": {
+        "x": 806.1875,
+        "y": 187.15625,
+        "width": 40,
+        "height": 40,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "role": "img",
+        "label": "medium rounded",
+        "hidden": null,
+        "text": "AM",
+        "borderRadius": "8px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgb(212, 195, 253)",
+        "border": "0px",
+        "objectFit": "fill"
+      },
+      "expected": "40px square"
+    },
+    {
+      "id": "AV-G1-medium-square",
+      "pass": true,
+      "actual": {
+        "x": 35,
+        "y": 284.15625,
+        "width": 40,
+        "height": 40,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "role": "img",
+        "label": "medium square",
+        "hidden": null,
+        "text": "AM",
+        "borderRadius": "0px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgb(212, 195, 253)",
+        "border": "0px",
+        "objectFit": "fill"
+      },
+      "expected": "40px square"
+    },
+    {
+      "id": "AV-G1-large-circular",
+      "pass": true,
+      "actual": {
+        "x": 227.796875,
+        "y": 284.15625,
+        "width": 56,
+        "height": 56,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "role": "img",
+        "label": "large circular",
+        "hidden": null,
+        "text": "AM",
+        "borderRadius": "9999px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgb(212, 195, 253)",
+        "border": "0px",
+        "objectFit": "fill"
+      },
+      "expected": "56px square"
+    },
+    {
+      "id": "AV-G1-large-rounded",
+      "pass": true,
+      "actual": {
+        "x": 420.59375,
+        "y": 284.15625,
+        "width": 56,
+        "height": 56,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "role": "img",
+        "label": "large rounded",
+        "hidden": null,
+        "text": "AM",
+        "borderRadius": "8px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgb(212, 195, 253)",
+        "border": "0px",
+        "objectFit": "fill"
+      },
+      "expected": "56px square"
+    },
+    {
+      "id": "AV-G1-large-square",
+      "pass": true,
+      "actual": {
+        "x": 613.390625,
+        "y": 284.15625,
+        "width": 56,
+        "height": 56,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "role": "img",
+        "label": "large square",
+        "hidden": null,
+        "text": "AM",
+        "borderRadius": "0px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgb(212, 195, 253)",
+        "border": "0px",
+        "objectFit": "fill"
+      },
+      "expected": "56px square"
+    },
+    {
+      "id": "AV-S1-trim",
+      "pass": true,
+      "actual": "A",
+      "expected": "A"
+    },
+    {
+      "id": "AV-S1-unicode",
+      "pass": true,
+      "actual": "👩",
+      "expected": "first code point 👩"
+    },
+    {
+      "id": "AV-S1-silhouette",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "id": "AV-A1-Photo identity",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "id": "AV-A1-SrcSet identity",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "id": "AV-A1-Chosen name",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "id": "AV-A1-Labelled person",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "id": "AV-A1-decorative",
+      "pass": true,
+      "actual": "true",
+      "expected": "true"
+    },
+    {
+      "id": "AV-A1-explicit-hidden",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "id": "AV-N1-root-hidden",
+      "pass": false,
+      "actual": {
+        "x": 35,
+        "y": 864.15625,
+        "width": 40,
+        "height": 40,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "role": "img",
+        "label": "Hidden person",
+        "hidden": null,
+        "text": "HP",
+        "borderRadius": "9999px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgb(212, 195, 253)",
+        "border": "0px",
+        "objectFit": "fill"
+      },
+      "expected": "hidden bare span no box"
+    },
+    {
+      "id": "AV-N1-img-hidden",
+      "pass": true,
+      "actual": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "display": "none",
+        "visibility": "visible",
+        "role": null,
+        "label": null,
+        "hidden": null,
+        "text": "",
+        "borderRadius": "0px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "objectFit": "cover"
+      },
+      "expected": "hidden bare img no box"
+    },
+    {
+      "id": "AV-I1-ref",
+      "pass": true,
+      "actual": "SPAN",
+      "expected": "SPAN"
+    },
+    {
+      "id": "AV-I1-native-attrs",
+      "pass": true,
+      "actual": "passed",
+      "expected": "passed"
+    },
+    {
+      "id": "AV-I1-passive-tab",
+      "pass": false,
+      "actual": "forwarded",
+      "expected": "scheme button (default avatars skipped)"
+    },
+    {
+      "id": "AV-I1-click-native",
+      "pass": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "id": "AV-M1-spatial",
+      "pass": true,
+      "actual": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "stable-root-x",
+            "samples": 18
+          },
+          {
+            "rule": "stable-root-y",
+            "samples": 18
+          },
+          {
+            "rule": "stable-root-width",
+            "samples": 18
+          },
+          {
+            "rule": "stable-root-height",
+            "samples": 18
+          },
+          {
+            "rule": "neighbor-x",
+            "samples": 18
+          },
+          {
+            "rule": "image-root-x",
+            "samples": 10
+          },
+          {
+            "rule": "image-root-y",
+            "samples": 10
+          },
+          {
+            "rule": "image-contained",
+            "samples": 10
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18,
+        "truncated": false,
+        "samplingAdequate": true,
+        "frames": 18,
+        "nativeAnimations": 0
+      },
+      "expected": "zero sampled violations (adequacy separately required)"
+    },
+    {
+      "id": "AV-M1-cadence",
+      "pass": true,
+      "actual": true,
+      "expected": "complete paired geometry, <=100ms max gap"
+    },
+    {
+      "id": "AV-S1-pending-fallback",
+      "pass": true,
+      "actual": {
+        "state": "loading",
+        "root": {
+          "x": 24,
+          "y": 729.15625,
+          "width": 40,
+          "height": 40,
+          "display": "flex",
+          "visibility": "visible",
+          "role": "img",
+          "label": "Sam Rivers",
+          "hidden": null,
+          "text": "SR",
+          "borderRadius": "9999px",
+          "color": "rgb(73, 60, 108)",
+          "background": "rgb(212, 195, 253)",
+          "border": "0px",
+          "objectFit": "fill"
+        },
+        "image": {
+          "x": 24,
+          "y": 729.15625,
+          "width": 40,
+          "height": 40,
+          "display": "block",
+          "visibility": "hidden",
+          "role": null,
+          "label": null,
+          "hidden": "true",
+          "text": "",
+          "borderRadius": "0px",
+          "color": "rgb(73, 60, 108)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "objectFit": "cover"
+        },
+        "aria": "- img \"Sam Rivers\"",
+        "events": [
+          {
+            "type": "root-click",
+            "time": 518
+          }
+        ]
+      },
+      "expected": "SR visible; image hidden"
+    },
+    {
+      "id": "AV-S1-success-fallback",
+      "pass": true,
+      "actual": {
+        "state": "success",
+        "root": {
+          "x": 24,
+          "y": 729.15625,
+          "width": 40,
+          "height": 40,
+          "display": "flex",
+          "visibility": "visible",
+          "role": "img",
+          "label": "Sam Rivers",
+          "hidden": null,
+          "text": "",
+          "borderRadius": "9999px",
+          "color": "rgb(73, 60, 108)",
+          "background": "rgb(212, 195, 253)",
+          "border": "0px",
+          "objectFit": "fill"
+        },
+        "image": {
+          "x": 24,
+          "y": 729.15625,
+          "width": 40,
+          "height": 40,
+          "display": "block",
+          "visibility": "visible",
+          "role": null,
+          "label": null,
+          "hidden": null,
+          "text": "",
+          "borderRadius": "0px",
+          "color": "rgb(73, 60, 108)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "objectFit": "cover"
+        },
+        "aria": "- img \"Sam Rivers\"",
+        "events": [
+          {
+            "type": "root-click",
+            "time": 518
+          },
+          {
+            "type": "load",
+            "source": "http://127.0.0.1:6206/qa-avatar-network/slow.svg?0",
+            "time": 645
+          }
+        ]
+      },
+      "expected": "image visible; fallback gone"
+    },
+    {
+      "id": "AV-S1-error-fallback",
+      "pass": true,
+      "actual": {
+        "state": "error",
+        "root": {
+          "x": 24,
+          "y": 729.15625,
+          "width": 40,
+          "height": 40,
+          "display": "flex",
+          "visibility": "visible",
+          "role": "img",
+          "label": "Sam Rivers",
+          "hidden": null,
+          "text": "SR",
+          "borderRadius": "9999px",
+          "color": "rgb(73, 60, 108)",
+          "background": "rgb(212, 195, 253)",
+          "border": "0px",
+          "objectFit": "fill"
+        },
+        "image": {
+          "x": 24,
+          "y": 729.15625,
+          "width": 40,
+          "height": 40,
+          "display": "block",
+          "visibility": "hidden",
+          "role": null,
+          "label": null,
+          "hidden": "true",
+          "text": "",
+          "borderRadius": "0px",
+          "color": "rgb(73, 60, 108)",
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "0px",
+          "objectFit": "cover"
+        },
+        "aria": "- img \"Sam Rivers\"",
+        "events": [
+          {
+            "type": "root-click",
+            "time": 518
+          },
+          {
+            "type": "load",
+            "source": "http://127.0.0.1:6206/qa-avatar-network/slow.svg?0",
+            "time": 645
+          },
+          {
+            "type": "error",
+            "source": "http://127.0.0.1:6206/qa-avatar-network/error.svg?1",
+            "time": 684
+          }
+        ]
+      },
+      "expected": "SR visible; broken image hidden"
+    },
+    {
+      "id": "AV-S2-callbacks",
+      "pass": true,
+      "actual": [
+        "load",
+        "error",
+        "load"
+      ],
+      "expected": "load,error,load exactly once"
+    },
+    {
+      "id": "AV-S2-image-ref",
+      "pass": true,
+      "actual": "IMG",
+      "expected": "IMG"
+    },
+    {
+      "id": "AV-S2-latest-source",
+      "pass": true,
+      "actual": {
+        "src": "http://127.0.0.1:6206/qa-avatar-network/new.svg?4",
+        "width": 160
+      },
+      "expected": "new.svg remains displayed"
+    },
+    {
+      "id": "AV-S1-no-source",
+      "pass": true,
+      "actual": {
+        "text": "SR",
+        "count": 0
+      },
+      "expected": "SR no image"
+    },
+    {
+      "id": "AV-A1-axe",
+      "pass": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "AV-G1-constrained",
+      "pass": true,
+      "actual": {
+        "x": 239,
+        "y": 2577.15625,
+        "width": 56,
+        "height": 56,
+        "display": "flex",
+        "visibility": "visible",
+        "role": "img",
+        "label": "Constrained",
+        "hidden": null,
+        "text": "AB",
+        "borderRadius": "9999px",
+        "color": "rgb(233, 222, 255)",
+        "background": "rgb(87, 77, 114)",
+        "border": "0px",
+        "objectFit": "fill"
+      },
+      "expected": 56
+    },
+    {
+      "id": "AV-L1-responsive-scroll",
+      "pass": true,
+      "actual": {
+        "inner": 320,
+        "client": 320,
+        "scroll": 320,
+        "dir": "rtl"
+      },
+      "expected": "no document horizontal scroll at320px"
+    },
+    {
+      "id": "AV-X1-list",
+      "pass": true,
+      "actual": {
+        "x": 240,
+        "y": 2667.15625,
+        "width": 40,
+        "height": 40,
+        "display": "flex",
+        "visibility": "visible",
+        "role": null,
+        "label": null,
+        "hidden": "true",
+        "text": "AM",
+        "borderRadius": "9999px",
+        "color": "rgb(233, 222, 255)",
+        "background": "rgb(87, 77, 114)",
+        "border": "0px",
+        "objectFit": "fill"
+      },
+      "expected": 40
+    },
+    {
+      "id": "AV-X1-nested-avatar",
+      "pass": true,
+      "actual": {
+        "x": 385,
+        "y": 966.234375,
+        "width": 40,
+        "height": 40,
+        "display": "inline-flex",
+        "visibility": "visible",
+        "role": "img",
+        "label": "Popover identity",
+        "hidden": null,
+        "text": "",
+        "borderRadius": "9999px",
+        "color": "rgb(233, 222, 255)",
+        "background": "rgb(87, 77, 114)",
+        "border": "0px",
+        "objectFit": "fill"
+      },
+      "expected": "named40px avatar in nested overlay"
+    },
+    {
+      "id": "AV-S2-lazy",
+      "pass": true,
+      "actual": {
+        "before": 0,
+        "after": 1
+      },
+      "expected": "one actual request upon approach (browser threshold may preload)"
+    }
+  ],
+  "console": [
+    {
+      "type": "debug",
+      "text": "[vite] connecting..."
+    },
+    {
+      "type": "debug",
+      "text": "[vite] connected."
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "pageErrors": [],
+  "requests": [
+    {
+      "source": "static",
+      "url": "http://127.0.0.1:6206/qa-avatar-network/static.svg",
+      "at": 1795902382669
+    },
+    {
+      "source": "srcset",
+      "url": "http://127.0.0.1:6206/qa-avatar-network/srcset.svg",
+      "at": 1795902382670
+    },
+    {
+      "source": "slow",
+      "url": "http://127.0.0.1:6206/qa-avatar-network/slow.svg?0",
+      "at": 1795902382959
+    },
+    {
+      "source": "error",
+      "url": "http://127.0.0.1:6206/qa-avatar-network/error.svg?1",
+      "at": 1795902383007
+    },
+    {
+      "source": "recovery",
+      "url": "http://127.0.0.1:6206/qa-avatar-network/recovery.svg?2",
+      "at": 1795902383057
+    },
+    {
+      "source": "old",
+      "url": "http://127.0.0.1:6206/qa-avatar-network/old.svg?3",
+      "at": 1795902383196
+    },
+    {
+      "source": "new",
+      "url": "http://127.0.0.1:6206/qa-avatar-network/new.svg?4",
+      "at": 1795902383225
+    },
+    {
+      "source": "lazy",
+      "url": "http://127.0.0.1:6206/qa-avatar-network/lazy.svg",
+      "at": 1795902385716
+    }
+  ],
+  "firstUiCheckAt": "2026-11-28T21:46:21.941Z",
+  "initialMatrix": [
+    {
+      "size": "small",
+      "variant": "circular",
+      "x": 35,
+      "y": 187.15625,
+      "width": 32,
+      "height": 32,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "role": "img",
+      "label": "small circular",
+      "hidden": null,
+      "text": "AM",
+      "borderRadius": "9999px",
+      "color": "rgb(73, 60, 108)",
+      "background": "rgb(212, 195, 253)",
+      "border": "0px",
+      "objectFit": "fill"
+    },
+    {
+      "size": "small",
+      "variant": "rounded",
+      "x": 227.796875,
+      "y": 187.15625,
+      "width": 32,
+      "height": 32,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "role": "img",
+      "label": "small rounded",
+      "hidden": null,
+      "text": "AM",
+      "borderRadius": "8px",
+      "color": "rgb(73, 60, 108)",
+      "background": "rgb(212, 195, 253)",
+      "border": "0px",
+      "objectFit": "fill"
+    },
+    {
+      "size": "small",
+      "variant": "square",
+      "x": 420.59375,
+      "y": 187.15625,
+      "width": 32,
+      "height": 32,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "role": "img",
+      "label": "small square",
+      "hidden": null,
+      "text": "AM",
+      "borderRadius": "0px",
+      "color": "rgb(73, 60, 108)",
+      "background": "rgb(212, 195, 253)",
+      "border": "0px",
+      "objectFit": "fill"
+    },
+    {
+      "size": "medium",
+      "variant": "circular",
+      "x": 613.390625,
+      "y": 187.15625,
+      "width": 40,
+      "height": 40,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "role": "img",
+      "label": "medium circular",
+      "hidden": null,
+      "text": "AM",
+      "borderRadius": "9999px",
+      "color": "rgb(73, 60, 108)",
+      "background": "rgb(212, 195, 253)",
+      "border": "0px",
+      "objectFit": "fill"
+    },
+    {
+      "size": "medium",
+      "variant": "rounded",
+      "x": 806.1875,
+      "y": 187.15625,
+      "width": 40,
+      "height": 40,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "role": "img",
+      "label": "medium rounded",
+      "hidden": null,
+      "text": "AM",
+      "borderRadius": "8px",
+      "color": "rgb(73, 60, 108)",
+      "background": "rgb(212, 195, 253)",
+      "border": "0px",
+      "objectFit": "fill"
+    },
+    {
+      "size": "medium",
+      "variant": "square",
+      "x": 35,
+      "y": 284.15625,
+      "width": 40,
+      "height": 40,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "role": "img",
+      "label": "medium square",
+      "hidden": null,
+      "text": "AM",
+      "borderRadius": "0px",
+      "color": "rgb(73, 60, 108)",
+      "background": "rgb(212, 195, 253)",
+      "border": "0px",
+      "objectFit": "fill"
+    },
+    {
+      "size": "large",
+      "variant": "circular",
+      "x": 227.796875,
+      "y": 284.15625,
+      "width": 56,
+      "height": 56,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "role": "img",
+      "label": "large circular",
+      "hidden": null,
+      "text": "AM",
+      "borderRadius": "9999px",
+      "color": "rgb(73, 60, 108)",
+      "background": "rgb(212, 195, 253)",
+      "border": "0px",
+      "objectFit": "fill"
+    },
+    {
+      "size": "large",
+      "variant": "rounded",
+      "x": 420.59375,
+      "y": 284.15625,
+      "width": 56,
+      "height": 56,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "role": "img",
+      "label": "large rounded",
+      "hidden": null,
+      "text": "AM",
+      "borderRadius": "8px",
+      "color": "rgb(73, 60, 108)",
+      "background": "rgb(212, 195, 253)",
+      "border": "0px",
+      "objectFit": "fill"
+    },
+    {
+      "size": "large",
+      "variant": "square",
+      "x": 613.390625,
+      "y": 284.15625,
+      "width": 56,
+      "height": 56,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "role": "img",
+      "label": "large square",
+      "hidden": null,
+      "text": "AM",
+      "borderRadius": "0px",
+      "color": "rgb(73, 60, 108)",
+      "background": "rgb(212, 195, 253)",
+      "border": "0px",
+      "objectFit": "fill"
+    }
+  ],
+  "accessibilitySnapshot": "- img \"Photo identity\"\n- text: Wide source; circle crop\n- img \"SrcSet identity\"\n- text: srcSet only\n- img \"Alex Morgan\": A\n- text: trimmed initial A\n- img \"👩🏽‍💻 Coder\": 👩\n- text: first Unicode codepoint 👩 decorative silhouette\n- img \"Chosen name\": CN\n- text: aria-label override Labelled person\n- img \"Labelled person\": LP\n- text: explicit aria-hidden\n- img \"Long fallback\": ABCDEFGHIJK\n- text: long consumer fallback (clip allowed)",
+  "srcSet": {
+    "src": "http://127.0.0.1:6206/qa-avatar-network/srcset.svg",
+    "naturalWidth": 160,
+    "srcSet": "/qa-avatar-network/srcset.svg 1x, /qa-avatar-network/srcset2.svg 2x",
+    "sizes": "40px"
+  },
+  "nativeHidden": {
+    "root": {
+      "x": 35,
+      "y": 864.15625,
+      "width": 40,
+      "height": 40,
+      "display": "inline-flex",
+      "visibility": "visible",
+      "role": "img",
+      "label": "Hidden person",
+      "hidden": null,
+      "text": "HP",
+      "borderRadius": "9999px",
+      "color": "rgb(73, 60, 108)",
+      "background": "rgb(212, 195, 253)",
+      "border": "0px",
+      "objectFit": "fill"
+    },
+    "bare": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "display": "none",
+      "visibility": "visible",
+      "role": null,
+      "label": null,
+      "hidden": null,
+      "text": "BARE HIDDEN",
+      "borderRadius": "0px",
+      "color": "rgb(52, 49, 58)",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "objectFit": "fill"
+    },
+    "image": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "display": "none",
+      "visibility": "visible",
+      "role": null,
+      "label": null,
+      "hidden": null,
+      "text": "",
+      "borderRadius": "0px",
+      "color": "rgb(73, 60, 108)",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "objectFit": "cover"
+    },
+    "bareImage": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "display": "none",
+      "visibility": "visible",
+      "role": null,
+      "label": null,
+      "hidden": null,
+      "text": "",
+      "borderRadius": "0px",
+      "color": "rgb(52, 49, 58)",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px",
+      "objectFit": "fill"
+    }
+  },
+  "lifecycle": [
+    {
+      "state": "loading",
+      "root": {
+        "x": 24,
+        "y": 729.15625,
+        "width": 40,
+        "height": 40,
+        "display": "flex",
+        "visibility": "visible",
+        "role": "img",
+        "label": "Sam Rivers",
+        "hidden": null,
+        "text": "SR",
+        "borderRadius": "9999px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgb(212, 195, 253)",
+        "border": "0px",
+        "objectFit": "fill"
+      },
+      "image": {
+        "x": 24,
+        "y": 729.15625,
+        "width": 40,
+        "height": 40,
+        "display": "block",
+        "visibility": "hidden",
+        "role": null,
+        "label": null,
+        "hidden": "true",
+        "text": "",
+        "borderRadius": "0px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "objectFit": "cover"
+      },
+      "aria": "- img \"Sam Rivers\"",
+      "events": [
+        {
+          "type": "root-click",
+          "time": 518
+        }
+      ]
+    },
+    {
+      "state": "success",
+      "root": {
+        "x": 24,
+        "y": 729.15625,
+        "width": 40,
+        "height": 40,
+        "display": "flex",
+        "visibility": "visible",
+        "role": "img",
+        "label": "Sam Rivers",
+        "hidden": null,
+        "text": "",
+        "borderRadius": "9999px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgb(212, 195, 253)",
+        "border": "0px",
+        "objectFit": "fill"
+      },
+      "image": {
+        "x": 24,
+        "y": 729.15625,
+        "width": 40,
+        "height": 40,
+        "display": "block",
+        "visibility": "visible",
+        "role": null,
+        "label": null,
+        "hidden": null,
+        "text": "",
+        "borderRadius": "0px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "objectFit": "cover"
+      },
+      "aria": "- img \"Sam Rivers\"",
+      "events": [
+        {
+          "type": "root-click",
+          "time": 518
+        },
+        {
+          "type": "load",
+          "source": "http://127.0.0.1:6206/qa-avatar-network/slow.svg?0",
+          "time": 645
+        }
+      ]
+    },
+    {
+      "state": "error",
+      "root": {
+        "x": 24,
+        "y": 729.15625,
+        "width": 40,
+        "height": 40,
+        "display": "flex",
+        "visibility": "visible",
+        "role": "img",
+        "label": "Sam Rivers",
+        "hidden": null,
+        "text": "SR",
+        "borderRadius": "9999px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgb(212, 195, 253)",
+        "border": "0px",
+        "objectFit": "fill"
+      },
+      "image": {
+        "x": 24,
+        "y": 729.15625,
+        "width": 40,
+        "height": 40,
+        "display": "block",
+        "visibility": "hidden",
+        "role": null,
+        "label": null,
+        "hidden": "true",
+        "text": "",
+        "borderRadius": "0px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "objectFit": "cover"
+      },
+      "aria": "- img \"Sam Rivers\"",
+      "events": [
+        {
+          "type": "root-click",
+          "time": 518
+        },
+        {
+          "type": "load",
+          "source": "http://127.0.0.1:6206/qa-avatar-network/slow.svg?0",
+          "time": 645
+        },
+        {
+          "type": "error",
+          "source": "http://127.0.0.1:6206/qa-avatar-network/error.svg?1",
+          "time": 684
+        }
+      ]
+    },
+    {
+      "state": "recovery",
+      "root": {
+        "x": 24,
+        "y": 729.15625,
+        "width": 40,
+        "height": 40,
+        "display": "flex",
+        "visibility": "visible",
+        "role": "img",
+        "label": "Sam Rivers",
+        "hidden": null,
+        "text": "",
+        "borderRadius": "9999px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgb(212, 195, 253)",
+        "border": "0px",
+        "objectFit": "fill"
+      },
+      "image": {
+        "x": 24,
+        "y": 729.15625,
+        "width": 40,
+        "height": 40,
+        "display": "block",
+        "visibility": "visible",
+        "role": null,
+        "label": null,
+        "hidden": null,
+        "text": "",
+        "borderRadius": "0px",
+        "color": "rgb(73, 60, 108)",
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "objectFit": "cover"
+      },
+      "aria": "- img \"Sam Rivers\"",
+      "events": [
+        {
+          "type": "root-click",
+          "time": 518
+        },
+        {
+          "type": "load",
+          "source": "http://127.0.0.1:6206/qa-avatar-network/slow.svg?0",
+          "time": 645
+        },
+        {
+          "type": "error",
+          "source": "http://127.0.0.1:6206/qa-avatar-network/error.svg?1",
+          "time": 684
+        },
+        {
+          "type": "load",
+          "source": "http://127.0.0.1:6206/qa-avatar-network/recovery.svg?2",
+          "time": 734
+        }
+      ]
+    }
+  ],
+  "axe": [],
+  "dark": {
+    "x": 613.390625,
+    "y": 187.15625,
+    "width": 40,
+    "height": 40,
+    "display": "inline-flex",
+    "visibility": "visible",
+    "role": "img",
+    "label": "medium circular",
+    "hidden": null,
+    "text": "AM",
+    "borderRadius": "9999px",
+    "color": "rgb(233, 222, 255)",
+    "background": "rgb(87, 77, 114)",
+    "border": "0px",
+    "objectFit": "fill"
+  },
+  "nestedDark": {
+    "x": 35,
+    "y": 1264.15625,
+    "width": 40,
+    "height": 40,
+    "display": "inline-flex",
+    "visibility": "visible",
+    "role": "img",
+    "label": "Dark scope",
+    "hidden": null,
+    "text": "DS",
+    "borderRadius": "9999px",
+    "color": "rgb(233, 222, 255)",
+    "background": "rgb(87, 77, 114)",
+    "border": "0px",
+    "objectFit": "fill"
+  },
+  "constrained": {
+    "x": 239,
+    "y": 2577.15625,
+    "width": 56,
+    "height": 56,
+    "display": "flex",
+    "visibility": "visible",
+    "role": "img",
+    "label": "Constrained",
+    "hidden": null,
+    "text": "AB",
+    "borderRadius": "9999px",
+    "color": "rgb(233, 222, 255)",
+    "background": "rgb(87, 77, 114)",
+    "border": "0px",
+    "objectFit": "fill"
+  },
+  "responsive": {
+    "inner": 320,
+    "client": 320,
+    "scroll": 320,
+    "dir": "rtl"
+  },
+  "lazyBefore": 0,
+  "lazyAfter": 1
+}

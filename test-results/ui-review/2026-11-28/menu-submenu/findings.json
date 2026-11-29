@@ -1,0 +1,205 @@
+[
+  {
+    "component": "MenuSubmenu",
+    "environment": "macOS 27.2.1 (26B131), arm64; Node 26.13.1 / npm 11.20.0; Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2; built package HEAD 7d51532e4ab8785c9ccca063079a47de7272f435",
+    "affectedComponents": [
+      "MenuSubmenu",
+      "Menu"
+    ],
+    "confidence": "confirmed",
+    "priority": "P2",
+    "severity": "medium",
+    "id": "QA-MS-01",
+    "title": "Shift+Tab exits only the active submenu and leaves the menu tree open",
+    "category": "accessibility",
+    "description": "Backward Tab from the first submenu command closes that level, returns focus to its parent trigger, and leaves the parent Menu open. A second Shift+Tab is required to leave the composite. Reproduced keyboard-first and pointer-first across all three engines and in built Storybook.",
+    "steps": [
+      "Open the built Storybook Components/Menu Submenus story.",
+      "Open the root with ArrowDown, then Share with ArrowRight.",
+      "From Copy link, press Shift+Tab once."
+    ],
+    "expected": "Tab and Shift+Tab leave the menu composite and close its open menu tree, following the documented web contract and APG.",
+    "actual": "The child closes, Share receives focus, and the parent menu remains visible. A second Shift+Tab finally closes the root.",
+    "invariantIds": [
+      "MS-02"
+    ],
+    "sources": [
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menubar/",
+        "note": "Keyboard Interaction: Tab/Shift+Tab move focus out and close menus/submenus."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/menu.md",
+        "note": "Interaction/accessibility: Tab dismisses the menu; web arrow/Escape level behavior is separate."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-submenu/followup-results-v2.json",
+      "test-results/ui-review/2026-11-28/menu-submenu/investigation-v1.json",
+      "test-results/ui-review/2026-11-28/menu-submenu/artifacts/storybook-shift-tab-before.png",
+      "test-results/ui-review/2026-11-28/menu-submenu/artifacts/storybook-shift-tab-after.png",
+      "test-results/ui-review/2026-11-28/menu-submenu/artifacts/anomalies-contact.png"
+    ],
+    "rootCause": "Base UI submenu focus-guard traversal closes one child level and returns focus to its trigger; the public Menu adapter does not implement whole-tree backward-Tab dismissal.",
+    "suggestedSolution": "Make physical Shift+Tab leave the entire command-menu composite while preserving intended screen-reader guard behavior and correct previous focus destination.",
+    "acceptanceCriteria": [
+      "Fresh keyboard-first and pointer-first child entry followed by one Shift+Tab closes root and descendants.",
+      "Focus lands outside the menu, in the previous sequential tab destination.",
+      "ArrowLeft/Escape still close one level and return focus to the parent item."
+    ],
+    "regressionRecommendations": [
+      "Add real-key Shift+Tab tests from first child and deeper child levels in LTR/RTL and all engines.",
+      "Keep ordinary forward Tab, pointer-first entry and native WebKit keyboard-preference controls."
+    ]
+  },
+  {
+    "component": "MenuSubmenu",
+    "environment": "macOS 27.2.1 (26B131), arm64; Node 26.13.1 / npm 11.20.0; Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2; built package HEAD 7d51532e4ab8785c9ccca063079a47de7272f435",
+    "affectedComponents": [
+      "MenuSubmenu"
+    ],
+    "confidence": "confirmed",
+    "priority": "P2",
+    "severity": "medium",
+    "id": "QA-MS-02",
+    "title": "A repeated hover request bypasses MenuSubmenu preventDefault cancellation",
+    "category": "bug",
+    "description": "One trusted native mousemove event is delivered to onOpenChange twice. The first callback receives defaultPrevented=false, calls preventDefault, and sets it true. The second callback receives the SAME event object already prevented, and the submenu opens. Returning false keeps it closed. This is distinct from the documented case where a keyboard event was already prevented before user callback execution.",
+    "steps": [
+      "Render MenuSubmenu with onOpenChange={(next,event)=>{if(next)event.preventDefault();}}.",
+      "Open the parent with a real pointer click on a fresh page.",
+      "Hover the submenu trigger once."
+    ],
+    "expected": "Newly preventing the native event in the first callback vetoes that opening request, including repeated handling of the same event.",
+    "actual": "The same event ID 1 triggers two open requests; the submenu becomes visible after both preventDefault calls. Reproduced in Chromium, Firefox and WebKit. Returning false control remains closed.",
+    "invariantIds": [
+      "MS-04",
+      "MS-03"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/menu.md",
+        "note": "Public state cancellation contract supports newly preventing the native callback event."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-submenu/followup-results-v2.json",
+      "test-results/ui-review/2026-11-28/menu-submenu/harness-v2.tsx",
+      "test-results/ui-review/2026-11-28/menu-submenu/artifacts/chromium-hover-preventOpen.png",
+      "test-results/ui-review/2026-11-28/menu-submenu/artifacts/chromium-hover-cancelOpen.png",
+      "test-results/ui-review/2026-11-28/menu-submenu/artifacts/anomalies-contact.png"
+    ],
+    "rootCause": "changeMenuOpen snapshots defaultPrevented for each request and vetoes only a false→true transition. Two hover requests sharing one native event make the second request appear already prevented and bypass the first cancellation.",
+    "suggestedSolution": "Preserve a user cancellation across repeated requests for the same native event or deduplicate the hover request, while retaining the explicit behavior for internally pre-prevented keyboard events.",
+    "acceptanceCriteria": [
+      "One unprevented trusted hover event newly prevented by the consumer does not open the child, even when handling repeats.",
+      "Returningfalse and controlled-heldfalse controls remain closed.",
+      "Normal pointer/keyboard opening and accepted controlled changes continue to work."
+    ],
+    "regressionRecommendations": [
+      "Retain event-object identity and defaultPrevented before/after in the regression.",
+      "Test hover with preventDefault separately from already-prevented ArrowRight and false-return cancellation."
+    ]
+  },
+  {
+    "component": "MenuSubmenu",
+    "environment": "macOS 27.2.1 (26B131), arm64; Node 26.13.1 / npm 11.20.0; Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2; built package HEAD 7d51532e4ab8785c9ccca063079a47de7272f435",
+    "affectedComponents": [
+      "MenuSubmenu"
+    ],
+    "confidence": "confirmed",
+    "priority": "P2",
+    "severity": "medium",
+    "id": "QA-MS-03",
+    "title": "MenuSubmenu keeps the fallback portal host after a stable container callback resolves",
+    "category": "bug",
+    "description": "A stable container callback initially returns null. Its target is mounted before the first opening and has a committed ref, but the submenu keeps the fallback host on both first open and reopen. An equivalent target present at the original commit works. The selected dark forest host has no popup children; the child instead uses the light default theme. This is a shared-hook deduplication candidate.",
+    "steps": [
+      "Pass a stable ()=>hostRef.current callback as MenuSubmenu.container while the host is absent.",
+      "Mount the dark themed host and confirm its ref is attached before opening.",
+      "Open and close/reopen the submenu.",
+      "Compare with a host present at the initial component commit."
+    ],
+    "expected": "Opening/reopening resolves the callback to the available requested host and inherits its theme. The callback form should support the normal committed-ref use case.",
+    "actual": "Late target ref exists, but host.contains(popup) is false, host child count stays 0 and popup colorScheme is light despite dark host. Early-host control contains the popup and shows dark forest colors. All three engines reproduce.",
+    "invariantIds": [
+      "MS-11",
+      "MS-08",
+      "MS-07"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/menu.md",
+        "note": "MenuSubmenu supports shared container options; a custom container supplies its inherited theme."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-submenu/audit-results-v1.json",
+      "test-results/ui-review/2026-11-28/menu-submenu/followup-results-v2.json",
+      "test-results/ui-review/2026-11-28/menu-submenu/pre-test-amendment.md",
+      "test-results/ui-review/2026-11-28/menu-submenu/artifacts/chromium-container-earlyHost.png",
+      "test-results/ui-review/2026-11-28/menu-submenu/artifacts/chromium-container-late-attached.png",
+      "test-results/ui-review/2026-11-28/menu-submenu/artifacts/anomalies-contact.png"
+    ],
+    "rootCause": "MenuPopup calls usePortalContainer(container) without its optional open refresh dependency. The callback identity stays stable, so attaching the later ref does not reevaluate the cached fallback on opening.",
+    "suggestedSolution": "Resolve a stable container callback again on opening/reopening or explicitly refresh when the host becomes available. Preserve popup tree, focus and inherited theme.",
+    "acceptanceCriteria": [
+      "Late committed callback target contains the popup on first open after attachment or, at minimum, on reopen.",
+      "The child uses that target theme and direction.",
+      "Early-host, default theme-scope and constrained-parent controls keep working."
+    ],
+    "regressionRecommendations": [
+      "Use one stable callback with initially null then committed target ref; do not replace its identity as a workaround.",
+      "Compare popup ancestry and actual inherited colors, not DOM host existence alone."
+    ]
+  },
+  {
+    "component": "MenuSubmenu",
+    "environment": "macOS 27.2.1 (26B131), arm64; Node 26.13.1 / npm 11.20.0; Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2; built package HEAD 7d51532e4ab8785c9ccca063079a47de7272f435",
+    "affectedComponents": [
+      "MenuSubmenu"
+    ],
+    "confidence": "proposal",
+    "priority": "P3",
+    "severity": "low",
+    "id": "QA-MS-04",
+    "title": "Clarify controlled submenu coordination when its parent menu closes",
+    "category": "improvement",
+    "description": "Holding child open=true while ignoring its close requests allows a visible, actionable submenu after the root closes. The child loses its contextual anchor and moves near the viewport origin. Default/uncontrolled and controlled consumers accepting close requests both close normally. This is a documented-ownership/defensive-visibility proposal, not a confirmed controlled-state bug.",
+    "steps": [
+      "Render an uncontrolled parent Menu with a MenuSubmenu held at open=true.",
+      "Open the parent, then press outside.",
+      "Observe the child and activate Copy link.",
+      "Compare an uncontrolled child and a controlled child that accepts onOpenChange(false)."
+    ],
+    "expected": "The public contract should explain whether consumers must synchronize child and parent state, or whether child visibility is gated by ancestor presence while preserving controlled state.",
+    "actual": "The root closes, the held child remains in the accessibility tree and accepts Copy link; close requests were delivered and ignored by the consumer. The hierarchy guarantee is not explicit.",
+    "invariantIds": [
+      "MS-09"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/menu.md",
+        "note": "Independent controlled submenu state and tree dismissal are described, but contradictory ancestor/child ownership is not specified."
+      },
+      {
+        "url": "https://m3.material.io/components/menus/guidelines",
+        "note": "Submenus are contextual surfaces beside their parent items."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-submenu/last-control-results.json",
+      "test-results/ui-review/2026-11-28/menu-submenu/artifacts/holdOpen-orphan-child.png"
+    ],
+    "rootCause": "Consumer retains the child controlled open prop after delivered close requests. No explicit ancestor-presence visibility guard is documented.",
+    "suggestedSolution": "Document required parent/child state coordination with an example; consider a defensive ancestor-visibility gate without mutating caller-owned state.",
+    "acceptanceCriteria": [
+      "Document the supported outcome when child open=true outlives a closed parent.",
+      "If visibility is gated, preserve controlled ownership and restore intended context on parent reopen.",
+      "Retain ordinary uncontrolled and accepting-controlled behavior."
+    ],
+    "regressionRecommendations": [
+      "Add a controlled parent/child coordination example and test the chosen contract."
+    ]
+  }
+]

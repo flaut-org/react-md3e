@@ -1,0 +1,20 @@
+[
+  {
+    "id": "A1",
+    "at": "2026-11-29T21:57:25.038Z",
+    "timing": "after first execution, before corrected motion run",
+    "affected": [
+      "TO-07"
+    ],
+    "reason": "Ad-hoc run-motion.ts added arbitrary 280/400px item-relative limits not derived from initial contract. Preserve run as diagnostic; remove these as pass oracles. Corrected run uses initial-inventory formula: +/-5% of settled W/H and actual paired trigger/root offsets. Initial no-preference opening also had a 56.4ms rAF gap exceeding declared 50ms; reduced rapid exit had only two popup samples. Both stay inadequate; inspect retained native frames and perform a separate unchanged-cadence real-clock control. No component/threshold modification."
+  },
+  {
+    "id": "A2",
+    "at": "2026-11-29T21:59:34.185Z",
+    "timing": "after observation of reduced-motion exit evidence",
+    "affected": [
+      "TO-07"
+    ],
+    "reason": "Reduced instantaneous exit can leave only two paired samples when input immediately follows recorder arming. Preserve insufficient records; add three pre-action rAF samples on a reduced-only control without changing geometry/cadence/min-sample thresholds or animation. Normal v3 has adequate intermediate poses. This improves evidence collection, not the correctness oracle."
+  }
+]

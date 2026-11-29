@@ -1,0 +1,124 @@
+[
+  {
+    "name": "focus expansion/native scroll-container Tab-stop discrimination",
+    "trace": [
+      {
+        "label": "collapsed",
+        "data": {
+          "expanded": "false",
+          "active": "BODY",
+          "visibleFocus": false,
+          "events": [
+            {
+              "name": "request",
+              "value": false,
+              "type": "scroll",
+              "at": 691.5
+            }
+          ]
+        }
+      },
+      {
+        "label": "firstTab",
+        "data": {
+          "expanded": "false",
+          "active": "scroller",
+          "visibleFocus": true,
+          "events": [
+            {
+              "name": "request",
+              "value": false,
+              "type": "scroll",
+              "at": 691.5
+            }
+          ]
+        }
+      },
+      {
+        "label": "secondTab",
+        "data": {
+          "expanded": "true",
+          "active": "Create",
+          "visibleFocus": true,
+          "events": [
+            {
+              "name": "request",
+              "value": false,
+              "type": "scroll",
+              "at": 691.5
+            },
+            {
+              "name": "request",
+              "value": true,
+              "type": "focusin",
+              "at": 1195.5
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "name": "reverse keyboard entry into collapsed survivor",
+    "result": {
+      "expanded": "true",
+      "active": "Create",
+      "visibleFocus": true,
+      "events": [
+        {
+          "name": "request",
+          "value": false,
+          "type": "scroll",
+          "at": 729.6000000238419
+        },
+        {
+          "name": "request",
+          "value": true,
+          "type": "focusin",
+          "at": 1209.2000000476837
+        }
+      ]
+    }
+  },
+  {
+    "name": "forced colors selected glyph transient versus settled",
+    "states": [
+      {
+        "time": 671.9000000357628,
+        "text": "T",
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgba(255, 255, 255, 0)",
+        "before": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(255, 255, 255, 0)",
+          "opacity": "1"
+        },
+        "html": "<span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\">T</span></span>"
+      },
+      {
+        "time": 887.3000000119209,
+        "text": "T",
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgba(255, 255, 255, 0)",
+        "before": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(255, 255, 255, 0)",
+          "opacity": "1"
+        },
+        "html": "<span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\">T</span></span>"
+      },
+      {
+        "time": 1303.4000000357628,
+        "text": "T",
+        "color": "rgb(255, 255, 255)",
+        "bg": "rgba(255, 255, 255, 0)",
+        "before": {
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgba(255, 255, 255, 0)",
+          "opacity": "1"
+        },
+        "html": "<span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\">T</span></span>"
+      }
+    ]
+  }
+]

@@ -1,0 +1,189 @@
+{
+  "before": {
+    "id": "main-list",
+    "rect": {
+      "x": 16,
+      "y": 107,
+      "width": 720,
+      "height": 48,
+      "right": 736,
+      "bottom": 155
+    },
+    "hidden": false,
+    "display": "flex",
+    "direction": "ltr",
+    "scrollLeft": 0,
+    "scrollWidth": 720,
+    "clientWidth": 720,
+    "paddingInlineStart": "0px",
+    "role": "tablist",
+    "name": "main destinations",
+    "ref": true,
+    "active": "main-tab-2",
+    "windowScroll": {
+      "x": 0,
+      "y": 0
+    },
+    "tabs": [
+      {
+        "id": "main-tab-0",
+        "name": "Flights",
+        "selected": "false",
+        "tabIndex": -1,
+        "disabled": "false",
+        "rect": {
+          "x": 16,
+          "y": 107,
+          "width": 240,
+          "height": 48,
+          "right": 256,
+          "bottom": 155
+        },
+        "color": "rgb(101, 87, 137)"
+      },
+      {
+        "id": "main-tab-1",
+        "name": "Hotels",
+        "selected": "false",
+        "tabIndex": -1,
+        "disabled": "false",
+        "rect": {
+          "x": 256,
+          "y": 107,
+          "width": 240,
+          "height": 48,
+          "right": 496,
+          "bottom": 155
+        },
+        "color": "rgb(97, 93, 104)"
+      },
+      {
+        "id": "main-tab-2",
+        "name": "Car hire",
+        "selected": "true",
+        "tabIndex": 0,
+        "disabled": "false",
+        "rect": {
+          "x": 496,
+          "y": 107,
+          "width": 240,
+          "height": 48,
+          "right": 736,
+          "bottom": 155
+        },
+        "color": "rgb(97, 93, 104)"
+      }
+    ],
+    "indicator": {
+      "x": 116.5,
+      "y": 152,
+      "width": 39,
+      "height": 3,
+      "right": 155.5,
+      "bottom": 155
+    }
+  },
+  "after": {
+    "id": "main-list",
+    "rect": {
+      "x": 16,
+      "y": 107,
+      "width": 720,
+      "height": 48,
+      "right": 736,
+      "bottom": 155
+    },
+    "hidden": false,
+    "display": "flex",
+    "direction": "ltr",
+    "scrollLeft": 0,
+    "scrollWidth": 720,
+    "clientWidth": 720,
+    "paddingInlineStart": "0px",
+    "role": "tablist",
+    "name": "main destinations",
+    "ref": true,
+    "active": "main-panel-2",
+    "windowScroll": {
+      "x": 0,
+      "y": 0
+    },
+    "tabs": [
+      {
+        "id": "main-tab-0",
+        "name": "Flights",
+        "selected": "false",
+        "tabIndex": -1,
+        "disabled": "false",
+        "rect": {
+          "x": 16,
+          "y": 107,
+          "width": 240,
+          "height": 48,
+          "right": 256,
+          "bottom": 155
+        },
+        "color": "rgb(101, 87, 137)"
+      },
+      {
+        "id": "main-tab-1",
+        "name": "Hotels",
+        "selected": "false",
+        "tabIndex": -1,
+        "disabled": "false",
+        "rect": {
+          "x": 256,
+          "y": 107,
+          "width": 240,
+          "height": 48,
+          "right": 496,
+          "bottom": 155
+        },
+        "color": "rgb(97, 93, 104)"
+      },
+      {
+        "id": "main-tab-2",
+        "name": "Car hire",
+        "selected": "true",
+        "tabIndex": 0,
+        "disabled": "false",
+        "rect": {
+          "x": 496,
+          "y": 107,
+          "width": 240,
+          "height": 48,
+          "right": 736,
+          "bottom": 155
+        },
+        "color": "rgb(97, 93, 104)"
+      }
+    ],
+    "indicator": {
+      "x": 116.5,
+      "y": 152,
+      "width": 39,
+      "height": 3,
+      "right": 155.5,
+      "bottom": 155
+    }
+  },
+  "events": [
+    {
+      "type": "focus",
+      "id": "main-tab-2",
+      "time": 923
+    },
+    {
+      "type": "change",
+      "next": 2,
+      "event": "click",
+      "time": 924
+    },
+    {
+      "type": "key",
+      "key": "Tab",
+      "id": "main-tab-2",
+      "time": 943
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "component": "MenuItem",
+  "slug": "menu-item",
+  "discoverySavedAt": "2026-11-29T19:33:49.785Z",
+  "firstUiCheckAt": "2026-11-29T19:37:31.869Z",
+  "completedAt": "2026-11-29T19:48:29.087Z",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "result": "FAIL",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "PASS",
+      "evidence": "MI-04/05/07: exact action counts, default/persistent close, return false / preventDefault cancellation, selected ownership, disabled command/link, native pointer/Enter links, ref/hidden controls; run-results.json/final-controls.json. No form/reset API. Download file transfer/other target combinations not exercised."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "PASS",
+      "evidence": "MI-05/06: pointer-first and keyboard-first entry, disabled focus, Escape restoration, real Tab/ShiftTab exit, typeahead after awaited handoff, rapid close/reopen+one action. Corrected immediate-snapshot artifact retained."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": "MI-02/A1/MENUITEM-01: primary width 0 and one-character column at default width/200%text. Viewed themes, focus, disabled/selected and references support ordinary finite scope only; Figma parity unverified."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "PASS",
+      "evidence": "MI-08: all three engines normal/reduced parent unfolding sampled paired actual rectangles, native contact frames viewed; no violations or truncation; normal intermediate poses observed. Only representative standard parent integration, not exhaustive Menu motion."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": "MI-02/A1: zero-width primary/support and 1096px row at realistic enlarged text. MI-08 horizontal coupling/glyph stability passes."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": "MI-02 enlarged-text readability defect. MI-07 primary AX name/description, disabled and role semantics pass finite checks; A4/MENUITEM-02 label-in-name interpretation UNVERIFIED. Unfiltered focusguard results belong to parent integration; fixture color controls / portal-region warning distinguished. No physical AT."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "evidence": "MI-04/05/06: all three engines default Space, Enter, arrows/Home/End/typeahead, disabled commands/links, cancelednative Enter, fresh pointer/keyboard Tab+ShiftTab and Escape restoration."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": "MI-01/05: Chromium390×700 CSSviewport verified innerWidth/clientWidth/coarse; density -3 targets >=48; tap one callback; disableRipple produces 0 ink versus 1 enabled. Emulated only."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "evidence": "MI-02/A1: failure at 320px/200%text and180px exploratory;320×380 resize/last-command hit+activation passes."
+    },
+    {
+      "category": "Integration",
+      "status": "UNVERIFIED",
+      "evidence": "MI-09: clipped/transformed ancestor and nested Dialog/submenu item hit/action/focus/retained Dialog pass all three engines. WebKit ResizeObserver warning repeats even without clipped parent; attribution remains parent-owned/unresolved, no claim of clean console."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidence": "MI-03/09: viewed material light / dark standard / vibrant, inherited portal scope; Chromium forced colors demonstrated actual auto/none UA substitution and visiblefocus/selection. Other brand/forced-color engines unverified."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": "MI-09: all three engines logical leading/trailing mirroring and action in dark vibrant RTL; actual images viewed. Full localized parent submenu navigation belongs to Menu owner."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "MI-10 finite/menus scope: HTTP 200 server markup, actual hydrated server-authored MenuItem native hash activation and no page or console errors; next-server.html/run-results.json/images/next-server.png."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "UNVERIFIED",
+      "evidence": "MI-10: server-authored/menus route and HTTP 200text/x-component response contain command composition; proper client child boundary seen in source. /streaming lifecycle/emitted entire module graph checks not executed. No bareNode oracle."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": "MENUITEM-01 reproduced in Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2 onmacOS arm64. Core behavior/geometry/motion positive controls executed all three; Firefox isolated app data workaround. No real iOS/other OS."
+    }
+  ],
+  "findingsCount": 2,
+  "confirmedFindingsCount": 1,
+  "investigationFindingsCount": 1,
+  "methodologyGaps": [
+    "Outside Playwright Test, immediate snapshot after typeahead can precede focus handoff; initial attempt retained and corrected with actual focus evidence.",
+    "Retained duplicated submenus require visible/semantic locator scoping; original strict-mode failures retained and corrected.",
+    "Unfiltered axe exposes supporting/trailing label-name questions missed by existing plain-menu scans; automated failure is not automatically a normative verdict.",
+    "Global existing motion tests pause/seek and extend native durations; these cannot replace real-clock/native-frame sampling.",
+    "Python PIL unavailable; installed sharp provided unscaled crop contact composition.",
+    "ParentMenu/overlay ResizeObserver warning is reproducible in WebKit; ownership/impact unresolved and routed to parent."
+  ],
+  "unverified": [
+    "A4 label-content-name-mismatch conformance/AT impact, including meaningful trailing badge treatment.",
+    "Parent-owned WebKit ResizeObserver loop warning cause and integration consequence.",
+    "Figma parity; not requested and not accessed.",
+    "Physical touch devices, screen readers/voice control, native mobileSafari/other OS.",
+    "/streaming lifecycle and complete emitted module-graph/RSC purity validation.",
+    "All brand/typography combinations, Firefox/WebKit forced colors UA substitution and native file download/new window targets.",
+    "Performance/production tree-shaking metrics and human baseline review were not executed; no claim."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/menu-item/images/storybook.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/chromium-narrow.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/chromium-large-text.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/chromium-rtl-dark.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/chromium-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/firefox-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/webkit-normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/chromium-320-text200-default.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/chromium-320-text200-shortcut-short.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/chromium-normal-default.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/firefox-320-text200-default.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/webkit-320-text200-default.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/chromium-reduce-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/firefox-reduce-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/webkit-reduce-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/chromium-nested-rerun.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/chromium-touch.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/chromium-forced.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/theme-contact.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/axe-slot-isolation.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/next-server.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/firefox-nested-rerun.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/webkit-nested-rerun.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/touch-ripple-on.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/touch-ripple-off.png",
+    "test-results/ui-review/2026-11-28/menu-item/images/chromium-320-text200-no-shortcut.png",
+    "test-results/ui-review/2026-11-28/menu-item/native-frames/webkit-reduce/3.15.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/menu-item/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/menu-item/source-access-control.json"
+  ],
+  "scriptRuns": {
+    "main": {
+      "cases": 51,
+      "diagnosticFailures": [
+        "chromium nested-Dialog-and-submenu",
+        "firefox nested-Dialog-and-submenu",
+        "webkit nested-Dialog-and-submenu"
+      ]
+    },
+    "investigation": {
+      "cases": 26,
+      "diagnosticFailures": []
+    },
+    "final": {
+      "cases": 16,
+      "diagnosticFailures": []
+    }
+  },
+  "browsersClosed": true
+}

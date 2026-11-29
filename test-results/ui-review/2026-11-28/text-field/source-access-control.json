@@ -1,0 +1,169 @@
+{
+  "component": "TextField",
+  "generatedAt": "2026-11-28T23:03:17.354Z",
+  "method": "Real Chromium direct exact article navigation + actual official in-site link clicks with article-specific main-content waits; pinned AndroidX files via direct authorized HTTPS.",
+  "status": "AVAILABLE",
+  "records": [
+    {
+      "url": "https://m3.material.io/components/text-fields/overview",
+      "status": 200,
+      "finalURL": "https://m3.material.io/components/text-fields/overview",
+      "accessdate": "2026-11-28T22:52:59.139Z",
+      "revision": "Live official page; no immutable revision exposed",
+      "articleReady": true,
+      "mainContentCharacters": 638,
+      "facts": [
+        "The component has filled and outlined variants."
+      ],
+      "delta": "Two-variant anatomy consistent with original scope.",
+      "limits": [
+        "No Figma parity claim.",
+        "Web/native adaptations are distinguished; live-page revision differs from immutable AndroidX revision."
+      ]
+    },
+    {
+      "url": "https://m3.material.io/components/text-fields/specs",
+      "status": 200,
+      "finalURL": "https://m3.material.io/components/text-fields/specs",
+      "accessdate": "2026-11-28T22:53:00.781Z",
+      "revision": "Live official page; no immutable revision exposed",
+      "articleReady": true,
+      "mainContentCharacters": 5088,
+      "facts": [
+        "Default field height is56dp; decorative icons are24dp.",
+        "With icons, side insets are12dp and icon/text gaps16dp.",
+        "Supporting text begins4dp below the field."
+      ],
+      "delta": "Measured numerical source conflict: explicit documented web16px frame insets/12px gaps versus current official icon-specific12/16. TF-F06 is a low-priority reconcile/document proposal; a functional defect is not inferred from the difference.",
+      "limits": [
+        "No Figma parity claim.",
+        "Web/native adaptations are distinguished; live-page revision differs from immutable AndroidX revision."
+      ]
+    },
+    {
+      "url": "https://m3.material.io/components/text-fields/guidelines",
+      "status": 200,
+      "finalURL": "https://m3.material.io/components/text-fields/guidelines",
+      "accessdate": "2026-11-28T22:53:02.851Z",
+      "revision": "Live official page; no immutable revision exposed",
+      "articleReady": true,
+      "mainContentCharacters": 10620,
+      "facts": [
+        "Prefixes/suffixes are supported anatomy; labels identify the requested input.",
+        "Limited-length entries should expose a used/total counter.",
+        "For web long responses, fixed-height scrolling textareas are recommended.",
+        "Concise fully visible labels are preferred over truncation."
+      ],
+      "delta": "Prefix nonoverlap is independently supported; counter proposal has direct official support. Autosize remains optional application ergonomics, not a required missing MD3 web feature. Label ellipsis is an explicit library overflow adaptation preserving operability; full visual parity is not claimed.",
+      "limits": [
+        "No Figma parity claim.",
+        "Web/native adaptations are distinguished; live-page revision differs from immutable AndroidX revision."
+      ]
+    },
+    {
+      "url": "https://m3.material.io/components/text-fields/accessibility",
+      "status": 200,
+      "finalURL": "https://m3.material.io/components/text-fields/accessibility",
+      "accessdate": "2026-11-28T22:53:04.510Z",
+      "revision": "Live official page; no immutable revision exposed",
+      "articleReady": true,
+      "mainContentCharacters": 3371,
+      "facts": [
+        "Error messages are given alert semantics.",
+        "Keyboard Tab reaches enabled fields; interactive icons need meaningful names.",
+        "Label/support text associations communicate field purpose and instructions."
+      ],
+      "delta": "Newly confirmed missing dynamic error-alert/live semantics TF-F07; real screen-reader announcement remains untested.",
+      "limits": [
+        "No Figma parity claim.",
+        "Web/native adaptations are distinguished; live-page revision differs from immutable AndroidX revision."
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/OutlinedTextFieldTokens.kt",
+      "status": 200,
+      "finalURL": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/OutlinedTextFieldTokens.kt",
+      "accessdate": "2026-11-28T22:53:04.879Z",
+      "revision": "89d9aa6a5b9fc6e4847002be42f3c6891b091c9e",
+      "facts": [
+        "Pinned AndroidX token source confirms56dp height and extra-small corner roles.",
+        "Focused error label and outline/indicator use the Error color role."
+      ],
+      "delta": "Original text-tool cache-miss availability claim superseded. Pinned ErrorFocus role confirms new focused-error CSS color defect TF-F08.",
+      "limits": [
+        "No Figma parity claim.",
+        "Web/native adaptations are distinguished; live-page revision differs from immutable AndroidX revision."
+      ]
+    },
+    {
+      "url": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/FilledTextFieldTokens.kt",
+      "status": 200,
+      "finalURL": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/FilledTextFieldTokens.kt",
+      "accessdate": "2026-11-28T22:53:05.140Z",
+      "revision": "89d9aa6a5b9fc6e4847002be42f3c6891b091c9e",
+      "facts": [
+        "Pinned AndroidX token source confirms56dp height and extra-small corner roles.",
+        "Focused error label and outline/indicator use the Error color role."
+      ],
+      "delta": "Original text-tool cache-miss availability claim superseded. Pinned ErrorFocus role confirms new focused-error CSS color defect TF-F08.",
+      "limits": [
+        "No Figma parity claim.",
+        "Web/native adaptations are distinguished; live-page revision differs from immutable AndroidX revision."
+      ]
+    }
+  ],
+  "linkedNavigationControl": [
+    {
+      "url": "https://m3.material.io/components/text-fields/specs",
+      "finalURL": "https://m3.material.io/components/text-fields/specs",
+      "accessdate": "2026-11-28T22:56:52.579Z",
+      "articleReady": true,
+      "clickedHref": "/components/text-fields/specs"
+    },
+    {
+      "url": "https://m3.material.io/components/text-fields/guidelines",
+      "finalURL": "https://m3.material.io/components/text-fields/guidelines",
+      "accessdate": "2026-11-28T22:56:52.659Z",
+      "articleReady": true,
+      "clickedHref": "/components/text-fields/guidelines"
+    },
+    {
+      "url": "https://m3.material.io/components/text-fields/accessibility",
+      "finalURL": "https://m3.material.io/components/text-fields/accessibility",
+      "accessdate": "2026-11-28T22:56:52.957Z",
+      "articleReady": true,
+      "clickedHref": "/components/text-fields/accessibility"
+    }
+  ],
+  "reconciliation": [
+    {
+      "id": "TF-01",
+      "result": "Default56px container matches official56dp through existing CSS adaptation; icon-specific inset/gap mismatch is retained separately, not hidden by correct net input offset."
+    },
+    {
+      "id": "TF-02/TF-02a",
+      "result": "Text prefix is official anatomy. Independently confirmed overprinted glyphs remain a defect. Long-label ellipsis is documented web overflow policy; the author is advised to use concise labels; this is not an exact-MD3 truncation PASS."
+    },
+    {
+      "id": "TF-05/TF-06",
+      "result": "Native required/aria-invalid/label references are web-semantic choices; no literal spoken-asterisk requirement is imposed where native required semantics communicate obligation. Error live-role gap remains a separate finding."
+    },
+    {
+      "id": "TF-08/TF-F04",
+      "result": "Fixed-row textarea fulfills a supported web pattern. Optional autosizing is a nice-to-have, not a conformance defect, and current official web guidance favors fixed textarea presentation."
+    },
+    {
+      "id": "TF-SOURCE-ERROR-VISUAL-01",
+      "result": "Newly inspected normal-theme error fields change from Error to Primary on focus despite pinned ErrorFocus tokens;3-engine source-backed violation TF-F08."
+    },
+    {
+      "id": "TF-SOURCE-ICON-01 final adjudication",
+      "result": "Measured24px SVG frame positions are distinct from18px circle paint. Existing web16/12 layout is explicitly documented; numerical source difference is established but adaptation/conformance resolution remains UNVERIFIED pending rationale or correction. Original measurements/criteria are preserved; no assertion threshold was relaxed."
+    }
+  ],
+  "delta": "Previously unavailable MD3/pinned-token sources are now available. Original inventory/source access history remains unchanged; new facts/criteria are explicitly post-observation amendments. No broad full-matrix rerun. Final adjudication separates confirmed numeric icon-frame differences from a proposal to reconcile the intentional documented web layout.",
+  "limits": [
+    "Sanitized metadata/paraphrases only; wholesale official-* text/Kotlin files remain local and must not be published.",
+    "Only bounded new geometry/error/native cases executed; Figma, actual assistive technology and untested original matrices remain UNVERIFIED."
+  ]
+}

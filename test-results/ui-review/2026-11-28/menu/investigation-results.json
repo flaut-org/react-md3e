@@ -1,0 +1,3402 @@
+{
+  "startedAt": "2026-11-28T20:27:46.207Z",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "cases": [
+    {
+      "browser": "chromium",
+      "label": "paced-keys-and-form",
+      "data": {
+        "type": "button",
+        "stages": [
+          {
+            "key": "End",
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 226.19999998807907,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 226.69999998807907,
+                "active": "trigger"
+              }
+            ],
+            "active": "c",
+            "expanded": "true",
+            "open": true
+          },
+          {
+            "key": "ArrowDown",
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 226.19999998807907,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 226.69999998807907,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          {
+            "key": "Home",
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 226.19999998807907,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 226.69999998807907,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          {
+            "key": "End",
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 226.19999998807907,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 226.69999998807907,
+                "active": "trigger"
+              }
+            ],
+            "active": "c",
+            "expanded": "true",
+            "open": true
+          },
+          {
+            "key": "Home",
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 226.19999998807907,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 226.69999998807907,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          {
+            "key": "b",
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 226.19999998807907,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 226.69999998807907,
+                "active": "trigger"
+              }
+            ],
+            "active": "b",
+            "expanded": "true",
+            "open": true
+          }
+        ],
+        "tab": {
+          "events": [
+            {
+              "kind": "triggerClick",
+              "time": 226.19999998807907,
+              "active": "trigger"
+            },
+            {
+              "kind": "openChange",
+              "next": true,
+              "type": "click",
+              "prevented": false,
+              "time": 226.69999998807907,
+              "active": "trigger"
+            },
+            {
+              "kind": "close",
+              "reason": "focusOut",
+              "type": "focusin",
+              "prevented": false,
+              "time": 1801.5,
+              "active": "SPAN"
+            },
+            {
+              "kind": "openChange",
+              "next": false,
+              "type": "focusin",
+              "prevented": false,
+              "time": 1801.5,
+              "active": "SPAN"
+            }
+          ],
+          "active": "after",
+          "expanded": "false",
+          "open": false
+        }
+      }
+    },
+    {
+      "browser": "chromium",
+      "label": "root-later-vs-earlier-container",
+      "data": [
+        {
+          "side": "early",
+          "first": {
+            "inCustom": true,
+            "bg": "rgb(212, 240, 224)"
+          },
+          "reopen": {
+            "inCustom": true,
+            "bg": "rgb(212, 240, 224)"
+          },
+          "image": "chromium-container-early.png",
+          "events": {
+            "events": [
+              {
+                "kind": "resolveContainer",
+                "found": true,
+                "time": 84.19999998807907,
+                "active": "BODY"
+              },
+              {
+                "kind": "triggerClick",
+                "time": 133.69999998807907,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 142.5,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "escapeKeyDown",
+                "type": "keydown",
+                "prevented": false,
+                "time": 748.6000000238419,
+                "active": "menu"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "keydown",
+                "prevented": false,
+                "time": 748.6000000238419,
+                "active": "menu"
+              },
+              {
+                "kind": "triggerClick",
+                "time": 1309.800000011921,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 1325.800000011921,
+                "active": "trigger"
+              }
+            ],
+            "active": "menu",
+            "expanded": "true",
+            "open": true
+          },
+          "parentRerender": {
+            "inCustom": true,
+            "bg": "rgb(212, 240, 224)"
+          }
+        },
+        {
+          "side": "late",
+          "first": {
+            "inCustom": false,
+            "bg": "rgb(248, 241, 250)"
+          },
+          "reopen": {
+            "inCustom": false,
+            "bg": "rgb(248, 241, 250)"
+          },
+          "image": "chromium-container-late.png",
+          "events": {
+            "events": [
+              {
+                "kind": "resolveContainer",
+                "found": false,
+                "time": 65.80000001192093,
+                "active": "BODY"
+              },
+              {
+                "kind": "triggerClick",
+                "time": 107.90000003576279,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 122.60000002384186,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "escapeKeyDown",
+                "type": "keydown",
+                "prevented": false,
+                "time": 720.9000000357628,
+                "active": "menu"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "keydown",
+                "prevented": false,
+                "time": 720.9000000357628,
+                "active": "menu"
+              },
+              {
+                "kind": "triggerClick",
+                "time": 1291.6000000238419,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 1305.4000000357628,
+                "active": "trigger"
+              }
+            ],
+            "active": "menu",
+            "expanded": "true",
+            "open": true
+          },
+          "parentRerender": {
+            "inCustom": false,
+            "bg": "rgb(248, 241, 250)"
+          }
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "label": "cancel-outside-focus-control",
+      "data": [
+        {
+          "query": "?cancel=close",
+          "initial": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 86.19999998807907,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 86.19999998807907,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterOutside": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 86.19999998807907,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 86.19999998807907,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 648.2999999523163,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "mousedown",
+                "prevented": false,
+                "time": 648.2999999523163,
+                "active": "a"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "afterArrow": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 86.19999998807907,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 86.19999998807907,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 648.2999999523163,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "mousedown",
+                "prevented": false,
+                "time": 648.2999999523163,
+                "active": "a"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "afterEscape": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 86.19999998807907,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 86.19999998807907,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 648.2999999523163,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "mousedown",
+                "prevented": false,
+                "time": 648.2999999523163,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "escapeKeyDown",
+                "type": "keydown",
+                "prevented": false,
+                "time": 958.1999999880791,
+                "active": "BODY"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "image": "chromium-cancel-close-return.png"
+        },
+        {
+          "query": "?cancel=close&prevent=true",
+          "initial": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 87,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 87.10000002384186,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterOutside": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 87,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 87.10000002384186,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 649.4000000357628,
+                "active": "a"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterArrow": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 87,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 87.10000002384186,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 649.4000000357628,
+                "active": "a"
+              }
+            ],
+            "active": "b",
+            "expanded": "true",
+            "open": true
+          },
+          "afterEscape": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 87,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 87.10000002384186,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 649.4000000357628,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "escapeKeyDown",
+                "type": "keydown",
+                "prevented": false,
+                "time": 961.4000000357628,
+                "active": "b"
+              }
+            ],
+            "active": "b",
+            "expanded": "true",
+            "open": true
+          },
+          "image": "chromium-cancel-close-prevent.png"
+        },
+        {
+          "query": "?cancel=change",
+          "initial": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 89.30000001192093,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 89.30000001192093,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterOutside": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 89.30000001192093,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 89.30000001192093,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 651.9000000357628,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 651.9000000357628,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "mousedown",
+                "prevented": false,
+                "time": 652.1000000238419,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 652.1000000238419,
+                "active": "a"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "afterArrow": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 89.30000001192093,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 89.30000001192093,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 651.9000000357628,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 651.9000000357628,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "mousedown",
+                "prevented": false,
+                "time": 652.1000000238419,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 652.1000000238419,
+                "active": "a"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "afterEscape": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 89.30000001192093,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 89.30000001192093,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 651.9000000357628,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 651.9000000357628,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "mousedown",
+                "prevented": false,
+                "time": 652.1000000238419,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 652.1000000238419,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "escapeKeyDown",
+                "type": "keydown",
+                "prevented": false,
+                "time": 963,
+                "active": "BODY"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "keydown",
+                "prevented": false,
+                "time": 963,
+                "active": "BODY"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "image": "chromium-cancel-change-return.png"
+        },
+        {
+          "query": "?cancel=change&prevent=true",
+          "initial": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 105.09999996423721,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 105.19999998807907,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterOutside": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 105.09999996423721,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 105.19999998807907,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 667.8999999761581,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 667.8999999761581,
+                "active": "a"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterArrow": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 105.09999996423721,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 105.19999998807907,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 667.8999999761581,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 667.8999999761581,
+                "active": "a"
+              }
+            ],
+            "active": "b",
+            "expanded": "true",
+            "open": true
+          },
+          "afterEscape": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 105.09999996423721,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 105.19999998807907,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 667.8999999761581,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 667.8999999761581,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "escapeKeyDown",
+                "type": "keydown",
+                "prevented": false,
+                "time": 984,
+                "active": "b"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "keydown",
+                "prevented": false,
+                "time": 984,
+                "active": "b"
+              }
+            ],
+            "active": "b",
+            "expanded": "true",
+            "open": true
+          },
+          "image": "chromium-cancel-change-prevent.png"
+        },
+        {
+          "query": "?primitive=true&cancel=true",
+          "initial": {
+            "events": [
+              {
+                "kind": "primitiveChange",
+                "next": true,
+                "reason": "trigger-press",
+                "event": "click",
+                "time": 91.10000002384186,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterOutside": {
+            "events": [
+              {
+                "kind": "primitiveChange",
+                "next": true,
+                "reason": "trigger-press",
+                "event": "click",
+                "time": 91.10000002384186,
+                "active": "trigger"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "outside-press",
+                "event": "pointerdown",
+                "time": 652.2000000476837,
+                "active": "a"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "outside-press",
+                "event": "mousedown",
+                "time": 652.3000000119209,
+                "active": "a"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "afterArrow": {
+            "events": [
+              {
+                "kind": "primitiveChange",
+                "next": true,
+                "reason": "trigger-press",
+                "event": "click",
+                "time": 91.10000002384186,
+                "active": "trigger"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "outside-press",
+                "event": "pointerdown",
+                "time": 652.2000000476837,
+                "active": "a"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "outside-press",
+                "event": "mousedown",
+                "time": 652.3000000119209,
+                "active": "a"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "afterEscape": {
+            "events": [
+              {
+                "kind": "primitiveChange",
+                "next": true,
+                "reason": "trigger-press",
+                "event": "click",
+                "time": 91.10000002384186,
+                "active": "trigger"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "outside-press",
+                "event": "pointerdown",
+                "time": 652.2000000476837,
+                "active": "a"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "outside-press",
+                "event": "mousedown",
+                "time": 652.3000000119209,
+                "active": "a"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "escape-key",
+                "event": "keydown",
+                "time": 962.2000000476837,
+                "active": "BODY"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "image": "chromium-cancel-primitive-return.png"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "label": "modal-real-outside-control",
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('after')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-testid=\"after\">Outside action</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div role=\"presentation\" data-base-ui-inert=\"\"></div> from <div id=\"_r_6_\" class=\"m9wa8s7\" data-base-ui-portal=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div role=\"presentation\" data-base-ui-inert=\"\"></div> from <div id=\"_r_6_\" class=\"m9wa8s7\" data-base-ui-portal=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div role=\"presentation\" data-base-ui-inert=\"\"></div> from <div id=\"_r_6_\" class=\"m9wa8s7\" data-base-ui-portal=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "browser": "chromium",
+      "label": "tab-reason-control",
+      "data": [
+        {
+          "direction": "Tab",
+          "events": [
+            {
+              "kind": "triggerClick",
+              "time": 93.29999995231628,
+              "active": "trigger"
+            },
+            {
+              "kind": "openChange",
+              "next": true,
+              "type": "click",
+              "prevented": false,
+              "time": 93.39999997615814,
+              "active": "trigger"
+            },
+            {
+              "kind": "close",
+              "reason": "focusOut",
+              "type": "focusin",
+              "prevented": false,
+              "time": 654.1999999880791,
+              "active": "SPAN"
+            },
+            {
+              "kind": "openChange",
+              "next": false,
+              "type": "focusin",
+              "prevented": false,
+              "time": 654.1999999880791,
+              "active": "SPAN"
+            }
+          ],
+          "active": "after",
+          "expanded": "false",
+          "open": false
+        },
+        {
+          "direction": "Shift+Tab",
+          "events": [
+            {
+              "kind": "triggerClick",
+              "time": 88.09999996423721,
+              "active": "trigger"
+            },
+            {
+              "kind": "openChange",
+              "next": true,
+              "type": "click",
+              "prevented": false,
+              "time": 88.19999998807907,
+              "active": "trigger"
+            },
+            {
+              "kind": "close",
+              "reason": "focusOut",
+              "type": "keydown",
+              "prevented": true,
+              "time": 649.1999999880791,
+              "active": "a"
+            },
+            {
+              "kind": "openChange",
+              "next": false,
+              "type": "keydown",
+              "prevented": true,
+              "time": 649.1999999880791,
+              "active": "a"
+            }
+          ],
+          "active": "trigger",
+          "expanded": "false",
+          "open": false
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "label": "paced-keys-and-form",
+      "data": {
+        "type": "button",
+        "stages": [
+          {
+            "key": "End",
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 392,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 392,
+                "active": "trigger"
+              }
+            ],
+            "active": "c",
+            "expanded": "true",
+            "open": true
+          },
+          {
+            "key": "ArrowDown",
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 392,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 392,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          {
+            "key": "Home",
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 392,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 392,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          {
+            "key": "End",
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 392,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 392,
+                "active": "trigger"
+              }
+            ],
+            "active": "c",
+            "expanded": "true",
+            "open": true
+          },
+          {
+            "key": "Home",
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 392,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 392,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          {
+            "key": "b",
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 392,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 392,
+                "active": "trigger"
+              }
+            ],
+            "active": "b",
+            "expanded": "true",
+            "open": true
+          }
+        ],
+        "tab": {
+          "events": [
+            {
+              "kind": "triggerClick",
+              "time": 392,
+              "active": "trigger"
+            },
+            {
+              "kind": "openChange",
+              "next": true,
+              "type": "click",
+              "prevented": false,
+              "time": 392,
+              "active": "trigger"
+            },
+            {
+              "kind": "close",
+              "reason": "focusOut",
+              "type": "focusin",
+              "prevented": false,
+              "time": 1968,
+              "active": "SPAN"
+            },
+            {
+              "kind": "openChange",
+              "next": false,
+              "type": "focusin",
+              "prevented": false,
+              "time": 1968,
+              "active": "SPAN"
+            }
+          ],
+          "active": "after",
+          "expanded": "false",
+          "open": false
+        }
+      }
+    },
+    {
+      "browser": "firefox",
+      "label": "root-later-vs-earlier-container",
+      "data": [
+        {
+          "side": "early",
+          "first": {
+            "inCustom": true,
+            "bg": "rgb(212, 240, 224)"
+          },
+          "reopen": {
+            "inCustom": true,
+            "bg": "rgb(212, 240, 224)"
+          },
+          "image": "firefox-container-early.png",
+          "events": {
+            "events": [
+              {
+                "kind": "resolveContainer",
+                "found": true,
+                "time": 223,
+                "active": "BODY"
+              },
+              {
+                "kind": "triggerClick",
+                "time": 270,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 273,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "escapeKeyDown",
+                "type": "keydown",
+                "prevented": false,
+                "time": 892,
+                "active": "menu"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "keydown",
+                "prevented": false,
+                "time": 892,
+                "active": "menu"
+              },
+              {
+                "kind": "triggerClick",
+                "time": 1490,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 1494,
+                "active": "trigger"
+              }
+            ],
+            "active": "menu",
+            "expanded": "true",
+            "open": true
+          },
+          "parentRerender": {
+            "inCustom": true,
+            "bg": "rgb(212, 240, 224)"
+          }
+        },
+        {
+          "side": "late",
+          "first": {
+            "inCustom": false,
+            "bg": "rgb(248, 241, 250)"
+          },
+          "reopen": {
+            "inCustom": false,
+            "bg": "rgb(248, 241, 250)"
+          },
+          "image": "firefox-container-late.png",
+          "events": {
+            "events": [
+              {
+                "kind": "resolveContainer",
+                "found": false,
+                "time": 221,
+                "active": "BODY"
+              },
+              {
+                "kind": "triggerClick",
+                "time": 266,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 271,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "escapeKeyDown",
+                "type": "keydown",
+                "prevented": false,
+                "time": 898,
+                "active": "menu"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "keydown",
+                "prevented": false,
+                "time": 898,
+                "active": "menu"
+              },
+              {
+                "kind": "triggerClick",
+                "time": 1493,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 1495,
+                "active": "trigger"
+              }
+            ],
+            "active": "menu",
+            "expanded": "true",
+            "open": true
+          },
+          "parentRerender": {
+            "inCustom": false,
+            "bg": "rgb(248, 241, 250)"
+          }
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "label": "cancel-outside-focus-control",
+      "data": [
+        {
+          "query": "?cancel=close",
+          "initial": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 245,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 245,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterOutside": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 245,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 245,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 820,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "mousedown",
+                "prevented": false,
+                "time": 820,
+                "active": "a"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "afterArrow": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 245,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 245,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 820,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "mousedown",
+                "prevented": false,
+                "time": 820,
+                "active": "a"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "afterEscape": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 245,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 245,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 820,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "mousedown",
+                "prevented": false,
+                "time": 820,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "escapeKeyDown",
+                "type": "keydown",
+                "prevented": false,
+                "time": 1140,
+                "active": "BODY"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "image": "firefox-cancel-close-return.png"
+        },
+        {
+          "query": "?cancel=close&prevent=true",
+          "initial": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 233,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 233,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterOutside": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 233,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 233,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 803,
+                "active": "a"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterArrow": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 233,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 233,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 803,
+                "active": "a"
+              }
+            ],
+            "active": "b",
+            "expanded": "true",
+            "open": true
+          },
+          "afterEscape": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 233,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 233,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 803,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "escapeKeyDown",
+                "type": "keydown",
+                "prevented": false,
+                "time": 1118,
+                "active": "b"
+              }
+            ],
+            "active": "b",
+            "expanded": "true",
+            "open": true
+          },
+          "image": "firefox-cancel-close-prevent.png"
+        },
+        {
+          "query": "?cancel=change",
+          "initial": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 242,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 242,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterOutside": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 242,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 242,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 819,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 819,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "mousedown",
+                "prevented": false,
+                "time": 819,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 819,
+                "active": "a"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "afterArrow": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 242,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 242,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 819,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 819,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "mousedown",
+                "prevented": false,
+                "time": 819,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 819,
+                "active": "a"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "afterEscape": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 242,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 242,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 819,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 819,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "mousedown",
+                "prevented": false,
+                "time": 819,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 819,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "escapeKeyDown",
+                "type": "keydown",
+                "prevented": false,
+                "time": 1136,
+                "active": "BODY"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "keydown",
+                "prevented": false,
+                "time": 1136,
+                "active": "BODY"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "image": "firefox-cancel-change-return.png"
+        },
+        {
+          "query": "?cancel=change&prevent=true",
+          "initial": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 256,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 256,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterOutside": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 256,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 256,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 834,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 834,
+                "active": "a"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterArrow": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 256,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 256,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 834,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 834,
+                "active": "a"
+              }
+            ],
+            "active": "b",
+            "expanded": "true",
+            "open": true
+          },
+          "afterEscape": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 256,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 256,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 834,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 834,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "escapeKeyDown",
+                "type": "keydown",
+                "prevented": false,
+                "time": 1160,
+                "active": "b"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "keydown",
+                "prevented": false,
+                "time": 1160,
+                "active": "b"
+              }
+            ],
+            "active": "b",
+            "expanded": "true",
+            "open": true
+          },
+          "image": "firefox-cancel-change-prevent.png"
+        },
+        {
+          "query": "?primitive=true&cancel=true",
+          "initial": {
+            "events": [
+              {
+                "kind": "primitiveChange",
+                "next": true,
+                "reason": "trigger-press",
+                "event": "click",
+                "time": 250,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterOutside": {
+            "events": [
+              {
+                "kind": "primitiveChange",
+                "next": true,
+                "reason": "trigger-press",
+                "event": "click",
+                "time": 250,
+                "active": "trigger"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "outside-press",
+                "event": "pointerdown",
+                "time": 830,
+                "active": "a"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "outside-press",
+                "event": "mousedown",
+                "time": 830,
+                "active": "a"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "afterArrow": {
+            "events": [
+              {
+                "kind": "primitiveChange",
+                "next": true,
+                "reason": "trigger-press",
+                "event": "click",
+                "time": 250,
+                "active": "trigger"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "outside-press",
+                "event": "pointerdown",
+                "time": 830,
+                "active": "a"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "outside-press",
+                "event": "mousedown",
+                "time": 830,
+                "active": "a"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "afterEscape": {
+            "events": [
+              {
+                "kind": "primitiveChange",
+                "next": true,
+                "reason": "trigger-press",
+                "event": "click",
+                "time": 250,
+                "active": "trigger"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "outside-press",
+                "event": "pointerdown",
+                "time": 830,
+                "active": "a"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "outside-press",
+                "event": "mousedown",
+                "time": 830,
+                "active": "a"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "escape-key",
+                "event": "keydown",
+                "time": 1158,
+                "active": "BODY"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "image": "firefox-cancel-primitive-return.png"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "label": "modal-real-outside-control",
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('after')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-testid=\"after\">Outside action</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div role=\"presentation\" data-base-ui-inert=\"\"></div> from <div id=\"_r_6_\" class=\"m9wa8s7\" data-base-ui-portal=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div role=\"presentation\" data-base-ui-inert=\"\"></div> from <div id=\"_r_6_\" class=\"m9wa8s7\" data-base-ui-portal=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    57 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div role=\"presentation\" data-base-ui-inert=\"\"></div> from <div id=\"_r_6_\" class=\"m9wa8s7\" data-base-ui-portal=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n"
+    },
+    {
+      "browser": "firefox",
+      "label": "tab-reason-control",
+      "data": [
+        {
+          "direction": "Tab",
+          "events": [
+            {
+              "kind": "triggerClick",
+              "time": 246,
+              "active": "trigger"
+            },
+            {
+              "kind": "openChange",
+              "next": true,
+              "type": "click",
+              "prevented": false,
+              "time": 246,
+              "active": "trigger"
+            },
+            {
+              "kind": "close",
+              "reason": "focusOut",
+              "type": "focusin",
+              "prevented": false,
+              "time": 820,
+              "active": "SPAN"
+            },
+            {
+              "kind": "openChange",
+              "next": false,
+              "type": "focusin",
+              "prevented": false,
+              "time": 820,
+              "active": "SPAN"
+            }
+          ],
+          "active": "after",
+          "expanded": "false",
+          "open": false
+        },
+        {
+          "direction": "Shift+Tab",
+          "events": [
+            {
+              "kind": "triggerClick",
+              "time": 250,
+              "active": "trigger"
+            },
+            {
+              "kind": "openChange",
+              "next": true,
+              "type": "click",
+              "prevented": false,
+              "time": 250,
+              "active": "trigger"
+            },
+            {
+              "kind": "close",
+              "reason": "focusOut",
+              "type": "keydown",
+              "prevented": true,
+              "time": 826,
+              "active": "a"
+            },
+            {
+              "kind": "openChange",
+              "next": false,
+              "type": "keydown",
+              "prevented": true,
+              "time": 826,
+              "active": "a"
+            }
+          ],
+          "active": "trigger",
+          "expanded": "false",
+          "open": false
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "label": "paced-keys-and-form",
+      "data": {
+        "type": "button",
+        "stages": [
+          {
+            "key": "End",
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 344,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 344,
+                "active": "trigger"
+              }
+            ],
+            "active": "c",
+            "expanded": "true",
+            "open": true
+          },
+          {
+            "key": "ArrowDown",
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 344,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 344,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          {
+            "key": "Home",
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 344,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 344,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          {
+            "key": "End",
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 344,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 344,
+                "active": "trigger"
+              }
+            ],
+            "active": "c",
+            "expanded": "true",
+            "open": true
+          },
+          {
+            "key": "Home",
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 344,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 344,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          {
+            "key": "b",
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 344,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 344,
+                "active": "trigger"
+              }
+            ],
+            "active": "b",
+            "expanded": "true",
+            "open": true
+          }
+        ],
+        "tab": {
+          "events": [
+            {
+              "kind": "triggerClick",
+              "time": 344,
+              "active": "trigger"
+            },
+            {
+              "kind": "openChange",
+              "next": true,
+              "type": "click",
+              "prevented": false,
+              "time": 344,
+              "active": "trigger"
+            },
+            {
+              "kind": "close",
+              "reason": "focusOut",
+              "type": "focusin",
+              "prevented": false,
+              "time": 1939,
+              "active": "SPAN"
+            },
+            {
+              "kind": "openChange",
+              "next": false,
+              "type": "focusin",
+              "prevented": false,
+              "time": 1939,
+              "active": "SPAN"
+            }
+          ],
+          "active": "after",
+          "expanded": "false",
+          "open": false
+        }
+      }
+    },
+    {
+      "browser": "webkit",
+      "label": "root-later-vs-earlier-container",
+      "data": [
+        {
+          "side": "early",
+          "first": {
+            "inCustom": true,
+            "bg": "rgb(212, 240, 224)"
+          },
+          "reopen": {
+            "inCustom": true,
+            "bg": "rgb(212, 240, 224)"
+          },
+          "image": "webkit-container-early.png",
+          "events": {
+            "events": [
+              {
+                "kind": "resolveContainer",
+                "found": true,
+                "time": 234,
+                "active": "BODY"
+              },
+              {
+                "kind": "triggerClick",
+                "time": 277,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 289,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "escapeKeyDown",
+                "type": "keydown",
+                "prevented": false,
+                "time": 909,
+                "active": "menu"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "keydown",
+                "prevented": false,
+                "time": 909,
+                "active": "menu"
+              },
+              {
+                "kind": "triggerClick",
+                "time": 1488,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 1497,
+                "active": "trigger"
+              }
+            ],
+            "active": "menu",
+            "expanded": "true",
+            "open": true
+          },
+          "parentRerender": {
+            "inCustom": true,
+            "bg": "rgb(212, 240, 224)"
+          }
+        },
+        {
+          "side": "late",
+          "first": {
+            "inCustom": false,
+            "bg": "rgb(248, 241, 250)"
+          },
+          "reopen": {
+            "inCustom": false,
+            "bg": "rgb(248, 241, 250)"
+          },
+          "image": "webkit-container-late.png",
+          "events": {
+            "events": [
+              {
+                "kind": "resolveContainer",
+                "found": false,
+                "time": 215,
+                "active": "BODY"
+              },
+              {
+                "kind": "triggerClick",
+                "time": 259,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 273,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "escapeKeyDown",
+                "type": "keydown",
+                "prevented": false,
+                "time": 876,
+                "active": "menu"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "keydown",
+                "prevented": false,
+                "time": 876,
+                "active": "menu"
+              },
+              {
+                "kind": "triggerClick",
+                "time": 1442,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 1456,
+                "active": "trigger"
+              }
+            ],
+            "active": "menu",
+            "expanded": "true",
+            "open": true
+          },
+          "parentRerender": {
+            "inCustom": false,
+            "bg": "rgb(248, 241, 250)"
+          }
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "label": "cancel-outside-focus-control",
+      "data": [
+        {
+          "query": "?cancel=close",
+          "initial": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 215,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 215,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterOutside": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 215,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 215,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 782,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "mousedown",
+                "prevented": false,
+                "time": 782,
+                "active": "a"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "afterArrow": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 215,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 215,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 782,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "mousedown",
+                "prevented": false,
+                "time": 782,
+                "active": "a"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "afterEscape": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 215,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 215,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 782,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "mousedown",
+                "prevented": false,
+                "time": 782,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "escapeKeyDown",
+                "type": "keydown",
+                "prevented": false,
+                "time": 1089,
+                "active": "BODY"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "image": "webkit-cancel-close-return.png"
+        },
+        {
+          "query": "?cancel=close&prevent=true",
+          "initial": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 243,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 244,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterOutside": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 243,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 244,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 808,
+                "active": "a"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterArrow": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 243,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 244,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 808,
+                "active": "a"
+              }
+            ],
+            "active": "b",
+            "expanded": "true",
+            "open": true
+          },
+          "afterEscape": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 243,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 244,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 808,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "escapeKeyDown",
+                "type": "keydown",
+                "prevented": false,
+                "time": 1125,
+                "active": "b"
+              }
+            ],
+            "active": "b",
+            "expanded": "true",
+            "open": true
+          },
+          "image": "webkit-cancel-close-prevent.png"
+        },
+        {
+          "query": "?cancel=change",
+          "initial": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 243,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 243,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterOutside": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 243,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 243,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 809,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 809,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "mousedown",
+                "prevented": false,
+                "time": 809,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 809,
+                "active": "a"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "afterArrow": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 243,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 243,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 809,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 809,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "mousedown",
+                "prevented": false,
+                "time": 809,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 809,
+                "active": "a"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "afterEscape": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 243,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 243,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 809,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 809,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "mousedown",
+                "prevented": false,
+                "time": 809,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "mousedown",
+                "prevented": false,
+                "time": 809,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "escapeKeyDown",
+                "type": "keydown",
+                "prevented": false,
+                "time": 1121,
+                "active": "BODY"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "keydown",
+                "prevented": false,
+                "time": 1121,
+                "active": "BODY"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "image": "webkit-cancel-change-return.png"
+        },
+        {
+          "query": "?cancel=change&prevent=true",
+          "initial": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 245,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 245,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterOutside": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 245,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 245,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 811,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 811,
+                "active": "a"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterArrow": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 245,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 245,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 811,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 811,
+                "active": "a"
+              }
+            ],
+            "active": "b",
+            "expanded": "true",
+            "open": true
+          },
+          "afterEscape": {
+            "events": [
+              {
+                "kind": "triggerClick",
+                "time": 245,
+                "active": "trigger"
+              },
+              {
+                "kind": "openChange",
+                "next": true,
+                "type": "click",
+                "prevented": false,
+                "time": 245,
+                "active": "trigger"
+              },
+              {
+                "kind": "close",
+                "reason": "clickAway",
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 811,
+                "active": "a"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "pointerdown",
+                "prevented": false,
+                "time": 811,
+                "active": "a"
+              },
+              {
+                "kind": "close",
+                "reason": "escapeKeyDown",
+                "type": "keydown",
+                "prevented": false,
+                "time": 1121,
+                "active": "b"
+              },
+              {
+                "kind": "openChange",
+                "next": false,
+                "type": "keydown",
+                "prevented": false,
+                "time": 1121,
+                "active": "b"
+              }
+            ],
+            "active": "b",
+            "expanded": "true",
+            "open": true
+          },
+          "image": "webkit-cancel-change-prevent.png"
+        },
+        {
+          "query": "?primitive=true&cancel=true",
+          "initial": {
+            "events": [
+              {
+                "kind": "primitiveChange",
+                "next": true,
+                "reason": "trigger-press",
+                "event": "click",
+                "time": 228,
+                "active": "trigger"
+              }
+            ],
+            "active": "a",
+            "expanded": "true",
+            "open": true
+          },
+          "afterOutside": {
+            "events": [
+              {
+                "kind": "primitiveChange",
+                "next": true,
+                "reason": "trigger-press",
+                "event": "click",
+                "time": 228,
+                "active": "trigger"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "outside-press",
+                "event": "pointerdown",
+                "time": 795,
+                "active": "a"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "outside-press",
+                "event": "mousedown",
+                "time": 795,
+                "active": "a"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "afterArrow": {
+            "events": [
+              {
+                "kind": "primitiveChange",
+                "next": true,
+                "reason": "trigger-press",
+                "event": "click",
+                "time": 228,
+                "active": "trigger"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "outside-press",
+                "event": "pointerdown",
+                "time": 795,
+                "active": "a"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "outside-press",
+                "event": "mousedown",
+                "time": 795,
+                "active": "a"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "afterEscape": {
+            "events": [
+              {
+                "kind": "primitiveChange",
+                "next": true,
+                "reason": "trigger-press",
+                "event": "click",
+                "time": 228,
+                "active": "trigger"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "outside-press",
+                "event": "pointerdown",
+                "time": 795,
+                "active": "a"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "outside-press",
+                "event": "mousedown",
+                "time": 795,
+                "active": "a"
+              },
+              {
+                "kind": "primitiveChange",
+                "next": false,
+                "reason": "escape-key",
+                "event": "keydown",
+                "time": 1104,
+                "active": "BODY"
+              }
+            ],
+            "active": "BODY",
+            "expanded": "true",
+            "open": true
+          },
+          "image": "webkit-cancel-primitive-return.png"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "label": "modal-real-outside-control",
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('after')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" data-testid=\"after\">Outside action</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div role=\"presentation\" data-base-ui-inert=\"\"></div> from <div id=\"_r_6_\" class=\"m9wa8s7\" data-base-ui-portal=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div role=\"presentation\" data-base-ui-inert=\"\"></div> from <div id=\"_r_6_\" class=\"m9wa8s7\" data-base-ui-portal=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div role=\"presentation\" data-base-ui-inert=\"\"></div> from <div id=\"_r_6_\" class=\"m9wa8s7\" data-base-ui-portal=\"\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+    },
+    {
+      "browser": "webkit",
+      "label": "tab-reason-control",
+      "data": [
+        {
+          "direction": "Tab",
+          "events": [
+            {
+              "kind": "triggerClick",
+              "time": 218,
+              "active": "trigger"
+            },
+            {
+              "kind": "openChange",
+              "next": true,
+              "type": "click",
+              "prevented": false,
+              "time": 218,
+              "active": "trigger"
+            },
+            {
+              "kind": "close",
+              "reason": "focusOut",
+              "type": "focusin",
+              "prevented": false,
+              "time": 787,
+              "active": "SPAN"
+            },
+            {
+              "kind": "openChange",
+              "next": false,
+              "type": "focusin",
+              "prevented": false,
+              "time": 787,
+              "active": "SPAN"
+            }
+          ],
+          "active": "after",
+          "expanded": "false",
+          "open": false
+        },
+        {
+          "direction": "Shift+Tab",
+          "events": [
+            {
+              "kind": "triggerClick",
+              "time": 208,
+              "active": "trigger"
+            },
+            {
+              "kind": "openChange",
+              "next": true,
+              "type": "click",
+              "prevented": false,
+              "time": 208,
+              "active": "trigger"
+            },
+            {
+              "kind": "close",
+              "reason": "focusOut",
+              "type": "keydown",
+              "prevented": true,
+              "time": 774,
+              "active": "a"
+            },
+            {
+              "kind": "openChange",
+              "next": false,
+              "type": "keydown",
+              "prevented": true,
+              "time": 774,
+              "active": "a"
+            }
+          ],
+          "active": "trigger",
+          "expanded": "false",
+          "open": false
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-11-28T20:30:13.040Z"
+}

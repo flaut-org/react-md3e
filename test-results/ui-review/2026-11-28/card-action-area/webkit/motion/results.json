@@ -1,0 +1,894 @@
+{
+  "engine": "webkit",
+  "version": "27.2",
+  "startedAt": "2026-11-29T17:37:54.289Z",
+  "records": [
+    {
+      "label": "expressive-no-preference",
+      "reducedMotion": "no-preference",
+      "scheme": "expressive",
+      "initial": {
+        "card": {
+          "x": 24,
+          "y": 122,
+          "width": 340,
+          "height": 146.578125
+        },
+        "action": {
+          "x": 24,
+          "y": 122,
+          "width": 340,
+          "height": 85.578125
+        },
+        "content": {
+          "x": 24,
+          "y": 122,
+          "width": 340,
+          "height": 85.578125
+        },
+        "sibling": {
+          "x": 24,
+          "y": 207.578125,
+          "width": 340,
+          "height": 61
+        }
+      },
+      "options": {
+        "tolerancePx": 0.5,
+        "maxFrameGapMs": 100,
+        "minSamples": 2
+      },
+      "rules": [
+        {
+          "id": "card-x-stable",
+          "kind": "range",
+          "target": "card",
+          "metric": "x",
+          "min": 24,
+          "max": 24
+        },
+        {
+          "id": "card-y-stable",
+          "kind": "range",
+          "target": "card",
+          "metric": "y",
+          "min": 122,
+          "max": 122
+        },
+        {
+          "id": "card-width-stable",
+          "kind": "range",
+          "target": "card",
+          "metric": "width",
+          "min": 340,
+          "max": 340
+        },
+        {
+          "id": "card-height-stable",
+          "kind": "range",
+          "target": "card",
+          "metric": "height",
+          "min": 146.578125,
+          "max": 146.578125
+        },
+        {
+          "id": "action-x-stable",
+          "kind": "range",
+          "target": "action",
+          "metric": "x",
+          "min": 24,
+          "max": 24
+        },
+        {
+          "id": "action-y-stable",
+          "kind": "range",
+          "target": "action",
+          "metric": "y",
+          "min": 122,
+          "max": 122
+        },
+        {
+          "id": "action-width-stable",
+          "kind": "range",
+          "target": "action",
+          "metric": "width",
+          "min": 340,
+          "max": 340
+        },
+        {
+          "id": "action-height-stable",
+          "kind": "range",
+          "target": "action",
+          "metric": "height",
+          "min": 85.578125,
+          "max": 85.578125
+        },
+        {
+          "id": "content-x-stable",
+          "kind": "range",
+          "target": "content",
+          "metric": "x",
+          "min": 24,
+          "max": 24
+        },
+        {
+          "id": "content-y-stable",
+          "kind": "range",
+          "target": "content",
+          "metric": "y",
+          "min": 122,
+          "max": 122
+        },
+        {
+          "id": "content-width-stable",
+          "kind": "range",
+          "target": "content",
+          "metric": "width",
+          "min": 340,
+          "max": 340
+        },
+        {
+          "id": "content-height-stable",
+          "kind": "range",
+          "target": "content",
+          "metric": "height",
+          "min": 85.578125,
+          "max": 85.578125
+        },
+        {
+          "id": "sibling-x-stable",
+          "kind": "range",
+          "target": "sibling",
+          "metric": "x",
+          "min": 24,
+          "max": 24
+        },
+        {
+          "id": "sibling-y-stable",
+          "kind": "range",
+          "target": "sibling",
+          "metric": "y",
+          "min": 207.578125,
+          "max": 207.578125
+        },
+        {
+          "id": "sibling-width-stable",
+          "kind": "range",
+          "target": "sibling",
+          "metric": "width",
+          "min": 340,
+          "max": 340
+        },
+        {
+          "id": "sibling-height-stable",
+          "kind": "range",
+          "target": "sibling",
+          "metric": "height",
+          "min": 61,
+          "max": 61
+        },
+        {
+          "id": "action-contained-card",
+          "kind": "containment",
+          "target": "action",
+          "boundary": "card"
+        },
+        {
+          "id": "sibling-no-overlap",
+          "kind": "gap",
+          "target": "action",
+          "other": "sibling",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        }
+      ],
+      "timeline": [
+        {
+          "event": "pointerdown",
+          "wallVideoApproxMs": 968,
+          "performanceMs": 589
+        },
+        {
+          "event": "pointerup",
+          "wallVideoApproxMs": 1622,
+          "performanceMs": 1244
+        },
+        {
+          "event": "rapid clicks",
+          "wallVideoApproxMs": 2076,
+          "performanceMs": 1697
+        },
+        {
+          "event": "Space keydown",
+          "wallVideoApproxMs": 2585,
+          "performanceMs": 2207
+        },
+        {
+          "event": "Space keyup",
+          "wallVideoApproxMs": 2744,
+          "performanceMs": 2368
+        },
+        {
+          "event": "cancel down",
+          "wallVideoApproxMs": 3194,
+          "performanceMs": 2816
+        }
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "card-x-stable",
+            "samples": 179
+          },
+          {
+            "rule": "card-y-stable",
+            "samples": 179
+          },
+          {
+            "rule": "card-width-stable",
+            "samples": 179
+          },
+          {
+            "rule": "card-height-stable",
+            "samples": 179
+          },
+          {
+            "rule": "action-x-stable",
+            "samples": 179
+          },
+          {
+            "rule": "action-y-stable",
+            "samples": 179
+          },
+          {
+            "rule": "action-width-stable",
+            "samples": 179
+          },
+          {
+            "rule": "action-height-stable",
+            "samples": 179
+          },
+          {
+            "rule": "content-x-stable",
+            "samples": 179
+          },
+          {
+            "rule": "content-y-stable",
+            "samples": 179
+          },
+          {
+            "rule": "content-width-stable",
+            "samples": 179
+          },
+          {
+            "rule": "content-height-stable",
+            "samples": 179
+          },
+          {
+            "rule": "sibling-x-stable",
+            "samples": 179
+          },
+          {
+            "rule": "sibling-y-stable",
+            "samples": 179
+          },
+          {
+            "rule": "sibling-width-stable",
+            "samples": 179
+          },
+          {
+            "rule": "sibling-height-stable",
+            "samples": 179
+          },
+          {
+            "rule": "action-contained-card",
+            "samples": 179
+          },
+          {
+            "rule": "sibling-no-overlap",
+            "samples": 179
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 26,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 179,
+      "truncated": false,
+      "inkFrames": 138,
+      "minInkWidth": 52.995147705078125,
+      "maxInkWidth": 2594.8125,
+      "actualIntermediateFrames": 104,
+      "distinctActualWidths": 91,
+      "firstInkFrames": [
+        {
+          "time": 614,
+          "width": 98.0262451171875,
+          "opacity": 0.1
+        },
+        {
+          "time": 630,
+          "width": 196.052490234375,
+          "opacity": 0.1
+        },
+        {
+          "time": 647,
+          "width": 294.0787353515625,
+          "opacity": 0.1
+        },
+        {
+          "time": 664,
+          "width": 392.1050109863281,
+          "opacity": 0.1
+        },
+        {
+          "time": 681,
+          "width": 490.1312255859375,
+          "opacity": 0.1
+        },
+        {
+          "time": 697,
+          "width": 582.3912353515625,
+          "opacity": 0.1
+        },
+        {
+          "time": 714,
+          "width": 680.41748046875,
+          "opacity": 0.1
+        },
+        {
+          "time": 730,
+          "width": 772.677490234375,
+          "opacity": 0.1
+        },
+        {
+          "time": 747,
+          "width": 870.7037353515625,
+          "opacity": 0.1
+        },
+        {
+          "time": 763,
+          "width": 962.9637451171875,
+          "opacity": 0.1
+        },
+        {
+          "time": 779,
+          "width": 1055.2237548828125,
+          "opacity": 0.1
+        },
+        {
+          "time": 797,
+          "width": 1159.0162353515625,
+          "opacity": 0.1
+        }
+      ],
+      "current": {
+        "events": [
+          {
+            "id": "primary",
+            "type": "pointerdown",
+            "time": 591,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "focus",
+            "time": 593
+          },
+          {
+            "id": "primary",
+            "type": "pointerup",
+            "time": 1245,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "click",
+            "time": 1245,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "primary",
+            "type": "pointerdown",
+            "time": 1714,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "pointerup",
+            "time": 1741,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "click",
+            "time": 1742,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "primary",
+            "type": "pointerdown",
+            "time": 1748,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "pointerup",
+            "time": 1770,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "click",
+            "time": 1770,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "primary",
+            "type": "keydown",
+            "time": 2212,
+            "key": " ",
+            "repeat": false
+          },
+          {
+            "id": "primary",
+            "type": "keyup",
+            "time": 2370,
+            "key": " "
+          },
+          {
+            "id": "primary",
+            "type": "click",
+            "time": 2370,
+            "button": 0,
+            "detail": 0,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "primary",
+            "type": "pointerdown",
+            "time": 2817,
+            "pointerType": "mouse"
+          }
+        ],
+        "inks": 0,
+        "hit": "primary",
+        "media": false
+      },
+      "pageerrors": [],
+      "status": "PASS_GEOMETRY_PENDING_NATIVE_VIEW",
+      "video": "test-results/ui-review/2026-11-28/card-action-area/webkit/motion/expressive-no-preference/native.webm"
+    },
+    {
+      "label": "expressive-reduce",
+      "reducedMotion": "reduce",
+      "scheme": "expressive",
+      "initial": {
+        "card": {
+          "x": 24,
+          "y": 122,
+          "width": 340,
+          "height": 146.578125
+        },
+        "action": {
+          "x": 24,
+          "y": 122,
+          "width": 340,
+          "height": 85.578125
+        },
+        "content": {
+          "x": 24,
+          "y": 122,
+          "width": 340,
+          "height": 85.578125
+        },
+        "sibling": {
+          "x": 24,
+          "y": 207.578125,
+          "width": 340,
+          "height": 61
+        }
+      },
+      "options": {
+        "tolerancePx": 0.5,
+        "maxFrameGapMs": 100,
+        "minSamples": 2
+      },
+      "rules": [
+        {
+          "id": "card-x-stable",
+          "kind": "range",
+          "target": "card",
+          "metric": "x",
+          "min": 24,
+          "max": 24
+        },
+        {
+          "id": "card-y-stable",
+          "kind": "range",
+          "target": "card",
+          "metric": "y",
+          "min": 122,
+          "max": 122
+        },
+        {
+          "id": "card-width-stable",
+          "kind": "range",
+          "target": "card",
+          "metric": "width",
+          "min": 340,
+          "max": 340
+        },
+        {
+          "id": "card-height-stable",
+          "kind": "range",
+          "target": "card",
+          "metric": "height",
+          "min": 146.578125,
+          "max": 146.578125
+        },
+        {
+          "id": "action-x-stable",
+          "kind": "range",
+          "target": "action",
+          "metric": "x",
+          "min": 24,
+          "max": 24
+        },
+        {
+          "id": "action-y-stable",
+          "kind": "range",
+          "target": "action",
+          "metric": "y",
+          "min": 122,
+          "max": 122
+        },
+        {
+          "id": "action-width-stable",
+          "kind": "range",
+          "target": "action",
+          "metric": "width",
+          "min": 340,
+          "max": 340
+        },
+        {
+          "id": "action-height-stable",
+          "kind": "range",
+          "target": "action",
+          "metric": "height",
+          "min": 85.578125,
+          "max": 85.578125
+        },
+        {
+          "id": "content-x-stable",
+          "kind": "range",
+          "target": "content",
+          "metric": "x",
+          "min": 24,
+          "max": 24
+        },
+        {
+          "id": "content-y-stable",
+          "kind": "range",
+          "target": "content",
+          "metric": "y",
+          "min": 122,
+          "max": 122
+        },
+        {
+          "id": "content-width-stable",
+          "kind": "range",
+          "target": "content",
+          "metric": "width",
+          "min": 340,
+          "max": 340
+        },
+        {
+          "id": "content-height-stable",
+          "kind": "range",
+          "target": "content",
+          "metric": "height",
+          "min": 85.578125,
+          "max": 85.578125
+        },
+        {
+          "id": "sibling-x-stable",
+          "kind": "range",
+          "target": "sibling",
+          "metric": "x",
+          "min": 24,
+          "max": 24
+        },
+        {
+          "id": "sibling-y-stable",
+          "kind": "range",
+          "target": "sibling",
+          "metric": "y",
+          "min": 207.578125,
+          "max": 207.578125
+        },
+        {
+          "id": "sibling-width-stable",
+          "kind": "range",
+          "target": "sibling",
+          "metric": "width",
+          "min": 340,
+          "max": 340
+        },
+        {
+          "id": "sibling-height-stable",
+          "kind": "range",
+          "target": "sibling",
+          "metric": "height",
+          "min": 61,
+          "max": 61
+        },
+        {
+          "id": "action-contained-card",
+          "kind": "containment",
+          "target": "action",
+          "boundary": "card"
+        },
+        {
+          "id": "sibling-no-overlap",
+          "kind": "gap",
+          "target": "action",
+          "other": "sibling",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        }
+      ],
+      "timeline": [
+        {
+          "event": "pointerdown",
+          "wallVideoApproxMs": 583,
+          "performanceMs": 428
+        },
+        {
+          "event": "pointerup",
+          "wallVideoApproxMs": 1235,
+          "performanceMs": 1081
+        },
+        {
+          "event": "rapid clicks",
+          "wallVideoApproxMs": 1697,
+          "performanceMs": 1542
+        },
+        {
+          "event": "Space keydown",
+          "wallVideoApproxMs": 2226,
+          "performanceMs": 2071
+        },
+        {
+          "event": "Space keyup",
+          "wallVideoApproxMs": 2380,
+          "performanceMs": 2225
+        },
+        {
+          "event": "cancel down",
+          "wallVideoApproxMs": 2816,
+          "performanceMs": 2661
+        }
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "card-x-stable",
+            "samples": 178
+          },
+          {
+            "rule": "card-y-stable",
+            "samples": 178
+          },
+          {
+            "rule": "card-width-stable",
+            "samples": 178
+          },
+          {
+            "rule": "card-height-stable",
+            "samples": 178
+          },
+          {
+            "rule": "action-x-stable",
+            "samples": 178
+          },
+          {
+            "rule": "action-y-stable",
+            "samples": 178
+          },
+          {
+            "rule": "action-width-stable",
+            "samples": 178
+          },
+          {
+            "rule": "action-height-stable",
+            "samples": 178
+          },
+          {
+            "rule": "content-x-stable",
+            "samples": 178
+          },
+          {
+            "rule": "content-y-stable",
+            "samples": 178
+          },
+          {
+            "rule": "content-width-stable",
+            "samples": 178
+          },
+          {
+            "rule": "content-height-stable",
+            "samples": 178
+          },
+          {
+            "rule": "sibling-x-stable",
+            "samples": 178
+          },
+          {
+            "rule": "sibling-y-stable",
+            "samples": 178
+          },
+          {
+            "rule": "sibling-width-stable",
+            "samples": 178
+          },
+          {
+            "rule": "sibling-height-stable",
+            "samples": 178
+          },
+          {
+            "rule": "action-contained-card",
+            "samples": 178
+          },
+          {
+            "rule": "sibling-no-overlap",
+            "samples": 178
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 29,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 178,
+      "truncated": false,
+      "inkFrames": 0,
+      "minInkWidth": null,
+      "maxInkWidth": null,
+      "actualIntermediateFrames": 0,
+      "distinctActualWidths": 0,
+      "firstInkFrames": [],
+      "current": {
+        "events": [
+          {
+            "id": "primary",
+            "type": "pointerdown",
+            "time": 429,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "focus",
+            "time": 429
+          },
+          {
+            "id": "primary",
+            "type": "pointerup",
+            "time": 1084,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "click",
+            "time": 1084,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "primary",
+            "type": "pointerdown",
+            "time": 1545,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "pointerup",
+            "time": 1568,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "click",
+            "time": 1568,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "primary",
+            "type": "pointerdown",
+            "time": 1595,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "pointerup",
+            "time": 1625,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "click",
+            "time": 1625,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "primary",
+            "type": "keydown",
+            "time": 2072,
+            "key": " ",
+            "repeat": false
+          },
+          {
+            "id": "primary",
+            "type": "keyup",
+            "time": 2225,
+            "key": " "
+          },
+          {
+            "id": "primary",
+            "type": "click",
+            "time": 2226,
+            "button": 0,
+            "detail": 0,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "primary",
+            "type": "pointerdown",
+            "time": 2662,
+            "pointerType": "mouse"
+          }
+        ],
+        "inks": 0,
+        "hit": "primary",
+        "media": true
+      },
+      "pageerrors": [],
+      "status": "PASS_GEOMETRY_PENDING_NATIVE_VIEW",
+      "video": "test-results/ui-review/2026-11-28/card-action-area/webkit/motion/expressive-reduce/native.webm"
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-11-29T17:38:02.128Z"
+}

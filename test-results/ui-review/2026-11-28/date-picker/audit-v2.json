@@ -1,0 +1,3647 @@
+{
+  "startedAt": "2026-11-29T22:18:49.659Z",
+  "checks": [
+    {
+      "id": "external-update-stays-open",
+      "status": "PASS",
+      "detail": {
+        "field": "03/10/2024",
+        "hidden": "2024-03-10",
+        "bare": "02/28/2024",
+        "bareHidden": "2024-02-28",
+        "form": {
+          "departure": "2024-03-10",
+          "bare": "02/28/2024",
+          "bare-hidden": "2024-02-28"
+        },
+        "state": "2024-03-10",
+        "expanded": "true",
+        "dialog": [
+          {
+            "mode": "calendar",
+            "modal": "false",
+            "rect": {
+              "x": 32,
+              "y": 207,
+              "width": 360,
+              "height": 477,
+              "top": 207,
+              "right": 392,
+              "bottom": 684,
+              "left": 32
+            }
+          }
+        ],
+        "active": {
+          "tag": "DIV",
+          "label": "Select date",
+          "date": null,
+          "id": "_r_0_"
+        },
+        "events": [
+          {
+            "type": "error",
+            "error": null,
+            "value": "2024-02-28",
+            "time": 135.89999997615814
+          },
+          {
+            "type": "focus",
+            "target": "<button>Schedule external value</button>",
+            "time": 194.60000002384186
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" id=\"_r_3_\" data-base-ui-click-trigger=\"\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-w",
+            "time": 227.39999997615814
+          },
+          {
+            "type": "open",
+            "time": 227.69999998807907
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+            "time": 243.10000002384186
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-29\" data-outside=\"false\" aria-label=\"Thursday, February 29, 2024\" aria-current=\"date\" data-selected=\"false\" data-today=\"true\" class=\"ct9olcq\">29</button>",
+            "time": 764.1000000238419
+          },
+          {
+            "type": "change",
+            "value": "2024-02-29",
+            "context": {
+              "validationError": null,
+              "source": "calendar",
+              "selectionState": "finish"
+            },
+            "time": 764.3999999761581
+          },
+          {
+            "type": "external-timed",
+            "value": "2024-03-10",
+            "time": 2196.300000011921
+          },
+          {
+            "type": "focus",
+            "target": "<div data-open=\"\" data-side=\"bottom\" data-align=\"start\" id=\"_r_0_\" role=\"dialog\" tabindex=\"-1\" data-base-ui-focusable=\"\" aria-label=\"Select date\" data-picker-range=\"false\" data-picker-modal=\"false\" data-picker-mode=\"calendar\" dir=\"ltr\" data-md3-popov",
+            "time": 2208.199999988079
+          }
+        ],
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 900,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "external-baseline",
+      "status": "PASS",
+      "detail": [
+        {
+          "type": "open",
+          "time": 227.69999998807907
+        },
+        {
+          "type": "change",
+          "value": "2024-02-29",
+          "context": {
+            "validationError": null,
+            "source": "calendar",
+            "selectionState": "finish"
+          },
+          "time": 764.3999999761581
+        },
+        {
+          "type": "close",
+          "reason": "escapeKeyDown",
+          "time": 2212.600000023842
+        }
+      ]
+    },
+    {
+      "id": "external-open-no-callback",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "id": "form-reset-none",
+      "status": "PASS",
+      "detail": {
+        "field": "02/28/2024",
+        "hidden": "2024-02-28",
+        "bare": "02/28/2024",
+        "bareHidden": "2024-03-10",
+        "form": {
+          "departure": "2024-02-28",
+          "bare": "02/28/2024",
+          "bare-hidden": "2024-03-10"
+        },
+        "state": "2024-02-28",
+        "expanded": "false",
+        "dialog": [],
+        "active": {
+          "tag": "BUTTON",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "focus",
+            "target": "<button type=\"reset\">Native reset</button>",
+            "time": 210.4000000357628
+          },
+          {
+            "type": "reset-capture",
+            "trusted": true,
+            "prevented": false,
+            "time": 210.60000002384186
+          },
+          {
+            "type": "reset-react",
+            "trusted": true,
+            "prevented": false,
+            "time": 212.4000000357628
+          },
+          {
+            "type": "reset-bubble",
+            "trusted": true,
+            "prevented": false,
+            "time": 212.4000000357628
+          },
+          {
+            "type": "reset-final",
+            "prevented": false,
+            "time": 212.5
+          }
+        ],
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 900,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "reset-no-synthetic-none",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "id": "form-reset-react",
+      "status": "FAIL",
+      "detail": {
+        "field": "02/28/2024",
+        "hidden": "2024-02-28",
+        "bare": "03/10/2024",
+        "bareHidden": "2024-03-10",
+        "form": {
+          "departure": "2024-02-28",
+          "bare": "03/10/2024",
+          "bare-hidden": "2024-03-10"
+        },
+        "state": "2024-02-28",
+        "expanded": "false",
+        "dialog": [],
+        "active": {
+          "tag": "BUTTON",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "focus",
+            "target": "<button type=\"reset\">Native reset</button>",
+            "time": 225.69999998807907
+          },
+          {
+            "type": "reset-capture",
+            "trusted": true,
+            "prevented": false,
+            "time": 225.89999997615814
+          },
+          {
+            "type": "reset-react",
+            "trusted": true,
+            "prevented": false,
+            "time": 227.80000001192093
+          },
+          {
+            "type": "reset-bubble",
+            "trusted": true,
+            "prevented": true,
+            "time": 227.89999997615814
+          },
+          {
+            "type": "reset-final",
+            "prevented": true,
+            "time": 227.89999997615814
+          }
+        ],
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 900,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "reset-no-synthetic-react",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "id": "form-reset-native",
+      "status": "FAIL",
+      "detail": {
+        "field": "02/28/2024",
+        "hidden": "2024-02-28",
+        "bare": "03/10/2024",
+        "bareHidden": "2024-03-10",
+        "form": {
+          "departure": "2024-02-28",
+          "bare": "03/10/2024",
+          "bare-hidden": "2024-03-10"
+        },
+        "state": "2024-02-28",
+        "expanded": "false",
+        "dialog": [],
+        "active": {
+          "tag": "BUTTON",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "focus",
+            "target": "<button type=\"reset\">Native reset</button>",
+            "time": 191.69999998807907
+          },
+          {
+            "type": "reset-capture",
+            "trusted": true,
+            "prevented": false,
+            "time": 191.89999997615814
+          },
+          {
+            "type": "reset-react",
+            "trusted": true,
+            "prevented": false,
+            "time": 193.89999997615814
+          },
+          {
+            "type": "reset-bubble",
+            "trusted": true,
+            "prevented": true,
+            "time": 193.89999997615814
+          },
+          {
+            "type": "reset-final",
+            "prevented": true,
+            "time": 193.89999997615814
+          }
+        ],
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 900,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "reset-no-synthetic-native",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "id": "form-reset-capture",
+      "status": "FAIL",
+      "detail": {
+        "field": "02/28/2024",
+        "hidden": "2024-02-28",
+        "bare": "03/10/2024",
+        "bareHidden": "2024-03-10",
+        "form": {
+          "departure": "2024-02-28",
+          "bare": "03/10/2024",
+          "bare-hidden": "2024-03-10"
+        },
+        "state": "2024-02-28",
+        "expanded": "false",
+        "dialog": [],
+        "active": {
+          "tag": "BUTTON",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "focus",
+            "target": "<button type=\"reset\">Native reset</button>",
+            "time": 232.30000001192093
+          },
+          {
+            "type": "reset-capture",
+            "trusted": true,
+            "prevented": false,
+            "time": 232.39999997615814
+          },
+          {
+            "type": "reset-react",
+            "trusted": true,
+            "prevented": true,
+            "time": 234.39999997615814
+          },
+          {
+            "type": "reset-bubble",
+            "trusted": true,
+            "prevented": true,
+            "time": 234.5
+          },
+          {
+            "type": "reset-final",
+            "prevented": true,
+            "time": 234.5
+          }
+        ],
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 900,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "reset-no-synthetic-capture",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "id": "fieldset-form-disabled",
+      "status": "PASS",
+      "detail": {
+        "s": {
+          "field": "02/28/2024",
+          "hidden": "2024-02-28",
+          "bare": "02/28/2024",
+          "bareHidden": "2024-02-28",
+          "form": {},
+          "state": "2024-02-28",
+          "expanded": "false",
+          "dialog": [],
+          "active": {
+            "tag": "BODY",
+            "label": null,
+            "date": null,
+            "id": ""
+          },
+          "events": [
+            {
+              "type": "error",
+              "error": null,
+              "value": "2024-02-28",
+              "time": 145.5
+            }
+          ],
+          "viewport": {
+            "innerWidth": 1280,
+            "innerHeight": 900,
+            "clientWidth": 1280,
+            "scrollWidth": 1280
+          }
+        },
+        "disableds": [
+          {
+            "tag": "INPUT",
+            "name": null,
+            "type": "text",
+            "disabled": true
+          },
+          {
+            "tag": "BUTTON",
+            "name": null,
+            "type": "button",
+            "disabled": true
+          },
+          {
+            "tag": "INPUT",
+            "name": null,
+            "type": "hidden",
+            "disabled": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "departure",
+            "type": "hidden",
+            "disabled": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "bare",
+            "type": null,
+            "disabled": true
+          },
+          {
+            "tag": "INPUT",
+            "name": "bare-hidden",
+            "type": "hidden",
+            "disabled": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "readonly-preserves",
+      "status": "PASS",
+      "detail": {
+        "field": "02/28/2024",
+        "hidden": "2024-02-28",
+        "bare": "02/28/2024",
+        "bareHidden": "2024-02-28",
+        "form": {
+          "departure": "2024-02-28",
+          "bare": "02/28/2024",
+          "bare-hidden": "2024-02-28"
+        },
+        "state": "2024-02-28",
+        "expanded": "true",
+        "dialog": [
+          {
+            "mode": "calendar",
+            "modal": "true",
+            "rect": {
+              "x": 460,
+              "y": 151,
+              "width": 360,
+              "height": 598,
+              "top": 151,
+              "right": 820,
+              "bottom": 749,
+              "left": 460
+            }
+          }
+        ],
+        "active": {
+          "tag": "BUTTON",
+          "label": "Next month",
+          "date": null,
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "error",
+            "error": null,
+            "value": "2024-02-28",
+            "time": 129.5
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span clas",
+            "time": 177.5
+          },
+          {
+            "type": "open",
+            "time": 177.80000001192093
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+            "time": 193.10000002384186
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" data-calendar-next-button=\"\" aria-label=\"Next month\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-butt",
+            "time": 819
+          }
+        ],
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 900,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "disabled-no-open",
+      "status": "PASS",
+      "detail": {
+        "field": "02/28/2024",
+        "hidden": "2024-02-28",
+        "bare": "02/28/2024",
+        "bareHidden": "2024-02-28",
+        "form": {
+          "bare": "02/28/2024",
+          "bare-hidden": "2024-02-28"
+        },
+        "state": "2024-02-28",
+        "expanded": "false",
+        "dialog": [],
+        "active": {
+          "tag": "BODY",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "error",
+            "error": null,
+            "value": "2024-02-28",
+            "time": 158.30000001192093
+          }
+        ],
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 900,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "entry-focus-pointer",
+      "status": "PASS",
+      "detail": {
+        "field": "",
+        "hidden": "",
+        "bare": "02/28/2024",
+        "bareHidden": "2024-02-28",
+        "form": {
+          "departure": "",
+          "bare": "02/28/2024",
+          "bare-hidden": "2024-02-28"
+        },
+        "state": "",
+        "expanded": "true",
+        "dialog": [
+          {
+            "mode": "calendar",
+            "modal": "true",
+            "rect": {
+              "x": 459.9867858886719,
+              "y": 150.96337890625,
+              "width": 360.0263977050781,
+              "height": 598.0438842773438,
+              "top": 150.96337890625,
+              "right": 820.01318359375,
+              "bottom": 749.0072631835938,
+              "left": 459.9867858886719
+            }
+          }
+        ],
+        "active": {
+          "tag": "BUTTON",
+          "label": "Thursday, February 29, 2024",
+          "date": "2024-02-29",
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "error",
+            "error": null,
+            "value": null,
+            "time": 135.19999998807907
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" d",
+            "time": 176.89999997615814
+          },
+          {
+            "type": "open",
+            "time": 177.0999999642372
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-29\" data-outside=\"false\" aria-label=\"Thursday, February 29, 2024\" aria-current=\"date\" data-selected=\"false\" data-today=\"true\" class=\"ct9olcq\">29</button>",
+            "time": 191.89999997615814
+          }
+        ],
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 900,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "modal-tab-contained-pointer",
+      "status": "PASS",
+      "detail": [
+        {
+          "tag": "BUTTON",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        {
+          "tag": "SPAN",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        {
+          "tag": "BODY",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        {
+          "tag": "INPUT",
+          "label": "Before sentinel",
+          "date": null,
+          "id": "before"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Switch to text input",
+          "date": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "label": "February 2024. Choose year",
+          "date": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Switch to text input",
+          "date": null,
+          "id": ""
+        },
+        {
+          "tag": "SPAN",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "label": null,
+          "date": null,
+          "id": ""
+        }
+      ]
+    },
+    {
+      "id": "focus-return-pointer",
+      "status": "FAIL",
+      "detail": {
+        "tag": "BUTTON",
+        "label": null,
+        "date": null,
+        "id": ""
+      }
+    },
+    {
+      "id": "entry-focus-keyboard",
+      "status": "PASS",
+      "detail": {
+        "field": "",
+        "hidden": "",
+        "bare": "02/28/2024",
+        "bareHidden": "2024-02-28",
+        "form": {
+          "departure": "",
+          "bare": "02/28/2024",
+          "bare-hidden": "2024-02-28"
+        },
+        "state": "",
+        "expanded": "true",
+        "dialog": [
+          {
+            "mode": "calendar",
+            "modal": "true",
+            "rect": {
+              "x": 459.997314453125,
+              "y": 150.99258422851562,
+              "width": 360.00537109375,
+              "height": 598.0089111328125,
+              "top": 150.99258422851562,
+              "right": 820.002685546875,
+              "bottom": 749.0014953613281,
+              "left": 459.997314453125
+            }
+          }
+        ],
+        "active": {
+          "tag": "BUTTON",
+          "label": "Thursday, February 29, 2024",
+          "date": "2024-02-29",
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "error",
+            "error": null,
+            "value": null,
+            "time": 146.10000002384186
+          },
+          {
+            "type": "focus",
+            "target": "<input aria-label=\"Before sentinel\" id=\"before\" style=\"width: 100px;\">",
+            "time": 166
+          },
+          {
+            "type": "focus",
+            "target": "<input id=\"_r_1_\" aria-labelledby=\"_r_1_-label\" inputmode=\"numeric\" placeholder=\"MM/DD/YYYY\" aria-describedby=\"_r_1_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"mm/dd/yyyy\">",
+            "time": 168.89999997615814
+          },
+          {
+            "type": "open",
+            "time": 169.80000001192093
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-29\" data-outside=\"false\" aria-label=\"Thursday, February 29, 2024\" aria-current=\"date\" data-selected=\"false\" data-today=\"true\" class=\"ct9olcq\">29</button>",
+            "time": 185
+          }
+        ],
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 900,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "modal-tab-contained-keyboard",
+      "status": "FAIL",
+      "detail": [
+        {
+          "tag": "BUTTON",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        {
+          "tag": "SPAN",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        {
+          "tag": "BODY",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        {
+          "tag": "INPUT",
+          "label": "Before sentinel",
+          "date": null,
+          "id": "before"
+        },
+        {
+          "tag": "INPUT",
+          "label": null,
+          "date": null,
+          "id": "_r_1_"
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Clear",
+          "date": null,
+          "id": ""
+        },
+        {
+          "tag": "SPAN",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        {
+          "tag": "BUTTON",
+          "label": null,
+          "date": null,
+          "id": ""
+        }
+      ]
+    },
+    {
+      "id": "focus-return-keyboard",
+      "status": "FAIL",
+      "detail": {
+        "tag": "BUTTON",
+        "label": null,
+        "date": null,
+        "id": ""
+      }
+    },
+    {
+      "id": "docked-space-open",
+      "status": "PASS",
+      "detail": {
+        "field": "02/28/2024",
+        "hidden": "2024-02-28",
+        "bare": "02/28/2024",
+        "bareHidden": "2024-02-28",
+        "form": {
+          "departure": "2024-02-28",
+          "bare": "02/28/2024",
+          "bare-hidden": "2024-02-28"
+        },
+        "state": "2024-02-28",
+        "expanded": "true",
+        "dialog": [
+          {
+            "mode": "calendar",
+            "modal": "false",
+            "rect": {
+              "x": 32,
+              "y": 207,
+              "width": 360,
+              "height": 477,
+              "top": 207,
+              "right": 392,
+              "bottom": 684,
+              "left": 32
+            }
+          }
+        ],
+        "active": {
+          "tag": "BUTTON",
+          "label": "Wednesday, February 28, 2024",
+          "date": "2024-02-28",
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "error",
+            "error": null,
+            "value": "2024-02-28",
+            "time": 148.69999998807907
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" id=\"_r_3_\" data-base-ui-click-trigger=\"\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-w",
+            "time": 170.10000002384186
+          },
+          {
+            "type": "open",
+            "time": 172.30000001192093
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+            "time": 188.69999998807907
+          }
+        ],
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 900,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "docked-keyboard-draft",
+      "status": "PASS",
+      "detail": [
+        {
+          "type": "open",
+          "time": 172.30000001192093
+        },
+        {
+          "type": "change",
+          "value": "2024-02-29",
+          "context": {
+            "validationError": null,
+            "source": "calendar",
+            "selectionState": "finish"
+          },
+          "time": 663.1999999880791
+        }
+      ]
+    },
+    {
+      "id": "nested-dismiss-top",
+      "status": "PASS",
+      "detail": {
+        "field": "02/28/2024",
+        "hidden": "2024-02-28",
+        "bare": "02/28/2024",
+        "bareHidden": "2024-02-28",
+        "form": {
+          "departure": "2024-02-28",
+          "bare": "02/28/2024",
+          "bare-hidden": "2024-02-28"
+        },
+        "state": "2024-02-28",
+        "expanded": "false",
+        "dialog": [],
+        "active": {
+          "tag": "BUTTON",
+          "label": "Choose date, Wed, Feb 28",
+          "date": null,
+          "id": "_r_6_"
+        },
+        "events": [
+          {
+            "type": "error",
+            "error": null,
+            "value": "2024-02-28",
+            "time": 143.5
+          },
+          {
+            "type": "focus",
+            "target": "<input id=\"_r_4_\" aria-labelledby=\"_r_4_-label\" inputmode=\"numeric\" placeholder=\"MM/DD/YYYY\" aria-describedby=\"_r_4_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"02/28/2024\">",
+            "time": 157.69999998807907
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" id=\"_r_6_\" data-base-ui-click-trigger=\"\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-w",
+            "time": 195.0999999642372
+          },
+          {
+            "type": "open",
+            "time": 195.5
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+            "time": 209.19999998807907
+          },
+          {
+            "type": "close",
+            "reason": "escapeKeyDown",
+            "time": 751.0999999642372
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" id=\"_r_6_\" data-base-ui-click-trigger=\"\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-w",
+            "time": 770.8999999761581
+          }
+        ],
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 900,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "constrained-visible-hit",
+      "status": "PASS",
+      "detail": {
+        "field": "02/28/2024",
+        "hidden": "2024-02-28",
+        "bare": "02/28/2024",
+        "bareHidden": "2024-02-28",
+        "form": {
+          "departure": "2024-02-28",
+          "bare": "02/28/2024",
+          "bare-hidden": "2024-02-28"
+        },
+        "state": "2024-02-28",
+        "expanded": "true",
+        "dialog": [
+          {
+            "mode": "calendar",
+            "modal": "false",
+            "rect": {
+              "x": 32,
+              "y": 207,
+              "width": 360,
+              "height": 416,
+              "top": 207,
+              "right": 392,
+              "bottom": 623,
+              "left": 32
+            }
+          }
+        ],
+        "active": {
+          "tag": "BUTTON",
+          "label": "Wednesday, February 28, 2024",
+          "date": "2024-02-28",
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "error",
+            "error": null,
+            "value": "2024-02-28",
+            "time": 153.5999999642372
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" id=\"_r_3_\" data-base-ui-click-trigger=\"\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-w",
+            "time": 194.5
+          },
+          {
+            "type": "open",
+            "time": 194.89999997615814
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+            "time": 209.79999995231628
+          }
+        ],
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 900,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "usable-dark-rtl",
+      "status": "PASS",
+      "detail": {
+        "field": "٢٨/٠٢/٢٠٢٤",
+        "hidden": "2024-02-28",
+        "bare": "02/28/2024",
+        "bareHidden": "2024-02-28",
+        "form": {
+          "departure": "2024-02-28",
+          "bare": "02/28/2024",
+          "bare-hidden": "2024-02-28"
+        },
+        "state": "2024-02-28",
+        "expanded": "true",
+        "dialog": [
+          {
+            "mode": "calendar",
+            "modal": "true",
+            "rect": {
+              "x": 459.9867858886719,
+              "y": 150.96337890625,
+              "width": 360.0263977050781,
+              "height": 598.0438842773438,
+              "top": 150.96337890625,
+              "right": 820.01318359375,
+              "bottom": 749.0072631835938,
+              "left": 459.9867858886719
+            }
+          }
+        ],
+        "active": {
+          "tag": "BUTTON",
+          "label": "الأربعاء، ٢٨ فبراير ٢٠٢٤",
+          "date": "2024-02-28",
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "error",
+            "error": null,
+            "value": "2024-02-28",
+            "time": 139.39999997615814
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, الأربعاء، ٢٨ فبراير\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><s",
+            "time": 192.39999997615814
+          },
+          {
+            "type": "open",
+            "time": 192.5999999642372
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"الأربعاء، ٢٨ فبراير ٢٠٢٤\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">٢٨</button>",
+            "time": 211.69999998807907
+          }
+        ],
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 900,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "usable-long-uk",
+      "status": "PASS",
+      "detail": {
+        "field": "28.02.2024",
+        "hidden": "2024-02-28",
+        "bare": "02/28/2024",
+        "bareHidden": "2024-02-28",
+        "form": {
+          "departure": "2024-02-28",
+          "bare": "02/28/2024",
+          "bare-hidden": "2024-02-28"
+        },
+        "state": "2024-02-28",
+        "expanded": "true",
+        "dialog": [
+          {
+            "mode": "calendar",
+            "modal": "true",
+            "rect": {
+              "x": 119.98324584960938,
+              "y": 50.95355224609375,
+              "width": 360.03350830078125,
+              "height": 598.0556640625,
+              "top": 50.95355224609375,
+              "right": 480.0167541503906,
+              "bottom": 649.0092163085938,
+              "left": 119.98324584960938
+            }
+          }
+        ],
+        "active": {
+          "tag": "BUTTON",
+          "label": "середа, 28 лютого 2024 р.",
+          "date": "2024-02-28",
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "error",
+            "error": null,
+            "value": "2024-02-28",
+            "time": 149
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Вибрати дату, ср, 28 лют.\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span cla",
+            "time": 199.60000002384186
+          },
+          {
+            "type": "open",
+            "time": 199.9000000357628
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"середа, 28 лютого 2024 р.\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+            "time": 215.9000000357628
+          }
+        ],
+        "viewport": {
+          "innerWidth": 600,
+          "innerHeight": 700,
+          "clientWidth": 600,
+          "scrollWidth": 600
+        }
+      }
+    },
+    {
+      "id": "usable-compact",
+      "status": "PASS",
+      "detail": {
+        "field": "02/28/2024",
+        "hidden": "2024-02-28",
+        "bare": "02/28/2024",
+        "bareHidden": "2024-02-28",
+        "form": {
+          "departure": "2024-02-28",
+          "bare": "02/28/2024",
+          "bare-hidden": "2024-02-28"
+        },
+        "state": "2024-02-28",
+        "expanded": "true",
+        "dialog": [
+          {
+            "mode": "calendar",
+            "modal": "true",
+            "rect": {
+              "x": -0.0148773193359375,
+              "y": -0.04833984375,
+              "width": 320.02978515625,
+              "height": 640.0595092773438,
+              "top": -0.04833984375,
+              "right": 320.01490783691406,
+              "bottom": 640.0111694335938,
+              "left": -0.0148773193359375
+            }
+          }
+        ],
+        "active": {
+          "tag": "BUTTON",
+          "label": "Wednesday, February 28, 2024",
+          "date": "2024-02-28",
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "error",
+            "error": null,
+            "value": "2024-02-28",
+            "time": 155
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span clas",
+            "time": 211.39999997615814
+          },
+          {
+            "type": "open",
+            "time": 211.69999998807907
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+            "time": 227.89999997615814
+          }
+        ],
+        "viewport": {
+          "innerWidth": 320,
+          "innerHeight": 640,
+          "clientWidth": 320,
+          "scrollWidth": 320
+        }
+      }
+    },
+    {
+      "id": "touch-input-accept",
+      "status": "PASS",
+      "detail": {
+        "field": "03/10/2024",
+        "hidden": "2024-03-10",
+        "bare": "02/28/2024",
+        "bareHidden": "2024-02-28",
+        "form": {
+          "departure": "2024-03-10",
+          "bare": "02/28/2024",
+          "bare-hidden": "2024-02-28"
+        },
+        "state": "2024-02-28",
+        "expanded": "false",
+        "dialog": [
+          {
+            "mode": "input",
+            "modal": "true",
+            "rect": {
+              "x": 6.4867095947265625,
+              "y": 21.081817626953125,
+              "width": 307.026611328125,
+              "height": 614.05322265625,
+              "top": 21.081817626953125,
+              "right": 313.51332092285156,
+              "bottom": 635.1350402832031,
+              "left": 6.4867095947265625
+            }
+          }
+        ],
+        "active": {
+          "tag": "BUTTON",
+          "label": null,
+          "date": null,
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "error",
+            "error": null,
+            "value": "2024-02-28",
+            "time": 155
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span clas",
+            "time": 211.39999997615814
+          },
+          {
+            "type": "open",
+            "time": 211.69999998807907
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+            "time": 227.89999997615814
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" aria-label=\"Switch to text input\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" ari",
+            "time": 903.3999999761581
+          },
+          {
+            "type": "focus",
+            "target": "<input id=\"_r_5_\" aria-labelledby=\"_r_5_-label\" inputmode=\"numeric\" placeholder=\"MM/DD/YYYY\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"02/28/2024\" style=\"\">",
+            "time": 911.8000000119209
+          },
+          {
+            "type": "change",
+            "value": "2024-03-10",
+            "context": {
+              "validationError": null,
+              "source": "field"
+            },
+            "time": 1178.0999999642372
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"",
+            "time": 1246.699999988079
+          },
+          {
+            "type": "accept",
+            "value": "2024-03-10",
+            "context": {
+              "validationError": null,
+              "source": "accept"
+            },
+            "time": 1247.0999999642372
+          },
+          {
+            "type": "close",
+            "reason": "accept",
+            "time": 1247.0999999642372
+          }
+        ],
+        "viewport": {
+          "innerWidth": 320,
+          "innerHeight": 640,
+          "clientWidth": 320,
+          "scrollWidth": 320
+        }
+      }
+    },
+    {
+      "id": "usable-short",
+      "status": "PASS",
+      "detail": {
+        "field": "02/28/2024",
+        "hidden": "2024-02-28",
+        "bare": "02/28/2024",
+        "bareHidden": "2024-02-28",
+        "form": {
+          "departure": "2024-02-28",
+          "bare": "02/28/2024",
+          "bare-hidden": "2024-02-28"
+        },
+        "state": "2024-02-28",
+        "expanded": "true",
+        "dialog": [
+          {
+            "mode": "input",
+            "modal": "true",
+            "rect": {
+              "x": -0.024261474609375,
+              "y": -0.020477294921875,
+              "width": 900.048583984375,
+              "height": 360.0194091796875,
+              "top": -0.020477294921875,
+              "right": 900.0243225097656,
+              "bottom": 359.9989318847656,
+              "left": -0.024261474609375
+            }
+          }
+        ],
+        "active": {
+          "tag": "INPUT",
+          "label": null,
+          "date": null,
+          "id": "_r_5_"
+        },
+        "events": [
+          {
+            "type": "error",
+            "error": null,
+            "value": "2024-02-28",
+            "time": 169.80000001192093
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span clas",
+            "time": 212.30000001192093
+          },
+          {
+            "type": "open",
+            "time": 212.60000002384186
+          },
+          {
+            "type": "focus",
+            "target": "<input id=\"_r_5_\" aria-labelledby=\"_r_5_-label\" inputmode=\"numeric\" placeholder=\"MM/DD/YYYY\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"02/28/2024\">",
+            "time": 255.19999998807907
+          }
+        ],
+        "viewport": {
+          "innerWidth": 900,
+          "innerHeight": 360,
+          "clientWidth": 900,
+          "scrollWidth": 900
+        }
+      }
+    },
+    {
+      "id": "short-input-fallback",
+      "status": "PASS",
+      "detail": {
+        "field": "02/28/2024",
+        "hidden": "2024-02-28",
+        "bare": "02/28/2024",
+        "bareHidden": "2024-02-28",
+        "form": {
+          "departure": "2024-02-28",
+          "bare": "02/28/2024",
+          "bare-hidden": "2024-02-28"
+        },
+        "state": "2024-02-28",
+        "expanded": "true",
+        "dialog": [
+          {
+            "mode": "input",
+            "modal": "true",
+            "rect": {
+              "x": -0.024261474609375,
+              "y": -0.020477294921875,
+              "width": 900.048583984375,
+              "height": 360.0194091796875,
+              "top": -0.020477294921875,
+              "right": 900.0243225097656,
+              "bottom": 359.9989318847656,
+              "left": -0.024261474609375
+            }
+          }
+        ],
+        "active": {
+          "tag": "INPUT",
+          "label": null,
+          "date": null,
+          "id": "_r_5_"
+        },
+        "events": [
+          {
+            "type": "error",
+            "error": null,
+            "value": "2024-02-28",
+            "time": 169.80000001192093
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span clas",
+            "time": 212.30000001192093
+          },
+          {
+            "type": "open",
+            "time": 212.60000002384186
+          },
+          {
+            "type": "focus",
+            "target": "<input id=\"_r_5_\" aria-labelledby=\"_r_5_-label\" inputmode=\"numeric\" placeholder=\"MM/DD/YYYY\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"02/28/2024\">",
+            "time": 255.19999998807907
+          }
+        ],
+        "viewport": {
+          "innerWidth": 900,
+          "innerHeight": 360,
+          "clientWidth": 900,
+          "scrollWidth": 900
+        }
+      }
+    },
+    {
+      "id": "resize-calendar-recovery",
+      "status": "PASS",
+      "detail": {
+        "field": "02/28/2024",
+        "hidden": "2024-02-28",
+        "bare": "02/28/2024",
+        "bareHidden": "2024-02-28",
+        "form": {
+          "departure": "2024-02-28",
+          "bare": "02/28/2024",
+          "bare-hidden": "2024-02-28"
+        },
+        "state": "2024-02-28",
+        "expanded": "true",
+        "dialog": [
+          {
+            "mode": "calendar",
+            "modal": "false",
+            "rect": {
+              "x": 32,
+              "y": 207,
+              "width": 360,
+              "height": 416,
+              "top": 207,
+              "right": 392,
+              "bottom": 623,
+              "left": 32
+            }
+          }
+        ],
+        "active": {
+          "tag": "BUTTON",
+          "label": "Wednesday, February 28, 2024",
+          "date": "2024-02-28",
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "error",
+            "error": null,
+            "value": "2024-02-28",
+            "time": 169.80000001192093
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span clas",
+            "time": 212.30000001192093
+          },
+          {
+            "type": "open",
+            "time": 212.60000002384186
+          },
+          {
+            "type": "focus",
+            "target": "<input id=\"_r_5_\" aria-labelledby=\"_r_5_-label\" inputmode=\"numeric\" placeholder=\"MM/DD/YYYY\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"02/28/2024\">",
+            "time": 255.19999998807907
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+            "time": 780.1999999880791
+          }
+        ],
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 900,
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        }
+      }
+    },
+    {
+      "id": "usable-boundary",
+      "status": "PASS",
+      "detail": {
+        "field": "02/28/2024",
+        "hidden": "2024-02-28",
+        "bare": "02/28/2024",
+        "bareHidden": "2024-02-28",
+        "form": {
+          "departure": "2024-02-28",
+          "bare": "02/28/2024",
+          "bare-hidden": "2024-02-28"
+        },
+        "state": "2024-02-28",
+        "expanded": "true",
+        "dialog": [
+          {
+            "mode": "calendar",
+            "modal": "false",
+            "rect": {
+              "x": 32,
+              "y": 56,
+              "width": 360,
+              "height": 416,
+              "top": 56,
+              "right": 392,
+              "bottom": 472,
+              "left": 32
+            }
+          }
+        ],
+        "active": {
+          "tag": "BUTTON",
+          "label": "Wednesday, February 28, 2024",
+          "date": "2024-02-28",
+          "id": ""
+        },
+        "events": [
+          {
+            "type": "error",
+            "error": null,
+            "value": "2024-02-28",
+            "time": 138.39999997615814
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" id=\"_r_3_\" data-base-ui-click-trigger=\"\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-w",
+            "time": 194
+          },
+          {
+            "type": "open",
+            "time": 194.39999997615814
+          },
+          {
+            "type": "focus",
+            "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+            "time": 210.19999998807907
+          }
+        ],
+        "viewport": {
+          "innerWidth": 600,
+          "innerHeight": 480,
+          "clientWidth": 600,
+          "scrollWidth": 600
+        }
+      }
+    },
+    {
+      "id": "axe-modal",
+      "status": "FAIL",
+      "detail": [
+        {
+          "id": "html-has-lang",
+          "impact": "serious",
+          "nodes": 1
+        }
+      ]
+    },
+    {
+      "id": "picker-owned-targets-48",
+      "status": "FAIL",
+      "detail": [
+        {
+          "name": "Choose date, Wed, Feb 28",
+          "date": null,
+          "width": 48,
+          "height": 48,
+          "color": "rgb(97, 93, 104)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "name": "Switch to text input",
+          "date": null,
+          "width": 48,
+          "height": 48,
+          "color": "rgb(97, 93, 104)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "name": "February 2024. Choose year",
+          "date": null,
+          "width": 139.765625,
+          "height": 48,
+          "color": "rgb(97, 93, 104)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "name": "Previous month",
+          "date": null,
+          "width": 48,
+          "height": 48,
+          "color": "rgb(97, 93, 104)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "name": "Next month",
+          "date": null,
+          "width": 48,
+          "height": 48,
+          "color": "rgb(97, 93, 104)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "name": "Clear",
+          "date": null,
+          "width": 67.203125,
+          "height": 40,
+          "color": "rgb(101, 87, 137)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "name": "Cancel",
+          "date": null,
+          "width": 77.46875,
+          "height": 40,
+          "color": "rgb(101, 87, 137)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "name": "OK",
+          "date": null,
+          "width": 52.703125,
+          "height": 40,
+          "color": "rgb(101, 87, 137)",
+          "background": "rgba(0, 0, 0, 0)"
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "external controlled value while open",
+      "field": "03/10/2024",
+      "hidden": "2024-03-10",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "2024-03-10",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "2024-03-10",
+      "expanded": "true",
+      "dialog": [
+        {
+          "mode": "calendar",
+          "modal": "false",
+          "rect": {
+            "x": 32,
+            "y": 207,
+            "width": 360,
+            "height": 477,
+            "top": 207,
+            "right": 392,
+            "bottom": 684,
+            "left": 32
+          }
+        }
+      ],
+      "active": {
+        "tag": "DIV",
+        "label": "Select date",
+        "date": null,
+        "id": "_r_0_"
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": "2024-02-28",
+          "time": 135.89999997615814
+        },
+        {
+          "type": "focus",
+          "target": "<button>Schedule external value</button>",
+          "time": 194.60000002384186
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" id=\"_r_3_\" data-base-ui-click-trigger=\"\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-w",
+          "time": 227.39999997615814
+        },
+        {
+          "type": "open",
+          "time": 227.69999998807907
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+          "time": 243.10000002384186
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-29\" data-outside=\"false\" aria-label=\"Thursday, February 29, 2024\" aria-current=\"date\" data-selected=\"false\" data-today=\"true\" class=\"ct9olcq\">29</button>",
+          "time": 764.1000000238419
+        },
+        {
+          "type": "change",
+          "value": "2024-02-29",
+          "context": {
+            "validationError": null,
+            "source": "calendar",
+            "selectionState": "finish"
+          },
+          "time": 764.3999999761581
+        },
+        {
+          "type": "external-timed",
+          "value": "2024-03-10",
+          "time": 2196.300000011921
+        },
+        {
+          "type": "focus",
+          "target": "<div data-open=\"\" data-side=\"bottom\" data-align=\"start\" id=\"_r_0_\" role=\"dialog\" tabindex=\"-1\" data-base-ui-focusable=\"\" aria-label=\"Select date\" data-picker-range=\"false\" data-picker-modal=\"false\" data-picker-mode=\"calendar\" dir=\"ltr\" data-md3-popov",
+          "time": 2208.199999988079
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "external controlled baseline cancel",
+      "field": "03/10/2024",
+      "hidden": "2024-03-10",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "2024-03-10",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "2024-03-10",
+      "expanded": "false",
+      "dialog": [],
+      "active": {
+        "tag": "BUTTON",
+        "label": "Choose date, Sun, Mar 10",
+        "date": null,
+        "id": "_r_3_"
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": "2024-02-28",
+          "time": 135.89999997615814
+        },
+        {
+          "type": "focus",
+          "target": "<button>Schedule external value</button>",
+          "time": 194.60000002384186
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" id=\"_r_3_\" data-base-ui-click-trigger=\"\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-w",
+          "time": 227.39999997615814
+        },
+        {
+          "type": "open",
+          "time": 227.69999998807907
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+          "time": 243.10000002384186
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-29\" data-outside=\"false\" aria-label=\"Thursday, February 29, 2024\" aria-current=\"date\" data-selected=\"false\" data-today=\"true\" class=\"ct9olcq\">29</button>",
+          "time": 764.1000000238419
+        },
+        {
+          "type": "change",
+          "value": "2024-02-29",
+          "context": {
+            "validationError": null,
+            "source": "calendar",
+            "selectionState": "finish"
+          },
+          "time": 764.3999999761581
+        },
+        {
+          "type": "external-timed",
+          "value": "2024-03-10",
+          "time": 2196.300000011921
+        },
+        {
+          "type": "focus",
+          "target": "<div data-open=\"\" data-side=\"bottom\" data-align=\"start\" id=\"_r_0_\" role=\"dialog\" tabindex=\"-1\" data-base-ui-focusable=\"\" aria-label=\"Select date\" data-picker-range=\"false\" data-picker-modal=\"false\" data-picker-mode=\"calendar\" dir=\"ltr\" data-md3-popov",
+          "time": 2208.199999988079
+        },
+        {
+          "type": "close",
+          "reason": "escapeKeyDown",
+          "time": 2212.600000023842
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" id=\"_r_3_\" data-base-ui-click-trigger=\"\" aria-label=\"Choose date, Sun, Mar 10\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-w",
+          "time": 2227.100000023842
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "external open",
+      "field": "02/28/2024",
+      "hidden": "2024-02-28",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "2024-02-28",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "2024-02-28",
+      "expanded": "true",
+      "dialog": [
+        {
+          "mode": "calendar",
+          "modal": "true",
+          "rect": {
+            "x": 459.997314453125,
+            "y": 150.9925537109375,
+            "width": 360.00537109375,
+            "height": 598.0089111328125,
+            "top": 150.9925537109375,
+            "right": 820.002685546875,
+            "bottom": 749.00146484375,
+            "left": 459.997314453125
+          }
+        }
+      ],
+      "active": {
+        "tag": "BUTTON",
+        "label": "Wednesday, February 28, 2024",
+        "date": "2024-02-28",
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": "2024-02-28",
+          "time": 149.89999997615814
+        },
+        {
+          "type": "focus",
+          "target": "<button>External open</button>",
+          "time": 195.69999998807907
+        },
+        {
+          "type": "external-open",
+          "time": 195.80000001192093
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+          "time": 212.10000002384186
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "before reset none",
+      "field": "03/10/2024",
+      "hidden": "2024-03-10",
+      "bare": "03/10/2024",
+      "bareHidden": "2024-03-10",
+      "form": {
+        "departure": "2024-03-10",
+        "bare": "03/10/2024",
+        "bare-hidden": "2024-03-10"
+      },
+      "state": "2024-02-28",
+      "expanded": "false",
+      "dialog": [],
+      "active": {
+        "tag": "INPUT",
+        "label": null,
+        "date": null,
+        "id": "bare-date"
+      },
+      "events": [],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "reset none",
+      "field": "02/28/2024",
+      "hidden": "2024-02-28",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-03-10",
+      "form": {
+        "departure": "2024-02-28",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-03-10"
+      },
+      "state": "2024-02-28",
+      "expanded": "false",
+      "dialog": [],
+      "active": {
+        "tag": "BUTTON",
+        "label": null,
+        "date": null,
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "focus",
+          "target": "<button type=\"reset\">Native reset</button>",
+          "time": 210.4000000357628
+        },
+        {
+          "type": "reset-capture",
+          "trusted": true,
+          "prevented": false,
+          "time": 210.60000002384186
+        },
+        {
+          "type": "reset-react",
+          "trusted": true,
+          "prevented": false,
+          "time": 212.4000000357628
+        },
+        {
+          "type": "reset-bubble",
+          "trusted": true,
+          "prevented": false,
+          "time": 212.4000000357628
+        },
+        {
+          "type": "reset-final",
+          "prevented": false,
+          "time": 212.5
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "before reset react",
+      "field": "03/10/2024",
+      "hidden": "2024-03-10",
+      "bare": "03/10/2024",
+      "bareHidden": "2024-03-10",
+      "form": {
+        "departure": "2024-03-10",
+        "bare": "03/10/2024",
+        "bare-hidden": "2024-03-10"
+      },
+      "state": "2024-02-28",
+      "expanded": "false",
+      "dialog": [],
+      "active": {
+        "tag": "INPUT",
+        "label": null,
+        "date": null,
+        "id": "bare-date"
+      },
+      "events": [],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "reset react",
+      "field": "02/28/2024",
+      "hidden": "2024-02-28",
+      "bare": "03/10/2024",
+      "bareHidden": "2024-03-10",
+      "form": {
+        "departure": "2024-02-28",
+        "bare": "03/10/2024",
+        "bare-hidden": "2024-03-10"
+      },
+      "state": "2024-02-28",
+      "expanded": "false",
+      "dialog": [],
+      "active": {
+        "tag": "BUTTON",
+        "label": null,
+        "date": null,
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "focus",
+          "target": "<button type=\"reset\">Native reset</button>",
+          "time": 225.69999998807907
+        },
+        {
+          "type": "reset-capture",
+          "trusted": true,
+          "prevented": false,
+          "time": 225.89999997615814
+        },
+        {
+          "type": "reset-react",
+          "trusted": true,
+          "prevented": false,
+          "time": 227.80000001192093
+        },
+        {
+          "type": "reset-bubble",
+          "trusted": true,
+          "prevented": true,
+          "time": 227.89999997615814
+        },
+        {
+          "type": "reset-final",
+          "prevented": true,
+          "time": 227.89999997615814
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "before reset native",
+      "field": "03/10/2024",
+      "hidden": "2024-03-10",
+      "bare": "03/10/2024",
+      "bareHidden": "2024-03-10",
+      "form": {
+        "departure": "2024-03-10",
+        "bare": "03/10/2024",
+        "bare-hidden": "2024-03-10"
+      },
+      "state": "2024-02-28",
+      "expanded": "false",
+      "dialog": [],
+      "active": {
+        "tag": "INPUT",
+        "label": null,
+        "date": null,
+        "id": "bare-date"
+      },
+      "events": [],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "reset native",
+      "field": "02/28/2024",
+      "hidden": "2024-02-28",
+      "bare": "03/10/2024",
+      "bareHidden": "2024-03-10",
+      "form": {
+        "departure": "2024-02-28",
+        "bare": "03/10/2024",
+        "bare-hidden": "2024-03-10"
+      },
+      "state": "2024-02-28",
+      "expanded": "false",
+      "dialog": [],
+      "active": {
+        "tag": "BUTTON",
+        "label": null,
+        "date": null,
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "focus",
+          "target": "<button type=\"reset\">Native reset</button>",
+          "time": 191.69999998807907
+        },
+        {
+          "type": "reset-capture",
+          "trusted": true,
+          "prevented": false,
+          "time": 191.89999997615814
+        },
+        {
+          "type": "reset-react",
+          "trusted": true,
+          "prevented": false,
+          "time": 193.89999997615814
+        },
+        {
+          "type": "reset-bubble",
+          "trusted": true,
+          "prevented": true,
+          "time": 193.89999997615814
+        },
+        {
+          "type": "reset-final",
+          "prevented": true,
+          "time": 193.89999997615814
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "before reset capture",
+      "field": "03/10/2024",
+      "hidden": "2024-03-10",
+      "bare": "03/10/2024",
+      "bareHidden": "2024-03-10",
+      "form": {
+        "departure": "2024-03-10",
+        "bare": "03/10/2024",
+        "bare-hidden": "2024-03-10"
+      },
+      "state": "2024-02-28",
+      "expanded": "false",
+      "dialog": [],
+      "active": {
+        "tag": "INPUT",
+        "label": null,
+        "date": null,
+        "id": "bare-date"
+      },
+      "events": [],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "reset capture",
+      "field": "02/28/2024",
+      "hidden": "2024-02-28",
+      "bare": "03/10/2024",
+      "bareHidden": "2024-03-10",
+      "form": {
+        "departure": "2024-02-28",
+        "bare": "03/10/2024",
+        "bare-hidden": "2024-03-10"
+      },
+      "state": "2024-02-28",
+      "expanded": "false",
+      "dialog": [],
+      "active": {
+        "tag": "BUTTON",
+        "label": null,
+        "date": null,
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "focus",
+          "target": "<button type=\"reset\">Native reset</button>",
+          "time": 232.30000001192093
+        },
+        {
+          "type": "reset-capture",
+          "trusted": true,
+          "prevented": false,
+          "time": 232.39999997615814
+        },
+        {
+          "type": "reset-react",
+          "trusted": true,
+          "prevented": true,
+          "time": 234.39999997615814
+        },
+        {
+          "type": "reset-bubble",
+          "trusted": true,
+          "prevented": true,
+          "time": 234.5
+        },
+        {
+          "type": "reset-final",
+          "prevented": true,
+          "time": 234.5
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "disabled fieldset",
+      "field": "02/28/2024",
+      "hidden": "2024-02-28",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {},
+      "state": "2024-02-28",
+      "expanded": "false",
+      "dialog": [],
+      "active": {
+        "tag": "BODY",
+        "label": null,
+        "date": null,
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": "2024-02-28",
+          "time": 145.5
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "readonly navigation",
+      "field": "02/28/2024",
+      "hidden": "2024-02-28",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "2024-02-28",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "2024-02-28",
+      "expanded": "true",
+      "dialog": [
+        {
+          "mode": "calendar",
+          "modal": "true",
+          "rect": {
+            "x": 460,
+            "y": 151,
+            "width": 360,
+            "height": 598,
+            "top": 151,
+            "right": 820,
+            "bottom": 749,
+            "left": 460
+          }
+        }
+      ],
+      "active": {
+        "tag": "BUTTON",
+        "label": "Next month",
+        "date": null,
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": "2024-02-28",
+          "time": 129.5
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span clas",
+          "time": 177.5
+        },
+        {
+          "type": "open",
+          "time": 177.80000001192093
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+          "time": 193.10000002384186
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-calendar-next-button=\"\" aria-label=\"Next month\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-butt",
+          "time": 819
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "disabled",
+      "field": "02/28/2024",
+      "hidden": "2024-02-28",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "2024-02-28",
+      "expanded": "false",
+      "dialog": [],
+      "active": {
+        "tag": "BODY",
+        "label": null,
+        "date": null,
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": "2024-02-28",
+          "time": 158.30000001192093
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "focus pointer entry",
+      "field": "",
+      "hidden": "",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "",
+      "expanded": "true",
+      "dialog": [
+        {
+          "mode": "calendar",
+          "modal": "true",
+          "rect": {
+            "x": 459.9867858886719,
+            "y": 150.96337890625,
+            "width": 360.0263977050781,
+            "height": 598.0438842773438,
+            "top": 150.96337890625,
+            "right": 820.01318359375,
+            "bottom": 749.0072631835938,
+            "left": 459.9867858886719
+          }
+        }
+      ],
+      "active": {
+        "tag": "BUTTON",
+        "label": "Thursday, February 29, 2024",
+        "date": "2024-02-29",
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": null,
+          "time": 135.19999998807907
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" d",
+          "time": 176.89999997615814
+        },
+        {
+          "type": "open",
+          "time": 177.0999999642372
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-29\" data-outside=\"false\" aria-label=\"Thursday, February 29, 2024\" aria-current=\"date\" data-selected=\"false\" data-today=\"true\" class=\"ct9olcq\">29</button>",
+          "time": 191.89999997615814
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "focus pointer escape",
+      "field": "",
+      "hidden": "",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "",
+      "expanded": "false",
+      "dialog": [
+        {
+          "mode": "calendar",
+          "modal": "true",
+          "rect": {
+            "x": 467.25323486328125,
+            "y": 171.10763549804688,
+            "width": 345.49346923828125,
+            "height": 573.903076171875,
+            "top": 171.10763549804688,
+            "right": 812.7467041015625,
+            "bottom": 745.0107116699219,
+            "left": 467.25323486328125
+          }
+        }
+      ],
+      "active": {
+        "tag": "BUTTON",
+        "label": null,
+        "date": null,
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": null,
+          "time": 135.19999998807907
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" d",
+          "time": 176.89999997615814
+        },
+        {
+          "type": "open",
+          "time": 177.0999999642372
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-29\" data-outside=\"false\" aria-label=\"Thursday, February 29, 2024\" aria-current=\"date\" data-selected=\"false\" data-today=\"true\" class=\"ct9olcq\">29</button>",
+          "time": 191.89999997615814
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-picker-clear=\"\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden",
+          "time": 701.5999999642372
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span ",
+          "time": 705.6999999880791
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span ",
+          "time": 710.3999999761581
+        },
+        {
+          "type": "focus",
+          "target": "<span data-type=\"inside\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" data-base-ui-inert=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position:",
+          "time": 715.1999999880791
+        },
+        {
+          "type": "focus",
+          "target": "<input aria-label=\"Before sentinel\" id=\"before\" style=\"width: 100px;\">",
+          "time": 720.0999999642372
+        },
+        {
+          "type": "focus",
+          "target": "<input id=\"_r_1_\" aria-labelledby=\"_r_1_-label\" inputmode=\"numeric\" placeholder=\"MM/DD/YYYY\" aria-describedby=\"_r_1_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"mm/dd/yyyy\">",
+          "time": 724.6999999880791
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-label=\"Switch to text input\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" ari",
+          "time": 726.1999999880791
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-calendar-heading-button=\"\" aria-label=\"February 2024. Choose year\"><span id=\"_r_7_\" aria-live=\"polite\" aria-atomic=\"true\">February 2024</span><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor",
+          "time": 731.6999999880791
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-label=\"Switch to text input\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" ari",
+          "time": 734.3999999761581
+        },
+        {
+          "type": "focus",
+          "target": "<span data-type=\"inside\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" data-base-ui-inert=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position:",
+          "time": 737.2999999523163
+        },
+        {
+          "type": "focus",
+          "target": "<button>Snapshot form</button>",
+          "time": 739.0999999642372
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span ",
+          "time": 740.0999999642372
+        },
+        {
+          "type": "close",
+          "reason": "escapeKeyDown",
+          "time": 743.1999999880791
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "focus keyboard entry",
+      "field": "",
+      "hidden": "",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "",
+      "expanded": "true",
+      "dialog": [
+        {
+          "mode": "calendar",
+          "modal": "true",
+          "rect": {
+            "x": 459.997314453125,
+            "y": 150.99258422851562,
+            "width": 360.00537109375,
+            "height": 598.0089111328125,
+            "top": 150.99258422851562,
+            "right": 820.002685546875,
+            "bottom": 749.0014953613281,
+            "left": 459.997314453125
+          }
+        }
+      ],
+      "active": {
+        "tag": "BUTTON",
+        "label": "Thursday, February 29, 2024",
+        "date": "2024-02-29",
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": null,
+          "time": 146.10000002384186
+        },
+        {
+          "type": "focus",
+          "target": "<input aria-label=\"Before sentinel\" id=\"before\" style=\"width: 100px;\">",
+          "time": 166
+        },
+        {
+          "type": "focus",
+          "target": "<input id=\"_r_1_\" aria-labelledby=\"_r_1_-label\" inputmode=\"numeric\" placeholder=\"MM/DD/YYYY\" aria-describedby=\"_r_1_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"mm/dd/yyyy\">",
+          "time": 168.89999997615814
+        },
+        {
+          "type": "open",
+          "time": 169.80000001192093
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-29\" data-outside=\"false\" aria-label=\"Thursday, February 29, 2024\" aria-current=\"date\" data-selected=\"false\" data-today=\"true\" class=\"ct9olcq\">29</button>",
+          "time": 185
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "focus keyboard escape",
+      "field": "",
+      "hidden": "",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "",
+      "expanded": "false",
+      "dialog": [
+        {
+          "mode": "calendar",
+          "modal": "true",
+          "rect": {
+            "x": 467.25323486328125,
+            "y": 171.1075439453125,
+            "width": 345.49359130859375,
+            "height": 573.9031982421875,
+            "top": 171.1075439453125,
+            "right": 812.746826171875,
+            "bottom": 745.0107421875,
+            "left": 467.25323486328125
+          }
+        }
+      ],
+      "active": {
+        "tag": "BUTTON",
+        "label": null,
+        "date": null,
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": null,
+          "time": 146.10000002384186
+        },
+        {
+          "type": "focus",
+          "target": "<input aria-label=\"Before sentinel\" id=\"before\" style=\"width: 100px;\">",
+          "time": 166
+        },
+        {
+          "type": "focus",
+          "target": "<input id=\"_r_1_\" aria-labelledby=\"_r_1_-label\" inputmode=\"numeric\" placeholder=\"MM/DD/YYYY\" aria-describedby=\"_r_1_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"mm/dd/yyyy\">",
+          "time": 168.89999997615814
+        },
+        {
+          "type": "open",
+          "time": 169.80000001192093
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-29\" data-outside=\"false\" aria-label=\"Thursday, February 29, 2024\" aria-current=\"date\" data-selected=\"false\" data-today=\"true\" class=\"ct9olcq\">29</button>",
+          "time": 185
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-picker-clear=\"\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden",
+          "time": 701.3000000119209
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span ",
+          "time": 704.3999999761581
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span ",
+          "time": 707.3999999761581
+        },
+        {
+          "type": "focus",
+          "target": "<span data-type=\"inside\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" data-base-ui-inert=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position:",
+          "time": 711.8999999761581
+        },
+        {
+          "type": "focus",
+          "target": "<input aria-label=\"Before sentinel\" id=\"before\" style=\"width: 100px;\">",
+          "time": 715.3999999761581
+        },
+        {
+          "type": "focus",
+          "target": "<input id=\"_r_1_\" aria-labelledby=\"_r_1_-label\" inputmode=\"numeric\" placeholder=\"MM/DD/YYYY\" aria-describedby=\"_r_1_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"mm/dd/yyyy\">",
+          "time": 718.8999999761581
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-label=\"Clear\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"",
+          "time": 722
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-label=\"Switch to text input\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" ari",
+          "time": 723.6000000238419
+        },
+        {
+          "type": "focus",
+          "target": "<span data-type=\"inside\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" data-base-ui-inert=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position:",
+          "time": 726.1000000238419
+        },
+        {
+          "type": "focus",
+          "target": "<button>Snapshot form</button>",
+          "time": 728.6999999880791
+        },
+        {
+          "type": "focus",
+          "target": "<button>Clear event log</button>",
+          "time": 730.1999999880791
+        },
+        {
+          "type": "close",
+          "reason": "escapeKeyDown",
+          "time": 732.1999999880791
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span ",
+          "time": 746.1000000238419
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "docked keyboard space",
+      "field": "02/28/2024",
+      "hidden": "2024-02-28",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "2024-02-28",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "2024-02-28",
+      "expanded": "true",
+      "dialog": [
+        {
+          "mode": "calendar",
+          "modal": "false",
+          "rect": {
+            "x": 32,
+            "y": 207,
+            "width": 360,
+            "height": 477,
+            "top": 207,
+            "right": 392,
+            "bottom": 684,
+            "left": 32
+          }
+        }
+      ],
+      "active": {
+        "tag": "BUTTON",
+        "label": "Wednesday, February 28, 2024",
+        "date": "2024-02-28",
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": "2024-02-28",
+          "time": 148.69999998807907
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" id=\"_r_3_\" data-base-ui-click-trigger=\"\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-w",
+          "time": 170.10000002384186
+        },
+        {
+          "type": "open",
+          "time": 172.30000001192093
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+          "time": 188.69999998807907
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "docked keyboard day",
+      "field": "02/29/2024",
+      "hidden": "2024-02-28",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "2024-02-28",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "2024-02-28",
+      "expanded": "true",
+      "dialog": [
+        {
+          "mode": "calendar",
+          "modal": "false",
+          "rect": {
+            "x": 32,
+            "y": 207,
+            "width": 360,
+            "height": 477,
+            "top": 207,
+            "right": 392,
+            "bottom": 684,
+            "left": 32
+          }
+        }
+      ],
+      "active": {
+        "tag": "BUTTON",
+        "label": "Thursday, February 29, 2024",
+        "date": "2024-02-29",
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": "2024-02-28",
+          "time": 148.69999998807907
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" id=\"_r_3_\" data-base-ui-click-trigger=\"\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-w",
+          "time": 170.10000002384186
+        },
+        {
+          "type": "open",
+          "time": 172.30000001192093
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+          "time": 188.69999998807907
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-29\" data-outside=\"false\" aria-label=\"Thursday, February 29, 2024\" aria-current=\"date\" data-selected=\"false\" data-today=\"true\" class=\"ct9olcq\">29</button>",
+          "time": 657.3999999761581
+        },
+        {
+          "type": "change",
+          "value": "2024-02-29",
+          "context": {
+            "validationError": null,
+            "source": "calendar",
+            "selectionState": "finish"
+          },
+          "time": 663.1999999880791
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "nested escape",
+      "field": "02/28/2024",
+      "hidden": "2024-02-28",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "2024-02-28",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "2024-02-28",
+      "expanded": "false",
+      "dialog": [],
+      "active": {
+        "tag": "BUTTON",
+        "label": "Choose date, Wed, Feb 28",
+        "date": null,
+        "id": "_r_6_"
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": "2024-02-28",
+          "time": 143.5
+        },
+        {
+          "type": "focus",
+          "target": "<input id=\"_r_4_\" aria-labelledby=\"_r_4_-label\" inputmode=\"numeric\" placeholder=\"MM/DD/YYYY\" aria-describedby=\"_r_4_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"02/28/2024\">",
+          "time": 157.69999998807907
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" id=\"_r_6_\" data-base-ui-click-trigger=\"\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-w",
+          "time": 195.0999999642372
+        },
+        {
+          "type": "open",
+          "time": 195.5
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+          "time": 209.19999998807907
+        },
+        {
+          "type": "close",
+          "reason": "escapeKeyDown",
+          "time": 751.0999999642372
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" id=\"_r_6_\" data-base-ui-click-trigger=\"\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-w",
+          "time": 770.8999999761581
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "constrained docked",
+      "field": "02/28/2024",
+      "hidden": "2024-02-28",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "2024-02-28",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "2024-02-28",
+      "expanded": "true",
+      "dialog": [
+        {
+          "mode": "calendar",
+          "modal": "false",
+          "rect": {
+            "x": 32,
+            "y": 207,
+            "width": 360,
+            "height": 416,
+            "top": 207,
+            "right": 392,
+            "bottom": 623,
+            "left": 32
+          }
+        }
+      ],
+      "active": {
+        "tag": "BUTTON",
+        "label": "Wednesday, February 28, 2024",
+        "date": "2024-02-28",
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": "2024-02-28",
+          "time": 153.5999999642372
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" id=\"_r_3_\" data-base-ui-click-trigger=\"\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-w",
+          "time": 194.5
+        },
+        {
+          "type": "open",
+          "time": 194.89999997615814
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+          "time": 209.79999995231628
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "dark-rtl",
+      "field": "٢٨/٠٢/٢٠٢٤",
+      "hidden": "2024-02-28",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "2024-02-28",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "2024-02-28",
+      "expanded": "true",
+      "dialog": [
+        {
+          "mode": "calendar",
+          "modal": "true",
+          "rect": {
+            "x": 459.9867858886719,
+            "y": 150.96337890625,
+            "width": 360.0263977050781,
+            "height": 598.0438842773438,
+            "top": 150.96337890625,
+            "right": 820.01318359375,
+            "bottom": 749.0072631835938,
+            "left": 459.9867858886719
+          }
+        }
+      ],
+      "active": {
+        "tag": "BUTTON",
+        "label": "الأربعاء، ٢٨ فبراير ٢٠٢٤",
+        "date": "2024-02-28",
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": "2024-02-28",
+          "time": 139.39999997615814
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, الأربعاء، ٢٨ فبراير\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><s",
+          "time": 192.39999997615814
+        },
+        {
+          "type": "open",
+          "time": 192.5999999642372
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"الأربعاء، ٢٨ فبراير ٢٠٢٤\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">٢٨</button>",
+          "time": 211.69999998807907
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "long-uk",
+      "field": "28.02.2024",
+      "hidden": "2024-02-28",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "2024-02-28",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "2024-02-28",
+      "expanded": "true",
+      "dialog": [
+        {
+          "mode": "calendar",
+          "modal": "true",
+          "rect": {
+            "x": 119.98324584960938,
+            "y": 50.95355224609375,
+            "width": 360.03350830078125,
+            "height": 598.0556640625,
+            "top": 50.95355224609375,
+            "right": 480.0167541503906,
+            "bottom": 649.0092163085938,
+            "left": 119.98324584960938
+          }
+        }
+      ],
+      "active": {
+        "tag": "BUTTON",
+        "label": "середа, 28 лютого 2024 р.",
+        "date": "2024-02-28",
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": "2024-02-28",
+          "time": 149
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Вибрати дату, ср, 28 лют.\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span cla",
+          "time": 199.60000002384186
+        },
+        {
+          "type": "open",
+          "time": 199.9000000357628
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"середа, 28 лютого 2024 р.\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+          "time": 215.9000000357628
+        }
+      ],
+      "viewport": {
+        "innerWidth": 600,
+        "innerHeight": 700,
+        "clientWidth": 600,
+        "scrollWidth": 600
+      }
+    },
+    {
+      "name": "compact",
+      "field": "02/28/2024",
+      "hidden": "2024-02-28",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "2024-02-28",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "2024-02-28",
+      "expanded": "true",
+      "dialog": [
+        {
+          "mode": "calendar",
+          "modal": "true",
+          "rect": {
+            "x": -0.0148773193359375,
+            "y": -0.04833984375,
+            "width": 320.02978515625,
+            "height": 640.0595092773438,
+            "top": -0.04833984375,
+            "right": 320.01490783691406,
+            "bottom": 640.0111694335938,
+            "left": -0.0148773193359375
+          }
+        }
+      ],
+      "active": {
+        "tag": "BUTTON",
+        "label": "Wednesday, February 28, 2024",
+        "date": "2024-02-28",
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": "2024-02-28",
+          "time": 155
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span clas",
+          "time": 211.39999997615814
+        },
+        {
+          "type": "open",
+          "time": 211.69999998807907
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+          "time": 227.89999997615814
+        }
+      ],
+      "viewport": {
+        "innerWidth": 320,
+        "innerHeight": 640,
+        "clientWidth": 320,
+        "scrollWidth": 320
+      }
+    },
+    {
+      "name": "touch accepted",
+      "field": "03/10/2024",
+      "hidden": "2024-03-10",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "2024-03-10",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "2024-02-28",
+      "expanded": "false",
+      "dialog": [
+        {
+          "mode": "input",
+          "modal": "true",
+          "rect": {
+            "x": 6.4867095947265625,
+            "y": 21.081817626953125,
+            "width": 307.026611328125,
+            "height": 614.05322265625,
+            "top": 21.081817626953125,
+            "right": 313.51332092285156,
+            "bottom": 635.1350402832031,
+            "left": 6.4867095947265625
+          }
+        }
+      ],
+      "active": {
+        "tag": "BUTTON",
+        "label": null,
+        "date": null,
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": "2024-02-28",
+          "time": 155
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span clas",
+          "time": 211.39999997615814
+        },
+        {
+          "type": "open",
+          "time": 211.69999998807907
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+          "time": 227.89999997615814
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-label=\"Switch to text input\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" ari",
+          "time": 903.3999999761581
+        },
+        {
+          "type": "focus",
+          "target": "<input id=\"_r_5_\" aria-labelledby=\"_r_5_-label\" inputmode=\"numeric\" placeholder=\"MM/DD/YYYY\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"02/28/2024\" style=\"\">",
+          "time": 911.8000000119209
+        },
+        {
+          "type": "change",
+          "value": "2024-03-10",
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "time": 1178.0999999642372
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-md3-button=\"\" data-variant=\"text\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"",
+          "time": 1246.699999988079
+        },
+        {
+          "type": "accept",
+          "value": "2024-03-10",
+          "context": {
+            "validationError": null,
+            "source": "accept"
+          },
+          "time": 1247.0999999642372
+        },
+        {
+          "type": "close",
+          "reason": "accept",
+          "time": 1247.0999999642372
+        }
+      ],
+      "viewport": {
+        "innerWidth": 320,
+        "innerHeight": 640,
+        "clientWidth": 320,
+        "scrollWidth": 320
+      }
+    },
+    {
+      "name": "short",
+      "field": "02/28/2024",
+      "hidden": "2024-02-28",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "2024-02-28",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "2024-02-28",
+      "expanded": "true",
+      "dialog": [
+        {
+          "mode": "input",
+          "modal": "true",
+          "rect": {
+            "x": -0.024261474609375,
+            "y": -0.020477294921875,
+            "width": 900.048583984375,
+            "height": 360.0194091796875,
+            "top": -0.020477294921875,
+            "right": 900.0243225097656,
+            "bottom": 359.9989318847656,
+            "left": -0.024261474609375
+          }
+        }
+      ],
+      "active": {
+        "tag": "INPUT",
+        "label": null,
+        "date": null,
+        "id": "_r_5_"
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": "2024-02-28",
+          "time": 169.80000001192093
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span clas",
+          "time": 212.30000001192093
+        },
+        {
+          "type": "open",
+          "time": 212.60000002384186
+        },
+        {
+          "type": "focus",
+          "target": "<input id=\"_r_5_\" aria-labelledby=\"_r_5_-label\" inputmode=\"numeric\" placeholder=\"MM/DD/YYYY\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"02/28/2024\">",
+          "time": 255.19999998807907
+        }
+      ],
+      "viewport": {
+        "innerWidth": 900,
+        "innerHeight": 360,
+        "clientWidth": 900,
+        "scrollWidth": 900
+      }
+    },
+    {
+      "name": "resized short to tall",
+      "field": "02/28/2024",
+      "hidden": "2024-02-28",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "2024-02-28",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "2024-02-28",
+      "expanded": "true",
+      "dialog": [
+        {
+          "mode": "calendar",
+          "modal": "false",
+          "rect": {
+            "x": 32,
+            "y": 207,
+            "width": 360,
+            "height": 416,
+            "top": 207,
+            "right": 392,
+            "bottom": 623,
+            "left": 32
+          }
+        }
+      ],
+      "active": {
+        "tag": "BUTTON",
+        "label": "Wednesday, February 28, 2024",
+        "date": "2024-02-28",
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": "2024-02-28",
+          "time": 169.80000001192093
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span clas",
+          "time": 212.30000001192093
+        },
+        {
+          "type": "open",
+          "time": 212.60000002384186
+        },
+        {
+          "type": "focus",
+          "target": "<input id=\"_r_5_\" aria-labelledby=\"_r_5_-label\" inputmode=\"numeric\" placeholder=\"MM/DD/YYYY\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"02/28/2024\">",
+          "time": 255.19999998807907
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+          "time": 780.1999999880791
+        }
+      ],
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 900,
+        "clientWidth": 1280,
+        "scrollWidth": 1280
+      }
+    },
+    {
+      "name": "boundary",
+      "field": "02/28/2024",
+      "hidden": "2024-02-28",
+      "bare": "02/28/2024",
+      "bareHidden": "2024-02-28",
+      "form": {
+        "departure": "2024-02-28",
+        "bare": "02/28/2024",
+        "bare-hidden": "2024-02-28"
+      },
+      "state": "2024-02-28",
+      "expanded": "true",
+      "dialog": [
+        {
+          "mode": "calendar",
+          "modal": "false",
+          "rect": {
+            "x": 32,
+            "y": 56,
+            "width": 360,
+            "height": 416,
+            "top": 56,
+            "right": 392,
+            "bottom": 472,
+            "left": 32
+          }
+        }
+      ],
+      "active": {
+        "tag": "BUTTON",
+        "label": "Wednesday, February 28, 2024",
+        "date": "2024-02-28",
+        "id": ""
+      },
+      "events": [
+        {
+          "type": "error",
+          "error": null,
+          "value": "2024-02-28",
+          "time": 138.39999997615814
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" id=\"_r_3_\" data-base-ui-click-trigger=\"\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-w",
+          "time": 194
+        },
+        {
+          "type": "open",
+          "time": 194.39999997615814
+        },
+        {
+          "type": "focus",
+          "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+          "time": 210.19999998807907
+        }
+      ],
+      "viewport": {
+        "innerWidth": 600,
+        "innerHeight": 480,
+        "clientWidth": 600,
+        "scrollWidth": 600
+      }
+    }
+  ],
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    }
+  ],
+  "errors": []
+}

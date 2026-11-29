@@ -1,0 +1,12 @@
+{
+  "amendedAt": "2026-11-28T22:40:47.575Z",
+  "id": "DT-A01",
+  "invariants": [
+    "DT-01",
+    "DT-04"
+  ],
+  "timing": "after observation",
+  "source": "https://www.w3.org/TR/accname-1.1/#mapping_additional_nd_te",
+  "revision": "W3C Recommendation18December2018, accessed2026-11-28",
+  "reason": "Initial explicit-label exception was imprecise. With both valid aria-labelledby and aria-label, labelledby has precedence; hidden referenced headings may still supply names. Do not report that standard behavior as a separate bug. Native hidden rendering invariant stays unchanged."
+}

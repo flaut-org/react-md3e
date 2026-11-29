@@ -1,0 +1,400 @@
+{
+  "engine": "firefox",
+  "name": "motion-no-preference",
+  "analysis": {
+    "violations": [],
+    "coverage": [
+      {
+        "rule": "PO-M01-popup-viewport",
+        "samples": 75
+      },
+      {
+        "rule": "PO-M01-note-popup",
+        "samples": 75
+      },
+      {
+        "rule": "PO-M01-sentinel-y",
+        "samples": 142
+      },
+      {
+        "rule": "PO-M01-sentinel-x",
+        "samples": 142
+      }
+    ],
+    "insufficient": [],
+    "maxFrameGapMs": 27,
+    "truncated": false,
+    "samplingAdequate": true
+  },
+  "intermediatePoses": [
+    {
+      "time": 993,
+      "opacity": 0.094949,
+      "rect": [
+        176,
+        290.95001220703125,
+        313.76666259765625,
+        158.85000610351562
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1002,
+      "opacity": 0.274365,
+      "rect": [
+        176,
+        291.2166748046875,
+        314.20001220703125,
+        159.06668090820312
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1010,
+      "opacity": 0.453773,
+      "rect": [
+        176,
+        291.6000061035156,
+        314.7833251953125,
+        159.34999084472656
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1018,
+      "opacity": 0.608516,
+      "rect": [
+        176,
+        292.066650390625,
+        315.5,
+        159.7166748046875
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1025,
+      "opacity": 0.707446,
+      "rect": [
+        176,
+        292.4666748046875,
+        316.1000061035156,
+        160.0166778564453
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1035,
+      "opacity": 0.815542,
+      "rect": [
+        176,
+        293.04998779296875,
+        317,
+        160.48333740234375
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1043,
+      "opacity": 0.872983,
+      "rect": [
+        176,
+        293.48333740234375,
+        317.66668701171875,
+        160.81666564941406
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1051,
+      "opacity": 0.916097,
+      "rect": [
+        176,
+        293.91668701171875,
+        318.316650390625,
+        161.14999389648438
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1060,
+      "opacity": 0.944573,
+      "rect": [
+        176,
+        294.2833251953125,
+        318.8833312988281,
+        161.43331909179688
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1069,
+      "opacity": 0.962936,
+      "rect": [
+        176,
+        294.58331298828125,
+        319.3666687011719,
+        161.68333435058594
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1077,
+      "opacity": 0.975844,
+      "rect": [
+        176,
+        294.8500061035156,
+        319.76666259765625,
+        161.88333129882812
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1085,
+      "opacity": 0.984531,
+      "rect": [
+        176,
+        295.04998779296875,
+        320.066650390625,
+        162.0333251953125
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1092,
+      "opacity": 0.988918,
+      "rect": [
+        176,
+        295.16668701171875,
+        320.25,
+        162.13333129882812
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1102,
+      "opacity": 0.993503,
+      "rect": [
+        176,
+        295.29998779296875,
+        320.4666748046875,
+        162.23333740234375
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1110,
+      "opacity": 0.996042,
+      "rect": [
+        176,
+        295.3500061035156,
+        320.54998779296875,
+        162.2833251953125
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1118,
+      "opacity": 0.997374,
+      "rect": [
+        176,
+        295.3833312988281,
+        320.6000061035156,
+        162.3000030517578
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1127,
+      "opacity": 0.998685,
+      "rect": [
+        176,
+        295.3833312988281,
+        320.6000061035156,
+        162.3000030517578
+      ],
+      "animations": 2
+    }
+  ],
+  "uniqueIntermediatePoses": 17,
+  "frameCount": 142,
+  "runningAnimationFrames": 43,
+  "rapid": {
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "PO-M01-popup-viewport",
+          "samples": 24
+        },
+        {
+          "rule": "PO-M01-note-popup",
+          "samples": 24
+        },
+        {
+          "rule": "PO-M01-sentinel-y",
+          "samples": 89
+        },
+        {
+          "rule": "PO-M01-sentinel-x",
+          "samples": 89
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 12,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "finalOpen": false,
+    "events": [
+      {
+        "kind": "focusin",
+        "at": 959,
+        "target": "options-trigger"
+      },
+      {
+        "kind": "triggerClick",
+        "at": 959
+      },
+      {
+        "kind": "change",
+        "at": 959,
+        "next": true,
+        "nativeEvent": true,
+        "eventType": "click",
+        "cancelable": true,
+        "defaultPrevented": false
+      },
+      {
+        "kind": "focusout",
+        "at": 980,
+        "target": "options-trigger"
+      },
+      {
+        "kind": "focusin",
+        "at": 981,
+        "target": "Native note"
+      },
+      {
+        "kind": "close",
+        "at": 1592,
+        "reason": "escapeKeyDown",
+        "nativeEvent": true,
+        "eventType": "keydown",
+        "cancelable": true
+      },
+      {
+        "kind": "change",
+        "at": 1592,
+        "next": false,
+        "nativeEvent": true,
+        "eventType": "keydown",
+        "cancelable": true,
+        "defaultPrevented": false
+      },
+      {
+        "kind": "focusin",
+        "at": 1602,
+        "target": "options-trigger"
+      },
+      {
+        "kind": "triggerClick",
+        "at": 2261
+      },
+      {
+        "kind": "change",
+        "at": 2261,
+        "next": true,
+        "nativeEvent": true,
+        "eventType": "click",
+        "cancelable": true,
+        "defaultPrevented": false
+      },
+      {
+        "kind": "focusout",
+        "at": 2271,
+        "target": "options-trigger"
+      },
+      {
+        "kind": "focusin",
+        "at": 2271,
+        "target": "Native note"
+      },
+      {
+        "kind": "focusout",
+        "at": 2336,
+        "target": "Native note"
+      },
+      {
+        "kind": "focusin",
+        "at": 2336,
+        "target": "options-trigger"
+      },
+      {
+        "kind": "triggerClick",
+        "at": 2336
+      },
+      {
+        "kind": "close",
+        "at": 2336,
+        "reason": "triggerClick",
+        "nativeEvent": true,
+        "eventType": "click",
+        "cancelable": true
+      },
+      {
+        "kind": "change",
+        "at": 2336,
+        "next": false,
+        "nativeEvent": true,
+        "eventType": "click",
+        "cancelable": true,
+        "defaultPrevented": false
+      },
+      {
+        "kind": "triggerClick",
+        "at": 2405
+      },
+      {
+        "kind": "change",
+        "at": 2405,
+        "next": true,
+        "nativeEvent": true,
+        "eventType": "click",
+        "cancelable": true,
+        "defaultPrevented": false
+      },
+      {
+        "kind": "focusout",
+        "at": 2411,
+        "target": "options-trigger"
+      },
+      {
+        "kind": "focusin",
+        "at": 2411,
+        "target": "Native note"
+      },
+      {
+        "kind": "close",
+        "at": 2452,
+        "reason": "escapeKeyDown",
+        "nativeEvent": true,
+        "eventType": "keydown",
+        "cancelable": true
+      },
+      {
+        "kind": "change",
+        "at": 2452,
+        "next": false,
+        "nativeEvent": true,
+        "eventType": "keydown",
+        "cancelable": true,
+        "defaultPrevented": false
+      },
+      {
+        "kind": "focusin",
+        "at": 2462,
+        "target": "options-trigger"
+      }
+    ]
+  }
+}

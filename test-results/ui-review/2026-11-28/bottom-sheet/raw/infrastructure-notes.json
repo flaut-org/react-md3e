@@ -1,0 +1,26 @@
+{
+  "savedAt": "2026-11-29T19:15:49.270Z",
+  "notes": [
+    {
+      "command": "Initial combined rg in nonexistent testing/ directory",
+      "outcome": "rg path error; corrected to packages/react-md3e/tests/browser/ui-quality; no UI conclusion."
+    },
+    {
+      "command": "Initial .next glob outside apps/next-fixture",
+      "outcome": "zsh unmatched glob; corrected source path; no product conclusion."
+    },
+    {
+      "command": "ffmpeg -i video without output",
+      "outcome": "Metadata probe printed stream and status1 because no output requested; not a media decode failure."
+    },
+    {
+      "command": "python3 from PIL import Image",
+      "outcome": "ModuleNotFoundError: No module named PIL; no dependency installed; deterministic stdlib compositor used."
+    },
+    {
+      "command": "input-side ffmpeg -ss versus full decode/output-side -ss",
+      "outcome": "Stale Firefox exit frame corrected with accurate seeking; originals retained."
+    }
+  ],
+  "fixtureCache": "All TSX module filenames were immutable v1 and version markers checked; no HMR-based harness mutation."
+}

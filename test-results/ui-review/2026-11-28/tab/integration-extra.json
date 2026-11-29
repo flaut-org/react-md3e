@@ -1,0 +1,177 @@
+{
+  "startedAt": "2026-11-29T20:49:05.295Z",
+  "production": {
+    "response": {
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "hasButtonMarkup": true,
+      "hasStreamedContent": true,
+      "rscStatus": 200,
+      "rscContentType": "text/x-component",
+      "rscHasTabClientReference": true,
+      "rscHasServerContent": true
+    },
+    "noJs": {
+      "tabs": [
+        {
+          "text": "Flights",
+          "type": "button",
+          "selected": "true",
+          "rect": {
+            "x": 256,
+            "y": 160.78125,
+            "width": 256,
+            "height": 48,
+            "top": 160.78125,
+            "right": 512,
+            "bottom": 208.78125,
+            "left": 256
+          },
+          "fallback": "24px"
+        },
+        {
+          "text": "Hotels",
+          "type": "button",
+          "selected": "false",
+          "rect": {
+            "x": 512,
+            "y": 160.78125,
+            "width": 256,
+            "height": 48,
+            "top": 160.78125,
+            "right": 768,
+            "bottom": 208.78125,
+            "left": 512
+          },
+          "fallback": "auto"
+        },
+        {
+          "text": "Cars",
+          "type": "button",
+          "selected": "false",
+          "rect": {
+            "x": 768,
+            "y": 160.78125,
+            "width": 256,
+            "height": 48,
+            "top": 160.78125,
+            "right": 1024,
+            "bottom": 208.78125,
+            "left": 768
+          },
+          "fallback": "auto"
+        }
+      ],
+      "text": "Flights\nHotels\nCars\n\nServer streamed tab content"
+    },
+    "hydrated": {
+      "selected": "Hotels",
+      "panel": "Hotel search",
+      "controls": "base-ui-_R_ej5fivb_",
+      "panelId": "base-ui-_R_ej5fivb_",
+      "console": []
+    },
+    "emittedBoundary": "\"use client\";\nimport { jsx, jsxs } from \"react/jsx"
+  },
+  "touch": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "viewport": {
+        "innerWidth": 320,
+        "clientWidth": 320,
+        "meta": "width=device-width, initial-scale=1"
+      },
+      "selection": {
+        "events": [
+          {
+            "time": 401.19999998807907,
+            "type": "onClick",
+            "id": "basic-two",
+            "nativeType": "click",
+            "defaultPrevented": false
+          },
+          {
+            "time": 401.30000001192093,
+            "type": "onChange",
+            "id": "basic",
+            "value": "two",
+            "event": "click",
+            "defaultPrevented": false
+          }
+        ],
+        "selected": "basic-two",
+        "ink": 0
+      },
+      "swipe": {
+        "scrollLeft": 394,
+        "scrollWidth": 1297,
+        "clientWidth": 288
+      },
+      "overflow": {
+        "selected": "scroll-5",
+        "scrollLeft": 1009,
+        "outer": 0,
+        "events": [
+          {
+            "time": 1214.5,
+            "type": "onChange",
+            "id": "scroll",
+            "value": 5,
+            "event": "click",
+            "defaultPrevented": false
+          }
+        ]
+      },
+      "console": []
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "viewport": {
+        "innerWidth": 320,
+        "clientWidth": 320,
+        "meta": "width=device-width, initial-scale=1"
+      },
+      "selection": {
+        "events": [
+          {
+            "time": 541,
+            "type": "onClick",
+            "id": "basic-two",
+            "nativeType": "click",
+            "defaultPrevented": false
+          },
+          {
+            "time": 541,
+            "type": "onChange",
+            "id": "basic",
+            "value": "two",
+            "event": "click",
+            "defaultPrevented": false
+          }
+        ],
+        "selected": "basic-two",
+        "ink": 0
+      },
+      "swipe": null,
+      "overflow": {
+        "selected": "scroll-5",
+        "scrollLeft": 1009,
+        "outer": 0,
+        "events": [
+          {
+            "time": 459,
+            "type": "onChange",
+            "id": "scroll",
+            "value": 5,
+            "event": "click",
+            "defaultPrevented": false
+          }
+        ]
+      },
+      "console": []
+    }
+  ],
+  "endedAt": "2026-11-29T20:49:10.748Z"
+}

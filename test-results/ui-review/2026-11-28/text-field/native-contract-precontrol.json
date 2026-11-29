@@ -1,0 +1,39 @@
+{
+  "id": "TF-NATIVE-CLOSURE-v1",
+  "savedAt": "2026-11-28T22:52:51.256Z",
+  "scope": "Focused accepted-native-prop and official-source closure; original inventory preserved.",
+  "priorExposure": [
+    "Parent exposed catalog-wide hidden default-display lead and Checkbox fieldset-proxy defect; neither is evidence of a TextField defect.",
+    "Existing TextField component/docs/types already inspected in original audit. No new native-control results observed before this criteria file."
+  ],
+  "invariants": [
+    {
+      "id": "TF-NATIVE-HIDDEN-01",
+      "type": "explicit public native input contract plus derived semantics",
+      "preconditions": "Default built TextField, hidden=true on accepted native prop, no consumer display/style override; compare exact bare input or textarea receiving hidden=true.",
+      "expected": "The native control leaf must remain nonrendered/nonfocusable/noneditable through real pointer/keyboard input, consistent with equivalent bare native receiver. Decorations may remain because hidden is forwarded to the input, not explicitly the root; root appearance is not a defect oracle. Global hidden does not itself exclude values from FormData.",
+      "exceptions": "Caller display override, hidden=until-found and explicit root hiding are outside this ordinary boolean-hidden case.",
+      "methods": "Inspect actual DOM receiver, computed display, rect/rendering, programmatic focus result, real Tab/keyboard and pointer attempts at section coordinates, callback log and FormData; same inputs with hidden=false as controls; 3 engines; viewed screenshots."
+    },
+    {
+      "id": "TF-NATIVE-FIELDSET-01",
+      "type": "public native control restrictions/form contract plus HTML disabled-fieldset semantics",
+      "preconditions": "Native fieldset disabled surrounds TextField native leaf and equivalent bare input/textarea, fresh contexts, no explicit disabled prop initially.",
+      "expected": "Actual native leaf matches :disabled, does not edit/callback on ordinary real keyboard/pointer interactions, and is omitted from FormData. Wrapper data-disabled or appearance alone does not determine correctness.",
+      "exceptions": "Descendants of the first legend of disabled fieldset remain enabled absent explicit disabled; later legend descendants are not exempt. Explicit disabled=true blocks even first-legend inputs.",
+      "methods": "Real pointer-first and keyboard-first interactions, key events, callbacks, native :disabled/property/validity and FormData compared to bare receiver; first-legend, explicit-disabled and later enabled toggle controls."
+    },
+    {
+      "id": "TF-SOURCE-CLOSURE-01",
+      "type": "source-access adequacy",
+      "preconditions": "Official exact MD3 TextField pages accessed with installed Chromium and JavaScript; local source shell previously insufficient.",
+      "expected": "Record final URL/HTTP/status/date, article-ready evidence and sanitized paraphrased facts. Reconcile actual facts against original assumptions/web adaptations; only amend expectations where source justifies, preserve originals. Direct HTTPS retry pinned AndroidX token files.",
+      "methods": "Real official navigation by links, wait for actual article headings/content, retain wholesale source local-only; sanitized source-access-control.json. No new component matrix unless source changes a decision."
+    }
+  ],
+  "notApplicable": [
+    "Arbitrary action-root function-div composition: TextField public native textbox/control slot is intentionally not a polymorphic action-root API; no invalid cast/rejected-composition probe."
+  ],
+  "tolerance": "Geometry is observational for hidden controls, not a generic wrapper-zero-size rule; native control rendering/focus/edit/form outcomes decide.",
+  "firstNativeUiCheckAt": null
+}

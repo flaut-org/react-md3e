@@ -1,0 +1,163 @@
+{
+  "declaredAt": "2026-11-28T23:44:06.621Z",
+  "browser": "156.0.8078.4",
+  "firstLibraryUiCheckAt": "2026-11-28T23:44:06.751Z",
+  "scenario": {
+    "id": "TT-23",
+    "category": "state",
+    "relatedCategories": [
+      "interaction",
+      "integration"
+    ],
+    "declaredAt": "2026-11-28T23:44:06.621Z",
+    "timing": "Discovered after original audit from newly rendered official guidance; before this bounded consumer check.",
+    "source": "https://m3.material.io/components/tooltips/guidelines",
+    "sourceRevision": null,
+    "classification": "explicit official statement, with derived web-state measurement",
+    "scenario": "Two uncontrolled enabled plain Tooltips, pointer-only input, no focus inside prior hint, first leaveDelay1500ms and second enterDelay0ms are supported public props.",
+    "expected": "Opening the second through native pointer hover closes the first active tooltip. Only one surface may remain in its active-open state after the second is visibly open.",
+    "exceptions": [
+      "Outgoing first surface may remain mounted during its actual exit transition; ending-style is not counted as active.",
+      "Deliberately consumer-controlled open props are outside this criterion.",
+      "No persistent-rich or focused-action override is adjudicated by this bounded plain pointer check."
+    ],
+    "verification": "Native Chromium hover first then second. Inspect data-open/ending attributes, opacity, per-root event logs and real images at100/650ms after second hover. Both actively open after650ms violates; first ending/unmounted and second open passes. 100ms image is diagnostic, not a new timing promise.",
+    "decisionTolerance": "No arbitrary pixel or animation threshold; active-state exclusion is the criterion. Timing samples are separated from the documented1500ms leave delay and preserve outgoing-fade exception."
+  },
+  "first": {
+    "time": 925,
+    "activeElement": "BODY",
+    "tooltips": [
+      {
+        "id": "first-tip",
+        "open": true,
+        "ending": false,
+        "opacity": "1",
+        "text": "First contextual hint",
+        "rect": {
+          "x": 44,
+          "y": 259,
+          "width": 130.15625,
+          "height": 24,
+          "top": 259,
+          "right": 174.15625,
+          "bottom": 283,
+          "left": 44
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "first",
+        "open": true,
+        "type": "mousemove",
+        "time": 224.5999999642372
+      }
+    ]
+  },
+  "after100ms": {
+    "time": 1068.7999999523163,
+    "activeElement": "BODY",
+    "tooltips": [
+      {
+        "id": "first-tip",
+        "open": false,
+        "ending": true,
+        "opacity": "0.0154424",
+        "text": "First contextual hint",
+        "rect": {
+          "x": 57.13475799560547,
+          "y": 264.6580505371094,
+          "width": 103.85515594482422,
+          "height": 19.150238037109375,
+          "top": 264.6580505371094,
+          "right": 160.9899139404297,
+          "bottom": 283.80828857421875,
+          "left": 57.13475799560547
+        }
+      },
+      {
+        "id": "second-tip",
+        "open": true,
+        "ending": false,
+        "opacity": "0.963005",
+        "text": "Second contextual hint",
+        "rect": {
+          "x": 409.44622802734375,
+          "y": 259.5509338378906,
+          "width": 143.93902587890625,
+          "height": 23.52777099609375,
+          "top": 259.5509338378906,
+          "right": 553.38525390625,
+          "bottom": 283.0787048339844,
+          "left": 409.44622802734375
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "first",
+        "open": true,
+        "type": "mousemove",
+        "time": 224.5999999642372
+      },
+      {
+        "id": "second",
+        "open": true,
+        "type": "mouseenter",
+        "time": 957.5999999642372
+      },
+      {
+        "id": "first",
+        "open": false,
+        "type": "base-ui",
+        "time": 958.6999999880791
+      }
+    ]
+  },
+  "after650ms": {
+    "time": 1657.0999999642372,
+    "activeElement": "BODY",
+    "tooltips": [
+      {
+        "id": "second-tip",
+        "open": true,
+        "ending": false,
+        "opacity": "1",
+        "text": "Second contextual hint",
+        "rect": {
+          "x": 408,
+          "y": 259,
+          "width": 146.828125,
+          "height": 24,
+          "top": 259,
+          "right": 554.828125,
+          "bottom": 283,
+          "left": 408
+        }
+      }
+    ],
+    "events": [
+      {
+        "id": "first",
+        "open": true,
+        "type": "mousemove",
+        "time": 224.5999999642372
+      },
+      {
+        "id": "second",
+        "open": true,
+        "type": "mouseenter",
+        "time": 957.5999999642372
+      },
+      {
+        "id": "first",
+        "open": false,
+        "type": "base-ui",
+        "time": 958.6999999880791
+      }
+    ]
+  },
+  "status": "PASS",
+  "finishedAt": "2026-11-28T23:44:08.434Z"
+}

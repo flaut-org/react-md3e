@@ -1,0 +1,4 @@
+Final read-only orphan-process listing attempt:
+ps -axo pid,ppid,command | rg 'react-md3e-qa-firefox-chip|chip/scripts/(browser|motion|investigation|production|scroll|final-support)'
+Sandbox result: zsh: operation not permitted: ps
+No process was killed. Browser close/context close and completed bounded command exits remain the closure evidence; OS-level process enumeration was not available in this sandbox.

@@ -1,0 +1,7 @@
+import { chromium } from 'playwright';
+import path from 'node:path';
+const dir=path.dirname(new URL(import.meta.url).pathname);
+const browser=await chromium.launch({headless:true});const page=await browser.newPage({viewport:{width:1040,height:640}});
+const origin='http://127.0.0.1:6206/test-results/ui-review/2026-11-28/fab-menu-item/';await page.goto(origin+'review-media.html');
+await page.evaluate(async(origin)=>{document.body.replaceChildren();const c=document.createElement('canvas');c.width=1040;c.height=600;document.body.append(c);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.fillStyle='#000';g.font='20px Arial';g.fillText('Default rounded mask',18,28);g.fillText('Diagnostic: overflow visible, unchanged dimensions',530,28);for(const [row,name]of['chromium','firefox','webkit'].entries()){g.fillStyle='#000';g.font='18px Arial';g.fillText(name,18,68+row*170);for(let col=0;col<2;col++){const im=new Image();im.src=origin+'images/'+name+(col?'-corner-overflow-visible-diagnostic.png':'-corner-control-default.png');await im.decode();g.imageSmoothingEnabled=false;g.drawImage(im,60,35,225,45,18+col*512,80+row*170,450,90);g.strokeStyle='#b00020';g.lineWidth=2;g.strokeRect(18+col*512+364,96+row*170,63,48);}}g.fillStyle='#000';g.font='16px Arial';g.fillText('320 CSS px, 200% text; first item288×416 inside509px popup; reduced motion. Original screenshots retained.',18,589);},origin);
+await page.screenshot({path:path.join(dir,'images/corner-comparison.png'),clip:{x:0,y:0,width:1040,height:600}});await browser.close();

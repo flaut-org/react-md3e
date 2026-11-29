@@ -1,0 +1,491 @@
+[
+  {
+    "engine": "chromium",
+    "paths": [
+      {
+        "exit": "Tab",
+        "typeahead": [
+          {
+            "wait": 0,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 16,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 100,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 400,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          }
+        ],
+        "after": {
+          "focus": {
+            "id": "after",
+            "role": null
+          },
+          "menu": false
+        }
+      },
+      {
+        "exit": "Shift+Tab",
+        "typeahead": [
+          {
+            "wait": 0,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 16,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 100,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 400,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          }
+        ],
+        "after": {
+          "focus": {
+            "id": "opener",
+            "role": null
+          },
+          "menu": false
+        }
+      }
+    ],
+    "typeaheadActivation": {
+      "focus": "last",
+      "last": "false",
+      "events": [
+        {
+          "id": "menu",
+          "type": "open",
+          "defaultPrevented": true,
+          "eventType": "keydown",
+          "at": 88.30000001192093
+        }
+      ]
+    },
+    "unfilteredAxe": [
+      {
+        "id": "aria-hidden-focus",
+        "impact": "serious",
+        "targets": [
+          [
+            "span[data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(2)"
+          ],
+          [
+            "span[data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(4)"
+          ],
+          [
+            "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(6)"
+          ],
+          [
+            "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(8)"
+          ],
+          [
+            "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(1)"
+          ],
+          [
+            "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(3)"
+          ]
+        ]
+      },
+      {
+        "id": "html-has-lang",
+        "impact": "serious",
+        "targets": [
+          [
+            "html"
+          ]
+        ]
+      },
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "targets": [
+          [
+            "html"
+          ]
+        ]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "targets": [
+          [
+            "h1"
+          ],
+          [
+            "#before"
+          ],
+          [
+            "#after"
+          ],
+          [
+            "#bare-visible"
+          ],
+          [
+            "#audit-menu"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "firefox",
+    "paths": [
+      {
+        "exit": "Tab",
+        "typeahead": [
+          {
+            "wait": 0,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 16,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 100,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 400,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          }
+        ],
+        "after": {
+          "focus": {
+            "id": "after",
+            "role": null
+          },
+          "menu": false
+        }
+      },
+      {
+        "exit": "Shift+Tab",
+        "typeahead": [
+          {
+            "wait": 0,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 16,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 100,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 400,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          }
+        ],
+        "after": {
+          "focus": {
+            "id": "opener",
+            "role": null
+          },
+          "menu": false
+        }
+      }
+    ],
+    "typeaheadActivation": {
+      "focus": "last",
+      "last": "false",
+      "events": [
+        {
+          "id": "menu",
+          "type": "open",
+          "defaultPrevented": true,
+          "eventType": "keydown",
+          "at": 231
+        }
+      ]
+    },
+    "unfilteredAxe": [
+      {
+        "id": "aria-hidden-focus",
+        "impact": "serious",
+        "targets": [
+          [
+            "span[data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(2)"
+          ],
+          [
+            "span[data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(4)"
+          ],
+          [
+            "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(6)"
+          ],
+          [
+            "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(8)"
+          ],
+          [
+            "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(1)"
+          ],
+          [
+            "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][aria-hidden=\"true\"]:nth-child(3)"
+          ]
+        ]
+      },
+      {
+        "id": "html-has-lang",
+        "impact": "serious",
+        "targets": [
+          [
+            "html"
+          ]
+        ]
+      },
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "targets": [
+          [
+            "html"
+          ]
+        ]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "targets": [
+          [
+            "h1"
+          ],
+          [
+            "#before"
+          ],
+          [
+            "#after"
+          ],
+          [
+            "#bare-visible"
+          ],
+          [
+            "#audit-menu"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "paths": [
+      {
+        "exit": "Tab",
+        "typeahead": [
+          {
+            "wait": 0,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 16,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 100,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 400,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          }
+        ],
+        "after": {
+          "focus": {
+            "id": "after",
+            "role": null
+          },
+          "menu": false
+        }
+      },
+      {
+        "exit": "Shift+Tab",
+        "typeahead": [
+          {
+            "wait": 0,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 16,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 100,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 400,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          }
+        ],
+        "after": {
+          "focus": {
+            "id": "opener",
+            "role": null
+          },
+          "menu": false
+        }
+      }
+    ],
+    "typeaheadActivation": {
+      "focus": "last",
+      "last": "false",
+      "events": [
+        {
+          "id": "menu",
+          "type": "open",
+          "defaultPrevented": true,
+          "eventType": "keydown",
+          "at": 212
+        }
+      ]
+    },
+    "unfilteredAxe": [
+      {
+        "id": "aria-command-name",
+        "impact": "serious",
+        "targets": [
+          [
+            "span[data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(2)"
+          ],
+          [
+            "span[data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(4)"
+          ],
+          [
+            "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(6)"
+          ],
+          [
+            "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(8)"
+          ],
+          [
+            "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(1)"
+          ],
+          [
+            "span[data-type=\"inside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(3)"
+          ]
+        ]
+      },
+      {
+        "id": "html-has-lang",
+        "impact": "serious",
+        "targets": [
+          [
+            "html"
+          ]
+        ]
+      },
+      {
+        "id": "landmark-one-main",
+        "impact": "moderate",
+        "targets": [
+          [
+            "html"
+          ]
+        ]
+      },
+      {
+        "id": "region",
+        "impact": "moderate",
+        "targets": [
+          [
+            "h1"
+          ],
+          [
+            "#before"
+          ],
+          [
+            "#after"
+          ],
+          [
+            "#bare-visible"
+          ],
+          [
+            "#audit-menu"
+          ]
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,282 @@
+[
+  {
+    "browser": "chromium",
+    "version": "156.0.8078.4",
+    "cases": [
+      {
+        "title": "native emulated quick taps and persistent rich",
+        "data": [
+          {
+            "variant": "plain",
+            "events": [
+              {
+                "time": 125.80000001192093,
+                "type": "mounted",
+                "data": {}
+              },
+              {
+                "time": 197.30000001192093,
+                "type": "focusin",
+                "data": "trigger"
+              },
+              {
+                "time": 197.69999998807907,
+                "type": "trigger-click",
+                "data": {}
+              }
+            ]
+          },
+          {
+            "variant": "rich",
+            "events": [
+              {
+                "time": 81.19999998807907,
+                "type": "mounted",
+                "data": {}
+              },
+              {
+                "time": 142.89999997615814,
+                "type": "focusin",
+                "data": "trigger"
+              },
+              {
+                "time": 143,
+                "type": "trigger-click",
+                "data": {}
+              }
+            ]
+          }
+        ],
+        "status": "PASS"
+      },
+      {
+        "title": "real-clock long press, click suppression, release lifecycle",
+        "data": [
+          {
+            "variant": "plain",
+            "events": [
+              {
+                "time": 77.19999998807907,
+                "type": "mounted",
+                "data": {}
+              },
+              {
+                "time": 800.1999999880791,
+                "type": "open-request",
+                "data": {
+                  "value": true,
+                  "event": "pointerdown"
+                }
+              },
+              {
+                "time": 1698.3999999761581,
+                "type": "focusin",
+                "data": "trigger"
+              },
+              {
+                "time": 3200,
+                "type": "open-request",
+                "data": {
+                  "value": false,
+                  "event": "pointerup"
+                }
+              }
+            ]
+          },
+          {
+            "variant": "rich",
+            "events": [
+              {
+                "time": 78.5,
+                "type": "mounted",
+                "data": {}
+              },
+              {
+                "time": 798.3000000119209,
+                "type": "open-request",
+                "data": {
+                  "value": true,
+                  "event": "pointerdown"
+                }
+              },
+              {
+                "time": 1696.3999999761581,
+                "type": "focusin",
+                "data": "trigger"
+              },
+              {
+                "time": 4147.699999988079,
+                "type": "focusout",
+                "data": "trigger"
+              },
+              {
+                "time": 4147.899999976158,
+                "type": "focusin",
+                "data": "action-one"
+              },
+              {
+                "time": 4148,
+                "type": "action-one",
+                "data": {}
+              }
+            ]
+          }
+        ],
+        "status": "PASS"
+      },
+      {
+        "title": "touch move and pointer cancel stop pending gesture",
+        "data": [
+          {
+            "mode": "move",
+            "count": 0,
+            "events": [
+              {
+                "time": 78.69999998807907,
+                "type": "mounted",
+                "data": {}
+              }
+            ]
+          },
+          {
+            "mode": "cancel",
+            "count": 0,
+            "events": [
+              {
+                "time": 80.60000002384186,
+                "type": "mounted",
+                "data": {}
+              }
+            ]
+          },
+          {
+            "mode": "disabled",
+            "count": 0,
+            "events": [
+              {
+                "time": 79.59999996423721,
+                "type": "mounted",
+                "data": {}
+              },
+              {
+                "time": 1214.0999999642372,
+                "type": "focusin",
+                "data": "trigger"
+              },
+              {
+                "time": 1214.5,
+                "type": "trigger-click",
+                "data": {}
+              }
+            ]
+          }
+        ],
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "browser": "firefox",
+    "version": "157.0",
+    "cases": [
+      {
+        "title": "native emulated quick taps and persistent rich",
+        "data": [
+          {
+            "variant": "plain",
+            "events": [
+              {
+                "time": 309,
+                "type": "mounted",
+                "data": {}
+              },
+              {
+                "time": 370,
+                "type": "focusin",
+                "data": "trigger"
+              },
+              {
+                "time": 371,
+                "type": "trigger-click",
+                "data": {}
+              }
+            ]
+          },
+          {
+            "variant": "rich",
+            "events": [
+              {
+                "time": 220,
+                "type": "mounted",
+                "data": {}
+              },
+              {
+                "time": 254,
+                "type": "focusin",
+                "data": "trigger"
+              },
+              {
+                "time": 254,
+                "type": "trigger-click",
+                "data": {}
+              }
+            ]
+          }
+        ],
+        "status": "PASS"
+      }
+    ]
+  },
+  {
+    "browser": "webkit",
+    "version": "27.2",
+    "cases": [
+      {
+        "title": "native emulated quick taps and persistent rich",
+        "data": [
+          {
+            "variant": "plain",
+            "events": [
+              {
+                "time": 321,
+                "type": "mounted",
+                "data": {}
+              },
+              {
+                "time": 388,
+                "type": "focusin",
+                "data": "trigger"
+              },
+              {
+                "time": 388,
+                "type": "trigger-click",
+                "data": {}
+              }
+            ]
+          },
+          {
+            "variant": "rich",
+            "events": [
+              {
+                "time": 211,
+                "type": "mounted",
+                "data": {}
+              },
+              {
+                "time": 251,
+                "type": "focusin",
+                "data": "trigger"
+              },
+              {
+                "time": 252,
+                "type": "trigger-click",
+                "data": {}
+              }
+            ]
+          }
+        ],
+        "status": "PASS"
+      }
+    ]
+  }
+]

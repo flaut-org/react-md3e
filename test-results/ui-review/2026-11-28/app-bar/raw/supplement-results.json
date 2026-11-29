@@ -1,0 +1,1834 @@
+{
+  "startedAt": "2026-11-28T21:08:31.234Z",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "checks": [
+    {
+      "id": "chromium-AB07-native-tab-route",
+      "status": "PASS",
+      "detail": {
+        "hidden": {
+          "at": 912.8000000119209,
+          "version": "app-bar-v1",
+          "bar": {
+            "x": 130,
+            "y": -28,
+            "width": 640,
+            "height": 64,
+            "right": 770,
+            "bottom": 36
+          },
+          "frame": {
+            "x": 130,
+            "y": 36,
+            "width": 640,
+            "height": 152,
+            "right": 770,
+            "bottom": 188
+          },
+          "panel": {
+            "x": 130,
+            "y": 36,
+            "width": 640,
+            "height": 420,
+            "right": 770,
+            "bottom": 456
+          },
+          "label": {
+            "x": 186,
+            "y": -18,
+            "width": 480,
+            "height": 44,
+            "right": 666,
+            "bottom": 26
+          },
+          "nav": {
+            "x": 134,
+            "y": -20,
+            "width": 48,
+            "height": 48,
+            "right": 182,
+            "bottom": 28
+          },
+          "actions": {
+            "x": 670,
+            "y": -20,
+            "width": 96,
+            "height": 48,
+            "right": 766,
+            "bottom": 28
+          },
+          "controls": [
+            {
+              "id": "nav",
+              "label": "Navigate back",
+              "x": 134,
+              "y": -20,
+              "width": 48,
+              "height": 48,
+              "right": 182,
+              "bottom": 28,
+              "hit": false,
+              "visibleInPanel": false
+            },
+            {
+              "id": "increment",
+              "label": "Increment",
+              "x": 670,
+              "y": -20,
+              "width": 48,
+              "height": 48,
+              "right": 718,
+              "bottom": 28,
+              "hit": false,
+              "visibleInPanel": false
+            },
+            {
+              "id": "options",
+              "label": "Open header popover",
+              "x": 718,
+              "y": -20,
+              "width": 48,
+              "height": 48,
+              "right": 766,
+              "bottom": 28,
+              "hit": false,
+              "visibleInPanel": false
+            }
+          ],
+          "scroll": 500,
+          "scrollHeight": 1752,
+          "windowScroll": 0,
+          "active": "",
+          "attrs": {
+            "data-testid": "audit-bar",
+            "data-md3-app-bar": "",
+            "data-variant": "largeFlexible",
+            "data-position": "sticky",
+            "data-title-align": "start",
+            "data-scrolled": "true",
+            "data-scroll-behavior": "enterAlways",
+            "data-has-subtitle": "true",
+            "data-scroll-ready": "true",
+            "data-hidden": "true",
+            "data-collapsed": "true"
+          },
+          "inline": "--_app-bar-collapse: 1; --_app-bar-hidden-offset: 64px;",
+          "frameStyle": "--_app-bar-expanded-height: 152px; --_app-bar-compact-height: 64px; --_app-bar-row-height: 64px; --_app-bar-border-height: 0px; --_app-bar-label-start: 56px; --_app-bar-label-end: 104px; --_app-bar-label-padding: 20px;",
+          "transition": "background-color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%), box-shadow 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+          "font": "22px / 28px Roboto, system-ui, sans-serif",
+          "events": [
+            {
+              "time": 130,
+              "type": "mounted",
+              "detail": null
+            }
+          ],
+          "innerWidth": 900,
+          "clientWidth": 900,
+          "scrollWidth": 900,
+          "search": []
+        },
+        "tabs": [
+          {
+            "at": 987.5,
+            "version": "app-bar-v1",
+            "bar": {
+              "x": 130,
+              "y": 36,
+              "width": 640,
+              "height": 152,
+              "right": 770,
+              "bottom": 188
+            },
+            "frame": {
+              "x": 130,
+              "y": 36,
+              "width": 640,
+              "height": 152,
+              "right": 770,
+              "bottom": 188
+            },
+            "panel": {
+              "x": 130,
+              "y": 36,
+              "width": 640,
+              "height": 420,
+              "right": 770,
+              "bottom": 456
+            },
+            "label": {
+              "x": 146,
+              "y": 100,
+              "width": 608,
+              "height": 68,
+              "right": 754,
+              "bottom": 168
+            },
+            "nav": {
+              "x": 134,
+              "y": 44,
+              "width": 48,
+              "height": 48,
+              "right": 182,
+              "bottom": 92
+            },
+            "actions": {
+              "x": 670,
+              "y": 44,
+              "width": 96,
+              "height": 48,
+              "right": 766,
+              "bottom": 92
+            },
+            "controls": [
+              {
+                "id": "nav",
+                "label": "Navigate back",
+                "x": 134,
+                "y": 44,
+                "width": 48,
+                "height": 48,
+                "right": 182,
+                "bottom": 92,
+                "hit": true,
+                "visibleInPanel": true
+              },
+              {
+                "id": "increment",
+                "label": "Increment",
+                "x": 670,
+                "y": 44,
+                "width": 48,
+                "height": 48,
+                "right": 718,
+                "bottom": 92,
+                "hit": true,
+                "visibleInPanel": true
+              },
+              {
+                "id": "options",
+                "label": "Open header popover",
+                "x": 718,
+                "y": 44,
+                "width": 48,
+                "height": 48,
+                "right": 766,
+                "bottom": 92,
+                "hit": true,
+                "visibleInPanel": true
+              }
+            ],
+            "scroll": 258,
+            "scrollHeight": 1752,
+            "windowScroll": 0,
+            "active": "nav",
+            "attrs": {
+              "data-testid": "audit-bar",
+              "data-md3-app-bar": "",
+              "data-variant": "largeFlexible",
+              "data-position": "sticky",
+              "data-title-align": "start",
+              "data-scrolled": "true",
+              "data-scroll-behavior": "enterAlways",
+              "data-has-subtitle": "true",
+              "data-scroll-ready": "true",
+              "data-hidden": "false",
+              "data-collapsed": "false"
+            },
+            "inline": "--_app-bar-collapse: 0; --_app-bar-hidden-offset: 0px;",
+            "frameStyle": "--_app-bar-expanded-height: 152px; --_app-bar-compact-height: 64px; --_app-bar-row-height: 64px; --_app-bar-border-height: 0px; --_app-bar-label-start: 56px; --_app-bar-label-end: 104px; --_app-bar-label-padding: 20px;",
+            "transition": "background-color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%), box-shadow 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+            "font": "36px / 44px Roboto, system-ui, sans-serif",
+            "events": [
+              {
+                "time": 130,
+                "type": "mounted",
+                "detail": null
+              }
+            ],
+            "innerWidth": 900,
+            "clientWidth": 900,
+            "scrollWidth": 900,
+            "search": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "chromium-AB07-focused-wheel",
+      "status": "PASS",
+      "detail": {
+        "at": 1313.800000011921,
+        "version": "app-bar-v1",
+        "bar": {
+          "x": 130,
+          "y": 36,
+          "width": 640,
+          "height": 152,
+          "right": 770,
+          "bottom": 188
+        },
+        "frame": {
+          "x": 130,
+          "y": 36,
+          "width": 640,
+          "height": 152,
+          "right": 770,
+          "bottom": 188
+        },
+        "panel": {
+          "x": 130,
+          "y": 36,
+          "width": 640,
+          "height": 420,
+          "right": 770,
+          "bottom": 456
+        },
+        "label": {
+          "x": 146,
+          "y": 100,
+          "width": 608,
+          "height": 68,
+          "right": 754,
+          "bottom": 168
+        },
+        "nav": {
+          "x": 134,
+          "y": 44,
+          "width": 48,
+          "height": 48,
+          "right": 182,
+          "bottom": 92
+        },
+        "actions": {
+          "x": 670,
+          "y": 44,
+          "width": 96,
+          "height": 48,
+          "right": 766,
+          "bottom": 92
+        },
+        "controls": [
+          {
+            "id": "nav",
+            "label": "Navigate back",
+            "x": 134,
+            "y": 44,
+            "width": 48,
+            "height": 48,
+            "right": 182,
+            "bottom": 92,
+            "hit": true,
+            "visibleInPanel": true
+          },
+          {
+            "id": "increment",
+            "label": "Increment",
+            "x": 670,
+            "y": 44,
+            "width": 48,
+            "height": 48,
+            "right": 718,
+            "bottom": 92,
+            "hit": true,
+            "visibleInPanel": true
+          },
+          {
+            "id": "options",
+            "label": "Open header popover",
+            "x": 718,
+            "y": 44,
+            "width": 48,
+            "height": 48,
+            "right": 766,
+            "bottom": 92,
+            "hit": true,
+            "visibleInPanel": true
+          }
+        ],
+        "scroll": 438,
+        "scrollHeight": 1752,
+        "windowScroll": 0,
+        "active": "nav",
+        "attrs": {
+          "data-testid": "audit-bar",
+          "data-md3-app-bar": "",
+          "data-variant": "largeFlexible",
+          "data-position": "sticky",
+          "data-title-align": "start",
+          "data-scrolled": "true",
+          "data-scroll-behavior": "enterAlways",
+          "data-has-subtitle": "true",
+          "data-scroll-ready": "true",
+          "data-hidden": "false",
+          "data-collapsed": "false"
+        },
+        "inline": "--_app-bar-collapse: 0; --_app-bar-hidden-offset: 0px;",
+        "frameStyle": "--_app-bar-expanded-height: 152px; --_app-bar-compact-height: 64px; --_app-bar-row-height: 64px; --_app-bar-border-height: 0px; --_app-bar-label-start: 56px; --_app-bar-label-end: 104px; --_app-bar-label-padding: 20px;",
+        "transition": "background-color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%), box-shadow 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "font": "36px / 44px Roboto, system-ui, sans-serif",
+        "events": [
+          {
+            "time": 130,
+            "type": "mounted",
+            "detail": null
+          }
+        ],
+        "innerWidth": 900,
+        "clientWidth": 900,
+        "scrollWidth": 900,
+        "search": []
+      }
+    },
+    {
+      "id": "chromium-AB10-search-return",
+      "status": "PASS",
+      "detail": {
+        "at": 940.5,
+        "version": "app-bar-v1",
+        "bar": {
+          "x": 130,
+          "y": 36,
+          "width": 640,
+          "height": 64,
+          "right": 770,
+          "bottom": 100
+        },
+        "frame": {
+          "x": 130,
+          "y": 36,
+          "width": 640,
+          "height": 64,
+          "right": 770,
+          "bottom": 100
+        },
+        "panel": {
+          "x": 130,
+          "y": 36,
+          "width": 640,
+          "height": 420,
+          "right": 770,
+          "bottom": 456
+        },
+        "label": null,
+        "nav": {
+          "x": 134,
+          "y": 44,
+          "width": 48,
+          "height": 48,
+          "right": 182,
+          "bottom": 92
+        },
+        "actions": {
+          "x": 670,
+          "y": 44,
+          "width": 96,
+          "height": 48,
+          "right": 766,
+          "bottom": 92
+        },
+        "controls": [
+          {
+            "id": "nav",
+            "label": "Navigate back",
+            "x": 134,
+            "y": 44,
+            "width": 48,
+            "height": 48,
+            "right": 182,
+            "bottom": 92,
+            "hit": true,
+            "visibleInPanel": true
+          },
+          {
+            "id": "",
+            "label": null,
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "hit": false,
+            "visibleInPanel": false
+          },
+          {
+            "id": "_r_2_-input",
+            "label": "Search journeys",
+            "x": 247,
+            "y": 45,
+            "width": 358,
+            "height": 46,
+            "right": 605,
+            "bottom": 91,
+            "hit": true,
+            "visibleInPanel": true
+          },
+          {
+            "id": "",
+            "label": "Clear search",
+            "x": 609,
+            "y": 44,
+            "width": 48,
+            "height": 48,
+            "right": 657,
+            "bottom": 92,
+            "hit": true,
+            "visibleInPanel": true
+          },
+          {
+            "id": "increment",
+            "label": "Increment",
+            "x": 670,
+            "y": 44,
+            "width": 48,
+            "height": 48,
+            "right": 718,
+            "bottom": 92,
+            "hit": true,
+            "visibleInPanel": true
+          },
+          {
+            "id": "options",
+            "label": "Open header popover",
+            "x": 718,
+            "y": 44,
+            "width": 48,
+            "height": 48,
+            "right": 766,
+            "bottom": 92,
+            "hit": true,
+            "visibleInPanel": true
+          }
+        ],
+        "scroll": 0,
+        "scrollHeight": 1664,
+        "windowScroll": 0,
+        "active": "_r_2_-input",
+        "attrs": {
+          "data-testid": "audit-bar",
+          "data-md3-app-bar": "",
+          "data-variant": "search",
+          "data-position": "sticky",
+          "data-title-align": "start",
+          "data-scrolled": "false",
+          "data-scroll-behavior": "enterAlways",
+          "data-has-subtitle": "false",
+          "data-scroll-ready": "true",
+          "data-collapsed": "false",
+          "data-hidden": "false"
+        },
+        "inline": "--_app-bar-collapse: 0; --_app-bar-hidden-offset: 0px;",
+        "frameStyle": "--_app-bar-expanded-height: 64px; --_app-bar-compact-height: 64px; --_app-bar-row-height: 64px; --_app-bar-border-height: 0px; --_app-bar-label-start: 56px; --_app-bar-label-end: 104px; --_app-bar-label-padding: 0px;",
+        "transition": "background-color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%), box-shadow 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "font": "16px Roboto, system-ui, sans-serif",
+        "events": [
+          {
+            "time": 101.69999998807907,
+            "type": "mounted",
+            "detail": null
+          },
+          {
+            "time": 349.7999999523163,
+            "type": "search-open",
+            "detail": true
+          },
+          {
+            "time": 381.2999999523163,
+            "type": "search-change",
+            "detail": "Kyiv"
+          },
+          {
+            "time": 416.2999999523163,
+            "type": "search-open",
+            "detail": false
+          }
+        ],
+        "innerWidth": 900,
+        "clientWidth": 900,
+        "scrollWidth": 900,
+        "search": [
+          {
+            "value": "Kyiv",
+            "x": 247,
+            "y": 45,
+            "width": 358,
+            "height": 46,
+            "right": 605,
+            "bottom": 91
+          }
+        ]
+      }
+    },
+    {
+      "id": "firefox-AB07-native-tab-route",
+      "status": "PASS",
+      "detail": {
+        "hidden": {
+          "at": 1117,
+          "version": "app-bar-v1",
+          "bar": {
+            "x": 130,
+            "y": -27,
+            "width": 640,
+            "height": 64,
+            "right": 770,
+            "bottom": 37
+          },
+          "frame": {
+            "x": 130,
+            "y": 37,
+            "width": 640,
+            "height": 152,
+            "right": 770,
+            "bottom": 189
+          },
+          "panel": {
+            "x": 130,
+            "y": 37,
+            "width": 640,
+            "height": 420,
+            "right": 770,
+            "bottom": 457
+          },
+          "label": {
+            "x": 186,
+            "y": -17,
+            "width": 480,
+            "height": 44,
+            "right": 666,
+            "bottom": 27
+          },
+          "nav": {
+            "x": 134,
+            "y": -19,
+            "width": 48,
+            "height": 48,
+            "right": 182,
+            "bottom": 29
+          },
+          "actions": {
+            "x": 670,
+            "y": -19,
+            "width": 96,
+            "height": 48,
+            "right": 766,
+            "bottom": 29
+          },
+          "controls": [
+            {
+              "id": "nav",
+              "label": "Navigate back",
+              "x": 134,
+              "y": -19,
+              "width": 48,
+              "height": 48,
+              "right": 182,
+              "bottom": 29,
+              "hit": false,
+              "visibleInPanel": false
+            },
+            {
+              "id": "increment",
+              "label": "Increment",
+              "x": 670,
+              "y": -19,
+              "width": 48,
+              "height": 48,
+              "right": 718,
+              "bottom": 29,
+              "hit": false,
+              "visibleInPanel": false
+            },
+            {
+              "id": "options",
+              "label": "Open header popover",
+              "x": 718,
+              "y": -19,
+              "width": 48,
+              "height": 48,
+              "right": 766,
+              "bottom": 29,
+              "hit": false,
+              "visibleInPanel": false
+            }
+          ],
+          "scroll": 382,
+          "scrollHeight": 1752,
+          "windowScroll": 0,
+          "active": "",
+          "attrs": {
+            "data-testid": "audit-bar",
+            "data-md3-app-bar": "",
+            "data-variant": "largeFlexible",
+            "data-position": "sticky",
+            "data-title-align": "start",
+            "data-scrolled": "true",
+            "data-scroll-behavior": "enterAlways",
+            "data-has-subtitle": "true",
+            "data-scroll-ready": "true",
+            "data-hidden": "true",
+            "data-collapsed": "true"
+          },
+          "inline": "--_app-bar-collapse: 1; --_app-bar-hidden-offset: 64px;",
+          "frameStyle": "--_app-bar-expanded-height: 152px; --_app-bar-compact-height: 64px; --_app-bar-row-height: 64px; --_app-bar-border-height: 0px; --_app-bar-label-start: 56px; --_app-bar-label-end: 104px; --_app-bar-label-padding: 20px;",
+          "transition": "background-color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%), box-shadow 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+          "font": "22px / 28px Roboto, system-ui, sans-serif",
+          "events": [
+            {
+              "time": 324,
+              "type": "mounted",
+              "detail": null
+            }
+          ],
+          "innerWidth": 900,
+          "clientWidth": 900,
+          "scrollWidth": 900,
+          "search": []
+        },
+        "tabs": [
+          {
+            "at": 1191,
+            "version": "app-bar-v1",
+            "bar": {
+              "x": 130,
+              "y": -27,
+              "width": 640,
+              "height": 64,
+              "right": 770,
+              "bottom": 37
+            },
+            "frame": {
+              "x": 130,
+              "y": 37,
+              "width": 640,
+              "height": 152,
+              "right": 770,
+              "bottom": 189
+            },
+            "panel": {
+              "x": 130,
+              "y": 37,
+              "width": 640,
+              "height": 420,
+              "right": 770,
+              "bottom": 457
+            },
+            "label": {
+              "x": 186,
+              "y": -17,
+              "width": 480,
+              "height": 44,
+              "right": 666,
+              "bottom": 27
+            },
+            "nav": {
+              "x": 134,
+              "y": -19,
+              "width": 48,
+              "height": 48,
+              "right": 182,
+              "bottom": 29
+            },
+            "actions": {
+              "x": 670,
+              "y": -19,
+              "width": 96,
+              "height": 48,
+              "right": 766,
+              "bottom": 29
+            },
+            "controls": [
+              {
+                "id": "nav",
+                "label": "Navigate back",
+                "x": 134,
+                "y": -19,
+                "width": 48,
+                "height": 48,
+                "right": 182,
+                "bottom": 29,
+                "hit": false,
+                "visibleInPanel": false
+              },
+              {
+                "id": "increment",
+                "label": "Increment",
+                "x": 670,
+                "y": -19,
+                "width": 48,
+                "height": 48,
+                "right": 718,
+                "bottom": 29,
+                "hit": false,
+                "visibleInPanel": false
+              },
+              {
+                "id": "options",
+                "label": "Open header popover",
+                "x": 718,
+                "y": -19,
+                "width": 48,
+                "height": 48,
+                "right": 766,
+                "bottom": 29,
+                "hit": false,
+                "visibleInPanel": false
+              }
+            ],
+            "scroll": 382,
+            "scrollHeight": 1752,
+            "windowScroll": 0,
+            "active": "panel",
+            "attrs": {
+              "data-testid": "audit-bar",
+              "data-md3-app-bar": "",
+              "data-variant": "largeFlexible",
+              "data-position": "sticky",
+              "data-title-align": "start",
+              "data-scrolled": "true",
+              "data-scroll-behavior": "enterAlways",
+              "data-has-subtitle": "true",
+              "data-scroll-ready": "true",
+              "data-hidden": "true",
+              "data-collapsed": "true"
+            },
+            "inline": "--_app-bar-collapse: 1; --_app-bar-hidden-offset: 64px;",
+            "frameStyle": "--_app-bar-expanded-height: 152px; --_app-bar-compact-height: 64px; --_app-bar-row-height: 64px; --_app-bar-border-height: 0px; --_app-bar-label-start: 56px; --_app-bar-label-end: 104px; --_app-bar-label-padding: 20px;",
+            "transition": "background-color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%), box-shadow 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+            "font": "22px / 28px Roboto, system-ui, sans-serif",
+            "events": [
+              {
+                "time": 324,
+                "type": "mounted",
+                "detail": null
+              }
+            ],
+            "innerWidth": 900,
+            "clientWidth": 900,
+            "scrollWidth": 900,
+            "search": []
+          },
+          {
+            "at": 1257,
+            "version": "app-bar-v1",
+            "bar": {
+              "x": 130,
+              "y": 37,
+              "width": 640,
+              "height": 152,
+              "right": 770,
+              "bottom": 189
+            },
+            "frame": {
+              "x": 130,
+              "y": 37,
+              "width": 640,
+              "height": 152,
+              "right": 770,
+              "bottom": 189
+            },
+            "panel": {
+              "x": 130,
+              "y": 37,
+              "width": 640,
+              "height": 420,
+              "right": 770,
+              "bottom": 457
+            },
+            "label": {
+              "x": 146,
+              "y": 101,
+              "width": 608,
+              "height": 68,
+              "right": 754,
+              "bottom": 169
+            },
+            "nav": {
+              "x": 134,
+              "y": 45,
+              "width": 48,
+              "height": 48,
+              "right": 182,
+              "bottom": 93
+            },
+            "actions": {
+              "x": 670,
+              "y": 45,
+              "width": 96,
+              "height": 48,
+              "right": 766,
+              "bottom": 93
+            },
+            "controls": [
+              {
+                "id": "nav",
+                "label": "Navigate back",
+                "x": 134,
+                "y": 45,
+                "width": 48,
+                "height": 48,
+                "right": 182,
+                "bottom": 93,
+                "hit": true,
+                "visibleInPanel": true
+              },
+              {
+                "id": "increment",
+                "label": "Increment",
+                "x": 670,
+                "y": 45,
+                "width": 48,
+                "height": 48,
+                "right": 718,
+                "bottom": 93,
+                "hit": true,
+                "visibleInPanel": true
+              },
+              {
+                "id": "options",
+                "label": "Open header popover",
+                "x": 718,
+                "y": 45,
+                "width": 48,
+                "height": 48,
+                "right": 766,
+                "bottom": 93,
+                "hit": true,
+                "visibleInPanel": true
+              }
+            ],
+            "scroll": 140,
+            "scrollHeight": 1752,
+            "windowScroll": 0,
+            "active": "nav",
+            "attrs": {
+              "data-testid": "audit-bar",
+              "data-md3-app-bar": "",
+              "data-variant": "largeFlexible",
+              "data-position": "sticky",
+              "data-title-align": "start",
+              "data-scrolled": "true",
+              "data-scroll-behavior": "enterAlways",
+              "data-has-subtitle": "true",
+              "data-scroll-ready": "true",
+              "data-hidden": "false",
+              "data-collapsed": "false"
+            },
+            "inline": "--_app-bar-collapse: 0; --_app-bar-hidden-offset: 0px;",
+            "frameStyle": "--_app-bar-expanded-height: 152px; --_app-bar-compact-height: 64px; --_app-bar-row-height: 64px; --_app-bar-border-height: 0px; --_app-bar-label-start: 56px; --_app-bar-label-end: 104px; --_app-bar-label-padding: 20px;",
+            "transition": "background-color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%), box-shadow 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+            "font": "36px / 44px Roboto, system-ui, sans-serif",
+            "events": [
+              {
+                "time": 324,
+                "type": "mounted",
+                "detail": null
+              }
+            ],
+            "innerWidth": 900,
+            "clientWidth": 900,
+            "scrollWidth": 900,
+            "search": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "firefox-AB07-focused-wheel",
+      "status": "PASS",
+      "detail": {
+        "at": 1577,
+        "version": "app-bar-v1",
+        "bar": {
+          "x": 130,
+          "y": 37,
+          "width": 640,
+          "height": 152,
+          "right": 770,
+          "bottom": 189
+        },
+        "frame": {
+          "x": 130,
+          "y": 37,
+          "width": 640,
+          "height": 152,
+          "right": 770,
+          "bottom": 189
+        },
+        "panel": {
+          "x": 130,
+          "y": 37,
+          "width": 640,
+          "height": 420,
+          "right": 770,
+          "bottom": 457
+        },
+        "label": {
+          "x": 146,
+          "y": 101,
+          "width": 608,
+          "height": 68,
+          "right": 754,
+          "bottom": 169
+        },
+        "nav": {
+          "x": 134,
+          "y": 45,
+          "width": 48,
+          "height": 48,
+          "right": 182,
+          "bottom": 93
+        },
+        "actions": {
+          "x": 670,
+          "y": 45,
+          "width": 96,
+          "height": 48,
+          "right": 766,
+          "bottom": 93
+        },
+        "controls": [
+          {
+            "id": "nav",
+            "label": "Navigate back",
+            "x": 134,
+            "y": 45,
+            "width": 48,
+            "height": 48,
+            "right": 182,
+            "bottom": 93,
+            "hit": true,
+            "visibleInPanel": true
+          },
+          {
+            "id": "increment",
+            "label": "Increment",
+            "x": 670,
+            "y": 45,
+            "width": 48,
+            "height": 48,
+            "right": 718,
+            "bottom": 93,
+            "hit": true,
+            "visibleInPanel": true
+          },
+          {
+            "id": "options",
+            "label": "Open header popover",
+            "x": 718,
+            "y": 45,
+            "width": 48,
+            "height": 48,
+            "right": 766,
+            "bottom": 93,
+            "hit": true,
+            "visibleInPanel": true
+          }
+        ],
+        "scroll": 320,
+        "scrollHeight": 1752,
+        "windowScroll": 0,
+        "active": "nav",
+        "attrs": {
+          "data-testid": "audit-bar",
+          "data-md3-app-bar": "",
+          "data-variant": "largeFlexible",
+          "data-position": "sticky",
+          "data-title-align": "start",
+          "data-scrolled": "true",
+          "data-scroll-behavior": "enterAlways",
+          "data-has-subtitle": "true",
+          "data-scroll-ready": "true",
+          "data-hidden": "false",
+          "data-collapsed": "false"
+        },
+        "inline": "--_app-bar-collapse: 0; --_app-bar-hidden-offset: 0px;",
+        "frameStyle": "--_app-bar-expanded-height: 152px; --_app-bar-compact-height: 64px; --_app-bar-row-height: 64px; --_app-bar-border-height: 0px; --_app-bar-label-start: 56px; --_app-bar-label-end: 104px; --_app-bar-label-padding: 20px;",
+        "transition": "background-color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%), box-shadow 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "font": "36px / 44px Roboto, system-ui, sans-serif",
+        "events": [
+          {
+            "time": 324,
+            "type": "mounted",
+            "detail": null
+          }
+        ],
+        "innerWidth": 900,
+        "clientWidth": 900,
+        "scrollWidth": 900,
+        "search": []
+      }
+    },
+    {
+      "id": "firefox-AB10-search-return",
+      "status": "PASS",
+      "detail": {
+        "at": 1048,
+        "version": "app-bar-v1",
+        "bar": {
+          "x": 130,
+          "y": 37,
+          "width": 640,
+          "height": 64,
+          "right": 770,
+          "bottom": 101
+        },
+        "frame": {
+          "x": 130,
+          "y": 37,
+          "width": 640,
+          "height": 64,
+          "right": 770,
+          "bottom": 101
+        },
+        "panel": {
+          "x": 130,
+          "y": 37,
+          "width": 640,
+          "height": 420,
+          "right": 770,
+          "bottom": 457
+        },
+        "label": null,
+        "nav": {
+          "x": 134,
+          "y": 45,
+          "width": 48,
+          "height": 48,
+          "right": 182,
+          "bottom": 93
+        },
+        "actions": {
+          "x": 670,
+          "y": 45,
+          "width": 96,
+          "height": 48,
+          "right": 766,
+          "bottom": 93
+        },
+        "controls": [
+          {
+            "id": "nav",
+            "label": "Navigate back",
+            "x": 134,
+            "y": 45,
+            "width": 48,
+            "height": 48,
+            "right": 182,
+            "bottom": 93,
+            "hit": true,
+            "visibleInPanel": true
+          },
+          {
+            "id": "",
+            "label": null,
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "hit": false,
+            "visibleInPanel": false
+          },
+          {
+            "id": "_r_2_-input",
+            "label": "Search journeys",
+            "x": 247,
+            "y": 46,
+            "width": 358,
+            "height": 46,
+            "right": 605,
+            "bottom": 92,
+            "hit": true,
+            "visibleInPanel": true
+          },
+          {
+            "id": "",
+            "label": "Clear search",
+            "x": 609,
+            "y": 45,
+            "width": 48,
+            "height": 48,
+            "right": 657,
+            "bottom": 93,
+            "hit": true,
+            "visibleInPanel": true
+          },
+          {
+            "id": "increment",
+            "label": "Increment",
+            "x": 670,
+            "y": 45,
+            "width": 48,
+            "height": 48,
+            "right": 718,
+            "bottom": 93,
+            "hit": true,
+            "visibleInPanel": true
+          },
+          {
+            "id": "options",
+            "label": "Open header popover",
+            "x": 718,
+            "y": 45,
+            "width": 48,
+            "height": 48,
+            "right": 766,
+            "bottom": 93,
+            "hit": true,
+            "visibleInPanel": true
+          }
+        ],
+        "scroll": 0,
+        "scrollHeight": 1664,
+        "windowScroll": 0,
+        "active": "_r_2_-input",
+        "attrs": {
+          "data-testid": "audit-bar",
+          "data-md3-app-bar": "",
+          "data-variant": "search",
+          "data-position": "sticky",
+          "data-title-align": "start",
+          "data-scrolled": "false",
+          "data-scroll-behavior": "enterAlways",
+          "data-has-subtitle": "false",
+          "data-scroll-ready": "true",
+          "data-collapsed": "false",
+          "data-hidden": "false"
+        },
+        "inline": "--_app-bar-collapse: 0; --_app-bar-hidden-offset: 0px;",
+        "frameStyle": "--_app-bar-expanded-height: 64px; --_app-bar-compact-height: 64px; --_app-bar-row-height: 64px; --_app-bar-border-height: 0px; --_app-bar-label-start: 56px; --_app-bar-label-end: 104px; --_app-bar-label-padding: 0px;",
+        "transition": "background-color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%), box-shadow 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "font": "16px Roboto, system-ui, sans-serif",
+        "events": [
+          {
+            "time": 210,
+            "type": "mounted",
+            "detail": null
+          },
+          {
+            "time": 472,
+            "type": "search-open",
+            "detail": true
+          },
+          {
+            "time": 503,
+            "type": "search-change",
+            "detail": "Kyiv"
+          },
+          {
+            "time": 532,
+            "type": "search-open",
+            "detail": false
+          }
+        ],
+        "innerWidth": 900,
+        "clientWidth": 900,
+        "scrollWidth": 900,
+        "search": [
+          {
+            "value": "Kyiv",
+            "x": 247,
+            "y": 46,
+            "width": 358,
+            "height": 46,
+            "right": 605,
+            "bottom": 92
+          }
+        ]
+      }
+    },
+    {
+      "id": "webkit-AB07-native-tab-route",
+      "status": "PASS",
+      "detail": {
+        "hidden": {
+          "at": 1080,
+          "version": "app-bar-v1",
+          "bar": {
+            "x": 130,
+            "y": -27,
+            "width": 640,
+            "height": 64,
+            "right": 770,
+            "bottom": 37
+          },
+          "frame": {
+            "x": 130,
+            "y": 37,
+            "width": 640,
+            "height": 152,
+            "right": 770,
+            "bottom": 189
+          },
+          "panel": {
+            "x": 130,
+            "y": 37,
+            "width": 640,
+            "height": 420,
+            "right": 770,
+            "bottom": 457
+          },
+          "label": {
+            "x": 186,
+            "y": -17,
+            "width": 480,
+            "height": 44,
+            "right": 666,
+            "bottom": 27
+          },
+          "nav": {
+            "x": 134,
+            "y": -19,
+            "width": 48,
+            "height": 48,
+            "right": 182,
+            "bottom": 29
+          },
+          "actions": {
+            "x": 670,
+            "y": -19,
+            "width": 96,
+            "height": 48,
+            "right": 766,
+            "bottom": 29
+          },
+          "controls": [
+            {
+              "id": "nav",
+              "label": "Navigate back",
+              "x": 134,
+              "y": -19,
+              "width": 48,
+              "height": 48,
+              "right": 182,
+              "bottom": 29,
+              "hit": false,
+              "visibleInPanel": false
+            },
+            {
+              "id": "increment",
+              "label": "Increment",
+              "x": 670,
+              "y": -19,
+              "width": 48,
+              "height": 48,
+              "right": 718,
+              "bottom": 29,
+              "hit": false,
+              "visibleInPanel": false
+            },
+            {
+              "id": "options",
+              "label": "Open header popover",
+              "x": 718,
+              "y": -19,
+              "width": 48,
+              "height": 48,
+              "right": 766,
+              "bottom": 29,
+              "hit": false,
+              "visibleInPanel": false
+            }
+          ],
+          "scroll": 500,
+          "scrollHeight": 1752,
+          "windowScroll": 0,
+          "active": "",
+          "attrs": {
+            "data-testid": "audit-bar",
+            "data-md3-app-bar": "",
+            "data-variant": "largeFlexible",
+            "data-position": "sticky",
+            "data-title-align": "start",
+            "data-scrolled": "true",
+            "data-scroll-behavior": "enterAlways",
+            "data-has-subtitle": "true",
+            "data-scroll-ready": "true",
+            "data-collapsed": "true",
+            "data-hidden": "true"
+          },
+          "inline": "--_app-bar-collapse: 1; --_app-bar-hidden-offset: 64px;",
+          "frameStyle": "--_app-bar-expanded-height: 152px; --_app-bar-compact-height: 64px; --_app-bar-row-height: 64px; --_app-bar-border-height: 0px; --_app-bar-label-start: 56px; --_app-bar-label-end: 104px; --_app-bar-label-padding: 20px;",
+          "transition": "background-color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%), box-shadow 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+          "font": "22px / 28px Roboto, system-ui, sans-serif",
+          "events": [
+            {
+              "time": 306,
+              "type": "mounted",
+              "detail": null
+            }
+          ],
+          "innerWidth": 900,
+          "clientWidth": 900,
+          "scrollWidth": 900,
+          "search": []
+        },
+        "tabs": [
+          {
+            "at": 1163,
+            "version": "app-bar-v1",
+            "bar": {
+              "x": 130,
+              "y": 37,
+              "width": 640,
+              "height": 152,
+              "right": 770,
+              "bottom": 189
+            },
+            "frame": {
+              "x": 130,
+              "y": 37,
+              "width": 640,
+              "height": 152,
+              "right": 770,
+              "bottom": 189
+            },
+            "panel": {
+              "x": 130,
+              "y": 37,
+              "width": 640,
+              "height": 420,
+              "right": 770,
+              "bottom": 457
+            },
+            "label": {
+              "x": 146,
+              "y": 101,
+              "width": 608,
+              "height": 68,
+              "right": 754,
+              "bottom": 169
+            },
+            "nav": {
+              "x": 134,
+              "y": 45,
+              "width": 48,
+              "height": 48,
+              "right": 182,
+              "bottom": 93
+            },
+            "actions": {
+              "x": 670,
+              "y": 45,
+              "width": 96,
+              "height": 48,
+              "right": 766,
+              "bottom": 93
+            },
+            "controls": [
+              {
+                "id": "nav",
+                "label": "Navigate back",
+                "x": 134,
+                "y": 45,
+                "width": 48,
+                "height": 48,
+                "right": 182,
+                "bottom": 93,
+                "hit": true,
+                "visibleInPanel": true
+              },
+              {
+                "id": "increment",
+                "label": "Increment",
+                "x": 670,
+                "y": 45,
+                "width": 48,
+                "height": 48,
+                "right": 718,
+                "bottom": 93,
+                "hit": true,
+                "visibleInPanel": true
+              },
+              {
+                "id": "options",
+                "label": "Open header popover",
+                "x": 718,
+                "y": 45,
+                "width": 48,
+                "height": 48,
+                "right": 766,
+                "bottom": 93,
+                "hit": true,
+                "visibleInPanel": true
+              }
+            ],
+            "scroll": 500,
+            "scrollHeight": 1752,
+            "windowScroll": 0,
+            "active": "nav",
+            "attrs": {
+              "data-testid": "audit-bar",
+              "data-md3-app-bar": "",
+              "data-variant": "largeFlexible",
+              "data-position": "sticky",
+              "data-title-align": "start",
+              "data-scrolled": "true",
+              "data-scroll-behavior": "enterAlways",
+              "data-has-subtitle": "true",
+              "data-scroll-ready": "true",
+              "data-collapsed": "false",
+              "data-hidden": "false"
+            },
+            "inline": "--_app-bar-collapse: 0; --_app-bar-hidden-offset: 0px;",
+            "frameStyle": "--_app-bar-expanded-height: 152px; --_app-bar-compact-height: 64px; --_app-bar-row-height: 64px; --_app-bar-border-height: 0px; --_app-bar-label-start: 56px; --_app-bar-label-end: 104px; --_app-bar-label-padding: 20px;",
+            "transition": "background-color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%), box-shadow 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+            "font": "36px / 44px Roboto, system-ui, sans-serif",
+            "events": [
+              {
+                "time": 306,
+                "type": "mounted",
+                "detail": null
+              }
+            ],
+            "innerWidth": 900,
+            "clientWidth": 900,
+            "scrollWidth": 900,
+            "search": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "webkit-AB07-focused-wheel",
+      "status": "PASS",
+      "detail": {
+        "at": 1481,
+        "version": "app-bar-v1",
+        "bar": {
+          "x": 130,
+          "y": 37,
+          "width": 640,
+          "height": 152,
+          "right": 770,
+          "bottom": 189
+        },
+        "frame": {
+          "x": 130,
+          "y": 37,
+          "width": 640,
+          "height": 152,
+          "right": 770,
+          "bottom": 189
+        },
+        "panel": {
+          "x": 130,
+          "y": 37,
+          "width": 640,
+          "height": 420,
+          "right": 770,
+          "bottom": 457
+        },
+        "label": {
+          "x": 146,
+          "y": 101,
+          "width": 608,
+          "height": 68,
+          "right": 754,
+          "bottom": 169
+        },
+        "nav": {
+          "x": 134,
+          "y": 45,
+          "width": 48,
+          "height": 48,
+          "right": 182,
+          "bottom": 93
+        },
+        "actions": {
+          "x": 670,
+          "y": 45,
+          "width": 96,
+          "height": 48,
+          "right": 766,
+          "bottom": 93
+        },
+        "controls": [
+          {
+            "id": "nav",
+            "label": "Navigate back",
+            "x": 134,
+            "y": 45,
+            "width": 48,
+            "height": 48,
+            "right": 182,
+            "bottom": 93,
+            "hit": true,
+            "visibleInPanel": true
+          },
+          {
+            "id": "increment",
+            "label": "Increment",
+            "x": 670,
+            "y": 45,
+            "width": 48,
+            "height": 48,
+            "right": 718,
+            "bottom": 93,
+            "hit": true,
+            "visibleInPanel": true
+          },
+          {
+            "id": "options",
+            "label": "Open header popover",
+            "x": 718,
+            "y": 45,
+            "width": 48,
+            "height": 48,
+            "right": 766,
+            "bottom": 93,
+            "hit": true,
+            "visibleInPanel": true
+          }
+        ],
+        "scroll": 680,
+        "scrollHeight": 1752,
+        "windowScroll": 0,
+        "active": "nav",
+        "attrs": {
+          "data-testid": "audit-bar",
+          "data-md3-app-bar": "",
+          "data-variant": "largeFlexible",
+          "data-position": "sticky",
+          "data-title-align": "start",
+          "data-scrolled": "true",
+          "data-scroll-behavior": "enterAlways",
+          "data-has-subtitle": "true",
+          "data-scroll-ready": "true",
+          "data-collapsed": "false",
+          "data-hidden": "false"
+        },
+        "inline": "--_app-bar-collapse: 0; --_app-bar-hidden-offset: 0px;",
+        "frameStyle": "--_app-bar-expanded-height: 152px; --_app-bar-compact-height: 64px; --_app-bar-row-height: 64px; --_app-bar-border-height: 0px; --_app-bar-label-start: 56px; --_app-bar-label-end: 104px; --_app-bar-label-padding: 20px;",
+        "transition": "background-color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%), box-shadow 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "font": "36px / 44px Roboto, system-ui, sans-serif",
+        "events": [
+          {
+            "time": 306,
+            "type": "mounted",
+            "detail": null
+          }
+        ],
+        "innerWidth": 900,
+        "clientWidth": 900,
+        "scrollWidth": 900,
+        "search": []
+      }
+    },
+    {
+      "id": "webkit-AB10-search-return",
+      "status": "PASS",
+      "detail": {
+        "at": 1045,
+        "version": "app-bar-v1",
+        "bar": {
+          "x": 130,
+          "y": 37,
+          "width": 640,
+          "height": 64,
+          "right": 770,
+          "bottom": 101
+        },
+        "frame": {
+          "x": 130,
+          "y": 37,
+          "width": 640,
+          "height": 64,
+          "right": 770,
+          "bottom": 101
+        },
+        "panel": {
+          "x": 130,
+          "y": 37,
+          "width": 640,
+          "height": 420,
+          "right": 770,
+          "bottom": 457
+        },
+        "label": null,
+        "nav": {
+          "x": 134,
+          "y": 45,
+          "width": 48,
+          "height": 48,
+          "right": 182,
+          "bottom": 93
+        },
+        "actions": {
+          "x": 670,
+          "y": 45,
+          "width": 96,
+          "height": 48,
+          "right": 766,
+          "bottom": 93
+        },
+        "controls": [
+          {
+            "id": "nav",
+            "label": "Navigate back",
+            "x": 134,
+            "y": 45,
+            "width": 48,
+            "height": 48,
+            "right": 182,
+            "bottom": 93,
+            "hit": true,
+            "visibleInPanel": true
+          },
+          {
+            "id": "",
+            "label": null,
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "right": 0,
+            "bottom": 0,
+            "hit": false,
+            "visibleInPanel": false
+          },
+          {
+            "id": "_r_2_-input",
+            "label": "Search journeys",
+            "x": 247,
+            "y": 46,
+            "width": 358,
+            "height": 46,
+            "right": 605,
+            "bottom": 92,
+            "hit": true,
+            "visibleInPanel": true
+          },
+          {
+            "id": "",
+            "label": "Clear search",
+            "x": 609,
+            "y": 45,
+            "width": 48,
+            "height": 48,
+            "right": 657,
+            "bottom": 93,
+            "hit": true,
+            "visibleInPanel": true
+          },
+          {
+            "id": "increment",
+            "label": "Increment",
+            "x": 670,
+            "y": 45,
+            "width": 48,
+            "height": 48,
+            "right": 718,
+            "bottom": 93,
+            "hit": true,
+            "visibleInPanel": true
+          },
+          {
+            "id": "options",
+            "label": "Open header popover",
+            "x": 718,
+            "y": 45,
+            "width": 48,
+            "height": 48,
+            "right": 766,
+            "bottom": 93,
+            "hit": true,
+            "visibleInPanel": true
+          }
+        ],
+        "scroll": 0,
+        "scrollHeight": 1664,
+        "windowScroll": 0,
+        "active": "_r_2_-input",
+        "attrs": {
+          "data-testid": "audit-bar",
+          "data-md3-app-bar": "",
+          "data-variant": "search",
+          "data-position": "sticky",
+          "data-title-align": "start",
+          "data-scrolled": "false",
+          "data-scroll-behavior": "enterAlways",
+          "data-has-subtitle": "false",
+          "data-scroll-ready": "true",
+          "data-collapsed": "false",
+          "data-hidden": "false"
+        },
+        "inline": "--_app-bar-collapse: 0; --_app-bar-hidden-offset: 0px;",
+        "frameStyle": "--_app-bar-expanded-height: 64px; --_app-bar-compact-height: 64px; --_app-bar-row-height: 64px; --_app-bar-border-height: 0px; --_app-bar-label-start: 56px; --_app-bar-label-end: 104px; --_app-bar-label-padding: 0px;",
+        "transition": "background-color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%), box-shadow 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "font": "16px Roboto, system-ui, sans-serif",
+        "events": [
+          {
+            "time": 217,
+            "type": "mounted",
+            "detail": null
+          },
+          {
+            "time": 471,
+            "type": "search-open",
+            "detail": true
+          },
+          {
+            "time": 495,
+            "type": "search-change",
+            "detail": "Kyiv"
+          },
+          {
+            "time": 529,
+            "type": "search-open",
+            "detail": false
+          }
+        ],
+        "innerWidth": 900,
+        "clientWidth": 900,
+        "scrollWidth": 900,
+        "search": [
+          {
+            "value": "Kyiv",
+            "x": 247,
+            "y": 46,
+            "width": 358,
+            "height": 46,
+            "right": 605,
+            "bottom": 92
+          }
+        ]
+      }
+    }
+  ],
+  "states": [],
+  "errors": [
+    {
+      "browser": "chromium",
+      "type": "supplement-error",
+      "text": "locator.evaluate: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#bar').getByRole('searchbox')\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/app-bar/supplement.mjs:26:817"
+    },
+    {
+      "browser": "firefox",
+      "type": "supplement-error",
+      "text": "locator.evaluate: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#bar').getByRole('searchbox')\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/app-bar/supplement.mjs:26:817"
+    },
+    {
+      "browser": "webkit",
+      "type": "supplement-error",
+      "text": "locator.evaluate: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#bar').getByRole('searchbox')\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/app-bar/supplement.mjs:26:817"
+    }
+  ],
+  "motion": [],
+  "images": [
+    "test-results/ui-review/2026-11-28/app-bar/images/chromium-focus-route-control.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/chromium-search-open-correct-role.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/firefox-focus-route-control.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/firefox-search-open-correct-role.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/webkit-focus-route-control.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/webkit-search-open-correct-role.png"
+  ],
+  "finishedAt": "2026-11-28T21:09:06.469Z"
+}

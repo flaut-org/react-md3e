@@ -1,0 +1,215 @@
+{
+  "violations": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#a49cb0",
+                "bgColor": "#e8def8",
+                "contrastRatio": 2.03,
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "normal",
+                "messageKey": null,
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<span class=\"bepuvmk\" data-md3-segment-container=\"\">",
+                  "target": [
+                    "#fieldset-choice-a > .bepuvmk[data-md3-segment-container=\"\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element has insufficient color contrast of 2.03 (foreground color: #a49cb0, background color: #e8def8, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"b1ajdni\">Day</span>",
+          "target": [
+            "#fieldset-choice-a > .bepuvmk[data-md3-segment-container=\"\"] > .b1mkyv6j[data-md3-segment-content=\"\"] > .b1ajdni"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.03 (foreground color: #a49cb0, background color: #e8def8, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#b1acb4",
+                "bgColor": "#fdf7fe",
+                "contrastRatio": 2.11,
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "normal",
+                "messageKey": null,
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<div data-harness-version=\"button-segment-v1\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\">",
+                  "target": [
+                    "div[data-harness-version=\"button-segment-v1\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element has insufficient color contrast of 2.11 (foreground color: #b1acb4, background color: #fdf7fe, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"b1ajdni\">Week</span>",
+          "target": [
+            "#fieldset-choice-b > .bepuvmk[data-md3-segment-container=\"\"] > .b1mkyv6j[data-md3-segment-content=\"\"] > .b1ajdni"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.11 (foreground color: #b1acb4, background color: #fdf7fe, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#ff0000",
+                "bgColor": "#00ff00",
+                "contrastRatio": 2.91,
+                "fontSize": "10.0pt (13.3333px)",
+                "fontWeight": "normal",
+                "messageKey": null,
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<button id=\"forced-auto\" style=\"color: rgb(255, 0, 0); background: rgb(0, 255, 0);\">Forced colors native auto</button>",
+                  "target": [
+                    "#forced-auto"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element has insufficient color contrast of 2.91 (foreground color: #ff0000, background color: #00ff00, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button id=\"forced-auto\" style=\"color: rgb(255, 0, 0); background: rgb(0, 255, 0);\">Forced colors native auto</button>",
+          "target": [
+            "#forced-auto"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.91 (foreground color: #ff0000, background color: #00ff00, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#ff0000",
+                "bgColor": "#00ff00",
+                "contrastRatio": 2.91,
+                "fontSize": "10.0pt (13.3333px)",
+                "fontWeight": "normal",
+                "messageKey": null,
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<button id=\"forced-none\" style=\"color: rgb(255, 0, 0); background: rgb(0, 255, 0); forced-color-adjust: none;\">Forced colors native none</button>",
+                  "target": [
+                    "#forced-none"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element has insufficient color contrast of 2.91 (foreground color: #ff0000, background color: #00ff00, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<button id=\"forced-none\" style=\"color: rgb(255, 0, 0); background: rgb(0, 255, 0); forced-color-adjust: none;\">Forced colors native none</button>",
+          "target": [
+            "#forced-none"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.91 (foreground color: #ff0000, background color: #00ff00, font size: 10.0pt (13.3333px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ],
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "normal",
+                "messageKey": "pseudoContent",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<span class=\"bepuvmk\" data-md3-segment-container=\"\">",
+                  "target": [
+                    "#basic-a > .bepuvmk[data-md3-segment-container=\"\"]"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element's background color could not be determined due to a pseudo element"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<span class=\"b1ajdni\">Day</span>",
+          "target": [
+            "#basic-a > .bepuvmk[data-md3-segment-container=\"\"] > .b1mkyv6j[data-md3-segment-content=\"\"] > .b1ajdni"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a pseudo element"
+        }
+      ]
+    }
+  ]
+}

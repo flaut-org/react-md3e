@@ -1,0 +1,5109 @@
+{
+  "startedAt": "2026-11-29T18:00:39.076Z",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "checks": [
+    {
+      "name": "built-storybook-menu-divider",
+      "status": "PASS",
+      "at": "2026-11-29T18:00:40.886Z",
+      "evidence": {
+        "separators": 1,
+        "snapshot": "- button \"Open menu\" [expanded]\n- menu \"Open menu\":\n  - menuitem \"New document\": New document ⌘N\n  - menuitem \"Open document\": Open document Open an existing document\n  - menuitem \"Unavailable command\" [disabled]\n  - separator\n  - menuitem \"Material guidance\"",
+        "image": "test-results/ui-review/2026-11-28/menu-divider/images/storybook-playground.png"
+      }
+    },
+    {
+      "name": "chromium-native-hidden-and-subpath",
+      "status": "PASS",
+      "at": "2026-11-29T18:00:41.645Z",
+      "evidence": {
+        "viewport": {
+          "version": "mdv1",
+          "width": 1000,
+          "clientWidth": 1000
+        },
+        "hidden": {
+          "hidden-divider": {
+            "hidden": true,
+            "display": "none",
+            "rects": 0,
+            "role": "separator",
+            "ariaHidden": null
+          },
+          "bare-hidden": {
+            "hidden": true,
+            "display": "none",
+            "rects": 0,
+            "role": null,
+            "ariaHidden": null
+          },
+          "subpath-divider": {
+            "hidden": false,
+            "display": "block",
+            "rects": 1,
+            "role": "separator",
+            "ariaHidden": "true"
+          }
+        },
+        "shown": {
+          "hidden-divider": {
+            "hidden": false,
+            "display": "block",
+            "rects": 1,
+            "role": "separator",
+            "ariaHidden": null
+          },
+          "bare-hidden": {
+            "hidden": false,
+            "display": "block",
+            "rects": 1,
+            "role": null,
+            "ariaHidden": null
+          },
+          "subpath-divider": {
+            "hidden": false,
+            "display": "block",
+            "rects": 1,
+            "role": "separator",
+            "ariaHidden": "true"
+          }
+        },
+        "rehidden": {
+          "hidden-divider": {
+            "hidden": true,
+            "display": "none",
+            "rects": 0,
+            "role": "separator",
+            "ariaHidden": null
+          },
+          "bare-hidden": {
+            "hidden": true,
+            "display": "none",
+            "rects": 0,
+            "role": null,
+            "ariaHidden": null
+          },
+          "subpath-divider": {
+            "hidden": false,
+            "display": "block",
+            "rects": 1,
+            "role": "separator",
+            "ariaHidden": "true"
+          }
+        }
+      }
+    },
+    {
+      "name": "chromium-pointer-static-semantics-native-props",
+      "status": "PASS",
+      "at": "2026-11-29T18:00:43.196Z",
+      "evidence": {
+        "before": {
+          "line": {
+            "x": 36,
+            "y": 253,
+            "width": 208,
+            "height": 1,
+            "right": 244,
+            "bottom": 254,
+            "display": "block",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgb(181, 176, 187)",
+            "fontSize": "14px",
+            "margin": "8px 12px",
+            "tabIndex": -1,
+            "role": "separator",
+            "ariaOrientation": "horizontal",
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1eg9qo8 consumer-divider-marker"
+          },
+          "popup": {
+            "x": 20,
+            "y": 191,
+            "width": 240,
+            "height": 125,
+            "right": 260,
+            "bottom": 316,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgb(248, 241, 250)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menu",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1ry8u9i m38ehex"
+          },
+          "before": {
+            "x": 24,
+            "y": 195,
+            "width": 232,
+            "height": 48,
+            "right": 256,
+            "bottom": 243,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "after": {
+            "x": 24,
+            "y": 264,
+            "width": 232,
+            "height": 48,
+            "right": 256,
+            "bottom": 312,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "hit": "main-divider",
+          "active": "base-ui-_r_2_",
+          "outlineVariant": "rgb(181, 176, 187)",
+          "pageOverflowX": 0,
+          "popupOverflowX": 0,
+          "ref": "main-separator",
+          "events": [
+            {
+              "event": "focus:hidden-toggle",
+              "at": 717.9000000357628,
+              "focused": "hidden-toggle"
+            },
+            {
+              "event": "focus:main-opener",
+              "at": 786,
+              "focused": "main-opener"
+            },
+            {
+              "event": "main-open:true",
+              "at": 797.6000000238419,
+              "focused": "main-opener"
+            },
+            {
+              "event": "focus:base-ui-_r_2_",
+              "at": 817.4000000357628,
+              "focused": "base-ui-_r_2_"
+            }
+          ]
+        },
+        "after": {
+          "line": {
+            "x": 36,
+            "y": 253,
+            "width": 208,
+            "height": 1,
+            "right": 244,
+            "bottom": 254,
+            "display": "block",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgb(181, 176, 187)",
+            "fontSize": "14px",
+            "margin": "8px 12px",
+            "tabIndex": -1,
+            "role": "separator",
+            "ariaOrientation": "horizontal",
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1eg9qo8 consumer-divider-marker"
+          },
+          "popup": {
+            "x": 20,
+            "y": 191,
+            "width": 240,
+            "height": 125,
+            "right": 260,
+            "bottom": 316,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgb(248, 241, 250)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menu",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1ry8u9i m38ehex"
+          },
+          "before": {
+            "x": 24,
+            "y": 195,
+            "width": 232,
+            "height": 48,
+            "right": 256,
+            "bottom": 243,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "after": {
+            "x": 24,
+            "y": 264,
+            "width": 232,
+            "height": 48,
+            "right": 256,
+            "bottom": 312,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "hit": "main-divider",
+          "active": "base-ui-_r_2_",
+          "outlineVariant": "rgb(181, 176, 187)",
+          "pageOverflowX": 0,
+          "popupOverflowX": 0,
+          "ref": "main-separator",
+          "events": [
+            {
+              "event": "focus:hidden-toggle",
+              "at": 717.9000000357628,
+              "focused": "hidden-toggle"
+            },
+            {
+              "event": "focus:main-opener",
+              "at": 786,
+              "focused": "main-opener"
+            },
+            {
+              "event": "main-open:true",
+              "at": 797.6000000238419,
+              "focused": "main-opener"
+            },
+            {
+              "event": "focus:base-ui-_r_2_",
+              "at": 817.4000000357628,
+              "focused": "base-ui-_r_2_"
+            },
+            {
+              "event": "divider-click",
+              "at": 1568.1000000238419,
+              "focused": "base-ui-_r_2_"
+            }
+          ]
+        },
+        "attrs": {
+          "title": "Command group boundary",
+          "owner": "MenuDivider",
+          "cls": true,
+          "orientation": "horizontal",
+          "now": null
+        },
+        "snapshot": "- menu \"Open commands\":\n  - menuitem \"Before separator\"\n  - separator \"Command group boundary\"\n  - menuitem \"After separator\"",
+        "image": "test-results/ui-review/2026-11-28/menu-divider/images/chromium-light-standard.png"
+      }
+    },
+    {
+      "name": "chromium-fresh-keyboard-skip-lifecycle",
+      "status": "PASS",
+      "at": "2026-11-29T18:00:46.835Z",
+      "evidence": {
+        "ordinaryTabTarget": "main-opener",
+        "keyboardOpenerTarget": "main-opener",
+        "route": "Tab",
+        "home": "before-row",
+        "down": "after-row",
+        "up": "before-row",
+        "end": "after-row",
+        "visibleAfterTab": false,
+        "openSnapshot": "- menu \"Open commands\":\n  - menuitem \"Before separator\"\n  - separator \"Command group boundary\"\n  - menuitem \"After separator\"",
+        "closedSnapshot": "- main:\n  - heading \"MenuDivider independent QA\" [level=1]\n  - paragraph: Static separator, native hidden control, bounded menu integration.\n  - text: Before\n  - textbox \"Before\"\n  - button \"Open commands\"\n  - button \"Toggle native hidden\"\n  - button \"Open bounded dialog\"\n  - region \"Native property controls\":\n    - text: Static before\n    - separator\n    - text: Static after\n  - text: Native auto color Native preserved color After\n  - textbox \"After\"",
+        "events": [
+          {
+            "event": "focus:sentinel-before",
+            "at": 685.7000000476837,
+            "focused": "sentinel-before"
+          },
+          {
+            "event": "focus:main-opener",
+            "at": 688.6000000238419,
+            "focused": "main-opener"
+          },
+          {
+            "event": "main-open:true",
+            "at": 690.4000000357628,
+            "focused": "main-opener"
+          },
+          {
+            "event": "focus:base-ui-_r_a_",
+            "at": 701.3000000119209,
+            "focused": "base-ui-_r_a_"
+          },
+          {
+            "event": "focus:base-ui-_r_d_",
+            "at": 1415.7000000476837,
+            "focused": "base-ui-_r_d_"
+          },
+          {
+            "event": "focus:base-ui-_r_a_",
+            "at": 1420.300000011921,
+            "focused": "base-ui-_r_a_"
+          },
+          {
+            "event": "focus:base-ui-_r_d_",
+            "at": 1423.9000000357628,
+            "focused": "base-ui-_r_d_"
+          },
+          {
+            "event": "main-open:false",
+            "at": 1434.1000000238419,
+            "focused": null
+          },
+          {
+            "event": "focus:hidden-toggle",
+            "at": 1441.1000000238419,
+            "focused": "hidden-toggle"
+          },
+          {
+            "event": "focus:SPAN",
+            "at": 1441.1000000238419,
+            "focused": "hidden-toggle"
+          },
+          {
+            "event": "focus:SPAN",
+            "at": 1441.300000011921,
+            "focused": "hidden-toggle"
+          },
+          {
+            "event": "focus:main-opener",
+            "at": 2166.600000023842,
+            "focused": "main-opener"
+          },
+          {
+            "event": "main-open:true",
+            "at": 2179.800000011921,
+            "focused": "main-opener"
+          },
+          {
+            "event": "focus:base-ui-_r_d_",
+            "at": 2196.2000000476837,
+            "focused": "base-ui-_r_d_"
+          },
+          {
+            "event": "after-action",
+            "at": 2919.2000000476837,
+            "focused": "base-ui-_r_d_"
+          },
+          {
+            "event": "main-open:false",
+            "at": 2919.400000035763,
+            "focused": "base-ui-_r_d_"
+          },
+          {
+            "event": "focus:main-opener",
+            "at": 3289.400000035763,
+            "focused": "main-opener"
+          }
+        ]
+      }
+    },
+    {
+      "name": "chromium-boundary-dark-vibrant-rtl-large-resize",
+      "status": "PASS",
+      "at": "2026-11-29T18:00:49.741Z",
+      "evidence": {
+        "viewport": {
+          "version": "mdv1",
+          "width": 320,
+          "clientWidth": 320
+        },
+        "enlarged": {
+          "root": "28px",
+          "body": "28px",
+          "direction": "rtl"
+        },
+        "narrow": {
+          "line": {
+            "x": 156,
+            "y": 545,
+            "width": 128,
+            "height": 1,
+            "right": 284,
+            "bottom": 546,
+            "display": "block",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgb(74, 70, 80)",
+            "fontSize": "28px",
+            "margin": "8px 12px",
+            "tabIndex": -1,
+            "role": "separator",
+            "ariaOrientation": "horizontal",
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1eg9qo8 consumer-divider-marker"
+          },
+          "popup": {
+            "x": 140,
+            "y": 235,
+            "width": 160,
+            "height": 270,
+            "right": 300,
+            "bottom": 505,
+            "display": "flex",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgb(244, 191, 227)",
+            "fontSize": "28px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menu",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1ry8u9i m38ehex"
+          },
+          "before": {
+            "x": 144,
+            "y": 239,
+            "width": 152,
+            "height": 296,
+            "right": 296,
+            "bottom": 535,
+            "display": "flex",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "28px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "after": {
+            "x": 144,
+            "y": 556,
+            "width": 152,
+            "height": 336,
+            "right": 296,
+            "bottom": 892,
+            "display": "flex",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "28px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "hit": "DIV",
+          "active": "base-ui-_r_2_",
+          "outlineVariant": "rgb(74, 70, 80)",
+          "pageOverflowX": 0,
+          "popupOverflowX": 0,
+          "ref": "main-separator",
+          "events": [
+            {
+              "event": "focus:main-opener",
+              "at": 663.7000000476837,
+              "focused": "main-opener"
+            },
+            {
+              "event": "main-open:true",
+              "at": 675.3000000119209,
+              "focused": "main-opener"
+            },
+            {
+              "event": "focus:base-ui-_r_2_",
+              "at": 694.3000000119209,
+              "focused": "base-ui-_r_2_"
+            }
+          ]
+        },
+        "resized": {
+          "line": {
+            "x": 604,
+            "y": 325,
+            "width": 128,
+            "height": 1,
+            "right": 732,
+            "bottom": 326,
+            "display": "block",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgb(74, 70, 80)",
+            "fontSize": "28px",
+            "margin": "8px 12px",
+            "tabIndex": -1,
+            "role": "separator",
+            "ariaOrientation": "horizontal",
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1eg9qo8 consumer-divider-marker"
+          },
+          "popup": {
+            "x": 588,
+            "y": 191,
+            "width": 160,
+            "height": 270,
+            "right": 748,
+            "bottom": 461,
+            "display": "flex",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgb(244, 191, 227)",
+            "fontSize": "28px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menu",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1ry8u9i m38ehex"
+          },
+          "before": {
+            "x": 592,
+            "y": 19,
+            "width": 152,
+            "height": 296,
+            "right": 744,
+            "bottom": 315,
+            "display": "flex",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "28px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "after": {
+            "x": 592,
+            "y": 336,
+            "width": 152,
+            "height": 336,
+            "right": 744,
+            "bottom": 672,
+            "display": "flex",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "28px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "hit": "main-divider",
+          "active": "base-ui-_r_2_",
+          "outlineVariant": "rgb(74, 70, 80)",
+          "pageOverflowX": 0,
+          "popupOverflowX": 0,
+          "ref": "main-separator",
+          "events": [
+            {
+              "event": "focus:main-opener",
+              "at": 663.7000000476837,
+              "focused": "main-opener"
+            },
+            {
+              "event": "main-open:true",
+              "at": 675.3000000119209,
+              "focused": "main-opener"
+            },
+            {
+              "event": "focus:base-ui-_r_2_",
+              "at": 694.3000000119209,
+              "focused": "base-ui-_r_2_"
+            }
+          ]
+        },
+        "image": "test-results/ui-review/2026-11-28/menu-divider/images/chromium-narrow-dark-vibrant-rtl-large.png",
+        "resizedImage": "test-results/ui-review/2026-11-28/menu-divider/images/chromium-resized-short.png"
+      }
+    },
+    {
+      "name": "chromium-axe-and-forced-colors-control",
+      "status": "FAIL",
+      "at": "2026-11-29T18:00:51.435Z",
+      "error": "AssertionError [ERR_ASSERTION]: axe: color-contrast,region\n\n2 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: axe: color-contrast,region\n\n2 !== 0\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-divider/audit.ts:214:12\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-divider/audit.ts:18:22)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-divider/audit.ts:203:3"
+    },
+    {
+      "name": "chromium-bounded-dialog-menu-integration",
+      "status": "PASS",
+      "at": "2026-11-29T18:00:54.373Z",
+      "evidence": {
+        "nested": {
+          "line": {
+            "x": 355,
+            "y": 440,
+            "width": 148,
+            "height": 1,
+            "right": 503,
+            "bottom": 441,
+            "display": "block",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgb(181, 176, 187)",
+            "fontSize": "14px",
+            "margin": "8px 12px",
+            "tabIndex": -1,
+            "role": "separator",
+            "ariaOrientation": "horizontal",
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1eg9qo8"
+          },
+          "popup": {
+            "x": 339,
+            "y": 378,
+            "width": 180,
+            "height": 125,
+            "right": 519,
+            "bottom": 503,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgb(248, 241, 250)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menu",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1ry8u9i m38ehex"
+          },
+          "before": {
+            "x": 343,
+            "y": 382,
+            "width": 172,
+            "height": 48,
+            "right": 515,
+            "bottom": 430,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "after": {
+            "x": 343,
+            "y": 451,
+            "width": 172,
+            "height": 48,
+            "right": 515,
+            "bottom": 499,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "hit": "nested-divider",
+          "active": "base-ui-_r_i_",
+          "outlineVariant": "rgb(181, 176, 187)",
+          "pageOverflowX": 0,
+          "popupOverflowX": 0,
+          "ref": "main-separator",
+          "events": [
+            {
+              "event": "focus:dialog-opener",
+              "at": 626.8000000119209,
+              "focused": "dialog-opener"
+            },
+            {
+              "event": "focus:nested-opener",
+              "at": 640.1000000238419,
+              "focused": "nested-opener"
+            },
+            {
+              "event": "focus:base-ui-_r_i_",
+              "at": 1389.800000011921,
+              "focused": "base-ui-_r_i_"
+            }
+          ]
+        },
+        "events": [
+          {
+            "event": "focus:dialog-opener",
+            "at": 626.8000000119209,
+            "focused": "dialog-opener"
+          },
+          {
+            "event": "focus:nested-opener",
+            "at": 640.1000000238419,
+            "focused": "nested-opener"
+          },
+          {
+            "event": "focus:base-ui-_r_i_",
+            "at": 1389.800000011921,
+            "focused": "base-ui-_r_i_"
+          },
+          {
+            "event": "focus:base-ui-_r_s_",
+            "at": 2192.600000023842,
+            "focused": "base-ui-_r_s_"
+          },
+          {
+            "event": "nested-after-action",
+            "at": 2193.900000035763,
+            "focused": "base-ui-_r_s_"
+          },
+          {
+            "event": "focus:nested-opener",
+            "at": 2568.5,
+            "focused": "nested-opener"
+          }
+        ],
+        "image": "test-results/ui-review/2026-11-28/menu-divider/images/bounded-dialog-menu.png"
+      }
+    },
+    {
+      "name": "production-next-server-composition-and-hydration",
+      "status": "PASS",
+      "at": "2026-11-29T18:00:55.770Z",
+      "evidence": {
+        "httpStatus": 200,
+        "htmlHasServerTrigger": true,
+        "htmlHasPortalSeparator": false,
+        "rsc": {
+          "status": 200,
+          "contentType": "text/x-component",
+          "hasMenuDividerReference": true,
+          "file": "production-rsc.txt"
+        },
+        "sourceServerComposition": {
+          "route": "apps/next-fixture/app/menus/page.tsx",
+          "serverAuthored": true,
+          "MenuDividerInServerChildren": true,
+          "moduleExportIsClientReference": true
+        },
+        "snapshot": "- menu \"Server menu\":\n  - menuitem \"Create document\": Create document ⌘K\n  - menuitem \"Unavailable command\" [disabled]\n  - separator\n  - menuitem \"Go to destination\"",
+        "focused": "Go to destination",
+        "image": "test-results/ui-review/2026-11-28/menu-divider/images/production-next-server-menu.png"
+      }
+    },
+    {
+      "name": "firefox-native-hidden-and-subpath",
+      "status": "PASS",
+      "at": "2026-11-29T18:00:57.801Z",
+      "evidence": {
+        "viewport": {
+          "version": "mdv1",
+          "width": 1000,
+          "clientWidth": 1000
+        },
+        "hidden": {
+          "hidden-divider": {
+            "hidden": true,
+            "display": "none",
+            "rects": 0,
+            "role": "separator",
+            "ariaHidden": null
+          },
+          "bare-hidden": {
+            "hidden": true,
+            "display": "none",
+            "rects": 0,
+            "role": null,
+            "ariaHidden": null
+          },
+          "subpath-divider": {
+            "hidden": false,
+            "display": "block",
+            "rects": 1,
+            "role": "separator",
+            "ariaHidden": "true"
+          }
+        },
+        "shown": {
+          "hidden-divider": {
+            "hidden": false,
+            "display": "block",
+            "rects": 1,
+            "role": "separator",
+            "ariaHidden": null
+          },
+          "bare-hidden": {
+            "hidden": false,
+            "display": "block",
+            "rects": 1,
+            "role": null,
+            "ariaHidden": null
+          },
+          "subpath-divider": {
+            "hidden": false,
+            "display": "block",
+            "rects": 1,
+            "role": "separator",
+            "ariaHidden": "true"
+          }
+        },
+        "rehidden": {
+          "hidden-divider": {
+            "hidden": true,
+            "display": "none",
+            "rects": 0,
+            "role": "separator",
+            "ariaHidden": null
+          },
+          "bare-hidden": {
+            "hidden": true,
+            "display": "none",
+            "rects": 0,
+            "role": null,
+            "ariaHidden": null
+          },
+          "subpath-divider": {
+            "hidden": false,
+            "display": "block",
+            "rects": 1,
+            "role": "separator",
+            "ariaHidden": "true"
+          }
+        }
+      }
+    },
+    {
+      "name": "firefox-pointer-static-semantics-native-props",
+      "status": "PASS",
+      "at": "2026-11-29T18:00:59.367Z",
+      "evidence": {
+        "before": {
+          "line": {
+            "x": 36,
+            "y": 255,
+            "width": 208,
+            "height": 1,
+            "right": 244,
+            "bottom": 256,
+            "display": "block",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgb(181, 176, 187)",
+            "fontSize": "14px",
+            "margin": "8px 12px",
+            "tabIndex": -1,
+            "role": "separator",
+            "ariaOrientation": "horizontal",
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1eg9qo8 consumer-divider-marker"
+          },
+          "popup": {
+            "x": 20,
+            "y": 193,
+            "width": 240,
+            "height": 125,
+            "right": 260,
+            "bottom": 318,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgb(248, 241, 250)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menu",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1ry8u9i m38ehex"
+          },
+          "before": {
+            "x": 24,
+            "y": 197,
+            "width": 232,
+            "height": 48,
+            "right": 256,
+            "bottom": 245,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "after": {
+            "x": 24,
+            "y": 266,
+            "width": 232,
+            "height": 48,
+            "right": 256,
+            "bottom": 314,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "hit": "main-divider",
+          "active": "base-ui-_r_2_",
+          "outlineVariant": "rgb(181, 176, 187)",
+          "pageOverflowX": 0,
+          "popupOverflowX": 0,
+          "ref": "main-separator",
+          "events": [
+            {
+              "event": "focus:hidden-toggle",
+              "at": 953,
+              "focused": "hidden-toggle"
+            },
+            {
+              "event": "focus:main-opener",
+              "at": 1008,
+              "focused": "main-opener"
+            },
+            {
+              "event": "main-open:true",
+              "at": 1013,
+              "focused": "main-opener"
+            },
+            {
+              "event": "focus:base-ui-_r_2_",
+              "at": 1029,
+              "focused": "base-ui-_r_2_"
+            }
+          ]
+        },
+        "after": {
+          "line": {
+            "x": 36,
+            "y": 255,
+            "width": 208,
+            "height": 1,
+            "right": 244,
+            "bottom": 256,
+            "display": "block",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgb(181, 176, 187)",
+            "fontSize": "14px",
+            "margin": "8px 12px",
+            "tabIndex": -1,
+            "role": "separator",
+            "ariaOrientation": "horizontal",
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1eg9qo8 consumer-divider-marker"
+          },
+          "popup": {
+            "x": 20,
+            "y": 193,
+            "width": 240,
+            "height": 125,
+            "right": 260,
+            "bottom": 318,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgb(248, 241, 250)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menu",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1ry8u9i m38ehex"
+          },
+          "before": {
+            "x": 24,
+            "y": 197,
+            "width": 232,
+            "height": 48,
+            "right": 256,
+            "bottom": 245,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "after": {
+            "x": 24,
+            "y": 266,
+            "width": 232,
+            "height": 48,
+            "right": 256,
+            "bottom": 314,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "hit": "main-divider",
+          "active": "base-ui-_r_2_",
+          "outlineVariant": "rgb(181, 176, 187)",
+          "pageOverflowX": 0,
+          "popupOverflowX": 0,
+          "ref": "main-separator",
+          "events": [
+            {
+              "event": "focus:hidden-toggle",
+              "at": 953,
+              "focused": "hidden-toggle"
+            },
+            {
+              "event": "focus:main-opener",
+              "at": 1008,
+              "focused": "main-opener"
+            },
+            {
+              "event": "main-open:true",
+              "at": 1013,
+              "focused": "main-opener"
+            },
+            {
+              "event": "focus:base-ui-_r_2_",
+              "at": 1029,
+              "focused": "base-ui-_r_2_"
+            },
+            {
+              "event": "divider-click",
+              "at": 1791,
+              "focused": "base-ui-_r_2_"
+            }
+          ]
+        },
+        "attrs": {
+          "title": "Command group boundary",
+          "owner": "MenuDivider",
+          "cls": true,
+          "orientation": "horizontal",
+          "now": null
+        },
+        "snapshot": "- menu \"Open commands\":\n  - menuitem \"Before separator\"\n  - separator \"Command group boundary\"\n  - menuitem \"After separator\"",
+        "image": "test-results/ui-review/2026-11-28/menu-divider/images/firefox-light-standard.png"
+      }
+    },
+    {
+      "name": "firefox-fresh-keyboard-skip-lifecycle",
+      "status": "PASS",
+      "at": "2026-11-29T18:01:03.214Z",
+      "evidence": {
+        "ordinaryTabTarget": "main-opener",
+        "keyboardOpenerTarget": "main-opener",
+        "route": "Tab",
+        "home": "before-row",
+        "down": "after-row",
+        "up": "before-row",
+        "end": "after-row",
+        "visibleAfterTab": false,
+        "openSnapshot": "- menu \"Open commands\":\n  - menuitem \"Before separator\"\n  - separator \"Command group boundary\"\n  - menuitem \"After separator\"",
+        "closedSnapshot": "- main:\n  - heading \"MenuDivider independent QA\" [level=1]\n  - paragraph: Static separator, native hidden control, bounded menu integration.\n  - text: Before\n  - textbox \"Before\"\n  - button \"Open commands\"\n  - button \"Toggle native hidden\"\n  - button \"Open bounded dialog\"\n  - region \"Native property controls\":\n    - text: Static before\n    - separator\n    - text: Static after\n  - text: Native auto color Native preserved color After\n  - textbox \"After\"",
+        "events": [
+          {
+            "event": "focus:sentinel-before",
+            "at": 809,
+            "focused": "sentinel-before"
+          },
+          {
+            "event": "focus:main-opener",
+            "at": 813,
+            "focused": "main-opener"
+          },
+          {
+            "event": "main-open:true",
+            "at": 817,
+            "focused": "main-opener"
+          },
+          {
+            "event": "focus:base-ui-_r_a_",
+            "at": 835,
+            "focused": "base-ui-_r_a_"
+          },
+          {
+            "event": "focus:base-ui-_r_d_",
+            "at": 1562,
+            "focused": "base-ui-_r_d_"
+          },
+          {
+            "event": "focus:base-ui-_r_a_",
+            "at": 1568,
+            "focused": "base-ui-_r_a_"
+          },
+          {
+            "event": "focus:base-ui-_r_d_",
+            "at": 1572,
+            "focused": "base-ui-_r_d_"
+          },
+          {
+            "event": "main-open:false",
+            "at": 1584,
+            "focused": null
+          },
+          {
+            "event": "focus:hidden-toggle",
+            "at": 1593,
+            "focused": "hidden-toggle"
+          },
+          {
+            "event": "focus:SPAN",
+            "at": 1593,
+            "focused": "hidden-toggle"
+          },
+          {
+            "event": "focus:SPAN",
+            "at": 1593,
+            "focused": "hidden-toggle"
+          },
+          {
+            "event": "focus:main-opener",
+            "at": 2343,
+            "focused": "main-opener"
+          },
+          {
+            "event": "main-open:true",
+            "at": 2345,
+            "focused": "main-opener"
+          },
+          {
+            "event": "focus:base-ui-_r_d_",
+            "at": 2368,
+            "focused": "base-ui-_r_d_"
+          },
+          {
+            "event": "after-action",
+            "at": 3118,
+            "focused": "base-ui-_r_d_"
+          },
+          {
+            "event": "main-open:false",
+            "at": 3118,
+            "focused": "base-ui-_r_d_"
+          },
+          {
+            "event": "focus:main-opener",
+            "at": 3505,
+            "focused": "main-opener"
+          }
+        ]
+      }
+    },
+    {
+      "name": "firefox-boundary-dark-vibrant-rtl-large-resize",
+      "status": "PASS",
+      "at": "2026-11-29T18:01:06.281Z",
+      "evidence": {
+        "viewport": {
+          "version": "mdv1",
+          "width": 320,
+          "clientWidth": 320
+        },
+        "enlarged": {
+          "root": "28px",
+          "body": "28px",
+          "direction": "rtl"
+        },
+        "narrow": {
+          "line": {
+            "x": 156,
+            "y": 549,
+            "width": 128,
+            "height": 1,
+            "right": 284,
+            "bottom": 550,
+            "display": "block",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgb(74, 70, 80)",
+            "fontSize": "28px",
+            "margin": "8px 12px",
+            "tabIndex": -1,
+            "role": "separator",
+            "ariaOrientation": "horizontal",
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1eg9qo8 consumer-divider-marker"
+          },
+          "popup": {
+            "x": 140,
+            "y": 239,
+            "width": 160,
+            "height": 270,
+            "right": 300,
+            "bottom": 509,
+            "display": "flex",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgb(244, 191, 227)",
+            "fontSize": "28px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menu",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1ry8u9i m38ehex"
+          },
+          "before": {
+            "x": 144,
+            "y": 243,
+            "width": 152,
+            "height": 296,
+            "right": 296,
+            "bottom": 539,
+            "display": "flex",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "28px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "after": {
+            "x": 144,
+            "y": 560,
+            "width": 152,
+            "height": 336,
+            "right": 296,
+            "bottom": 896,
+            "display": "flex",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "28px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "hit": "DIV",
+          "active": "base-ui-_r_2_",
+          "outlineVariant": "rgb(74, 70, 80)",
+          "pageOverflowX": 0,
+          "popupOverflowX": 0,
+          "ref": "main-separator",
+          "events": [
+            {
+              "event": "focus:main-opener",
+              "at": 815,
+              "focused": "main-opener"
+            },
+            {
+              "event": "main-open:true",
+              "at": 818,
+              "focused": "main-opener"
+            },
+            {
+              "event": "focus:base-ui-_r_2_",
+              "at": 841,
+              "focused": "base-ui-_r_2_"
+            }
+          ]
+        },
+        "resized": {
+          "line": {
+            "x": 604,
+            "y": 327,
+            "width": 128,
+            "height": 1,
+            "right": 732,
+            "bottom": 328,
+            "display": "block",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgb(74, 70, 80)",
+            "fontSize": "28px",
+            "margin": "8px 12px",
+            "tabIndex": -1,
+            "role": "separator",
+            "ariaOrientation": "horizontal",
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1eg9qo8 consumer-divider-marker"
+          },
+          "popup": {
+            "x": 588,
+            "y": 193,
+            "width": 160,
+            "height": 270,
+            "right": 748,
+            "bottom": 463,
+            "display": "flex",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgb(244, 191, 227)",
+            "fontSize": "28px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menu",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1ry8u9i m38ehex"
+          },
+          "before": {
+            "x": 592,
+            "y": 21,
+            "width": 152,
+            "height": 296,
+            "right": 744,
+            "bottom": 317,
+            "display": "flex",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "28px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "after": {
+            "x": 592,
+            "y": 338,
+            "width": 152,
+            "height": 336,
+            "right": 744,
+            "bottom": 674,
+            "display": "flex",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "28px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "hit": "main-divider",
+          "active": "base-ui-_r_2_",
+          "outlineVariant": "rgb(74, 70, 80)",
+          "pageOverflowX": 0,
+          "popupOverflowX": 0,
+          "ref": "main-separator",
+          "events": [
+            {
+              "event": "focus:main-opener",
+              "at": 815,
+              "focused": "main-opener"
+            },
+            {
+              "event": "main-open:true",
+              "at": 818,
+              "focused": "main-opener"
+            },
+            {
+              "event": "focus:base-ui-_r_2_",
+              "at": 841,
+              "focused": "base-ui-_r_2_"
+            }
+          ]
+        },
+        "image": "test-results/ui-review/2026-11-28/menu-divider/images/firefox-narrow-dark-vibrant-rtl-large.png",
+        "resizedImage": "test-results/ui-review/2026-11-28/menu-divider/images/firefox-resized-short.png"
+      }
+    },
+    {
+      "name": "firefox-axe-and-forced-colors-control",
+      "status": "FAIL",
+      "at": "2026-11-29T18:01:08.247Z",
+      "error": "AssertionError [ERR_ASSERTION]: axe: color-contrast,region\n\n2 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: axe: color-contrast,region\n\n2 !== 0\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-divider/audit.ts:214:12\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-divider/audit.ts:18:22)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-divider/audit.ts:203:3"
+    },
+    {
+      "name": "webkit-native-hidden-and-subpath",
+      "status": "PASS",
+      "at": "2026-11-29T18:01:10.045Z",
+      "evidence": {
+        "viewport": {
+          "version": "mdv1",
+          "width": 1000,
+          "clientWidth": 1000
+        },
+        "hidden": {
+          "hidden-divider": {
+            "hidden": true,
+            "display": "none",
+            "rects": 0,
+            "role": "separator",
+            "ariaHidden": null
+          },
+          "bare-hidden": {
+            "hidden": true,
+            "display": "none",
+            "rects": 0,
+            "role": null,
+            "ariaHidden": null
+          },
+          "subpath-divider": {
+            "hidden": false,
+            "display": "block",
+            "rects": 1,
+            "role": "separator",
+            "ariaHidden": "true"
+          }
+        },
+        "shown": {
+          "hidden-divider": {
+            "hidden": false,
+            "display": "block",
+            "rects": 1,
+            "role": "separator",
+            "ariaHidden": null
+          },
+          "bare-hidden": {
+            "hidden": false,
+            "display": "block",
+            "rects": 1,
+            "role": null,
+            "ariaHidden": null
+          },
+          "subpath-divider": {
+            "hidden": false,
+            "display": "block",
+            "rects": 1,
+            "role": "separator",
+            "ariaHidden": "true"
+          }
+        },
+        "rehidden": {
+          "hidden-divider": {
+            "hidden": true,
+            "display": "none",
+            "rects": 0,
+            "role": "separator",
+            "ariaHidden": null
+          },
+          "bare-hidden": {
+            "hidden": true,
+            "display": "none",
+            "rects": 0,
+            "role": null,
+            "ariaHidden": null
+          },
+          "subpath-divider": {
+            "hidden": false,
+            "display": "block",
+            "rects": 1,
+            "role": "separator",
+            "ariaHidden": "true"
+          }
+        }
+      }
+    },
+    {
+      "name": "webkit-pointer-static-semantics-native-props",
+      "status": "PASS",
+      "at": "2026-11-29T18:01:11.599Z",
+      "evidence": {
+        "before": {
+          "line": {
+            "x": 36,
+            "y": 259,
+            "width": 208,
+            "height": 1,
+            "right": 244,
+            "bottom": 260,
+            "display": "block",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgb(181, 176, 187)",
+            "fontSize": "14px",
+            "margin": "8px 12px",
+            "tabIndex": -1,
+            "role": "separator",
+            "ariaOrientation": "horizontal",
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1eg9qo8 consumer-divider-marker"
+          },
+          "popup": {
+            "x": 20,
+            "y": 197,
+            "width": 240,
+            "height": 125,
+            "right": 260,
+            "bottom": 322,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgb(248, 241, 250)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menu",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1ry8u9i m38ehex"
+          },
+          "before": {
+            "x": 24,
+            "y": 201,
+            "width": 232,
+            "height": 48,
+            "right": 256,
+            "bottom": 249,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "after": {
+            "x": 24,
+            "y": 270,
+            "width": 232,
+            "height": 48,
+            "right": 256,
+            "bottom": 318,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "hit": "main-divider",
+          "active": "base-ui-_r_2_",
+          "outlineVariant": "rgb(181, 176, 187)",
+          "pageOverflowX": 0,
+          "popupOverflowX": 0,
+          "ref": "main-separator",
+          "events": [
+            {
+              "event": "focus:main-opener",
+              "at": 959,
+              "focused": "main-opener"
+            },
+            {
+              "event": "main-open:true",
+              "at": 970,
+              "focused": "main-opener"
+            },
+            {
+              "event": "focus:base-ui-_r_2_",
+              "at": 1000,
+              "focused": "base-ui-_r_2_"
+            }
+          ]
+        },
+        "after": {
+          "line": {
+            "x": 36,
+            "y": 259,
+            "width": 208,
+            "height": 1,
+            "right": 244,
+            "bottom": 260,
+            "display": "block",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgb(181, 176, 187)",
+            "fontSize": "14px",
+            "margin": "8px 12px",
+            "tabIndex": -1,
+            "role": "separator",
+            "ariaOrientation": "horizontal",
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1eg9qo8 consumer-divider-marker"
+          },
+          "popup": {
+            "x": 20,
+            "y": 197,
+            "width": 240,
+            "height": 125,
+            "right": 260,
+            "bottom": 322,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgb(248, 241, 250)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menu",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1ry8u9i m38ehex"
+          },
+          "before": {
+            "x": 24,
+            "y": 201,
+            "width": 232,
+            "height": 48,
+            "right": 256,
+            "bottom": 249,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "after": {
+            "x": 24,
+            "y": 270,
+            "width": 232,
+            "height": 48,
+            "right": 256,
+            "bottom": 318,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "hit": "main-divider",
+          "active": "base-ui-_r_2_",
+          "outlineVariant": "rgb(181, 176, 187)",
+          "pageOverflowX": 0,
+          "popupOverflowX": 0,
+          "ref": "main-separator",
+          "events": [
+            {
+              "event": "focus:main-opener",
+              "at": 959,
+              "focused": "main-opener"
+            },
+            {
+              "event": "main-open:true",
+              "at": 970,
+              "focused": "main-opener"
+            },
+            {
+              "event": "focus:base-ui-_r_2_",
+              "at": 1000,
+              "focused": "base-ui-_r_2_"
+            },
+            {
+              "event": "divider-click",
+              "at": 1734,
+              "focused": "base-ui-_r_2_"
+            }
+          ]
+        },
+        "attrs": {
+          "title": "Command group boundary",
+          "owner": "MenuDivider",
+          "cls": true,
+          "orientation": "horizontal",
+          "now": null
+        },
+        "snapshot": "- menu \"Open commands\":\n  - menuitem \"Before separator\"\n  - separator \"Command group boundary\"\n  - menuitem \"After separator\"",
+        "image": "test-results/ui-review/2026-11-28/menu-divider/images/webkit-light-standard.png"
+      }
+    },
+    {
+      "name": "webkit-fresh-keyboard-skip-lifecycle",
+      "status": "PASS",
+      "at": "2026-11-29T18:01:15.336Z",
+      "evidence": {
+        "ordinaryTabTarget": "main-opener",
+        "keyboardOpenerTarget": "main-opener",
+        "route": "Tab",
+        "home": "before-row",
+        "down": "after-row",
+        "up": "before-row",
+        "end": "after-row",
+        "visibleAfterTab": false,
+        "openSnapshot": "- menu \"Open commands\":\n  - menuitem \"Before separator\"\n  - separator \"Command group boundary\"\n  - menuitem \"After separator\"",
+        "closedSnapshot": "- main:\n  - heading \"MenuDivider independent QA\" [level=1]\n  - paragraph: Static separator, native hidden control, bounded menu integration.\n  - text: Before\n  - textbox \"Before\"\n  - button \"Open commands\"\n  - button \"Toggle native hidden\"\n  - button \"Open bounded dialog\"\n  - region \"Native property controls\":\n    - text: Static before\n    - separator\n    - text: Static after\n  - text: Native auto color Native preserved color After\n  - textbox \"After\"",
+        "events": [
+          {
+            "event": "focus:sentinel-before",
+            "at": 763,
+            "focused": "sentinel-before"
+          },
+          {
+            "event": "focus:main-opener",
+            "at": 765,
+            "focused": "main-opener"
+          },
+          {
+            "event": "main-open:true",
+            "at": 768,
+            "focused": "main-opener"
+          },
+          {
+            "event": "focus:base-ui-_r_a_",
+            "at": 781,
+            "focused": "base-ui-_r_a_"
+          },
+          {
+            "event": "focus:base-ui-_r_d_",
+            "at": 1496,
+            "focused": "base-ui-_r_d_"
+          },
+          {
+            "event": "focus:base-ui-_r_a_",
+            "at": 1499,
+            "focused": "base-ui-_r_a_"
+          },
+          {
+            "event": "focus:base-ui-_r_d_",
+            "at": 1502,
+            "focused": "base-ui-_r_d_"
+          },
+          {
+            "event": "main-open:false",
+            "at": 1511,
+            "focused": null
+          },
+          {
+            "event": "focus:hidden-toggle",
+            "at": 1516,
+            "focused": "hidden-toggle"
+          },
+          {
+            "event": "focus:SPAN",
+            "at": 1516,
+            "focused": "hidden-toggle"
+          },
+          {
+            "event": "focus:SPAN",
+            "at": 1516,
+            "focused": "hidden-toggle"
+          },
+          {
+            "event": "focus:main-opener",
+            "at": 2247,
+            "focused": "main-opener"
+          },
+          {
+            "event": "main-open:true",
+            "at": 2260,
+            "focused": "main-opener"
+          },
+          {
+            "event": "focus:base-ui-_r_d_",
+            "at": 2277,
+            "focused": "base-ui-_r_d_"
+          },
+          {
+            "event": "after-action",
+            "at": 3011,
+            "focused": "base-ui-_r_d_"
+          },
+          {
+            "event": "main-open:false",
+            "at": 3011,
+            "focused": "base-ui-_r_d_"
+          },
+          {
+            "event": "focus:main-opener",
+            "at": 3390,
+            "focused": "main-opener"
+          }
+        ]
+      }
+    },
+    {
+      "name": "webkit-boundary-dark-vibrant-rtl-large-resize",
+      "status": "PASS",
+      "at": "2026-11-29T18:01:18.363Z",
+      "evidence": {
+        "viewport": {
+          "version": "mdv1",
+          "width": 320,
+          "clientWidth": 320
+        },
+        "enlarged": {
+          "root": "28px",
+          "body": "28px",
+          "direction": "rtl"
+        },
+        "narrow": {
+          "line": {
+            "x": 156,
+            "y": 551,
+            "width": 128,
+            "height": 1,
+            "right": 284,
+            "bottom": 552,
+            "display": "block",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgb(74, 70, 80)",
+            "fontSize": "28px",
+            "margin": "8px 12px",
+            "tabIndex": -1,
+            "role": "separator",
+            "ariaOrientation": "horizontal",
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1eg9qo8 consumer-divider-marker"
+          },
+          "popup": {
+            "x": 140,
+            "y": 241,
+            "width": 160,
+            "height": 270,
+            "right": 300,
+            "bottom": 511,
+            "display": "flex",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgb(244, 191, 227)",
+            "fontSize": "28px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menu",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1ry8u9i m38ehex"
+          },
+          "before": {
+            "x": 144,
+            "y": 245,
+            "width": 152,
+            "height": 296,
+            "right": 296,
+            "bottom": 541,
+            "display": "flex",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "28px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "after": {
+            "x": 144,
+            "y": 562,
+            "width": 152,
+            "height": 336,
+            "right": 296,
+            "bottom": 898,
+            "display": "flex",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "28px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "hit": "DIV",
+          "active": "base-ui-_r_2_",
+          "outlineVariant": "rgb(74, 70, 80)",
+          "pageOverflowX": 0,
+          "popupOverflowX": 0,
+          "ref": "main-separator",
+          "events": [
+            {
+              "event": "focus:main-opener",
+              "at": 768,
+              "focused": "main-opener"
+            },
+            {
+              "event": "main-open:true",
+              "at": 778,
+              "focused": "main-opener"
+            },
+            {
+              "event": "focus:base-ui-_r_2_",
+              "at": 802,
+              "focused": "base-ui-_r_2_"
+            }
+          ]
+        },
+        "resized": {
+          "line": {
+            "x": 604,
+            "y": 331,
+            "width": 128,
+            "height": 1,
+            "right": 732,
+            "bottom": 332,
+            "display": "block",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgb(74, 70, 80)",
+            "fontSize": "28px",
+            "margin": "8px 12px",
+            "tabIndex": -1,
+            "role": "separator",
+            "ariaOrientation": "horizontal",
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1eg9qo8 consumer-divider-marker"
+          },
+          "popup": {
+            "x": 588,
+            "y": 197,
+            "width": 160,
+            "height": 270,
+            "right": 748,
+            "bottom": 467,
+            "display": "flex",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgb(244, 191, 227)",
+            "fontSize": "28px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menu",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1ry8u9i m38ehex"
+          },
+          "before": {
+            "x": 592,
+            "y": 25,
+            "width": 152,
+            "height": 296,
+            "right": 744,
+            "bottom": 321,
+            "display": "flex",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "28px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "after": {
+            "x": 592,
+            "y": 342,
+            "width": 152,
+            "height": 336,
+            "right": 744,
+            "bottom": 678,
+            "display": "flex",
+            "color": "rgb(95, 57, 86)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "28px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "hit": "main-divider",
+          "active": "base-ui-_r_2_",
+          "outlineVariant": "rgb(74, 70, 80)",
+          "pageOverflowX": 0,
+          "popupOverflowX": 0,
+          "ref": "main-separator",
+          "events": [
+            {
+              "event": "focus:main-opener",
+              "at": 768,
+              "focused": "main-opener"
+            },
+            {
+              "event": "main-open:true",
+              "at": 778,
+              "focused": "main-opener"
+            },
+            {
+              "event": "focus:base-ui-_r_2_",
+              "at": 802,
+              "focused": "base-ui-_r_2_"
+            }
+          ]
+        },
+        "image": "test-results/ui-review/2026-11-28/menu-divider/images/webkit-narrow-dark-vibrant-rtl-large.png",
+        "resizedImage": "test-results/ui-review/2026-11-28/menu-divider/images/webkit-resized-short.png"
+      }
+    },
+    {
+      "name": "webkit-axe-and-forced-colors-control",
+      "status": "FAIL",
+      "at": "2026-11-29T18:01:20.237Z",
+      "error": "AssertionError [ERR_ASSERTION]: axe: aria-command-name,color-contrast,region\n\n3 !== 0\n",
+      "stack": "AssertionError [ERR_ASSERTION]: axe: aria-command-name,color-contrast,region\n\n3 !== 0\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-divider/audit.ts:214:12\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-divider/audit.ts:18:22)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-divider/audit.ts:203:3"
+    },
+    {
+      "name": "chromium-emulated-touch-separator",
+      "status": "PASS",
+      "at": "2026-11-29T18:01:22.910Z",
+      "evidence": {
+        "viewport": {
+          "version": "mdv1",
+          "width": 390,
+          "clientWidth": 390
+        },
+        "m": {
+          "line": {
+            "x": 36,
+            "y": 272,
+            "width": 148,
+            "height": 1,
+            "right": 184,
+            "bottom": 273,
+            "display": "block",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgb(181, 176, 187)",
+            "fontSize": "14px",
+            "margin": "8px 12px",
+            "tabIndex": -1,
+            "role": "separator",
+            "ariaOrientation": "horizontal",
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1eg9qo8 consumer-divider-marker"
+          },
+          "popup": {
+            "x": 20,
+            "y": 210,
+            "width": 180,
+            "height": 125,
+            "right": 200,
+            "bottom": 335,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgb(248, 241, 250)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menu",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1ry8u9i m38ehex"
+          },
+          "before": {
+            "x": 24,
+            "y": 214,
+            "width": 172,
+            "height": 48,
+            "right": 196,
+            "bottom": 262,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "after": {
+            "x": 24,
+            "y": 283,
+            "width": 172,
+            "height": 48,
+            "right": 196,
+            "bottom": 331,
+            "display": "flex",
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "fontSize": "14px",
+            "margin": "0px",
+            "tabIndex": -1,
+            "role": "menuitem",
+            "ariaOrientation": null,
+            "clientRects": 1,
+            "hidden": false,
+            "css": "m1gepkuw"
+          },
+          "hit": "main-divider",
+          "active": "base-ui-_r_2_",
+          "outlineVariant": "rgb(181, 176, 187)",
+          "pageOverflowX": 0,
+          "popupOverflowX": 0,
+          "ref": "main-separator",
+          "events": [
+            {
+              "event": "focus:main-opener",
+              "at": 765.3999999761581,
+              "focused": "main-opener"
+            },
+            {
+              "event": "main-open:true",
+              "at": 766.1000000238419,
+              "focused": "main-opener"
+            },
+            {
+              "event": "focus:base-ui-_r_2_",
+              "at": 785.5,
+              "focused": "base-ui-_r_2_"
+            },
+            {
+              "event": "divider-click",
+              "at": 1534.8999999761581,
+              "focused": "base-ui-_r_2_"
+            }
+          ]
+        },
+        "events": [
+          {
+            "event": "focus:main-opener",
+            "at": 765.3999999761581,
+            "focused": "main-opener"
+          },
+          {
+            "event": "main-open:true",
+            "at": 766.1000000238419,
+            "focused": "main-opener"
+          },
+          {
+            "event": "focus:base-ui-_r_2_",
+            "at": 785.5,
+            "focused": "base-ui-_r_2_"
+          },
+          {
+            "event": "divider-click",
+            "at": 1534.8999999761581,
+            "focused": "base-ui-_r_2_"
+          },
+          {
+            "event": "focus:base-ui-_r_d_",
+            "at": 1617,
+            "focused": "base-ui-_r_d_"
+          },
+          {
+            "event": "after-action",
+            "at": 1617.5,
+            "focused": "base-ui-_r_d_"
+          },
+          {
+            "event": "main-open:false",
+            "at": 1617.6000000238419,
+            "focused": "base-ui-_r_d_"
+          },
+          {
+            "event": "focus:main-opener",
+            "at": 1992.6000000238419,
+            "focused": "main-opener"
+          }
+        ],
+        "image": "test-results/ui-review/2026-11-28/menu-divider/images/chromium-emulated-touch.png",
+        "physicalDevice": false
+      }
+    },
+    {
+      "name": "spatial-expressive-normal",
+      "status": "PASS",
+      "at": "2026-11-29T18:01:26.445Z",
+      "evidence": {
+        "name": "expressive-normal",
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "MDIV-08-contained",
+              "samples": 118
+            },
+            {
+              "rule": "MDIV-08-prev-order",
+              "samples": 118
+            },
+            {
+              "rule": "MDIV-08-next-order",
+              "samples": 118
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 45.09999996423721,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "frames": 149,
+        "nativeAnimationObserved": true,
+        "distinctIntermediate": 20,
+        "video": "test-results/ui-review/2026-11-28/menu-divider/videos/expressive-normal.webm",
+        "actionAtMs": 800,
+        "nativeFramesReviewPending": true
+      }
+    },
+    {
+      "name": "spatial-standard-normal",
+      "status": "PASS",
+      "at": "2026-11-29T18:01:29.932Z",
+      "evidence": {
+        "name": "standard-normal",
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "MDIV-08-contained",
+              "samples": 117
+            },
+            {
+              "rule": "MDIV-08-prev-order",
+              "samples": 117
+            },
+            {
+              "rule": "MDIV-08-next-order",
+              "samples": 117
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 45.69999998807907,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "frames": 149,
+        "nativeAnimationObserved": true,
+        "distinctIntermediate": 19,
+        "video": "test-results/ui-review/2026-11-28/menu-divider/videos/standard-normal.webm",
+        "actionAtMs": 789,
+        "nativeFramesReviewPending": true
+      }
+    },
+    {
+      "name": "spatial-expressive-reduced",
+      "status": "PASS",
+      "at": "2026-11-29T18:01:33.422Z",
+      "evidence": {
+        "name": "expressive-reduced",
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "MDIV-08-contained",
+              "samples": 96
+            },
+            {
+              "rule": "MDIV-08-prev-order",
+              "samples": 96
+            },
+            {
+              "rule": "MDIV-08-next-order",
+              "samples": 96
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 45.69999998807907,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "frames": 147,
+        "nativeAnimationObserved": false,
+        "distinctIntermediate": 0,
+        "video": "test-results/ui-review/2026-11-28/menu-divider/videos/expressive-reduced.webm",
+        "actionAtMs": 799,
+        "nativeFramesReviewPending": true
+      }
+    }
+  ],
+  "console": [],
+  "observations": [],
+  "motion": [
+    {
+      "name": "expressive-normal",
+      "query": "",
+      "reducedMotion": "no-preference",
+      "actionAtMs": 800,
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MDIV-08-contained",
+            "samples": 118
+          },
+          {
+            "rule": "MDIV-08-prev-order",
+            "samples": 118
+          },
+          {
+            "rule": "MDIV-08-next-order",
+            "samples": 118
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 45.09999996423721,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "opened": {
+        "line": {
+          "x": 36,
+          "y": 253,
+          "width": 208,
+          "height": 1,
+          "right": 244,
+          "bottom": 254,
+          "display": "block",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgb(181, 176, 187)",
+          "fontSize": "14px",
+          "margin": "8px 12px",
+          "tabIndex": -1,
+          "role": "separator",
+          "ariaOrientation": "horizontal",
+          "clientRects": 1,
+          "hidden": false,
+          "css": "m1eg9qo8 consumer-divider-marker"
+        },
+        "popup": {
+          "x": 20,
+          "y": 191,
+          "width": 240,
+          "height": 125,
+          "right": 260,
+          "bottom": 316,
+          "display": "flex",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgb(248, 241, 250)",
+          "fontSize": "14px",
+          "margin": "0px",
+          "tabIndex": -1,
+          "role": "menu",
+          "ariaOrientation": null,
+          "clientRects": 1,
+          "hidden": false,
+          "css": "m1ry8u9i m38ehex"
+        },
+        "before": {
+          "x": 24,
+          "y": 195,
+          "width": 232,
+          "height": 48,
+          "right": 256,
+          "bottom": 243,
+          "display": "flex",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px",
+          "margin": "0px",
+          "tabIndex": -1,
+          "role": "menuitem",
+          "ariaOrientation": null,
+          "clientRects": 1,
+          "hidden": false,
+          "css": "m1gepkuw"
+        },
+        "after": {
+          "x": 24,
+          "y": 264,
+          "width": 232,
+          "height": 48,
+          "right": 256,
+          "bottom": 312,
+          "display": "flex",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px",
+          "margin": "0px",
+          "tabIndex": -1,
+          "role": "menuitem",
+          "ariaOrientation": null,
+          "clientRects": 1,
+          "hidden": false,
+          "css": "m1gepkuw"
+        },
+        "hit": "main-divider",
+        "active": "base-ui-_r_2_",
+        "outlineVariant": "rgb(181, 176, 187)",
+        "pageOverflowX": 0,
+        "popupOverflowX": 0,
+        "ref": "main-separator",
+        "events": [
+          {
+            "event": "focus:main-opener",
+            "at": 833.8000000119209,
+            "focused": "main-opener"
+          },
+          {
+            "event": "main-open:true",
+            "at": 839.3999999761581,
+            "focused": "main-opener"
+          },
+          {
+            "event": "focus:base-ui-_r_2_",
+            "at": 884.6999999880791,
+            "focused": "base-ui-_r_2_"
+          }
+        ]
+      },
+      "frames": 149,
+      "nativeAnimationObserved": true,
+      "distinctIntermediate": 20,
+      "actualPoses": [
+        {
+          "time": 884.1999999880791,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 0
+        },
+        {
+          "time": 885.3999999761581,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 0
+        },
+        {
+          "time": 888.6000000238419,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 2
+        },
+        {
+          "time": 905.5,
+          "surfaceHeight": 11.582260131835938,
+          "lineY": 193.1154327392578,
+          "lineHeight": 0.0926666259765625,
+          "animations": 2
+        },
+        {
+          "time": 922,
+          "surfaceHeight": 36.87324523925781,
+          "lineY": 206.4690704345703,
+          "lineHeight": 0.2949981689453125,
+          "animations": 2
+        },
+        {
+          "time": 939.3999999761581,
+          "surfaceHeight": 65.8331298828125,
+          "lineY": 221.7598876953125,
+          "lineHeight": 0.52667236328125,
+          "animations": 2
+        },
+        {
+          "time": 955.8999999761581,
+          "surfaceHeight": 92.25762939453125,
+          "lineY": 235.71202087402344,
+          "lineHeight": 0.738067626953125,
+          "animations": 2
+        },
+        {
+          "time": 972.6999999880791,
+          "surfaceHeight": 112.71273803710938,
+          "lineY": 246.5123291015625,
+          "lineHeight": 0.901702880859375,
+          "animations": 2
+        },
+        {
+          "time": 989.1999999880791,
+          "surfaceHeight": 126.26124572753906,
+          "lineY": 253.6659393310547,
+          "lineHeight": 1.0100860595703125,
+          "animations": 2
+        },
+        {
+          "time": 1005.8999999761581,
+          "surfaceHeight": 131.25001525878906,
+          "lineY": 256.29998779296875,
+          "lineHeight": 1.04998779296875,
+          "animations": 2
+        },
+        {
+          "time": 1022.8999999761581,
+          "surfaceHeight": 131.25001525878906,
+          "lineY": 256.29998779296875,
+          "lineHeight": 1.04998779296875,
+          "animations": 2
+        },
+        {
+          "time": 1039.199999988079,
+          "surfaceHeight": 131.25001525878906,
+          "lineY": 256.29998779296875,
+          "lineHeight": 1.04998779296875,
+          "animations": 2
+        },
+        {
+          "time": 1056.300000011921,
+          "surfaceHeight": 131.25001525878906,
+          "lineY": 256.29998779296875,
+          "lineHeight": 1.04998779296875,
+          "animations": 1
+        },
+        {
+          "time": 1072.5,
+          "surfaceHeight": 131.25001525878906,
+          "lineY": 256.29998779296875,
+          "lineHeight": 1.04998779296875,
+          "animations": 1
+        },
+        {
+          "time": 1089.199999988079,
+          "surfaceHeight": 128.88247680664062,
+          "lineY": 255.04995727539062,
+          "lineHeight": 1.03106689453125,
+          "animations": 1
+        },
+        {
+          "time": 1105.699999988079,
+          "surfaceHeight": 126.85624694824219,
+          "lineY": 253.9801025390625,
+          "lineHeight": 1.0148468017578125,
+          "animations": 1
+        },
+        {
+          "time": 1122.6000000238419,
+          "surfaceHeight": 125.3912353515625,
+          "lineY": 253.20657348632812,
+          "lineHeight": 1.003143310546875,
+          "animations": 1
+        },
+        {
+          "time": 1139.300000011921,
+          "surfaceHeight": 124.36149597167969,
+          "lineY": 252.66287231445312,
+          "lineHeight": 0.9948883056640625,
+          "animations": 1
+        },
+        {
+          "time": 1155.8999999761581,
+          "surfaceHeight": 124.06687927246094,
+          "lineY": 252.50730895996094,
+          "lineHeight": 0.9925384521484375,
+          "animations": 1
+        },
+        {
+          "time": 1172.6000000238419,
+          "surfaceHeight": 123.94648742675781,
+          "lineY": 252.44375610351562,
+          "lineHeight": 0.9915771484375,
+          "animations": 1
+        },
+        {
+          "time": 1189.199999988079,
+          "surfaceHeight": 124.15499877929688,
+          "lineY": 252.5538330078125,
+          "lineHeight": 0.993255615234375,
+          "animations": 1
+        },
+        {
+          "time": 1205.699999988079,
+          "surfaceHeight": 124.36338806152344,
+          "lineY": 252.6638641357422,
+          "lineHeight": 0.994903564453125,
+          "animations": 1
+        },
+        {
+          "time": 1222.5,
+          "surfaceHeight": 124.57186889648438,
+          "lineY": 252.77395629882812,
+          "lineHeight": 0.9965667724609375,
+          "animations": 1
+        },
+        {
+          "time": 1239,
+          "surfaceHeight": 124.98524475097656,
+          "lineY": 252.99221801757812,
+          "lineHeight": 0.9998779296875,
+          "animations": 1
+        },
+        {
+          "time": 1256,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1272.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1288.8999999761581,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1305.1000000238419,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1321.8999999761581,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1338.8999999761581,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1355.800000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1372.3999999761581,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1388.1000000238419,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1405.6000000238419,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1422.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1438.699999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1455.6000000238419,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1473,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1489,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1506.1000000238419,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1522.6000000238419,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1539.699999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1556.199999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1572.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1589.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1606.1000000238419,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1623.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1639.3999999761581,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1656.1000000238419,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1672.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1689.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1714.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 2
+        },
+        {
+          "time": 1722.8999999761581,
+          "surfaceHeight": 113.45927429199219,
+          "lineY": 246.90647888183594,
+          "lineHeight": 0.907684326171875,
+          "animations": 2
+        },
+        {
+          "time": 1738.6000000238419,
+          "surfaceHeight": 88.01237487792969,
+          "lineY": 233.4705352783203,
+          "lineHeight": 0.7041015625,
+          "animations": 2
+        },
+        {
+          "time": 1755.8999999761581,
+          "surfaceHeight": 59.22587585449219,
+          "lineY": 218.27125549316406,
+          "lineHeight": 0.47381591796875,
+          "animations": 2
+        },
+        {
+          "time": 1772,
+          "surfaceHeight": 32.64637756347656,
+          "lineY": 204.23728942871094,
+          "lineHeight": 0.26116943359375,
+          "animations": 2
+        },
+        {
+          "time": 1789.300000011921,
+          "surfaceHeight": 12.3232421875,
+          "lineY": 193.50668334960938,
+          "lineHeight": 0.09857177734375,
+          "animations": 2
+        },
+        {
+          "time": 1805.8999999761581,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 2
+        },
+        {
+          "time": 1822.800000011921,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 2
+        },
+        {
+          "time": 1839.199999988079,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 2
+        },
+        {
+          "time": 1856,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 2
+        },
+        {
+          "time": 1872.800000011921,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 1
+        },
+        {
+          "time": 1889.5,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 1
+        },
+        {
+          "time": 1905.8999999761581,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 1
+        },
+        {
+          "time": 1922.5,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 1
+        },
+        {
+          "time": 1939.199999988079,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 1
+        },
+        {
+          "time": 1956,
+          "surfaceHeight": 0.6379547119140625,
+          "lineY": 187.3368377685547,
+          "lineHeight": 0.0051116943359375,
+          "animations": 1
+        },
+        {
+          "time": 1972.6000000238419,
+          "surfaceHeight": 0.9325714111328125,
+          "lineY": 187.49240112304688,
+          "lineHeight": 0.0074615478515625,
+          "animations": 1
+        },
+        {
+          "time": 1989.1000000238419,
+          "surfaceHeight": 1.0526885986328125,
+          "lineY": 187.55581665039062,
+          "lineHeight": 0.0084228515625,
+          "animations": 1
+        },
+        {
+          "time": 2005.1000000238419,
+          "surfaceHeight": 0.8454742431640625,
+          "lineY": 187.4464111328125,
+          "lineHeight": 0.0067596435546875,
+          "animations": 1
+        },
+        {
+          "time": 2023,
+          "surfaceHeight": 0.6370086669921875,
+          "lineY": 187.3363494873047,
+          "lineHeight": 0.005096435546875,
+          "animations": 1
+        },
+        {
+          "time": 2041,
+          "surfaceHeight": 0.4298095703125,
+          "lineY": 187.2269287109375,
+          "lineHeight": 0.003448486328125,
+          "animations": 1
+        },
+        {
+          "time": 2056.199999988079,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 1
+        },
+        {
+          "time": 2439.100000023842,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 0
+        },
+        {
+          "time": 2455.199999988079,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 2
+        },
+        {
+          "time": 2472.600000023842,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 0
+        },
+        {
+          "time": 2555.699999988079,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 0
+        },
+        {
+          "time": 2571.899999976158,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 2
+        },
+        {
+          "time": 2589.300000011921,
+          "surfaceHeight": 11.50164794921875,
+          "lineY": 193.0728759765625,
+          "lineHeight": 0.092010498046875,
+          "animations": 2
+        },
+        {
+          "time": 2605.699999988079,
+          "surfaceHeight": 37.105621337890625,
+          "lineY": 206.59176635742188,
+          "lineHeight": 0.296844482421875,
+          "animations": 2
+        },
+        {
+          "time": 2622.699999988079,
+          "surfaceHeight": 65.89212036132812,
+          "lineY": 221.79104614257812,
+          "lineHeight": 0.527130126953125,
+          "animations": 2
+        },
+        {
+          "time": 2639.300000011921,
+          "surfaceHeight": 92.30712890625,
+          "lineY": 235.7381591796875,
+          "lineHeight": 0.73846435546875,
+          "animations": 2
+        },
+        {
+          "time": 2655.899999976158,
+          "surfaceHeight": 112.74876403808594,
+          "lineY": 246.53134155273438,
+          "lineHeight": 0.9019927978515625,
+          "animations": 2
+        },
+        {
+          "time": 2671.600000023842,
+          "surfaceHeight": 126.28250122070312,
+          "lineY": 253.67715454101562,
+          "lineHeight": 1.01025390625,
+          "animations": 2
+        },
+        {
+          "time": 2688.699999988079,
+          "surfaceHeight": 131.25001525878906,
+          "lineY": 256.29998779296875,
+          "lineHeight": 1.04998779296875,
+          "animations": 2
+        },
+        {
+          "time": 2705.399999976158,
+          "surfaceHeight": 131.25001525878906,
+          "lineY": 256.29998779296875,
+          "lineHeight": 1.04998779296875,
+          "animations": 2
+        },
+        {
+          "time": 2722.800000011921,
+          "surfaceHeight": 131.25001525878906,
+          "lineY": 256.29998779296875,
+          "lineHeight": 1.04998779296875,
+          "animations": 1
+        },
+        {
+          "time": 2739.399999976158,
+          "surfaceHeight": 131.25001525878906,
+          "lineY": 256.29998779296875,
+          "lineHeight": 1.04998779296875,
+          "animations": 1
+        },
+        {
+          "time": 2755.899999976158,
+          "surfaceHeight": 131.25001525878906,
+          "lineY": 256.29998779296875,
+          "lineHeight": 1.04998779296875,
+          "animations": 1
+        },
+        {
+          "time": 2771.800000011921,
+          "surfaceHeight": 128.8925018310547,
+          "lineY": 255.05523681640625,
+          "lineHeight": 1.0311279296875,
+          "animations": 1
+        },
+        {
+          "time": 2788.600000023842,
+          "surfaceHeight": 126.85249328613281,
+          "lineY": 253.97811889648438,
+          "lineHeight": 1.0148162841796875,
+          "animations": 1
+        },
+        {
+          "time": 2805.600000023842,
+          "surfaceHeight": 125.38874816894531,
+          "lineY": 253.20526123046875,
+          "lineHeight": 1.00311279296875,
+          "animations": 1
+        },
+        {
+          "time": 2822.600000023842,
+          "surfaceHeight": 124.36087036132812,
+          "lineY": 252.66253662109375,
+          "lineHeight": 0.9948883056640625,
+          "animations": 1
+        },
+        {
+          "time": 2839.300000011921,
+          "surfaceHeight": 124.06800842285156,
+          "lineY": 252.50790405273438,
+          "lineHeight": 0.9925537109375,
+          "animations": 1
+        },
+        {
+          "time": 2855.399999976158,
+          "surfaceHeight": 123.9481201171875,
+          "lineY": 252.44461059570312,
+          "lineHeight": 0.9915771484375,
+          "animations": 1
+        },
+        {
+          "time": 2872.699999988079,
+          "surfaceHeight": 124.15414428710938,
+          "lineY": 252.55337524414062,
+          "lineHeight": 0.9932403564453125,
+          "animations": 1
+        },
+        {
+          "time": 2889.300000011921,
+          "surfaceHeight": 124.36386108398438,
+          "lineY": 252.66412353515625,
+          "lineHeight": 0.9949188232421875,
+          "animations": 1
+        },
+        {
+          "time": 2905.699999988079,
+          "surfaceHeight": 124.57101440429688,
+          "lineY": 252.7734832763672,
+          "lineHeight": 0.9965667724609375,
+          "animations": 1
+        },
+        {
+          "time": 2922.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2937.899999976158,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2955.600000023842,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2972.199999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2988.899999976158,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3005.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3022.199999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3038.600000023842,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3056,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3072.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3089.100000023842,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3105.899999976158,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3122.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3139.199999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3155.800000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3172.600000023842,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3189.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3205.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3222.800000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3229.800000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        }
+      ],
+      "video": "test-results/ui-review/2026-11-28/menu-divider/videos/expressive-normal.webm",
+      "realClock": true
+    },
+    {
+      "name": "standard-normal",
+      "query": "?standard",
+      "reducedMotion": "no-preference",
+      "actionAtMs": 789,
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MDIV-08-contained",
+            "samples": 117
+          },
+          {
+            "rule": "MDIV-08-prev-order",
+            "samples": 117
+          },
+          {
+            "rule": "MDIV-08-next-order",
+            "samples": 117
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 45.69999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "opened": {
+        "line": {
+          "x": 36,
+          "y": 253,
+          "width": 208,
+          "height": 1,
+          "right": 244,
+          "bottom": 254,
+          "display": "block",
+          "color": "rgb(47, 52, 42)",
+          "background": "rgb(174, 180, 166)",
+          "fontSize": "14px",
+          "margin": "8px 12px",
+          "tabIndex": -1,
+          "role": "separator",
+          "ariaOrientation": "horizontal",
+          "clientRects": 1,
+          "hidden": false,
+          "css": "m1eg9qo8 consumer-divider-marker"
+        },
+        "popup": {
+          "x": 20,
+          "y": 191,
+          "width": 240,
+          "height": 125,
+          "right": 260,
+          "bottom": 316,
+          "display": "flex",
+          "color": "rgb(47, 52, 42)",
+          "background": "rgb(242, 245, 234)",
+          "fontSize": "14px",
+          "margin": "0px",
+          "tabIndex": -1,
+          "role": "menu",
+          "ariaOrientation": null,
+          "clientRects": 1,
+          "hidden": false,
+          "css": "m1ry8u9i m38ehex"
+        },
+        "before": {
+          "x": 24,
+          "y": 195,
+          "width": 232,
+          "height": 48,
+          "right": 256,
+          "bottom": 243,
+          "display": "flex",
+          "color": "rgb(47, 52, 42)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px",
+          "margin": "0px",
+          "tabIndex": -1,
+          "role": "menuitem",
+          "ariaOrientation": null,
+          "clientRects": 1,
+          "hidden": false,
+          "css": "m1gepkuw"
+        },
+        "after": {
+          "x": 24,
+          "y": 264,
+          "width": 232,
+          "height": 48,
+          "right": 256,
+          "bottom": 312,
+          "display": "flex",
+          "color": "rgb(47, 52, 42)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px",
+          "margin": "0px",
+          "tabIndex": -1,
+          "role": "menuitem",
+          "ariaOrientation": null,
+          "clientRects": 1,
+          "hidden": false,
+          "css": "m1gepkuw"
+        },
+        "hit": "main-divider",
+        "active": "base-ui-_r_2_",
+        "outlineVariant": "rgb(174, 180, 166)",
+        "pageOverflowX": 0,
+        "popupOverflowX": 0,
+        "ref": "main-separator",
+        "events": [
+          {
+            "event": "focus:main-opener",
+            "at": 832.8000000119209,
+            "focused": "main-opener"
+          },
+          {
+            "event": "main-open:true",
+            "at": 840.1000000238419,
+            "focused": "main-opener"
+          },
+          {
+            "event": "focus:base-ui-_r_2_",
+            "at": 886,
+            "focused": "base-ui-_r_2_"
+          }
+        ]
+      },
+      "frames": 149,
+      "nativeAnimationObserved": true,
+      "distinctIntermediate": 19,
+      "actualPoses": [
+        {
+          "time": 885.5,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 0
+        },
+        {
+          "time": 886.6000000238419,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 0
+        },
+        {
+          "time": 889.8000000119209,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 2
+        },
+        {
+          "time": 906.9000000357628,
+          "surfaceHeight": 16.793243408203125,
+          "lineY": 195.86683654785156,
+          "lineHeight": 0.13433837890625,
+          "animations": 2
+        },
+        {
+          "time": 923.5,
+          "surfaceHeight": 46.608001708984375,
+          "lineY": 211.60902404785156,
+          "lineHeight": 0.37286376953125,
+          "animations": 2
+        },
+        {
+          "time": 939.8000000119209,
+          "surfaceHeight": 74.26600646972656,
+          "lineY": 226.2124481201172,
+          "lineHeight": 0.5941314697265625,
+          "animations": 2
+        },
+        {
+          "time": 956.6000000238419,
+          "surfaceHeight": 94.5318603515625,
+          "lineY": 236.91282653808594,
+          "lineHeight": 0.756256103515625,
+          "animations": 2
+        },
+        {
+          "time": 973.3000000119209,
+          "surfaceHeight": 108.1092529296875,
+          "lineY": 244.08168029785156,
+          "lineHeight": 0.8648834228515625,
+          "animations": 2
+        },
+        {
+          "time": 989.9000000357628,
+          "surfaceHeight": 116.35050964355469,
+          "lineY": 248.43307495117188,
+          "lineHeight": 0.9307861328125,
+          "animations": 2
+        },
+        {
+          "time": 1006.5,
+          "surfaceHeight": 120.87338256835938,
+          "lineY": 250.82113647460938,
+          "lineHeight": 0.9669952392578125,
+          "animations": 2
+        },
+        {
+          "time": 1023.1999999880791,
+          "surfaceHeight": 123.37937927246094,
+          "lineY": 252.14430236816406,
+          "lineHeight": 0.9870452880859375,
+          "animations": 2
+        },
+        {
+          "time": 1040,
+          "surfaceHeight": 124.55500793457031,
+          "lineY": 252.76504516601562,
+          "lineHeight": 0.996429443359375,
+          "animations": 1
+        },
+        {
+          "time": 1056.6000000238419,
+          "surfaceHeight": 125.01998901367188,
+          "lineY": 253.01055908203125,
+          "lineHeight": 1.000152587890625,
+          "animations": 1
+        },
+        {
+          "time": 1073.4000000357628,
+          "surfaceHeight": 125.13375854492188,
+          "lineY": 253.07061767578125,
+          "lineHeight": 1.001068115234375,
+          "animations": 1
+        },
+        {
+          "time": 1089.9000000357628,
+          "surfaceHeight": 125.17875671386719,
+          "lineY": 253.09439086914062,
+          "lineHeight": 1.0014190673828125,
+          "animations": 1
+        },
+        {
+          "time": 1106.6000000238419,
+          "surfaceHeight": 125.15876770019531,
+          "lineY": 253.08383178710938,
+          "lineHeight": 1.0012664794921875,
+          "animations": 1
+        },
+        {
+          "time": 1123.199999988079,
+          "surfaceHeight": 125.13874816894531,
+          "lineY": 253.07325744628906,
+          "lineHeight": 1.0011138916015625,
+          "animations": 1
+        },
+        {
+          "time": 1140.199999988079,
+          "surfaceHeight": 125.11875915527344,
+          "lineY": 253.0626983642578,
+          "lineHeight": 1.000946044921875,
+          "animations": 1
+        },
+        {
+          "time": 1156.699999988079,
+          "surfaceHeight": 125.09873962402344,
+          "lineY": 253.05213928222656,
+          "lineHeight": 1.00079345703125,
+          "animations": 1
+        },
+        {
+          "time": 1173.199999988079,
+          "surfaceHeight": 125.07875061035156,
+          "lineY": 253.0415802001953,
+          "lineHeight": 1.0006256103515625,
+          "animations": 1
+        },
+        {
+          "time": 1190,
+          "surfaceHeight": 125.05999755859375,
+          "lineY": 253.03167724609375,
+          "lineHeight": 1.00048828125,
+          "animations": 1
+        },
+        {
+          "time": 1206.6000000238419,
+          "surfaceHeight": 125.03997802734375,
+          "lineY": 253.0211181640625,
+          "lineHeight": 1.0003204345703125,
+          "animations": 1
+        },
+        {
+          "time": 1223.1000000238419,
+          "surfaceHeight": 125.01998901367188,
+          "lineY": 253.01055908203125,
+          "lineHeight": 1.000152587890625,
+          "animations": 1
+        },
+        {
+          "time": 1239.800000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 1
+        },
+        {
+          "time": 1256.800000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1272.6000000238419,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1289.6000000238419,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1306.1000000238419,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1322.800000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1339.699999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1356.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1373.1000000238419,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1388.9000000357628,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1406.4000000357628,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1423.1000000238419,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1439.800000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1456.4000000357628,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1473.4000000357628,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1489.9000000357628,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1506.6000000238419,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1523.4000000357628,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1539.9000000357628,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1556.4000000357628,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1573.199999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1589.699999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1606.6000000238419,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1623.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1640.1000000238419,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1656.6000000238419,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1673.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1690.1000000238419,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1711,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 2
+        },
+        {
+          "time": 1723.699999988079,
+          "surfaceHeight": 108.26448059082031,
+          "lineY": 244.1636505126953,
+          "lineHeight": 0.866119384765625,
+          "animations": 2
+        },
+        {
+          "time": 1740.1000000238419,
+          "surfaceHeight": 78.27188110351562,
+          "lineY": 228.32754516601562,
+          "lineHeight": 0.6261749267578125,
+          "animations": 2
+        },
+        {
+          "time": 1756.800000011921,
+          "surfaceHeight": 50.92787170410156,
+          "lineY": 213.88992309570312,
+          "lineHeight": 0.40740966796875,
+          "animations": 2
+        },
+        {
+          "time": 1773.4000000357628,
+          "surfaceHeight": 30.503509521484375,
+          "lineY": 203.10585021972656,
+          "lineHeight": 0.2440338134765625,
+          "animations": 2
+        },
+        {
+          "time": 1790.1000000238419,
+          "surfaceHeight": 16.850738525390625,
+          "lineY": 195.89720153808594,
+          "lineHeight": 0.134796142578125,
+          "animations": 2
+        },
+        {
+          "time": 1806.6000000238419,
+          "surfaceHeight": 8.623580932617188,
+          "lineY": 191.55325317382812,
+          "lineHeight": 0.0689849853515625,
+          "animations": 2
+        },
+        {
+          "time": 1823.4000000357628,
+          "surfaceHeight": 4.1132354736328125,
+          "lineY": 189.17178344726562,
+          "lineHeight": 0.0329132080078125,
+          "animations": 2
+        },
+        {
+          "time": 1839.9000000357628,
+          "surfaceHeight": 1.624847412109375,
+          "lineY": 187.85792541503906,
+          "lineHeight": 0.01300048828125,
+          "animations": 2
+        },
+        {
+          "time": 1856.9000000357628,
+          "surfaceHeight": 0.44598388671875,
+          "lineY": 187.2354736328125,
+          "lineHeight": 0.003570556640625,
+          "animations": 1
+        },
+        {
+          "time": 1873.699999988079,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 1
+        },
+        {
+          "time": 1890.1000000238419,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 1
+        },
+        {
+          "time": 1906.6000000238419,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 1
+        },
+        {
+          "time": 1923.199999988079,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 1
+        },
+        {
+          "time": 1940.6000000238419,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 1
+        },
+        {
+          "time": 1957,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 1
+        },
+        {
+          "time": 1973.6000000238419,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 1
+        },
+        {
+          "time": 1990.1000000238419,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 1
+        },
+        {
+          "time": 2006.9000000357628,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 1
+        },
+        {
+          "time": 2023.300000011921,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 1
+        },
+        {
+          "time": 2039.800000011921,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 1
+        },
+        {
+          "time": 2422.699999988079,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 0
+        },
+        {
+          "time": 2439.900000035763,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 2
+        },
+        {
+          "time": 2456.699999988079,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 0
+        },
+        {
+          "time": 2539.699999988079,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 0
+        },
+        {
+          "time": 2556.300000011921,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 2
+        },
+        {
+          "time": 2573.800000011921,
+          "surfaceHeight": 16.793243408203125,
+          "lineY": 195.86683654785156,
+          "lineHeight": 0.13433837890625,
+          "animations": 2
+        },
+        {
+          "time": 2590.199999988079,
+          "surfaceHeight": 46.608001708984375,
+          "lineY": 211.60902404785156,
+          "lineHeight": 0.37286376953125,
+          "animations": 2
+        },
+        {
+          "time": 2607,
+          "surfaceHeight": 74.12136840820312,
+          "lineY": 226.13607788085938,
+          "lineHeight": 0.592987060546875,
+          "animations": 2
+        },
+        {
+          "time": 2623.5,
+          "surfaceHeight": 94.42774963378906,
+          "lineY": 236.85784912109375,
+          "lineHeight": 0.75543212890625,
+          "animations": 2
+        },
+        {
+          "time": 2640.300000011921,
+          "surfaceHeight": 108.16987609863281,
+          "lineY": 244.1136932373047,
+          "lineHeight": 0.8653564453125,
+          "animations": 2
+        },
+        {
+          "time": 2656.900000035763,
+          "surfaceHeight": 116.35050964355469,
+          "lineY": 248.43307495117188,
+          "lineHeight": 0.9307861328125,
+          "animations": 2
+        },
+        {
+          "time": 2673.699999988079,
+          "surfaceHeight": 120.87338256835938,
+          "lineY": 250.82113647460938,
+          "lineHeight": 0.9669952392578125,
+          "animations": 2
+        },
+        {
+          "time": 2690.199999988079,
+          "surfaceHeight": 123.37937927246094,
+          "lineY": 252.14430236816406,
+          "lineHeight": 0.9870452880859375,
+          "animations": 2
+        },
+        {
+          "time": 2707.100000023842,
+          "surfaceHeight": 124.55500793457031,
+          "lineY": 252.76504516601562,
+          "lineHeight": 0.996429443359375,
+          "animations": 1
+        },
+        {
+          "time": 2723.600000023842,
+          "surfaceHeight": 125.01998901367188,
+          "lineY": 253.01055908203125,
+          "lineHeight": 1.000152587890625,
+          "animations": 1
+        },
+        {
+          "time": 2740.199999988079,
+          "surfaceHeight": 125.13250732421875,
+          "lineY": 253.06996154785156,
+          "lineHeight": 1.0010528564453125,
+          "animations": 1
+        },
+        {
+          "time": 2756.699999988079,
+          "surfaceHeight": 125.17875671386719,
+          "lineY": 253.09439086914062,
+          "lineHeight": 1.0014190673828125,
+          "animations": 1
+        },
+        {
+          "time": 2773.5,
+          "surfaceHeight": 125.15876770019531,
+          "lineY": 253.08383178710938,
+          "lineHeight": 1.0012664794921875,
+          "animations": 1
+        },
+        {
+          "time": 2790.100000023842,
+          "surfaceHeight": 125.13874816894531,
+          "lineY": 253.07325744628906,
+          "lineHeight": 1.0011138916015625,
+          "animations": 1
+        },
+        {
+          "time": 2806.800000011921,
+          "surfaceHeight": 125.11875915527344,
+          "lineY": 253.0626983642578,
+          "lineHeight": 1.000946044921875,
+          "animations": 1
+        },
+        {
+          "time": 2823.400000035763,
+          "surfaceHeight": 125.09873962402344,
+          "lineY": 253.05213928222656,
+          "lineHeight": 1.00079345703125,
+          "animations": 1
+        },
+        {
+          "time": 2840.100000023842,
+          "surfaceHeight": 125.08001708984375,
+          "lineY": 253.042236328125,
+          "lineHeight": 1.000640869140625,
+          "animations": 1
+        },
+        {
+          "time": 2856.699999988079,
+          "surfaceHeight": 125.05999755859375,
+          "lineY": 253.03167724609375,
+          "lineHeight": 1.00048828125,
+          "animations": 1
+        },
+        {
+          "time": 2873.300000011921,
+          "surfaceHeight": 125.03997802734375,
+          "lineY": 253.0211181640625,
+          "lineHeight": 1.0003204345703125,
+          "animations": 1
+        },
+        {
+          "time": 2889.900000035763,
+          "surfaceHeight": 125.01998901367188,
+          "lineY": 253.01055908203125,
+          "lineHeight": 1.000152587890625,
+          "animations": 1
+        },
+        {
+          "time": 2906.600000023842,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 1
+        },
+        {
+          "time": 2922.699999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2939.600000023842,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2956.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2972.900000035763,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2989.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3006.199999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3022.900000035763,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3039.600000023842,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3056.400000035763,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3073.400000035763,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3089.699999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3106.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3122.900000035763,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3139.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3156.199999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3172.800000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3189.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3206.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3211.600000023842,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        }
+      ],
+      "video": "test-results/ui-review/2026-11-28/menu-divider/videos/standard-normal.webm",
+      "realClock": true
+    },
+    {
+      "name": "expressive-reduced",
+      "query": "",
+      "reducedMotion": "reduce",
+      "actionAtMs": 799,
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MDIV-08-contained",
+            "samples": 96
+          },
+          {
+            "rule": "MDIV-08-prev-order",
+            "samples": 96
+          },
+          {
+            "rule": "MDIV-08-next-order",
+            "samples": 96
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 45.69999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "opened": {
+        "line": {
+          "x": 36,
+          "y": 253,
+          "width": 208,
+          "height": 1,
+          "right": 244,
+          "bottom": 254,
+          "display": "block",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgb(181, 176, 187)",
+          "fontSize": "14px",
+          "margin": "8px 12px",
+          "tabIndex": -1,
+          "role": "separator",
+          "ariaOrientation": "horizontal",
+          "clientRects": 1,
+          "hidden": false,
+          "css": "m1eg9qo8 consumer-divider-marker"
+        },
+        "popup": {
+          "x": 20,
+          "y": 191,
+          "width": 240,
+          "height": 125,
+          "right": 260,
+          "bottom": 316,
+          "display": "flex",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgb(248, 241, 250)",
+          "fontSize": "14px",
+          "margin": "0px",
+          "tabIndex": -1,
+          "role": "menu",
+          "ariaOrientation": null,
+          "clientRects": 1,
+          "hidden": false,
+          "css": "m1ry8u9i m38ehex"
+        },
+        "before": {
+          "x": 24,
+          "y": 195,
+          "width": 232,
+          "height": 48,
+          "right": 256,
+          "bottom": 243,
+          "display": "flex",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px",
+          "margin": "0px",
+          "tabIndex": -1,
+          "role": "menuitem",
+          "ariaOrientation": null,
+          "clientRects": 1,
+          "hidden": false,
+          "css": "m1gepkuw"
+        },
+        "after": {
+          "x": 24,
+          "y": 264,
+          "width": 232,
+          "height": 48,
+          "right": 256,
+          "bottom": 312,
+          "display": "flex",
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(0, 0, 0, 0)",
+          "fontSize": "14px",
+          "margin": "0px",
+          "tabIndex": -1,
+          "role": "menuitem",
+          "ariaOrientation": null,
+          "clientRects": 1,
+          "hidden": false,
+          "css": "m1gepkuw"
+        },
+        "hit": "main-divider",
+        "active": "base-ui-_r_2_",
+        "outlineVariant": "rgb(181, 176, 187)",
+        "pageOverflowX": 0,
+        "popupOverflowX": 0,
+        "ref": "main-separator",
+        "events": [
+          {
+            "event": "focus:main-opener",
+            "at": 835,
+            "focused": "main-opener"
+          },
+          {
+            "event": "main-open:true",
+            "at": 839.5999999642372,
+            "focused": "main-opener"
+          },
+          {
+            "event": "focus:base-ui-_r_2_",
+            "at": 885.5,
+            "focused": "base-ui-_r_2_"
+          }
+        ]
+      },
+      "frames": 147,
+      "nativeAnimationObserved": false,
+      "distinctIntermediate": 0,
+      "actualPoses": [
+        {
+          "time": 884.8999999761581,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 0
+        },
+        {
+          "time": 886,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 0
+        },
+        {
+          "time": 889,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 905.8999999761581,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 922.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 939.0999999642372,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 955.0999999642372,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 971.8000000119209,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 989.1999999880791,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1005,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1022.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1039.199999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1055.8999999761581,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1072.5999999642372,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1088.5999999642372,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1105.800000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1122.800000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1139.5999999642372,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1156.199999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1173,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1189.800000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1206.3999999761581,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1222.8999999761581,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1239.5999999642372,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1256.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1272.8999999761581,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1289.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1306.0999999642372,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1322.800000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1339.699999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1356.199999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1372.800000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1389.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1406.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1423,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1439.699999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1456.199999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1473.0999999642372,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1489.8999999761581,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1506.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1523,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1539.5999999642372,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1555.3999999761581,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1572.8999999761581,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1589.5999999642372,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1606,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1622.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1639.199999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1656,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1671.800000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1689.3999999761581,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 1709.699999988079,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 0
+        },
+        {
+          "time": 2422.599999964237,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 0
+        },
+        {
+          "time": 2439.300000011921,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 0
+        },
+        {
+          "time": 2522.5,
+          "surfaceHeight": 0.125,
+          "lineY": 187.0659942626953,
+          "lineHeight": 0.001007080078125,
+          "animations": 0
+        },
+        {
+          "time": 2539.199999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2555.899999976158,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2571.899999976158,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2588.599999964237,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2605.399999976158,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2622.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2639.199999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2655.800000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2672.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2689.099999964237,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2705.800000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2723.099999964237,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2739.099999964237,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2756.599999964237,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2773,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2789.599999964237,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2806.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2822,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2839.899999976158,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2856.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2873,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2889.599999964237,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2906.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2922.800000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2939.599999964237,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2956.399999976158,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2973,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 2989.699999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3006.199999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3022.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3039.899999976158,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3056.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3072.5,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3088.699999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3105.399999976158,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3122.899999976158,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3139.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3155.399999976158,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3172.300000011921,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3189.099999964237,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        },
+        {
+          "time": 3194.199999988079,
+          "surfaceHeight": 125,
+          "lineY": 253,
+          "lineHeight": 1,
+          "animations": 0
+        }
+      ],
+      "video": "test-results/ui-review/2026-11-28/menu-divider/videos/expressive-reduced.webm",
+      "realClock": true
+    }
+  ],
+  "firstUiCheckAt": "2026-11-29T18:00:39.076Z",
+  "finishedAt": "2026-11-29T18:01:33.423Z"
+}

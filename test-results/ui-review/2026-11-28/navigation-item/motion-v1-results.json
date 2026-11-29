@@ -1,0 +1,1416 @@
+{
+  "startedAt": "2026-11-29T21:28:00.223Z",
+  "cases": [
+    {
+      "scheme": "expressive",
+      "reduced": false,
+      "dir": "ltr",
+      "engine": "chromium",
+      "slug": "chromium-expressive-normal-ltr",
+      "videoStartedWall": 1795987680469,
+      "fixture": {
+        "marker": "navigation-item-v1",
+        "width": 640,
+        "clientWidth": 640,
+        "errorOverlay": false,
+        "reduced": false
+      },
+      "selectionWallOffset": 1588,
+      "selectionSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-10-item-x",
+            "samples": 52
+          },
+          {
+            "rule": "NI-10-item-y",
+            "samples": 52
+          },
+          {
+            "rule": "NI-10-item-width",
+            "samples": 52
+          },
+          {
+            "rule": "NI-10-item-height",
+            "samples": 52
+          },
+          {
+            "rule": "NI-10-indicator-contained",
+            "samples": 52
+          },
+          {
+            "rule": "NI-10-icon-width",
+            "samples": 52
+          },
+          {
+            "rule": "NI-10-icon-height",
+            "samples": 52
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 27.600000023841858,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "selectionAssertion": "PASS",
+      "selectionIntermediateWidths": [
+        5.16094970703125,
+        16.557266235351562,
+        29.53131103515625,
+        41.29815673828125,
+        50.47113037109375
+      ],
+      "selectionMaximumIndicatorWidth": 61.20707702636719,
+      "selectionFrameCount": 52,
+      "expansionWallOffset": 2419,
+      "expansionSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-12-item-parent",
+            "samples": 48
+          },
+          {
+            "rule": "NI-12-icon-parent",
+            "samples": 48
+          },
+          {
+            "rule": "NI-12-icon-width",
+            "samples": 48
+          },
+          {
+            "rule": "NI-12-icon-height",
+            "samples": 48
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 48.80000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "expansionAssertion": "PASS",
+      "parentWidths": {
+        "min": 96,
+        "max": 201.5,
+        "initial": 96,
+        "final": 197.71875,
+        "distinct": 31,
+        "intermediate": 44
+      },
+      "identityRetained": true,
+      "currentRetained": true,
+      "reverseWallOffset": 3251,
+      "reverseSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-12-item-parent",
+            "samples": 57
+          },
+          {
+            "rule": "NI-12-icon-parent",
+            "samples": 57
+          },
+          {
+            "rule": "NI-12-icon-width",
+            "samples": 57
+          },
+          {
+            "rule": "NI-12-icon-height",
+            "samples": 57
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.599999964237213,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "reverseAssertion": "PASS",
+      "rapidCurrent": "saved",
+      "events": [
+        {
+          "time": 1502.199999988079,
+          "type": "focus",
+          "id": "saved"
+        },
+        {
+          "time": 1503.1000000238419,
+          "type": "click",
+          "id": "saved",
+          "native": "click"
+        },
+        {
+          "time": 1503.199999988079,
+          "type": "change",
+          "value": "saved",
+          "preventedBefore": false
+        },
+        {
+          "time": 2320.800000011921,
+          "type": "focus",
+          "id": "expand"
+        },
+        {
+          "time": 4150.199999988079,
+          "type": "focus",
+          "id": "account"
+        },
+        {
+          "time": 4150.300000011921,
+          "type": "click",
+          "id": "account",
+          "native": "click"
+        },
+        {
+          "time": 4150.300000011921,
+          "type": "change",
+          "value": "account",
+          "preventedBefore": false
+        },
+        {
+          "time": 4184.100000023842,
+          "type": "focus",
+          "id": "home"
+        },
+        {
+          "time": 4184.300000011921,
+          "type": "click",
+          "id": "home",
+          "native": "click"
+        },
+        {
+          "time": 4184.300000011921,
+          "type": "change",
+          "value": "home",
+          "preventedBefore": false
+        },
+        {
+          "time": 4218.699999988079,
+          "type": "focus",
+          "id": "saved"
+        },
+        {
+          "time": 4218.900000035763,
+          "type": "click",
+          "id": "saved",
+          "native": "click"
+        },
+        {
+          "time": 4218.900000035763,
+          "type": "change",
+          "value": "saved",
+          "preventedBefore": false
+        }
+      ],
+      "completedWallOffset": 4325
+    },
+    {
+      "scheme": "expressive",
+      "reduced": true,
+      "dir": "rtl",
+      "engine": "chromium",
+      "slug": "chromium-expressive-reduced-rtl",
+      "videoStartedWall": 1795987684850,
+      "fixture": {
+        "marker": "navigation-item-v1",
+        "width": 640,
+        "clientWidth": 640,
+        "errorOverlay": false,
+        "reduced": true
+      },
+      "selectionWallOffset": 1484,
+      "selectionSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-10-item-x",
+            "samples": 52
+          },
+          {
+            "rule": "NI-10-item-y",
+            "samples": 52
+          },
+          {
+            "rule": "NI-10-item-width",
+            "samples": 52
+          },
+          {
+            "rule": "NI-10-item-height",
+            "samples": 52
+          },
+          {
+            "rule": "NI-10-indicator-contained",
+            "samples": 52
+          },
+          {
+            "rule": "NI-10-icon-width",
+            "samples": 52
+          },
+          {
+            "rule": "NI-10-icon-height",
+            "samples": 52
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 24.69999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "selectionAssertion": "PASS",
+      "selectionIntermediateWidths": [],
+      "selectionMaximumIndicatorWidth": 56,
+      "selectionFrameCount": 52,
+      "expansionWallOffset": 2323,
+      "expansionSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-12-item-parent",
+            "samples": 49
+          },
+          {
+            "rule": "NI-12-icon-parent",
+            "samples": 49
+          },
+          {
+            "rule": "NI-12-icon-width",
+            "samples": 49
+          },
+          {
+            "rule": "NI-12-icon-height",
+            "samples": 49
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 38.80000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "expansionAssertion": "PASS",
+      "parentWidths": {
+        "min": 96,
+        "max": 197.734375,
+        "initial": 96,
+        "final": 197.734375,
+        "distinct": 2,
+        "intermediate": 47
+      },
+      "identityRetained": true,
+      "currentRetained": true,
+      "reverseWallOffset": 3151,
+      "reverseSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-12-item-parent",
+            "samples": 57
+          },
+          {
+            "rule": "NI-12-icon-parent",
+            "samples": 57
+          },
+          {
+            "rule": "NI-12-icon-width",
+            "samples": 57
+          },
+          {
+            "rule": "NI-12-icon-height",
+            "samples": 57
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "reverseAssertion": "PASS",
+      "rapidCurrent": "saved",
+      "events": [
+        {
+          "time": 1461.6000000238419,
+          "type": "focus",
+          "id": "saved"
+        },
+        {
+          "time": 1462.1000000238419,
+          "type": "click",
+          "id": "saved",
+          "native": "click"
+        },
+        {
+          "time": 1462.199999988079,
+          "type": "change",
+          "value": "saved",
+          "preventedBefore": false
+        },
+        {
+          "time": 2287.400000035763,
+          "type": "focus",
+          "id": "expand"
+        },
+        {
+          "time": 4095.600000023842,
+          "type": "focus",
+          "id": "account"
+        },
+        {
+          "time": 4095.699999988079,
+          "type": "click",
+          "id": "account",
+          "native": "click"
+        },
+        {
+          "time": 4095.699999988079,
+          "type": "change",
+          "value": "account",
+          "preventedBefore": false
+        },
+        {
+          "time": 4127.800000011921,
+          "type": "focus",
+          "id": "home"
+        },
+        {
+          "time": 4127.900000035763,
+          "type": "click",
+          "id": "home",
+          "native": "click"
+        },
+        {
+          "time": 4127.900000035763,
+          "type": "change",
+          "value": "home",
+          "preventedBefore": false
+        },
+        {
+          "time": 4162.800000011921,
+          "type": "focus",
+          "id": "saved"
+        },
+        {
+          "time": 4162.900000035763,
+          "type": "click",
+          "id": "saved",
+          "native": "click"
+        },
+        {
+          "time": 4162.900000035763,
+          "type": "change",
+          "value": "saved",
+          "preventedBefore": false
+        }
+      ],
+      "completedWallOffset": 4206
+    },
+    {
+      "scheme": "standard",
+      "reduced": false,
+      "dir": "ltr",
+      "engine": "chromium",
+      "slug": "chromium-standard-normal-ltr",
+      "videoStartedWall": 1795987689125,
+      "fixture": {
+        "marker": "navigation-item-v1",
+        "width": 640,
+        "clientWidth": 640,
+        "errorOverlay": false,
+        "reduced": false
+      },
+      "selectionWallOffset": 1491,
+      "selectionSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-10-item-x",
+            "samples": 52
+          },
+          {
+            "rule": "NI-10-item-y",
+            "samples": 52
+          },
+          {
+            "rule": "NI-10-item-width",
+            "samples": 52
+          },
+          {
+            "rule": "NI-10-item-height",
+            "samples": 52
+          },
+          {
+            "rule": "NI-10-indicator-contained",
+            "samples": 52
+          },
+          {
+            "rule": "NI-10-icon-width",
+            "samples": 52
+          },
+          {
+            "rule": "NI-10-icon-height",
+            "samples": 52
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.599999964237213,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "selectionAssertion": "PASS",
+      "selectionIntermediateWidths": [
+        7.5081634521484375,
+        20.945602416992188,
+        33.25819396972656,
+        42.3409423828125,
+        48.427490234375,
+        52.13909912109375,
+        54.14942932128906,
+        55.27284240722656
+      ],
+      "selectionMaximumIndicatorWidth": 56.08001708984375,
+      "selectionFrameCount": 52,
+      "expansionWallOffset": 2285,
+      "expansionSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-12-item-parent",
+            "samples": 49
+          },
+          {
+            "rule": "NI-12-icon-parent",
+            "samples": 49
+          },
+          {
+            "rule": "NI-12-icon-width",
+            "samples": 49
+          },
+          {
+            "rule": "NI-12-icon-height",
+            "samples": 49
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 34.59999996423721,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "expansionAssertion": "PASS",
+      "parentWidths": {
+        "min": 96,
+        "max": 198.03125,
+        "initial": 96,
+        "final": 197.71875,
+        "distinct": 26,
+        "intermediate": 45
+      },
+      "identityRetained": true,
+      "currentRetained": true,
+      "reverseWallOffset": 3116,
+      "reverseSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-12-item-parent",
+            "samples": 57
+          },
+          {
+            "rule": "NI-12-icon-parent",
+            "samples": 57
+          },
+          {
+            "rule": "NI-12-icon-width",
+            "samples": 57
+          },
+          {
+            "rule": "NI-12-icon-height",
+            "samples": 57
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.69999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "reverseAssertion": "PASS",
+      "rapidCurrent": "saved",
+      "events": [
+        {
+          "time": 1448.5,
+          "type": "focus",
+          "id": "saved"
+        },
+        {
+          "time": 1448.800000011921,
+          "type": "click",
+          "id": "saved",
+          "native": "click"
+        },
+        {
+          "time": 1448.8999999761581,
+          "type": "change",
+          "value": "saved",
+          "preventedBefore": false
+        },
+        {
+          "time": 2237.399999976158,
+          "type": "focus",
+          "id": "expand"
+        },
+        {
+          "time": 4057.800000011921,
+          "type": "focus",
+          "id": "account"
+        },
+        {
+          "time": 4057.899999976158,
+          "type": "click",
+          "id": "account",
+          "native": "click"
+        },
+        {
+          "time": 4057.899999976158,
+          "type": "change",
+          "value": "account",
+          "preventedBefore": false
+        },
+        {
+          "time": 4092.5,
+          "type": "focus",
+          "id": "home"
+        },
+        {
+          "time": 4092.599999964237,
+          "type": "click",
+          "id": "home",
+          "native": "click"
+        },
+        {
+          "time": 4092.599999964237,
+          "type": "change",
+          "value": "home",
+          "preventedBefore": false
+        },
+        {
+          "time": 4125.699999988079,
+          "type": "focus",
+          "id": "saved"
+        },
+        {
+          "time": 4125.800000011921,
+          "type": "click",
+          "id": "saved",
+          "native": "click"
+        },
+        {
+          "time": 4125.800000011921,
+          "type": "change",
+          "value": "saved",
+          "preventedBefore": false
+        }
+      ],
+      "completedWallOffset": 4178
+    },
+    {
+      "scheme": "expressive",
+      "reduced": false,
+      "dir": "ltr",
+      "engine": "firefox",
+      "slug": "firefox-expressive-normal-ltr",
+      "videoStartedWall": 1795987693937,
+      "fixture": {
+        "marker": "navigation-item-v1",
+        "width": 640,
+        "clientWidth": 640,
+        "errorOverlay": false,
+        "reduced": false
+      },
+      "selectionWallOffset": 2003,
+      "selectionSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-10-item-x",
+            "samples": 103
+          },
+          {
+            "rule": "NI-10-item-y",
+            "samples": 103
+          },
+          {
+            "rule": "NI-10-item-width",
+            "samples": 103
+          },
+          {
+            "rule": "NI-10-item-height",
+            "samples": 103
+          },
+          {
+            "rule": "NI-10-indicator-contained",
+            "samples": 103
+          },
+          {
+            "rule": "NI-10-icon-width",
+            "samples": 103
+          },
+          {
+            "rule": "NI-10-icon-height",
+            "samples": 103
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 13,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "selectionAssertion": "PASS",
+      "selectionIntermediateWidths": [
+        1.433319091796875,
+        5.1833343505859375,
+        10.350006103515625,
+        16.566680908203125,
+        23.0333251953125,
+        29.51666259765625,
+        35.70001220703125,
+        41.31666564941406,
+        46.26666259765625,
+        50.4666748046875,
+        53.899993896484375
+      ],
+      "selectionMaximumIndicatorWidth": 61.2833251953125,
+      "selectionFrameCount": 103,
+      "expansionWallOffset": 2911,
+      "expansionSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-12-item-parent",
+            "samples": 95
+          },
+          {
+            "rule": "NI-12-icon-parent",
+            "samples": 95
+          },
+          {
+            "rule": "NI-12-icon-width",
+            "samples": 95
+          },
+          {
+            "rule": "NI-12-icon-height",
+            "samples": 95
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "expansionAssertion": "PASS",
+      "parentWidths": {
+        "min": 96,
+        "max": 199.9499969482422,
+        "initial": 96,
+        "final": 197.6999969482422,
+        "distinct": 60,
+        "intermediate": 91
+      },
+      "identityRetained": true,
+      "currentRetained": true,
+      "reverseWallOffset": 3844,
+      "reverseSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-12-item-parent",
+            "samples": 110
+          },
+          {
+            "rule": "NI-12-icon-parent",
+            "samples": 110
+          },
+          {
+            "rule": "NI-12-icon-width",
+            "samples": 110
+          },
+          {
+            "rule": "NI-12-icon-height",
+            "samples": 110
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "reverseAssertion": "PASS",
+      "rapidCurrent": "saved",
+      "events": [
+        {
+          "time": 1666,
+          "type": "focus",
+          "id": "saved"
+        },
+        {
+          "time": 1668,
+          "type": "click",
+          "id": "saved",
+          "native": "click"
+        },
+        {
+          "time": 1668,
+          "type": "change",
+          "value": "saved",
+          "preventedBefore": false
+        },
+        {
+          "time": 2560,
+          "type": "focus",
+          "id": "expand"
+        },
+        {
+          "time": 4517,
+          "type": "focus",
+          "id": "account"
+        },
+        {
+          "time": 4518,
+          "type": "click",
+          "id": "account",
+          "native": "click"
+        },
+        {
+          "time": 4518,
+          "type": "change",
+          "value": "account",
+          "preventedBefore": false
+        },
+        {
+          "time": 4542,
+          "type": "focus",
+          "id": "home"
+        },
+        {
+          "time": 4543,
+          "type": "click",
+          "id": "home",
+          "native": "click"
+        },
+        {
+          "time": 4543,
+          "type": "change",
+          "value": "home",
+          "preventedBefore": false
+        },
+        {
+          "time": 4568,
+          "type": "focus",
+          "id": "saved"
+        },
+        {
+          "time": 4568,
+          "type": "click",
+          "id": "saved",
+          "native": "click"
+        },
+        {
+          "time": 4568,
+          "type": "change",
+          "value": "saved",
+          "preventedBefore": false
+        }
+      ],
+      "completedWallOffset": 4933
+    },
+    {
+      "scheme": "expressive",
+      "reduced": true,
+      "dir": "rtl",
+      "engine": "firefox",
+      "slug": "firefox-expressive-reduced-rtl",
+      "videoStartedWall": 1795987698942,
+      "fixture": {
+        "marker": "navigation-item-v1",
+        "width": 640,
+        "clientWidth": 640,
+        "errorOverlay": false,
+        "reduced": true
+      },
+      "selectionWallOffset": 1651,
+      "selectionSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-10-item-x",
+            "samples": 102
+          },
+          {
+            "rule": "NI-10-item-y",
+            "samples": 102
+          },
+          {
+            "rule": "NI-10-item-width",
+            "samples": 102
+          },
+          {
+            "rule": "NI-10-item-height",
+            "samples": 102
+          },
+          {
+            "rule": "NI-10-indicator-contained",
+            "samples": 102
+          },
+          {
+            "rule": "NI-10-icon-width",
+            "samples": 102
+          },
+          {
+            "rule": "NI-10-icon-height",
+            "samples": 102
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 11,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "selectionAssertion": "PASS",
+      "selectionIntermediateWidths": [],
+      "selectionMaximumIndicatorWidth": 56,
+      "selectionFrameCount": 102,
+      "expansionWallOffset": 2567,
+      "expansionSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-12-item-parent",
+            "samples": 94
+          },
+          {
+            "rule": "NI-12-icon-parent",
+            "samples": 94
+          },
+          {
+            "rule": "NI-12-icon-width",
+            "samples": 94
+          },
+          {
+            "rule": "NI-12-icon-height",
+            "samples": 94
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 12,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "expansionAssertion": "PASS",
+      "parentWidths": {
+        "min": 96,
+        "max": 197.6999969482422,
+        "initial": 96,
+        "final": 197.6999969482422,
+        "distinct": 2,
+        "intermediate": 91
+      },
+      "identityRetained": true,
+      "currentRetained": true,
+      "reverseWallOffset": 3468,
+      "reverseSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-12-item-parent",
+            "samples": 110
+          },
+          {
+            "rule": "NI-12-icon-parent",
+            "samples": 110
+          },
+          {
+            "rule": "NI-12-icon-width",
+            "samples": 110
+          },
+          {
+            "rule": "NI-12-icon-height",
+            "samples": 110
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "reverseAssertion": "PASS",
+      "rapidCurrent": "saved",
+      "events": [
+        {
+          "time": 1545,
+          "type": "focus",
+          "id": "saved"
+        },
+        {
+          "time": 1547,
+          "type": "click",
+          "id": "saved",
+          "native": "click"
+        },
+        {
+          "time": 1548,
+          "type": "change",
+          "value": "saved",
+          "preventedBefore": false
+        },
+        {
+          "time": 2445,
+          "type": "focus",
+          "id": "expand"
+        },
+        {
+          "time": 4371,
+          "type": "focus",
+          "id": "account"
+        },
+        {
+          "time": 4372,
+          "type": "click",
+          "id": "account",
+          "native": "click"
+        },
+        {
+          "time": 4372,
+          "type": "change",
+          "value": "account",
+          "preventedBefore": false
+        },
+        {
+          "time": 4395,
+          "type": "focus",
+          "id": "home"
+        },
+        {
+          "time": 4396,
+          "type": "click",
+          "id": "home",
+          "native": "click"
+        },
+        {
+          "time": 4396,
+          "type": "change",
+          "value": "home",
+          "preventedBefore": false
+        },
+        {
+          "time": 4420,
+          "type": "focus",
+          "id": "saved"
+        },
+        {
+          "time": 4420,
+          "type": "click",
+          "id": "saved",
+          "native": "click"
+        },
+        {
+          "time": 4420,
+          "type": "change",
+          "value": "saved",
+          "preventedBefore": false
+        }
+      ],
+      "completedWallOffset": 4551
+    },
+    {
+      "scheme": "expressive",
+      "reduced": false,
+      "dir": "ltr",
+      "engine": "webkit",
+      "slug": "webkit-expressive-normal-ltr",
+      "videoStartedWall": 1795987704035,
+      "fixture": {
+        "marker": "navigation-item-v1",
+        "width": 640,
+        "clientWidth": 640,
+        "errorOverlay": false,
+        "reduced": false
+      },
+      "selectionWallOffset": 2092,
+      "selectionSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-10-item-x",
+            "samples": 53
+          },
+          {
+            "rule": "NI-10-item-y",
+            "samples": 53
+          },
+          {
+            "rule": "NI-10-item-width",
+            "samples": 53
+          },
+          {
+            "rule": "NI-10-item-height",
+            "samples": 53
+          },
+          {
+            "rule": "NI-10-indicator-contained",
+            "samples": 53
+          },
+          {
+            "rule": "NI-10-icon-width",
+            "samples": 53
+          },
+          {
+            "rule": "NI-10-icon-height",
+            "samples": 53
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 29,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "selectionAssertion": "PASS",
+      "selectionIntermediateWidths": [
+        4.2711944580078125,
+        15.527114868164062,
+        27.95733642578125,
+        40.88999938964844,
+        49.84260177612305
+      ],
+      "selectionMaximumIndicatorWidth": 61.1830940246582,
+      "selectionFrameCount": 53,
+      "expansionWallOffset": 2863,
+      "expansionSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-12-item-parent",
+            "samples": 49
+          },
+          {
+            "rule": "NI-12-icon-parent",
+            "samples": 49
+          },
+          {
+            "rule": "NI-12-icon-width",
+            "samples": 49
+          },
+          {
+            "rule": "NI-12-icon-height",
+            "samples": 49
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 23,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "expansionAssertion": "PASS",
+      "parentWidths": {
+        "min": 96,
+        "max": 198.421875,
+        "initial": 96,
+        "final": 197.71875,
+        "distinct": 28,
+        "intermediate": 46
+      },
+      "identityRetained": true,
+      "currentRetained": true,
+      "reverseWallOffset": 3697,
+      "reverseSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-12-item-parent",
+            "samples": 60
+          },
+          {
+            "rule": "NI-12-icon-parent",
+            "samples": 60
+          },
+          {
+            "rule": "NI-12-icon-width",
+            "samples": 60
+          },
+          {
+            "rule": "NI-12-icon-height",
+            "samples": 60
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 23,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "reverseAssertion": "PASS",
+      "rapidCurrent": "saved",
+      "events": [
+        {
+          "time": 1741,
+          "type": "focus",
+          "id": "saved"
+        },
+        {
+          "time": 1742,
+          "type": "click",
+          "id": "saved",
+          "native": "click"
+        },
+        {
+          "time": 1742,
+          "type": "change",
+          "value": "saved",
+          "preventedBefore": false
+        },
+        {
+          "time": 4307,
+          "type": "focus",
+          "id": "account"
+        },
+        {
+          "time": 4307,
+          "type": "click",
+          "id": "account",
+          "native": "click"
+        },
+        {
+          "time": 4307,
+          "type": "change",
+          "value": "account",
+          "preventedBefore": false
+        },
+        {
+          "time": 4357,
+          "type": "focus",
+          "id": "home"
+        },
+        {
+          "time": 4358,
+          "type": "click",
+          "id": "home",
+          "native": "click"
+        },
+        {
+          "time": 4358,
+          "type": "change",
+          "value": "home",
+          "preventedBefore": false
+        },
+        {
+          "time": 4404,
+          "type": "focus",
+          "id": "saved"
+        },
+        {
+          "time": 4406,
+          "type": "click",
+          "id": "saved",
+          "native": "click"
+        },
+        {
+          "time": 4406,
+          "type": "change",
+          "value": "saved",
+          "preventedBefore": false
+        }
+      ],
+      "completedWallOffset": 4768
+    },
+    {
+      "scheme": "expressive",
+      "reduced": true,
+      "dir": "rtl",
+      "engine": "webkit",
+      "slug": "webkit-expressive-reduced-rtl",
+      "videoStartedWall": 1795987708878,
+      "fixture": {
+        "marker": "navigation-item-v1",
+        "width": 640,
+        "clientWidth": 640,
+        "errorOverlay": false,
+        "reduced": true
+      },
+      "selectionWallOffset": 1762,
+      "selectionSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-10-item-x",
+            "samples": 54
+          },
+          {
+            "rule": "NI-10-item-y",
+            "samples": 54
+          },
+          {
+            "rule": "NI-10-item-width",
+            "samples": 54
+          },
+          {
+            "rule": "NI-10-item-height",
+            "samples": 54
+          },
+          {
+            "rule": "NI-10-indicator-contained",
+            "samples": 54
+          },
+          {
+            "rule": "NI-10-icon-width",
+            "samples": 54
+          },
+          {
+            "rule": "NI-10-icon-height",
+            "samples": 54
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 26,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "selectionAssertion": "PASS",
+      "selectionIntermediateWidths": [],
+      "selectionMaximumIndicatorWidth": 56,
+      "selectionFrameCount": 54,
+      "expansionWallOffset": 2569,
+      "expansionSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-12-item-parent",
+            "samples": 50
+          },
+          {
+            "rule": "NI-12-icon-parent",
+            "samples": 50
+          },
+          {
+            "rule": "NI-12-icon-width",
+            "samples": 50
+          },
+          {
+            "rule": "NI-12-icon-height",
+            "samples": 50
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 22,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "expansionAssertion": "PASS",
+      "parentWidths": {
+        "min": 96,
+        "max": 197.71875,
+        "initial": 96,
+        "final": 197.71875,
+        "distinct": 2,
+        "intermediate": 46
+      },
+      "identityRetained": true,
+      "currentRetained": true,
+      "reverseWallOffset": 3391,
+      "reverseSpatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "NI-12-item-parent",
+            "samples": 61
+          },
+          {
+            "rule": "NI-12-icon-parent",
+            "samples": 61
+          },
+          {
+            "rule": "NI-12-icon-width",
+            "samples": 61
+          },
+          {
+            "rule": "NI-12-icon-height",
+            "samples": 61
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 27,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "reverseAssertion": "PASS",
+      "rapidCurrent": "saved",
+      "events": [
+        {
+          "time": 1618,
+          "type": "focus",
+          "id": "saved"
+        },
+        {
+          "time": 1619,
+          "type": "click",
+          "id": "saved",
+          "native": "click"
+        },
+        {
+          "time": 1619,
+          "type": "change",
+          "value": "saved",
+          "preventedBefore": false
+        },
+        {
+          "time": 4225,
+          "type": "focus",
+          "id": "account"
+        },
+        {
+          "time": 4226,
+          "type": "click",
+          "id": "account",
+          "native": "click"
+        },
+        {
+          "time": 4226,
+          "type": "change",
+          "value": "account",
+          "preventedBefore": false
+        },
+        {
+          "time": 4267,
+          "type": "focus",
+          "id": "home"
+        },
+        {
+          "time": 4268,
+          "type": "click",
+          "id": "home",
+          "native": "click"
+        },
+        {
+          "time": 4268,
+          "type": "change",
+          "value": "home",
+          "preventedBefore": false
+        },
+        {
+          "time": 4314,
+          "type": "focus",
+          "id": "saved"
+        },
+        {
+          "time": 4314,
+          "type": "click",
+          "id": "saved",
+          "native": "click"
+        },
+        {
+          "time": 4314,
+          "type": "change",
+          "value": "saved",
+          "preventedBefore": false
+        }
+      ],
+      "completedWallOffset": 4480
+    }
+  ],
+  "errors": [],
+  "completedAt": "2026-11-29T21:28:33.452Z"
+}

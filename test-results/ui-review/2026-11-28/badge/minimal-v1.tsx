@@ -1,0 +1,3 @@
+import React,{useState} from 'react';import {createRoot} from 'react-dom/client';
+import {Badge} from '@flaut-travel/react-md3e/badge';import {ThemeProvider} from '@flaut-travel/react-md3e/theme-provider';
+function App(){const [hidden,setHidden]=useState(false);return <ThemeProvider data-harness-version="badge-minimal-v1" style={{padding:40}}><h1>Minimal Badge observer control</h1><button id="toggle" onClick={()=>setHidden(v=>!v)}>Toggle</button><div id="cell" style={{padding:40,margin:20}}><Badge badgeContent={7} invisible={hidden} id="badge"><svg width="24" height="24" aria-hidden="true"><rect width="24" height="24" fill="currentColor"/></svg></Badge></div><span>Following text</span></ThemeProvider>};createRoot(document.getElementById('root')!).render(<App/>);

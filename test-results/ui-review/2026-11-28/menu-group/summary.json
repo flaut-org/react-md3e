@@ -1,0 +1,317 @@
+{
+  "component": "MenuGroup",
+  "slug": "menu-group",
+  "result": "FAIL",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "discoverySavedAt": "2026-11-29T18:21:17.672Z",
+  "firstUiCheckAt": "2026-11-29T18:24:32.944Z",
+  "completedAt": "2026-11-29T18:39:53.596Z",
+  "inventoryVersion": "v1+A1-A6",
+  "inventorySha256": "96f10346f3736e8d1ee2f18bedcc73eab02bae12f0a8c49e68ce73557104d159",
+  "environment": {
+    "node": "v26.13.1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "osRelease": "27.2.0",
+    "playwright": "1.64.1"
+  },
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "MG-S1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/audit.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/dom-props.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/validation.json"
+      ],
+      "limits": "Native hidden fails; named string/rich/zero/ARIA labels, props/ref and caption updates pass in tested scope. No own form/value/reset API."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "MG-I1",
+        "MG-S1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/audit.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/followups.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/validation.json"
+      ],
+      "limits": "Hidden child remains actionable; ordinary caption press is inert, one action per input,3cycles preserve two named groups."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "MG-G1",
+        "MG-G2",
+        "MG-V1",
+        "MG-L2"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-hidden.png",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-themes-final.png",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-reflow-final.png",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/checks.json"
+      ],
+      "limits": "Viewed states confirm hidden exposure and localized caption overflow. Current live/pinned padding parity unresolved; no baseline/Figma parity."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "PASS",
+      "invariantIds": [
+        "MG-M1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/checks.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/motion-analysis.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-motion-no-preference.png",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-motion-reduce.png"
+      ],
+      "limits": "Bounded Chromium real-clock parent integration only; no own animation/state machine, no velocity/sub-frame or other-engine motion claim."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "invariantIds": [
+        "MG-L1",
+        "MG-L2",
+        "MG-M1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/checks.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/reflow.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-boundaries.png"
+      ],
+      "limits": "Breakable200% captions and coupled motion pass; long unbroken caption adds horizontal overflow to vertically scrolling menu."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "invariantIds": [
+        "MG-S1",
+        "MG-L2",
+        "MG-V1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/audit.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/followups.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/reflow.json"
+      ],
+      "limits": "Scoped WCAG-tag axe scans in3engines have0violations; manual native hidden/AX exposure and reflow fail. Physical AT not tested."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "invariantIds": [
+        "MG-I1",
+        "MG-S1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/audit.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/followups.json"
+      ],
+      "limits": "Fresh keyboard-first3engines cross group boundary without caption stop and exit after settling. Hidden commands incorrectly focus/activate."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "FAIL",
+      "invariantIds": [
+        "MG-I1",
+        "MG-S1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/audit.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/validation.json"
+      ],
+      "limits": "Actual Chromium emulated taps preserve inert caption and invoke normal command once; hidden child also invokes once. Physical devices unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "invariantIds": [
+        "MG-L1",
+        "MG-L2"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/audit.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/validation.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/reflow.json"
+      ],
+      "limits": "320wide,240short,200% text,1024→320open resize tested; caption-induced two-axis overflow is confirmed."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "invariantIds": [
+        "MG-X1",
+        "MG-S1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/followups.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/dom-props.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/production.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/production-followup.json"
+      ],
+      "limits": "Named groups work through constrained transformed/hidden ancestor within alertdialog; command closes menu and retains parent. Native hidden integration fails."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "MG-V1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/audit.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/validation.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-themes-final.png"
+      ],
+      "limits": "Light/dark standard/vibrant, custom brand/RTL and Chromium/Firefox forced colors sampled. WebKit real UA forced-color substitution unsupported by native control; no all-platform forced-color PASS."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "invariantIds": [
+        "MG-G1",
+        "MG-L1",
+        "MG-V1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/audit.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-boundaries.png",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-states.png"
+      ],
+      "limits": "Inherited RTL group/caption alignment and Arabic200% breakable text preserved. No independent directional key behavior owned by this static group."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "invariantIds": [
+        "MG-X1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/production.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/production-followup.json"
+      ],
+      "limits": "Real productionNext server-authored composition:HTML200, browser groups/names/action, no hydration errors. Popup mounts client-side as documented."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "invariantIds": [
+        "MG-X1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/production.json"
+      ],
+      "limits": "Actual Next text/x-component200 includes MenuGroup client reference and server-authored grouped children. Client boundary preserved; pure server execution/streaming of the group itself is not claimed."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "invariantIds": [
+        "MG-S1",
+        "MG-L2",
+        "MG-X1"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/audit.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/followups.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/validation.json",
+        "test-results/ui-review/2026-11-28/menu-group/artifacts/reflow.json"
+      ],
+      "limits": "Actual Chromium156.0.8078.4/Firefox157.0/WebKit27.2 on macOSarm64; both defects reproduce. No realSafari/iOS/Android/Linux/CI claim."
+    }
+  ],
+  "findingsCount": 2,
+  "confirmedFindings": 2,
+  "proposedFindings": 0,
+  "methodologyGaps": [
+    "Initial keyboard-fresh label was inaccurate because pointer entry occurred first; preserved and replaced with fresh contexts.",
+    "Initial nested role=dialog locator was wrong for actual alertdialog; preserved and rerun via exact testid.",
+    "PIL and ffmpeg1011 VP9 extraction unavailable; preserved failures, unchanged native videos extracted with1013 and viewed."
+  ],
+  "unverified": [
+    "Latest official group-padding numerical parity remains UNVERIFIED: live table2dp versus pinned SegmentedMenuTokens4dp versus pinned runtime default vertical2dp; public4px contract is satisfied.",
+    "WebKit forced-colors emulation matches the media query but CSS.supports(forced-color-adjust,none)=false and native auto/none controls do not demonstrate real UA color substitution.",
+    "Physical touch devices, screen readers/other AT, realSafari/iOS/Android, Linux visual baseline/CI, human baseline signoff and Figma parity were not executed.",
+    "Only one representative Chromium normal/reduced parent-motion pair; no independent parent Menu exhaustiveness, velocity preservation or sub-frame guarantee.",
+    "No product fixes, tests, thresholds, baselines or shared service changes; no post-fix independent re-verification can be claimed.",
+    "An enlarged Button trigger overflow was observed outside MenuGroup ownership and routed to the parent as an unconfirmed discovery gap."
+  ],
+  "limits": [
+    "Latest official group-padding numerical parity remains UNVERIFIED: live table2dp versus pinned SegmentedMenuTokens4dp versus pinned runtime default vertical2dp; public4px contract is satisfied.",
+    "WebKit forced-colors emulation matches the media query but CSS.supports(forced-color-adjust,none)=false and native auto/none controls do not demonstrate real UA color substitution.",
+    "Physical touch devices, screen readers/other AT, realSafari/iOS/Android, Linux visual baseline/CI, human baseline signoff and Figma parity were not executed.",
+    "Only one representative Chromium normal/reduced parent-motion pair; no independent parent Menu exhaustiveness, velocity preservation or sub-frame guarantee.",
+    "No product fixes, tests, thresholds, baselines or shared service changes; no post-fix independent re-verification can be claimed.",
+    "An enlarged Button trigger overflow was observed outside MenuGroup ownership and routed to the parent as an unconfirmed discovery gap."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-states.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-hidden.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-boundaries.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-motion-no-preference.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-motion-reduce.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/production-groups.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/chromium-followup-unbroken.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/chromium-followup-nested.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/chromium-storybook.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-themes-final.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-reflow-final.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/native-no-preference-3.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/native-no-preference-6.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/chromium-hidden.png"
+  ],
+  "actuallyViewedImages": [
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-states.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-hidden.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-boundaries.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-motion-no-preference.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-motion-reduce.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/production-groups.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/chromium-followup-unbroken.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/chromium-followup-nested.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/chromium-storybook.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-themes-final.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-reflow-final.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/native-no-preference-3.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/native-no-preference-6.png",
+    "test-results/ui-review/2026-11-28/menu-group/artifacts/chromium-hidden.png"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/menu-group/source-access-control.json"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/menu-group/source-local/"
+  ],
+  "ownedBrowsersClosed": true,
+  "sourceAccess": "Official MD3 exact pages read in realChromium, expanded Common table; pinned AndroidX HTTPS200; accessibleW3C standards. Figma not consulted.",
+  "scenarioCounts": {
+    "main": 35,
+    "discriminatingFollowups": 8,
+    "validation": 8,
+    "shortReflowControls": 4,
+    "motionPairs": 1,
+    "productionNext": 1
+  },
+  "noBaselineSignoff": true
+}

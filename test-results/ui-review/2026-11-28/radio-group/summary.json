@@ -1,0 +1,251 @@
+{
+  "component": "RadioGroup",
+  "slug": "radio-group",
+  "overall": "FAIL",
+  "discoverySavedAt": "2026-11-28T23:43:37.003Z",
+  "firstUiCheckAt": "2026-11-28T23:47:07.341Z",
+  "completedAt": "2026-11-29T00:03:24.520Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "results-all.json",
+        "followups.json",
+        "proof-reset.png"
+      ],
+      "limits": "RG-01/02/04 ordinary modes/cancellation/forms pass; RG-05 native reset and fieldset fail."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": [
+        "focus-controls.json",
+        "followups.json",
+        "proof-reentry.png"
+      ],
+      "limits": "RG-06 read-only re-entry and RG-05 disabled fieldset fail; rapid keys and group restrictions work."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "visual-contact.png",
+        "proof-hidden.png",
+        "proof-reset.png"
+      ],
+      "limits": "Viewed states/readability pass for shown themes/layouts; hidden visibility and reset visual/native contradiction fail. No Figma/baseline parity."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "evidence": [
+        "visual-motion-results.json",
+        "reduced-rerun.json",
+        "native-reduced-contact.png"
+      ],
+      "limits": "RG-14 finite reduced dot fade fails all 6 cases; RG-09 first Chromium expressive normal spatial interval UNVERIFIED after50.7 ms gap."
+    },
+    {
+      "category": "Layout stability",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "visual-motion-results.json",
+        "native-normal-contact.png"
+      ],
+      "limits": "No sampled geometry violations;11/12 paired records adequate, but first Chromium expressive normal gap50.7 ms exceeds fixed50 ms. Native video viewed; no sub-frame/unsampled-interval PASS."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "results-all.json",
+        "focus-controls.json",
+        "proof-hidden.png"
+      ],
+      "limits": "Axe0 in all 3; labels/group required/readonly/disabled metadata and explicit descriptions observed. Hidden/fieldset/re-entry fail; AT and full WCAG remain unverified."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": [
+        "focus-controls.json",
+        "boundary-checks.json",
+        "followups.json"
+      ],
+      "limits": "Actual pointer/keyboard entry/exit, arrows/wrap/disabled skip/Space/cancel tested all 3. Checked re-entry after readonly focus fails; native WebKit button tab policy controlled with text sentinels."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": [
+        "visual-motion-results.json",
+        "visual-contact.png"
+      ],
+      "limits": "Narrow PASS: real emulated taps choose B at asserted390px CSS viewport in all 3. Firefox uses hasTouch without unsupported isMobile. Physical devices and all disabled/cancel touch permutations unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": [
+        "visual-motion-results.json",
+        "chromium-narrow-row-rtl-large.png",
+        "followups.json"
+      ],
+      "limits": "Narrow PASS:320/390/1000CSSpx, resize700/720/900px heights,180px constrained row/column+200% type, RTL and260×120 scroll/transformed parent. Arbitrary consumer clipping/zoom devices not exhaustive."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "results-all.json",
+        "followups.json",
+        "nested-overlay.png"
+      ],
+      "limits": "Nested Dialog+Popover independent selection, external form/required and scroll parent pass; native reset/fieldset/hidden fail."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidence": [
+        "visual-contact.png",
+        "contrast.json",
+        "visual-motion-results.json"
+      ],
+      "limits": "Narrow PASS: material light/dark all 3, explicit scheme selection and Chromium forced colors; detailed Radio leaf state parity, other brands and forced colors other engines unverified. Reduced-motion contract separately FAIL."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": [
+        "results-all.json",
+        "visual-motion-results.json",
+        "chromium-narrow-row-rtl-large.png"
+      ],
+      "limits": "Explicit dir=rtl row physical Left→next/Right→previous and constrained translated layout tested all 3. Inherited-direction-only navigation not claimed."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "results-all.json",
+        "ssr-nojs.png",
+        "node-server-boundary.json"
+      ],
+      "limits": "Narrow PASS: production selection-controls with JS disabled then hydrated selection and no mismatch all 3. Explicit server labels; arbitrary consumer hydration not exhaustive."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "node-server-boundary.json",
+        "results-all.json"
+      ],
+      "limits": "Narrow PASS: built public native-Node import/render, preserved client directives, actual RSC parent/streamed selection fixture all 3. No new global package/build validation or arbitrary styled factories."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "results-all.json",
+        "visual-motion-results.json",
+        "focus-controls.json"
+      ],
+      "limits": "Actual Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2 on macOS arm64 tested. Confirmed defects common all 3; physical iOS and other OS unverified."
+    }
+  ],
+  "findingsCount": 5,
+  "confirmedFindings": [
+    {
+      "id": "RG-F001",
+      "title": "Uncontrolled RadioGroup diverges from native inputs and FormData after form reset",
+      "severity": "high",
+      "dedupeGroup": "uncontrolled-native-form-reset-state"
+    },
+    {
+      "id": "RG-F002",
+      "title": "RadioGroup re-entry focuses an unchecked read-only radio instead of the selected value",
+      "severity": "medium",
+      "dedupeGroup": "radio-readonly-checked-reentry"
+    },
+    {
+      "id": "RG-F003",
+      "title": "RadioGroup remains editable inside a disabled fieldset",
+      "severity": "medium",
+      "dedupeGroup": "native-fieldset-custom-control-disabledness"
+    },
+    {
+      "id": "RG-F004",
+      "title": "RadioGroup default layout CSS overrides its accepted native hidden prop",
+      "severity": "medium",
+      "dedupeGroup": "native-hidden-default-display"
+    },
+    {
+      "id": "RG-F005",
+      "title": "RadioGroup selection dots keep a finite fade under reduced motion",
+      "severity": "low",
+      "dedupeGroup": "shared-selection-indicator-reduced-motion"
+    }
+  ],
+  "methodologyGaps": [
+    "Original RadioGroup tests check tabindex counts and focused arrows, not actual fresh pointer-first Tab entry/exit or readonly checked re-entry.",
+    "Existing form coverage omits native uncontrolled reset, effective disabled fieldset/first legend and accepted hidden semantics.",
+    "Initial discovery captured reduced spatial/input criteria but omitted the explicit zero-finite-effects decision rule; RG-14 was appended with source before affected formal reruns.",
+    "Native macOS WebKit eligible-tab policy must be controlled with bare native/sentinel comparisons before classifying external-button focus failures.",
+    "Recorder cadence and actual native interpolation are independent; a50.7 ms gap cannot be silently rounded to a50 ms PASS.",
+    "Bundled ffmpeg only supports limited filters; decode PNGs then compose with installed sharp. Python PIL unavailable; these are diagnostic tooling limits, not component defects."
+  ],
+  "unverified": [
+    "Chromium expressive normal first recording has50.7 ms rAF gap against predeclared50 ms; affected unsampled spatial interval unverified despite native-frame review.",
+    "Physical touch devices, screen readers/AT, full WCAG conformance, real iOS and OS/platform matrix beyond this Mac.",
+    "Figma parity and human visual baseline signoff; no baseline comparisons or approvals performed.",
+    "Canonical Linux/CI, new global build/test/package/bundle tree-shaking/performance profiling not run.",
+    "Forced colors outside Chromium, all custom brands, canceled native reset, arbitrary native prop/event combinations and arbitrary consumer clipping are not exhaustive.",
+    "Read-only option removal focus-recovery hypothesis not adjudicated; tested selected disable/removal correctly leaves no stale submitted present option."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/radio-group/chromium-native-reset.png",
+    "test-results/ui-review/2026-11-28/radio-group/chromium-hidden.png",
+    "test-results/ui-review/2026-11-28/radio-group/chromium-narrow-row-rtl-large.png",
+    "test-results/ui-review/2026-11-28/radio-group/native-normal-contact.png",
+    "test-results/ui-review/2026-11-28/radio-group/native-reduced-contact.png",
+    "test-results/ui-review/2026-11-28/radio-group/visual-contact.png",
+    "test-results/ui-review/2026-11-28/radio-group/chromium-dark-focus.png",
+    "test-results/ui-review/2026-11-28/radio-group/chromium-reentry.png",
+    "test-results/ui-review/2026-11-28/radio-group/chromium-fieldset.png",
+    "test-results/ui-review/2026-11-28/radio-group/nested-overlay.png",
+    "test-results/ui-review/2026-11-28/radio-group/firefox-expressive-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/radio-group/firefox-expressive-reduce-native-contact.png",
+    "test-results/ui-review/2026-11-28/radio-group/webkit-expressive-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/radio-group/webkit-expressive-reduce-native-contact.png",
+    "test-results/ui-review/2026-11-28/radio-group/chromium-standard-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/radio-group/chromium-standard-reduce-native-contact.png",
+    "test-results/ui-review/2026-11-28/radio-group/firefox-standard-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/radio-group/firefox-standard-reduce-native-contact.png",
+    "test-results/ui-review/2026-11-28/radio-group/webkit-standard-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/radio-group/webkit-standard-reduce-native-contact.png",
+    "test-results/ui-review/2026-11-28/radio-group/chromium-reentry-settled.png",
+    "test-results/ui-review/2026-11-28/radio-group/chromium-fieldset-settled.png",
+    "test-results/ui-review/2026-11-28/radio-group/chromium-scroll-parent.png",
+    "test-results/ui-review/2026-11-28/radio-group/proof-reset.png",
+    "test-results/ui-review/2026-11-28/radio-group/proof-reentry.png",
+    "test-results/ui-review/2026-11-28/radio-group/proof-fieldset.png",
+    "test-results/ui-review/2026-11-28/radio-group/proof-hidden.png"
+  ],
+  "amendments": "amendments.json",
+  "scope": "Independent public RadioGroup only; detailed Radio leaf audit remains its separate owner. No source/tests/baselines/Issue writes."
+}

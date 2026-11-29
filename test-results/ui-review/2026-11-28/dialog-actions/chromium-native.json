@@ -1,0 +1,232 @@
+{
+  "native": {
+    "ref": {
+      "tag": "DIV",
+      "id": "hidden-actions"
+    },
+    "component": {
+      "id": "hidden-actions",
+      "tag": "DIV",
+      "hidden": true,
+      "inert": false,
+      "display": "flex",
+      "rect": {
+        "x": 16,
+        "y": 163.6875,
+        "width": 968,
+        "height": 66,
+        "top": 163.6875,
+        "right": 984,
+        "bottom": 229.6875,
+        "left": 16
+      },
+      "renderedRects": 1,
+      "outerHTML": "<div hidden=\"\" id=\"hidden-actions\" title=\"native-title\" aria-label=\"Hidden actions\" data-probe=\"forwarded\" class=\"dqkktij custom-probe\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" id=\"hidden-action\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Hidden component child</button></div>"
+    },
+    "control": {
+      "id": "hidden-bare",
+      "tag": "DIV",
+      "hidden": true,
+      "inert": false,
+      "display": "none",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "renderedRects": 0,
+      "outerHTML": "<div hidden=\"\" id=\"hidden-bare\"><button type=\"button\" id=\"hidden-control\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Hidden bare div child</button></div>"
+    },
+    "inertComponent": {
+      "id": "inert-actions",
+      "tag": "DIV",
+      "hidden": false,
+      "inert": true,
+      "display": "flex",
+      "rect": {
+        "x": 16,
+        "y": 275.21875,
+        "width": 968,
+        "height": 66,
+        "top": 275.21875,
+        "right": 984,
+        "bottom": 341.21875,
+        "left": 16
+      },
+      "renderedRects": 1,
+      "outerHTML": "<div inert=\"\" id=\"inert-actions\" class=\"dqkktij\" data-md3-dialog-actions=\"\" data-stacked=\"false\"><button type=\"button\" id=\"inert-action\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Inert component child</button></div>"
+    },
+    "inertControl": {
+      "id": "inert-bare",
+      "tag": "DIV",
+      "hidden": false,
+      "inert": true,
+      "display": "block",
+      "rect": {
+        "x": 16,
+        "y": 341.21875,
+        "width": 968,
+        "height": 42,
+        "top": 341.21875,
+        "right": 984,
+        "bottom": 383.21875,
+        "left": 16
+      },
+      "renderedRects": 1,
+      "outerHTML": "<div inert=\"\" id=\"inert-bare\"><button type=\"button\" id=\"inert-control\" style=\"font: 500 14px / 20px Roboto, sans-serif; padding: 10px 16px; border-radius: 20px; border: 1px solid; background: transparent; color: inherit; white-space: nowrap; min-height: 40px;\">Inert native child</button></div>"
+    }
+  },
+  "tabs": [
+    "toggle-hidden",
+    "hidden-action",
+    "after",
+    "toggle-stacked",
+    "form-name"
+  ],
+  "logs": [
+    {
+      "type": "cancel"
+    },
+    {
+      "type": "bubble",
+      "target": "event-cancel"
+    },
+    {
+      "type": "confirm"
+    },
+    {
+      "type": "bubble",
+      "target": "event-confirm"
+    },
+    {
+      "type": "submit",
+      "submitter": "event-confirm",
+      "payload": "journey"
+    },
+    {
+      "type": "confirm"
+    },
+    {
+      "type": "bubble",
+      "target": "event-confirm"
+    },
+    {
+      "type": "submit",
+      "submitter": "event-confirm",
+      "payload": "journey"
+    },
+    {
+      "type": "bare-submit",
+      "submitter": "bare-confirm",
+      "payload": "journey"
+    }
+  ],
+  "stackData": {
+    "id": "event-actions",
+    "rect": {
+      "x": 16,
+      "y": 575.75,
+      "width": 320,
+      "height": 166,
+      "right": 336,
+      "bottom": 741.75
+    },
+    "scrollWidth": 320,
+    "clientWidth": 320,
+    "padding": [
+      "0px",
+      "24px",
+      "24px",
+      "24px"
+    ],
+    "gap": "8px",
+    "direction": "ltr",
+    "flexDirection": "column-reverse",
+    "flexWrap": "nowrap",
+    "children": [
+      {
+        "id": "event-cancel",
+        "rect": {
+          "x": 235.140625,
+          "y": 675.75,
+          "width": 76.859375,
+          "height": 42,
+          "right": 312,
+          "bottom": 717.75
+        },
+        "text": "Cancel",
+        "textRects": [
+          {
+            "x": 252.140625,
+            "y": 688.75,
+            "width": 42.859375,
+            "height": 16
+          }
+        ],
+        "fontSize": "14px",
+        "color": "rgb(52, 49, 58)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(52, 49, 58) none 3px",
+        "tabIndex": 0,
+        "disabled": false
+      },
+      {
+        "id": "event-confirm",
+        "rect": {
+          "x": 247.71875,
+          "y": 625.75,
+          "width": 64.28125,
+          "height": 42,
+          "right": 312,
+          "bottom": 667.75
+        },
+        "text": "Save",
+        "textRects": [
+          {
+            "x": 264.71875,
+            "y": 638.75,
+            "width": 30.28125,
+            "height": 16
+          }
+        ],
+        "fontSize": "14px",
+        "color": "rgb(52, 49, 58)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(52, 49, 58) none 3px",
+        "tabIndex": 0,
+        "disabled": false
+      },
+      {
+        "id": "event-disabled",
+        "rect": {
+          "x": 223.703125,
+          "y": 575.75,
+          "width": 88.296875,
+          "height": 42,
+          "right": 312,
+          "bottom": 617.75
+        },
+        "text": "Disabled",
+        "textRects": [
+          {
+            "x": 240.703125,
+            "y": 588.75,
+            "width": 54.296875,
+            "height": 16
+          }
+        ],
+        "fontSize": "14px",
+        "color": "rgb(52, 49, 58)",
+        "bg": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(52, 49, 58) none 3px",
+        "tabIndex": 0,
+        "disabled": true
+      }
+    ]
+  }
+}

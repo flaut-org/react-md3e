@@ -1,0 +1,2258 @@
+{
+  "startedAt": "2026-11-29T20:38:43.885Z",
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "checks": [
+    {
+      "engine": "chromium",
+      "name": "storybook",
+      "status": "PASS",
+      "evidence": [
+        {
+          "id": "components-tabs--primary",
+          "name": "Primary",
+          "selected": "Hotels"
+        },
+        {
+          "id": "components-tabs--secondary",
+          "name": "Secondary",
+          "selected": "Hotels"
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "name": "selection-cancellation",
+      "status": "PASS",
+      "evidence": {
+        "initial": {
+          "controlled": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_0_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_3_"
+              },
+              {
+                "id": "base-ui-_r_1_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_2_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_3_",
+                "text": "Content alpha ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_0_"
+              }
+            ]
+          },
+          "frozen": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_6_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_9_"
+              },
+              {
+                "id": "base-ui-_r_7_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_8_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_9_",
+                "text": "Content alpha ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_6_"
+              }
+            ]
+          },
+          "false": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_c_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_f_"
+              },
+              {
+                "id": "base-ui-_r_d_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_e_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_f_",
+                "text": "Content alpha ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_c_"
+              }
+            ]
+          },
+          "prevent": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_i_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_l_"
+              },
+              {
+                "id": "base-ui-_r_j_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_k_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_l_",
+                "text": "Content alpha ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_i_"
+              }
+            ]
+          },
+          "null": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_o_",
+                "text": "Alpha",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_p_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_q_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": []
+          },
+          "implicit": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_u_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_11_"
+              },
+              {
+                "id": "base-ui-_r_v_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_10_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_11_",
+                "text": "Content alpha ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_u_"
+              }
+            ]
+          },
+          "invalid": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_14_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_17_"
+              },
+              {
+                "id": "base-ui-_r_15_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_16_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_17_",
+                "text": "Content alpha ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_14_"
+              }
+            ]
+          },
+          "numeric": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_1a_",
+                "text": "Number zero",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_1d_"
+              },
+              {
+                "id": "base-ui-_r_1b_",
+                "text": "String zero",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_1c_",
+                "text": "Number two",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_1d_",
+                "text": "Content 0 ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_1a_"
+              }
+            ]
+          },
+          "dynamic": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_1g_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_1j_"
+              },
+              {
+                "id": "base-ui-_r_1h_",
+                "text": "Beta",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_1i_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_1j_",
+                "text": "Dynamic alpha",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_1g_"
+              }
+            ]
+          }
+        },
+        "events": [
+          {
+            "id": "controlled",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "time": 451.0999999642372,
+            "after": false
+          },
+          {
+            "id": "frozen",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "time": 636,
+            "after": false
+          },
+          {
+            "id": "false",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "action": "false",
+            "time": 668.5999999642372,
+            "after": false
+          },
+          {
+            "id": "false",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "action": "false",
+            "time": 675.8000000119209,
+            "after": false
+          },
+          {
+            "id": "false",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "action": "false",
+            "time": 678.3999999761581,
+            "after": false
+          },
+          {
+            "id": "prevent",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "action": "prevent",
+            "time": 719.0999999642372,
+            "after": true
+          },
+          {
+            "id": "prevent",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "action": "prevent",
+            "time": 723.5,
+            "after": true
+          },
+          {
+            "id": "prevent",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "action": "prevent",
+            "time": 725.0999999642372,
+            "after": true
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "fallbacks",
+      "status": "PASS",
+      "evidence": {
+        "afterDisable": {
+          "tabs": [
+            {
+              "id": "base-ui-_r_1g_",
+              "text": "Alpha",
+              "selected": "false",
+              "disabled": "true",
+              "tabIndex": -1,
+              "controls": null
+            },
+            {
+              "id": "base-ui-_r_1h_",
+              "text": "Beta",
+              "selected": "true",
+              "disabled": "false",
+              "tabIndex": 0,
+              "controls": "base-ui-_r_1k_"
+            },
+            {
+              "id": "base-ui-_r_1i_",
+              "text": "Gamma",
+              "selected": "false",
+              "disabled": "false",
+              "tabIndex": -1,
+              "controls": null
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_1k_",
+              "text": "Dynamic beta",
+              "hidden": false,
+              "display": "block",
+              "labelledby": "base-ui-_r_1h_"
+            }
+          ]
+        },
+        "allDisabled": {
+          "tabs": [
+            {
+              "id": "base-ui-_r_1g_",
+              "text": "Alpha",
+              "selected": "false",
+              "disabled": "true",
+              "tabIndex": -1,
+              "controls": null
+            },
+            {
+              "id": "base-ui-_r_1h_",
+              "text": "Beta",
+              "selected": "false",
+              "disabled": "true",
+              "tabIndex": 0,
+              "controls": null
+            },
+            {
+              "id": "base-ui-_r_1i_",
+              "text": "Gamma",
+              "selected": "false",
+              "disabled": "true",
+              "tabIndex": -1,
+              "controls": null
+            }
+          ],
+          "panels": []
+        },
+        "disableEvents": [
+          {
+            "id": "dynamic",
+            "value": "beta",
+            "type": "base-ui",
+            "cancelable": false,
+            "before": false,
+            "action": "false",
+            "time": 292.0999999642372,
+            "after": false
+          },
+          {
+            "id": "dynamic",
+            "value": null,
+            "type": "base-ui",
+            "cancelable": false,
+            "before": false,
+            "action": "false",
+            "time": 440.89999997615814,
+            "after": false
+          }
+        ],
+        "afterRemoval": {
+          "tabs": [
+            {
+              "id": "base-ui-_r_1h_",
+              "text": "Beta",
+              "selected": "true",
+              "disabled": "false",
+              "tabIndex": 0,
+              "controls": "base-ui-_r_1k_"
+            },
+            {
+              "id": "base-ui-_r_1i_",
+              "text": "Gamma",
+              "selected": "false",
+              "disabled": "false",
+              "tabIndex": -1,
+              "controls": null
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_1k_",
+              "text": "Dynamic beta",
+              "hidden": false,
+              "display": "block",
+              "labelledby": "base-ui-_r_1h_"
+            }
+          ]
+        },
+        "removalEvents": [
+          {
+            "id": "dynamic",
+            "value": "beta",
+            "type": "base-ui",
+            "cancelable": false,
+            "before": false,
+            "action": "false",
+            "time": 274.4000000357628,
+            "after": false
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "keyboard-entry",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: The \"string\" argument must be of type string. Received type object (null)",
+      "stack": "AssertionError [ERR_ASSERTION]: The \"string\" argument must be of type string. Received type object (null)\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:68:164\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:12:26)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:60:5"
+    },
+    {
+      "engine": "chromium",
+      "name": "nested-accessibility",
+      "status": "PASS",
+      "evidence": {
+        "nested": {
+          "tabs": [
+            {
+              "id": "base-ui-_r_3_",
+              "text": "Inner Alpha",
+              "selected": "false",
+              "disabled": "false",
+              "tabIndex": -1,
+              "controls": null
+            },
+            {
+              "id": "base-ui-_r_4_",
+              "text": "Inner Beta",
+              "selected": "true",
+              "disabled": "false",
+              "tabIndex": 0,
+              "controls": "base-ui-_r_6_"
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_6_",
+              "text": "Inner Beta content",
+              "hidden": false,
+              "display": "block",
+              "labelledby": "base-ui-_r_4_"
+            }
+          ]
+        },
+        "associations": [
+          {
+            "panel": "base-ui-_r_2_",
+            "label": "base-ui-_r_0_",
+            "labelExists": true,
+            "selected": "true"
+          },
+          {
+            "panel": "base-ui-_r_6_",
+            "label": "base-ui-_r_4_",
+            "labelExists": true,
+            "selected": "true"
+          }
+        ],
+        "axeViolations": 0
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "native-props",
+      "status": "PASS",
+      "evidence": {
+        "hidden": [
+          {
+            "id": "native",
+            "hidden": true,
+            "display": "none",
+            "rects": 0
+          },
+          {
+            "id": "bare",
+            "hidden": true,
+            "display": "none",
+            "rects": 0
+          }
+        ],
+        "inert": [
+          {
+            "id": "native",
+            "inert": true,
+            "focused": false
+          },
+          {
+            "id": "bare",
+            "inert": true,
+            "focused": false
+          }
+        ],
+        "ref": [
+          {
+            "id": "ref",
+            "tag": "DIV",
+            "class": "t10hpuwi native-probe"
+          }
+        ]
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "live-direction",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: [{\"initialDir\":\"ltr\",\"next\":\"rtl\",\"staticFocus\":\"inherited-tab-1\",\"inheritedFocus\":\"inherited-tab-2\",\"explicitFocus\":\"explicit-tab-1\",\"inherited\":{\"dir\":\"rtl\",\"first\":624,\"last\":24},\"explicit\":{\"dir\":\"rtl\",\"first\":624,\"last\":24},\"nativeDirection\":\"rtl\"},{\"initialDir\":\"rtl\",\"next\":\"ltr\",\"staticFocus\":\"inherited-tab-1\",\"inheritedFocus\":\"inherited-tab-2\",\"explicitFocus\":\"explicit-tab-1\",\"inherited\":{\"dir\":\"ltr\",\"first\":24,\"last\":624},\"explicit\":{\"dir\":\"ltr\",\"first\":24,\"last\":624},\"nativeDirection\":\"ltr\"}]",
+      "stack": "AssertionError [ERR_ASSERTION]: [{\"initialDir\":\"ltr\",\"next\":\"rtl\",\"staticFocus\":\"inherited-tab-1\",\"inheritedFocus\":\"inherited-tab-2\",\"explicitFocus\":\"explicit-tab-1\",\"inherited\":{\"dir\":\"rtl\",\"first\":624,\"last\":24},\"explicit\":{\"dir\":\"rtl\",\"first\":624,\"last\":24},\"nativeDirection\":\"rtl\"},{\"initialDir\":\"rtl\",\"next\":\"ltr\",\"staticFocus\":\"inherited-tab-1\",\"inheritedFocus\":\"inherited-tab-2\",\"explicitFocus\":\"explicit-tab-1\",\"inherited\":{\"dir\":\"ltr\",\"first\":24,\"last\":624},\"explicit\":{\"dir\":\"ltr\",\"first\":24,\"last\":624},\"nativeDirection\":\"ltr\"}]\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:102:7\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:12:26)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:90:5"
+    },
+    {
+      "engine": "chromium",
+      "name": "constrained-resize-rtl",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(after.selected.x>=after.list.x-0.5&&after.selected.right<=after.list.right+0.5)\n",
+      "stack": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(after.selected.x>=after.list.x-0.5&&after.selected.right<=after.list.right+0.5)\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:108:461\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:12:26)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:104:5"
+    },
+    {
+      "engine": "chromium",
+      "name": "overlay-integration",
+      "status": "PASS",
+      "evidence": {
+        "selected": "Beta section",
+        "overlayDismissed": true
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "next-ssr-hydration",
+      "status": "PASS",
+      "evidence": {
+        "status": 200,
+        "serverExplicitSelected": true,
+        "serverStreamedContent": true,
+        "hydratedSelection": "Hotels"
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "forced-colors",
+      "status": "PASS",
+      "evidence": {
+        "matches": true,
+        "supports": true,
+        "indicator": "rgba(5, 0, 73, 0.8)",
+        "body": "rgb(0, 0, 0)"
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "storybook",
+      "status": "PASS",
+      "evidence": [
+        {
+          "id": "components-tabs--primary",
+          "name": "Primary",
+          "selected": "Hotels"
+        },
+        {
+          "id": "components-tabs--secondary",
+          "name": "Secondary",
+          "selected": "Hotels"
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "name": "selection-cancellation",
+      "status": "PASS",
+      "evidence": {
+        "initial": {
+          "controlled": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_0_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_3_"
+              },
+              {
+                "id": "base-ui-_r_1_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_2_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_3_",
+                "text": "Content alpha ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_0_"
+              }
+            ]
+          },
+          "frozen": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_6_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_9_"
+              },
+              {
+                "id": "base-ui-_r_7_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_8_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_9_",
+                "text": "Content alpha ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_6_"
+              }
+            ]
+          },
+          "false": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_c_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_f_"
+              },
+              {
+                "id": "base-ui-_r_d_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_e_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_f_",
+                "text": "Content alpha ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_c_"
+              }
+            ]
+          },
+          "prevent": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_i_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_l_"
+              },
+              {
+                "id": "base-ui-_r_j_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_k_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_l_",
+                "text": "Content alpha ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_i_"
+              }
+            ]
+          },
+          "null": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_o_",
+                "text": "Alpha",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_p_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_q_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": []
+          },
+          "implicit": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_u_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_11_"
+              },
+              {
+                "id": "base-ui-_r_v_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_10_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_11_",
+                "text": "Content alpha ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_u_"
+              }
+            ]
+          },
+          "invalid": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_14_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_17_"
+              },
+              {
+                "id": "base-ui-_r_15_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_16_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_17_",
+                "text": "Content alpha ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_14_"
+              }
+            ]
+          },
+          "numeric": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_1a_",
+                "text": "Number zero",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_1d_"
+              },
+              {
+                "id": "base-ui-_r_1b_",
+                "text": "String zero",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_1c_",
+                "text": "Number two",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_1d_",
+                "text": "Content 0 ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_1a_"
+              }
+            ]
+          },
+          "dynamic": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_1g_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_1j_"
+              },
+              {
+                "id": "base-ui-_r_1h_",
+                "text": "Beta",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_1i_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_1j_",
+                "text": "Dynamic alpha",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_1g_"
+              }
+            ]
+          }
+        },
+        "events": [
+          {
+            "id": "controlled",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "time": 601,
+            "after": false
+          },
+          {
+            "id": "frozen",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "time": 750,
+            "after": false
+          },
+          {
+            "id": "false",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "action": "false",
+            "time": 783,
+            "after": false
+          },
+          {
+            "id": "false",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "action": "false",
+            "time": 788,
+            "after": false
+          },
+          {
+            "id": "false",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "action": "false",
+            "time": 791,
+            "after": false
+          },
+          {
+            "id": "prevent",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "action": "prevent",
+            "time": 818,
+            "after": true
+          },
+          {
+            "id": "prevent",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "action": "prevent",
+            "time": 821,
+            "after": true
+          },
+          {
+            "id": "prevent",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "action": "prevent",
+            "time": 825,
+            "after": true
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "fallbacks",
+      "status": "PASS",
+      "evidence": {
+        "afterDisable": {
+          "tabs": [
+            {
+              "id": "base-ui-_r_1g_",
+              "text": "Alpha",
+              "selected": "false",
+              "disabled": "true",
+              "tabIndex": -1,
+              "controls": null
+            },
+            {
+              "id": "base-ui-_r_1h_",
+              "text": "Beta",
+              "selected": "true",
+              "disabled": "false",
+              "tabIndex": 0,
+              "controls": "base-ui-_r_1k_"
+            },
+            {
+              "id": "base-ui-_r_1i_",
+              "text": "Gamma",
+              "selected": "false",
+              "disabled": "false",
+              "tabIndex": -1,
+              "controls": null
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_1k_",
+              "text": "Dynamic beta",
+              "hidden": false,
+              "display": "block",
+              "labelledby": "base-ui-_r_1h_"
+            }
+          ]
+        },
+        "allDisabled": {
+          "tabs": [
+            {
+              "id": "base-ui-_r_1g_",
+              "text": "Alpha",
+              "selected": "false",
+              "disabled": "true",
+              "tabIndex": -1,
+              "controls": null
+            },
+            {
+              "id": "base-ui-_r_1h_",
+              "text": "Beta",
+              "selected": "false",
+              "disabled": "true",
+              "tabIndex": 0,
+              "controls": null
+            },
+            {
+              "id": "base-ui-_r_1i_",
+              "text": "Gamma",
+              "selected": "false",
+              "disabled": "true",
+              "tabIndex": -1,
+              "controls": null
+            }
+          ],
+          "panels": []
+        },
+        "disableEvents": [
+          {
+            "id": "dynamic",
+            "value": "beta",
+            "type": "base-ui",
+            "cancelable": false,
+            "before": false,
+            "action": "false",
+            "time": 464,
+            "after": false
+          },
+          {
+            "id": "dynamic",
+            "value": null,
+            "type": "base-ui",
+            "cancelable": false,
+            "before": false,
+            "action": "false",
+            "time": 595,
+            "after": false
+          }
+        ],
+        "afterRemoval": {
+          "tabs": [
+            {
+              "id": "base-ui-_r_1h_",
+              "text": "Beta",
+              "selected": "true",
+              "disabled": "false",
+              "tabIndex": 0,
+              "controls": "base-ui-_r_1k_"
+            },
+            {
+              "id": "base-ui-_r_1i_",
+              "text": "Gamma",
+              "selected": "false",
+              "disabled": "false",
+              "tabIndex": -1,
+              "controls": null
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_1k_",
+              "text": "Dynamic beta",
+              "hidden": false,
+              "display": "block",
+              "labelledby": "base-ui-_r_1h_"
+            }
+          ]
+        },
+        "removalEvents": [
+          {
+            "id": "dynamic",
+            "value": "beta",
+            "type": "base-ui",
+            "cancelable": false,
+            "before": false,
+            "action": "false",
+            "time": 429,
+            "after": false
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "keyboard-entry",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: The \"string\" argument must be of type string. Received type object (null)",
+      "stack": "AssertionError [ERR_ASSERTION]: The \"string\" argument must be of type string. Received type object (null)\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:68:164\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:12:26)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:60:5"
+    },
+    {
+      "engine": "firefox",
+      "name": "nested-accessibility",
+      "status": "PASS",
+      "evidence": {
+        "nested": {
+          "tabs": [
+            {
+              "id": "base-ui-_r_3_",
+              "text": "Inner Alpha",
+              "selected": "false",
+              "disabled": "false",
+              "tabIndex": -1,
+              "controls": null
+            },
+            {
+              "id": "base-ui-_r_4_",
+              "text": "Inner Beta",
+              "selected": "true",
+              "disabled": "false",
+              "tabIndex": 0,
+              "controls": "base-ui-_r_6_"
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_6_",
+              "text": "Inner Beta content",
+              "hidden": false,
+              "display": "block",
+              "labelledby": "base-ui-_r_4_"
+            }
+          ]
+        },
+        "associations": [
+          {
+            "panel": "base-ui-_r_2_",
+            "label": "base-ui-_r_0_",
+            "labelExists": true,
+            "selected": "true"
+          },
+          {
+            "panel": "base-ui-_r_6_",
+            "label": "base-ui-_r_4_",
+            "labelExists": true,
+            "selected": "true"
+          }
+        ],
+        "axeViolations": 0
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "native-props",
+      "status": "PASS",
+      "evidence": {
+        "hidden": [
+          {
+            "id": "native",
+            "hidden": true,
+            "display": "none",
+            "rects": 0
+          },
+          {
+            "id": "bare",
+            "hidden": true,
+            "display": "none",
+            "rects": 0
+          }
+        ],
+        "inert": [
+          {
+            "id": "native",
+            "inert": true,
+            "focused": false
+          },
+          {
+            "id": "bare",
+            "inert": true,
+            "focused": false
+          }
+        ],
+        "ref": [
+          {
+            "id": "ref",
+            "tag": "DIV",
+            "class": "t10hpuwi native-probe"
+          }
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "live-direction",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: [{\"initialDir\":\"ltr\",\"next\":\"rtl\",\"staticFocus\":\"inherited-tab-1\",\"inheritedFocus\":\"inherited-tab-2\",\"explicitFocus\":\"explicit-tab-1\",\"inherited\":{\"dir\":\"rtl\",\"first\":624,\"last\":24},\"explicit\":{\"dir\":\"rtl\",\"first\":624,\"last\":24},\"nativeDirection\":\"rtl\"},{\"initialDir\":\"rtl\",\"next\":\"ltr\",\"staticFocus\":\"inherited-tab-1\",\"inheritedFocus\":\"inherited-tab-2\",\"explicitFocus\":\"explicit-tab-1\",\"inherited\":{\"dir\":\"ltr\",\"first\":24,\"last\":624},\"explicit\":{\"dir\":\"ltr\",\"first\":24,\"last\":624},\"nativeDirection\":\"ltr\"}]",
+      "stack": "AssertionError [ERR_ASSERTION]: [{\"initialDir\":\"ltr\",\"next\":\"rtl\",\"staticFocus\":\"inherited-tab-1\",\"inheritedFocus\":\"inherited-tab-2\",\"explicitFocus\":\"explicit-tab-1\",\"inherited\":{\"dir\":\"rtl\",\"first\":624,\"last\":24},\"explicit\":{\"dir\":\"rtl\",\"first\":624,\"last\":24},\"nativeDirection\":\"rtl\"},{\"initialDir\":\"rtl\",\"next\":\"ltr\",\"staticFocus\":\"inherited-tab-1\",\"inheritedFocus\":\"inherited-tab-2\",\"explicitFocus\":\"explicit-tab-1\",\"inherited\":{\"dir\":\"ltr\",\"first\":24,\"last\":624},\"explicit\":{\"dir\":\"ltr\",\"first\":24,\"last\":624},\"nativeDirection\":\"ltr\"}]\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:102:7\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:12:26)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:90:5"
+    },
+    {
+      "engine": "firefox",
+      "name": "constrained-resize-rtl",
+      "status": "PASS",
+      "evidence": {
+        "initial": {
+          "innerWidth": 320,
+          "clientWidth": 320,
+          "pageX": 0,
+          "pageY": 0,
+          "font": "28px"
+        },
+        "after": {
+          "list": {
+            "x": 55,
+            "y": 608.7666625976562,
+            "width": 240,
+            "height": 58,
+            "top": 608.7666625976562,
+            "right": 295,
+            "bottom": 666.7666625976562,
+            "left": 55
+          },
+          "selected": {
+            "x": 55.100006103515625,
+            "y": 608.7666625976562,
+            "width": 240.2833251953125,
+            "height": 58,
+            "top": 608.7666625976562,
+            "right": 295.3833312988281,
+            "bottom": 666.7666625976562,
+            "left": 55.100006103515625
+          },
+          "pageX": 0,
+          "pageY": 0,
+          "listScroll": -1569,
+          "ancestor": {
+            "x": 54,
+            "y": 463.76666259765625,
+            "width": 242,
+            "height": 290,
+            "top": 463.76666259765625,
+            "right": 296,
+            "bottom": 753.7666625976562,
+            "left": 54
+          }
+        },
+        "resized": {
+          "x": 435,
+          "y": 456.76666259765625,
+          "width": 240,
+          "height": 144
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "overlay-integration",
+      "status": "PASS",
+      "evidence": {
+        "selected": "Beta section",
+        "overlayDismissed": true
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "next-ssr-hydration",
+      "status": "PASS",
+      "evidence": {
+        "status": 200,
+        "serverExplicitSelected": true,
+        "serverStreamedContent": true,
+        "hydratedSelection": "Hotels"
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "forced-colors",
+      "status": "PASS",
+      "evidence": {
+        "matches": true,
+        "supports": true,
+        "indicator": "rgb(51, 153, 255)",
+        "body": "rgb(0, 0, 0)"
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "storybook",
+      "status": "PASS",
+      "evidence": [
+        {
+          "id": "components-tabs--primary",
+          "name": "Primary",
+          "selected": "Hotels"
+        },
+        {
+          "id": "components-tabs--secondary",
+          "name": "Secondary",
+          "selected": "Hotels"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "name": "selection-cancellation",
+      "status": "PASS",
+      "evidence": {
+        "initial": {
+          "controlled": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_0_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_3_"
+              },
+              {
+                "id": "base-ui-_r_1_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_2_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_3_",
+                "text": "Content alpha ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_0_"
+              }
+            ]
+          },
+          "frozen": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_6_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_9_"
+              },
+              {
+                "id": "base-ui-_r_7_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_8_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_9_",
+                "text": "Content alpha ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_6_"
+              }
+            ]
+          },
+          "false": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_c_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_f_"
+              },
+              {
+                "id": "base-ui-_r_d_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_e_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_f_",
+                "text": "Content alpha ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_c_"
+              }
+            ]
+          },
+          "prevent": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_i_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_l_"
+              },
+              {
+                "id": "base-ui-_r_j_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_k_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_l_",
+                "text": "Content alpha ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_i_"
+              }
+            ]
+          },
+          "null": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_o_",
+                "text": "Alpha",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_p_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_q_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": []
+          },
+          "implicit": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_u_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_11_"
+              },
+              {
+                "id": "base-ui-_r_v_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_10_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_11_",
+                "text": "Content alpha ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_u_"
+              }
+            ]
+          },
+          "invalid": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_14_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_17_"
+              },
+              {
+                "id": "base-ui-_r_15_",
+                "text": "Beta section",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_16_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_17_",
+                "text": "Content alpha ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_14_"
+              }
+            ]
+          },
+          "numeric": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_1a_",
+                "text": "Number zero",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_1d_"
+              },
+              {
+                "id": "base-ui-_r_1b_",
+                "text": "String zero",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_1c_",
+                "text": "Number two",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_1d_",
+                "text": "Content 0 ",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_1a_"
+              }
+            ]
+          },
+          "dynamic": {
+            "tabs": [
+              {
+                "id": "base-ui-_r_1g_",
+                "text": "Alpha",
+                "selected": "true",
+                "disabled": "false",
+                "tabIndex": 0,
+                "controls": "base-ui-_r_1j_"
+              },
+              {
+                "id": "base-ui-_r_1h_",
+                "text": "Beta",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              },
+              {
+                "id": "base-ui-_r_1i_",
+                "text": "Gamma",
+                "selected": "false",
+                "disabled": "false",
+                "tabIndex": -1,
+                "controls": null
+              }
+            ],
+            "panels": [
+              {
+                "id": "base-ui-_r_1j_",
+                "text": "Dynamic alpha",
+                "hidden": false,
+                "display": "block",
+                "labelledby": "base-ui-_r_1g_"
+              }
+            ]
+          }
+        },
+        "events": [
+          {
+            "id": "controlled",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "time": 559,
+            "after": false
+          },
+          {
+            "id": "frozen",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "time": 723,
+            "after": false
+          },
+          {
+            "id": "false",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "action": "false",
+            "time": 756,
+            "after": false
+          },
+          {
+            "id": "false",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "action": "false",
+            "time": 762,
+            "after": false
+          },
+          {
+            "id": "false",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "action": "false",
+            "time": 763,
+            "after": false
+          },
+          {
+            "id": "prevent",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "action": "prevent",
+            "time": 791,
+            "after": true
+          },
+          {
+            "id": "prevent",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "action": "prevent",
+            "time": 794,
+            "after": true
+          },
+          {
+            "id": "prevent",
+            "value": "beta",
+            "type": "click",
+            "cancelable": true,
+            "before": false,
+            "action": "prevent",
+            "time": 796,
+            "after": true
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "fallbacks",
+      "status": "PASS",
+      "evidence": {
+        "afterDisable": {
+          "tabs": [
+            {
+              "id": "base-ui-_r_1g_",
+              "text": "Alpha",
+              "selected": "false",
+              "disabled": "true",
+              "tabIndex": -1,
+              "controls": null
+            },
+            {
+              "id": "base-ui-_r_1h_",
+              "text": "Beta",
+              "selected": "true",
+              "disabled": "false",
+              "tabIndex": 0,
+              "controls": "base-ui-_r_1k_"
+            },
+            {
+              "id": "base-ui-_r_1i_",
+              "text": "Gamma",
+              "selected": "false",
+              "disabled": "false",
+              "tabIndex": -1,
+              "controls": null
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_1k_",
+              "text": "Dynamic beta",
+              "hidden": false,
+              "display": "block",
+              "labelledby": "base-ui-_r_1h_"
+            }
+          ]
+        },
+        "allDisabled": {
+          "tabs": [
+            {
+              "id": "base-ui-_r_1g_",
+              "text": "Alpha",
+              "selected": "false",
+              "disabled": "true",
+              "tabIndex": -1,
+              "controls": null
+            },
+            {
+              "id": "base-ui-_r_1h_",
+              "text": "Beta",
+              "selected": "false",
+              "disabled": "true",
+              "tabIndex": 0,
+              "controls": null
+            },
+            {
+              "id": "base-ui-_r_1i_",
+              "text": "Gamma",
+              "selected": "false",
+              "disabled": "true",
+              "tabIndex": -1,
+              "controls": null
+            }
+          ],
+          "panels": []
+        },
+        "disableEvents": [
+          {
+            "id": "dynamic",
+            "value": "beta",
+            "type": "base-ui",
+            "cancelable": false,
+            "before": false,
+            "action": "false",
+            "time": 361,
+            "after": false
+          },
+          {
+            "id": "dynamic",
+            "value": null,
+            "type": "base-ui",
+            "cancelable": false,
+            "before": false,
+            "action": "false",
+            "time": 477,
+            "after": false
+          }
+        ],
+        "afterRemoval": {
+          "tabs": [
+            {
+              "id": "base-ui-_r_1h_",
+              "text": "Beta",
+              "selected": "true",
+              "disabled": "false",
+              "tabIndex": 0,
+              "controls": "base-ui-_r_1k_"
+            },
+            {
+              "id": "base-ui-_r_1i_",
+              "text": "Gamma",
+              "selected": "false",
+              "disabled": "false",
+              "tabIndex": -1,
+              "controls": null
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_1k_",
+              "text": "Dynamic beta",
+              "hidden": false,
+              "display": "block",
+              "labelledby": "base-ui-_r_1h_"
+            }
+          ]
+        },
+        "removalEvents": [
+          {
+            "id": "dynamic",
+            "value": "beta",
+            "type": "base-ui",
+            "cancelable": false,
+            "before": false,
+            "action": "false",
+            "time": 368,
+            "after": false
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "keyboard-entry",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: The \"string\" argument must be of type string. Received type object (null)",
+      "stack": "AssertionError [ERR_ASSERTION]: The \"string\" argument must be of type string. Received type object (null)\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:68:164\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:12:26)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:60:5"
+    },
+    {
+      "engine": "webkit",
+      "name": "nested-accessibility",
+      "status": "PASS",
+      "evidence": {
+        "nested": {
+          "tabs": [
+            {
+              "id": "base-ui-_r_3_",
+              "text": "Inner Alpha",
+              "selected": "false",
+              "disabled": "false",
+              "tabIndex": -1,
+              "controls": null
+            },
+            {
+              "id": "base-ui-_r_4_",
+              "text": "Inner Beta",
+              "selected": "true",
+              "disabled": "false",
+              "tabIndex": 0,
+              "controls": "base-ui-_r_6_"
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_6_",
+              "text": "Inner Beta content",
+              "hidden": false,
+              "display": "block",
+              "labelledby": "base-ui-_r_4_"
+            }
+          ]
+        },
+        "associations": [
+          {
+            "panel": "base-ui-_r_2_",
+            "label": "base-ui-_r_0_",
+            "labelExists": true,
+            "selected": "true"
+          },
+          {
+            "panel": "base-ui-_r_6_",
+            "label": "base-ui-_r_4_",
+            "labelExists": true,
+            "selected": "true"
+          }
+        ],
+        "axeViolations": 0
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "native-props",
+      "status": "PASS",
+      "evidence": {
+        "hidden": [
+          {
+            "id": "native",
+            "hidden": true,
+            "display": "none",
+            "rects": 0
+          },
+          {
+            "id": "bare",
+            "hidden": true,
+            "display": "none",
+            "rects": 0
+          }
+        ],
+        "inert": [
+          {
+            "id": "native",
+            "inert": true,
+            "focused": false
+          },
+          {
+            "id": "bare",
+            "inert": true,
+            "focused": false
+          }
+        ],
+        "ref": [
+          {
+            "id": "ref",
+            "tag": "DIV",
+            "class": "t10hpuwi native-probe"
+          }
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "live-direction",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: [{\"initialDir\":\"ltr\",\"next\":\"rtl\",\"staticFocus\":\"inherited-tab-1\",\"inheritedFocus\":\"inherited-tab-2\",\"explicitFocus\":\"explicit-tab-1\",\"inherited\":{\"dir\":\"rtl\",\"first\":624,\"last\":24},\"explicit\":{\"dir\":\"rtl\",\"first\":624,\"last\":24},\"nativeDirection\":\"rtl\"},{\"initialDir\":\"rtl\",\"next\":\"ltr\",\"staticFocus\":\"inherited-tab-1\",\"inheritedFocus\":\"inherited-tab-2\",\"explicitFocus\":\"explicit-tab-1\",\"inherited\":{\"dir\":\"ltr\",\"first\":24,\"last\":624},\"explicit\":{\"dir\":\"ltr\",\"first\":24,\"last\":624},\"nativeDirection\":\"ltr\"}]",
+      "stack": "AssertionError [ERR_ASSERTION]: [{\"initialDir\":\"ltr\",\"next\":\"rtl\",\"staticFocus\":\"inherited-tab-1\",\"inheritedFocus\":\"inherited-tab-2\",\"explicitFocus\":\"explicit-tab-1\",\"inherited\":{\"dir\":\"rtl\",\"first\":624,\"last\":24},\"explicit\":{\"dir\":\"rtl\",\"first\":624,\"last\":24},\"nativeDirection\":\"rtl\"},{\"initialDir\":\"rtl\",\"next\":\"ltr\",\"staticFocus\":\"inherited-tab-1\",\"inheritedFocus\":\"inherited-tab-2\",\"explicitFocus\":\"explicit-tab-1\",\"inherited\":{\"dir\":\"ltr\",\"first\":24,\"last\":624},\"explicit\":{\"dir\":\"ltr\",\"first\":24,\"last\":624},\"nativeDirection\":\"ltr\"}]\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:102:7\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:12:26)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/tabs/run-audit.mjs:90:5"
+    },
+    {
+      "engine": "webkit",
+      "name": "constrained-resize-rtl",
+      "status": "PASS",
+      "evidence": {
+        "initial": {
+          "innerWidth": 320,
+          "clientWidth": 320,
+          "pageX": 0,
+          "pageY": 0,
+          "font": "28px"
+        },
+        "after": {
+          "list": {
+            "x": 55,
+            "y": 604.75,
+            "width": 240,
+            "height": 58,
+            "top": 604.75,
+            "right": 295,
+            "bottom": 662.75,
+            "left": 55
+          },
+          "selected": {
+            "x": 55.4375,
+            "y": 604.75,
+            "width": 238.3125,
+            "height": 58,
+            "top": 604.75,
+            "right": 293.75,
+            "bottom": 662.75,
+            "left": 55.4375
+          },
+          "pageX": 0,
+          "pageY": 0,
+          "listScroll": -1570,
+          "ancestor": {
+            "x": 54,
+            "y": 459.75,
+            "width": 242,
+            "height": 290,
+            "top": 459.75,
+            "right": 296,
+            "bottom": 749.75,
+            "left": 54
+          }
+        },
+        "resized": {
+          "x": 435,
+          "y": 454.75,
+          "width": 240,
+          "height": 144
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "overlay-integration",
+      "status": "PASS",
+      "evidence": {
+        "selected": "Beta section",
+        "overlayDismissed": true
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "next-ssr-hydration",
+      "status": "PASS",
+      "evidence": {
+        "status": 200,
+        "serverExplicitSelected": true,
+        "serverStreamedContent": true,
+        "hydratedSelection": "Hotels"
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "forced-colors",
+      "status": "PASS",
+      "evidence": {
+        "matches": true,
+        "supports": false,
+        "indicator": "rgba(128, 188, 254, 0.6)",
+        "body": "rgb(0, 0, 0)"
+      }
+    },
+    {
+      "engine": "chromium-touch",
+      "name": "tap-selection",
+      "status": "PASS",
+      "evidence": {
+        "innerWidth": 375,
+        "selected": [
+          "Beta section"
+        ]
+      }
+    }
+  ],
+  "console": [],
+  "completedAt": "2026-11-29T20:39:13.283Z"
+}

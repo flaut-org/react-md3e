@@ -1,0 +1,276 @@
+{
+  "preparedAt": "2026-11-28T23:55:11.910Z",
+  "browser": "156.0.8078.4",
+  "firstClosureComponentUiCheckAt": "2026-11-28T23:55:12.059Z",
+  "cases": [
+    {
+      "input": "pointer",
+      "initial": {
+        "at": "2026-11-28T23:55:12.837Z",
+        "dom": {
+          "activeTag": "DIV",
+          "activeRole": "menu",
+          "activeTestId": "menu",
+          "ariaActiveDescendant": null,
+          "virtualTarget": null,
+          "firstItemTestId": "alpha",
+          "firstItemIsDomFocus": false,
+          "version": "menu-v1"
+        },
+        "ax": [
+          {
+            "role": "menu",
+            "name": "Menu actions",
+            "description": "Menu audit surface",
+            "ignored": false,
+            "properties": [
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              },
+              {
+                "name": "focused",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              }
+            ]
+          },
+          {
+            "role": "menuitem",
+            "name": "Alpha action",
+            "description": null,
+            "ignored": false,
+            "properties": [
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              }
+            ]
+          },
+          {
+            "role": "menuitem",
+            "name": "Beta action",
+            "description": "A helpful description",
+            "ignored": false,
+            "properties": [
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "firstArrow": {
+        "at": "2026-11-28T23:55:12.909Z",
+        "dom": {
+          "activeTag": "DIV",
+          "activeRole": "menuitem",
+          "activeTestId": "alpha",
+          "ariaActiveDescendant": null,
+          "virtualTarget": null,
+          "firstItemTestId": "alpha",
+          "firstItemIsDomFocus": true,
+          "version": "menu-v1"
+        },
+        "ax": [
+          {
+            "role": "menu",
+            "name": "Menu actions",
+            "description": "Menu audit surface",
+            "ignored": false,
+            "properties": [
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              }
+            ]
+          },
+          {
+            "role": "menuitem",
+            "name": "Alpha action",
+            "description": null,
+            "ignored": false,
+            "properties": [
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              },
+              {
+                "name": "focused",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              }
+            ]
+          },
+          {
+            "role": "menuitem",
+            "name": "Beta action",
+            "description": "A helpful description",
+            "ignored": false,
+            "properties": [
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "input": "keyboard",
+      "initial": {
+        "at": "2026-11-28T23:55:13.736Z",
+        "dom": {
+          "activeTag": "DIV",
+          "activeRole": "menuitem",
+          "activeTestId": "alpha",
+          "ariaActiveDescendant": null,
+          "virtualTarget": null,
+          "firstItemTestId": "alpha",
+          "firstItemIsDomFocus": true,
+          "version": "menu-v1"
+        },
+        "ax": [
+          {
+            "role": "menu",
+            "name": "Menu actions",
+            "description": "Menu audit surface",
+            "ignored": false,
+            "properties": [
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              }
+            ]
+          },
+          {
+            "role": "menuitem",
+            "name": "Alpha action",
+            "description": null,
+            "ignored": false,
+            "properties": [
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              },
+              {
+                "name": "focused",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              }
+            ]
+          },
+          {
+            "role": "menuitem",
+            "name": "Beta action",
+            "description": "A helpful description",
+            "ignored": false,
+            "properties": [
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "firstArrow": {
+        "at": "2026-11-28T23:55:13.805Z",
+        "dom": {
+          "activeTag": "DIV",
+          "activeRole": "menuitem",
+          "activeTestId": "disabled-item",
+          "ariaActiveDescendant": null,
+          "virtualTarget": null,
+          "firstItemTestId": "alpha",
+          "firstItemIsDomFocus": false,
+          "version": "menu-v1"
+        },
+        "ax": [
+          {
+            "role": "menu",
+            "name": "Menu actions",
+            "description": "Menu audit surface",
+            "ignored": false,
+            "properties": [
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              }
+            ]
+          },
+          {
+            "role": "menuitem",
+            "name": "Alpha action",
+            "description": null,
+            "ignored": false,
+            "properties": [
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              }
+            ]
+          },
+          {
+            "role": "menuitem",
+            "name": "Beta action",
+            "description": "A helpful description",
+            "ignored": false,
+            "properties": [
+              {
+                "name": "focusable",
+                "value": {
+                  "type": "booleanOrUndefined",
+                  "value": true
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "finishedAt": "2026-11-28T23:55:13.831Z",
+  "disposition": "DOM/AX observations only; Material pointer-modality conformance not automatically accepted or failed."
+}

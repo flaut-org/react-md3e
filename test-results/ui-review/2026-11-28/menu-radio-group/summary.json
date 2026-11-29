@@ -1,0 +1,172 @@
+{
+  "component": "MenuRadioGroup",
+  "slug": "menu-radio-group",
+  "overall": "FAIL",
+  "reviewer": "/root/qa_menu_radio_group",
+  "discoverySavedAt": "2026-11-29T20:13:30.412Z",
+  "firstUiCheckAt": "2026-11-29T20:17:32.201Z",
+  "reportSavedAt": "2026-11-29T20:30:39.799Z",
+  "worktree": "/Users/abriginets/react-md3e",
+  "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "inventorySha256": "d2189b48289f12afb0067cc9baf39eed9fe6e26c5fe9c494f560d24299dd6d2f",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v26.13.1",
+      "firefoxAppDataControl": null
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v26.13.1",
+      "firefoxAppDataControl": "/private/tmp/react-md3e-qa-firefox-menu-radio-group"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "platform": "darwin",
+      "arch": "arm64",
+      "node": "v26.13.1",
+      "firefoxAppDataControl": null
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": "MRG-01/02/03 pass nonhidden selection/ownership/cancellation; MRG-09 fails native visibility. controls-v2.json, final-controls.json."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": "MRG-04 ordinary focus/exit and rapid interaction pass; hidden group receives End focus and input (MRG-09)."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": "Viewed static themes/groups are readable; hidden group is painted. Native WebKit glyph paint remains unverified (MRG-I02). No Figma/baseline signoff."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "evidence": "Actual paired geometry passes normal/reduced across3 engines; native WebKit paint discrepancy and first-visible Chromium reduced capture remain unresolved."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": "MRG-07 measured permitted overshoot/alignment/gap pass; hidden group unexpectedly reserves90px (MRG-09); native paint limits retained."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": "Axe group scans zero violations across3 engines; names and checked/disabled states pass manually. Hidden group remains in AX and keyboard traversal (MRG-09). Physical AT unverified."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": "Fresh pointer/keyboard, Home/End/arrows, Enter, Tab/Shift+Tab and Escape pass for visible groups; End reaches hidden secret."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "FAIL",
+      "evidence": "Ordinary coarse390px selection and48px targets pass. Actual trusted touch click activates the visible child of hidden=true group (final-controls.json). Emulation only."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": "Declared nonhidden boundaries: RTL200% typography320×480 to480×320; long caption/scroll reachability; German compound320×240; actual390px mobile viewport. No full viewport/content Cartesian claim."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": "Constrained160px overflow-hidden parent and nested Dialog selection/Escape pass. Native div visibility integration fails against bare control (MRG-09)."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidence": "Declared static Chromium light/dark, material/forest, standard/vibrant and real supported forced-colors control reviewed. Normal/reduced input/geometry run all3 engines. Untested cross-engine brand combinations not claimed."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": "Arabic caption/options at200% typography, logical alignment, scrolling and selection verified in Chromium. Cross-engine RTL Cartesian coverage not claimed."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "Production Next3100/menus HTTP200, no-JS triggers/omitted portal control, actual controlled/uncontrolled group hydration and persistence; zero own console errors."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "UNVERIFIED",
+      "evidence": "Emitted group client directive preserved and actual Next client composition works. Available server-authored route lacks MenuRadioGroup; server-authored/streamed group path not executed."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": "Actual Chromium156.0.8078.4, Firefox157.0, WebKit27.2: hidden repro in each; WebKit paint claim additionally unverified. macOSarm64, not iOS/LinuxCI."
+    }
+  ],
+  "findingsCount": 2,
+  "confirmedFindingsCount": 1,
+  "investigationFindingsCount": 1,
+  "methodologyGaps": [
+    "Stable line boxes/Range bounds and green actual-rectangle constraints do not prove native glyph rasterization conformance.",
+    "Separate WebKit screenshot controls changed sampled motion pose; screenshot capture is not an unquestioned intermediate-paint oracle.",
+    "Existing family test covers one radio group/persistence and aria-disabled but lacks actual disabled group input, independent groups and native hidden comparison; its slowed5s transform checks do not establish this cross-engine native glyph behavior.",
+    "The first ad-hoc diagnostic overasserted same-value callback suppression and attempted actionability-blocked disabled locator.click; failures preserved and bounded actual-input/oracle controls rerun."
+  ],
+  "unverified": [
+    "MRG-07 WebKit native glyph paint attribution; Chromium reduced first-visible native-width discrepancy not reproduced in bounded repeat.",
+    "Server-authored/streamed MenuRadioGroup RSC execution (current production specimen places group in client MenuDemo).",
+    "Physical touch devices, physical keyboard preferences outside host, assistive technology, CI/Linux and Figma/pixel parity.",
+    "Human visual baseline approval and post-fix independent re-verification; no fixes/baseline updates performed."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-storybook-selection.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-hidden-vs-native.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-theme-0.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-forced-colors-disabled.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-rtl-large-320x480.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/firefox-storybook-selection.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/webkit-storybook-selection.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/webkit-hidden-vs-native.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-theme-1.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-rtl-large-480x320.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-compound-320x240.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/native-chromium-normal-contact.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/native-chromium-reduced-contact.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/native-firefox-normal-contact.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/native-firefox-reduced-contact.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/native-webkit-normal-contact.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/native-webkit-reduced-contact.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/native-frames/webkit-normal/frame-030.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/native-frames/webkit-normal/frame-031.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/native-frames/webkit-normal/frame-032.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/native-frames/webkit-normal/frame-033.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/webkit-paint-screenshot-40ms.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/webkit-paint-screenshot-90ms.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/paint-repeat-webkit-contact.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/paint-repeat-chromium-contact.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/hidden-three-engines-contact.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-touch.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-constrained.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-nested.png",
+    "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-touch-hidden.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/menu-radio-group/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/menu-radio-group/source-access-control.json"
+  ],
+  "unviewedArtifactLimit": "Native video was decoded without resizing; listed contact-sheet frames and four full WebKit frames were actually inspected, not every decoded frame. No continuous or sub-frame absence claim.",
+  "browsersClosed": true,
+  "productFilesChanged": false,
+  "issuesCreatedByThisAgent": 0
+}

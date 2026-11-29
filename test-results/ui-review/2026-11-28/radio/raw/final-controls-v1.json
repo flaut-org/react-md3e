@@ -1,0 +1,176 @@
+[
+  {
+    "browser": "chromium",
+    "scenario": "real submission after reset",
+    "visibleA": "false",
+    "visibleB": "true",
+    "submission": "[[\"form-choice\",\"a\"],[\"disabled-choice\",\"a\"],[\"required\",\"b\"]]"
+  },
+  {
+    "browser": "chromium",
+    "scenario": "explicit RTL horizontal arrow",
+    "active": "layout-b",
+    "bChecked": "true"
+  },
+  {
+    "browser": "chromium",
+    "scenario": "disableRipple focus and error semantics",
+    "inkless": {
+      "checked": "true",
+      "outline": "rgb(98, 92, 113) solid 3px",
+      "ink": 0
+    },
+    "error": {
+      "invalid": "true",
+      "describedBy": "help"
+    }
+  },
+  {
+    "browser": "chromium",
+    "scenario": "solid enabled ring color contrast light",
+    "bg": [
+      253,
+      247,
+      254,
+      255
+    ],
+    "states": [
+      {
+        "id": "primary-a",
+        "color": "rgb(101, 87, 137)",
+        "rgba": [
+          101,
+          87,
+          137,
+          255
+        ],
+        "contrast": 6.074715295801488
+      },
+      {
+        "id": "primary-b",
+        "color": "rgb(97, 93, 104)",
+        "rgba": [
+          97,
+          93,
+          104,
+          255
+        ],
+        "contrast": 6.082014621801554
+      },
+      {
+        "id": "error-b",
+        "color": "rgb(168, 54, 75)",
+        "rgba": [
+          168,
+          54,
+          75,
+          255
+        ],
+        "contrast": 6.0444987893513575
+      },
+      {
+        "id": "disabled-a",
+        "color": "color(srgb 0.203922 0.192157 0.227451 / 0.38)",
+        "rgba": [
+          53,
+          50,
+          58,
+          97
+        ],
+        "contrast": 11.932524493418182
+      }
+    ]
+  },
+  {
+    "browser": "chromium",
+    "scenario": "solid enabled ring color contrast dark",
+    "bg": [
+      15,
+      13,
+      18,
+      255
+    ],
+    "states": [
+      {
+        "id": "primary-a",
+        "color": "rgb(205, 192, 236)",
+        "rgba": [
+          205,
+          192,
+          236,
+          255
+        ],
+        "contrast": 11.362718209676613
+      },
+      {
+        "id": "primary-b",
+        "color": "rgb(174, 169, 180)",
+        "rgba": [
+          174,
+          169,
+          180,
+          255
+        ],
+        "contrast": 8.405896118418944
+      },
+      {
+        "id": "error-b",
+        "color": "rgb(249, 115, 134)",
+        "rgba": [
+          249,
+          115,
+          134,
+          255
+        ],
+        "contrast": 7.200786062443098
+      },
+      {
+        "id": "disabled-a",
+        "color": "color(srgb 0.917647 0.890196 0.937255 / 0.38)",
+        "rgba": [
+          234,
+          226,
+          239,
+          97
+        ],
+        "contrast": 15.298349698973176
+      }
+    ]
+  },
+  {
+    "browser": "chromium",
+    "scenario": "production unrelated404 attribution",
+    "failed": [
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:3100/missing-avatar.png"
+      }
+    ]
+  },
+  {
+    "browser": "firefox",
+    "scenario": "real submission after reset",
+    "visibleA": "false",
+    "visibleB": "true",
+    "submission": "[[\"form-choice\",\"a\"],[\"disabled-choice\",\"a\"],[\"required\",\"b\"]]"
+  },
+  {
+    "browser": "firefox",
+    "scenario": "explicit RTL horizontal arrow",
+    "active": "layout-b",
+    "bChecked": "true"
+  },
+  {
+    "browser": "webkit",
+    "scenario": "real submission after reset",
+    "visibleA": "false",
+    "visibleB": "true",
+    "submission": "[[\"form-choice\",\"a\"],[\"disabled-choice\",\"a\"],[\"required\",\"b\"]]"
+  },
+  {
+    "browser": "webkit",
+    "scenario": "explicit RTL horizontal arrow",
+    "active": "layout-b",
+    "bChecked": "true"
+  }
+]

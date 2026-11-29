@@ -1,0 +1,203 @@
+{
+  "startedAt": "2026-11-28T19:46:51.266Z",
+  "motion": [
+    {
+      "browser": "chromium",
+      "direction": "grow",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 46
+          },
+          {
+            "rule": "icon-root",
+            "samples": 46
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 48.59999996423721,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 46,
+      "min": 56,
+      "max": 99.71875,
+      "intermediate": 11,
+      "endpoint": 96
+    },
+    {
+      "browser": "chromium",
+      "direction": "shrink",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 47
+          },
+          {
+            "rule": "icon-root",
+            "samples": 47
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 47,
+      "min": 52.265625,
+      "max": 96,
+      "intermediate": 12,
+      "endpoint": 56
+    },
+    {
+      "browser": "firefox",
+      "direction": "grow",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 94
+          },
+          {
+            "rule": "icon-root",
+            "samples": 94
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 13,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 94,
+      "min": 56,
+      "max": 99.73333740234375,
+      "intermediate": 26,
+      "endpoint": 96
+    },
+    {
+      "browser": "firefox",
+      "direction": "shrink",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 85
+          },
+          {
+            "rule": "icon-root",
+            "samples": 85
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 55,
+        "truncated": false,
+        "samplingAdequate": false
+      },
+      "frameCount": 85,
+      "min": 52.26666259765625,
+      "max": 96,
+      "intermediate": 26,
+      "endpoint": 56
+    },
+    {
+      "browser": "webkit",
+      "direction": "grow",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 50
+          },
+          {
+            "rule": "icon-root",
+            "samples": 50
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 28,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 50,
+      "min": 56,
+      "max": 99.765625,
+      "intermediate": 12,
+      "endpoint": 96
+    },
+    {
+      "browser": "webkit",
+      "direction": "shrink",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "root-parent",
+            "samples": 48
+          },
+          {
+            "rule": "icon-root",
+            "samples": 48
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 25,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 48,
+      "min": 52.25,
+      "max": 96,
+      "intermediate": 13,
+      "endpoint": 56
+    }
+  ],
+  "focus": [
+    {
+      "browser": "chromium",
+      "data": {
+        "matches": true,
+        "focusVisible": true,
+        "outline": "rgba(5, 0, 73, 0.8) solid 3px",
+        "bg": "rgb(255, 255, 255)",
+        "fg": "rgb(0, 0, 0)"
+      }
+    },
+    {
+      "browser": "firefox",
+      "data": {
+        "matches": true,
+        "focusVisible": true,
+        "outline": "rgb(51, 153, 255) solid 3px",
+        "bg": "rgb(233, 233, 237)",
+        "fg": "rgb(0, 0, 0)"
+      }
+    },
+    {
+      "browser": "webkit",
+      "data": {
+        "matches": true,
+        "focusVisible": true,
+        "outline": "3px solid rgba(128, 188, 254, 0.6)",
+        "bg": "rgb(212, 195, 253)",
+        "fg": "rgb(73, 60, 108)"
+      }
+    }
+  ],
+  "images": [
+    "chromium-motion-endpoint-control.png",
+    "firefox-motion-endpoint-control.png",
+    "webkit-motion-endpoint-control.png"
+  ],
+  "videos": [
+    "chromium-motion-control.webm",
+    "firefox-motion-control.webm",
+    "webkit-motion-control.webm"
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "component": "DateRangeField",
+  "slug": "date-range-field",
+  "overallResult": "FAIL",
+  "discoverySavedAt": "2026-11-29T22:07:06.324Z",
+  "firstUiCheckAt": "2026-11-29T22:08:53.394Z",
+  "completedAt": "2026-11-29T22:26:47.487Z",
+  "worktree": "/Users/abriginets/react-md3e",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "initialInventorySha256": "f297d877eb3a53128a5a8211923bda19d7f9d52af77ba76db8dd29093fd52e42",
+  "browsers": [
+    {
+      "name": "Chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "Firefox",
+      "version": "157.0",
+      "environmentWorkaround": "isolated CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-date-range-field"
+    },
+    {
+      "name": "WebKit",
+      "version": "27.2"
+    }
+  ],
+  "checklist": {
+    "Functional correctness": {
+      "status": "FAIL",
+      "evidence": "DRF-S4; final-controls-v3.json cancelled reset. Entry/validation/controlled/FormData bounded checks pass."
+    },
+    "Behavioral correctness": {
+      "status": "FAIL",
+      "evidence": "Cancelled reset discards drafts; repeated clear/focus/ownership and nested edit checks otherwise pass."
+    },
+    "Visual correctness": {
+      "status": "FAIL",
+      "evidence": "DRF-V2 focused invalid primary colors confirmed; transient DRF-M2 remains UNVERIFIED. Static images actually viewed."
+    },
+    "Motion correctness": {
+      "status": "UNVERIFIED",
+      "evidence": "All sampled spatial rules pass; filled native rAF gaps53.8/51.7ms and nested native73/57.7ms exceed predeclared50ms; glyph-overlap contract unresolved."
+    },
+    "Layout stability": {
+      "status": "UNVERIFIED",
+      "evidence": "No sampled host/input/control instability or clipping violation; temporal absence across recorder gaps not established."
+    },
+    "Accessibility": {
+      "status": "UNVERIFIED",
+      "evidence": "Axe core and three-engine compact layout scans zero violations; manual labels/descriptions/focus passed. Official mask guidance conflict/proposal and AT remain unverified."
+    },
+    "Keyboard interaction": {
+      "status": "UNVERIFIED",
+      "evidence": "Native numeric sections, arrows, Tab/Shift+Tab, keyboard clear and deletion executed; actual OS clipboard paste and full leap-section adjustment matrix not executed. Synthetic paste passed."
+    },
+    "Touch interaction": {
+      "status": "PASS",
+      "evidence": "Chromium emulated touch390x844, verified CSS viewport; tap both endpoints and Clear. Physical devices/keyboards UNVERIFIED."
+    },
+    "Responsive behavior": {
+      "status": "PASS",
+      "evidence": "Bounded320x568/390x844/568x320 and nested resize; actual32px typography gate, no body overflow, endpoints/clear usable; native value scrolling allowed."
+    },
+    "Integration": {
+      "status": "FAIL",
+      "evidence": "Native cancellation defect; normal reset, fieldset/legend, readonly/disabled, external form, Dialog+Popover bounded composition passed."
+    },
+    "Theme compatibility": {
+      "status": "FAIL",
+      "evidence": "Focused error color role fails material light. Viewed forest dark200%, expressive dark/standard motion and Chromium forced-color states otherwise usable."
+    },
+    "RTL": {
+      "status": "PASS",
+      "evidence": "Three-engine uk-UA RTL field identity, entry, clear, long label accessible names and constrained32px text; no full locale or AT matrix claim."
+    },
+    "SSR and hydration": {
+      "status": "PASS",
+      "evidence": "Production Next/date-pickers no-JS Server period value and associations present; hydration edit works with no console errors; next-ssr-hydration-v1.json."
+    },
+    "RSC compatibility": {
+      "status": "PASS",
+      "evidence": "Intentional client entry preserves use client, consumed from server page; real text/x-component response references DateRangeField/Server period. Not server-pure claim."
+    },
+    "Browser compatibility": {
+      "status": "FAIL",
+      "evidence": "Actual Chromium156.0.8078.4/Firefox157.0/WebKit27.2; cancelled reset fails all3. Common entry/equal/reversed/RTL32px/nested checks otherwise pass."
+    }
+  },
+  "findingsCount": 4,
+  "confirmedFindingsCount": 2,
+  "proposalFindingsCount": 1,
+  "investigationFindingsCount": 1,
+  "methodologyGaps": [
+    "A capture-listener microtask can run before later trusted native/React listeners; store event object and inspect final defaultPrevented after dispatch.",
+    "Enlarged theme variables use rem as well as px; actual font gate rejected v1 and fresh immutable v2 corrected fixture.",
+    "Paired bounding rectangles do not resolve glyph collisions/opacity choreography; native frames revealed extra anomaly despite passing geometry.",
+    "Native video recording cadence exceeded predeclared50ms in some runs; no timing tolerance relaxed.",
+    "Owner DateRangeField test covers partial/reversed recovery but misses cancelled reset, focused error roles, motion/fieldset/native comparators."
+  ],
+  "unverified": [
+    "Native motion temporal guarantees across recorded gaps; no subframe certainty.",
+    "Transient label/hint overlap permissibility remains unresolved.",
+    "Official accessible-date-input mask recommendation conflicts with explicit web mask adaptation; no actual AT validation.",
+    "Physical touch devices, mobile screen keyboards, assistive technologies, actual OS clipboard paste and full locale/timezone/prop Cartesian matrix.",
+    "Figma access/parity, canonical Linux baseline comparison and human baseline approval.",
+    "No production performance benchmark or velocity-preserving retargeting claim."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/date-range-field/storybook-single.png",
+    "test-results/ui-review/2026-11-28/date-range-field/harness-core-initial.png",
+    "test-results/ui-review/2026-11-28/date-range-field/range-reversed.png",
+    "test-results/ui-review/2026-11-28/date-range-field/cancel-reset-before.png",
+    "test-results/ui-review/2026-11-28/date-range-field/cancel-reset-after.png",
+    "test-results/ui-review/2026-11-28/date-range-field/cancel-reset-comparison.png",
+    "test-results/ui-review/2026-11-28/date-range-field/native-frames/motion-outlined-no-preference-2.png",
+    "test-results/ui-review/2026-11-28/date-range-field/native-motion-contact.png",
+    "test-results/ui-review/2026-11-28/date-range-field/chromium-v2-rtl-large-compact.png",
+    "test-results/ui-review/2026-11-28/date-range-field/firefox-v2-rtl-large-compact.png",
+    "test-results/ui-review/2026-11-28/date-range-field/webkit-v2-rtl-large-compact.png",
+    "test-results/ui-review/2026-11-28/date-range-field/chromium-v2-rtl-large-short.png",
+    "test-results/ui-review/2026-11-28/date-range-field/chromium-v2-nested.png",
+    "test-results/ui-review/2026-11-28/date-range-field/nested-native-contact.png",
+    "test-results/ui-review/2026-11-28/date-range-field/nested-settled-no-preference.png",
+    "test-results/ui-review/2026-11-28/date-range-field/nested-settled-reduce.png",
+    "test-results/ui-review/2026-11-28/date-range-field/focus-comparison-contact.png",
+    "test-results/ui-review/2026-11-28/date-range-field/storybook-multi-expressive-dark-standard.png",
+    "test-results/ui-review/2026-11-28/date-range-field/forced-colors-focused.png",
+    "test-results/ui-review/2026-11-28/date-range-field/touch-core.png",
+    "test-results/ui-review/2026-11-28/date-range-field/next-hydrated.png",
+    "test-results/ui-review/2026-11-28/date-range-field/disabled-fieldset-native-control.png",
+    "test-results/ui-review/2026-11-28/date-range-field/focused-invalid-range-v2.png",
+    "test-results/ui-review/2026-11-28/date-range-field/blurred-invalid-range-v2.png"
+  ],
+  "deliverables": [
+    "test-results/ui-review/2026-11-28/date-range-field/initial-inventory.md",
+    "test-results/ui-review/2026-11-28/date-range-field/report.md",
+    "test-results/ui-review/2026-11-28/date-range-field/findings.json",
+    "test-results/ui-review/2026-11-28/date-range-field/summary.json"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/date-range-field/source-access-control.json"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/date-range-field/source-local"
+  ],
+  "baselineApproval": "UNVERIFIED; no candidates or approval submitted",
+  "ownership": "Only own diagnostics written; no component/tests/thresholds/baselines/shared infrastructure edits. All own browsers/commands closed."
+}

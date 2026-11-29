@@ -1,0 +1,310 @@
+{
+  "component": "TabList",
+  "slug": "tab-list",
+  "overallResult": "FAIL",
+  "discoverySavedAt": "2026-11-29T20:36:10.782Z",
+  "firstUiCheckAt": "2026-11-29T20:40:40.695Z",
+  "inventorySha256": "b2d3488ca43168ddfa8d53d06852fb7f1006a189c5e2e2ebab95cf715717428b",
+  "reportCompletedAt": "2026-11-29T20:54:22.072Z",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "os": "macOS arm64",
+  "runtime": "Node26.13.1 via asdf; Playwright1.64.1",
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "TL-07",
+        "TABLIST-001",
+        "raw/controls-v2-results.json"
+      ],
+      "limits": "Normal fixed/scrollable/auto/loop outcomes pass; hidden row remains active. Custom panel-ID association is a cross-owner defect."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": [
+        "TL-04",
+        "TL-05",
+        "TL-06",
+        "TL-07",
+        "raw/audit-results.json",
+        "raw/controls-v2-results.json"
+      ],
+      "limits": "Fresh keyboard/pointer entry and repeat/retarget covered; hidden and shared live inherited-direction defects remain."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "TL-07",
+        "TL-08",
+        "TL-09",
+        "images/hidden-cross-browser-contact.png",
+        "images/storybook-cross-browser-contact.png"
+      ],
+      "limits": "Hidden row paints; shared secondary indicator escapes row. Accessible references consulted; Figma parity and baseline review unverified."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "evidence": [
+        "TL-09",
+        "raw/native-coverage-v2-metadata.json",
+        "raw/audit-results.json",
+        "../tabs/images/native-control-chromium-secondary-no-preference-contact.png"
+      ],
+      "limits": "Own primary8recordings satisfy original100ms/spatial gate and native intermediate/reduced review. Shared secondary unmasked overshoot corroborated in viewed Chromium native image; no own secondary3engine matrix claim."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": [
+        "TL-02",
+        "TL-03",
+        "TL-06",
+        "TL-07",
+        "TL-09",
+        "raw/controls-v2-results.json"
+      ],
+      "limits": "Visible row remains48px when native hidden should remove it. Normal primary row/panel geometry stable in sampled frames."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "TL-01",
+        "TL-07",
+        "TL-08",
+        "raw/ids-v4-results.json",
+        "raw/controls-v2-results.json"
+      ],
+      "limits": "Ordinary omitted-ID and customTab-only controls are axe clean all3. Hidden row stays in AX/focus; customPanel ID breaks association. Screen-reader speech/physical assistive tech unverified."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": [
+        "TL-04",
+        "TL-05",
+        "TL-07",
+        "raw/audit-results.json",
+        "raw/controls-v2-results.json"
+      ],
+      "limits": "Manual Enter/Space, Home/End, loop=false/default, disabled focus, fresh entry/exit pass in normal state. Hidden row and mounted inherited-direction change fail."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "TL-03",
+        "TL-10",
+        "raw/final-controls.json",
+        "raw/controls-v2-results.json",
+        "raw/audit-results.json"
+      ],
+      "limits": "Actual Chromium/WebKit tap changes selection at320CSSpx; Chromium native emulated touch drag scrolls row. WebKit mobile wheel unsupported; actual WebKit drag, Firefox touch and physical devices unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "TL-02",
+        "TL-03",
+        "TL-10",
+        "raw/controls-v2-results.json",
+        "images/chromium-enlarged-scroll.png"
+      ],
+      "limits": "All3 live600→264px resize at320CSSviewport retains equal widths and no document overflow;180px fixed and260px scroll pass. Full manual panning/readability for an enlarged label wider than its row remains unverified."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "TL-06",
+        "TL-07",
+        "TL-10",
+        "TL-11",
+        "raw/ids-v4-results.json",
+        "images/chromium-dialog-integration.png"
+      ],
+      "limits": "Constrained transformed/hidden parent and nested/dialog pointer composition work in tested scope. Native hidden, shared direction and panel-ID defects remain. Dialog itself not re-audited."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidence": [
+        "TL-08",
+        "TL-09",
+        "images/dark-focus-cross-browser-contact.png",
+        "raw/final-controls.json"
+      ],
+      "limits": "Bounded material light/forest dark visuals all3, expressive normal/reduced all3 and standard motion Chromium. Measured enabled text contrast6.07–15.31. WebKit forced-color substitution N/A on this engine; no full palette Cartesian parity claim."
+    },
+    {
+      "category": "RTL",
+      "status": "FAIL",
+      "evidence": [
+        "TL-03",
+        "TL-05",
+        "TL-06",
+        "raw/controls-v2-results.json"
+      ],
+      "limits": "Initial inheritedRTL52px inset/arrows/local reveal pass all3. Mounted inherited ltr→rtl leaves cachedLTR arrows; explicitlive root dir and freshRTL controls pass."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "TL-11",
+        "raw/production-nojs.html",
+        "raw/audit-results.json",
+        "images/production-nojs-tabs.png"
+      ],
+      "limits": "Production Next/tabs Chromium: selected named SSR row/streamed content, hydrated selection, no captured browser console errors. Other-engine production SSR/hydration and hidden SSR scenario unverified."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "TL-11",
+        "raw/production-rsc.txt",
+        "raw/boundary-metadata.json"
+      ],
+      "limits": "Actual production Next server-authored composition and streamed server child; RSC200 text/x-component contains TabList reference; emitted TabList use-client directive preserved. This establishes client-part composition, not RSC purity or universal framework support."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "TL-01",
+        "TL-02",
+        "TL-04",
+        "TL-05",
+        "TL-07",
+        "TL-09",
+        "raw/audit-results.json",
+        "raw/controls-v2-results.json"
+      ],
+      "limits": "Actual Chromium156.0.8078.4/Firefox157.0/WebKit27.2 on macOS arm64; shared native-hidden defect all3. Real Safari/iOS/Android and physical input not claimed."
+    }
+  ],
+  "findingsCount": 1,
+  "methodologyGaps": [
+    "Existing tabs browser tests use programmatic focus for entry and omit native hidden, live inherited direction, custom panel IDs and indicator actual-rectangle spatial motion.",
+    "Diagnostic v2 id={undefined} was not a true omitted-key control; v3 harness plus corrected v4 runner preserves/discriminates it. Original axe convenience-context error retained.",
+    "Late native contact sheets contained mostly endpoints; earlier coverage-v2 frames were extracted and actually viewed. Original clips/sheets retained.",
+    "Parent temporarily proposed50ms after observation, then withdrew it upon reviewing the100ms initial contract. No threshold changed.",
+    "Mobile WebKit wheel capability and forced-color substitution require native controls; neither unsupported capability is a product failure."
+  ],
+  "unverified": [
+    "Physical touch, assistive technology speech, actual Safari/iOS/Android and Linux visual-baseline comparisons.",
+    "Full Figma parity, human baseline approval and untested palette combinations.",
+    "Actual WebKit touch drag and Firefox touch; mobile WebKit mouse.wheel is unsupported.",
+    "Full enlarged-label manual panning/readability when the label exceeds its viewport.",
+    "Own secondary motion matrix: one parent-owned native Chromium image viewed; root owner retains remaining secondary evidence.",
+    "Non-Chromium production Next SSR/hydration, universal RSC frameworks and native hidden SSR lifecycle."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-hidden-native-comparison.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-forest-dark-secondary-focus.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-rtl-scroll-end.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-enlarged-scroll.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-expressive-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/firefox-expressive-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/webkit-expressive-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-expressive-no-preference-native-coverage-v2.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-standard-no-preference-native-coverage-v2.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-expressive-reduce-native-coverage-v2.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-standard-reduce-native-coverage-v2.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/firefox-expressive-no-preference-native-coverage-v2.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/firefox-expressive-reduce-native-coverage-v2.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/webkit-expressive-no-preference-native-coverage-v2.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/webkit-expressive-reduce-native-coverage-v2.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/hidden-cross-browser-contact.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/storybook-cross-browser-contact.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/dark-focus-cross-browser-contact.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/production-nojs-tabs.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-forced-focus.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/firefox-forced-focus.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/webkit-mobile-tap.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-mobile-new-selection.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-dialog-integration.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-compact-fixed.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-control-chromium-secondary-no-preference-contact.png"
+  ],
+  "actualImagesViewed": [
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-hidden-native-comparison.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-forest-dark-secondary-focus.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-rtl-scroll-end.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-enlarged-scroll.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-expressive-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/firefox-expressive-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/webkit-expressive-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-expressive-no-preference-native-coverage-v2.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-standard-no-preference-native-coverage-v2.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-expressive-reduce-native-coverage-v2.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-standard-reduce-native-coverage-v2.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/firefox-expressive-no-preference-native-coverage-v2.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/firefox-expressive-reduce-native-coverage-v2.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/webkit-expressive-no-preference-native-coverage-v2.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/webkit-expressive-reduce-native-coverage-v2.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/hidden-cross-browser-contact.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/storybook-cross-browser-contact.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/dark-focus-cross-browser-contact.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/production-nojs-tabs.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-forced-focus.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/firefox-forced-focus.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/webkit-mobile-tap.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-mobile-new-selection.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-dialog-integration.png",
+    "test-results/ui-review/2026-11-28/tab-list/images/chromium-compact-fixed.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-control-chromium-secondary-no-preference-contact.png"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/tab-list/source-access-control.json"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/tab-list/source-local/md3-specs.txt",
+    "test-results/ui-review/2026-11-28/tab-list/source-local/md3-guidelines.txt",
+    "test-results/ui-review/2026-11-28/tab-list/source-local/md3-accessibility.txt",
+    "test-results/ui-review/2026-11-28/tab-list/source-local/androidx-Primary.kt",
+    "test-results/ui-review/2026-11-28/tab-list/source-local/androidx-Secondary.kt"
+  ],
+  "relatedFindings": [
+    {
+      "owner": "Tabs/shared inherited-direction hook",
+      "title": "Mounted inherited HTML direction changes leave cached LTR navigation",
+      "disposition": "confirmed by own3engine static/live/explicit controls; consolidate with Tabs/root-owned shared finding",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab-list/raw/controls-v2-results.json"
+      ]
+    },
+    {
+      "owner": "TabPanel composition; dedicated QA pending after discovery",
+      "title": "Custom panel IDs break tab aria-controls association",
+      "disposition": "confirmed own3engine controls; matches Tab-owner composition control; parent routes after TabPanel initial inventory; no duplicate local finding",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tab-list/raw/ids-v4-results.json"
+      ]
+    },
+    {
+      "owner": "Tabs family indicator clipping",
+      "title": "Secondary underline paints outside its owning row during expressive motion",
+      "disposition": "confirmed parent-owned finding; own predeclaredTL-09 and actually viewed Chromium native image corroborate; no duplicate local finding",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tabs/images/native-control-chromium-secondary-no-preference-contact.png"
+      ]
+    }
+  ],
+  "cleanup": {
+    "ownBrowsersClosed": true,
+    "ownExecSessionsClosed": true,
+    "sharedServicesUntouched": true
+  },
+  "fixesOrBaselineChanges": false
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "packages/react-md3e/dist/theme-provider.js",
+    "content": "import { ThemeProvider } from \"./theme/theme-provider/theme-provider.component.js\";\nexport {\n  ThemeProvider\n};\n//# sourceMappingURL=theme-provider.js.map\n"
+  },
+  {
+    "file": "packages/react-md3e/dist/theme/theme-provider/theme-provider.component.js",
+    "content": "import { jsx } from \"react/jsx-runtime\";\nimport { themeScope } from \"./theme-provider.styles.js\";\nfunction ThemeProvider({\n  theme,\n  colorScheme = \"system\",\n  className,\n  style,\n  children,\n  ...props\n}) {\n  return /* @__PURE__ */ jsx(\n    \"div\",\n    {\n      ...props,\n      className: [themeScope, className].filter(Boolean).join(\" \"),\n      \"data-md3-theme\": \"\",\n      \"data-color-scheme\": colorScheme,\n      style: theme ? { ...theme.cssVariables, ...style } : style,\n      children\n    }\n  );\n}\nexport {\n  ThemeProvider\n};\n//# sourceMappingURL=theme-provider.component.js.map\n"
+  },
+  {
+    "file": "packages/react-md3e/dist/theme/theme-provider/theme-provider.styles.js",
+    "content": "import \"../../styles/theme/theme-provider/theme-provider.styles.wyw-in-js-EHHsUkxB.css\";\n                                                                                        \n/* empty css                                    */\nconst themeScope = \"t18l6vzx\";\nexport {\n  themeScope\n};\n//# sourceMappingURL=theme-provider.styles.js.map\n"
+  },
+  {
+    "file": "packages/react-md3e/dist/node/theme-provider.js",
+    "content": "import { ThemeProvider } from \"./theme/theme-provider/theme-provider.component.js\";\nexport {\n  ThemeProvider\n};\n//# sourceMappingURL=theme-provider.js.map\n"
+  },
+  {
+    "file": "packages/react-md3e/dist/node/theme/theme-provider/theme-provider.component.js",
+    "content": "import { jsx } from \"react/jsx-runtime\";\nimport { themeScope } from \"./theme-provider.styles.js\";\nfunction ThemeProvider({\n  theme,\n  colorScheme = \"system\",\n  className,\n  style,\n  children,\n  ...props\n}) {\n  return /* @__PURE__ */ jsx(\n    \"div\",\n    {\n      ...props,\n      className: [themeScope, className].filter(Boolean).join(\" \"),\n      \"data-md3-theme\": \"\",\n      \"data-color-scheme\": colorScheme,\n      style: theme ? { ...theme.cssVariables, ...style } : style,\n      children\n    }\n  );\n}\nexport {\n  ThemeProvider\n};\n//# sourceMappingURL=theme-provider.component.js.map\n"
+  },
+  {
+    "file": "packages/react-md3e/dist/node/theme/theme-provider/theme-provider.styles.js",
+    "content": "                                                                                        \n/* empty css                                    */\nconst themeScope = \"t18l6vzx\";\nexport {\n  themeScope\n};\n//# sourceMappingURL=theme-provider.styles.js.map\n"
+  }
+]

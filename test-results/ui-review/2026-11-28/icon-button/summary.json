@@ -1,0 +1,284 @@
+{
+  "component": "IconButton",
+  "slug": "icon-button",
+  "overall": "FAIL",
+  "discoverySavedAt": "2026-11-28T19:48:29.602Z",
+  "firstUiCheckAt": "2026-11-28T19:51:55.725Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "matrix-validation.json",
+        "server-render-controls.json",
+        "chromium/results.json",
+        "firefox/results.json",
+        "webkit/results.json",
+        "native-contract-control.json"
+      ],
+      "limits": "All 180 documented size/width/variant cells, default/toggle/frozen state, refs and native form controls checked; no claim about arbitrary consumer overrides. Focused IB-15 now fails: ordinary hidden IconButton remains rendered, exposed and interactive in all3 engines; prior narrow checks remain preserved.",
+      "statusBeforeNativeContract": "PASS"
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": [
+        "chromium/results.json",
+        "chromium/investigation.json",
+        "firefox/investigation.json",
+        "webkit/investigation.json",
+        "native-contract-control.json"
+      ],
+      "limits": "Synchronized cancel/disabled/unmount controls and event counts pass; initial combined Chromium click attribution remains A-01. Focused IB-15 now fails: ordinary hidden IconButton remains rendered, exposed and interactive in all3 engines; prior narrow checks remain preserved.",
+      "statusBeforeNativeContract": "UNVERIFIED"
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "chromium/consumer-size-matrix.png",
+        "chromium/consumer-themes.png",
+        "chromium/standard-guidance-rest-light.png",
+        "native-contract-control.json"
+      ],
+      "limits": "Viewed actual size/theme/focus/motion/RTL images and compared accessible MD3 anatomy/roles/corners; standard unchanged-glyph composition motivates a docs proposal. No Figma parity. Focused IB-15 now fails: ordinary hidden IconButton remains rendered, exposed and interactive in all3 engines; prior narrow checks remain preserved.",
+      "statusBeforeNativeContract": "PASS"
+    },
+    {
+      "category": "Motion correctness",
+      "status": "PASS",
+      "evidence": [
+        "chromium/normal-motion.json",
+        "firefox/normal-motion.json",
+        "webkit/normal-motion.json",
+        "chromium/native-control/results.json",
+        "firefox/native-control/results.json",
+        "webkit/native-control/results.json",
+        "native-control-frame-scan.json"
+      ],
+      "limits": "Representative medium press/release, forward/reverse and rapid retargeting in expressive/standard, plus reduced motion. Paired recordings nontruncated; all max gaps below declared100ms; actual radii and native frames inspected. No universal size-combination or sub-frame claim."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": [
+        "matrix-validation.json",
+        "chromium/normal-motion.json",
+        "firefox/normal-motion.json",
+        "webkit/normal-motion.json",
+        "native-contract-control.json"
+      ],
+      "limits": "Target, visual and icon boxes stable within0.5px in primary motion; disjoint adjacent XS targets and paired containment checked. Focused IB-15 now fails: ordinary hidden IconButton remains rendered, exposed and interactive in all3 engines; prior narrow checks remain preserved.",
+      "statusBeforeNativeContract": "PASS"
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "chromium/axe.json",
+        "firefox/axe.json",
+        "webkit/axe.json",
+        "supplement-results.json",
+        "server-render-controls.json",
+        "rest-state-evidence.json",
+        "native-contract-control.json"
+      ],
+      "limits": "Zero axe violations in all3 engines; names, decorative children, ref/native roles, stable aria-pressed and visible focus verified. Closed Tooltip IDREF incomplete A-03 and consumer non-color cue guidance remain qualified; AT not exercised. Focused IB-15 now fails: ordinary hidden IconButton remains rendered, exposed and interactive in all3 engines; prior narrow checks remain preserved.",
+      "statusBeforeNativeContract": "UNVERIFIED"
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": [
+        "chromium/results.json",
+        "firefox/results.json",
+        "webkit/results.json",
+        "chromium/investigation.json",
+        "native-contract-control.json"
+      ],
+      "limits": "Enter/Space once, Tab order/disabled skipping, frozen state, ref focus, blur cancellation, real-Tab tooltip and modal focus return checked in all3. Focused IB-15 now fails: ordinary hidden IconButton remains rendered, exposed and interactive in all3 engines; prior narrow checks remain preserved.",
+      "statusBeforeNativeContract": "PASS"
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": [
+        "touch/results.json",
+        "touch/touch-motion.json",
+        "touch/long-press.png"
+      ],
+      "limits": "Chromium real emulated touch quick tap, delayed hold, native scroll pointercancel, disabled/reduced/RTL adjacent taps. Physical devices and other engines touch remain untested."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "chromium/rtl-320-controls.png",
+        "chromium/rtl-320-constrained.png",
+        "chromium/investigation.json"
+      ],
+      "limits": "320px/RTL/200% inherited text and resize to1440px pass; constrained XL scroll hit works. Actual browser UI zoom and active-press resize unexecuted."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "chromium/nested-overlay.png",
+        "chromium/investigation.json",
+        "firefox/investigation.json",
+        "webkit/investigation.json",
+        "native-contract-control.json"
+      ],
+      "limits": "Nested tooltip+dialog action and focus return, nearest theme and native forms pass. A-03 closed-tooltip relation deferred to its independent owner. Focused IB-15 now fails: ordinary hidden IconButton remains rendered, exposed and interactive in all3 engines; prior narrow checks remain preserved.",
+      "statusBeforeNativeContract": "UNVERIFIED"
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidence": [
+        "chromium/consumer-themes.png",
+        "webkit/consumer-themes.png",
+        "supplement-results.json",
+        "chromium/forced-colors-focus.png"
+      ],
+      "limits": "Material light/dark, nested expressive dark, system light/dark and emulated forced colors covered; enabled icon contrast minimum5.526 and system focus6.055/11.300."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": [
+        "chromium/results.json",
+        "firefox/results.json",
+        "webkit/results.json",
+        "touch/results.json"
+      ],
+      "limits": "Logical target/icon alignment, long localized accessible name and independent adjacent actions preserved at320px; consumer artwork direction remains caller-owned."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "server-render-controls.json",
+        "chromium/next-response.html",
+        "chromium/results.json",
+        "firefox/results.json",
+        "webkit/results.json"
+      ],
+      "limits": "Native Node SSR public subpath and production Next server HTML render named buttons; after hydration keyboard/pointer count2 and selected state work without console/hydration errors."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "chromium/next-response.html",
+        "server-render-controls.json"
+      ],
+      "limits": "Production server route imports public IconButton composition and emits named markup; intentional interactive client boundary retained. No claim about all bundlers/framework versions."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "chromium/results.json",
+        "firefox/results.json",
+        "webkit/results.json",
+        "supplement-results.json",
+        "native-contract-control.json"
+      ],
+      "limits": "Actual Chromium156.0.8078.4, Firefox157.0, WebKit27.2 desktop workflows checked; Firefox isolated CFFIXED_USER_HOME workaround. Other versions/devices unverified. Focused IB-15 now fails: ordinary hidden IconButton remains rendered, exposed and interactive in all3 engines; prior narrow checks remain preserved.",
+      "statusBeforeNativeContract": "PASS"
+    }
+  ],
+  "findingsCount": 3,
+  "confirmedDefects": 1,
+  "proposals": 2,
+  "methodologyGaps": [
+    "IconButton has colocated behavior/type tests but no entries in docs/testing/ui-requirements.json; catalog-level specification coverage cannot report its contract completeness.",
+    "Existing IconButton motion checks assert final radii/opt-outs, not intermediate paired rectangles, reverse transitions, cadence, native poses or rapid retargeting.",
+    "Locator screenshots can temporarily feed cropped images into Chromium screencast video, causing gray padded native frames; isolate screenshots from a separate native-motion video control.",
+    "Programmatic focus after pointer input is not equivalent to keyboard focus-visible; compare real Tab and hover before diagnosing tooltip integration.",
+    "Zero axe violations does not mean every relationship is verified: the closed Tooltip IDREF is an incomplete finding requiring manual attribution.",
+    "Diagnostic screenshots immediately after blur can retain fading focus layers; record actual pseudo-element opacity and settle state before judging resting presentation.",
+    "Native DOM prop forwarding must be checked for semantic preservation against bare HTML controls; attribute presence and ref forwarding alone missed default display overriding hidden."
+  ],
+  "unverified": [
+    "A-01 original combined Chromium Space/unmount sequence has one unattributed dynamic click; synchronized detached-node controls pass in all engines, but original event attribution cannot be recovered from its limited log.",
+    "A-03 Tooltip retains a closed aria-describedby target that is absent from DOM; independent Tooltip owner must assess intended lifecycle, AT impact and ownership. No IconButton runtime defect assigned.",
+    "Real browser UI zoom, resize during an active press, transformed ancestor stress and oversized/non-SVG child-content boundary scenarios were not executed.",
+    "Physical touch devices, screen readers, hardware high-contrast settings and browsers outside the three installed engines were not tested.",
+    "Normal detailed motion sampling uses representative medium geometry; not every size/width/shape/theme combination has full intermediate coverage.",
+    "Figma parity was not requested or accessed; no Figma comparison or baseline approval is claimed.",
+    "Formal performance budget, packed-package bundler matrices and all RSC environments beyond production Next fixture/native SSR are outside this focused UI execution.",
+    "Unsupported polymorphic div replacement is NOT APPLICABLE, confirmed by accepted public types; no any-cast scenario executed.",
+    "New hidden finding covers ordinary boolean hidden under default styles, not until-found or deliberate caller CSS overrides."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/icon-button/chromium/consumer-controls.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/consumer-size-matrix.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/consumer-themes.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/keyboard-focus.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/motion-press-native.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/motion-release-native.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/reduced-no-ripple-focus.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/forced-colors-focus.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/rtl-320-controls.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/rtl-320-constrained.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/nested-overlay.png",
+    "test-results/ui-review/2026-11-28/icon-button/firefox/consumer-size-matrix.png",
+    "test-results/ui-review/2026-11-28/icon-button/firefox/keyboard-focus.png",
+    "test-results/ui-review/2026-11-28/icon-button/firefox/motion-press-native.png",
+    "test-results/ui-review/2026-11-28/icon-button/firefox/motion-release-native.png",
+    "test-results/ui-review/2026-11-28/icon-button/webkit/consumer-themes.png",
+    "test-results/ui-review/2026-11-28/icon-button/webkit/motion-press-native.png",
+    "test-results/ui-review/2026-11-28/icon-button/webkit/motion-release-native.png",
+    "test-results/ui-review/2026-11-28/icon-button/webkit/next-icon-integration.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/storybook-variants.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/storybook-sizes.png",
+    "test-results/ui-review/2026-11-28/icon-button/touch/long-press.png",
+    "test-results/ui-review/2026-11-28/icon-button/touch/reduced-touch.png",
+    "test-results/ui-review/2026-11-28/icon-button/touch/rtl-touch-targets.png",
+    "test-results/ui-review/2026-11-28/icon-button/firefox/investigation-tooltip-keyboard.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/constrained-scrolled-control.png",
+    "test-results/ui-review/2026-11-28/icon-button/official-md3-browser.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/native-frame-01.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/native-motion-contact-sheet.png",
+    "test-results/ui-review/2026-11-28/icon-button/firefox/native-motion-contact-sheet.png",
+    "test-results/ui-review/2026-11-28/icon-button/webkit/native-motion-contact-sheet.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/gray-native-full-frame.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/native-control/native-contact-sheet.png",
+    "test-results/ui-review/2026-11-28/icon-button/firefox/native-control/native-contact-sheet.png",
+    "test-results/ui-review/2026-11-28/icon-button/webkit/native-control/native-contact-sheet.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/standard-guidance-light.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/standard-guidance-dark.png",
+    "test-results/ui-review/2026-11-28/icon-button/firefox/standard-guidance-light.png",
+    "test-results/ui-review/2026-11-28/icon-button/webkit/standard-guidance-dark.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/standard-toggle-state-comparison.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/standard-guidance-rest-light.png",
+    "test-results/ui-review/2026-11-28/icon-button/chromium/standard-guidance-rest-dark.png",
+    "test-results/ui-review/2026-11-28/icon-button/firefox/standard-guidance-rest-light.png",
+    "test-results/ui-review/2026-11-28/icon-button/webkit/standard-guidance-rest-dark.png",
+    "test-results/ui-review/2026-11-28/icon-button/native-contract/chromium/hidden-native-comparison.png",
+    "test-results/ui-review/2026-11-28/icon-button/native-contract/firefox/hidden-native-comparison.png",
+    "test-results/ui-review/2026-11-28/icon-button/native-contract/webkit/hidden-native-comparison.png",
+    "test-results/ui-review/2026-11-28/icon-button/official-guidelines-wait-control.png",
+    "test-results/ui-review/2026-11-28/icon-button/official-accessibility-wait-control.png"
+  ],
+  "overallBeforeSourceNativeClosure": "UNVERIFIED",
+  "sourceAccessControl": "source-access-control.json",
+  "nativeContractControl": "native-contract-control.json",
+  "focusedClosureCompletedAt": "2026-11-28T22:17:14.777Z"
+}

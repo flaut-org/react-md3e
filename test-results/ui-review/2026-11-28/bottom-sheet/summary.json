@@ -1,0 +1,194 @@
+{
+  "component": "BottomSheet",
+  "slug": "bottom-sheet",
+  "reviewer": "/root/qa_bottom_sheet",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "overallResult": "FAIL",
+  "discoverySavedAt": "2026-11-29T18:55:27.892Z",
+  "firstUiCheckAt": "2026-11-29T18:58:39.324Z",
+  "executionStartedAt": "2026-11-29T18:58:39.191Z",
+  "executionFinishedAt": "2026-11-29T19:14:16.942Z",
+  "reportSavedAt": "2026-11-29T19:17:39.944Z",
+  "initialInventorySha256": "16675bcbc08bbd95eef6732f79e0a123671ada7ce83d097d5bde24251fb278f7",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "os": "macOS",
+      "arch": "arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "os": "macOS",
+      "arch": "arm64"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "os": "macOS",
+      "arch": "arm64"
+    }
+  ],
+  "node": "v26.13.1",
+  "playwright": "1.64.1",
+  "viewportExamples": [
+    "1200×800",
+    "390×700",
+    "390×300",
+    "900×600"
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": "BS-S1 passes owned/controlled state, four veto forms and retained edits; BS-X1/BS-L1 fail requested host/action reachability. raw/run.json, raw/investigation.json."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": "Ordinary focus/dismissal/nested/cancellation pass; default entry focus-scroll breaks physical surface behavior (BS-F02). Rapid synthetic Tab anomaly remains limited/unverified."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": "Viewed default width, standard corners, bottom gaps, large-text clipping and forced-color handle violations: BS-F01/F03/F04/F06/F07."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "evidence": "BS-M1 confirmed default focus-scroll and independent spring coverage failures; real-clock controls/native frames used. Reduced motion and visible exit bounds pass tested scopes. Firefox blank native frame unresolved."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": "Actual paired rectangles show bottom detachment/default WebKit excursion; short large-text footer is clipped. No truncation and adequate sampled cadence in retained runs."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": "Named dialog/complementary semantics, ordinary focus and axe0 in all3 engines pass. Enlarged-text footer inaccessible to ordinary pointer/touch (BS-L1); AT/physical devices unverified."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "UNVERIFIED",
+      "evidence": "Fresh Enter/Space, settled Tab/Shift+Tab, Escape/ref/restoration/child-first Escape pass in tested scopes/all3 engines. A13ms synthetic key sequence temporarily reaches background then restores by60ms; rapid macro behavior/user impact unresolved."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "FAIL",
+      "evidence": "Real Chromium emulated-touch tap/partial settle/full dismiss/disableSwipe/swipe-ignore/scrolled body handoff pass; short enlarged-text footer remains pointer/touch-inaccessible (BS-F04). Physical devices/software keyboards unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "evidence": "Compact/constrained escape, resize, natural standard flow pass; wide default cap and short enlarged-text footer fail all3 engines."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": "Nested BottomSheet/Popover first Escape, standard coexistence, native hidden/ref/props, theme inheritance pass; stable sibling/late host callback fails (BS-F05)."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "FAIL",
+      "evidence": "Light/dark and production forest render/readable controls pass viewed scopes; actual Chromium forced colors removes the visible drag affordance (BS-F07). Other-engine actual forced colors unverified."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": "Dark RTL panel/close/action alignment, portal direction and readable text viewed in all3 engines; a vertical sheet has no directional arrow-navigation contract."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "Production /essentials HTTP200 server trigger/panel absent, hydrated open/edit/close/reopen retains edit, no page errors; raw production HTML/RSC response retained."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "UNVERIFIED",
+      "evidence": "Actual Next text/x-component EssentialsDemo client reference and preserved use-client/native CSS-free Node import verified; direct server-authored BottomSheet fixture is absent, so no direct RSC boundary/parity claim."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": "Actual Chromium156.0.8078.4/Firefox157.0/WebKit27.2 on macOS arm64 executed. Shared wide/shape/short/motion failures plus major default WebKit excursion. No physical iOS, Linux/Windows or native AT claims."
+    }
+  ],
+  "findingsCount": 9,
+  "confirmedFindings": 7,
+  "proposals": 2,
+  "methodologyGaps": [
+    "Existing BottomSheet tests omit wide maximum width, standard shape, actual intermediate paired motion/ancestor scroll, long short-height/enlarged slots, stable callback host lifecycle, emulated-touch partial settle/scroll-ignore controls and real forced-color affordance inspection.",
+    "Locator auto-scroll can make an overflow:hidden clipped footer appear reachable; wheel/touch/hit-test controls are needed.",
+    "Input-side ffmpeg fast seek produced a stale Firefox exit frame; accurate output-side decode and file-hash controls corrected extraction. Original contacts retained. Browser-composed contacts also displayed an image inconsistent with the corresponding source PNG; deterministic filesystem PNG composition retained for final pose contacts.",
+    "Whole-frame Firefox native paint dropout remains unconfirmed; adequate recorder cadence is not a complete paint oracle.",
+    "Immediate sampling of asynchronous focus guards differs from settled keyboard containment; rapid batch behavior remains a separate explicit verification limit."
+  ],
+  "unverified": [
+    "Firefox clean default-entry encoded native frame at1.1s is blank with both input- and output-side seeking, despite coherent sampled panel geometry. focus=false control does not show that dropout. Recorder versus real paint attribution unresolved; no confirmed component disappearance claim.",
+    "Rapid13ms synthetic Tab/Shift+Tab batch briefly focuses background, then restores inside by60ms. All60ms-spaced ordinary loops pass; realistic/assistive macro impact and activation during pending guard redirection remain unverified.",
+    "Direct server-authored BottomSheet RSC import/render/streaming absent from existing production fixture. Real RSC transport through the EssentialsDemo client boundary is verified only.",
+    "Figma parity, human visual baseline signoff, physical touch/OS virtual keyboards, native AT, CI/Linux/Windows and complete theme-scheme matrix were not executed. No claims assigned.",
+    "Actual forced-color substitution in Firefox/WebKit not executed; only Chromium native auto/none control proved it."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/storybook-desktop.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/desktop-open.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/compact-constrained.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/short-large-text.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/standard-constrained.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/dark-rtl.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/forced-colors.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/native-contact.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/short-after-wheel.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/short-after-keyboard.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/standard-inline-open.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/production-essentials.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/native/webkit-1p1.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/native/chromium-0p9.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/native/firefox-1p1.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/focus-control-contact.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/exit-contact.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/handle-active.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/firefox-dark-rtl.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/webkit-dark-rtl.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/native/firefox-entry-accurate.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/native/firefox-exit-accurate.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/native-contact-accurate.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/focus-control-contact-accurate.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/exit-contact-accurate.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/native/accurate-exit-firefox-3.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/raster-native-contact.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/raster-focus-control-contact.png",
+    "test-results/ui-review/2026-11-28/bottom-sheet/images/raster-exit-contact.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/bottom-sheet/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/bottom-sheet/source-access-control.json"
+  ],
+  "commands": [
+    "asdf exec node test-results/ui-review/2026-11-28/bottom-sheet/source-browser.mjs",
+    "asdf exec node test-results/ui-review/2026-11-28/bottom-sheet/run.mts",
+    "asdf exec node test-results/ui-review/2026-11-28/bottom-sheet/investigate.mts",
+    "asdf exec node test-results/ui-review/2026-11-28/bottom-sheet/final-checks.mts",
+    "asdf exec node test-results/ui-review/2026-11-28/bottom-sheet/exit-checks.mts",
+    "python3 test-results/ui-review/2026-11-28/bottom-sheet/compose-contacts.py"
+  ],
+  "baselineSignoff": "UNVERIFIED; none requested/submitted",
+  "amendmentTiming": {
+    "primary": "2026-11-29T19:01:47.062Z — after first observations, before discriminating reruns.",
+    "standardShapeBeforeRerun": "2026-11-29T19:05:32.845Z",
+    "forcedHandleBeforeRerun": "2026-11-29T19:09:14.816Z"
+  },
+  "sourceReferences": [
+    "https://m3.material.io/components/bottom-sheets/overview",
+    "https://m3.material.io/components/bottom-sheets/specs",
+    "https://m3.material.io/components/bottom-sheets/guidelines",
+    "https://base-ui.com/react/components/drawer",
+    "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+    "https://developer.android.com/develop/ui/compose/components/bottom-sheets"
+  ]
+}

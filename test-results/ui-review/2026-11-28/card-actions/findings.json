@@ -1,0 +1,87 @@
+[
+  {
+    "id": "CA-F01",
+    "component": "CardActions",
+    "title": "CardActions default flex styling overrides native hidden semantics",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "CardActions accepts native div props, but hidden=true leaves its action row visible, focusable and operable. An equivalent native div is hidden. This reproduces without Card, custom classes, or consumer display styles in Chromium, Firefox and WebKit.",
+    "steps": [
+      "Render <CardActions hidden><button>Hidden action</button></CardActions> beside <div hidden><button>Native action</button></div>.",
+      "Observe that only the CardActions button remains visible.",
+      "Tab (Option+Tab under this WebKit/macOS preference) from a preceding textbox; the hidden component action receives focus.",
+      "Click it, or tap in a 390px Chromium mobile context; its handler runs.",
+      "Remove only the CardActions generated class in DevTools: native hiding resumes. Restore the class: it becomes visible again."
+    ],
+    "expected": "Ordinary hidden=true produces no rendered row, descendant tab stops, accessibility exposure or pointer/touch activation, matching the native div contract. hidden=false restores the current children.",
+    "actual": "All three engines report HTMLElement.hidden=true with computed display:flex and a nonzero row. Bare hidden div reports display:none and no client rectangles. Real keyboard focus/click activation occurs; Chromium mobile tap increments the handler once and its full accessibility tree exposes the hidden action as an unignored focusable button.",
+    "environment": {
+      "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "os": "macOS arm64",
+      "node": "26.13.1",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4",
+          "os": "darwin",
+          "arch": "arm64"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0",
+          "os": "darwin",
+          "arch": "arm64"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2",
+          "os": "darwin",
+          "arch": "arm64"
+        }
+      ],
+      "package": "@flaut-travel/react-md3e 1.0.0-alpha.3",
+      "diagnosticUrl": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/card-actions/hidden-repro.html"
+    },
+    "invariantIds": [
+      "CA-S01"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Living Standard accessed 2026-11-29: hidden content should not render; author display rules can cancel native hiding and authors must preserve the intended semantics."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/card.md",
+        "note": "CardActions native div props/ref public web contract."
+      },
+      {
+        "url": "https://m3.material.io/components/cards/accessibility",
+        "note": "Nonactionable Card is a container; actions receive appropriate focus. It does not authorize exposing actions deliberately hidden by the consumer."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/card-actions/images/contact-hidden-minimal.png",
+      "test-results/ui-review/2026-11-28/card-actions/images/chromium-hidden-minimal.png",
+      "test-results/ui-review/2026-11-28/card-actions/raw/hidden-discrimination.json",
+      "test-results/ui-review/2026-11-28/card-actions/raw/boundary-v2.json",
+      "test-results/ui-review/2026-11-28/card-actions/hidden-repro-v1.tsx"
+    ],
+    "rootCause": "card-actions.styles.ts unconditionally sets display:flex. Its generated author CSS overrides the UA hidden display rule; no ordinary-hidden exception restores it. The native hidden attribute is correctly forwarded.",
+    "suggestedSolution": "Preserve ordinary native hidden semantics in compiled CardActions styles while retaining the normal flex layout and intentional consumer override contract; handle hidden=\"until-found\" deliberately rather than conflating its state with ordinary hidden.",
+    "acceptanceCriteria": [
+      "hidden=true CardActions has no rendered box, descendant tab stop, browser accessibility exposure or real pointer/touch activation in Chromium/Firefox/WebKit, matching a bare native div.",
+      "hidden=false restores current actions with the documented 16px padding, 8px/disableSpacing gap and wrapping.",
+      "A default unstyled consumer can rely on native hidden; no parent Card or consumer display rule is needed to reproduce or fix the behavior."
+    ],
+    "regressionRecommendations": [
+      "Add colocated native-attribute regression coverage with a bare div control and hidden true→false→true consumer updates.",
+      "Check actual visibility, sequential focus and real activation; an attribute-presence assertion alone misses this defect.",
+      "Retain normal/disableSpacing/RTL/wrapping geometry checks to protect the default layout."
+    ],
+    "affectedComponents": [
+      "CardActions"
+    ]
+  }
+]

@@ -1,0 +1,176 @@
+{
+  "component": "Divider",
+  "slug": "divider",
+  "result": "FAIL",
+  "discoverySavedAt": "2026-11-28T21:26:45Z",
+  "firstUiCheckAt": "2026-11-28T21:30:58.808Z",
+  "originalFirstUiCheckAt": "2026-11-28T21:30:58.808Z",
+  "worktreeHead": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "platform": "macOS27.2.1 arm64",
+      "normalAndReducedMotion": true
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "platform": "macOS27.2.1 arm64",
+      "normalAndReducedMotion": true
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "platform": "macOS27.2.1 arm64",
+      "normalAndReducedMotion": true
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": "DIV-G03 / DIV-F01\u201302; ordinary props, native hidden/ref/style and semantic updates pass in v2/v3."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "PASS",
+      "evidence": "DIV-I01/S01: no owned state/action; prop updates, native event counts and focus skip verified; v1 fixture input failure preserved and rerun."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": "DIV-F01\u201302 visible rule bleed in viewed three-engine v4 images; ordinary themes/variants viewed; no baseline or Figma approval."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "NOT APPLICABLE",
+      "evidence": "Divider owns no intrinsic animation or transition. Parent-driven coupling is exercised and reported under layout/integration, not invented component motion."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": "DIV-G03 vertical containment failures. DIV-M01 paired samples pass in all six normal/reduced contexts including rapid retargeting."
+    },
+    {
+      "category": "Accessibility",
+      "status": "PASS",
+      "evidence": "DIV-S01/I01: manual native/static/decorative ARIA snapshots, orientation and focus; scoped axe has zero violations in each engine. Actual screen-reader output unverified."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "evidence": "DIV-I01: Tab/Shift+Tab skip default rule; WebKit native button preference isolated with bare hr, text-input path and Option+Tab controls."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": "Chromium emulated touch 390x844, correct CSS viewport; native pointerdown/click forwarding once each. Static Divider has no gesture contract. Physical devices unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "evidence": "DIV-F01\u201302 short/inset parent containment; horizontal 64/160/319.5/720px plus 320px reflow pass without page overflow."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": "DIV-F01\u201302 in constrained parents; actual nested Dialog/Popover, hidden/scroll/transformed parents, dynamic parent and production RSC compositions otherwise checked."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidence": "DIV-V01: nested light/dark resolve outlineVariant correctly; forced CanvasText background verified all engines. Production forest theme observed. Typography-driven containment belongs to DIV-F01."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": "DIV-G01: actual horizontal fullWidth/inset/middle edges mirror correctly in LTR/RTL, all engines. No owned directional keyboard interactions."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "Native Node public subpath SSR; production essentials/streaming/server-toolbar HTML and styled DOM; no page errors. No-JS production server toolbar renders1x18px rule."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": "Public Divider subpath used by production server toolbar and streamed RequestTimeContent; distributed module has no client directive/browser/hooks; native Node graph is CSS-free. No full package-wide RSC/bundler suite rerun."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": "Same DIV-F01\u201302 in Chromium156, Firefox157 and WebKit27.2 on macOS27.2.1; all other stated browser checks are scoped current evidence, not mobile Safari/device claims."
+    }
+  ],
+  "findingsCount": 2,
+  "findingsByConfidence": {
+    "confirmed": 2,
+    "investigation": 0,
+    "proposal": 0
+  },
+  "methodologyGaps": [
+    "Existing Divider browser test covers normal horizontal middle and a tall vertical row, checks computed properties, and accepts height>15px. It misses actual parent-relative short-height/large-font and noncollapsing inset containment, decorative semantics, forwarding, native hidden and browser controls.",
+    "Source access needs a rendered-browser fallback: web text tool JavaScript shell and raw-URL cache miss did not mean official source unavailable.",
+    "A color oracle must inspect the painted property instead of assuming border-color; the retained diagnostic false assertions were corrected, not hidden.",
+    "macOS WebKit keyboard preference requires an equivalent bare native control; failure to Tab to a native button is not automatically Divider focus interference.",
+    "The installed Playwright FFmpeg build lacks the attempted fps/tile filter syntax; native videos were decoded through Chromium and actual frames viewed. Failed extraction log retained."
+  ],
+  "unverified": [
+    "Figma parity (not required by user) and complete visual parity with every official illustration; no Figma source opened.",
+    "Physical touch devices, physical keyboards and actual assistive technologies; only browser input and Chromium emulated touch executed.",
+    "Canonical Linux screenshot comparisons, human baseline signoff, full package-wide build/lint/tests/bundler checks and performance benchmarks were not run by this component reviewer.",
+    "Exact official vertical inset adaptation and subminimum horizontal spacing below16/32px have no resolved detailed contract. No unsupported strict oracle or PASS is assigned to those exact gaps.",
+    "Only Divider was independently audited; parent overlay/toolbar implementations and other catalog components retain their own reviewers."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/divider/images/v2/chromium-no-preference-overview.png",
+    "test-results/ui-review/2026-11-28/divider/images/v3/chromium-short-parents.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/webkit-no-preference-narrow.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/firefox-no-preference-nested-overlays.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/chromium-no-preference-parent-intermediate.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/chromium-no-preference-native-motion-sheet.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/firefox-no-preference-native-motion-sheet.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/webkit-no-preference-native-motion-sheet.png",
+    "test-results/ui-review/2026-11-28/divider/images/v4/chromium-font-and-insets.png",
+    "test-results/ui-review/2026-11-28/divider/images/v4/firefox-font-and-insets.png",
+    "test-results/ui-review/2026-11-28/divider/images/v4/webkit-font-and-insets.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/webkit-reduce-native-motion-sheet.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/chromium-reduce-native-motion-sheet.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/firefox-reduce-native-motion-sheet.png",
+    "test-results/ui-review/2026-11-28/divider/images/v3/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/storybook-vertical.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/production-essentials.png",
+    "test-results/ui-review/2026-11-28/divider/images/sources/material-divider-specs.png",
+    "test-results/ui-review/2026-11-28/divider/images/sources/material-divider-guidelines.png",
+    "test-results/ui-review/2026-11-28/divider/images/sources/material-divider-specs-measurements.png",
+    "test-results/ui-review/2026-11-28/divider/images/sources/material-divider-specs-color.png",
+    "test-results/ui-review/2026-11-28/divider/images/sources/material-divider-guidelines-vertical-divider.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/storybook-playground.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/storybook-inset.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/firefox-no-preference-overview.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/webkit-no-preference-overview.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/webkit-no-preference-nested-overlays.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/production-toolbars-server.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/chromium-no-preference-native-rapid-sheet.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/firefox-no-preference-native-rapid-sheet.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/webkit-no-preference-native-rapid-sheet.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/chromium-reduce-native-rapid-sheet.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/firefox-reduce-native-rapid-sheet.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/webkit-reduce-native-rapid-sheet.png",
+    "test-results/ui-review/2026-11-28/divider/images/v4/production-no-js.png",
+    "test-results/ui-review/2026-11-28/divider/images/v4/webkit-dismissed-settled.png",
+    "test-results/ui-review/2026-11-28/divider/images/v2/chromium-touch.png"
+  ],
+  "reports": [
+    "test-results/ui-review/2026-11-28/divider/initial-inventory.md",
+    "test-results/ui-review/2026-11-28/divider/report.md",
+    "test-results/ui-review/2026-11-28/divider/findings.json"
+  ],
+  "sourceAccess": {
+    "materialSpecs": "Rendered browser200; initial text-tool shell limitation corrected with preserved amendment.",
+    "materialGuidelines": "Rendered browser200.",
+    "androidxRevision": "160825094a81825468a95b115bfb1b541e549856",
+    "figma": "UNVERIFIED"
+  }
+}

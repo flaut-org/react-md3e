@@ -1,0 +1,25 @@
+{"engine":"chromium","name":"Disabled actual traversal and focus disabled","data":{"active":"after","disabled":[{"name":"Alpha","disabled":true,"tabIndex":0},{"name":"Bravo","disabled":true,"tabIndex":-1},{"name":"Café","disabled":true,"tabIndex":-1},{"name":"Canada","disabled":true,"tabIndex":-1},{"name":"Delta","disabled":true,"tabIndex":-1},{"name":"Cedar","disabled":true,"tabIndex":-1}],"enabledStops":0,"focusAfterDisabledFocus":"after"}}
+{"engine":"chromium","name":"Disabled actual traversal and focus allDisabled","data":{"active":"after","disabled":[{"name":"Alpha","disabled":true,"tabIndex":0},{"name":"Bravo","disabled":true,"tabIndex":-1},{"name":"Café","disabled":true,"tabIndex":-1},{"name":"Canada","disabled":true,"tabIndex":-1},{"name":"Delta","disabled":true,"tabIndex":-1},{"name":"Cedar","disabled":true,"tabIndex":-1}],"enabledStops":0,"focusAfterDisabledFocus":"after"}}
+{"engine":"chromium","name":"Uncontrolled fixed initial default","data":{"audit":{"events":[{"type":"value","next":"delta","at":264.39999997615814}],"value":"delta","nativeClick":1,"refTag":"UL","refInstance":true,"version":"v2","scheme":"light","direction":"ltr","items":["alpha","bravo","cafe","canada","delta","cedar"]},"selected":["Delta"]}}
+{"engine":"chromium","name":"Explicit native boundary forward Tab","data":{"active":"after","tag":"BUTTON"}}
+{"engine":"chromium","name":"Explicit native reverse selected entry","data":{"active":"Cedar","stops":["Cedar"]}}
+{"engine":"chromium","name":"Pointer focus stops","data":{"active":"Delta","stops":["Café","Delta"]}}
+{"engine":"chromium","name":"Pointer selection Shift Tab leaves","data":{"active":"","text":"Café"}}
+{"engine":"chromium","name":"Explicit boundary empty skip","data":{"active":"after"}}
+{"engine":"chromium","name":"Explicit boundary inert skip","data":{"active":"after"}}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#static-hidden [data-md3-list-item-control]')[22m
+
+    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/list/scripts/followup.ts:23:293 {
+  log: [
+    "  - waiting for locator('#static-hidden [data-md3-list-item-control]')"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.13.1

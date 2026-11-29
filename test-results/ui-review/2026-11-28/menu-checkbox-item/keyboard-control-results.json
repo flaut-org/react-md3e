@@ -1,0 +1,100 @@
+[
+  {
+    "engine": "chromium",
+    "paths": [
+      {
+        "exit": "Tab",
+        "typeahead": [
+          {
+            "wait": 0,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 16,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 100,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 400,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          }
+        ],
+        "after": {
+          "focus": {
+            "id": "after",
+            "role": null
+          },
+          "menu": false
+        }
+      },
+      {
+        "exit": "Shift+Tab",
+        "typeahead": [
+          {
+            "wait": 0,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 16,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 100,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          },
+          {
+            "wait": 400,
+            "focus": {
+              "id": "last",
+              "role": "menuitemcheckbox"
+            }
+          }
+        ],
+        "after": {
+          "focus": {
+            "id": "opener",
+            "role": null
+          },
+          "menu": false
+        }
+      }
+    ],
+    "typeaheadActivation": {
+      "focus": "last",
+      "last": "false",
+      "events": [
+        {
+          "id": "menu",
+          "type": "open",
+          "defaultPrevented": true,
+          "eventType": "keydown",
+          "at": 79.40000003576279
+        }
+      ]
+    }
+  }
+]

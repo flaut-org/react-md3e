@@ -1,0 +1,10 @@
+import {writeFile} from 'node:fs/promises';
+const now=new Date().toISOString();
+const amendments=[
+ {at:now,id:'PROC-1',timing:'after observation',ids:['PC-G1'],reason:'Initial native harness imposed a flex-column popup with tall nested form and allowed sibling button flex shrinking (main action22px). Native form comparisons did not rely on that height. v2 removes author flex popup styling except bounded layout pair scenario. Preserve smoke.json/native-initial.png; do not attribute that sizing to default PopoverClose.'},
+ {at:now,id:'PROC-2',timing:'after observation',ids:['PC-S1','PC-I1','PC-X1'],reason:'Initial audit read exit/focus at220–300ms, earlier than v1 predeclared <=2s settling. Native transitions legitimately still running. Keep all initial false outcomes browser-results.json; settled-rerun.mjs inspects1200ms real time with unchanged v1 contract. No assertion threshold relaxed or component modified.'},
+ {at:now,id:'PROC-3',timing:'after observation',ids:['PC-V1'],reason:'First Storybook screenshot captured initial transparent frame before entry animation showed popup. Image actually viewed and retained but cannot support visual signoff. Later settled Storybook/native evidence needed.'},
+ {at:now,id:'GAP-1',timing:'after declaration check',ids:['PC-I2'],reason:'Own api-probe.json confirms ordinary native attributes accepted; component div/function rejected as not assignable to button. Non-native polymorphic tests NOT APPLICABLE to PopoverClose. No finding inferred from parent Button lead.'},
+ {at:now,id:'SOURCE-1',timing:'after initial inventory',ids:['PC-S2'],reason:'Parent cautioned against generic preventDefault oracles. Reconciled with exact docs/components/popover.md promise that its click handler can preventDefault to cancel that close action. Criterion retained; own consumer-cancel action/state rerun in clean fixture, native submit/reset retained separately.'}
+];
+await writeFile('test-results/ui-review/2026-11-28/popover-close/amendments.json',JSON.stringify(amendments,null,2));

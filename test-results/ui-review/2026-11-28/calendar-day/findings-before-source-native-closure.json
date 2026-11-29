@@ -1,0 +1,119 @@
+[
+  {
+    "id": "CD-F01",
+    "component": "CalendarDay",
+    "title": "Calendar day selection briefly makes the date numeral unreadable during the fill transition",
+    "category": "accessibility",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "With normal motion, the selected text changes immediately to onPrimary while ::before animates from transparent to primary over 150 ms. In the reverse direction the text changes immediately to onSurface while the old primary fill fades. This briefly washes out the enabled date, reproduced through the public CalendarDay and a real Calendar in Chromium, Firefox and WebKit. Native frames show an effectively blank or faint numeral; reduced motion updates both together. This is one shared day-style issue, not separate Calendar/RangeCalendar bugs.",
+    "steps": [
+      "Load the built public-package harness at /test-results/ui-review/2026-11-28/calendar-day/harness.html with normal motion and light theme.",
+      "Click Toggle controlled flag or select February25 in Decorated Calendar slot.",
+      "Inspect the first native frames, then select another day to inspect deselection.",
+      "Repeat under prefers-reduced-motion:reduce as a control."
+    ],
+    "expected": "The enabled date numeral remains legible while selection changes; any foreground/container interpolation must preserve the readable date. Color/state-layer animation is allowed; there is no generic ban on fades or a new transient-duration threshold.",
+    "actual": "Real Calendar date 25 had computed text/background contrast 1.0006:1 at 2596.2 ms, below 4.5 through 2639.8 ms and >=4.5 by the next sample 2656.5 ms. Native Chromium video frame 64/2.560 s loses the numeral, frame 65/2.600 s is faint; the native WebKit date 14 at 0.800 s is almost invisible. Reduced control selected contrast is 6.0786:1 from its first selected sample. Rectangles do not move.",
+    "environment": "macOS arm64; Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0 with isolated app-data, WebKit 27.2; normal/reduced motion; fixed 2024-02 dates; light theme. Real clocks, no slowed/paused/finished animation.",
+    "invariantIds": [
+      "CD-V1",
+      "CD-M1",
+      "CD-IN1"
+    ],
+    "sources": [
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "note": "Accessed 2026-11-28; readable normal16 px date text has the 4.5:1 contrast criterion. Derived user-facing coupling expectation recorded before judgment; no universal allowed fade interval invented."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/calendar.md",
+        "note": "Material appearance, day targets/date numerals and selected primary/onPrimary state; no exception allowing dates to disappear while selected."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/calendar/calendar.styles.ts",
+        "note": "Shared dayStyles: foreground color changes instantly; only ::before background/border and ::after opacity transition."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/calendar-day/selection-normal-calendar-native-strip.png",
+      "test-results/ui-review/2026-11-28/calendar-day/selection-reduced-calendar-native-strip.png",
+      "test-results/ui-review/2026-11-28/calendar-day/selection-normal-webkit-native-strip.png",
+      "test-results/ui-review/2026-11-28/calendar-day/chromium-normal-investigation-paint.json",
+      "test-results/ui-review/2026-11-28/calendar-day/chromium-reduced-investigation-paint.json",
+      "test-results/ui-review/2026-11-28/calendar-day/chromium-normal-investigation.json",
+      "test-results/ui-review/2026-11-28/calendar-day/native-decoding-v4.json",
+      "test-results/ui-review/2026-11-28/calendar-day/video/page@d70e804c818458b0bf341df66dd5c375.webm",
+      "test-results/ui-review/2026-11-28/calendar-day/video/page@55a1c28d94f757d1b4887d881bd8077f.webm"
+    ],
+    "rootCause": "calendar.styles.ts dayStyles sets selected/unselected foreground directly while ::before background-color alone interpolates over the effects 150 ms transition.",
+    "suggestedSolution": "Keep selection text and its backing fill coherent, for example apply that selection paint pair atomically while retaining independent hover/press effects, or use a layered transition that demonstrably preserves date legibility. Do not merely add a foreground transition without checking intermediate contrast.",
+    "acceptanceCriteria": [
+      "Enabled date numerals remain readable during normal select/deselect in CalendarDay, Calendar and RangeCalendar.",
+      "Native intermediate frames and real-clock paired geometry/paint samples show coherent text/container presentation; retain normal and reduced controls.",
+      "Keep nominal day targets, focus behavior, selected/current semantics and hover/press behavior intact."
+    ],
+    "regressionRecommendations": [
+      "Add a CalendarDay/Calendar real-clock native selection paint regression with both directions and a reduced-motion control.",
+      "Include transient foreground plus composited background evidence; endpoint CSS checks/axe alone miss this defect.",
+      "Consolidate RangeCalendar endpoint integration evidence under the same shared-style issue."
+    ],
+    "affectedComponents": [
+      "CalendarDay",
+      "Calendar",
+      "RangeCalendar"
+    ]
+  },
+  {
+    "id": "CD-F02",
+    "component": "CalendarDay",
+    "title": "CalendarDay accepts native submit/reset types but silently renders every type as button",
+    "category": "API inconsistency",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "CalendarDayProps inherits native button type without narrowing it, yet the implementation spreads native props before an unconditional type=\"button\". Explicit submit/reset props are accepted but ignored. The ordinary safe non-submitting default works; the inconsistency is the accepted public type surface.",
+    "steps": [
+      "Render CalendarDay with required state/day props and type=\"submit\" or type=\"reset\" in a form with submit/reset listeners.",
+      "Render native submit/reset buttons in that same form as controls.",
+      "Activate each button and inspect actual DOM type plus event log."
+    ],
+    "expected": "The public type and runtime agree. If date semantics intentionally force non-submitting buttons, CalendarDayProps should expose only type=\"button\" (or omit type) and document that restriction. Otherwise an explicitly accepted native type should be honored.",
+    "actual": "All three engines render default, submit and reset CalendarDay buttons as type=\"button\". Activating submit/reset CalendarDay invokes its click handler but no form submit/reset. Native controls in the same fixture correctly emit submit/reset.",
+    "environment": "macOS arm64; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2; built public package; native form control comparison.",
+    "invariantIds": [
+      "CD-I1"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/calendar/calendar.types.ts",
+        "note": "CalendarDayProps=Omit<ComponentPropsWithRef<'button'>,'value'|'disabled'>&CalendarDayState; native type is accepted."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/calendar/calendar-day/calendar-day.component.tsx",
+        "note": "Unconditional type=\"button\" appears after {...props}."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/calendar-day/raw-results-v1.json",
+      "test-results/ui-review/2026-11-28/calendar-day/run-v1.log",
+      "test-results/ui-review/2026-11-28/calendar-day/harness-v1.tsx",
+      "test-results/ui-review/2026-11-28/calendar-day/chromium-light-states.png"
+    ],
+    "rootCause": "Runtime intentionally hardcodes button type, while the public props retain the wider native type union.",
+    "suggestedSolution": "Prefer preserving safe non-submitting date semantics and narrow/omit the public type prop; explicitly document the restriction. If explicit submit/reset is intended, implement it consciously rather than implying it through inherited types.",
+    "acceptanceCriteria": [
+      "The TypeScript contract rejects unsupported submit/reset values if runtime keeps date buttons non-submitting.",
+      "Default CalendarDay activation in a form still does not submit.",
+      "Any explicitly supported native type matches actual DOM/form behavior."
+    ],
+    "regressionRecommendations": [
+      "Add a public type case for the intended type restriction.",
+      "Retain a native form test proving default date selection does not submit and any accepted explicit type behaves as documented."
+    ],
+    "affectedComponents": [
+      "CalendarDay"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; font-family: Roboto, sans-serif; background: #eeeeee; color: #111111; }
+h1 { font-size: 22px; }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding-block: 8px; }
+button, select { font: inherit; }
+.flow-parent { max-width: 720px; margin-block: 16px; }
+.probe { padding: 12px; }
+.probe strong { display: block; padding-block-end: 8px; }
+.primary { padding: 8px; color: var(--md-sys-color-on-primary); background: var(--md-sys-color-primary); }
+.token-shape { padding: 8px; border-radius: var(--md-sys-shape-corner-medium); color: var(--md-sys-color-on-secondary-container); background: var(--md-sys-color-secondary-container); font-family: var(--md-sys-typescale-body-large-font); font-size: var(--md-sys-typescale-body-large-size); }
+.prose { margin: 10px 0 0; }
+#geometry-child { inline-size: 180px; block-size: 30px; font: 16px/30px Arial, sans-serif; }
+.peer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+#external-host { min-height: 48px; padding: 12px; }

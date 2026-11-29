@@ -1,0 +1,273 @@
+{
+  "component": "ButtonGroupButton",
+  "slug": "button-group-button",
+  "overall": "FAIL",
+  "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "reviewer": "/root/qa_button_group_button",
+  "discoverySavedAt": "2026-11-29T18:30:17.691Z",
+  "firstUiCheckAt": "2026-11-29T18:33:13.708Z",
+  "startedAt": "2026-11-29T18:33:13.585Z",
+  "finishedAt": "2026-11-29T18:45:05.698Z",
+  "timestampNote": "Initial header contains earlier sampled18:29:02Z; immutable file retained. Actual saved mtime18:30:17.691Z precedes first component UI18:33:13.708Z.",
+  "environment": {
+    "os": "macOS27.2.1",
+    "build": "26B131",
+    "arch": "arm64",
+    "node": "26.13.1",
+    "npm": "11.20.0",
+    "playwright": "1.64.1",
+    "firefoxControl": "Isolated CFFIXED_USER_HOME only for spawned Firefox"
+  },
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "os": "darwin",
+      "arch": "arm64"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group-button/audit-results.json",
+        "test-results/ui-review/2026-11-28/button-group-button/discrimination-results.json"
+      ],
+      "limits": "BGB-02/A2 explicit submitter payload; normal action/loading/reset subsets pass."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group-button/discrimination-results.json"
+      ],
+      "limits": "BGB-03/A1 hidden activation; cancellation/rapid subsets pass."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-chromium.png",
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/light-loading.png"
+      ],
+      "limits": "Visible hidden content. Other normal state images viewed; corner/forced/constrained limits remain."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group-button/motion-results.json",
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-contact-normal.png",
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-contact-reduced-cross-browser.png"
+      ],
+      "limits": "Actual geometry, reduced/interruption/settlement pass; parent-owned effective corner trajectory unresolved. Video wall offsets are not exact rAF synchronization."
+    },
+    {
+      "category": "Layout stability",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group-button/motion-results.json",
+        "test-results/ui-review/2026-11-28/button-group-button/audit-results.json",
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/dark-rtl-enlarged.png"
+      ],
+      "limits": "Loading/group/marker stable in measured scope; complete enlarged allocation belongs to parent investigation A5."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group-button/discrimination-results.json",
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/axe-chromium.json",
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/axe-firefox.json",
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/axe-webkit.json"
+      ],
+      "limits": "Hidden exposed/focusable despite three-engine axe0. Forced-color native environment limitation retained."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group-button/discrimination-results.json",
+        "test-results/ui-review/2026-11-28/button-group-button/audit-results.json",
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/keyboard-focus.png"
+      ],
+      "limits": "Actual hidden Tab focus violates native contract; fresh normal entry/arrows/exit pass in tested LTR scope."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group-button/audit-results.json",
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/touch.png"
+      ],
+      "limits": "Emulated touch one action, verified390px CSS viewport; physical hardware not tested."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group-button/audit-results.json",
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/dark-rtl-enlarged.png"
+      ],
+      "limits": "320px/200% text and resize/scroll action run. Full readable reveal at both scroll extremes and enlarged allocation not signed off."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group-button/discrimination-results.json",
+        "test-results/ui-review/2026-11-28/button-group-button/production-results.json",
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/nested-overlay.png"
+      ],
+      "limits": "Native hidden/submitter defects; fieldset, cancelled reset, nested real action and Next subsets pass."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group-button/forced-results.json",
+        "test-results/ui-review/2026-11-28/button-group-button/motion-results.json",
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/forced-focused-chromium.png",
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/forced-focused-firefox.png",
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/forced-focused-webkit.png"
+      ],
+      "limits": "Light/dark normal viewed; both motion schemes run. Chromium bare system-color control reproduces illegibility; WebKit actual adjustment unsupported."
+    },
+    {
+      "category": "RTL",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group-button/audit-results.json",
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/dark-rtl-enlarged.png"
+      ],
+      "limits": "Localized RTL action/icons/scroll exercised. Exact logical-order/all content reveal and complete parent RTL navigation not signed off here."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group-button/production-results.json",
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/production-essentials.html"
+      ],
+      "limits": "Production HTML200 + real hydrated callback count2, no console/hydration errors; Chromium consumer scope."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group-button/production-results.json",
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/production-streaming.rsc",
+        "test-results/ui-review/2026-11-28/button-group-button/artifacts/production-streamed.png"
+      ],
+      "limits": "Actual server-authored Next RSC text/x-component200 + client reference, emitted use-client and hydrated streamed selection. No RSC-pure claim."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/button-group-button/audit-results.json",
+        "test-results/ui-review/2026-11-28/button-group-button/discrimination-results.json"
+      ],
+      "limits": "Confirmed native failures reproduced in Chromium156.0.8078.4/Firefox157.0/WebKit27.2; other finite subsets executed."
+    }
+  ],
+  "findingsCount": 2,
+  "confirmedFindings": [
+    {
+      "id": "BGB-F001",
+      "title": "The accepted hidden attribute leaves ButtonGroupButton visible, focusable and clickable",
+      "severity": "medium",
+      "category": "bug"
+    },
+    {
+      "id": "BGB-F002",
+      "title": "Named ButtonGroupButton submitters discard the supplied value",
+      "severity": "medium",
+      "category": "API inconsistency"
+    }
+  ],
+  "methodologyGaps": [
+    "Semantic native props require actual events/focus/submitter/FormData comparison, not attribute presence.",
+    "Axe0 does not cover hidden styling or emulated forced-color readability.",
+    "Video wall-offset seeking is not exact event/rAF synchronization; scene-clock calibration would strengthen effective-corner evidence.",
+    "Cached ffmpeg may lack VP9 decoder and PIL may be absent; browser-native decoding/HTML contact fallback retained."
+  ],
+  "unverified": [
+    "Parent-owned connected effective-corner choreography, including clamped0/rebound; no duplicate child finding.",
+    "Complete enlarged/constrained group content allocation and exact RTL reveal endpoints; parent owner investigates root.",
+    "Chromium forced-colors unreadability also reproduced in bare native system-color controls; physical platform attribution unresolved.",
+    "WebKit actual forced-color adjustment unsupported despite emulated media match.",
+    "Physical touch devices/iOS, Linux canonical baselines, Figma pixel parity and full parent variant matrix not claimed."
+  ],
+  "notApplicable": [
+    {
+      "scenario": "Standalone ButtonGroupButton",
+      "reason": "Group-owned composition; runtime context guard requires ButtonGroup and public design only documents that composition."
+    },
+    {
+      "scenario": "Non-native function/intrinsic polymorphic render controls",
+      "reason": "Public component/href APIs explicitly omitted."
+    },
+    {
+      "scenario": "Automatic selection native reset/cancelled-reset defaults",
+      "reason": "Selection is group-owned with no hidden form field. Explicit native type=reset normal/cancelled behavior was compared and passes."
+    },
+    {
+      "scenario": "Baseline candidates/human signoff",
+      "reason": "Audit-only, no baseline writes or approval."
+    }
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/storybook.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/light-loading.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-hidden.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/dark-rtl-enlarged.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/keyboard-focus.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/forced-colors.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/nested-overlay.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/touch.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/production-streamed.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-chromium.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-firefox.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-webkit.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/forced-focused-chromium.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/forced-focused-firefox.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/forced-focused-webkit.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-contact-normal.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-contact-reduced-cross-browser.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-frames/chromium-expressive-normal-selection-first-220.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-frames/chromium-expressive-normal-selection-first-280.png",
+    "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-frames/chromium-expressive-normal-coupled-down-50.png"
+  ],
+  "rawNativeFramesPresentedInViewedContacts": 34,
+  "findingsFile": "test-results/ui-review/2026-11-28/button-group-button/findings.json",
+  "reportFile": "test-results/ui-review/2026-11-28/button-group-button/report.md",
+  "initialInventoryFile": "test-results/ui-review/2026-11-28/button-group-button/initial-inventory.md",
+  "amendmentsFile": "test-results/ui-review/2026-11-28/button-group-button/amendments.md",
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/button-group-button/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/button-group-button/source-access-control.json"
+  ],
+  "allOwnedBrowsersClosed": true,
+  "mainAssertions": {
+    "total": 67,
+    "initialFailures": 12,
+    "wrongOracleFailuresPreserved": 3
+  },
+  "discriminationRuns": 3
+}

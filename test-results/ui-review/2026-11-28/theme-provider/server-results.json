@@ -1,0 +1,129 @@
+{
+  "startedAt": "2026-11-28T20:58:23.280Z",
+  "checks": [
+    {
+      "id": "native-node-static-render",
+      "status": "PASS",
+      "htmlFile": "native-server.html"
+    },
+    {
+      "id": "native-react-server-import",
+      "status": "PASS",
+      "output": "{\"type\":\"div\",\"scheme\":\"light\",\"children\":\"server\"}\n"
+    },
+    {
+      "id": "emitted-server-graph",
+      "status": "PASS",
+      "files": [
+        "packages/react-md3e/dist/theme-provider.js",
+        "packages/react-md3e/dist/theme/theme-provider/theme-provider.component.js",
+        "packages/react-md3e/dist/theme/theme-provider/theme-provider.styles.js",
+        "packages/react-md3e/dist/node/theme-provider.js",
+        "packages/react-md3e/dist/node/theme/theme-provider/theme-provider.component.js",
+        "packages/react-md3e/dist/node/theme/theme-provider/theme-provider.styles.js"
+      ]
+    },
+    {
+      "id": "production-http-/",
+      "status": "PASS",
+      "bytes": 85916,
+      "themeScopes": 13
+    },
+    {
+      "id": "production-http-/automatic-css/server",
+      "status": "PASS",
+      "bytes": 9586,
+      "themeScopes": 2
+    },
+    {
+      "id": "production-http-/streaming",
+      "status": "PASS",
+      "bytes": 128435,
+      "themeScopes": 2
+    },
+    {
+      "id": "production-before-and-after-js-false",
+      "status": "PASS",
+      "root": {
+        "scheme": "light",
+        "color": "rgb(47, 52, 42)",
+        "background": "rgb(249, 250, 241)",
+        "font": "Arial, sans-serif",
+        "shape": "18px",
+        "rect": {
+          "x": 256,
+          "y": 154.875,
+          "width": 768,
+          "height": 323.8125,
+          "top": 154.875,
+          "right": 1024,
+          "bottom": 478.6875,
+          "left": 256
+        }
+      },
+      "nested": {
+        "scheme": "dark",
+        "primary": "rgb(205, 192, 236)"
+      },
+      "stat": {
+        "primary": "rgb(72, 103, 56)",
+        "font": "Arial, sans-serif"
+      },
+      "pure": {
+        "children": 1,
+        "scheme": "light",
+        "background": "rgb(253, 247, 254)"
+      }
+    },
+    {
+      "id": "production-before-and-after-js-true",
+      "status": "PASS",
+      "root": {
+        "scheme": "light",
+        "color": "rgb(47, 52, 42)",
+        "background": "rgb(249, 250, 241)",
+        "font": "Arial, sans-serif",
+        "shape": "18px",
+        "rect": {
+          "x": 256,
+          "y": 154.875,
+          "width": 768,
+          "height": 323.8125,
+          "top": 154.875,
+          "right": 1024,
+          "bottom": 478.6875,
+          "left": 256
+        }
+      },
+      "nested": {
+        "scheme": "dark",
+        "primary": "rgb(205, 192, 236)"
+      },
+      "stat": {
+        "primary": "rgb(72, 103, 56)",
+        "font": "Arial, sans-serif"
+      },
+      "pure": {
+        "children": 1,
+        "scheme": "light",
+        "background": "rgb(253, 247, 254)"
+      }
+    },
+    {
+      "id": "production-streamed-scope",
+      "status": "PASS",
+      "data": {
+        "text": "Streamed editStreamed shareStreamed exportStreamed split button++Streamed extended action+Streamed menuStreamed inbox, 12 unread messages 12Streamed volumeFebruary 2024SMTWTFS1234567891011121314151617181920212223242526272829Streamed date pickerStreamed date pickerStreamed date range pickerStreamed date range pickerFebruary 2024SMTWTFS1234567891011121314151617181920212223242526272829March 2024SMTWTFS12345678910111213141516171819202122232425262728293031Streamed tooltip actionStreamed disclosureChoice oneStreamed bottom sheetStreamed side sheetStreamed typographyStreamed automatic app barStreamed collectionStreamed list rowServer-created contentStreamed list linkStreamed list folderStreamed folder contentSA Streamed checkbox Streamed notifications Streamed radioStreamed nameStreamed nameStreamed destinationStreamed destinationStreamed popoverStreamed card contentStreamed actionOpen dark scoped dialog",
+        "scheme": "dark",
+        "color": "rgb(234, 227, 239)",
+        "themeAncestor": true
+      }
+    },
+    {
+      "id": "js-disabled-equals-hydrated-scope",
+      "status": "PASS"
+    }
+  ],
+  "console": [],
+  "browser": "156.0.8078.4"
+}

@@ -1,0 +1,1020 @@
+[
+  {
+    "engine": "chromium",
+    "name": "keyboard-rest",
+    "startedAt": "2026-11-29T20:27:10.300Z",
+    "status": "PASS",
+    "result": {
+      "tabEntry": {
+        "text": "Actions",
+        "id": "opener",
+        "role": null
+      },
+      "expanded": null,
+      "childName": "- menu \"Share\":\n  - menuitem \"Copy link\"\n  - menuitemcheckbox \"Keep details\" [checked]\n  - menuitem \"Export\"\n  - menuitem \"Zebra command\"",
+      "native": {
+        "refSame": true,
+        "id": "qa-child-popup",
+        "title": "Child popup title",
+        "data": "forwarded"
+      },
+      "axe": [],
+      "events": [
+        {
+          "at": 712.1000000238419,
+          "scope": "root",
+          "kind": "change",
+          "next": true,
+          "type": "keydown"
+        },
+        {
+          "at": 1290.199999988079,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "keydown",
+          "key": "ArrowRight",
+          "prevented": true
+        },
+        {
+          "at": 1900.199999988079,
+          "scope": "child",
+          "kind": "close",
+          "reason": "programmatic",
+          "type": "keydown",
+          "key": "ArrowLeft",
+          "prevented": true
+        },
+        {
+          "at": 1900.199999988079,
+          "eventId": 2,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": false,
+          "type": "keydown",
+          "key": "ArrowLeft",
+          "prevented": true
+        },
+        {
+          "at": 2460.5,
+          "eventId": 3,
+          "cancelable": true,
+          "trusted": false,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "click",
+          "prevented": false
+        },
+        {
+          "at": 4481.199999988079,
+          "kind": "action",
+          "action": "copy"
+        },
+        {
+          "at": 4481.199999988079,
+          "scope": "root",
+          "kind": "close",
+          "reason": "itemClick",
+          "type": "click"
+        },
+        {
+          "at": 4481.300000011921,
+          "scope": "root",
+          "kind": "change",
+          "next": false,
+          "type": "click"
+        },
+        {
+          "at": 4481.300000011921,
+          "scope": "child",
+          "kind": "close",
+          "reason": "itemClick",
+          "type": "click",
+          "prevented": false
+        },
+        {
+          "at": 4481.300000011921,
+          "eventId": 4,
+          "cancelable": true,
+          "trusted": false,
+          "scope": "child",
+          "kind": "change",
+          "next": false,
+          "type": "click",
+          "prevented": false
+        }
+      ],
+      "finalFocus": {
+        "text": "Actions",
+        "id": "opener",
+        "role": null
+      }
+    },
+    "console": []
+  },
+  {
+    "engine": "chromium",
+    "name": "hover-preventOpen",
+    "startedAt": "2026-11-29T20:27:15.396Z",
+    "status": "PASS",
+    "result": {
+      "visible": true,
+      "expanded": "true",
+      "events": [
+        {
+          "at": 732.1000000238419,
+          "scope": "root",
+          "kind": "change",
+          "next": true,
+          "type": "mousedown"
+        },
+        {
+          "at": 1393.800000011921,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "mousemove",
+          "prevented": false
+        },
+        {
+          "at": 1393.9000000357628,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "prevent",
+          "preventedAfter": true
+        },
+        {
+          "at": 1394,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "mousemove",
+          "prevented": true
+        },
+        {
+          "at": 1394,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "prevent",
+          "preventedAfter": true
+        }
+      ]
+    },
+    "console": []
+  },
+  {
+    "engine": "chromium",
+    "name": "hover-cancelOpen",
+    "startedAt": "2026-11-29T20:27:17.316Z",
+    "status": "PASS",
+    "result": {
+      "visible": false,
+      "expanded": "false",
+      "events": [
+        {
+          "at": 730.3999999761581,
+          "scope": "root",
+          "kind": "change",
+          "next": true,
+          "type": "mousedown"
+        },
+        {
+          "at": 1373.699999988079,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "mousemove",
+          "prevented": false
+        },
+        {
+          "at": 1373.8999999761581,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "mousemove",
+          "prevented": false
+        }
+      ]
+    },
+    "console": []
+  },
+  {
+    "engine": "chromium",
+    "name": "container-late-attached",
+    "startedAt": "2026-11-29T20:27:19.198Z",
+    "status": "PASS",
+    "result": {
+      "first": {
+        "refExists": true,
+        "contained": false,
+        "hostScheme": "dark",
+        "childScheme": "light",
+        "childBackground": "rgb(248, 241, 250)",
+        "hostToken": "light-dark(#f2f5ea, #11140e)",
+        "hostChildCount": 0
+      },
+      "reopened": {
+        "refExists": true,
+        "contained": false,
+        "hostScheme": "dark",
+        "childScheme": "light",
+        "childBackground": "rgb(248, 241, 250)",
+        "hostToken": "light-dark(#f2f5ea, #11140e)",
+        "hostChildCount": 0
+      }
+    },
+    "console": []
+  },
+  {
+    "engine": "chromium",
+    "name": "touch-coordinates",
+    "startedAt": "2026-11-29T20:27:22.268Z",
+    "status": "PASS",
+    "result": {
+      "actualViewport": {
+        "innerWidth": 320,
+        "clientWidth": 320
+      },
+      "copyHeight": 48,
+      "events": [
+        {
+          "at": 723.6999999880791,
+          "scope": "root",
+          "kind": "change",
+          "next": true,
+          "type": "mousedown"
+        },
+        {
+          "at": 1323.8999999761581,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "mousedown",
+          "prevented": false
+        },
+        {
+          "at": 1930.1000000238419,
+          "kind": "action",
+          "action": "copy"
+        },
+        {
+          "at": 1930.1000000238419,
+          "scope": "root",
+          "kind": "close",
+          "reason": "itemClick",
+          "type": "click"
+        },
+        {
+          "at": 1930.1000000238419,
+          "scope": "root",
+          "kind": "change",
+          "next": false,
+          "type": "click"
+        },
+        {
+          "at": 1930.300000011921,
+          "scope": "child",
+          "kind": "close",
+          "reason": "itemClick",
+          "type": "click",
+          "prevented": false
+        },
+        {
+          "at": 1930.300000011921,
+          "eventId": 2,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": false,
+          "type": "click",
+          "prevented": false
+        },
+        {
+          "at": 2556.899999976158,
+          "scope": "root",
+          "kind": "change",
+          "next": true,
+          "type": "mousedown"
+        }
+      ]
+    },
+    "console": []
+  },
+  {
+    "engine": "chromium",
+    "name": "held-child-parent-close",
+    "startedAt": "2026-11-29T20:27:26.006Z",
+    "status": "PASS",
+    "result": {
+      "parent": false,
+      "child": true,
+      "snapshot": "- main:\n  - heading \"MenuSubmenu diagnostic\" [level=1]\n  - textbox \"Before menu\": Before\n  - button \"Actions\"\n  - textbox \"After menu\": After\n  - button \"Native button\"\n  - button \"Native forced none\"\n- menu \"Share\":\n  - menuitem \"Copy link\"\n  - menuitemcheckbox \"Keep details\" [checked]\n  - menuitem \"Export\"\n  - menuitem \"Zebra command\""
+    },
+    "console": []
+  },
+  {
+    "engine": "firefox",
+    "name": "keyboard-rest",
+    "startedAt": "2026-11-29T20:27:28.821Z",
+    "status": "PASS",
+    "result": {
+      "tabEntry": {
+        "text": "Actions",
+        "id": "opener",
+        "role": null
+      },
+      "expanded": null,
+      "childName": "- menu \"Share\":\n  - menuitem \"Copy link\"\n  - menuitemcheckbox \"Keep details\" [checked]\n  - menuitem \"Export\"\n  - menuitem \"Zebra command\"",
+      "native": {
+        "refSame": true,
+        "id": "qa-child-popup",
+        "title": "Child popup title",
+        "data": "forwarded"
+      },
+      "axe": [],
+      "events": [
+        {
+          "at": 911,
+          "scope": "root",
+          "kind": "change",
+          "next": true,
+          "type": "keydown"
+        },
+        {
+          "at": 1495,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "keydown",
+          "key": "ArrowRight",
+          "prevented": true
+        },
+        {
+          "at": 2132,
+          "scope": "child",
+          "kind": "close",
+          "reason": "programmatic",
+          "type": "keydown",
+          "key": "ArrowLeft",
+          "prevented": true
+        },
+        {
+          "at": 2132,
+          "eventId": 2,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": false,
+          "type": "keydown",
+          "key": "ArrowLeft",
+          "prevented": true
+        },
+        {
+          "at": 2710,
+          "eventId": 3,
+          "cancelable": true,
+          "trusted": false,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "click",
+          "prevented": false
+        },
+        {
+          "at": 4797,
+          "kind": "action",
+          "action": "copy"
+        },
+        {
+          "at": 4797,
+          "scope": "root",
+          "kind": "close",
+          "reason": "itemClick",
+          "type": "click"
+        },
+        {
+          "at": 4797,
+          "scope": "root",
+          "kind": "change",
+          "next": false,
+          "type": "click"
+        },
+        {
+          "at": 4797,
+          "scope": "child",
+          "kind": "close",
+          "reason": "itemClick",
+          "type": "click",
+          "prevented": false
+        },
+        {
+          "at": 4797,
+          "eventId": 4,
+          "cancelable": true,
+          "trusted": false,
+          "scope": "child",
+          "kind": "change",
+          "next": false,
+          "type": "click",
+          "prevented": false
+        }
+      ],
+      "finalFocus": {
+        "text": "Actions",
+        "id": "opener",
+        "role": null
+      }
+    },
+    "console": []
+  },
+  {
+    "engine": "firefox",
+    "name": "hover-preventOpen",
+    "startedAt": "2026-11-29T20:27:34.350Z",
+    "status": "PASS",
+    "result": {
+      "visible": true,
+      "expanded": "true",
+      "events": [
+        {
+          "at": 824,
+          "scope": "root",
+          "kind": "change",
+          "next": true,
+          "type": "mousedown"
+        },
+        {
+          "at": 1535,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "mousemove",
+          "prevented": false
+        },
+        {
+          "at": 1535,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "prevent",
+          "preventedAfter": true
+        },
+        {
+          "at": 1535,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "mousemove",
+          "prevented": true
+        },
+        {
+          "at": 1535,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "prevent",
+          "preventedAfter": true
+        }
+      ]
+    },
+    "console": []
+  },
+  {
+    "engine": "firefox",
+    "name": "hover-cancelOpen",
+    "startedAt": "2026-11-29T20:27:36.514Z",
+    "status": "PASS",
+    "result": {
+      "visible": false,
+      "expanded": "false",
+      "events": [
+        {
+          "at": 921,
+          "scope": "root",
+          "kind": "change",
+          "next": true,
+          "type": "mousedown"
+        },
+        {
+          "at": 1629,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "mousemove",
+          "prevented": false
+        },
+        {
+          "at": 1630,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "mousemove",
+          "prevented": false
+        }
+      ]
+    },
+    "console": []
+  },
+  {
+    "engine": "firefox",
+    "name": "container-late-attached",
+    "startedAt": "2026-11-29T20:27:38.744Z",
+    "status": "PASS",
+    "result": {
+      "first": {
+        "refExists": true,
+        "contained": false,
+        "hostScheme": "dark",
+        "childScheme": "light",
+        "childBackground": "rgb(248, 241, 250)",
+        "hostToken": "light-dark(#f2f5ea, #11140e)",
+        "hostChildCount": 0
+      },
+      "reopened": {
+        "refExists": true,
+        "contained": false,
+        "hostScheme": "dark",
+        "childScheme": "light",
+        "childBackground": "rgb(248, 241, 250)",
+        "hostToken": "light-dark(#f2f5ea, #11140e)",
+        "hostChildCount": 0
+      }
+    },
+    "console": []
+  },
+  {
+    "engine": "webkit",
+    "name": "keyboard-rest",
+    "startedAt": "2026-11-29T20:27:42.759Z",
+    "status": "PASS",
+    "result": {
+      "tabEntry": {
+        "text": "Actions",
+        "id": "opener",
+        "role": null
+      },
+      "expanded": null,
+      "childName": "- menu \"Share\":\n  - menuitem \"Copy link\"\n  - menuitemcheckbox \"Keep details\" [checked]\n  - menuitem \"Export\"\n  - menuitem \"Zebra command\"",
+      "native": {
+        "refSame": true,
+        "id": "qa-child-popup",
+        "title": "Child popup title",
+        "data": "forwarded"
+      },
+      "axe": [
+        {
+          "id": "aria-command-name",
+          "impact": "serious",
+          "tags": [
+            "cat.aria",
+            "wcag2a",
+            "wcag412",
+            "TTv5",
+            "TT6.a",
+            "EN-301-549",
+            "EN-9.4.1.2",
+            "ACT",
+            "RGAAv4",
+            "RGAA-11.9.1"
+          ],
+          "description": "Ensure every ARIA button, link and menuitem has an accessible name",
+          "help": "ARIA commands must have an accessible name",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-command-name?application=playwright",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "has-visible-text",
+                  "data": null,
+                  "relatedNodes": [],
+                  "impact": "serious",
+                  "message": "Element does not have text that is visible to screen readers"
+                },
+                {
+                  "id": "aria-label",
+                  "data": null,
+                  "relatedNodes": [],
+                  "impact": "serious",
+                  "message": "aria-label attribute does not exist or is empty"
+                },
+                {
+                  "id": "aria-labelledby",
+                  "data": null,
+                  "relatedNodes": [],
+                  "impact": "serious",
+                  "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                },
+                {
+                  "id": "non-empty-title",
+                  "data": {
+                    "messageKey": "noAttr"
+                  },
+                  "relatedNodes": [],
+                  "impact": "serious",
+                  "message": "Element has no title attribute"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span data-type=\"outside\" tabindex=\"0\" data-base-ui-focus-guard=\"\" role=\"button\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>",
+              "target": [
+                "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(3)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            },
+            {
+              "any": [
+                {
+                  "id": "has-visible-text",
+                  "data": null,
+                  "relatedNodes": [],
+                  "impact": "serious",
+                  "message": "Element does not have text that is visible to screen readers"
+                },
+                {
+                  "id": "aria-label",
+                  "data": null,
+                  "relatedNodes": [],
+                  "impact": "serious",
+                  "message": "aria-label attribute does not exist or is empty"
+                },
+                {
+                  "id": "aria-labelledby",
+                  "data": null,
+                  "relatedNodes": [],
+                  "impact": "serious",
+                  "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+                },
+                {
+                  "id": "non-empty-title",
+                  "data": {
+                    "messageKey": "noAttr"
+                  },
+                  "relatedNodes": [],
+                  "impact": "serious",
+                  "message": "Element has no title attribute"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "serious",
+              "html": "<span data-type=\"outside\" tabindex=\"0\" data-base-ui-focus-guard=\"\" role=\"button\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>",
+              "target": [
+                "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(5)"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element does not have text that is visible to screen readers\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+            }
+          ]
+        },
+        {
+          "id": "aria-required-children",
+          "impact": "critical",
+          "tags": [
+            "cat.aria",
+            "wcag2a",
+            "wcag131",
+            "EN-301-549",
+            "EN-9.1.3.1",
+            "RGAAv4",
+            "RGAA-9.3.1"
+          ],
+          "description": "Ensure elements with an ARIA role that require child roles contain them",
+          "help": "Certain ARIA roles must contain particular children",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=playwright",
+          "nodes": [
+            {
+              "any": [
+                {
+                  "id": "aria-required-children",
+                  "data": {
+                    "messageKey": "unallowed",
+                    "values": "[role=button]"
+                  },
+                  "relatedNodes": [
+                    {
+                      "html": "<span data-type=\"outside\" tabindex=\"0\" data-base-ui-focus-guard=\"\" role=\"button\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>",
+                      "target": [
+                        "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(3)"
+                      ]
+                    },
+                    {
+                      "html": "<span data-type=\"outside\" tabindex=\"0\" data-base-ui-focus-guard=\"\" role=\"button\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\"></span>",
+                      "target": [
+                        "span[data-type=\"outside\"][data-base-ui-focus-guard=\"\"][role=\"button\"]:nth-child(5)"
+                      ]
+                    }
+                  ],
+                  "impact": "critical",
+                  "message": "Element has children which are not allowed: [role=button]"
+                }
+              ],
+              "all": [],
+              "none": [],
+              "impact": "critical",
+              "html": "<div data-side=\"bottom\" data-align=\"start\" tabindex=\"-1\" data-base-ui-focusab...=\"\" id=\"base-ui-_r_2_\" role=\"menu\" aria-labelledby=\"opener\" data-testid=\"parent\" dir=\"ltr\" data-md3-menu=\"\" data-nested=\"false\" data-rootownerid=\"base-ui-_r_1_\" class=\"m1ry8u9i m38ehex\" data-md3-menu-surfac...=\"\" ...>",
+              "target": [
+                "#base-ui-_r_2_"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element has children which are not allowed: [role=button]"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "at": 899,
+          "scope": "root",
+          "kind": "change",
+          "next": true,
+          "type": "keydown"
+        },
+        {
+          "at": 1476,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "keydown",
+          "key": "ArrowRight",
+          "prevented": true
+        },
+        {
+          "at": 2073,
+          "scope": "child",
+          "kind": "close",
+          "reason": "programmatic",
+          "type": "keydown",
+          "key": "ArrowLeft",
+          "prevented": true
+        },
+        {
+          "at": 2073,
+          "eventId": 2,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": false,
+          "type": "keydown",
+          "key": "ArrowLeft",
+          "prevented": true
+        },
+        {
+          "at": 2646,
+          "eventId": 3,
+          "cancelable": true,
+          "trusted": false,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "click",
+          "prevented": false
+        },
+        {
+          "at": 4714,
+          "kind": "action",
+          "action": "copy"
+        },
+        {
+          "at": 4714,
+          "scope": "root",
+          "kind": "close",
+          "reason": "itemClick",
+          "type": "click"
+        },
+        {
+          "at": 4714,
+          "scope": "root",
+          "kind": "change",
+          "next": false,
+          "type": "click"
+        },
+        {
+          "at": 4715,
+          "scope": "child",
+          "kind": "close",
+          "reason": "itemClick",
+          "type": "click",
+          "prevented": false
+        },
+        {
+          "at": 4715,
+          "eventId": 4,
+          "cancelable": true,
+          "trusted": false,
+          "scope": "child",
+          "kind": "change",
+          "next": false,
+          "type": "click",
+          "prevented": false
+        }
+      ],
+      "finalFocus": {
+        "text": "Actions",
+        "id": "opener",
+        "role": null
+      }
+    },
+    "console": []
+  },
+  {
+    "engine": "webkit",
+    "name": "hover-preventOpen",
+    "startedAt": "2026-11-29T20:27:48.215Z",
+    "status": "PASS",
+    "result": {
+      "visible": true,
+      "expanded": "true",
+      "events": [
+        {
+          "at": 827,
+          "scope": "root",
+          "kind": "change",
+          "next": true,
+          "type": "mousedown"
+        },
+        {
+          "at": 1500,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "mousemove",
+          "prevented": false
+        },
+        {
+          "at": 1500,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "prevent",
+          "preventedAfter": true
+        },
+        {
+          "at": 1500,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "mousemove",
+          "prevented": true
+        },
+        {
+          "at": 1500,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "prevent",
+          "preventedAfter": true
+        }
+      ]
+    },
+    "console": []
+  },
+  {
+    "engine": "webkit",
+    "name": "hover-cancelOpen",
+    "startedAt": "2026-11-29T20:27:50.392Z",
+    "status": "PASS",
+    "result": {
+      "visible": false,
+      "expanded": "false",
+      "events": [
+        {
+          "at": 871,
+          "scope": "root",
+          "kind": "change",
+          "next": true,
+          "type": "mousedown"
+        },
+        {
+          "at": 1543,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "mousemove",
+          "prevented": false
+        },
+        {
+          "at": 1544,
+          "eventId": 1,
+          "cancelable": true,
+          "trusted": true,
+          "scope": "child",
+          "kind": "change",
+          "next": true,
+          "type": "mousemove",
+          "prevented": false
+        }
+      ]
+    },
+    "console": []
+  },
+  {
+    "engine": "webkit",
+    "name": "container-late-attached",
+    "startedAt": "2026-11-29T20:27:52.596Z",
+    "status": "PASS",
+    "result": {
+      "first": {
+        "refExists": true,
+        "contained": false,
+        "hostScheme": "dark",
+        "childScheme": "light",
+        "childBackground": "rgb(248, 241, 250)",
+        "hostToken": "light-dark(#f2f5ea, #11140e)",
+        "hostChildCount": 0
+      },
+      "reopened": {
+        "refExists": true,
+        "contained": false,
+        "hostScheme": "dark",
+        "childScheme": "light",
+        "childBackground": "rgb(248, 241, 250)",
+        "hostToken": "light-dark(#f2f5ea, #11140e)",
+        "hostChildCount": 0
+      }
+    },
+    "console": []
+  },
+  {
+    "engine": "chromium",
+    "name": "storybook-shift-tab",
+    "result": {
+      "after": {
+        "menus": [
+          "ShareOther command"
+        ],
+        "focus": {
+          "text": "Share",
+          "id": "_r_7_",
+          "role": "menuitem"
+        }
+      },
+      "second": {
+        "menus": [],
+        "focus": {
+          "text": "Open menu",
+          "id": "_r_0_",
+          "role": null
+        }
+      }
+    }
+  }
+]

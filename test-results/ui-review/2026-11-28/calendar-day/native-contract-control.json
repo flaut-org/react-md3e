@@ -1,0 +1,297 @@
+{
+  "component": "CalendarDay",
+  "scope": "CalendarDay native hidden within documented Calendar owner; unsupported element replacement rejected without casts",
+  "startedAt": "2026-11-28T22:34:19.190Z",
+  "completedAt": "2026-11-28T22:34:22.838Z",
+  "exposure": "Parent supplied shared hidden and function-div leads after the initial completed audit; no sibling outcomes or images used as oracles.",
+  "criteriaSavedBeforeRun": "test-results/ui-review/2026-11-28/calendar-day/source-native-closure-plan.md",
+  "invariantIds": [
+    "CD-N1",
+    "CD-N2",
+    "CD-I1",
+    "CD-S1"
+  ],
+  "status": "FAIL",
+  "ownerComposition": "Calendar slots.day=CalendarDay, native hidden passed through slotProps.day; bare native button slot and shown CalendarDay controls; no consumer display overrides.",
+  "controls": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "versionMarker": "calendar-day-native-v2",
+      "status": "FAIL",
+      "hiddenLibrary": {
+        "attribute": true,
+        "display": "inline-flex",
+        "width": 48,
+        "height": 48,
+        "clientRects": 1,
+        "hit": true
+      },
+      "hiddenBare": {
+        "attribute": true,
+        "display": "none",
+        "width": 0,
+        "height": 0,
+        "clientRects": 0,
+        "hit": false
+      },
+      "shownLibrary": {
+        "attribute": false,
+        "display": "inline-flex",
+        "width": 48,
+        "height": 48
+      },
+      "pointerEvents": [
+        {
+          "kind": "library-click",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "library-change",
+          "value": "2024-02-20"
+        }
+      ],
+      "focusControl": {
+        "bare": "keyboard-origin",
+        "library": "library-2024-02-20"
+      },
+      "pointerThenEnterSpaceEvents": [
+        {
+          "kind": "library-click",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "library-change",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "library-click",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "library-change",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "library-click",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "library-change",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "shown-click",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "shown-change",
+          "value": "2024-02-20"
+        }
+      ],
+      "console": [],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/calendar-day/chromium-native-hidden-owner-v2.png"
+      ]
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "versionMarker": "calendar-day-native-v2",
+      "status": "FAIL",
+      "hiddenLibrary": {
+        "attribute": true,
+        "display": "inline-flex",
+        "width": 48,
+        "height": 48,
+        "clientRects": 1,
+        "hit": true
+      },
+      "hiddenBare": {
+        "attribute": true,
+        "display": "none",
+        "width": 0,
+        "height": 0,
+        "clientRects": 0,
+        "hit": false
+      },
+      "shownLibrary": {
+        "attribute": false,
+        "display": "inline-flex",
+        "width": 48,
+        "height": 48
+      },
+      "pointerEvents": [
+        {
+          "kind": "library-click",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "library-change",
+          "value": "2024-02-20"
+        }
+      ],
+      "focusControl": {
+        "bare": "keyboard-origin",
+        "library": "library-2024-02-20"
+      },
+      "pointerThenEnterSpaceEvents": [
+        {
+          "kind": "library-click",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "library-change",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "library-click",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "library-change",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "library-click",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "library-change",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "shown-click",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "shown-change",
+          "value": "2024-02-20"
+        }
+      ],
+      "console": [],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/calendar-day/firefox-native-hidden-owner-v2.png"
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "versionMarker": "calendar-day-native-v2",
+      "status": "FAIL",
+      "hiddenLibrary": {
+        "attribute": true,
+        "display": "inline-flex",
+        "width": 48,
+        "height": 48,
+        "clientRects": 1,
+        "hit": true
+      },
+      "hiddenBare": {
+        "attribute": true,
+        "display": "none",
+        "width": 0,
+        "height": 0,
+        "clientRects": 0,
+        "hit": false
+      },
+      "shownLibrary": {
+        "attribute": false,
+        "display": "inline-flex",
+        "width": 48,
+        "height": 48
+      },
+      "pointerEvents": [
+        {
+          "kind": "library-click",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "library-change",
+          "value": "2024-02-20"
+        }
+      ],
+      "focusControl": {
+        "bare": "keyboard-origin",
+        "library": "library-2024-02-20"
+      },
+      "pointerThenEnterSpaceEvents": [
+        {
+          "kind": "library-click",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "library-change",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "library-click",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "library-change",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "library-click",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "library-change",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "shown-click",
+          "value": "2024-02-20"
+        },
+        {
+          "kind": "shown-change",
+          "value": "2024-02-20"
+        }
+      ],
+      "console": [],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/calendar-day/webkit-native-hidden-owner-v2.png"
+      ]
+    }
+  ],
+  "replacement": {
+    "status": "NOT APPLICABLE",
+    "invariantId": "CD-N2",
+    "publicTypeCheck": "PASS",
+    "command": "asdf exec node node_modules/typescript/bin/tsc --noEmit --module NodeNext --moduleResolution NodeNext --target ESNext --jsx react-jsx --skipLibCheck false --strict test-results/ui-review/2026-11-28/calendar-day/native-closure.types.ts",
+    "exitCode": 0,
+    "result": "No render/component/as key exists in CalendarDayProps; native hidden is accepted. No casts used in the type proof or final v2 harness.",
+    "reason": "A generic custom slots.day function can return arbitrary JSX at the type level, but documented day-slot composition requires forwarding to an actual button. A function-div slot deliberately violates that contract; it is not a supported CalendarDay element-replacement API. No unsupported Base UI renderer prop was injected."
+  },
+  "anomalyDisposition": {
+    "id": "CD-N-A1",
+    "status": "confirmed defect",
+    "findingId": "CD-F03",
+    "competingExplanations": [
+      "Consumer display override: excluded; no button display override in the harness.",
+      "Wrong context: excluded by proper public Calendar owner composition and bare native slot control.",
+      "Intentional hidden override: HTML permits explicit author overrides, but library default display overriding an accepted ordinary hidden prop is not documented or required by the day purpose."
+    ],
+    "discriminatingOutcome": "All three engines retain hidden=true while the Day is 48×48, display:inline-flex, hit and activated by physical pointer plus Enter/Space. Bare native hidden slot is display:none with zero rectangles and refuses focus."
+  },
+  "rawEvidence": [
+    "test-results/ui-review/2026-11-28/calendar-day/native-contract-raw.json",
+    "test-results/ui-review/2026-11-28/calendar-day/native-contract-raw-v2.json",
+    "test-results/ui-review/2026-11-28/calendar-day/native-closure-types.log",
+    "test-results/ui-review/2026-11-28/calendar-day/native-closure.types.ts",
+    "test-results/ui-review/2026-11-28/calendar-day/native-closure-v2.tsx"
+  ],
+  "imagesActuallyViewed": [
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-native-hidden-owner-v2.png",
+    "test-results/ui-review/2026-11-28/calendar-day/firefox-native-hidden-owner-v2.png",
+    "test-results/ui-review/2026-11-28/calendar-day/webkit-native-hidden-owner-v2.png"
+  ],
+  "limits": [
+    "Bounded native hidden lead only; no repeat of the calendar or selection matrix.",
+    "No hidden=until-found, screen-reader tree audit, physical device, consumer display override or parent date-availability policy claim.",
+    "No dedicated new motion requirement; ordinary hidden is expected to remove the button, while the containing calendar cell may remain."
+  ],
+  "criteriaSavedAt": "2026-11-28T22:31:12.958Z",
+  "criteriaPredatesRun": true
+}

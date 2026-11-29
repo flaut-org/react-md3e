@@ -1,0 +1,308 @@
+{
+  "startedAt": "2026-11-29T18:07:45.381Z",
+  "amendments": [
+    {
+      "at": "2026-11-29T18:07:45.381Z",
+      "id": "SB-A1",
+      "timing": "after observation",
+      "affected": [
+        "SB-I3"
+      ],
+      "reason": "motion-native-v1 used End then asserted an exact appended string; macOS End did not put caret after final character, so all3 reproduction helper assertions failed despite observed editing. Preserve failures; use actual value change under pointer/key input as evidence. This changes the helper, not the hidden invariant.",
+      "source": "native key/caret behavior and observed actual values in motion-native-v1.json",
+      "rerun": "same hidden=true root with actual pointer and typing, plus focus/role evidence"
+    }
+  ],
+  "checks": [
+    {
+      "browser": "chromium",
+      "name": "hidden defect reproduction: real pointer key input changes hidden root",
+      "status": "PASS",
+      "detail": {
+        "before": "Should be hidden",
+        "after": "Should be hidde EDITn",
+        "focused": true,
+        "componentVisible": true,
+        "nativeVisible": false,
+        "computedDisplay": "flex",
+        "roleCount": 1,
+        "expectedCorrectness": "FAIL SB-I3; successful reproduction PASS is not component correctness."
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "explicit disabled blocks surface focus and clear and FormData",
+      "status": "PASS",
+      "detail": {
+        "disabled": {
+          "value": "Disabled",
+          "disabled": true,
+          "focused": false
+        },
+        "disabledData": [
+          [
+            "q",
+            "Initial"
+          ],
+          [
+            "bare",
+            "Initial"
+          ],
+          [
+            "readonly",
+            "Read me"
+          ],
+          [
+            "bareReadonly",
+            "Read me"
+          ],
+          [
+            "legend",
+            "Legend"
+          ],
+          [
+            "bareLegend",
+            "Legend"
+          ],
+          [
+            "external",
+            "Outside"
+          ],
+          [
+            "bareExternal",
+            "Outside"
+          ]
+        ],
+        "logs": []
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "cancelled native reset keeps edited component and bare value",
+      "status": "FAIL",
+      "detail": {
+        "component": "Initial",
+        "native": "Edited"
+      }
+    },
+    {
+      "browser": "chromium",
+      "name": "narrow query scrolling comparison to equivalent native input",
+      "status": "PASS",
+      "detail": {
+        "nativeScroll": {
+          "value": "New query",
+          "scrollLeft": 0,
+          "clientWidth": 74,
+          "font": "16px / 24px Roboto, system-ui, sans-serif",
+          "width": "74px"
+        },
+        "bareScroll": {
+          "value": "New query",
+          "scrollLeft": 0,
+          "clientWidth": 74
+        },
+        "classification": "Native overflow/scroll is permitted by SB-L1; visually truncated edge is not whole-value loss."
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "hidden defect reproduction: real pointer key input changes hidden root",
+      "status": "PASS",
+      "detail": {
+        "before": "Should be hidden",
+        "after": "Should be hidde EDITn",
+        "focused": true,
+        "componentVisible": true,
+        "nativeVisible": false,
+        "computedDisplay": "flex",
+        "roleCount": 1,
+        "expectedCorrectness": "FAIL SB-I3; successful reproduction PASS is not component correctness."
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "explicit disabled blocks surface focus and clear and FormData",
+      "status": "PASS",
+      "detail": {
+        "disabled": {
+          "value": "Disabled",
+          "disabled": true,
+          "focused": false
+        },
+        "disabledData": [
+          [
+            "q",
+            "Initial"
+          ],
+          [
+            "bare",
+            "Initial"
+          ],
+          [
+            "readonly",
+            "Read me"
+          ],
+          [
+            "bareReadonly",
+            "Read me"
+          ],
+          [
+            "legend",
+            "Legend"
+          ],
+          [
+            "bareLegend",
+            "Legend"
+          ],
+          [
+            "external",
+            "Outside"
+          ],
+          [
+            "bareExternal",
+            "Outside"
+          ]
+        ],
+        "logs": []
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "cancelled native reset keeps edited component and bare value",
+      "status": "FAIL",
+      "detail": {
+        "component": "Initial",
+        "native": "Edited"
+      }
+    },
+    {
+      "browser": "firefox",
+      "name": "narrow query scrolling comparison to equivalent native input",
+      "status": "PASS",
+      "detail": {
+        "nativeScroll": {
+          "value": "New query",
+          "scrollLeft": 14,
+          "clientWidth": 66,
+          "font": "16px / 24px Roboto, system-ui, sans-serif",
+          "width": "74px"
+        },
+        "bareScroll": {
+          "value": "New query",
+          "scrollLeft": 9,
+          "clientWidth": 66
+        },
+        "classification": "Native overflow/scroll is permitted by SB-L1; visually truncated edge is not whole-value loss."
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "hidden defect reproduction: real pointer key input changes hidden root",
+      "status": "PASS",
+      "detail": {
+        "before": "Should be hidden",
+        "after": "Should be hidde EDITn",
+        "focused": true,
+        "componentVisible": true,
+        "nativeVisible": false,
+        "computedDisplay": "flex",
+        "roleCount": 1,
+        "expectedCorrectness": "FAIL SB-I3; successful reproduction PASS is not component correctness."
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "explicit disabled blocks surface focus and clear and FormData",
+      "status": "PASS",
+      "detail": {
+        "disabled": {
+          "value": "Disabled",
+          "disabled": true,
+          "focused": false
+        },
+        "disabledData": [
+          [
+            "q",
+            "Initial"
+          ],
+          [
+            "bare",
+            "Initial"
+          ],
+          [
+            "readonly",
+            "Read me"
+          ],
+          [
+            "bareReadonly",
+            "Read me"
+          ],
+          [
+            "legend",
+            "Legend"
+          ],
+          [
+            "bareLegend",
+            "Legend"
+          ],
+          [
+            "external",
+            "Outside"
+          ],
+          [
+            "bareExternal",
+            "Outside"
+          ]
+        ],
+        "logs": []
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "cancelled native reset keeps edited component and bare value",
+      "status": "FAIL",
+      "detail": {
+        "component": "Initial",
+        "native": "Edited"
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "narrow query scrolling comparison to equivalent native input",
+      "status": "PASS",
+      "detail": {
+        "nativeScroll": {
+          "value": "New query",
+          "scrollLeft": 0,
+          "clientWidth": 74,
+          "font": "16px / 24px Roboto, system-ui, sans-serif",
+          "width": "74px"
+        },
+        "bareScroll": {
+          "value": "New query",
+          "scrollLeft": 0,
+          "clientWidth": 74
+        },
+        "classification": "Native overflow/scroll is permitted by SB-L1; visually truncated edge is not whole-value loss."
+      }
+    },
+    {
+      "browser": "webkit",
+      "name": "WebKit fresh OptionTab includes clear trailing and native form exit",
+      "status": "PASS",
+      "detail": {
+        "path": [
+          "main-input",
+          "Erase query",
+          "trail",
+          "submit",
+          "reset",
+          "after"
+        ],
+        "reverse": "reset"
+      }
+    }
+  ],
+  "finishedAt": "2026-11-29T18:07:50.798Z"
+}

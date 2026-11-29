@@ -1,0 +1,228 @@
+[
+  {
+    "id": "DRP-F01",
+    "component": "DateRangePicker",
+    "title": "Cancelled native form resets still discard uncontrolled date-range edits",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "A trusted reset-button event cancelled by React onReset or a native reset listener still resets an uncontrolled DateRangePicker to defaultValue. The visible range and hidden ISO values revert while a bare same-form input retains its edit. This can discard a user's changes after the application has vetoed reset.",
+    "steps": [
+      "Open harness-v5.html with its default uncontrolled named interval in a form.",
+      "Edit Travel dates to 04/05/2024 – 04/10/2024 and Bare start to 2024-04-05.",
+      "Enable Cancel reset and activate the native Reset form button.",
+      "Inspect the final defaultPrevented/isTrusted event log, visible range, hidden trip values and bare input.",
+      "Repeat with a native form reset listener calling preventDefault; compare an ordinary reset and controlled echoed-value reset."
+    ],
+    "expected": "A cancelled reset preserves the current visible/raw range and canonical trip.start/trip.end, with no synthetic change/accept callbacks. An uncancelled reset restores uncontrolled defaults; controlled values stay owned by the caller.",
+    "actual": "Final trusted reset is defaultPrevented=true, but picker becomes 02/10/2024 – 02/15/2024 and submits 2024-02-10/2024-02-15. Bare start remains 2024-04-05. Ordinary reset and controlled ownership controls behave as documented. Valid-edit reproduction is confirmed in Chromium and WebKit; Firefox also loses the retained edited raw text after cancelled reset, with its unfocused fill caveat documented separately.",
+    "environment": "macOS arm64; Node 26.13.1/npm 11.20.0 via asdf; original HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; built Storybook6106/Vite6206/production Next3100; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2.",
+    "invariantIds": [
+      "DRP-06"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#resetting-a-form",
+        "note": "Official cancelable native reset algorithm; accessed before discovery."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/date-pickers.md#drafts-confirmation-and-forms",
+        "note": "Local audited-HEAD public default/reset and ISO-form contract."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-range-picker/cancelled-reset.png",
+      "test-results/ui-review/2026-11-28/date-range-picker/audit-v1-results.json",
+      "test-results/ui-review/2026-11-28/date-range-picker/followup-v1-results.json"
+    ],
+    "rootCause": "DateEntry's native reset listener immediately mutates editing state and invokes the picker reset callback without receiving the event or checking its final defaultPrevented. The same listener is shared by date-entry owners; other public components require their independent evidence before consolidation.",
+    "suggestedSolution": "Wait until reset propagation has finished and honor final cancellation before resetting uncontrolled picker/raw state; preserve controlled ownership and ordinary native reset callback semantics.",
+    "acceptanceCriteria": [
+      "Trusted React-cancelled and native-listener-cancelled reset preserve edited visible/raw/canonical range and FormData.",
+      "Ordinary native reset restores the original uncontrolled interval without change/accept callbacks.",
+      "Controlled echoed values remain unchanged by either reset mode.",
+      "Equivalent bare same-form inputs match reset/cancellation outcomes."
+    ],
+    "regressionRecommendations": [
+      "Add a public DateRangePicker named-form regression using a real reset button, both cancellation routes and bare inputs.",
+      "Record final defaultPrevented, visible value, hidden ISO controls, FormData and event counts.",
+      "Exercise single/multi entry and an open draft without weakening controlled-state expectations."
+    ],
+    "affectedComponents": [
+      "DateRangePicker"
+    ]
+  },
+  {
+    "id": "DRP-F02",
+    "component": "DateRangePicker",
+    "title": "Compact range modals shrink day targets below 48px instead of using input fallback",
+    "category": "accessibility",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "At an actual 320×700 CSS viewport, the default responsive range modal retains calendar mode and compresses its month grid to 296px. Adjacent day cells have about42.28px width and effective unique horizontal hit domains of42–43px. At360/390px, the same control has48px days. The documented full-calendar fit contract and Material target guidance call for preserving the calendar size or falling back to input.",
+    "steps": [
+      "Use harness-v5.html?variant=responsive at320×700, including an isMobile/hasTouch context with the viewport meta tag.",
+      "Activate the calendar icon.",
+      "Measure the first month grid and a full seven-date row; sample document.elementFromPoint at0.5px horizontal intervals, excluding neighboring buttons.",
+      "Tap February14 to prove the measured control is actually interactive.",
+      "Compare the unchanged consumer at360×700 and390×700, and with the short320×480 input fallback."
+    ],
+    "expected": "A usable calendar retains the documented360px month layout and48px day targets. If available width cannot fit it, the range picker uses its input-mode fallback with usable controls.",
+    "actual": "320px fullscreen range surface keeps calendar mode, grid296×336px and day width42.28125–42.296875px. Unique row hit widths are42–43px; actual touchscreen tap changes the selected start.360/390px controls have48px days. Short320×480 correctly uses input mode. No circle-overlap claim is made for this range case.",
+    "environment": "macOS arm64; Node 26.13.1/npm 11.20.0 via asdf; original HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; built Storybook6106/Vite6206/production Next3100; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2.",
+    "invariantIds": [
+      "DRP-07",
+      "DRP-08",
+      "DRP-14"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/date-pickers/accessibility",
+        "note": "Exact official page read in Chromium before discovery; target-size guidance."
+      },
+      {
+        "url": "https://m3.material.io/components/date-pickers/guidelines",
+        "note": "Exact official page read before discovery; calendar dimensions are not intended to scale with breakpoints."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/date-pickers.md#presentation-and-accessibility",
+        "note": "Local public contract for unscaled month layout,48px calendar targets and input fallback."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-range-picker/narrow-320-effective-targets.png",
+      "test-results/ui-review/2026-11-28/date-range-picker/touch-320-narrow-target.png",
+      "test-results/ui-review/2026-11-28/date-range-picker/followup-v1-results.json",
+      "test-results/ui-review/2026-11-28/date-range-picker/evidence-v1.json",
+      "test-results/ui-review/2026-11-28/date-range-picker/responsive-320x480.png"
+    ],
+    "rootCause": "usePickerMedia checks requested docked width but modalCalendar/modalGutters use height-only queries. DatePickerPanel's modal calendar fit therefore stays true at320px, and the calendar's available inline size compresses. The parent can consolidate the shared hook mechanism with independently audited DatePicker evidence.",
+    "suggestedSolution": "Include available modal calendar width in the fit decision, accounting for fullscreen versus guttered layout, and select input mode when a full month cannot fit.",
+    "acceptanceCriteria": [
+      "320px compact view uses a usable input fallback whenever the360px month cannot fit.",
+      "360/390px calendars retain48px unique day targets without overlap, clipping or forced scaling.",
+      "Open resize between calendar-fit and input-fallback sizes preserves draft/value/focus and correct mode controls.",
+      "Validate actual coarse-pointer effective targets and real taps, not visual circles alone."
+    ],
+    "regressionRecommendations": [
+      "Add default-styling responsive boundary tests at320/360/390px and just below/above fit height.",
+      "Assert effective day hit domains and paired grid/viewport rectangles, with no consumer width overrides.",
+      "Verify normal/reduced motion and resize during an open range session."
+    ],
+    "affectedComponents": [
+      "DateRangePicker"
+    ]
+  },
+  {
+    "id": "DRP-F03",
+    "component": "DateRangePicker",
+    "title": "Stable container callbacks ignore hosts committed before the picker opens",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "A supported stable container callback pointing to a React ref host is resolved while the picker is closed. If that ref becomes available after the picker subtree's initial layout effect, the first open and subsequent reopen continue using the fallback scope. A pre-existing static host works in all three engines. The chosen host's dark color scheme demonstrates a visible integration consequence.",
+    "steps": [
+      "Use harness-v5.html?container=late with the stable callback returning host.current.",
+      "Commit the custom dark host, then wait before opening the picker.",
+      "Open, inspect actual portal ancestry and colors, close fully and reopen.",
+      "Compare harness-v5.html?container=static, whose callback returns a pre-existing dark DOM host.",
+      "Also retain the initially mounted later-sibling-ref attempt, which shows why initial presence alone is not a valid early-ref control."
+    ],
+    "expected": "At overlay creation/open, a supported container callback with a committed non-null host places the picker in that host. Reopening refreshes that available target; supplied theme/stacking scope is honored.",
+    "actual": "Committed ref host is present, but the modal is outside it, uses fallback light color rgb(236,230,240), and remains outside on reopen. Static-host callbacks place the modal inside the selected host with dark color rgb(33,30,38) in Chromium, Firefox and WebKit.",
+    "environment": "macOS arm64; Node 26.13.1/npm 11.20.0 via asdf; original HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; built Storybook6106/Vite6206/production Next3100; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2.",
+    "invariantIds": [
+      "DRP-11",
+      "DRP-09"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/date-pickers.md#public-api",
+        "note": "Local DateRangePicker exposes the existing themed Dialog/Popover container contract."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/dialog.md#theme-portal-and-server-boundary",
+        "note": "Supported callback host and caller-controlled theme/stacking scope; expectation to use the selected committed host is a derived integration invariant."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-range-picker/container-static-comparison.png",
+      "test-results/ui-review/2026-11-28/date-range-picker/container-late-comparison.png",
+      "test-results/ui-review/2026-11-28/date-range-picker/followup-v1-results.json",
+      "test-results/ui-review/2026-11-28/date-range-picker/discriminate-v1-results.json",
+      "test-results/ui-review/2026-11-28/date-range-picker/evidence-v1.json"
+    ],
+    "rootCause": "DateRangePicker forwards container. Dialog and Popover call usePortalContainer(container) without passing open, so its [container,open] layout effect never refreshes the stable callback for visibility changes. Its initial fallback survives later ref attachment.",
+    "suggestedSolution": "Resolve the supported callback against committed refs when the overlay opens/reopens, preserving existing scope, direction and focus behavior.",
+    "acceptanceCriteria": [
+      "A host committed before the first open is actually an ancestor of the popup, including a later sibling ref.",
+      "Reopen adopts the available callback host without requiring callback identity changes.",
+      "Static HTMLElement, static callback, null/default and nested themed portal controls remain correct.",
+      "Verify actual computed theme, focus return and usable days in the selected host."
+    ],
+    "regressionRecommendations": [
+      "Use stable callback identity and a ref host that appears after the closed picker mounts.",
+      "Compare with a DOM host present before mounting, rather than assuming a later sibling ref was already attached.",
+      "Repeat both modal and docked public DateRangePicker paths and check ancestry plus theme."
+    ],
+    "affectedComponents": [
+      "DateRangePicker"
+    ]
+  },
+  {
+    "id": "DRP-P01",
+    "component": "DateRangePicker",
+    "title": "Offer an unmasked date-range entry option aligned with Material accessibility guidance",
+    "category": "missing feature",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "The library deliberately provides a live numeric section mask with automatic punctuation. The exact accessible Material date-picker guidance recommends avoiding that interaction and accepting several punctuation formats before formatting on completion. A public unmasked alternative would address this documented design divergence without removing the existing mask API. No physical screen-reader failure is claimed.",
+    "steps": [
+      "Inspect the public DateRangePicker/DateRangeField types and bounded entry contract.",
+      "Focus an empty range field and enter continuous numeric date sections; observe inserted punctuation and automatic section advancement.",
+      "Compare the available API with the official accessible manual-entry guidance."
+    ],
+    "expected": "Consumers needing the official manual-entry interaction can opt into unmasked, delimiter-tolerant text entry that normalizes on blur/Enter, while retaining range validation and the current masked option.",
+    "actual": "The documented mask is mandatory; the public API has no unmasked-entry switch. Tests demonstrate the current section behavior, but this proposal does not classify its documented behavior as a regression.",
+    "environment": "macOS arm64; Node 26.13.1/npm 11.20.0 via asdf; original HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; built Storybook6106/Vite6206/production Next3100; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2.",
+    "invariantIds": [
+      "DRP-04"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/date-pickers/accessibility",
+        "note": "Accessible date input section read in real Chromium before discovery; explicit conflict recorded in the initial inventory."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/date-pickers.md#dates-formats-and-localization",
+        "note": "Current live-mask behavior is an intentional bounded web adaptation."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-range-picker/incomplete-multi-input.png",
+      "test-results/ui-review/2026-11-28/date-range-picker/discriminate-v1-results.json",
+      "test-results/ui-review/2026-11-28/date-range-picker/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/date-range-picker/source-access-control.json"
+    ],
+    "rootCause": "Intentional public entry design, with no exposed unmasked alternative.",
+    "suggestedSolution": "Consider an optional unmasked entry mode with delimiter-tolerant parsing and completion-time formatting; document its assistive-technology rationale and compatibility with existing masked consumers.",
+    "acceptanceCriteria": [
+      "An opt-in unmasked mode keeps raw typing intact until completion.",
+      "Supported manual separators and start/end ordering validate without silent date rollover.",
+      "Keyboard, paste, required/native-form behavior, localization and controlled ownership remain usable.",
+      "Validate both options with actual assistive technology before claiming a screen-reader improvement."
+    ],
+    "regressionRecommendations": [
+      "Add native typing/replacement/paste tests for both entry modes.",
+      "Verify actual screen-reader behavior independently of axe and DOM snapshots.",
+      "Keep default compatibility and date-only Temporal/ISO semantics explicit."
+    ],
+    "affectedComponents": [
+      "DateRangePicker"
+    ]
+  }
+]

@@ -1,0 +1,1844 @@
+{
+  "recordedAt": "2026-11-29T18:01:29.758Z",
+  "environment": {
+    "os": "macOS 27.2.1 (26B131), arm64",
+    "node": "v26.13.1",
+    "playwright": "1.64.1",
+    "browsers": [
+      {
+        "name": "chromium",
+        "version": "156.0.8078.4"
+      },
+      {
+        "name": "firefox",
+        "version": "157.0"
+      },
+      {
+        "name": "webkit",
+        "version": "27.2"
+      }
+    ],
+    "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+    "services": {
+      "storybook": "http://127.0.0.1:6106",
+      "diagnostic": "http://127.0.0.1:6206",
+      "productionNext": "http://127.0.0.1:3100"
+    }
+  },
+  "fieldset": [
+    {
+      "browser": "chromium",
+      "cases": [
+        {
+          "case": "fieldset",
+          "state": {
+            "logs": [
+              {
+                "at": 95.39999997615814,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 103,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1068.8999999761581,
+                "type": "change",
+                "value": "Edits despite disabled fieldset",
+                "reason": "input",
+                "event": "input"
+              }
+            ],
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query",
+              "label": "Search destinations",
+              "inView": true
+            },
+            "queries": [
+              {
+                "value": "Edits despite disabled fieldset",
+                "name": "query",
+                "disabled": true
+              },
+              {
+                "value": "Edits despite disabled fieldset",
+                "name": "",
+                "disabled": true
+              },
+              {
+                "value": "Edits despite disabled fieldset",
+                "name": "",
+                "disabled": false
+              }
+            ],
+            "open": true,
+            "form": [],
+            "native": {
+              "disabled": true,
+              "value": "Initial"
+            }
+          }
+        },
+        {
+          "case": "fieldset&legend",
+          "state": {
+            "logs": [
+              {
+                "at": 88.60000002384186,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 106,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1060.699999988079,
+                "type": "change",
+                "value": "Edits despite disabled fieldset",
+                "reason": "input",
+                "event": "input"
+              }
+            ],
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query",
+              "label": "Search destinations",
+              "inView": true
+            },
+            "queries": [
+              {
+                "value": "Edits despite disabled fieldset",
+                "name": "query",
+                "disabled": false
+              },
+              {
+                "value": "Edits despite disabled fieldset",
+                "name": "",
+                "disabled": false
+              },
+              {
+                "value": "Edits despite disabled fieldset",
+                "name": "",
+                "disabled": false
+              }
+            ],
+            "open": true,
+            "form": [
+              [
+                "query",
+                "Edits despite disabled fieldset"
+              ]
+            ],
+            "native": {
+              "disabled": true,
+              "value": "Initial"
+            }
+          }
+        },
+        {
+          "case": "disabled",
+          "state": {
+            "logs": [],
+            "focus": {
+              "tag": "BODY",
+              "id": "",
+              "label": null,
+              "inView": false
+            },
+            "queries": [
+              {
+                "value": "Initial",
+                "name": "query",
+                "disabled": true
+              },
+              {
+                "value": "Initial",
+                "name": "",
+                "disabled": true
+              }
+            ],
+            "open": false,
+            "form": [
+              [
+                "native-query",
+                "Initial"
+              ]
+            ],
+            "native": {
+              "disabled": false,
+              "value": "Initial"
+            }
+          }
+        },
+        {
+          "case": "readonly",
+          "state": {
+            "logs": [
+              {
+                "at": 92.60000002384186,
+                "type": "inputfocus",
+                "id": "_r_2_-input"
+              }
+            ],
+            "focus": {
+              "tag": "INPUT",
+              "id": "_r_2_-input",
+              "label": "Search destinations",
+              "inView": false
+            },
+            "queries": [
+              {
+                "value": "Initial",
+                "name": "query",
+                "disabled": false
+              },
+              {
+                "value": "Initial",
+                "name": "",
+                "disabled": false
+              }
+            ],
+            "open": false,
+            "form": [
+              [
+                "query",
+                "Initial"
+              ],
+              [
+                "native-query",
+                "Initial"
+              ]
+            ],
+            "native": {
+              "disabled": false,
+              "value": "Initial"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "cases": [
+        {
+          "case": "fieldset",
+          "state": {
+            "logs": [
+              {
+                "at": 283,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 294,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1274,
+                "type": "change",
+                "value": "Edits despite disabled fieldset",
+                "reason": "input",
+                "event": "input"
+              }
+            ],
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query",
+              "label": "Search destinations",
+              "inView": true
+            },
+            "queries": [
+              {
+                "value": "Edits despite disabled fieldset",
+                "name": "query",
+                "disabled": true
+              },
+              {
+                "value": "Edits despite disabled fieldset",
+                "name": "",
+                "disabled": true
+              },
+              {
+                "value": "Edits despite disabled fieldset",
+                "name": "",
+                "disabled": false
+              }
+            ],
+            "open": true,
+            "form": [],
+            "native": {
+              "disabled": true,
+              "value": "Initial"
+            }
+          }
+        },
+        {
+          "case": "fieldset&legend",
+          "state": {
+            "logs": [
+              {
+                "at": 302,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 316,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1291,
+                "type": "change",
+                "value": "Edits despite disabled fieldset",
+                "reason": "input",
+                "event": "input"
+              }
+            ],
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query",
+              "label": "Search destinations",
+              "inView": true
+            },
+            "queries": [
+              {
+                "value": "Edits despite disabled fieldset",
+                "name": "query",
+                "disabled": false
+              },
+              {
+                "value": "Edits despite disabled fieldset",
+                "name": "",
+                "disabled": false
+              },
+              {
+                "value": "Edits despite disabled fieldset",
+                "name": "",
+                "disabled": false
+              }
+            ],
+            "open": true,
+            "form": [
+              [
+                "query",
+                "Edits despite disabled fieldset"
+              ]
+            ],
+            "native": {
+              "disabled": true,
+              "value": "Initial"
+            }
+          }
+        },
+        {
+          "case": "disabled",
+          "state": {
+            "logs": [],
+            "focus": {
+              "tag": "BODY",
+              "id": "",
+              "label": null,
+              "inView": false
+            },
+            "queries": [
+              {
+                "value": "Initial",
+                "name": "query",
+                "disabled": true
+              },
+              {
+                "value": "Initial",
+                "name": "",
+                "disabled": true
+              }
+            ],
+            "open": false,
+            "form": [
+              [
+                "native-query",
+                "Initial"
+              ]
+            ],
+            "native": {
+              "disabled": false,
+              "value": "Initial"
+            }
+          }
+        },
+        {
+          "case": "readonly",
+          "state": {
+            "logs": [
+              {
+                "at": 294,
+                "type": "inputfocus",
+                "id": "_r_2_-input"
+              }
+            ],
+            "focus": {
+              "tag": "INPUT",
+              "id": "_r_2_-input",
+              "label": "Search destinations",
+              "inView": false
+            },
+            "queries": [
+              {
+                "value": "Initial",
+                "name": "query",
+                "disabled": false
+              },
+              {
+                "value": "Initial",
+                "name": "",
+                "disabled": false
+              }
+            ],
+            "open": false,
+            "form": [
+              [
+                "query",
+                "Initial"
+              ],
+              [
+                "native-query",
+                "Initial"
+              ]
+            ],
+            "native": {
+              "disabled": false,
+              "value": "Initial"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "cases": [
+        {
+          "case": "fieldset",
+          "state": {
+            "logs": [
+              {
+                "at": 299,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 310,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1276,
+                "type": "change",
+                "value": "Edits despite disabled fieldset",
+                "reason": "input",
+                "event": "input"
+              }
+            ],
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query",
+              "label": "Search destinations",
+              "inView": true
+            },
+            "queries": [
+              {
+                "value": "Edits despite disabled fieldset",
+                "name": "query",
+                "disabled": true
+              },
+              {
+                "value": "Edits despite disabled fieldset",
+                "name": "",
+                "disabled": true
+              },
+              {
+                "value": "Edits despite disabled fieldset",
+                "name": "",
+                "disabled": false
+              }
+            ],
+            "open": true,
+            "form": [],
+            "native": {
+              "disabled": true,
+              "value": "Initial"
+            }
+          }
+        },
+        {
+          "case": "fieldset&legend",
+          "state": {
+            "logs": [
+              {
+                "at": 227,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 240,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1200,
+                "type": "change",
+                "value": "Edits despite disabled fieldset",
+                "reason": "input",
+                "event": "input"
+              }
+            ],
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query",
+              "label": "Search destinations",
+              "inView": true
+            },
+            "queries": [
+              {
+                "value": "Edits despite disabled fieldset",
+                "name": "query",
+                "disabled": false
+              },
+              {
+                "value": "Edits despite disabled fieldset",
+                "name": "",
+                "disabled": false
+              },
+              {
+                "value": "Edits despite disabled fieldset",
+                "name": "",
+                "disabled": false
+              }
+            ],
+            "open": true,
+            "form": [
+              [
+                "query",
+                "Edits despite disabled fieldset"
+              ]
+            ],
+            "native": {
+              "disabled": true,
+              "value": "Initial"
+            }
+          }
+        },
+        {
+          "case": "disabled",
+          "state": {
+            "logs": [],
+            "focus": {
+              "tag": "BODY",
+              "id": "",
+              "label": null,
+              "inView": false
+            },
+            "queries": [
+              {
+                "value": "Initial",
+                "name": "query",
+                "disabled": true
+              },
+              {
+                "value": "Initial",
+                "name": "",
+                "disabled": true
+              }
+            ],
+            "open": false,
+            "form": [
+              [
+                "native-query",
+                "Initial"
+              ]
+            ],
+            "native": {
+              "disabled": false,
+              "value": "Initial"
+            }
+          }
+        },
+        {
+          "case": "readonly",
+          "state": {
+            "logs": [
+              {
+                "at": 232,
+                "type": "inputfocus",
+                "id": "_r_2_-input"
+              }
+            ],
+            "focus": {
+              "tag": "INPUT",
+              "id": "_r_2_-input",
+              "label": "Search destinations",
+              "inView": false
+            },
+            "queries": [
+              {
+                "value": "Initial",
+                "name": "query",
+                "disabled": false
+              },
+              {
+                "value": "Initial",
+                "name": "",
+                "disabled": false
+              }
+            ],
+            "open": false,
+            "form": [
+              [
+                "query",
+                "Initial"
+              ],
+              [
+                "native-query",
+                "Initial"
+              ]
+            ],
+            "native": {
+              "disabled": false,
+              "value": "Initial"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "container": [
+    {
+      "browser": "chromium",
+      "cases": [
+        {
+          "case": "custom&stable",
+          "closed": {
+            "x": 48,
+            "y": 104.875,
+            "width": 360,
+            "height": 56
+          },
+          "opened": {
+            "hostHasPopup": false,
+            "viewport": 1280,
+            "popup": {
+              "x": 36,
+              "y": 104.875,
+              "width": 384,
+              "height": 240,
+              "top": 104.875,
+              "right": 420,
+              "bottom": 344.875,
+              "left": 36
+            },
+            "bodyWidth": 1280
+          }
+        },
+        {
+          "case": "stable host reopen",
+          "host": 0
+        },
+        {
+          "case": "stable host parent rerender",
+          "host": 0
+        },
+        {
+          "case": "custom&stable&before",
+          "closed": {
+            "x": 48,
+            "y": 143.875,
+            "width": 360,
+            "height": 56
+          },
+          "opened": {
+            "hostHasPopup": true,
+            "viewport": 1280,
+            "popup": {
+              "x": 36,
+              "y": 143.875,
+              "width": 384,
+              "height": 240,
+              "top": 143.875,
+              "right": 420,
+              "bottom": 383.875,
+              "left": 36
+            },
+            "bodyWidth": 1280
+          }
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "cases": [
+        {
+          "case": "custom&stable",
+          "closed": {
+            "x": 48,
+            "y": 104.86666870117188,
+            "width": 360,
+            "height": 56
+          },
+          "opened": {
+            "hostHasPopup": false,
+            "viewport": 1280,
+            "popup": {
+              "x": 36,
+              "y": 104.86666870117188,
+              "width": 384,
+              "height": 240,
+              "top": 104.86666870117188,
+              "right": 420,
+              "bottom": 344.8666687011719,
+              "left": 36
+            },
+            "bodyWidth": 1280
+          }
+        },
+        {
+          "case": "stable host reopen",
+          "host": 0
+        },
+        {
+          "case": "stable host parent rerender",
+          "host": 0
+        },
+        {
+          "case": "custom&stable&before",
+          "closed": {
+            "x": 48,
+            "y": 143.86666870117188,
+            "width": 360,
+            "height": 56
+          },
+          "opened": {
+            "hostHasPopup": true,
+            "viewport": 1280,
+            "popup": {
+              "x": 36,
+              "y": 143.86666870117188,
+              "width": 384,
+              "height": 240,
+              "top": 143.86666870117188,
+              "right": 420,
+              "bottom": 383.8666687011719,
+              "left": 36
+            },
+            "bodyWidth": 1280
+          }
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "cases": [
+        {
+          "case": "custom&stable",
+          "closed": {
+            "x": 48,
+            "y": 104.875,
+            "width": 360,
+            "height": 56
+          },
+          "opened": {
+            "hostHasPopup": false,
+            "viewport": 1280,
+            "popup": {
+              "x": 36,
+              "y": 104.875,
+              "width": 384,
+              "height": 240,
+              "top": 104.875,
+              "right": 420,
+              "bottom": 344.875,
+              "left": 36
+            },
+            "bodyWidth": 1280
+          }
+        },
+        {
+          "case": "stable host reopen",
+          "host": 0
+        },
+        {
+          "case": "stable host parent rerender",
+          "host": 0
+        },
+        {
+          "case": "custom&stable&before",
+          "closed": {
+            "x": 48,
+            "y": 143.875,
+            "width": 360,
+            "height": 56
+          },
+          "opened": {
+            "hostHasPopup": true,
+            "viewport": 1280,
+            "popup": {
+              "x": 36,
+              "y": 143.875,
+              "width": 384,
+              "height": 240,
+              "top": 143.875,
+              "right": 420,
+              "bottom": 383.875,
+              "left": 36
+            },
+            "bodyWidth": 1280
+          }
+        }
+      ]
+    }
+  ],
+  "exit": [
+    {
+      "browser": "chromium",
+      "cases": [
+        {
+          "action": "type",
+          "before": {
+            "time": 1283.2000000476837,
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query"
+            },
+            "open": false,
+            "ending": true,
+            "query": "Initial",
+            "source": "Initial",
+            "keys": [],
+            "logs": [
+              {
+                "at": 194.60000002384186,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 249.5,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1188.6000000238419,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "event": "keydown"
+              },
+              {
+                "at": 1188.6000000238419,
+                "type": "open",
+                "next": false,
+                "event": "keydown"
+              }
+            ]
+          },
+          "after": {
+            "time": 2297.300000011921,
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query"
+            },
+            "open": true,
+            "ending": false,
+            "query": "InitialZ",
+            "source": "InitialZ",
+            "keys": [
+              {
+                "key": "Z",
+                "tag": "INPUT",
+                "id": "audit-search-view-query",
+                "time": 1285.9000000357628
+              }
+            ],
+            "logs": [
+              {
+                "at": 194.60000002384186,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 249.5,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1188.6000000238419,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "event": "keydown"
+              },
+              {
+                "at": 1188.6000000238419,
+                "type": "open",
+                "next": false,
+                "event": "keydown"
+              },
+              {
+                "at": 1287.1000000238419,
+                "type": "change",
+                "value": "InitialZ",
+                "reason": "input",
+                "event": "input"
+              },
+              {
+                "at": 1287.1000000238419,
+                "type": "open",
+                "next": true,
+                "event": "input"
+              }
+            ]
+          },
+          "focus": []
+        },
+        {
+          "action": "Enter",
+          "before": {
+            "time": 1184.5,
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query"
+            },
+            "open": false,
+            "ending": true,
+            "query": "Initial",
+            "source": "Initial",
+            "keys": [],
+            "logs": [
+              {
+                "at": 126.10000002384186,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 140.9000000357628,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1094.7000000476837,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "event": "keydown"
+              },
+              {
+                "at": 1094.7000000476837,
+                "type": "open",
+                "next": false,
+                "event": "keydown"
+              }
+            ]
+          },
+          "after": {
+            "time": 2192.7000000476837,
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query"
+            },
+            "open": true,
+            "ending": false,
+            "query": "Initial",
+            "source": "Initial",
+            "keys": [
+              {
+                "key": "Enter",
+                "tag": "INPUT",
+                "id": "audit-search-view-query",
+                "time": 1190.4000000357628
+              }
+            ],
+            "logs": [
+              {
+                "at": 126.10000002384186,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 140.9000000357628,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1094.7000000476837,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "event": "keydown"
+              },
+              {
+                "at": 1094.7000000476837,
+                "type": "open",
+                "next": false,
+                "event": "keydown"
+              },
+              {
+                "at": 1185.7000000476837,
+                "type": "open",
+                "next": true,
+                "event": "keydown"
+              }
+            ]
+          },
+          "focus": []
+        },
+        {
+          "action": "pointer",
+          "before": {
+            "time": 1177.1000000238419,
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query"
+            },
+            "open": false,
+            "ending": true,
+            "query": "Initial",
+            "source": "Initial",
+            "keys": [],
+            "logs": [
+              {
+                "at": 106.69999998807907,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 121.80000001192093,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1085.699999988079,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "event": "keydown"
+              },
+              {
+                "at": 1085.699999988079,
+                "type": "open",
+                "next": false,
+                "event": "keydown"
+              }
+            ]
+          },
+          "after": {
+            "time": 2196.699999988079,
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query"
+            },
+            "open": true,
+            "ending": false,
+            "query": "Initial",
+            "source": "Initial",
+            "keys": [],
+            "logs": [
+              {
+                "at": 106.69999998807907,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 121.80000001192093,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1085.699999988079,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "event": "keydown"
+              },
+              {
+                "at": 1085.699999988079,
+                "type": "open",
+                "next": false,
+                "event": "keydown"
+              },
+              {
+                "at": 1190.4000000357628,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              }
+            ]
+          },
+          "focus": []
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "cases": [
+        {
+          "action": "type",
+          "before": {
+            "time": 1523,
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query"
+            },
+            "open": false,
+            "ending": true,
+            "query": "Initial",
+            "source": "Initial",
+            "keys": [],
+            "logs": [
+              {
+                "at": 427,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 446,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1427,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "event": "keydown"
+              },
+              {
+                "at": 1427,
+                "type": "open",
+                "next": false,
+                "event": "keydown"
+              }
+            ]
+          },
+          "after": {
+            "time": 2538,
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query"
+            },
+            "open": true,
+            "ending": false,
+            "query": "InitialZ",
+            "source": "InitialZ",
+            "keys": [
+              {
+                "key": "Z",
+                "tag": "INPUT",
+                "id": "audit-search-view-query",
+                "time": 1525
+              }
+            ],
+            "logs": [
+              {
+                "at": 427,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 446,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1427,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "event": "keydown"
+              },
+              {
+                "at": 1427,
+                "type": "open",
+                "next": false,
+                "event": "keydown"
+              },
+              {
+                "at": 1526,
+                "type": "change",
+                "value": "InitialZ",
+                "reason": "input",
+                "event": "input"
+              },
+              {
+                "at": 1526,
+                "type": "open",
+                "next": true,
+                "event": "input"
+              }
+            ]
+          },
+          "focus": []
+        },
+        {
+          "action": "Enter",
+          "before": {
+            "time": 1333,
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query"
+            },
+            "open": false,
+            "ending": true,
+            "query": "Initial",
+            "source": "Initial",
+            "keys": [],
+            "logs": [
+              {
+                "at": 257,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 269,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1239,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "event": "keydown"
+              },
+              {
+                "at": 1239,
+                "type": "open",
+                "next": false,
+                "event": "keydown"
+              }
+            ]
+          },
+          "after": {
+            "time": 2349,
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query"
+            },
+            "open": true,
+            "ending": false,
+            "query": "Initial",
+            "source": "Initial",
+            "keys": [
+              {
+                "key": "Enter",
+                "tag": "INPUT",
+                "id": "audit-search-view-query",
+                "time": 1336
+              }
+            ],
+            "logs": [
+              {
+                "at": 257,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 269,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1239,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "event": "keydown"
+              },
+              {
+                "at": 1239,
+                "type": "open",
+                "next": false,
+                "event": "keydown"
+              },
+              {
+                "at": 1335,
+                "type": "open",
+                "next": true,
+                "event": "keydown"
+              }
+            ]
+          },
+          "focus": []
+        },
+        {
+          "action": "pointer",
+          "before": {
+            "time": 1307,
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query"
+            },
+            "open": false,
+            "ending": true,
+            "query": "Initial",
+            "source": "Initial",
+            "keys": [],
+            "logs": [
+              {
+                "at": 234,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 245,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1213,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "event": "keydown"
+              },
+              {
+                "at": 1213,
+                "type": "open",
+                "next": false,
+                "event": "keydown"
+              }
+            ]
+          },
+          "after": {
+            "time": 2345,
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query"
+            },
+            "open": true,
+            "ending": false,
+            "query": "Initial",
+            "source": "Initial",
+            "keys": [],
+            "logs": [
+              {
+                "at": 234,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 245,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1213,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "event": "keydown"
+              },
+              {
+                "at": 1213,
+                "type": "open",
+                "next": false,
+                "event": "keydown"
+              },
+              {
+                "at": 1329,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              }
+            ]
+          },
+          "focus": []
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "cases": [
+        {
+          "action": "type",
+          "before": {
+            "time": 1505,
+            "focus": {
+              "tag": "BODY",
+              "id": ""
+            },
+            "open": false,
+            "ending": true,
+            "query": "Initial",
+            "source": "Initial",
+            "keys": [],
+            "logs": [
+              {
+                "at": 408,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 424,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1407,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "event": "keydown"
+              },
+              {
+                "at": 1407,
+                "type": "open",
+                "next": false,
+                "event": "keydown"
+              },
+              {
+                "at": 1415,
+                "type": "inputblur",
+                "id": "audit-search-view-query"
+              }
+            ]
+          },
+          "after": {
+            "time": 2511,
+            "focus": {
+              "tag": "INPUT",
+              "id": "_r_2_-input"
+            },
+            "open": false,
+            "ending": false,
+            "source": "Initial",
+            "keys": [
+              {
+                "key": "Z",
+                "tag": "BODY",
+                "id": "",
+                "time": 1507
+              }
+            ],
+            "logs": [
+              {
+                "at": 408,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 424,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1407,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "event": "keydown"
+              },
+              {
+                "at": 1407,
+                "type": "open",
+                "next": false,
+                "event": "keydown"
+              },
+              {
+                "at": 1415,
+                "type": "inputblur",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1921,
+                "type": "inputfocus",
+                "id": "_r_2_-input"
+              }
+            ]
+          },
+          "focus": [
+            {
+              "time": 1415,
+              "type": "focusout",
+              "target": "audit-search-view-query",
+              "related": ""
+            },
+            {
+              "time": 1921,
+              "type": "focusin",
+              "target": "_r_2_-input",
+              "related": ""
+            }
+          ]
+        },
+        {
+          "action": "Enter",
+          "before": {
+            "time": 1290,
+            "focus": {
+              "tag": "BODY",
+              "id": ""
+            },
+            "open": false,
+            "ending": true,
+            "query": "Initial",
+            "source": "Initial",
+            "keys": [],
+            "logs": [
+              {
+                "at": 217,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 231,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1193,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "event": "keydown"
+              },
+              {
+                "at": 1193,
+                "type": "open",
+                "next": false,
+                "event": "keydown"
+              },
+              {
+                "at": 1196,
+                "type": "inputblur",
+                "id": "audit-search-view-query"
+              }
+            ]
+          },
+          "after": {
+            "time": 2299,
+            "focus": {
+              "tag": "INPUT",
+              "id": "_r_2_-input"
+            },
+            "open": false,
+            "ending": false,
+            "source": "Initial",
+            "keys": [
+              {
+                "key": "Enter",
+                "tag": "BODY",
+                "id": "",
+                "time": 1292
+              }
+            ],
+            "logs": [
+              {
+                "at": 217,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 231,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1193,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "event": "keydown"
+              },
+              {
+                "at": 1193,
+                "type": "open",
+                "next": false,
+                "event": "keydown"
+              },
+              {
+                "at": 1196,
+                "type": "inputblur",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1721,
+                "type": "inputfocus",
+                "id": "_r_2_-input"
+              }
+            ]
+          },
+          "focus": [
+            {
+              "time": 1196,
+              "type": "focusout",
+              "target": "audit-search-view-query",
+              "related": ""
+            },
+            {
+              "time": 1721,
+              "type": "focusin",
+              "target": "_r_2_-input",
+              "related": ""
+            }
+          ]
+        },
+        {
+          "action": "pointer",
+          "before": {
+            "time": 1296,
+            "focus": {
+              "tag": "BODY",
+              "id": ""
+            },
+            "open": false,
+            "ending": true,
+            "query": "Initial",
+            "source": "Initial",
+            "keys": [],
+            "logs": [
+              {
+                "at": 230,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 243,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1200,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "event": "keydown"
+              },
+              {
+                "at": 1200,
+                "type": "open",
+                "next": false,
+                "event": "keydown"
+              },
+              {
+                "at": 1204,
+                "type": "inputblur",
+                "id": "audit-search-view-query"
+              }
+            ]
+          },
+          "after": {
+            "time": 2329,
+            "focus": {
+              "tag": "INPUT",
+              "id": "audit-search-view-query"
+            },
+            "open": true,
+            "ending": false,
+            "query": "Initial",
+            "source": "Initial",
+            "keys": [],
+            "logs": [
+              {
+                "at": 230,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 243,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1200,
+                "type": "close",
+                "reason": "escapeKeyDown",
+                "event": "keydown"
+              },
+              {
+                "at": 1200,
+                "type": "open",
+                "next": false,
+                "event": "keydown"
+              },
+              {
+                "at": 1204,
+                "type": "inputblur",
+                "id": "audit-search-view-query"
+              },
+              {
+                "at": 1321,
+                "type": "open",
+                "next": true,
+                "event": "pointerdown"
+              },
+              {
+                "at": 1325,
+                "type": "inputfocus",
+                "id": "audit-search-view-query"
+              }
+            ]
+          },
+          "focus": [
+            {
+              "time": 1204,
+              "type": "focusout",
+              "target": "audit-search-view-query",
+              "related": ""
+            },
+            {
+              "time": 1325,
+              "type": "focusin",
+              "target": "audit-search-view-query",
+              "related": ""
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "closingState": [
+    {
+      "name": "chromium",
+      "state": {
+        "at": 1245.699999988079,
+        "view": {
+          "role": "dialog",
+          "attributes": {
+            "id": "audit-search-view",
+            "role": "dialog",
+            "tabindex": "-1",
+            "data-base-ui-focusable": "",
+            "aria-modal": "true",
+            "aria-label": "Search destinations",
+            "dir": "ltr",
+            "data-md3-search-view": "",
+            "data-layout": "auto",
+            "data-keyboard-return": "true",
+            "class": "sdpnpxy",
+            "style": "--nested-dialogs: 0; --_search-anchor-left: 72px; --_search-anchor-top: 199.46875px; --_search-anchor-width: 360px; --_search-anchor-height: 56px; --_search-anchor-background: rgb(236, 230, 240); --_search-anchor-focus-shadow: rgb(98, 92, 113) 0px 0px 0px 2px inset; --_search-anchor-text-start: 61px; --_search-anchor-leading-width: 48px; --_search-anchor-leading-gap: 4px; --_search-anchor-leading-start: 5px; --_search-anchor-leading-top: 4px; --_search-anchor-leading-height: 48px; --_search-anchor-trailing-width: 29.34375px; --_search-anchor-trailing-gap: 4px; --_search-anchor-trailing-end: 5px; --_search-anchor-trailing-top: 14.5px; --_search-anchor-trailing-height: 27px; --_search-view-input-base: 9px; --_search-view-trailing-width: 21.484375px; --_search-view-trailing-gap: 4px;",
+            "data-closed": "",
+            "data-ending-style": ""
+          },
+          "opacity": "1"
+        },
+        "input": {
+          "disabled": false,
+          "readOnly": false,
+          "inert": false,
+          "ariaHidden": null,
+          "tabIndex": 0,
+          "box": {
+            "x": 123.546875,
+            "y": 204.46875,
+            "width": 224.75,
+            "height": 46,
+            "top": 204.46875,
+            "right": 348.296875,
+            "bottom": 250.46875,
+            "left": 123.546875
+          },
+          "opacity": "1"
+        },
+        "source": {
+          "visibility": "hidden"
+        },
+        "header": {
+          "opacity": "1",
+          "box": {
+            "x": 66.546875,
+            "y": 199.46875,
+            "width": 370.875,
+            "height": 56,
+            "top": 199.46875,
+            "right": 437.421875,
+            "bottom": 255.46875,
+            "left": 66.546875
+          }
+        },
+        "hit": "<input id=\"audit-search-view-query\" autocomplete=\"off\" role=\"searchbox\" inputmode=\"search\" enterkeyhint=\"search\" placeholder=\"Search destinations\" aria-label=\"Search destinations\" data-md3-search-input=\"\" class=\"s1v6tmjs\" type=\"text\" value=\"Initial\">",
+        "focused": "INPUT"
+      },
+      "eventual": {
+        "focus": "audit-search-view-query",
+        "source": "InitialZ",
+        "open": true
+      }
+    },
+    {
+      "name": "webkit",
+      "state": {
+        "at": 1447,
+        "view": {
+          "role": "dialog",
+          "attributes": {
+            "id": "audit-search-view",
+            "role": "dialog",
+            "tabindex": "-1",
+            "data-base-ui-focusable": "",
+            "aria-modal": "true",
+            "aria-label": "Search destinations",
+            "dir": "ltr",
+            "data-md3-search-view": "",
+            "data-layout": "auto",
+            "data-keyboard-return": "true",
+            "class": "sdpnpxy",
+            "style": "--nested-dialogs: 0; --_search-anchor-left: 72px; --_search-anchor-top: 199.09375px; --_search-anchor-width: 360px; --_search-anchor-height: 56px; --_search-anchor-background: rgb(236, 230, 240); --_search-anchor-focus-shadow: rgb(98, 92, 113) 0px 0px 0px 2px inset; --_search-anchor-text-start: 61px; --_search-anchor-leading-width: 48px; --_search-anchor-leading-gap: 4px; --_search-anchor-leading-start: 5px; --_search-anchor-leading-top: 4px; --_search-anchor-leading-height: 48px; --_search-anchor-trailing-width: 26.171875px; --_search-anchor-trailing-gap: 4px; --_search-anchor-trailing-end: 5px; --_search-anchor-trailing-top: 19px; --_search-anchor-trailing-height: 18px; --_search-view-input-base: 9px; --_search-view-trailing-width: 20.53125px; --_search-view-trailing-gap: 4px;",
+            "data-closed": "",
+            "data-ending-style": ""
+          },
+          "opacity": "1"
+        },
+        "input": {
+          "disabled": false,
+          "readOnly": false,
+          "inert": false,
+          "ariaHidden": null,
+          "tabIndex": 0,
+          "box": {
+            "x": 129,
+            "y": 204.09375,
+            "width": 217.296875,
+            "height": 46,
+            "top": 204.09375,
+            "right": 346.296875,
+            "bottom": 250.09375,
+            "left": 129
+          },
+          "opacity": "1"
+        },
+        "source": {
+          "visibility": "hidden"
+        },
+        "header": {
+          "opacity": "1",
+          "box": {
+            "x": 72,
+            "y": 199.09375,
+            "width": 360,
+            "height": 56,
+            "top": 199.09375,
+            "right": 432,
+            "bottom": 255.09375,
+            "left": 72
+          }
+        },
+        "hit": "<input id=\"audit-search-view-query\" autocomplete=\"off\" role=\"searchbox\" inputmode=\"search\" enterkeyhint=\"search\" placeholder=\"Search destinations\" aria-label=\"Search destinations\" data-md3-search-input=\"\" class=\"s1v6tmjs\" type=\"text\" value=\"Initial\">",
+        "focused": "BODY"
+      },
+      "eventual": {
+        "focus": "_r_2_-input",
+        "source": "Initial",
+        "open": false
+      }
+    }
+  ]
+}

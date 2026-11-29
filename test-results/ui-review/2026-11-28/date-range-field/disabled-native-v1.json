@@ -1,0 +1,546 @@
+{
+  "before": {
+    "fields": [
+      {
+        "id": "legend",
+        "inputs": [
+          {
+            "value": "02/29/2024 – 03/10/2024",
+            "type": "text",
+            "name": "",
+            "disabled": false
+          },
+          {
+            "value": "2024-02-29",
+            "type": "hidden",
+            "name": "legend.start",
+            "disabled": false
+          },
+          {
+            "value": "2024-03-10",
+            "type": "hidden",
+            "name": "legend.end",
+            "disabled": false
+          }
+        ],
+        "buttons": [
+          {
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "id": "fieldset",
+        "inputs": [
+          {
+            "value": "02/29/2024 – 03/10/2024",
+            "type": "text",
+            "name": "",
+            "disabled": true
+          },
+          {
+            "value": "2024-02-29",
+            "type": "hidden",
+            "name": "fieldset.start",
+            "disabled": true
+          },
+          {
+            "value": "2024-03-10",
+            "type": "hidden",
+            "name": "fieldset.end",
+            "disabled": true
+          }
+        ],
+        "buttons": [
+          {
+            "disabled": true
+          }
+        ]
+      },
+      {
+        "id": "disabled",
+        "inputs": [
+          {
+            "value": "02/29/2024 – 03/10/2024",
+            "type": "text",
+            "name": "",
+            "disabled": true
+          },
+          {
+            "value": "2024-02-29",
+            "type": "hidden",
+            "name": "disabled.start",
+            "disabled": true
+          },
+          {
+            "value": "2024-03-10",
+            "type": "hidden",
+            "name": "disabled.end",
+            "disabled": true
+          }
+        ],
+        "buttons": []
+      },
+      {
+        "id": "readonly",
+        "inputs": [
+          {
+            "value": "02/29/2024 – 03/10/2024",
+            "type": "text",
+            "name": "",
+            "disabled": false
+          },
+          {
+            "value": "2024-02-29",
+            "type": "hidden",
+            "name": "readonly.start",
+            "disabled": false
+          },
+          {
+            "value": "2024-03-10",
+            "type": "hidden",
+            "name": "readonly.end",
+            "disabled": false
+          }
+        ],
+        "buttons": []
+      }
+    ],
+    "form": [
+      [
+        "legend.start",
+        "2024-02-29"
+      ],
+      [
+        "legend.end",
+        "2024-03-10"
+      ],
+      [
+        "nativeLegend",
+        "enabled"
+      ],
+      [
+        "readonly.start",
+        "2024-02-29"
+      ],
+      [
+        "readonly.end",
+        "2024-03-10"
+      ],
+      [
+        "nativeReadonly",
+        "read only"
+      ]
+    ],
+    "events": [
+      {
+        "kind": "error",
+        "id": "legend",
+        "error": null,
+        "value": [
+          "2024-02-29",
+          "2024-03-10"
+        ],
+        "at": 148.19999998807907
+      },
+      {
+        "kind": "error",
+        "id": "fieldset",
+        "error": null,
+        "value": [
+          "2024-02-29",
+          "2024-03-10"
+        ],
+        "at": 148.30000001192093
+      },
+      {
+        "kind": "error",
+        "id": "disabled",
+        "error": null,
+        "value": [
+          "2024-02-29",
+          "2024-03-10"
+        ],
+        "at": 148.30000001192093
+      },
+      {
+        "kind": "error",
+        "id": "readonly",
+        "error": null,
+        "value": [
+          "2024-02-29",
+          "2024-03-10"
+        ],
+        "at": 148.39999997615814
+      }
+    ],
+    "active": null
+  },
+  "afterDisabled": {
+    "fields": [
+      {
+        "id": "legend",
+        "inputs": [
+          {
+            "value": "02/29/2024 – 03/10/2024",
+            "type": "text",
+            "name": "",
+            "disabled": false
+          },
+          {
+            "value": "2024-02-29",
+            "type": "hidden",
+            "name": "legend.start",
+            "disabled": false
+          },
+          {
+            "value": "2024-03-10",
+            "type": "hidden",
+            "name": "legend.end",
+            "disabled": false
+          }
+        ],
+        "buttons": [
+          {
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "id": "fieldset",
+        "inputs": [
+          {
+            "value": "02/29/2024 – 03/10/2024",
+            "type": "text",
+            "name": "",
+            "disabled": true
+          },
+          {
+            "value": "2024-02-29",
+            "type": "hidden",
+            "name": "fieldset.start",
+            "disabled": true
+          },
+          {
+            "value": "2024-03-10",
+            "type": "hidden",
+            "name": "fieldset.end",
+            "disabled": true
+          }
+        ],
+        "buttons": [
+          {
+            "disabled": true
+          }
+        ]
+      },
+      {
+        "id": "disabled",
+        "inputs": [
+          {
+            "value": "02/29/2024 – 03/10/2024",
+            "type": "text",
+            "name": "",
+            "disabled": true
+          },
+          {
+            "value": "2024-02-29",
+            "type": "hidden",
+            "name": "disabled.start",
+            "disabled": true
+          },
+          {
+            "value": "2024-03-10",
+            "type": "hidden",
+            "name": "disabled.end",
+            "disabled": true
+          }
+        ],
+        "buttons": []
+      },
+      {
+        "id": "readonly",
+        "inputs": [
+          {
+            "value": "02/29/2024 – 03/10/2024",
+            "type": "text",
+            "name": "",
+            "disabled": false
+          },
+          {
+            "value": "2024-02-29",
+            "type": "hidden",
+            "name": "readonly.start",
+            "disabled": false
+          },
+          {
+            "value": "2024-03-10",
+            "type": "hidden",
+            "name": "readonly.end",
+            "disabled": false
+          }
+        ],
+        "buttons": []
+      }
+    ],
+    "form": [
+      [
+        "legend.start",
+        "2024-02-29"
+      ],
+      [
+        "legend.end",
+        "2024-03-10"
+      ],
+      [
+        "nativeLegend",
+        "enabled"
+      ],
+      [
+        "readonly.start",
+        "2024-02-29"
+      ],
+      [
+        "readonly.end",
+        "2024-03-10"
+      ],
+      [
+        "nativeReadonly",
+        "read only"
+      ]
+    ],
+    "events": [
+      {
+        "kind": "error",
+        "id": "legend",
+        "error": null,
+        "value": [
+          "2024-02-29",
+          "2024-03-10"
+        ],
+        "at": 148.19999998807907
+      },
+      {
+        "kind": "error",
+        "id": "fieldset",
+        "error": null,
+        "value": [
+          "2024-02-29",
+          "2024-03-10"
+        ],
+        "at": 148.30000001192093
+      },
+      {
+        "kind": "error",
+        "id": "disabled",
+        "error": null,
+        "value": [
+          "2024-02-29",
+          "2024-03-10"
+        ],
+        "at": 148.30000001192093
+      },
+      {
+        "kind": "error",
+        "id": "readonly",
+        "error": null,
+        "value": [
+          "2024-02-29",
+          "2024-03-10"
+        ],
+        "at": 148.39999997615814
+      }
+    ],
+    "active": null
+  },
+  "afterLegendClear": {
+    "fields": [
+      {
+        "id": "legend",
+        "inputs": [
+          {
+            "value": "mm/dd/yyyy – mm/dd/yyyy",
+            "type": "text",
+            "name": "",
+            "disabled": false
+          },
+          {
+            "value": "",
+            "type": "hidden",
+            "name": "legend.start",
+            "disabled": false
+          },
+          {
+            "value": "",
+            "type": "hidden",
+            "name": "legend.end",
+            "disabled": false
+          }
+        ],
+        "buttons": [
+          {
+            "disabled": false
+          }
+        ]
+      },
+      {
+        "id": "fieldset",
+        "inputs": [
+          {
+            "value": "02/29/2024 – 03/10/2024",
+            "type": "text",
+            "name": "",
+            "disabled": true
+          },
+          {
+            "value": "2024-02-29",
+            "type": "hidden",
+            "name": "fieldset.start",
+            "disabled": true
+          },
+          {
+            "value": "2024-03-10",
+            "type": "hidden",
+            "name": "fieldset.end",
+            "disabled": true
+          }
+        ],
+        "buttons": [
+          {
+            "disabled": true
+          }
+        ]
+      },
+      {
+        "id": "disabled",
+        "inputs": [
+          {
+            "value": "02/29/2024 – 03/10/2024",
+            "type": "text",
+            "name": "",
+            "disabled": true
+          },
+          {
+            "value": "2024-02-29",
+            "type": "hidden",
+            "name": "disabled.start",
+            "disabled": true
+          },
+          {
+            "value": "2024-03-10",
+            "type": "hidden",
+            "name": "disabled.end",
+            "disabled": true
+          }
+        ],
+        "buttons": []
+      },
+      {
+        "id": "readonly",
+        "inputs": [
+          {
+            "value": "02/29/2024 – 03/10/2024",
+            "type": "text",
+            "name": "",
+            "disabled": false
+          },
+          {
+            "value": "2024-02-29",
+            "type": "hidden",
+            "name": "readonly.start",
+            "disabled": false
+          },
+          {
+            "value": "2024-03-10",
+            "type": "hidden",
+            "name": "readonly.end",
+            "disabled": false
+          }
+        ],
+        "buttons": []
+      }
+    ],
+    "form": [
+      [
+        "legend.start",
+        ""
+      ],
+      [
+        "legend.end",
+        ""
+      ],
+      [
+        "nativeLegend",
+        "enabled"
+      ],
+      [
+        "readonly.start",
+        "2024-02-29"
+      ],
+      [
+        "readonly.end",
+        "2024-03-10"
+      ],
+      [
+        "nativeReadonly",
+        "read only"
+      ]
+    ],
+    "events": [
+      {
+        "kind": "error",
+        "id": "legend",
+        "error": null,
+        "value": [
+          "2024-02-29",
+          "2024-03-10"
+        ],
+        "at": 148.19999998807907
+      },
+      {
+        "kind": "error",
+        "id": "fieldset",
+        "error": null,
+        "value": [
+          "2024-02-29",
+          "2024-03-10"
+        ],
+        "at": 148.30000001192093
+      },
+      {
+        "kind": "error",
+        "id": "disabled",
+        "error": null,
+        "value": [
+          "2024-02-29",
+          "2024-03-10"
+        ],
+        "at": 148.30000001192093
+      },
+      {
+        "kind": "error",
+        "id": "readonly",
+        "error": null,
+        "value": [
+          "2024-02-29",
+          "2024-03-10"
+        ],
+        "at": 148.39999997615814
+      },
+      {
+        "kind": "change",
+        "id": "legend",
+        "value": [
+          null,
+          null
+        ],
+        "context": {
+          "validationError": null,
+          "source": "clear"
+        },
+        "at": 281.69999998807907
+      }
+    ],
+    "active": "_r_0_"
+  }
+}

@@ -1,0 +1,230 @@
+[
+  {
+    "id": "DLG-F01",
+    "component": "Dialog",
+    "title": "Keep focus inside a controlled Dialog when backdrop dismissal is vetoed",
+    "category": "accessibility",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "A controlled modal remains visibly open when its consumer ignores onClose, as documented, but a backdrop click leaves keyboard focus on document.body outside the active modal. This persists after 200ms in all three engines and both motion preferences. Subsequent typing no longer reaches the field under edit; the next Tab recovers into the dialog at the confirming action rather than preserving the editing location. This is distinct from temporary focus-guard handoff during Tab wrapping.",
+    "steps": [
+      "Serve the provided public-package harness (large-harness.html?veto=true) or compose <Dialog open={open} onClose={() => {}}> with a labeled input and normal cancel/confirm buttons.",
+      "Open using the visible opener, wait for native entry to settle, and focus/type into Collection name.",
+      "Click the actual backdrop at viewport coordinate (5,5), outside the centered popup.",
+      "Wait 200ms; inspect document.activeElement and type Z. Then press Tab to observe recovery."
+    ],
+    "expected": "Ignoring the close request retains the modal and its focus containment; restore/retain an element inside the still-open modal. A temporary internal focus sentinel is permitted, but settled focus must not be BODY outside it.",
+    "actual": "open remains true and exactly one native backdropClick request fires. activeElement is BODY after settlement. The input remains \"Collection under edit\" after typing Z. The next Tab focuses confirm. Reproduced in Chromium, Firefox and WebKit normal/reduced motion.",
+    "environment": "macOS arm64; Node 26.13.1; Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2; public built package at 7d51532e4ab8785c9ccca063079a47de7272f435. Core 1000x720 light LTR normal/reduced motion; compact 320x480 dark RTL; resize/short 320x220, emulated touch 390x700. Firefox isolated CFFIXED_USER_HOME workaround (Playwright #42768); no physical iOS or assistive technology testing.",
+    "invariantIds": [
+      "DLG-01",
+      "DLG-02"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/dialog.md#focus-dismissal-scrolling-and-motion",
+        "note": "Public controlled veto and focus-containment contract; consumer need not supply a special trigger prop."
+      },
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+        "note": "Modal focus is contained and background is inert."
+      },
+      {
+        "url": "https://m3.material.io/components/dialogs/guidelines#behavior",
+        "note": "Actual Chromium article accessed2026-11-28T23:26:22.364Z; modal focus-retention guidance corroborates original public/APG invariant. Source-access closure did not change the expected contract."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/dialog/veto-before-outside-click.png",
+      "test-results/ui-review/2026-11-28/dialog/veto-after-outside-click.png",
+      "test-results/ui-review/2026-11-28/dialog/veto-impact.json",
+      "test-results/ui-review/2026-11-28/dialog/focus-investigation.json",
+      "test-results/ui-review/2026-11-28/dialog/veto-evidence.mjs",
+      "test-results/ui-review/2026-11-28/dialog/harness-v2.tsx"
+    ],
+    "rootCause": "Unknown at the wrapper/Base UI event integration boundary. Dialog forwards outside-press to onClose without cancelling or restoring focus when open remains true; persistent BODY focus is observed. Attribution to a primitive defect vs wrapper adaptation needs implementation work.",
+    "suggestedSolution": "Preserve focus containment for a rejected outside-close request, coordinating native outside-press/default focus and controlled open ownership without changing callback count or forcing the consumer state closed.",
+    "acceptanceCriteria": [
+      "A non-updating controlled consumer stays open and receives exactly one backdropClick request.",
+      "After rejected outside press, settled focus is inside the active modal and no background control can activate.",
+      "Typing/Tab recovery follows the documented editing/focus policy; ordinary accepted dismissal and nested restoration remain correct."
+    ],
+    "regressionRecommendations": [
+      "Add a real-pointer backdrop-veto regression with activeElement/event logs after native settlement and native typing.",
+      "Cover normal/reduced motion and Chromium/Firefox/WebKit; distinguish internal sentinels from persistent focus escape.",
+      "Retain default, explicit initial/final focus, accepted outside-close and nested-dialog controls."
+    ],
+    "affectedComponents": [
+      "Dialog"
+    ]
+  },
+  {
+    "id": "DLG-F02",
+    "component": "Dialog",
+    "title": "Provide a scroll fallback when enlarged Dialog chrome exceeds a short viewport",
+    "category": "visual defect",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "With ordinary paper-mode content and doubled theme typography in a 320x220 viewport, the fixed title/actions exceed the popup height. Initial input focus scrolls the overflow:hidden popup, hiding most of the title and the Cancel action. Real wheel input cannot reveal that clipped chrome. Keyboard Tab can recover the Cancel button by scrolling the hidden popup, so the defect is loss of readable context and pointer reachability rather than a universal keyboard trap.",
+    "steps": [
+      "Load large-harness.html?long=true&large=true using the provided built-package consumer.",
+      "Use a 320x220 CSS-pixel viewport. The fixture overrides supported typography size/line-height CSS variables to 200%: headlineSmall 48/64px, bodyMedium and labelLarge 28/40px.",
+      "Open Dialog and wait for opacity 1 and completion of native finite transitions.",
+      "Observe title/Cancel clipping; wheel upward over the title and downward over actions, and inspect actual title/action rectangles and popup scroll position.",
+      "Compare the default-token 320x220 and enlarged 320x480 controls in the attached contact sheet."
+    ],
+    "expected": "When pinned title/action chrome cannot fit, ordinary prose/title and the dismissive control remain readable/reachable through an accessible layout or outer-scroll fallback. Content may scroll; essential chrome must not be clipped behind an overflow:hidden surface with no pointer scrolling route.",
+    "actual": "Popup y=24..196, height 172, scrollHeight 402 and scrollTop 163; title y=-139 with height 232; Cancel y=199..239, clipped below popup and viewport. Wheel up/down does not change popup or viewport scroll. Same geometry and hit-test failure in all three engines. Larger 480px height and scroll=body controls preserve a route through content.",
+    "environment": "macOS arm64; Node 26.13.1; Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2; public built package at 7d51532e4ab8785c9ccca063079a47de7272f435. Core 1000x720 light LTR normal/reduced motion; compact 320x480 dark RTL; resize/short 320x220, emulated touch 390x700. Firefox isolated CFFIXED_USER_HOME workaround (Playwright #42768); no physical iOS or assistive technology testing.",
+    "invariantIds": [
+      "DLG-04",
+      "DLG-03",
+      "DLG-05"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/dialog.md#focus-dismissal-scrolling-and-motion",
+        "note": "Paper mode promises internally scrolling body with available title/actions; viewport margins/width are web adaptations."
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+        "note": "No loss of ordinary content/function in constrained reflow; enlarged-theme/short-height combination is a derived stress invariant, not an assertion that this exact pair alone is the normative WCAG procedure."
+      },
+      {
+        "url": "https://m3.material.io/components/dialogs/guidelines#behavior",
+        "note": "Actual rendered article scrolling guidance keeps title/actions available; no hidden-chrome exception derived."
+      },
+      {
+        "url": "https://m3.material.io/components/dialogs/accessibility",
+        "note": "Actual rendered article accessed2026-11-28T23:26:26.145Z includes200% text guidance; original fixture headline is3lines versus the Android4line guideline, with clipping caused by short-height layout. This is stress/reachability evidence, not certification of the full Android typography procedure."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/dialog/enlarged-dialog-comparison.png",
+      "test-results/ui-review/2026-11-28/dialog/extra-v2/chromium-enlarged-220-paper.png",
+      "test-results/ui-review/2026-11-28/dialog/extra-v2/firefox-enlarged-220-paper.png",
+      "test-results/ui-review/2026-11-28/dialog/extra-v2/webkit-enlarged-220-paper.png",
+      "test-results/ui-review/2026-11-28/dialog/enlarged-short-after-real-wheel.png",
+      "test-results/ui-review/2026-11-28/dialog/extra-v2/extra-results.json",
+      "test-results/ui-review/2026-11-28/dialog/final-probes.json",
+      "test-results/ui-review/2026-11-28/dialog/harness-v2.tsx"
+    ],
+    "rootCause": "The root surface combines max-block-size:100% and overflow:hidden with nonshrinking title/actions. When their combined height exceeds available space, initial focus scrolls the hidden popup instead of creating a user-scrollable outer fallback. Actual popup.scrollTop and child rectangles confirm the clipping mechanism.",
+    "suggestedSolution": "Introduce an accessible whole-surface/viewport scroll fallback when pinned chrome exceeds available height, while retaining normal paper-mode pinned title/actions when they fit. Avoid making content or dismissive actions disappear behind hidden overflow.",
+    "acceptanceCriteria": [
+      "At the evidenced 320x220/200% theme condition the complete task title and Cancel are reachable by pointer/keyboard without programmatic test scrolling.",
+      "Normal paper mode retains pinned title/actions when they fit; body and full-screen modes continue to work.",
+      "Initial focus must not silently hide essential task context with no user scroll route."
+    ],
+    "regressionRecommendations": [
+      "Add short-height/enlarged-typography tests that assert actual computed font sizes, hit tests and child-vs-popup rectangles.",
+      "Use real wheel/keyboard input rather than treating locator.scrollIntoViewIfNeeded as proof of user reachability.",
+      "Cover body/paper/full-screen, both motion preferences, long localized title/actions, and all browser engines."
+    ],
+    "affectedComponents": [
+      "Dialog"
+    ]
+  },
+  {
+    "id": "DLG-F03",
+    "component": "Dialog",
+    "title": "Investigate unnamed WebKit focus-guard commands without breaking VoiceOver containment",
+    "category": "investigation",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "investigation",
+    "description": "Settled WebKit Dialogs expose two anonymous button nodes before/after the named modal in Playwright ARIA snapshots, and unfiltered axe reports aria-command-name for the guards. Base UI 1.9.0 deliberately gives these guards role=button and removes aria-hidden on WebKit/VoiceOver to trap virtual-cursor movement. The DOM/axe discrepancy is reproducible, but actual VoiceOver announcement and user impact have not been exercised; retain an investigation rather than claiming a confirmed screen-reader defect.",
+    "steps": [
+      "Open the provided normal-size named Dialog in Playwright WebKit 27.2 on macOS.",
+      "Wait for native entry completion and obtain a body ARIA snapshot and unfiltered axe scan.",
+      "Inspect the two data-base-ui-focus-guard spans with role=button, no accessible name and no aria-hidden.",
+      "Repeat normal/reduced motion and compare Chromium/Firefox. Follow up with actual VoiceOver on macOS Safari/WebKit, not just another DOM-only probe."
+    ],
+    "expected": "Resolve whether the intentional virtual-cursor guards are exposed/announced as unnamed actionable commands to actual VoiceOver, then preserve modal containment while providing appropriate semantics. WCAG 4.1.2 is the proposed criterion; upstream compatibility rationale must be assessed.",
+    "actual": "Both WebKit preference modes show leading/trailing \"- button\" entries and axe aria-command-name on two visually hidden guards. Chromium/Firefox scans show no violations. Base UI FocusGuard source contains the explicit VoiceOver trapping rationale. Actual VoiceOver behavior UNVERIFIED.",
+    "environment": "macOS arm64; Node 26.13.1; Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2; public built package at 7d51532e4ab8785c9ccca063079a47de7272f435. Core 1000x720 light LTR normal/reduced motion; compact 320x480 dark RTL; resize/short 320x220, emulated touch 390x700. Firefox isolated CFFIXED_USER_HOME workaround (Playwright #42768); no physical iOS or assistive technology testing.",
+    "invariantIds": [
+      "DLG-13",
+      "DLG-11"
+    ],
+    "sources": [
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html",
+        "note": "Programmatically determinable names/roles for interface controls; source accessed independently after discovery amendment."
+      },
+      {
+        "url": "https://base-ui.com/react/components/dialog",
+        "note": "Underlying primitive accessibility contract. Installed @base-ui/react 1.9.0 utils/FocusGuard.mjs contains the intentional WebKit role-button workaround."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/dialog/webkit-no-preference-focus-investigation.png",
+      "test-results/ui-review/2026-11-28/dialog/focus-investigation.json",
+      "test-results/ui-review/2026-11-28/dialog/webkit-no-preference-investigation-axe.json",
+      "test-results/ui-review/2026-11-28/dialog/webkit-reduce-investigation-axe.json",
+      "test-results/ui-review/2026-11-28/dialog/investigate-focus.mjs"
+    ],
+    "rootCause": "Established DOM mechanism: installed Base UI 1.9.0 FocusGuard assigns role=button and omits aria-hidden for its WebKit/VoiceOver platform branch. Whether this is an intentional necessary accessibility exception or a user-facing unnamed-control defect remains unresolved without AT verification.",
+    "suggestedSolution": "Run an actual VoiceOver/Safari investigation and coordinate any fix with Base UI; verify virtual-cursor containment before changing guard semantics. Do not hide the observations by disabling axe rules.",
+    "acceptanceCriteria": [
+      "Document actual VoiceOver announcement and navigation through both boundaries, including nested modals.",
+      "Resolve anonymous-command exposure with a source-supported compatibility decision or upstream fix while preserving focus trapping.",
+      "Retain normal/reduced WebKit axe/ARIA snapshots and keyboard controls as regression evidence."
+    ],
+    "regressionRecommendations": [
+      "Keep unfiltered axe and ARIA snapshot coverage on WebKit, plus actual VoiceOver verification for any guard change.",
+      "Check other overlay consumers of the same upstream focus primitive before expanding affected-component claims."
+    ],
+    "affectedComponents": [
+      "Dialog"
+    ]
+  },
+  {
+    "id": "DLG-F04",
+    "component": "Dialog",
+    "title": "Make Dialog maxWidth documentation consistent with the supported public API",
+    "category": "API inconsistency",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "The Dialog guide states there are no MUI maxWidth breakpoint aliases and its API table omits maxWidth, while the same guide later documents maxWidth xs/sm/md/lg/xl/false. The public type and real-browser named-width checks confirm support. This contradictory contract can lead consumers to unnecessary CSS workarounds.",
+    "steps": [
+      "Read docs/components/dialog.md: compare the paragraph after action-order guidance and the API table with the later Width caps section.",
+      "Compare DialogProps.maxWidth and the default/xs/sm/md/false real-browser width-cap results."
+    ],
+    "expected": "One consistent API reference lists supported maxWidth values/defaults and clearly distinguishes the default MD3 cap from named web/MUI compatibility caps.",
+    "actual": "The same guide both denies and documents breakpoint maxWidth values; the main API table omits this property despite public type and implementation support.",
+    "environment": "Documentation and public types at commit 7d51532e4ab8785c9ccca063079a47de7272f435; browser controls in rerun/raw-results.json.",
+    "invariantIds": [
+      "DLG-03"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/dialog.md",
+        "note": "Contradiction between API/action-order paragraph and Width caps section."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/dialog/dialog.types.ts",
+        "note": "Public maxWidth?: Breakpoint | false."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/dialog/rerun/raw-results.json"
+    ],
+    "rootCause": "Stale introductory exclusion/API table remained when the Width caps documentation and API were added.",
+    "suggestedSolution": "Update the guide API table and exclusion paragraph to reflect the supported maxWidth contract; retain explicit MD3-versus-web-compatibility provenance.",
+    "acceptanceCriteria": [
+      "API table includes maxWidth values and default behavior.",
+      "No guide paragraph contradicts the Width caps contract.",
+      "Examples and public type values agree."
+    ],
+    "regressionRecommendations": [
+      "Documentation review against the public prop type and existing named-cap browser controls; no new screenshot baseline required."
+    ],
+    "affectedComponents": [
+      "Dialog"
+    ]
+  }
+]

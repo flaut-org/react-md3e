@@ -1,0 +1,56 @@
+[
+  {
+    "browser": "chromium",
+    "version": "156.0.8078.4",
+    "tab": "native-button",
+    "optionTab": "native-button",
+    "forced": {
+      "matches": true,
+      "supports": true,
+      "auto": {
+        "color": "rgb(0, 0, 0)",
+        "background": "rgb(255, 255, 255)"
+      },
+      "none": {
+        "color": "rgb(123, 45, 67)",
+        "background": "rgb(34, 67, 89)"
+      }
+    }
+  },
+  {
+    "browser": "firefox",
+    "version": "157.0",
+    "tab": "native-button",
+    "optionTab": "native-link",
+    "forced": {
+      "matches": true,
+      "supports": true,
+      "auto": {
+        "color": "rgb(0, 0, 0)",
+        "background": "rgb(255, 255, 255)"
+      },
+      "none": {
+        "color": "rgb(123, 45, 67)",
+        "background": "rgb(34, 67, 89)"
+      }
+    }
+  },
+  {
+    "browser": "webkit",
+    "version": "27.2",
+    "tab": "native-input",
+    "optionTab": "native-button",
+    "forced": {
+      "matches": true,
+      "supports": false,
+      "auto": {
+        "color": "rgb(123, 45, 67)",
+        "background": "rgb(34, 67, 89)"
+      },
+      "none": {
+        "color": "rgb(123, 45, 67)",
+        "background": "rgb(34, 67, 89)"
+      }
+    }
+  }
+]

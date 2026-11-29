@@ -1,0 +1,248 @@
+{
+  "component": "Badge",
+  "slug": "badge",
+  "overall": "FAIL",
+  "discoverySavedAt": "2026-11-28T21:48:05.275Z",
+  "discoveryHeaderTimestampCorrection": "Original manually estimated header is inaccurate; filesystem birthtime is authoritative.",
+  "firstUiCheckAt": "2026-11-28T21:51:25.411Z",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/badge/report.md",
+        "test-results/ui-review/2026-11-28/badge/raw-results-v1.json",
+        "test-results/ui-review/2026-11-28/badge/followup-v4.json",
+        "test-results/ui-review/2026-11-28/badge/final-controls.json"
+      ],
+      "limits": "BD-03 passes; BD-08 native hidden fails both spans/all3."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/badge/report.md",
+        "test-results/ui-review/2026-11-28/badge/raw-results-v1.json",
+        "test-results/ui-review/2026-11-28/badge/followup-v4.json",
+        "test-results/ui-review/2026-11-28/badge/final-controls.json"
+      ],
+      "limits": "Activation and rapid updates pass; accepted native hidden behavior fails."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/badge/report.md",
+        "test-results/ui-review/2026-11-28/badge/raw-results-v1.json",
+        "test-results/ui-review/2026-11-28/badge/followup-v4.json",
+        "test-results/ui-review/2026-11-28/badge/final-controls.json"
+      ],
+      "limits": "Viewed states; hidden content remains visible."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/badge/report.md",
+        "test-results/ui-review/2026-11-28/badge/raw-results-v1.json",
+        "test-results/ui-review/2026-11-28/badge/followup-v4.json",
+        "test-results/ui-review/2026-11-28/badge/final-controls.json"
+      ],
+      "limits": "24 records adequately sampled; A-05 center criterion unresolved."
+    },
+    {
+      "category": "Layout stability",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/badge/report.md",
+        "test-results/ui-review/2026-11-28/badge/raw-results-v1.json",
+        "test-results/ui-review/2026-11-28/badge/followup-v4.json",
+        "test-results/ui-review/2026-11-28/badge/final-controls.json"
+      ],
+      "limits": "Stable paired anchor/neighbor rectangles; standalone and consumer clipping exceptions."
+    },
+    {
+      "category": "Accessibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/badge/report.md",
+        "test-results/ui-review/2026-11-28/badge/raw-results-v1.json",
+        "test-results/ui-review/2026-11-28/badge/followup-v4.json",
+        "test-results/ui-review/2026-11-28/badge/final-controls.json"
+      ],
+      "limits": "Decorative semantics, authored names/descriptions, axe0 all3; no actual AT claim."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/badge/report.md",
+        "test-results/ui-review/2026-11-28/badge/raw-results-v1.json",
+        "test-results/ui-review/2026-11-28/badge/followup-v4.json",
+        "test-results/ui-review/2026-11-28/badge/final-controls.json"
+      ],
+      "limits": "Tab/Enter/Space and disabled controls; no Badge-owned arrows/dismissal."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/badge/report.md",
+        "test-results/ui-review/2026-11-28/badge/raw-results-v1.json",
+        "test-results/ui-review/2026-11-28/badge/followup-v4.json",
+        "test-results/ui-review/2026-11-28/badge/final-controls.json"
+      ],
+      "limits": "Chromium emulated taps once; verified360pxviewport; physical devices unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/badge/report.md",
+        "test-results/ui-review/2026-11-28/badge/raw-results-v1.json",
+        "test-results/ui-review/2026-11-28/badge/followup-v4.json",
+        "test-results/ui-review/2026-11-28/badge/final-controls.json"
+      ],
+      "limits": "320/1024 resize and200%label text with reserved room."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/badge/report.md",
+        "test-results/ui-review/2026-11-28/badge/raw-results-v1.json",
+        "test-results/ui-review/2026-11-28/badge/followup-v4.json",
+        "test-results/ui-review/2026-11-28/badge/final-controls.json"
+      ],
+      "limits": "Native prop composition fails; A-04 overlay console anomaly unverified."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/badge/report.md",
+        "test-results/ui-review/2026-11-28/badge/raw-results-v1.json",
+        "test-results/ui-review/2026-11-28/badge/followup-v4.json",
+        "test-results/ui-review/2026-11-28/badge/final-controls.json"
+      ],
+      "limits": "3brands light/dark roles+contrast, both motion schemes, Chromium forced colors."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/badge/report.md",
+        "test-results/ui-review/2026-11-28/badge/raw-results-v1.json",
+        "test-results/ui-review/2026-11-28/badge/followup-v4.json",
+        "test-results/ui-review/2026-11-28/badge/final-controls.json"
+      ],
+      "limits": "Mirrored anchor and trailing growth all3; localized/nested images viewed."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/badge/report.md",
+        "test-results/ui-review/2026-11-28/badge/raw-results-v1.json",
+        "test-results/ui-review/2026-11-28/badge/followup-v4.json",
+        "test-results/ui-review/2026-11-28/badge/final-controls.json"
+      ],
+      "limits": "Production styled no-JS badges; hydrated update/ref/focus; stream attachment distinguished."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/badge/report.md",
+        "test-results/ui-review/2026-11-28/badge/raw-results-v1.json",
+        "test-results/ui-review/2026-11-28/badge/followup-v4.json",
+        "test-results/ui-review/2026-11-28/badge/final-controls.json"
+      ],
+      "limits": "Public react-server import and actual server route/Node graph; full validation not rerun."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/badge/report.md",
+        "test-results/ui-review/2026-11-28/badge/raw-results-v1.json",
+        "test-results/ui-review/2026-11-28/badge/followup-v4.json",
+        "test-results/ui-review/2026-11-28/badge/final-controls.json"
+      ],
+      "limits": "Chromium156.0.8078.4 Firefox157.0 WebKit27.2 all reproduce native hidden defect."
+    }
+  ],
+  "findingsCount": 1,
+  "findingsByConfidence": {
+    "confirmed": 1,
+    "investigation": 0,
+    "proposal": 0
+  },
+  "methodologyGaps": [
+    "An offscreen elementFromPoint check failed after anchor navigation; retained and corrected with actual viewport geometry.",
+    "Initial consumer spacing was insufficient for adjacent RTL groups/larger text; immutable fixture corrected and viewed.",
+    "Proposed half-anchor center motion criterion may wrongly prohibit permitted faint scale undershoot; no tolerance silently changed.",
+    "Existing Badge tests omit native hidden and actual intermediate spatial motion checks.",
+    "No Badge requirement ID found in seed registry."
+  ],
+  "unverified": [
+    "A-05 faint exit undershoot: intended envelope/visual significance unresolved; complete motion signoff withheld.",
+    "A-04 WebKit ResizeObserver warning reproduced only in nested overlay opening; routed to parent, no Badge-only cause or impact established.",
+    "Physical touch, actual assistive technology, Figma parity, benchmark, CI/Linux baseline comparison, whole-package validation and velocity-preserving interruption not claimed."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/badge/chromium-native-hidden.png",
+    "test-results/ui-review/2026-11-28/badge/firefox-native-hidden.png",
+    "test-results/ui-review/2026-11-28/badge/webkit-native-hidden.png",
+    "test-results/ui-review/2026-11-28/badge/chromium-geometry.png",
+    "test-results/ui-review/2026-11-28/badge/chromium-themes.png",
+    "test-results/ui-review/2026-11-28/badge/chromium-narrow-themes.png",
+    "test-results/ui-review/2026-11-28/badge/chromium-v2-geometry.png",
+    "test-results/ui-review/2026-11-28/badge/firefox-v2-geometry.png",
+    "test-results/ui-review/2026-11-28/badge/webkit-v2-geometry.png",
+    "test-results/ui-review/2026-11-28/badge/chromium-v2-themes.png",
+    "test-results/ui-review/2026-11-28/badge/firefox-v2-themes.png",
+    "test-results/ui-review/2026-11-28/badge/webkit-v2-themes.png",
+    "test-results/ui-review/2026-11-28/badge/chromium-v2-narrow.png",
+    "test-results/ui-review/2026-11-28/badge/chromium-expressive-no-preference-exit-native-0.png",
+    "test-results/ui-review/2026-11-28/badge/chromium-expressive-no-preference-exit-native-1.png",
+    "test-results/ui-review/2026-11-28/badge/chromium-expressive-no-preference-enter-native-0.png",
+    "test-results/ui-review/2026-11-28/badge/chromium-expressive-no-preference-enter-native-1.png",
+    "test-results/ui-review/2026-11-28/badge/chromium-native-video-overview.png",
+    "test-results/ui-review/2026-11-28/badge/firefox-native-video-overview.png",
+    "test-results/ui-review/2026-11-28/badge/webkit-native-video-overview.png",
+    "test-results/ui-review/2026-11-28/badge/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/badge/chromium-nested-overlay.png",
+    "test-results/ui-review/2026-11-28/badge/chromium-forest-themes-v2.png",
+    "test-results/ui-review/2026-11-28/badge/chromium-expressive-themes-v2.png",
+    "test-results/ui-review/2026-11-28/badge/storybook-counts.png",
+    "test-results/ui-review/2026-11-28/badge/storybook-standalone.png",
+    "test-results/ui-review/2026-11-28/badge/production-badges-hydrated.png"
+  ],
+  "artifacts": {
+    "inventory": "test-results/ui-review/2026-11-28/badge/initial-inventory.md",
+    "report": "test-results/ui-review/2026-11-28/badge/report.md",
+    "findings": "test-results/ui-review/2026-11-28/badge/findings.json",
+    "raw": "test-results/ui-review/2026-11-28/badge/raw-results-v1.json",
+    "followup": "test-results/ui-review/2026-11-28/badge/followup-v4.json",
+    "controls": "test-results/ui-review/2026-11-28/badge/final-controls.json"
+  },
+  "assertionCounts": {
+    "total": 211,
+    "pass": 202,
+    "fail": 9,
+    "nativeHiddenDefectAssertions": 6,
+    "correctedOffscreenHitAssertions": 3
+  },
+  "motion": {
+    "recordings": 24,
+    "frames": 1242,
+    "maxGapMs": 32,
+    "truncated": false
+  }
+}

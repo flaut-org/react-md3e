@@ -1,0 +1,292 @@
+[
+  {
+    "id": "SF-F01",
+    "component": "Surface",
+    "title": "Surface default display overrides the native hidden attribute",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "A Surface with hidden=true remains painted and its child button can be focused and Enter-activated in Chromium, Firefox and WebKit. An identical hidden native div has no rendered box. This violates the native-attribute contract and exposes content that the consumer declared hidden. The minimal control imports only the built Surface and ThemeProvider and has no harness stylesheet.",
+    "steps": [
+      "Open http://127.0.0.1:6206/test-results/ui-review/2026-11-28/surface/native-repro.html with the shared diagnostic Vite service running.",
+      "Keep the Toggle native hidden control at true.",
+      "Observe the errorContainer Surface and its action still painted; inspect hidden=true and computed display:block.",
+      "Focus the Surface child and press Enter; the retained nativeEvents log records hidden-action.",
+      "Compare minimal-hidden-div: hidden=true, computed display:none, zero client rectangles. Repeat all three engines with investigate.mts."
+    ],
+    "expected": "The ordinary native hidden state removes the Surface and its subtree from rendering and focus/navigation, like the same native element without Surface default styling. Consumer native props must retain their intended behavior.",
+    "actual": "Minimal Surface has hidden=true, display:block, one936×24px rectangle; the hidden child focuses and activates in all three engines. The native control is0×0 with no rectangles.",
+    "environment": {
+      "os": "macOS arm64",
+      "node": "v26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "consumer": "Built public package via isolated Vite6206; Storybook6106; production Next3100"
+    },
+    "invariantIds": [
+      "SF-06",
+      "SF-A01"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Living Standard updated2026-11-27, accessed2026-11-28: hidden should not render; authors must avoid CSS overriding it."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/surface.md",
+        "note": "Local copy read at audit HEAD; API promises native prop forwarding and native structural tags."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/surface/evidence/chromium-minimal-hidden.png",
+      "test-results/ui-review/2026-11-28/surface/evidence/webkit-minimal-hidden.png",
+      "test-results/ui-review/2026-11-28/surface/evidence/investigation-results.json",
+      "test-results/ui-review/2026-11-28/surface/evidence/assertion-results.json",
+      "test-results/ui-review/2026-11-28/surface/native-repro-v1.tsx"
+    ],
+    "rootCause": "Surface rootStyles unconditionally assigns display:block without preserving the ordinary native hidden state. Its author CSS overrides the UA hidden display rule. The native hidden attribute itself is forwarded correctly.",
+    "suggestedSolution": "Preserve native hidden behavior in Surface default CSS for all supported native tags, distinguishing ordinary hidden from hidden-until-found if the latter is supported. Keep caller-authored explicit style decisions separate from default component styling.",
+    "acceptanceCriteria": [
+      "Surface hidden=true has no rendered box and its child cannot receive sequential or programmatic focus in Chromium, Firefox and WebKit.",
+      "Toggling hidden false and true restores/removes the styled Surface without losing native attributes or child state unexpectedly.",
+      "Default/outlined/elevated variants and all supported native tags preserve ordinary hidden behavior.",
+      "A native hidden control and a visible Surface control remain in the regression fixture."
+    ],
+    "regressionRecommendations": [
+      "Register a native hidden requirement and test real focus/input, not only the presence of the attribute.",
+      "Add cross-engine no-box and keyboard checks beside Surface behavior tests, with a plain native control."
+    ],
+    "affectedComponents": [
+      "Surface"
+    ]
+  },
+  {
+    "id": "SF-F02",
+    "component": "Surface",
+    "title": "Define rounded-corner hit testing for clip=true in WebKit",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "WebKit27.2 activates an absolutely positioned child at a visually clipped corner of Surface clip=true. Chromium and Firefox reject that click; an equivalent native overflow:hidden plus border-radius container reproduces WebKit. This is a demonstrated browser difference, not an unconditional library bug: larger transparent touch regions can be legitimate, the public clipping contract does not explicitly define interaction masking, and normal overflow hit testing is not fully specified. Decide and document the contract before adopting a mitigation.",
+    "steps": [
+      "Open the minimal native control page or run final-evidence.mts in WebKit27.2.",
+      "Surface clip=true is160×96px with radius28; its button extends10px above and left.",
+      "Click at the Surface border-box x+2,y+2, where paint is clipped out.",
+      "Observe the surface-corner event. The native CSS control also records native-corner at the same relative point.",
+      "Run investigate.mts in Chromium/Firefox: both reject the clipped-corner click."
+    ],
+    "expected": "Product decision required: either clip=true also constrains descendant pointer-hit regions, or documentation explicitly describes native-engine hit behavior and the possibility of larger transparent interaction regions. No normative overflow hit-masking guarantee is assumed.",
+    "actual": "Paint is clipped in all three engines. WebKit elementFromPoint and a real mouse click still reach and activate the invisible child corner; the same native CSS control reproduces it. Other engines reject the point.",
+    "environment": {
+      "os": "macOS arm64",
+      "node": "v26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "consumer": "Built public package via isolated Vite6206; Storybook6106; production Next3100",
+      "affectedEngine": "Playwright WebKit27.2, macOS arm64; actual Safari/iOS not tested"
+    },
+    "invariantIds": [
+      "SF-04",
+      "SF-A02"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/surface.md",
+        "note": "clip promises clipping descendants to corners but does not explicitly define interaction-region masking."
+      },
+      {
+        "url": "https://www.w3.org/TR/css-overflow-3/#corner-clipping",
+        "note": "WD2025-10-07, accessed2026-11-28: overflow clipping region can be rounded."
+      },
+      {
+        "url": "https://www.w3.org/TR/css-ui-4/#pointer-events-control",
+        "note": "WD2026-01-20, accessed2026-11-28: normal hit testing is not fully specified. Native difference establishes attribution, not wrongness."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/surface/evidence/webkit-corner-hit-target.png",
+      "test-results/ui-review/2026-11-28/surface/evidence/webkit-corner-click.json",
+      "test-results/ui-review/2026-11-28/surface/evidence/investigation-results.json",
+      "test-results/ui-review/2026-11-28/surface/native-repro-v1.tsx"
+    ],
+    "rootCause": "Native WebKit rounded-overflow hit testing; equivalent plain CSS control reproduces. Whether a library workaround is required remains a product/API decision.",
+    "suggestedSolution": "Specify paint-only versus interaction masking for clip=true. If input masking is required, evaluate a robust cross-engine clipping mechanism while preserving shadows, ref semantics, focus visibility and intentional larger touch targets. Otherwise document the demonstrated browser behavior.",
+    "acceptanceCriteria": [
+      "The clip prop documentation explicitly defines its interaction-region contract.",
+      "A fixture retains visually clipped corner probes and visible-inside/outside controls in all three engines.",
+      "If input masking is accepted, clipped-out real mouse/touch points reject activation while visible child regions activate once.",
+      "If paint-only clipping is intentional, the exception and supported browser behavior are documented without claiming uniform hit masking."
+    ],
+    "regressionRecommendations": [
+      "Retain real input plus elementFromPoint at the same coordinates; a screenshot or computed overflow property cannot prove input masking.",
+      "Use a plain CSS comparison to distinguish engine differences from library regressions."
+    ],
+    "affectedComponents": [
+      "Surface"
+    ]
+  },
+  {
+    "id": "SF-F03",
+    "component": "Surface",
+    "title": "Document that Surface native tag selection retains block layout",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "Surface supports component=\"span\" but its default display:block splits surrounding text onto three lines and fills the available width. Native tag/semantic selection is working, and public docs do not promise native display preservation, so this is a documentation proposal rather than a confirmed behavior defect.",
+    "steps": [
+      "Render <p>Before <Surface component=\"span\">Surface span</Surface> after</p> through the public package.",
+      "Compare with the adjacent native span on the minimal control page.",
+      "Inspect display:block and the viewed screenshot showing the Surface on a separate line."
+    ],
+    "expected": "Documentation clearly separates semantic tag selection from display/layout, including an inline-display consumer example if supported. A change to default span behavior requires an explicit compatibility decision.",
+    "actual": "The API lists span among native structural tags but does not state that every tag receives block layout; the native-style comparison may surprise inline consumers.",
+    "environment": {
+      "os": "macOS arm64",
+      "node": "v26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "consumer": "Built public package via isolated Vite6206; Storybook6106; production Next3100"
+    },
+    "invariantIds": [
+      "SF-06",
+      "SF-A06"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/surface.md",
+        "note": "Local API contract lists div/span/article/section/aside/figure/header/footer/main and caller-owned layout, without documenting root display."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/surface/evidence/chromium-minimal-hidden.png",
+      "test-results/ui-review/2026-11-28/surface/evidence/webkit-minimal-hidden.png",
+      "test-results/ui-review/2026-11-28/surface/evidence/raw-results.json",
+      "test-results/ui-review/2026-11-28/surface/native-repro-v1.tsx"
+    ],
+    "rootCause": "Documentation omits default display:block. The tag/semantic behavior itself is implemented as documented; preserving native display remains an open expectation.",
+    "suggestedSolution": "Document block layout as a default independent of component, and show how a consumer chooses an inline or inline-block compiled style where appropriate.",
+    "acceptanceCriteria": [
+      "The component prop documentation states whether display is preserved or block by default.",
+      "A short span example distinguishes native semantics from caller-controlled display without inventing button/link behavior."
+    ],
+    "regressionRecommendations": [
+      "If default display is changed, add a real paragraph/inline-span consumer case and assess compatibility; documentation-only clarification needs no implementation-mirroring test."
+    ],
+    "affectedComponents": [
+      "Surface"
+    ]
+  },
+  {
+    "id": "SF-F04",
+    "component": "Surface",
+    "title": "Expose every supported Surface color in Storybook controls",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "The Surface public contract supports17 named color roles, but its Storybook color select/gallery lists12. surfaceDim, surfaceBright, secondary, tertiary and error are absent from the playground choices. The built component supports and correctly pairs all17 in the independent consumer; this is a documentation/exploration gap.",
+    "steps": [
+      "Compare docs/components/surface.md supported color roles with stories/surface.stories.tsx colors and argTypes.color.options.",
+      "Open Components/Surface Playground or Colors in built Storybook6106.",
+      "Observe that the five listed public color roles cannot be selected from the supplied control options and do not appear in the gallery."
+    ],
+    "expected": "The color playground exposes all documented supported Surface roles so users can inspect their light/dark pairing.",
+    "actual": "Story controls/gallery expose12 of17 supported roles, despite all17 working in the independent public consumer.",
+    "environment": {
+      "os": "macOS arm64",
+      "node": "v26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "consumer": "Built public package via isolated Vite6206; Storybook6106; production Next3100"
+    },
+    "invariantIds": [
+      "SF-12"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/surface.md",
+        "note": "Supported role inventory17 at local audit HEAD."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/stories/surface.stories.tsx",
+        "note": "Local story source read after discovery; colors list12 reused for control options/gallery."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/surface/evidence/chromium-gallery-light.png",
+      "test-results/ui-review/2026-11-28/surface/evidence/chromium-gallery-dark.png",
+      "test-results/ui-review/2026-11-28/surface/evidence/raw-results.json"
+    ],
+    "rootCause": "The independently maintained Storybook colors array omits five values from the public SurfaceColor contract.",
+    "suggestedSolution": "Complete the Storybook color array and review the full light/dark role gallery; keep the gallery tied to the public color inventory to avoid future omissions.",
+    "acceptanceCriteria": [
+      "All17 documented public roles appear in Surface Storybook controls and color gallery.",
+      "Each role remains paired with its public content color in light and dark schemes."
+    ],
+    "regressionRecommendations": [
+      "A lightweight documented API/control option inventory check can catch omissions; do not add visual baselines without human review."
+    ],
+    "affectedComponents": [
+      "Surface"
+    ]
+  }
+]

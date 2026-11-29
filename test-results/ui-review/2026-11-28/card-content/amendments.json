@@ -1,0 +1,52 @@
+[
+  {
+    "revision": 2,
+    "at": "2026-11-29T00:33:59.569Z",
+    "ids": [
+      "CC-02",
+      "CC-03",
+      "CC-07"
+    ],
+    "timing": "after first three-engine observation; before affected rerun",
+    "trigger": "The native narrow comparison had a different inherited font/letter spacing and page font enlargement left Card content at 16px while native control became32px. Initial height-equality checks failed in all3. No overflow was observed.",
+    "correction": "Keep original failures. Use explicit identical consumer-selected typography on CardContent and native control (Roboto,sans-serif,letterSpacing0,lineHeight1.5,size16/32), assert both actual32px before judging enlarged layout; retain original0.5px/1px tolerances. Place grow trigger next to its scroll region so native video can observe content changes. Fresh immutable v2 module/HTML marker, not cached HMR.",
+    "source": "Public native style forwarding; src/components/surface/surface.styles.ts after observation explains inherited bodyLarge; CardContent source has no font rules. The revised control removes parent typography as a confounder, rather than treating parent output as the oracle.",
+    "affectedReruns": [
+      "Three-engine narrow/actual32px reflow and images",
+      "Three-engine normal/reduced dynamic paired geometry/native video"
+    ],
+    "disposition": "fixture/control adequacy error, not a CardContent defect"
+  },
+  {
+    "revision": 3,
+    "at": "2026-11-29T00:36:31.333Z",
+    "ids": [
+      "CC-08"
+    ],
+    "timing": "after direct Node mixed-barrel failure and before final judgment",
+    "trigger": "Raw Node react-server mixed root/family imports failed on useEffect from client ripple dependency; pure CardContent module import/JSX succeeded.",
+    "source": "https://react.dev/reference/rsc/use-client, React19.3 docs accessed2026-11-29, describes compatible bundler transformation of client boundaries. scripts/check-package.mjs134 documents raw Node client-reference limitation. Real production Next server-authored /surfaces imports root and emits expanded native CardContent in Flight; /streaming styled content available.",
+    "correction": "Do not infer raw mixed-barrel Node react-server support from server-compatible component contract. Retain exact failure and successful pure-module control; judge actual RSC compiler/consumer separately. No product exception or threshold loosened.",
+    "affectedReruns": [
+      "Native pure CardContent module react-server control",
+      "Actual production Next RSC request and server-expanded CardContent context"
+    ],
+    "disposition": "unsupported invocation; no CardContent defect demonstrated"
+  },
+  {
+    "revision": 4,
+    "at": "2026-11-29T00:40:30.645Z",
+    "ids": [
+      "CC-04",
+      "CC-05"
+    ],
+    "timing": "after final-controls diagnostic asserted mouse click must focus uninert button in WebKit",
+    "trigger": "final-controls.json WebKit enabledFocus=false produced a failed diagnostic predicate; native mouse click also did not focus the independent Continue button.",
+    "source": "Initial inventory explicitly permits native WebKit focus policy exceptions and requires equivalent native controls. Equivalent bare div/button produced identical mouse-focus=false; both library/native accepted real mouse+Enter clicks and programmatic focus.",
+    "correction": "Preserve false original diagnostic predicate. Do not require universal pointer-induced focus from a native div/button contract. Reverify actual uninert events and programmatic keyboard focus against native sibling.",
+    "affectedReruns": [
+      "WebKit uninert library/native real pointer+keyboard events and programmatic focus"
+    ],
+    "disposition": "invalid mouse-focus oracle; native platform behavior, no CardContent defect"
+  }
+]

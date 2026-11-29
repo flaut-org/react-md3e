@@ -1,0 +1,26 @@
+{
+  "id": "A7",
+  "savedAt": "2026-11-29T00:02:47.083Z",
+  "scope": "Native uncontrolled form reset only",
+  "priorExposure": [
+    "Parent disclosed a Radio reset finding; it is not evidence of Checkbox impact.",
+    "Retained own audit-v3-results.json reset snapshots show aria=true/native checked=false in all3; immediate timing/form values were insufficient for settled default-reset proof."
+  ],
+  "api": {
+    "defaultChecked": "accepted:boolean",
+    "checked": "absent in new uncontrolled fixture",
+    "controlledPolicy": "consumer-owned; excluded"
+  },
+  "expected": "Native reset of uncontrolled defaultChecked false/true returns visible indicator, aria-checked, native checked and successful FormData to the initial default consistently with equivalent bare checkbox controls.",
+  "exceptions": [
+    "Controlled checked reset is consumer-owned.",
+    "No change callback is required for native reset; observe and compare callback logs without inventing an event obligation.",
+    "Controlled indeterminate appearance has independent ownership and is excluded from this bounded boolean reset closure."
+  ],
+  "methods": [
+    "Actual reset-button activation",
+    "HTMLFormElement.reset()"
+  ],
+  "adequacy": "Real user click to nondefault first; snapshot before, after toggle, immediate native reset, settled1s later; no remount, custom reset state handler or application-state reset substitution. Three real installed engines; actual state image viewed.",
+  "source": "Public defaultChecked/native-form contract at HEAD7d51532e4ab8785c9ccca063079a47de7272f435; WHATWG input reset algorithm."
+}

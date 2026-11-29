@@ -1,0 +1,123 @@
+[
+  {
+    "id": "RAIL-F01",
+    "component": "NavigationRail",
+    "title": "Restore full-row hit targets for expanded content indicators",
+    "category": "specification deviation",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Current official MD3 rail guidance separates the full-width target from the content-hugging active indicator. NavigationRail intentionally documents and implements pill-sized targets for indicator=\"content\" instead. Real centerline clicks well inside the row leave the destination unchanged, and an equivalent emulated-touch tap is ignored. This is a confirmed MD3 capability/conformance gap with a documented local API adaptation, not an undocumented selection regression. The documented adaptation does not provide a source-backed reason to discard the wider target.",
+    "steps": [
+      "Run the built public harness-v3.html?expanded=true&railWidth=360&footer=false on the diagnostic Vite service. Home initially has aria-current=\"page\".",
+      "Click the Saved row at x=332 and its vertical center (28px inside the rail trailing edge). Inspect elementFromPoint and current destination.",
+      "Compare a click on the Saved pill, indicator=\"fullWidth\" at the same interior point, and the native full-row button control.",
+      "In a 390x700 mobile/touch context, open harness-v3.html?mode=modal&footer=false and tap x=192,y=208 in the Saved row, then tap its pill."
+    ],
+    "expected": "An enabled expanded destination is operable across its row width while its visual indicator may continue to hug its icon/label. Centerline points inside the row must activate the destination without requiring a full-width indicator.",
+    "actual": "Chromium156, Firefox157 and WebKit27.2 return a non-item DIV at offsets8/28/60px from the360px rail end; clicks leave Home current. An interior fullWidth target and native full-row control activate. Chromium emulated touch at x192 in a220px modal rail leaves Home current, while tapping the Saved pill selects it.",
+    "environment": "macOS arm64; built @flaut-travel/react-md3e1.0.0-alpha.3; HEAD7d51532; Playwright Chromium156.0.8078.4, Firefox157.0, WebKit27.2; pointer1024x768 and Chromium touch390x700, CSSviewport verified.",
+    "invariantIds": [
+      "RAIL-07"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/navigation-rail/specs",
+        "note": "Accessed in real Chromium before component observation; states section requires full-width target independently of content indicator."
+      },
+      {
+        "url": "https://m3.material.io/components/navigation-rail/guidelines",
+        "note": "Active indicator section separates the content-hugging indicator from full-width target."
+      },
+      {
+        "url": "https://m3.material.io/components/navigation-rail/accessibility",
+        "note": "Interaction and style explicitly describes full-width target area for expanded rails."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/navigation.md",
+        "note": "Public documentation explicitly describes the current content-only target. This finding asks to reconcile that adaptation with the official accessibility contract."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/target-proof-v1/pointer.png",
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/target-proof-v1/touch.png",
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/target-proof-v1/results.json",
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/chromium-target-control.png",
+      "test-results/ui-review/2026-11-28/navigation-rail/deep-v1-results.json",
+      "test-results/ui-review/2026-11-28/navigation-rail/followup-v1-results.json"
+    ],
+    "rootCause": "NavigationRail styles give content-indicator items inline-size:fit-content and20px outer margins. The actual native button therefore hugs its pill rather than providing a separate full-row hit target. Source attribution is limited to this rail styling; other navigation family owners were not audited.",
+    "suggestedSolution": "Decouple the full-width destination target from its content-sized visual pill, preserve anchored icons and content/fullWidth indicator appearance, and revise the documented target adaptation. No implementation edits were made during this audit.",
+    "acceptanceCriteria": [
+      "With indicator=\"content\", centerline pointer/touch hits across the expanded row activate an enabled destination while the indicator still hugs its content.",
+      "The20px indicator insets and rounded visual shape do not remove the row target; disabled/current destinations retain existing state and callback semantics.",
+      "LTR/RTL, standard/modal and content/fullWidth compositions preserve keyboard access, focus and selection cancellation."
+    ],
+    "regressionRecommendations": [
+      "Add source-linked hit tests at row centerline points outside the pill but inside the rail, including points inside the current20px indicator insets.",
+      "Use actual elementFromPoint plus real pointer/touch activation and event/current-state outcomes.",
+      "Keep a native full-row control and an intrinsic fullWidth control so rounded visual geometry or outer gutter assumptions cannot supply a false oracle."
+    ],
+    "affectedComponents": [
+      "NavigationRail"
+    ]
+  },
+  {
+    "id": "RAIL-F02",
+    "component": "NavigationRail",
+    "title": "Provide smooth rail opening when WebKit cannot interpolate the intrinsic width",
+    "category": "improvement",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "proposal",
+    "description": "Normal-motion opening in the tested WebKit engine jumps to the minimum expanded width. A short rail changes96→220px without a width strictly between those endpoints; modal entry likewise changes0→220px at its first visible changed pose. Collapse does interpolate. Longer intrinsic content jumps to220px first and then continues growing. The public design document acknowledges that intrinsic-size interpolation is a platform requirement, so this is a demonstrated compatibility limitation and fallback proposal rather than an undocumented regression or a claim that Safari itself was tested.",
+    "steps": [
+      "Open the fresh built public harness-v3.html?footer=false in Playwright WebKit27.2 with prefers-reduced-motion:no-preference.",
+      "Arm real-clock rAF bounding-rectangle sampling and native video, then activate External expand once.",
+      "Repeat modal entry and compare collapse; compare Chromium/Firefox entry and a bare numeric-width control under the same min/max bounds.",
+      "Use the long-content follow-up to distinguish initial minimum-width appearance from subsequent intrinsic-content growth."
+    ],
+    "expected": "If expressive normal-motion opening is supported in this engine, rail/body width should have genuine intermediate entry poses before reaching220px while preserving the logical-start anchor. Free-edge spring overshoot remains allowed. Otherwise publish an explicit engine/feature support contract and usable fallback behavior.",
+    "actual": "Three independent WebKit short-entry records show only96 and220px. Deep real-clock record changes96→220 at51ms from recorder start; modal0→220 at71ms. rAF gaps stay≤37ms in these motion runs, records are nontruncated, and native frames show the step. Bare numeric width has30 strict interior poses in the same bounded control; max-content control has none. Chromium/Firefox rail entry has genuine strict interior widths. Long WebKit content changes96→220 before subsequent258…347px growth.",
+    "environment": "macOS arm64; Playwright WebKit27.2, Chromium156.0.8078.4 and Firefox157.0 controls; built public package; real-clock800x600 normal motion, no clock fixture or screenshots during these recordings.",
+    "invariantIds": [
+      "RAIL-06",
+      "RAIL-08"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/navigation-rail/guidelines",
+        "note": "Presentation describes collapsed/expanded transition and adjacent content adjustment."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/navigation.md",
+        "note": "Public motion contract uses intrinsic-width interpolation and expressly acknowledges the native support requirement."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-standard-normal-webkit.png",
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-modal-normal-webkit.png",
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-intrinsic.png",
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/webkit-standard-expressive-ltr-no-preference-motion.json",
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/webkit-modal-expressive-ltr-no-preference-motion.json",
+      "test-results/ui-review/2026-11-28/navigation-rail/bounds-control-v1-results.json",
+      "test-results/ui-review/2026-11-28/navigation-rail/followup-v1-results.json",
+      "test-results/ui-review/2026-11-28/navigation-rail/probe-v2-results.json"
+    ],
+    "rootCause": "The current CSS relies on intrinsic keyword interpolation plus an animated minimum bound. WebKit reports no interpolate-size support; its component computed min-inline-size changes directly96px→min(220px,100%) while the separate numeric native control interpolates. The exact interaction of intrinsic content, the spring easing and minimum-bound interpolation is not isolated; do not treat feature detection alone as proof. Firefox also reports the feature absent but the rail has genuine intermediate layout poses, so this finding is specifically scoped to observed WebKit opening.",
+    "suggestedSolution": "Provide a CSS-compatible opening fallback within the library architecture, or define and communicate a precise feature/engine support matrix with the static opening adaptation. Preserve reduced-motion behavior and expressive free-edge overshoot; do not change criteria to count collapse or overshoot as entry interpolation.",
+    "acceptanceCriteria": [
+      "For a supported WebKit normal-motion path, independently record at least3 distinct actual widths strictly between the collapsed/closed and expanded endpoints during entry.",
+      "Keep the leading edge attached and adjacent body coupled on standard rails, and retain the scrim/anchor on modal rails.",
+      "If static opening is the intended unsupported-feature fallback, document that behavior and support boundary explicitly, rather than implying cross-browser motion equivalence."
+    ],
+    "regressionRecommendations": [
+      "Segment entry, exit and interruption before counting intermediate poses; an aggregate pose count can hide an instantaneous entry followed by a smooth collapse.",
+      "Record actual computed min/max bounds with paired rectangles and an equivalent native min-bound control.",
+      "Use clean real-clock native video; exclude frame gaps or recorder artifacts from PASS and retain the original failures."
+    ],
+    "affectedComponents": [
+      "NavigationRail"
+    ]
+  }
+]

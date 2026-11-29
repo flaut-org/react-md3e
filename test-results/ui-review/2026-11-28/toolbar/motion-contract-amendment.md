@@ -1,0 +1,3 @@
+# Tooling contract correction recorded 2026-11-29T21:48:10.604Z
+
+Before examining motion-v1 outcomes, code review of the diagnostic script found the surface-fab-gap rule upper bound 8px incorrectly applies an endpoint value throughout an expressive spring. Initial TB-M1 explicitly allows expressive overshoot and only demands nonnegative gap and pane containment. Preserve motion-v1 raw report; analyze it again with min0/max corresponding pane primary extent (finite utility envelope), and retain geometric violations against all other original rules. This corrects a diagnostic oracle; it does not amend the product invariant, forbid size overshoot, or erase a prior failure.

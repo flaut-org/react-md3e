@@ -1,0 +1,6787 @@
+[
+  {
+    "engine": "chromium",
+    "checks": [
+      {
+        "name": "no body overflow",
+        "pass": true,
+        "actual": 320,
+        "expected": 320
+      },
+      {
+        "name": "enlarged text actual",
+        "pass": true,
+        "actual": "32px",
+        "expected": "32px"
+      },
+      {
+        "name": "narrow localized multi clear",
+        "pass": true,
+        "actual": [
+          "",
+          ""
+        ],
+        "expected": [
+          "",
+          ""
+        ]
+      }
+    ],
+    "errors": [],
+    "console": [],
+    "version": "156.0.8078.4",
+    "layoutGate": {
+      "marker": "drf-v2",
+      "innerWidth": 320,
+      "clientWidth": 320,
+      "overlay": false
+    },
+    "layoutBefore": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "29.02.2024 – 10.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.start",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.end",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "_r_2_",
+          "type": "text",
+          "name": "",
+          "value": "29.02.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            10,
+            10
+          ]
+        },
+        {
+          "id": "_r_4_",
+          "type": "text",
+          "name": "",
+          "value": "10.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            10,
+            10
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.start",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.end",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "longSingle",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 152.0999999642372
+        },
+        {
+          "kind": "error",
+          "id": "longMulti",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 152.19999998807907
+        }
+      ],
+      "active": null,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Дуже довга дата початку та завершення туристичної подорожіДуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 25,
+            "y": 166.15625,
+            "width": 270,
+            "height": 80
+          },
+          "scrollWidth": 270,
+          "clientWidth": 270,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Дуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 101,
+            "y": 150.15625,
+            "width": 178,
+            "height": 32
+          },
+          "scrollWidth": 718,
+          "clientWidth": 178,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 182.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата відправленняНадзвичайно довга дата відправлення",
+          "rect": {
+            "x": 168,
+            "y": 362.15625,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата відправлення",
+          "rect": {
+            "x": 184,
+            "y": 346.15625,
+            "width": 95,
+            "height": 32
+          },
+          "scrollWidth": 445,
+          "clientWidth": 95,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата поверненняНадзвичайно довга дата повернення",
+          "rect": {
+            "x": 25,
+            "y": 362.15625,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "BUTTON",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата повернення",
+          "rect": {
+            "x": 101,
+            "y": 346.15625,
+            "width": 35,
+            "height": 32
+          },
+          "scrollWidth": 425,
+          "clientWidth": 35,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 378.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        }
+      ]
+    },
+    "layoutEdited": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "29.02.2024 – 10.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.start",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.end",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "_r_2_",
+          "type": "text",
+          "name": "",
+          "value": "01.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            6,
+            10
+          ]
+        },
+        {
+          "id": "_r_4_",
+          "type": "text",
+          "name": "",
+          "value": "12.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            6,
+            10
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.start",
+          "value": "2024-03-01",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.end",
+          "value": "2024-03-12",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "longSingle",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 152.0999999642372
+        },
+        {
+          "kind": "error",
+          "id": "longMulti",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 152.19999998807907
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            "2024-03-01",
+            "2024-03-10"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 211.69999998807907
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            "2024-03-01",
+            "2024-03-12"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 218.0999999642372
+        }
+      ],
+      "active": "_r_4_",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Дуже довга дата початку та завершення туристичної подорожіДуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 25,
+            "y": 166.15625,
+            "width": 270,
+            "height": 80
+          },
+          "scrollWidth": 270,
+          "clientWidth": 270,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Дуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 101,
+            "y": 150.15625,
+            "width": 178,
+            "height": 32
+          },
+          "scrollWidth": 718,
+          "clientWidth": 178,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 182.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата відправленняНадзвичайно довга дата відправлення",
+          "rect": {
+            "x": 168,
+            "y": 362.15625,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата відправлення",
+          "rect": {
+            "x": 184,
+            "y": 346.15625,
+            "width": 95,
+            "height": 32
+          },
+          "scrollWidth": 445,
+          "clientWidth": 95,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата поверненняНадзвичайно довга дата повернення",
+          "rect": {
+            "x": 25,
+            "y": 362.15625,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "BUTTON",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата повернення",
+          "rect": {
+            "x": 101,
+            "y": 346.15625,
+            "width": 35,
+            "height": 32
+          },
+          "scrollWidth": 425,
+          "clientWidth": 35,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 378.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        }
+      ]
+    },
+    "layoutClear": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "29.02.2024 – 10.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.start",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.end",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "_r_2_",
+          "type": "text",
+          "name": "",
+          "value": "dd.mm.yyyy",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "_r_4_",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.start",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.end",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "longSingle",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 152.0999999642372
+        },
+        {
+          "kind": "error",
+          "id": "longMulti",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 152.19999998807907
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            "2024-03-01",
+            "2024-03-10"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 211.69999998807907
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            "2024-03-01",
+            "2024-03-12"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 218.0999999642372
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            null,
+            null
+          ],
+          "context": {
+            "validationError": null,
+            "source": "clear"
+          },
+          "at": 246
+        }
+      ],
+      "active": "_r_2_",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Дуже довга дата початку та завершення туристичної подорожіДуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 25,
+            "y": 166.15625,
+            "width": 270,
+            "height": 80
+          },
+          "scrollWidth": 270,
+          "clientWidth": 270,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Дуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 101,
+            "y": 150.15625,
+            "width": 178,
+            "height": 32
+          },
+          "scrollWidth": 718,
+          "clientWidth": 178,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 182.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата відправленняНадзвичайно довга дата відправлення",
+          "rect": {
+            "x": 168,
+            "y": 362.15625,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата відправлення",
+          "rect": {
+            "x": 184,
+            "y": 346.15625,
+            "width": 95,
+            "height": 32
+          },
+          "scrollWidth": 445,
+          "clientWidth": 95,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата поверненняНадзвичайно довга дата повернення",
+          "rect": {
+            "x": 25,
+            "y": 362.15625,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "BUTTON",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата повернення",
+          "rect": {
+            "x": 101,
+            "y": 346.15625,
+            "width": 35,
+            "height": 32
+          },
+          "scrollWidth": 425,
+          "clientWidth": 35,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 378.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        }
+      ]
+    },
+    "layoutRotated": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "29.02.2024 – 10.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.start",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.end",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "_r_2_",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_4_",
+          "type": "text",
+          "name": "",
+          "value": "dd.mm.yyyy",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.start",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.end",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "longSingle",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 152.0999999642372
+        },
+        {
+          "kind": "error",
+          "id": "longMulti",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 152.19999998807907
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            "2024-03-01",
+            "2024-03-10"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 211.69999998807907
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            "2024-03-01",
+            "2024-03-12"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 218.0999999642372
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            null,
+            null
+          ],
+          "context": {
+            "validationError": null,
+            "source": "clear"
+          },
+          "at": 246
+        }
+      ],
+      "active": "_r_4_",
+      "scrollWidth": 568,
+      "innerWidth": 568,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Дуже довга дата початку та завершення туристичної подорожіДуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 273,
+            "y": -75.84375,
+            "width": 270,
+            "height": 80
+          },
+          "scrollWidth": 270,
+          "clientWidth": 270,
+          "containsHit": false
+        },
+        {
+          "tag": "LABEL",
+          "text": "Дуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 349,
+            "y": -91.84375,
+            "width": 178,
+            "height": 32
+          },
+          "scrollWidth": 718,
+          "clientWidth": 178,
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 289,
+            "y": -59.84375,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата відправленняНадзвичайно довга дата відправлення",
+          "rect": {
+            "x": 416,
+            "y": 120.15625,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата відправлення",
+          "rect": {
+            "x": 432,
+            "y": 104.15625,
+            "width": 95,
+            "height": 32
+          },
+          "scrollWidth": 445,
+          "clientWidth": 95,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата поверненняНадзвичайно довга дата повернення",
+          "rect": {
+            "x": 273,
+            "y": 120.15625,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "BUTTON",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата повернення",
+          "rect": {
+            "x": 349,
+            "y": 113.609375,
+            "width": 35,
+            "height": 36.71875
+          },
+          "scrollWidth": 467,
+          "clientWidth": 35,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 289,
+            "y": 136.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        }
+      ]
+    },
+    "axe": {
+      "violations": []
+    },
+    "nestedGate": {
+      "marker": "drf-v2",
+      "innerWidth": 1100,
+      "clientWidth": 1100,
+      "overlay": false
+    },
+    "nestedSpatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "field-in-dialog",
+          "samples": 38
+        },
+        {
+          "rule": "input-in-field",
+          "samples": 38
+        },
+        {
+          "rule": "clear-in-field",
+          "samples": 38
+        },
+        {
+          "rule": "field-in-viewport",
+          "samples": 38
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 17.400000035762787,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "nestedRules": [
+      {
+        "id": "field-in-dialog",
+        "kind": "containment",
+        "target": "field",
+        "boundary": "dialog"
+      },
+      {
+        "id": "input-in-field",
+        "kind": "containment",
+        "target": "input",
+        "boundary": "field"
+      },
+      {
+        "id": "clear-in-field",
+        "kind": "containment",
+        "target": "clear",
+        "boundary": "field"
+      },
+      {
+        "id": "field-in-viewport",
+        "kind": "containment",
+        "target": "field",
+        "boundary": "viewport"
+      }
+    ],
+    "nestedAria": "- dialog \"Booking integration\":\n  - heading \"Booking integration\" [level=2]\n  - textbox \"Dialog dates\":\n    - /placeholder: MM/DD/YYYY – MM/DD/YYYY\n    - text: 02/29/2024 – 03/10/2024\n  - text: Dialog dates\n  - button \"Clear\"\n  - button \"Open extra dates\"\n  - button \"Close booking\"",
+    "nested": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "02/29/2024 – 03/10/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_5_",
+          "type": "text",
+          "name": "",
+          "value": "03/01/2024 – 03/12/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            19,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-01",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-12",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "_r_c_",
+          "type": "text",
+          "name": "",
+          "value": "03/02/2024 – 03/14/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            19,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-02",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-14",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "hidden",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 82.90000003576279
+        },
+        {
+          "kind": "error",
+          "id": "dialog",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 135.4000000357628
+        },
+        {
+          "kind": "change",
+          "id": "dialog",
+          "value": [
+            "2024-03-01",
+            "2024-03-12"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 818.1000000238419
+        },
+        {
+          "kind": "error",
+          "id": "popover",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 851.9000000357628
+        },
+        {
+          "kind": "change",
+          "id": "popover",
+          "value": [
+            "2024-03-02",
+            "2024-03-14"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 866.8000000119209
+        }
+      ],
+      "active": "_r_c_",
+      "scrollWidth": 1100,
+      "innerWidth": 1100,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Clipped parent datesClipped parent dates",
+          "rect": {
+            "x": 21,
+            "y": 153.15625,
+            "width": 280,
+            "height": 56
+          },
+          "scrollWidth": 280,
+          "clientWidth": 280,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "LABEL",
+          "text": "Clipped parent dates",
+          "rect": {
+            "x": 37,
+            "y": 145.15625,
+            "width": 118.125,
+            "height": 16
+          },
+          "scrollWidth": 118,
+          "clientWidth": 118,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 237,
+            "y": 157.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Dialog datesDialog dates",
+          "rect": {
+            "x": 416.9375,
+            "y": 376,
+            "width": 266.125,
+            "height": 56
+          },
+          "scrollWidth": 266,
+          "clientWidth": 266,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Dialog dates",
+          "rect": {
+            "x": 432.9375,
+            "y": 368,
+            "width": 71.375,
+            "height": 16
+          },
+          "scrollWidth": 71,
+          "clientWidth": 71,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 619.0625,
+            "y": 380,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        },
+        {
+          "tag": "DIV",
+          "text": "Popover datesPopover dates",
+          "rect": {
+            "x": 432.67999267578125,
+            "y": 523.2000122070312,
+            "width": 274.4000244140625,
+            "height": 54.8800048828125
+          },
+          "scrollWidth": 280,
+          "clientWidth": 280,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Popover dates",
+          "rect": {
+            "x": 448.3599853515625,
+            "y": 515.3599853515625,
+            "width": 80.3140869140625,
+            "height": 15.67999267578125
+          },
+          "scrollWidth": 82,
+          "clientWidth": 82,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 644.3599853515625,
+            "y": 527.1199951171875,
+            "width": 47.0400390625,
+            "height": 47.0400390625
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        }
+      ]
+    },
+    "nestedResizeClear": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "02/29/2024 – 03/10/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_5_",
+          "type": "text",
+          "name": "",
+          "value": "03/01/2024 – 03/12/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            19,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-01",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-12",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "_r_c_",
+          "type": "text",
+          "name": "",
+          "value": "mm/dd/yyyy – mm/dd/yyyy",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "hidden",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 82.90000003576279
+        },
+        {
+          "kind": "error",
+          "id": "dialog",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 135.4000000357628
+        },
+        {
+          "kind": "change",
+          "id": "dialog",
+          "value": [
+            "2024-03-01",
+            "2024-03-12"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 818.1000000238419
+        },
+        {
+          "kind": "error",
+          "id": "popover",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 851.9000000357628
+        },
+        {
+          "kind": "change",
+          "id": "popover",
+          "value": [
+            "2024-03-02",
+            "2024-03-14"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 866.8000000119209
+        },
+        {
+          "kind": "change",
+          "id": "popover",
+          "value": [
+            null,
+            null
+          ],
+          "context": {
+            "validationError": null,
+            "source": "clear"
+          },
+          "at": 1266.300000011921
+        }
+      ],
+      "active": "_r_c_",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Clipped parent datesClipped parent dates",
+          "rect": {
+            "x": 21,
+            "y": 153.15625,
+            "width": 280,
+            "height": 56
+          },
+          "scrollWidth": 280,
+          "clientWidth": 280,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "LABEL",
+          "text": "Clipped parent dates",
+          "rect": {
+            "x": 37,
+            "y": 145.15625,
+            "width": 118.125,
+            "height": 16
+          },
+          "scrollWidth": 118,
+          "clientWidth": 118,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 237,
+            "y": 157.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Dialog datesDialog dates",
+          "rect": {
+            "x": 61.9375,
+            "y": 326,
+            "width": 266.125,
+            "height": 56
+          },
+          "scrollWidth": 266,
+          "clientWidth": 266,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Dialog dates",
+          "rect": {
+            "x": 77.9375,
+            "y": 318,
+            "width": 71.375,
+            "height": 16
+          },
+          "scrollWidth": 71,
+          "clientWidth": 71,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 264.0625,
+            "y": 330,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        },
+        {
+          "tag": "DIV",
+          "text": "Popover datesPopover dates",
+          "rect": {
+            "x": 78,
+            "y": 478,
+            "width": 280,
+            "height": 56
+          },
+          "scrollWidth": 280,
+          "clientWidth": 280,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Popover dates",
+          "rect": {
+            "x": 94,
+            "y": 470,
+            "width": 81.953125,
+            "height": 16
+          },
+          "scrollWidth": 82,
+          "clientWidth": 82,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 294,
+            "y": 482,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        }
+      ]
+    },
+    "nestedClosed": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "02/29/2024 – 03/10/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_5_",
+          "type": "text",
+          "name": "",
+          "value": "03/01/2024 – 03/12/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            19,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-01",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-12",
+          "invalid": null,
+          "font": "13.3333px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "hidden",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 82.90000003576279
+        },
+        {
+          "kind": "error",
+          "id": "dialog",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 135.4000000357628
+        },
+        {
+          "kind": "change",
+          "id": "dialog",
+          "value": [
+            "2024-03-01",
+            "2024-03-12"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 818.1000000238419
+        },
+        {
+          "kind": "error",
+          "id": "popover",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 851.9000000357628
+        },
+        {
+          "kind": "change",
+          "id": "popover",
+          "value": [
+            "2024-03-02",
+            "2024-03-14"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 866.8000000119209
+        },
+        {
+          "kind": "change",
+          "id": "popover",
+          "value": [
+            null,
+            null
+          ],
+          "context": {
+            "validationError": null,
+            "source": "clear"
+          },
+          "at": 1266.300000011921
+        }
+      ],
+      "active": null,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Clipped parent datesClipped parent dates",
+          "rect": {
+            "x": 21,
+            "y": 153.15625,
+            "width": 280,
+            "height": 56
+          },
+          "scrollWidth": 280,
+          "clientWidth": 280,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "LABEL",
+          "text": "Clipped parent dates",
+          "rect": {
+            "x": 37,
+            "y": 145.15625,
+            "width": 118.125,
+            "height": 16
+          },
+          "scrollWidth": 118,
+          "clientWidth": 118,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 237,
+            "y": 157.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Dialog datesDialog dates",
+          "rect": {
+            "x": 61.9375,
+            "y": 326,
+            "width": 266.125,
+            "height": 56
+          },
+          "scrollWidth": 266,
+          "clientWidth": 266,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "LABEL",
+          "text": "Dialog dates",
+          "rect": {
+            "x": 77.9375,
+            "y": 318,
+            "width": 71.375,
+            "height": 16
+          },
+          "scrollWidth": 71,
+          "clientWidth": 71,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 264.0625,
+            "y": 330,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "DIV",
+          "containsHit": false
+        }
+      ]
+    }
+  },
+  {
+    "engine": "firefox",
+    "checks": [
+      {
+        "name": "no body overflow",
+        "pass": true,
+        "actual": 320,
+        "expected": 320
+      },
+      {
+        "name": "enlarged text actual",
+        "pass": true,
+        "actual": "32px",
+        "expected": "32px"
+      },
+      {
+        "name": "narrow localized multi clear",
+        "pass": true,
+        "actual": [
+          "",
+          ""
+        ],
+        "expected": [
+          "",
+          ""
+        ]
+      }
+    ],
+    "errors": [],
+    "console": [],
+    "version": "157.0",
+    "layoutGate": {
+      "marker": "drf-v2",
+      "innerWidth": 320,
+      "clientWidth": 320,
+      "overlay": false
+    },
+    "layoutBefore": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "29.02.2024 – 10.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.start",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.end",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "_r_2_",
+          "type": "text",
+          "name": "",
+          "value": "29.02.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            10,
+            10
+          ]
+        },
+        {
+          "id": "_r_4_",
+          "type": "text",
+          "name": "",
+          "value": "10.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            10,
+            10
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.start",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.end",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "longSingle",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 359
+        },
+        {
+          "kind": "error",
+          "id": "longMulti",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 360
+        }
+      ],
+      "active": null,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Дуже довга дата початку та завершення туристичної подорожіДуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 25,
+            "y": 169.1666717529297,
+            "width": 270,
+            "height": 80
+          },
+          "scrollWidth": 270,
+          "clientWidth": 270,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Дуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 101,
+            "y": 153.1666717529297,
+            "width": 178,
+            "height": 32
+          },
+          "scrollWidth": 718,
+          "clientWidth": 178,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 185.1666717529297,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата відправленняНадзвичайно довга дата відправлення",
+          "rect": {
+            "x": 168,
+            "y": 365.16668701171875,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата відправлення",
+          "rect": {
+            "x": 184,
+            "y": 349.16668701171875,
+            "width": 95,
+            "height": 32
+          },
+          "scrollWidth": 445,
+          "clientWidth": 95,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата поверненняНадзвичайно довга дата повернення",
+          "rect": {
+            "x": 25,
+            "y": 365.16668701171875,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "BUTTON",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата повернення",
+          "rect": {
+            "x": 101,
+            "y": 349.16668701171875,
+            "width": 35,
+            "height": 32
+          },
+          "scrollWidth": 425,
+          "clientWidth": 35,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 381.16668701171875,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        }
+      ]
+    },
+    "layoutEdited": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "29.02.2024 – 10.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.start",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.end",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "_r_2_",
+          "type": "text",
+          "name": "",
+          "value": "01.03.2024.02.2024",
+          "invalid": "true",
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "_r_4_",
+          "type": "text",
+          "name": "",
+          "value": "12.03.2024.03.2024",
+          "invalid": "true",
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.start",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.end",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "longSingle",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 359
+        },
+        {
+          "kind": "error",
+          "id": "longMulti",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 360
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            null,
+            "2024-03-10"
+          ],
+          "context": {
+            "validationError": "invalidDate",
+            "source": "field"
+          },
+          "at": 424
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            null,
+            "2024-03-10"
+          ],
+          "context": {
+            "validationError": "invalidDate",
+            "source": "field"
+          },
+          "at": 424
+        },
+        {
+          "kind": "error",
+          "id": "longMulti",
+          "error": "invalidDate",
+          "value": [
+            null,
+            "2024-03-10"
+          ],
+          "at": 428
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            null,
+            null
+          ],
+          "context": {
+            "validationError": "invalidDate",
+            "source": "field"
+          },
+          "at": 435
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            null,
+            null
+          ],
+          "context": {
+            "validationError": "invalidDate",
+            "source": "field"
+          },
+          "at": 435
+        }
+      ],
+      "active": "_r_4_",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Дуже довга дата початку та завершення туристичної подорожіДуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 25,
+            "y": 169.1666717529297,
+            "width": 270,
+            "height": 80
+          },
+          "scrollWidth": 270,
+          "clientWidth": 270,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Дуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 101,
+            "y": 153.1666717529297,
+            "width": 178,
+            "height": 32
+          },
+          "scrollWidth": 718,
+          "clientWidth": 178,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 185.1666717529297,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата відправленняНадзвичайно довга дата відправлення",
+          "rect": {
+            "x": 168,
+            "y": 365.16668701171875,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата відправлення",
+          "rect": {
+            "x": 184,
+            "y": 349.16668701171875,
+            "width": 95,
+            "height": 32
+          },
+          "scrollWidth": 445,
+          "clientWidth": 95,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата поверненняНадзвичайно довга дата повернення",
+          "rect": {
+            "x": 25,
+            "y": 365.16668701171875,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "BUTTON",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата повернення",
+          "rect": {
+            "x": 101,
+            "y": 349.16668701171875,
+            "width": 35,
+            "height": 32
+          },
+          "scrollWidth": 425,
+          "clientWidth": 35,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 381.16668701171875,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        }
+      ]
+    },
+    "layoutClear": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "29.02.2024 – 10.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.start",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.end",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "_r_2_",
+          "type": "text",
+          "name": "",
+          "value": "dd.mm.yyyy",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "_r_4_",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.start",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.end",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "longSingle",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 359
+        },
+        {
+          "kind": "error",
+          "id": "longMulti",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 360
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            null,
+            "2024-03-10"
+          ],
+          "context": {
+            "validationError": "invalidDate",
+            "source": "field"
+          },
+          "at": 424
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            null,
+            "2024-03-10"
+          ],
+          "context": {
+            "validationError": "invalidDate",
+            "source": "field"
+          },
+          "at": 424
+        },
+        {
+          "kind": "error",
+          "id": "longMulti",
+          "error": "invalidDate",
+          "value": [
+            null,
+            "2024-03-10"
+          ],
+          "at": 428
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            null,
+            null
+          ],
+          "context": {
+            "validationError": "invalidDate",
+            "source": "field"
+          },
+          "at": 435
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            null,
+            null
+          ],
+          "context": {
+            "validationError": "invalidDate",
+            "source": "field"
+          },
+          "at": 435
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            null,
+            null
+          ],
+          "context": {
+            "validationError": null,
+            "source": "clear"
+          },
+          "at": 467
+        },
+        {
+          "kind": "error",
+          "id": "longMulti",
+          "error": null,
+          "value": [
+            null,
+            null
+          ],
+          "at": 469
+        }
+      ],
+      "active": "_r_2_",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Дуже довга дата початку та завершення туристичної подорожіДуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 25,
+            "y": 169.1666717529297,
+            "width": 270,
+            "height": 80
+          },
+          "scrollWidth": 270,
+          "clientWidth": 270,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Дуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 101,
+            "y": 153.1666717529297,
+            "width": 178,
+            "height": 32
+          },
+          "scrollWidth": 718,
+          "clientWidth": 178,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 185.1666717529297,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата відправленняНадзвичайно довга дата відправлення",
+          "rect": {
+            "x": 168,
+            "y": 365.16668701171875,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата відправлення",
+          "rect": {
+            "x": 184,
+            "y": 349.16668701171875,
+            "width": 95,
+            "height": 32
+          },
+          "scrollWidth": 445,
+          "clientWidth": 95,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата поверненняНадзвичайно довга дата повернення",
+          "rect": {
+            "x": 25,
+            "y": 365.16668701171875,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "BUTTON",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата повернення",
+          "rect": {
+            "x": 101,
+            "y": 349.16668701171875,
+            "width": 35,
+            "height": 32
+          },
+          "scrollWidth": 425,
+          "clientWidth": 35,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 381.16668701171875,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        }
+      ]
+    },
+    "layoutRotated": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "29.02.2024 – 10.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.start",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.end",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "_r_2_",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_4_",
+          "type": "text",
+          "name": "",
+          "value": "dd.mm.yyyy",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.start",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.end",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "longSingle",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 359
+        },
+        {
+          "kind": "error",
+          "id": "longMulti",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 360
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            null,
+            "2024-03-10"
+          ],
+          "context": {
+            "validationError": "invalidDate",
+            "source": "field"
+          },
+          "at": 424
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            null,
+            "2024-03-10"
+          ],
+          "context": {
+            "validationError": "invalidDate",
+            "source": "field"
+          },
+          "at": 424
+        },
+        {
+          "kind": "error",
+          "id": "longMulti",
+          "error": "invalidDate",
+          "value": [
+            null,
+            "2024-03-10"
+          ],
+          "at": 428
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            null,
+            null
+          ],
+          "context": {
+            "validationError": "invalidDate",
+            "source": "field"
+          },
+          "at": 435
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            null,
+            null
+          ],
+          "context": {
+            "validationError": "invalidDate",
+            "source": "field"
+          },
+          "at": 435
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            null,
+            null
+          ],
+          "context": {
+            "validationError": null,
+            "source": "clear"
+          },
+          "at": 467
+        },
+        {
+          "kind": "error",
+          "id": "longMulti",
+          "error": null,
+          "value": [
+            null,
+            null
+          ],
+          "at": 469
+        }
+      ],
+      "active": "_r_4_",
+      "scrollWidth": 568,
+      "innerWidth": 568,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Дуже довга дата початку та завершення туристичної подорожіДуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 273,
+            "y": -75.83332824707031,
+            "width": 270,
+            "height": 80
+          },
+          "scrollWidth": 270,
+          "clientWidth": 270,
+          "containsHit": false
+        },
+        {
+          "tag": "LABEL",
+          "text": "Дуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 349,
+            "y": -91.83332824707031,
+            "width": 178,
+            "height": 32
+          },
+          "scrollWidth": 718,
+          "clientWidth": 178,
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 289,
+            "y": -59.83332824707031,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата відправленняНадзвичайно довга дата відправлення",
+          "rect": {
+            "x": 416,
+            "y": 120.16667175292969,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата відправлення",
+          "rect": {
+            "x": 432,
+            "y": 104.16667175292969,
+            "width": 95,
+            "height": 32
+          },
+          "scrollWidth": 445,
+          "clientWidth": 95,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата поверненняНадзвичайно довга дата повернення",
+          "rect": {
+            "x": 273,
+            "y": 120.16667175292969,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "BUTTON",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата повернення",
+          "rect": {
+            "x": 349,
+            "y": 122.46665954589844,
+            "width": 35,
+            "height": 41.16667175292969
+          },
+          "scrollWidth": 506,
+          "clientWidth": 35,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 289,
+            "y": 136.1666717529297,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        }
+      ]
+    },
+    "axe": {
+      "violations": []
+    },
+    "nestedGate": {
+      "marker": "drf-v2",
+      "innerWidth": 1100,
+      "clientWidth": 1100,
+      "overlay": false
+    },
+    "nestedSpatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "field-in-dialog",
+          "samples": 75
+        },
+        {
+          "rule": "input-in-field",
+          "samples": 75
+        },
+        {
+          "rule": "clear-in-field",
+          "samples": 75
+        },
+        {
+          "rule": "field-in-viewport",
+          "samples": 75
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 22,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "nestedRules": [
+      {
+        "id": "field-in-dialog",
+        "kind": "containment",
+        "target": "field",
+        "boundary": "dialog"
+      },
+      {
+        "id": "input-in-field",
+        "kind": "containment",
+        "target": "input",
+        "boundary": "field"
+      },
+      {
+        "id": "clear-in-field",
+        "kind": "containment",
+        "target": "clear",
+        "boundary": "field"
+      },
+      {
+        "id": "field-in-viewport",
+        "kind": "containment",
+        "target": "field",
+        "boundary": "viewport"
+      }
+    ],
+    "nestedAria": "- dialog \"Booking integration\":\n  - heading \"Booking integration\" [level=2]\n  - textbox \"Dialog dates\":\n    - /placeholder: MM/DD/YYYY – MM/DD/YYYY\n    - text: 02/29/2024 – 03/10/2024\n  - text: Dialog dates\n  - button \"Clear\"\n  - button \"Open extra dates\"\n  - button \"Close booking\"",
+    "nested": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "02/29/2024 – 03/10/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_5_",
+          "type": "text",
+          "name": "",
+          "value": "03/01/2024 – 03/12/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            19,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-01",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-12",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "_r_c_",
+          "type": "text",
+          "name": "",
+          "value": "03/02/2024 – 03/14/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            19,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-02",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-14",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "hidden",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 229
+        },
+        {
+          "kind": "error",
+          "id": "dialog",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 294
+        },
+        {
+          "kind": "change",
+          "id": "dialog",
+          "value": [
+            "2024-03-01",
+            "2024-03-12"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 1052
+        },
+        {
+          "kind": "change",
+          "id": "dialog",
+          "value": [
+            "2024-03-01",
+            "2024-03-12"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 1052
+        },
+        {
+          "kind": "error",
+          "id": "popover",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 1094
+        },
+        {
+          "kind": "change",
+          "id": "popover",
+          "value": [
+            "2024-03-02",
+            "2024-03-14"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 1113
+        },
+        {
+          "kind": "change",
+          "id": "popover",
+          "value": [
+            "2024-03-02",
+            "2024-03-14"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 1113
+        }
+      ],
+      "active": "_r_c_",
+      "scrollWidth": 1100,
+      "innerWidth": 1100,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Clipped parent datesClipped parent dates",
+          "rect": {
+            "x": 21,
+            "y": 154.1666717529297,
+            "width": 280,
+            "height": 56
+          },
+          "scrollWidth": 280,
+          "clientWidth": 280,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "LABEL",
+          "text": "Clipped parent dates",
+          "rect": {
+            "x": 37,
+            "y": 146.1666717529297,
+            "width": 118.16667175292969,
+            "height": 16
+          },
+          "scrollWidth": 118,
+          "clientWidth": 118,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 237,
+            "y": 158.1666717529297,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Dialog datesDialog dates",
+          "rect": {
+            "x": 403,
+            "y": 376,
+            "width": 294,
+            "height": 56
+          },
+          "scrollWidth": 294,
+          "clientWidth": 294,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Dialog dates",
+          "rect": {
+            "x": 419,
+            "y": 368,
+            "width": 71.41667175292969,
+            "height": 16
+          },
+          "scrollWidth": 71,
+          "clientWidth": 71,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 633,
+            "y": 380,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        },
+        {
+          "tag": "DIV",
+          "text": "Popover datesPopover dates",
+          "rect": {
+            "x": 418.7166748046875,
+            "y": 523.683349609375,
+            "width": 274.9666748046875,
+            "height": 55
+          },
+          "scrollWidth": 280,
+          "clientWidth": 280,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Popover dates",
+          "rect": {
+            "x": 434.41668701171875,
+            "y": 515.816650390625,
+            "width": 80.5,
+            "height": 15.7166748046875
+          },
+          "scrollWidth": 82,
+          "clientWidth": 82,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 630.816650390625,
+            "y": 527.5999755859375,
+            "width": 47.133331298828125,
+            "height": 47.133331298828125
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        }
+      ]
+    },
+    "nestedResizeClear": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "02/29/2024 – 03/10/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_5_",
+          "type": "text",
+          "name": "",
+          "value": "03/01/2024 – 03/12/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            19,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-01",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-12",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "_r_c_",
+          "type": "text",
+          "name": "",
+          "value": "mm/dd/yyyy – mm/dd/yyyy",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "hidden",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 229
+        },
+        {
+          "kind": "error",
+          "id": "dialog",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 294
+        },
+        {
+          "kind": "change",
+          "id": "dialog",
+          "value": [
+            "2024-03-01",
+            "2024-03-12"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 1052
+        },
+        {
+          "kind": "change",
+          "id": "dialog",
+          "value": [
+            "2024-03-01",
+            "2024-03-12"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 1052
+        },
+        {
+          "kind": "error",
+          "id": "popover",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 1094
+        },
+        {
+          "kind": "change",
+          "id": "popover",
+          "value": [
+            "2024-03-02",
+            "2024-03-14"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 1113
+        },
+        {
+          "kind": "change",
+          "id": "popover",
+          "value": [
+            "2024-03-02",
+            "2024-03-14"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 1113
+        },
+        {
+          "kind": "change",
+          "id": "popover",
+          "value": [
+            null,
+            null
+          ],
+          "context": {
+            "validationError": null,
+            "source": "clear"
+          },
+          "at": 1473
+        }
+      ],
+      "active": "_r_c_",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Clipped parent datesClipped parent dates",
+          "rect": {
+            "x": 21,
+            "y": 154.1666717529297,
+            "width": 280,
+            "height": 56
+          },
+          "scrollWidth": 280,
+          "clientWidth": 280,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "LABEL",
+          "text": "Clipped parent dates",
+          "rect": {
+            "x": 37,
+            "y": 146.1666717529297,
+            "width": 118.16667175292969,
+            "height": 16
+          },
+          "scrollWidth": 118,
+          "clientWidth": 118,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 237,
+            "y": 158.1666717529297,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Dialog datesDialog dates",
+          "rect": {
+            "x": 48,
+            "y": 326,
+            "width": 294,
+            "height": 56
+          },
+          "scrollWidth": 294,
+          "clientWidth": 294,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Dialog dates",
+          "rect": {
+            "x": 64,
+            "y": 318,
+            "width": 71.41667175292969,
+            "height": 16
+          },
+          "scrollWidth": 71,
+          "clientWidth": 71,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 278,
+            "y": 330,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        },
+        {
+          "tag": "DIV",
+          "text": "Popover datesPopover dates",
+          "rect": {
+            "x": 64,
+            "y": 478,
+            "width": 280,
+            "height": 56
+          },
+          "scrollWidth": 280,
+          "clientWidth": 280,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Popover dates",
+          "rect": {
+            "x": 80,
+            "y": 470,
+            "width": 81.98333740234375,
+            "height": 16
+          },
+          "scrollWidth": 82,
+          "clientWidth": 82,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 280,
+            "y": 482,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        }
+      ]
+    },
+    "nestedClosed": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "02/29/2024 – 03/10/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_5_",
+          "type": "text",
+          "name": "",
+          "value": "03/01/2024 – 03/12/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            19,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-01",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-12",
+          "invalid": null,
+          "font": "13.3281px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "hidden",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 229
+        },
+        {
+          "kind": "error",
+          "id": "dialog",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 294
+        },
+        {
+          "kind": "change",
+          "id": "dialog",
+          "value": [
+            "2024-03-01",
+            "2024-03-12"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 1052
+        },
+        {
+          "kind": "change",
+          "id": "dialog",
+          "value": [
+            "2024-03-01",
+            "2024-03-12"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 1052
+        },
+        {
+          "kind": "error",
+          "id": "popover",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 1094
+        },
+        {
+          "kind": "change",
+          "id": "popover",
+          "value": [
+            "2024-03-02",
+            "2024-03-14"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 1113
+        },
+        {
+          "kind": "change",
+          "id": "popover",
+          "value": [
+            "2024-03-02",
+            "2024-03-14"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 1113
+        },
+        {
+          "kind": "change",
+          "id": "popover",
+          "value": [
+            null,
+            null
+          ],
+          "context": {
+            "validationError": null,
+            "source": "clear"
+          },
+          "at": 1473
+        }
+      ],
+      "active": null,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Clipped parent datesClipped parent dates",
+          "rect": {
+            "x": 21,
+            "y": 154.1666717529297,
+            "width": 280,
+            "height": 56
+          },
+          "scrollWidth": 280,
+          "clientWidth": 280,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "LABEL",
+          "text": "Clipped parent dates",
+          "rect": {
+            "x": 37,
+            "y": 146.1666717529297,
+            "width": 118.16667175292969,
+            "height": 16
+          },
+          "scrollWidth": 118,
+          "clientWidth": 118,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 237,
+            "y": 158.1666717529297,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Dialog datesDialog dates",
+          "rect": {
+            "x": 48,
+            "y": 326,
+            "width": 294,
+            "height": 56
+          },
+          "scrollWidth": 294,
+          "clientWidth": 294,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "LABEL",
+          "text": "Dialog dates",
+          "rect": {
+            "x": 64,
+            "y": 318,
+            "width": 71.41667175292969,
+            "height": 16
+          },
+          "scrollWidth": 71,
+          "clientWidth": 71,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 278,
+            "y": 330,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "DIV",
+          "containsHit": false
+        }
+      ]
+    }
+  },
+  {
+    "engine": "webkit",
+    "checks": [
+      {
+        "name": "no body overflow",
+        "pass": true,
+        "actual": 320,
+        "expected": 320
+      },
+      {
+        "name": "enlarged text actual",
+        "pass": true,
+        "actual": "32px",
+        "expected": "32px"
+      },
+      {
+        "name": "narrow localized multi clear",
+        "pass": true,
+        "actual": [
+          "",
+          ""
+        ],
+        "expected": [
+          "",
+          ""
+        ]
+      }
+    ],
+    "errors": [],
+    "console": [],
+    "version": "27.2",
+    "layoutGate": {
+      "marker": "drf-v2",
+      "innerWidth": 320,
+      "clientWidth": 320,
+      "overlay": false
+    },
+    "layoutBefore": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "29.02.2024 – 10.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.start",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.end",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "_r_2_",
+          "type": "text",
+          "name": "",
+          "value": "29.02.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            10,
+            10
+          ]
+        },
+        {
+          "id": "_r_4_",
+          "type": "text",
+          "name": "",
+          "value": "10.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            10,
+            10
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.start",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.end",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "longSingle",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 366
+        },
+        {
+          "kind": "error",
+          "id": "longMulti",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 366
+        }
+      ],
+      "active": null,
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Дуже довга дата початку та завершення туристичної подорожіДуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 25,
+            "y": 166.15625,
+            "width": 270,
+            "height": 80
+          },
+          "scrollWidth": 270,
+          "clientWidth": 270,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Дуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 101,
+            "y": 150.15625,
+            "width": 178,
+            "height": 32
+          },
+          "scrollWidth": 718,
+          "clientWidth": 178,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 182.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата відправленняНадзвичайно довга дата відправлення",
+          "rect": {
+            "x": 168,
+            "y": 362.15625,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата відправлення",
+          "rect": {
+            "x": 184,
+            "y": 346.15625,
+            "width": 95,
+            "height": 32
+          },
+          "scrollWidth": 445,
+          "clientWidth": 95,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата поверненняНадзвичайно довга дата повернення",
+          "rect": {
+            "x": 25,
+            "y": 362.15625,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "BUTTON",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата повернення",
+          "rect": {
+            "x": 101,
+            "y": 346.15625,
+            "width": 35,
+            "height": 32
+          },
+          "scrollWidth": 425,
+          "clientWidth": 35,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 378.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        }
+      ]
+    },
+    "layoutEdited": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "29.02.2024 – 10.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.start",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.end",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "_r_2_",
+          "type": "text",
+          "name": "",
+          "value": "01.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            6,
+            10
+          ]
+        },
+        {
+          "id": "_r_4_",
+          "type": "text",
+          "name": "",
+          "value": "12.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            6,
+            10
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.start",
+          "value": "2024-03-01",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.end",
+          "value": "2024-03-12",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "longSingle",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 366
+        },
+        {
+          "kind": "error",
+          "id": "longMulti",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 366
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            "2024-03-01",
+            "2024-03-10"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 406
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            "2024-03-01",
+            "2024-03-12"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 422
+        }
+      ],
+      "active": "_r_4_",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Дуже довга дата початку та завершення туристичної подорожіДуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 25,
+            "y": 166.15625,
+            "width": 270,
+            "height": 80
+          },
+          "scrollWidth": 270,
+          "clientWidth": 270,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Дуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 101,
+            "y": 150.15625,
+            "width": 178,
+            "height": 32
+          },
+          "scrollWidth": 718,
+          "clientWidth": 178,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 182.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата відправленняНадзвичайно довга дата відправлення",
+          "rect": {
+            "x": 168,
+            "y": 362.15625,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата відправлення",
+          "rect": {
+            "x": 184,
+            "y": 346.15625,
+            "width": 95,
+            "height": 32
+          },
+          "scrollWidth": 445,
+          "clientWidth": 95,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата поверненняНадзвичайно довга дата повернення",
+          "rect": {
+            "x": 25,
+            "y": 362.15625,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "BUTTON",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата повернення",
+          "rect": {
+            "x": 101,
+            "y": 346.15625,
+            "width": 35,
+            "height": 32
+          },
+          "scrollWidth": 425,
+          "clientWidth": 35,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 378.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        }
+      ]
+    },
+    "layoutClear": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "29.02.2024 – 10.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.start",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.end",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "_r_2_",
+          "type": "text",
+          "name": "",
+          "value": "dd.mm.yyyy",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "_r_4_",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.start",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.end",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "longSingle",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 366
+        },
+        {
+          "kind": "error",
+          "id": "longMulti",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 366
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            "2024-03-01",
+            "2024-03-10"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 406
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            "2024-03-01",
+            "2024-03-12"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 422
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            null,
+            null
+          ],
+          "context": {
+            "validationError": null,
+            "source": "clear"
+          },
+          "at": 468
+        }
+      ],
+      "active": "_r_2_",
+      "scrollWidth": 320,
+      "innerWidth": 320,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Дуже довга дата початку та завершення туристичної подорожіДуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 25,
+            "y": 166.15625,
+            "width": 270,
+            "height": 80
+          },
+          "scrollWidth": 270,
+          "clientWidth": 270,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Дуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 101,
+            "y": 150.15625,
+            "width": 178,
+            "height": 32
+          },
+          "scrollWidth": 718,
+          "clientWidth": 178,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 182.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата відправленняНадзвичайно довга дата відправлення",
+          "rect": {
+            "x": 168,
+            "y": 362.15625,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата відправлення",
+          "rect": {
+            "x": 184,
+            "y": 346.15625,
+            "width": 95,
+            "height": 32
+          },
+          "scrollWidth": 445,
+          "clientWidth": 95,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата поверненняНадзвичайно довга дата повернення",
+          "rect": {
+            "x": 25,
+            "y": 362.15625,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "BUTTON",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата повернення",
+          "rect": {
+            "x": 101,
+            "y": 346.15625,
+            "width": 35,
+            "height": 32
+          },
+          "scrollWidth": 425,
+          "clientWidth": 35,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 41,
+            "y": 378.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        }
+      ]
+    },
+    "layoutRotated": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "29.02.2024 – 10.03.2024",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.start",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "long.end",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "_r_2_",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_4_",
+          "type": "text",
+          "name": "",
+          "value": "dd.mm.yyyy",
+          "invalid": null,
+          "font": "32px",
+          "lineHeight": "48px",
+          "selection": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.start",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "longmulti.end",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "longSingle",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 366
+        },
+        {
+          "kind": "error",
+          "id": "longMulti",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 366
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            "2024-03-01",
+            "2024-03-10"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 406
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            "2024-03-01",
+            "2024-03-12"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 422
+        },
+        {
+          "kind": "change",
+          "id": "longMulti",
+          "value": [
+            null,
+            null
+          ],
+          "context": {
+            "validationError": null,
+            "source": "clear"
+          },
+          "at": 468
+        }
+      ],
+      "active": "_r_4_",
+      "scrollWidth": 568,
+      "innerWidth": 568,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Дуже довга дата початку та завершення туристичної подорожіДуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 273,
+            "y": -76.84375,
+            "width": 270,
+            "height": 80
+          },
+          "scrollWidth": 270,
+          "clientWidth": 270,
+          "containsHit": false
+        },
+        {
+          "tag": "LABEL",
+          "text": "Дуже довга дата початку та завершення туристичної подорожі",
+          "rect": {
+            "x": 349,
+            "y": -92.84375,
+            "width": 178,
+            "height": 32
+          },
+          "scrollWidth": 718,
+          "clientWidth": 178,
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 289,
+            "y": -60.84375,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата відправленняНадзвичайно довга дата відправлення",
+          "rect": {
+            "x": 416,
+            "y": 119.15625,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата відправлення",
+          "rect": {
+            "x": 432,
+            "y": 103.15625,
+            "width": 95,
+            "height": 32
+          },
+          "scrollWidth": 445,
+          "clientWidth": 95,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Надзвичайно довга дата поверненняНадзвичайно довга дата повернення",
+          "rect": {
+            "x": 273,
+            "y": 119.15625,
+            "width": 127,
+            "height": 80
+          },
+          "scrollWidth": 127,
+          "clientWidth": 127,
+          "hit": "BUTTON",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Надзвичайно довга дата повернення",
+          "rect": {
+            "x": 349,
+            "y": 113.40625,
+            "width": 35,
+            "height": 37.09375
+          },
+          "scrollWidth": 470,
+          "clientWidth": 35,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 289,
+            "y": 135.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        }
+      ]
+    },
+    "axe": {
+      "violations": []
+    },
+    "nestedGate": {
+      "marker": "drf-v2",
+      "innerWidth": 1100,
+      "clientWidth": 1100,
+      "overlay": false
+    },
+    "nestedSpatial": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "field-in-dialog",
+          "samples": 38
+        },
+        {
+          "rule": "input-in-field",
+          "samples": 38
+        },
+        {
+          "rule": "clear-in-field",
+          "samples": 38
+        },
+        {
+          "rule": "field-in-viewport",
+          "samples": 38
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 19,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "nestedRules": [
+      {
+        "id": "field-in-dialog",
+        "kind": "containment",
+        "target": "field",
+        "boundary": "dialog"
+      },
+      {
+        "id": "input-in-field",
+        "kind": "containment",
+        "target": "input",
+        "boundary": "field"
+      },
+      {
+        "id": "clear-in-field",
+        "kind": "containment",
+        "target": "clear",
+        "boundary": "field"
+      },
+      {
+        "id": "field-in-viewport",
+        "kind": "containment",
+        "target": "field",
+        "boundary": "viewport"
+      }
+    ],
+    "nestedAria": "- dialog \"Booking integration\":\n  - heading \"Booking integration\" [level=2]\n  - textbox \"Dialog dates\":\n    - /placeholder: MM/DD/YYYY – MM/DD/YYYY\n    - text: 02/29/2024 – 03/10/2024\n  - text: Dialog dates\n  - button \"Clear\"\n  - button \"Open extra dates\"\n  - button \"Close booking\"",
+    "nested": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "02/29/2024 – 03/10/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_5_",
+          "type": "text",
+          "name": "",
+          "value": "03/01/2024 – 03/12/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            19,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-01",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-12",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "_r_c_",
+          "type": "text",
+          "name": "",
+          "value": "03/02/2024 – 03/14/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            19,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-02",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-14",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "hidden",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 188
+        },
+        {
+          "kind": "error",
+          "id": "dialog",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 249
+        },
+        {
+          "kind": "change",
+          "id": "dialog",
+          "value": [
+            "2024-03-01",
+            "2024-03-12"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 927
+        },
+        {
+          "kind": "error",
+          "id": "popover",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 966
+        },
+        {
+          "kind": "change",
+          "id": "popover",
+          "value": [
+            "2024-03-02",
+            "2024-03-14"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 987
+        }
+      ],
+      "active": "_r_c_",
+      "scrollWidth": 1100,
+      "innerWidth": 1100,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Clipped parent datesClipped parent dates",
+          "rect": {
+            "x": 21,
+            "y": 153.15625,
+            "width": 280,
+            "height": 56
+          },
+          "scrollWidth": 280,
+          "clientWidth": 280,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "LABEL",
+          "text": "Clipped parent dates",
+          "rect": {
+            "x": 37,
+            "y": 145.15625,
+            "width": 118.125,
+            "height": 16
+          },
+          "scrollWidth": 118,
+          "clientWidth": 118,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 237,
+            "y": 157.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Dialog datesDialog dates",
+          "rect": {
+            "x": 415.5,
+            "y": 376,
+            "width": 269,
+            "height": 56
+          },
+          "scrollWidth": 269,
+          "clientWidth": 269,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Dialog dates",
+          "rect": {
+            "x": 431.5,
+            "y": 368,
+            "width": 71.375,
+            "height": 16
+          },
+          "scrollWidth": 71,
+          "clientWidth": 71,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 620.5,
+            "y": 380,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        },
+        {
+          "tag": "DIV",
+          "text": "Popover datesPopover dates",
+          "rect": {
+            "x": 431.7106628417969,
+            "y": 523.659912109375,
+            "width": 274.9365539550781,
+            "height": 54.9873046875
+          },
+          "scrollWidth": 280,
+          "clientWidth": 280,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Popover dates",
+          "rect": {
+            "x": 447.42132568359375,
+            "y": 515.8045654296875,
+            "width": 80.47113037109375,
+            "height": 15.710693359375
+          },
+          "scrollWidth": 82,
+          "clientWidth": 82,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 643.8045654296875,
+            "y": 527.5875854492188,
+            "width": 47.13201904296875,
+            "height": 47.1319580078125
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        }
+      ]
+    },
+    "nestedResizeClear": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "02/29/2024 – 03/10/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_5_",
+          "type": "text",
+          "name": "",
+          "value": "03/01/2024 – 03/12/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            19,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-01",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-12",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "_r_c_",
+          "type": "text",
+          "name": "",
+          "value": "mm/dd/yyyy – mm/dd/yyyy",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            0,
+            2
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "hidden",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 188
+        },
+        {
+          "kind": "error",
+          "id": "dialog",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 249
+        },
+        {
+          "kind": "change",
+          "id": "dialog",
+          "value": [
+            "2024-03-01",
+            "2024-03-12"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 927
+        },
+        {
+          "kind": "error",
+          "id": "popover",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 966
+        },
+        {
+          "kind": "change",
+          "id": "popover",
+          "value": [
+            "2024-03-02",
+            "2024-03-14"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 987
+        },
+        {
+          "kind": "change",
+          "id": "popover",
+          "value": [
+            null,
+            null
+          ],
+          "context": {
+            "validationError": null,
+            "source": "clear"
+          },
+          "at": 1062
+        }
+      ],
+      "active": "_r_c_",
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Clipped parent datesClipped parent dates",
+          "rect": {
+            "x": 21,
+            "y": 153.15625,
+            "width": 280,
+            "height": 56
+          },
+          "scrollWidth": 280,
+          "clientWidth": 280,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "LABEL",
+          "text": "Clipped parent dates",
+          "rect": {
+            "x": 37,
+            "y": 145.15625,
+            "width": 118.125,
+            "height": 16
+          },
+          "scrollWidth": 118,
+          "clientWidth": 118,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 237,
+            "y": 157.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Dialog datesDialog dates",
+          "rect": {
+            "x": 60.5,
+            "y": 326,
+            "width": 269,
+            "height": 56
+          },
+          "scrollWidth": 269,
+          "clientWidth": 269,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Dialog dates",
+          "rect": {
+            "x": 76.5,
+            "y": 318,
+            "width": 71.375,
+            "height": 16
+          },
+          "scrollWidth": 71,
+          "clientWidth": 71,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 265.5,
+            "y": 330,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        },
+        {
+          "tag": "DIV",
+          "text": "Popover datesPopover dates",
+          "rect": {
+            "x": 77,
+            "y": 478,
+            "width": 280,
+            "height": 56
+          },
+          "scrollWidth": 280,
+          "clientWidth": 280,
+          "hit": "INPUT",
+          "containsHit": true
+        },
+        {
+          "tag": "LABEL",
+          "text": "Popover dates",
+          "rect": {
+            "x": 93,
+            "y": 470,
+            "width": 81.953125,
+            "height": 16
+          },
+          "scrollWidth": 82,
+          "clientWidth": 82,
+          "hit": "INPUT",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 293,
+            "y": 482,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "SPAN",
+          "containsHit": true
+        }
+      ]
+    },
+    "nestedClosed": {
+      "inputs": [
+        {
+          "id": "before",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_0_",
+          "type": "text",
+          "name": "",
+          "value": "02/29/2024 – 03/10/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            23,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-02-29",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-10",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "name": "",
+          "value": "",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "_r_5_",
+          "type": "text",
+          "name": "",
+          "value": "03/01/2024 – 03/12/2024",
+          "invalid": null,
+          "font": "16px",
+          "lineHeight": "24px",
+          "selection": [
+            19,
+            23
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-01",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        },
+        {
+          "id": "",
+          "type": "hidden",
+          "name": "",
+          "value": "2024-03-12",
+          "invalid": null,
+          "font": "11px",
+          "lineHeight": "normal",
+          "selection": [
+            null,
+            null
+          ]
+        }
+      ],
+      "events": [
+        {
+          "kind": "error",
+          "id": "hidden",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 188
+        },
+        {
+          "kind": "error",
+          "id": "dialog",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 249
+        },
+        {
+          "kind": "change",
+          "id": "dialog",
+          "value": [
+            "2024-03-01",
+            "2024-03-12"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 927
+        },
+        {
+          "kind": "error",
+          "id": "popover",
+          "error": null,
+          "value": [
+            "2024-02-29",
+            "2024-03-10"
+          ],
+          "at": 966
+        },
+        {
+          "kind": "change",
+          "id": "popover",
+          "value": [
+            "2024-03-02",
+            "2024-03-14"
+          ],
+          "context": {
+            "validationError": null,
+            "source": "field"
+          },
+          "at": 987
+        },
+        {
+          "kind": "change",
+          "id": "popover",
+          "value": [
+            null,
+            null
+          ],
+          "context": {
+            "validationError": null,
+            "source": "clear"
+          },
+          "at": 1062
+        }
+      ],
+      "active": null,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "controls": [
+        {
+          "tag": "DIV",
+          "text": "Clipped parent datesClipped parent dates",
+          "rect": {
+            "x": 21,
+            "y": 153.15625,
+            "width": 280,
+            "height": 56
+          },
+          "scrollWidth": 280,
+          "clientWidth": 280,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "LABEL",
+          "text": "Clipped parent dates",
+          "rect": {
+            "x": 37,
+            "y": 145.15625,
+            "width": 118.125,
+            "height": 16
+          },
+          "scrollWidth": 118,
+          "clientWidth": 118,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 237,
+            "y": 157.15625,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "DIV",
+          "text": "Dialog datesDialog dates",
+          "rect": {
+            "x": 60.5,
+            "y": 326,
+            "width": 269,
+            "height": 56
+          },
+          "scrollWidth": 269,
+          "clientWidth": 269,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "LABEL",
+          "text": "Dialog dates",
+          "rect": {
+            "x": 76.5,
+            "y": 318,
+            "width": 71.375,
+            "height": 16
+          },
+          "scrollWidth": 71,
+          "clientWidth": 71,
+          "hit": "DIV",
+          "containsHit": false
+        },
+        {
+          "tag": "BUTTON",
+          "text": "",
+          "rect": {
+            "x": 265.5,
+            "y": 330,
+            "width": 48,
+            "height": 48
+          },
+          "scrollWidth": 48,
+          "clientWidth": 48,
+          "hit": "DIV",
+          "containsHit": false
+        }
+      ]
+    }
+  }
+]

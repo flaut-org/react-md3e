@@ -1,0 +1,425 @@
+{
+  "component": "Menu",
+  "scope": "Final bounded official-source-access closure of the existing audit",
+  "startedAt": "2026-11-28T23:50:18.840Z",
+  "completedAt": "2026-11-28T23:59:57.551Z",
+  "worktreeHead": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "browser": {
+    "name": "Chromium",
+    "version": "156.0.8078.4"
+  },
+  "initialInventory": {
+    "path": "test-results/ui-review/2026-11-28/menu/initial-inventory.md",
+    "sha256Before": "00ddddd112175d09084125c79d6aaaa76e6d2294a789fe405b64662d2c5acefc",
+    "sha256After": "00ddddd112175d09084125c79d6aaaa76e6d2294a789fe405b64662d2c5acefc",
+    "unchanged": true
+  },
+  "method": "Exact official component URLs rendered with JavaScript; substantive article headings/content checked, not a homepage probe. Pinned public references verified using direct curl HTTPS with certificate validation. No broad component matrix repeated.",
+  "articles": [
+    {
+      "requestedURL": "https://m3.material.io/components/menus/overview",
+      "finalURL": "https://m3.material.io/components/menus/overview",
+      "status": 200,
+      "requestedAt": "2026-11-28T23:51:19.148Z",
+      "articleReadyAt": "2026-11-28T23:51:20.850Z",
+      "completedAt": "2026-11-28T23:51:20.856Z",
+      "title": "Menus – Material Design 3",
+      "visibleBodyCharacters": 2248,
+      "readiness": {
+        "mainElements": 1,
+        "articleElements": 1,
+        "substantiveHeadings": [
+          "Menus",
+          "Availability & resources",
+          "M3 Expressive update",
+          "Differences from M2"
+        ],
+        "bodyTextSha256": "c4e8239663c17c67deaf5f86c88f21ce49a55b40f903547829aa90fd80e451b1"
+      },
+      "httpMetadata": {
+        "lastModified": "Tue, 01 Jan 1980 00:00:01 GMT",
+        "etag": "W/\"e0ae86fcee8f9fc63e36d4b8cee0248b\""
+      },
+      "tlsErrorsIgnored": false,
+      "revision": "Visible Expressive update: November 2025; living page, immutable publication revision not exposed.",
+      "facts": [
+        "Temporary actions are the menu purpose; persistent actions use Toolbar.",
+        "Vertical and baseline menu variants are described; standard and vibrant color styles are named.",
+        "Context actions may open with a secondary click; this supports an optional capability proposal, not a requirement that this button API implement every trigger."
+      ],
+      "affects": [
+        "MNU-01",
+        "MNU-10",
+        "MNU-P01",
+        "MNU-P03"
+      ]
+    },
+    {
+      "requestedURL": "https://m3.material.io/components/menus/specs",
+      "finalURL": "https://m3.material.io/components/menus/specs",
+      "status": 200,
+      "requestedAt": "2026-11-28T23:51:20.856Z",
+      "articleReadyAt": "2026-11-28T23:51:27.675Z",
+      "completedAt": "2026-11-28T23:51:27.724Z",
+      "title": "Menus – Material Design 3",
+      "visibleBodyCharacters": 6680,
+      "readiness": {
+        "mainElements": 1,
+        "articleElements": 1,
+        "substantiveHeadings": [
+          "Menus",
+          "Menus",
+          "Variants",
+          "Vertical menus",
+          "Baseline variant",
+          "Configurations",
+          "Vertical menus layout",
+          "Tokens & specs",
+          "Anatomy",
+          "Vertical menus",
+          "Color",
+          "Standard colors",
+          "Vibrant colors",
+          "States",
+          "Measurements",
+          "Menu (baseline)",
+          "Baseline tokens & specs",
+          "Anatomy",
+          "Color",
+          "States",
+          "Default menu items",
+          "Selected menu items",
+          "Measurements",
+          "Configurations"
+        ],
+        "bodyTextSha256": "c24b2e37ae8218db772f5f337fb36990cc136b9285f23dad887e786a9916e72d"
+      },
+      "httpMetadata": {
+        "lastModified": "Tue, 01 Jan 1980 00:00:01 GMT",
+        "etag": "W/\"5e78c28daa7131b5ce3a73fcd1abdd42\""
+      },
+      "tlsErrorsIgnored": false,
+      "revision": "Living article; no immutable article revision exposed. Common token table expanded during this closure.",
+      "facts": [
+        "Standard uses surface roles and vibrant uses tertiary roles; selected roles are separately mapped.",
+        "Primary menu-item text, supporting text and trailing text are separate anatomy parts.",
+        "Expanded Common layout rows show a2dp gap,2dp group padding,44dp item height,16dp leading/trailing spaces,12dp between-elements space and20dp icons. These source units are not a verified CSS pixel-parity conversion.",
+        "Common typography rows show primary label14pt/20pt and supporting12pt/16pt.",
+        "Expanded Common table includes Horizontal and Horizontal icon-only shape/layout groups, despite the prose variant discussion focusing on vertical/baseline. Token presence alone does not define a required horizontal public interaction API.",
+        "Baseline availability is explicit; its own112–280dp width/4dp corner table must not be substituted for every Expressive value."
+      ],
+      "affects": [
+        "MNU-06",
+        "MNU-10",
+        "MNU-P02",
+        "MNU-P03"
+      ]
+    },
+    {
+      "requestedURL": "https://m3.material.io/components/menus/guidelines",
+      "finalURL": "https://m3.material.io/components/menus/guidelines",
+      "status": 200,
+      "requestedAt": "2026-11-28T23:51:27.724Z",
+      "articleReadyAt": "2026-11-28T23:51:29.264Z",
+      "completedAt": "2026-11-28T23:51:29.307Z",
+      "title": "Menus – Material Design 3",
+      "visibleBodyCharacters": 9520,
+      "readiness": {
+        "mainElements": 1,
+        "articleElements": 1,
+        "substantiveHeadings": [
+          "Menus",
+          "Usage",
+          "Color options",
+          "Opening menus",
+          "Menu groups",
+          "Context menus",
+          "Anatomy",
+          "Menu items",
+          "Gaps & dividers (optional)",
+          "Flexibility & slots",
+          "Placement",
+          "Submenus",
+          "Adaptive design",
+          "Compact breakpoints",
+          "Other breakpoints",
+          "Behavior",
+          "Appearing",
+          "Filtering",
+          "Scrolling",
+          "Selecting",
+          "Single- and multi-select menus",
+          "Focus",
+          "Density"
+        ],
+        "bodyTextSha256": "1e28889bf12a8fcb743c8a1a6e0f9fde0396db03622405217958543221eecb52"
+      },
+      "httpMetadata": {
+        "lastModified": "Tue, 01 Jan 1980 00:00:01 GMT",
+        "etag": "W/\"97d567274d60152c7df5d9f3da3da6b4\""
+      },
+      "tlsErrorsIgnored": false,
+      "revision": "Living article; immutable revision not exposed.",
+      "facts": [
+        "Placement should adapt to available space rather than crop the surface.",
+        "Menus can scroll; web grouping guidance uses dividers. Gaps are described as unavailable on web and unsuitable for scrolling. The library explicitly documents its requested grouped-web adaptation, so this is an adaptation boundary, not a new automatic defect.",
+        "Compact-screen sheet adaptation is optional guidance; density0 through-3 is web guidance.",
+        "Enter/exit motion links the popup to its trigger; dense desktop products may use instant opening. No fixed duration or universal zero-overshoot rule is specified here."
+      ],
+      "affects": [
+        "MNU-05",
+        "MNU-06",
+        "MNU-08",
+        "MNU-09",
+        "MNU-10"
+      ]
+    },
+    {
+      "requestedURL": "https://m3.material.io/components/menus/accessibility",
+      "finalURL": "https://m3.material.io/components/menus/accessibility",
+      "status": 200,
+      "requestedAt": "2026-11-28T23:51:29.307Z",
+      "articleReadyAt": "2026-11-28T23:51:30.757Z",
+      "completedAt": "2026-11-28T23:51:30.761Z",
+      "title": "Menus – Material Design 3",
+      "visibleBodyCharacters": 4122,
+      "readiness": {
+        "mainElements": 1,
+        "articleElements": 1,
+        "substantiveHeadings": [
+          "Menus",
+          "Use cases",
+          "Interaction & style",
+          "Flexibility & slots",
+          "Focus",
+          "Keyboard navigation",
+          "Interactability",
+          "Labeling elements"
+        ],
+        "bodyTextSha256": "83af82bf6f19c6fe0a84f88782875398721d37733e5fbe11f9d594f191d11ecc"
+      },
+      "httpMetadata": {
+        "lastModified": "Tue, 01 Jan 1980 00:00:01 GMT",
+        "etag": "W/\"bc8baefe22da5b143516d456cf205bac\""
+      },
+      "tlsErrorsIgnored": false,
+      "revision": "Living article; immutable revision not exposed.",
+      "facts": [
+        "Initial-focus prose names the first item and gives keyboard/assistive-technology rationale without explicitly qualifying pointer input.",
+        "Disabled items may receive focus but cannot select; dividers/gaps cannot receive focus.",
+        "Accessible label should match primary menu-item text; icons with text should be decorative. Combined with separate supporting/trailing anatomy, this supports distinguishing primary labels from descriptions, not an automatic WCAG verdict.",
+        "Keyboard/AT users should navigate, open, close and select. Arrow/typeahead and Escape behaviors are listed; application context controls focus after closing."
+      ],
+      "affects": [
+        "MNU-03",
+        "MNU-04",
+        "MNU-11",
+        "MNU-SC01",
+        "A-07"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "requestedURL": "https://raw.githubusercontent.com/androidx/androidx/33b3d2d28722bf91670634ab0e707192330de497/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/MenuTokens.kt",
+      "finalURL": "https://raw.githubusercontent.com/androidx/androidx/33b3d2d28722bf91670634ab0e707192330de497/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/MenuTokens.kt",
+      "status": 200,
+      "requestedAt": "2026-11-28T23:51:30.782Z",
+      "completedAt": "2026-11-28T23:51:31.156Z",
+      "revision": "33b3d2d28722bf91670634ab0e707192330de497",
+      "name": "androidx-MenuTokens.kt",
+      "bytes": 1611,
+      "sha256": "3accb63fef4e6d12477bdd5b2f77c776740ec79e0a8c765a3547305e6bcd846c",
+      "tlsValidation": true,
+      "kind": "official pinned AndroidX",
+      "facts": [
+        "Header identifies generated token version v0_210.",
+        "Maps the baseline container to SurfaceContainer, Level2 and CornerExtraSmall; these are not the current Expressive Common table."
+      ]
+    },
+    {
+      "requestedURL": "https://raw.githubusercontent.com/androidx/androidx/33b3d2d28722bf91670634ab0e707192330de497/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Menu.kt",
+      "finalURL": "https://raw.githubusercontent.com/androidx/androidx/33b3d2d28722bf91670634ab0e707192330de497/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Menu.kt",
+      "status": 200,
+      "requestedAt": "2026-11-28T23:51:31.156Z",
+      "completedAt": "2026-11-28T23:51:31.523Z",
+      "revision": "33b3d2d28722bf91670634ab0e707192330de497",
+      "name": "androidx-Menu.kt",
+      "bytes": 103876,
+      "sha256": "872e32157d99f077a48e3dc85552341e7721f4945b3339c1ba5f72f74b444825",
+      "tlsValidation": true,
+      "kind": "official pinned AndroidX",
+      "facts": [
+        "Both dropdown popup paths use FastSpatial for scale and FastEffects for alpha.",
+        "Pinned AndroidX scales uniformly between0.8 and1 and uses an anchor-relative transform origin; the library documents a different vertical-unfold web adaptation. This source is not evidence that native Firefox paint bands are intended."
+      ]
+    },
+    {
+      "requestedURL": "https://raw.githubusercontent.com/matraic/m3e/54bb59c2a8270dd6fde905b68761d3e968cad81a/packages/web/src/menu/MenuElement.ts",
+      "finalURL": "https://raw.githubusercontent.com/matraic/m3e/54bb59c2a8270dd6fde905b68761d3e968cad81a/packages/web/src/menu/MenuElement.ts",
+      "status": 200,
+      "requestedAt": "2026-11-28T23:51:31.524Z",
+      "completedAt": "2026-11-28T23:51:31.892Z",
+      "revision": "54bb59c2a8270dd6fde905b68761d3e968cad81a",
+      "name": "m3e-MenuElement.ts",
+      "bytes": 24561,
+      "sha256": "46b6344486d91ed81af0f1bf1b3501bac3d489ea5e6f72ba7682744bdcf2147e",
+      "tlsValidation": true,
+      "kind": "pinned third-party adaptation reference, not official Google",
+      "facts": [
+        "Defines standard/vibrant color variants, density, vertical scale motion and reduced-motion handling.",
+        "Provides adaptation provenance only; it cannot override official guidance or the library public contract."
+      ]
+    },
+    {
+      "requestedURL": "https://raw.githubusercontent.com/matraic/m3e/54bb59c2a8270dd6fde905b68761d3e968cad81a/packages/web/src/menu/MenuItemElementBase.ts",
+      "finalURL": "https://raw.githubusercontent.com/matraic/m3e/54bb59c2a8270dd6fde905b68761d3e968cad81a/packages/web/src/menu/MenuItemElementBase.ts",
+      "status": 200,
+      "requestedAt": "2026-11-28T23:51:31.892Z",
+      "completedAt": "2026-11-28T23:51:32.229Z",
+      "revision": "54bb59c2a8270dd6fde905b68761d3e968cad81a",
+      "name": "m3e-MenuItemElementBase.ts",
+      "bytes": 7708,
+      "sha256": "372d95ffcd962ba20235b0606a9486b2c0a98ce0adce4bc1c55e65b5ab4f38a4",
+      "tlsValidation": true,
+      "kind": "pinned third-party adaptation reference, not official Google",
+      "facts": [
+        "Uses44px base item geometry and selected/color/ripple presentation.",
+        "Does not establish the public React API or a WCAG exception."
+      ]
+    }
+  ],
+  "accessCorrection": "Previous text-tool JavaScript shells and web cache misses did not prove official sources unavailable. Exact MD3 articles and all4 pinned references are now verified accessible. Earlier access failures remain historical evidence only.",
+  "criteriaAndInterpretation": [
+    {
+      "id": "SC-ACCESS",
+      "kind": "mechanical access/exposure correction",
+      "changesRuntimeCriteria": false,
+      "componentRerunRequired": false
+    },
+    {
+      "id": "MNU-SC01",
+      "kind": "open source-conformance hypothesis",
+      "preparedAt": "2026-11-28T23:55:11.910Z",
+      "firstBoundedComponentUiCheckAt": "2026-11-28T23:55:12.059Z",
+      "originalExceptionAccuracy": "Original MNU-11 permits mouse-trigger focus retention; it does not explicitly approve container focus. The closure precheck phrase trigger/container was broader than the original and is corrected here, not adopted as an exception.",
+      "observation": "Fresh pointer open focuses role=menu in DOM and Chromium AX; no aria-activedescendant. One ArrowDown focuses first item. Fresh keyboard Enter focuses first item in DOM/AX.",
+      "competingExplanations": [
+        "A literal input-agnostic reading of Material initial-focus guidance expects first-item focus for pointer too.",
+        "Guidance rationale is keyboard/AT, and web pointer opening may intentionally focus the composite before first keyboard navigation. No authoritative pointer-specific exception was established."
+      ],
+      "status": "UNVERIFIED",
+      "nextCheck": "Maintainer/source clarification of intended modality scope, plus representative assistive-technology pointer-to-keyboard use if needed; do not force a generic DOM-only rule."
+    },
+    {
+      "id": "MNU-SC02",
+      "kind": "source/version/adaptation discrepancy",
+      "observation": "Current Common table group padding2dp differs from public documented and previously measured grouped padding4px.",
+      "competingExplanations": [
+        "A deliberate web/focus-target adaptation or different padding definition.",
+        "A living-source change since the design document access date.",
+        "An unrecorded styling/provenance discrepancy."
+      ],
+      "status": "UNVERIFIED",
+      "decision": "The explicit public4px criterion is preserved. Exact current-token conformance needs reconciliation; no newly relaxed2px criterion or automatic visual defect is introduced.",
+      "componentRerunRequired": false,
+      "retainedEvidence": "edge-checks.json already adequately measures4px.",
+      "ownerDisposition": "Deferred MenuGroup lead. Parent must wait for that independent owner initial discovery before exposure. No duplicate numeric defect filed under Menu."
+    }
+  ],
+  "boundedReruns": {
+    "cases": 2,
+    "browser": "Chromium 156.0.8078.4",
+    "evidence": "test-results/ui-review/2026-11-28/menu/source-focus-control.json",
+    "unchangedSuccessfulMatrixReplayed": false
+  },
+  "findingDelta": {
+    "added": [
+      "MNU-I02"
+    ],
+    "removed": [],
+    "confidenceOrSeverityChanges": [],
+    "strengthenedSources": [
+      "MNU-P01 contextual triggers",
+      "MNU-P02 expanded Horizontal token groups",
+      "MNU-P03 baseline availability"
+    ],
+    "remainingInvestigations": [
+      "MNU-I01 Firefox native-video bands: rendering vs capture unresolved; unrelated DialogActions similarity does not establish common cause.",
+      "A-07 MenuItem name/supporting/shortcut interpretation remains with independent child owner; actual AX primary name and separate description captured, no automatic WCAG claim.",
+      "MNU-I02 low/P3: concrete pointer-initial-focus source/modality decision; no confirmed functional/WCAG failure."
+    ],
+    "newConformanceUncertainties": [
+      "MNU-SC01 pointer-first focus modality",
+      "MNU-SC02 group-padding source/version/adaptation mapping"
+    ],
+    "countsBeforeClosure": {
+      "confirmed": 3,
+      "investigation": 1,
+      "proposal": 3
+    },
+    "countsAfterClosure": {
+      "confirmed": 3,
+      "investigation": 2,
+      "proposal": 3
+    }
+  },
+  "unknowns": [
+    "Living MD3 article immutable revision is not exposed;1980 Last-Modified is a server placeholder, not a publication date.",
+    "Some shape/elevation values are visual/reference cells rather than readable numeric text; complete token resolution and pixel parity were not established.",
+    "Figma remains uninspected; accessibility certification and physical/AT scope do not gain PASS from reference access.",
+    "Native Firefox paint/capture attribution and extreme0ms keyboard scheduling remain unresolved."
+  ],
+  "sourceImagesViewedLocalOnly": [
+    "test-results/ui-review/2026-11-28/menu/source-local-only/specs.reference.png",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/guidelines.reference.png",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/specs.common-expanded.png",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/guidelines.gap-web-reference.png"
+  ],
+  "recorderOrSelectorArtifacts": [
+    "First guidelines screenshot captured unpainted main content although substantive article text existed; later font/rAF/section capture supports text reading. It was never used as visual source parity.",
+    "An inline token-row probe hit duplicate text/tooltip strictness; corrected first-match probe succeeded. Neither is a product failure."
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/menu/source-local-only/accessibility.rendered.txt",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/androidx-Menu.kt",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/androidx-Menu.kt.headers",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/androidx-MenuTokens.kt",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/androidx-MenuTokens.kt.headers",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/details-access.json",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/guidelines.gap-web-reference.png",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/guidelines.reference.png",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/guidelines.rendered.txt",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/m3e-MenuElement.ts",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/m3e-MenuElement.ts.headers",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/m3e-MenuItemElementBase.ts",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/m3e-MenuItemElementBase.ts.headers",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/overview.rendered.txt",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/raw-access.json",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/specs.common-expanded.png",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/specs.common-expanded.txt",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/specs.reference.png",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/specs.rendered.txt",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/token-row-markup.json"
+  ],
+  "publicationBoundary": "Publish sanitized source-access-control.json and original library diagnostics as appropriate. Do not publish wholesale third-party article text, screenshots, downloaded source files or raw reference markup under source-local-only.",
+  "deferredOwnerLead": {
+    "owner": "MenuGroup",
+    "status": "deferred until independent discovery saved",
+    "url": "https://m3.material.io/components/menus/specs",
+    "exactTokenPath": [
+      "Menus - Common",
+      "Layout",
+      "Default",
+      "Menu group padding"
+    ],
+    "currentSourceValue": "2dp",
+    "retainedMeasuredEvidence": {
+      "path": "test-results/ui-review/2026-11-28/menu/edge-checks.json",
+      "selectorDescription": "cases.find(case.layout === 'grouped').geometry.groups[].padding",
+      "value": "4px"
+    },
+    "publishedContract": "docs/components/menu.md: each grouped surface retains4px content padding",
+    "disposition": "Source/version/definition/adaptation reconciliation lead; no confirmed numeric violation and no duplicate Menu finding."
+  }
+}

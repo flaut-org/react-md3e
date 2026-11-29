@@ -1,0 +1,2245 @@
+{
+  "startedAt": "2026-11-29T18:12:13.339Z",
+  "runs": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "scheme": "expressive",
+      "direction": "open",
+      "H": 150,
+      "rules": [
+        {
+          "id": "C-G1-panel-x",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-width",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-top",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "panel",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-following-flow",
+          "kind": "gap",
+          "target": "panel",
+          "other": "after",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-M1-height-envelope",
+          "kind": "range",
+          "target": "panel",
+          "metric": "height",
+          "min": 0,
+          "max": 165
+        },
+        {
+          "id": "C-G1-trigger-anchor",
+          "kind": "range",
+          "target": "trigger",
+          "metric": "y",
+          "min": 109.15625,
+          "max": 109.15625
+        }
+      ],
+      "actionAt": 402.5999999642372,
+      "actionVideoOffset": 0.5,
+      "recording": "raw/motion-chromium-expressive-open.json",
+      "frames": 53,
+      "visibleSamples": 49,
+      "intermediateSamples": 12,
+      "distinctIntermediateHeights": 12,
+      "heightRange": [
+        0,
+        152.25
+      ],
+      "opacityRange": [
+        0,
+        1
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 49
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 49
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 49
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 49
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 49
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 53
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 43.60000002384186,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "endpoint": {
+        "height": 150,
+        "hidden": false,
+        "expanded": "true",
+        "transition": "height 0.5s linear(0 0%, 0.0012 0.5%, 0.0054 1.1%, 0.0112 1.6%, 0.0205 2.2%, 0.046 3.4%, 0.0644 4.1%, 0.0851 4.8%, 0.1248 6%, 0.1762 7.4%, 0.2394 9%, 0.3995 12.9%, 0.4754 14.8%, 0.551 16.8%, 0.6176 18.7%, 0.6874 20.9%, 0.7492 23.1%, 0.8027 25.3%, 0.8502 27.6%, 0.8717 28.8%, 0.8928 30.1%, 0.9115 31.4%, 0.928 32.7%, 0.9571 35.5%, 0.9792 38.4%, 0.9953 41.5%, 1.0066 45%, 1.0131 49%, 1.0152 53.7%, 1.0029 79.4%, 0.9999 99.9%, 1 100%), opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "animations": []
+      },
+      "normalInterpolationAdequate": true,
+      "endpointOk": true,
+      "video": "videos/chromium-expressive.webm"
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "scheme": "expressive",
+      "direction": "close",
+      "H": 150,
+      "rules": [
+        {
+          "id": "C-G1-panel-x",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-width",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-top",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "panel",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-following-flow",
+          "kind": "gap",
+          "target": "panel",
+          "other": "after",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-M1-height-envelope",
+          "kind": "range",
+          "target": "panel",
+          "metric": "height",
+          "min": 0,
+          "max": 165
+        },
+        {
+          "id": "C-G1-trigger-anchor",
+          "kind": "range",
+          "target": "trigger",
+          "metric": "y",
+          "min": 109.15625,
+          "max": 109.15625
+        }
+      ],
+      "actionAt": 1319.8999999761581,
+      "actionVideoOffset": 1.418,
+      "recording": "raw/motion-chromium-expressive-close.json",
+      "frames": 53,
+      "visibleSamples": 35,
+      "intermediateSamples": 12,
+      "distinctIntermediateHeights": 12,
+      "heightRange": [
+        0,
+        150
+      ],
+      "opacityRange": [
+        0,
+        1
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 35
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 35
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 35
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 35
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 35
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 53
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 19.80000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "endpoint": {
+        "height": 0,
+        "hidden": true,
+        "expanded": "false",
+        "transition": "height 0.5s linear(0 0%, 0.0012 0.5%, 0.0054 1.1%, 0.0112 1.6%, 0.0205 2.2%, 0.046 3.4%, 0.0644 4.1%, 0.0851 4.8%, 0.1248 6%, 0.1762 7.4%, 0.2394 9%, 0.3995 12.9%, 0.4754 14.8%, 0.551 16.8%, 0.6176 18.7%, 0.6874 20.9%, 0.7492 23.1%, 0.8027 25.3%, 0.8502 27.6%, 0.8717 28.8%, 0.8928 30.1%, 0.9115 31.4%, 0.928 32.7%, 0.9571 35.5%, 0.9792 38.4%, 0.9953 41.5%, 1.0066 45%, 1.0131 49%, 1.0152 53.7%, 1.0029 79.4%, 0.9999 99.9%, 1 100%), opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "animations": []
+      },
+      "normalInterpolationAdequate": true,
+      "endpointOk": true,
+      "video": "videos/chromium-expressive.webm"
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "scheme": "expressive",
+      "direction": "interrupt",
+      "H": 150,
+      "rules": [
+        {
+          "id": "C-G1-panel-x",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-width",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-top",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "panel",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-following-flow",
+          "kind": "gap",
+          "target": "panel",
+          "other": "after",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-M1-height-envelope",
+          "kind": "range",
+          "target": "panel",
+          "metric": "height",
+          "min": 0,
+          "max": 165
+        },
+        {
+          "id": "C-G1-trigger-anchor",
+          "kind": "range",
+          "target": "trigger",
+          "metric": "y",
+          "min": 109.15625,
+          "max": 109.15625
+        }
+      ],
+      "actionAt": 2211,
+      "actionVideoOffset": 2.309,
+      "recording": "raw/motion-chromium-expressive-interrupt.json",
+      "frames": 67,
+      "visibleSamples": 63,
+      "intermediateSamples": 25,
+      "distinctIntermediateHeights": 23,
+      "heightRange": [
+        0,
+        152.109375
+      ],
+      "opacityRange": [
+        0,
+        1
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 63
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 63
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 63
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 63
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 63
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 67
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.700000047683716,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "endpoint": {
+        "height": 150,
+        "hidden": false,
+        "expanded": "true",
+        "transition": "height 0.5s linear(0 0%, 0.0012 0.5%, 0.0054 1.1%, 0.0112 1.6%, 0.0205 2.2%, 0.046 3.4%, 0.0644 4.1%, 0.0851 4.8%, 0.1248 6%, 0.1762 7.4%, 0.2394 9%, 0.3995 12.9%, 0.4754 14.8%, 0.551 16.8%, 0.6176 18.7%, 0.6874 20.9%, 0.7492 23.1%, 0.8027 25.3%, 0.8502 27.6%, 0.8717 28.8%, 0.8928 30.1%, 0.9115 31.4%, 0.928 32.7%, 0.9571 35.5%, 0.9792 38.4%, 0.9953 41.5%, 1.0066 45%, 1.0131 49%, 1.0152 53.7%, 1.0029 79.4%, 0.9999 99.9%, 1 100%), opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "animations": []
+      },
+      "normalInterpolationAdequate": true,
+      "endpointOk": true,
+      "video": "videos/chromium-expressive.webm"
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "scheme": "standard",
+      "direction": "open",
+      "H": 150,
+      "rules": [
+        {
+          "id": "C-G1-panel-x",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-width",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-top",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "panel",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-following-flow",
+          "kind": "gap",
+          "target": "panel",
+          "other": "after",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-M1-height-envelope",
+          "kind": "range",
+          "target": "panel",
+          "metric": "height",
+          "min": 0,
+          "max": 165
+        },
+        {
+          "id": "C-G1-trigger-anchor",
+          "kind": "range",
+          "target": "trigger",
+          "metric": "y",
+          "min": 109.15625,
+          "max": 109.15625
+        }
+      ],
+      "actionAt": 359.7999999523163,
+      "actionVideoOffset": 0.399,
+      "recording": "raw/motion-chromium-standard-open.json",
+      "frames": 53,
+      "visibleSamples": 49,
+      "intermediateSamples": 12,
+      "distinctIntermediateHeights": 12,
+      "heightRange": [
+        0,
+        150.203125
+      ],
+      "opacityRange": [
+        0,
+        1
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 49
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 49
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 49
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 49
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 49
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 53
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 41.59999996423721,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "endpoint": {
+        "height": 150,
+        "hidden": false,
+        "expanded": "true",
+        "transition": "height 0.5s linear(0 0%, 0.0014 0.4%, 0.0053 0.8%, 0.0115 1.2%, 0.0221 1.7%, 0.0356 2.2%, 0.0515 2.7%, 0.0936 3.8%, 0.1335 4.7%, 0.1817 5.7%, 0.3877 9.7%, 0.4858 11.7%, 0.5317 12.7%, 0.5752 13.7%, 0.6161 14.7%, 0.6542 15.7%, 0.7161 17.5%, 0.7722 19.4%, 0.8194 21.3%, 0.8604 23.3%, 0.8812 24.5%, 0.9008 25.8%, 0.9177 27.1%, 0.9322 28.4%, 0.9454 29.8%, 0.9572 31.3%, 0.9761 34.6%, 0.9884 38.1%, 0.9963 42.3%, 1.0003 47.4%, 1.0015 54.5%, 1 100%), opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "animations": []
+      },
+      "normalInterpolationAdequate": true,
+      "endpointOk": true,
+      "video": "videos/chromium-standard.webm"
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "scheme": "standard",
+      "direction": "close",
+      "H": 150,
+      "rules": [
+        {
+          "id": "C-G1-panel-x",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-width",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-top",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "panel",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-following-flow",
+          "kind": "gap",
+          "target": "panel",
+          "other": "after",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-M1-height-envelope",
+          "kind": "range",
+          "target": "panel",
+          "metric": "height",
+          "min": 0,
+          "max": 165
+        },
+        {
+          "id": "C-G1-trigger-anchor",
+          "kind": "range",
+          "target": "trigger",
+          "metric": "y",
+          "min": 109.15625,
+          "max": 109.15625
+        }
+      ],
+      "actionAt": 1253.5,
+      "actionVideoOffset": 1.293,
+      "recording": "raw/motion-chromium-standard-close.json",
+      "frames": 53,
+      "visibleSamples": 36,
+      "intermediateSamples": 12,
+      "distinctIntermediateHeights": 12,
+      "heightRange": [
+        0,
+        150
+      ],
+      "opacityRange": [
+        0,
+        1
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 36
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 36
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 36
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 36
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 36
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 53
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.600000023841858,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "endpoint": {
+        "height": 0,
+        "hidden": true,
+        "expanded": "false",
+        "transition": "height 0.5s linear(0 0%, 0.0014 0.4%, 0.0053 0.8%, 0.0115 1.2%, 0.0221 1.7%, 0.0356 2.2%, 0.0515 2.7%, 0.0936 3.8%, 0.1335 4.7%, 0.1817 5.7%, 0.3877 9.7%, 0.4858 11.7%, 0.5317 12.7%, 0.5752 13.7%, 0.6161 14.7%, 0.6542 15.7%, 0.7161 17.5%, 0.7722 19.4%, 0.8194 21.3%, 0.8604 23.3%, 0.8812 24.5%, 0.9008 25.8%, 0.9177 27.1%, 0.9322 28.4%, 0.9454 29.8%, 0.9572 31.3%, 0.9761 34.6%, 0.9884 38.1%, 0.9963 42.3%, 1.0003 47.4%, 1.0015 54.5%, 1 100%), opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "animations": []
+      },
+      "normalInterpolationAdequate": true,
+      "endpointOk": true,
+      "video": "videos/chromium-standard.webm"
+    },
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "scheme": "standard",
+      "direction": "interrupt",
+      "H": 150,
+      "rules": [
+        {
+          "id": "C-G1-panel-x",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-width",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-top",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "panel",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-following-flow",
+          "kind": "gap",
+          "target": "panel",
+          "other": "after",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-M1-height-envelope",
+          "kind": "range",
+          "target": "panel",
+          "metric": "height",
+          "min": 0,
+          "max": 165
+        },
+        {
+          "id": "C-G1-trigger-anchor",
+          "kind": "range",
+          "target": "trigger",
+          "metric": "y",
+          "min": 109.15625,
+          "max": 109.15625
+        }
+      ],
+      "actionAt": 2166,
+      "actionVideoOffset": 2.205,
+      "recording": "raw/motion-chromium-standard-interrupt.json",
+      "frames": 66,
+      "visibleSamples": 63,
+      "intermediateSamples": 25,
+      "distinctIntermediateHeights": 23,
+      "heightRange": [
+        0,
+        150.203125
+      ],
+      "opacityRange": [
+        0,
+        1
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 63
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 63
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 63
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 63
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 63
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 66
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.899999976158142,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "endpoint": {
+        "height": 150,
+        "hidden": false,
+        "expanded": "true",
+        "transition": "height 0.5s linear(0 0%, 0.0014 0.4%, 0.0053 0.8%, 0.0115 1.2%, 0.0221 1.7%, 0.0356 2.2%, 0.0515 2.7%, 0.0936 3.8%, 0.1335 4.7%, 0.1817 5.7%, 0.3877 9.7%, 0.4858 11.7%, 0.5317 12.7%, 0.5752 13.7%, 0.6161 14.7%, 0.6542 15.7%, 0.7161 17.5%, 0.7722 19.4%, 0.8194 21.3%, 0.8604 23.3%, 0.8812 24.5%, 0.9008 25.8%, 0.9177 27.1%, 0.9322 28.4%, 0.9454 29.8%, 0.9572 31.3%, 0.9761 34.6%, 0.9884 38.1%, 0.9963 42.3%, 1.0003 47.4%, 1.0015 54.5%, 1 100%), opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "animations": []
+      },
+      "normalInterpolationAdequate": true,
+      "endpointOk": true,
+      "video": "videos/chromium-standard.webm"
+    },
+    {
+      "engine": "chromium",
+      "scheme": "expressive",
+      "reduced": true,
+      "direction": "open",
+      "frames": 18,
+      "css": {
+        "height": 150,
+        "transition": "none",
+        "hidden": false,
+        "animations": 0
+      },
+      "recording": "raw/motion-chromium-reduced-open.json",
+      "truncated": false,
+      "maxGap": 39.200000047683716
+    },
+    {
+      "engine": "chromium",
+      "scheme": "expressive",
+      "reduced": true,
+      "direction": "close",
+      "frames": 18,
+      "css": {
+        "height": 0,
+        "transition": "none",
+        "hidden": true,
+        "animations": 0
+      },
+      "recording": "raw/motion-chromium-reduced-close.json",
+      "truncated": false,
+      "maxGap": 17.69999998807907
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "scheme": "expressive",
+      "direction": "open",
+      "H": 150,
+      "rules": [
+        {
+          "id": "C-G1-panel-x",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-width",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-top",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "panel",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-following-flow",
+          "kind": "gap",
+          "target": "panel",
+          "other": "after",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-M1-height-envelope",
+          "kind": "range",
+          "target": "panel",
+          "metric": "height",
+          "min": 0,
+          "max": 165
+        },
+        {
+          "id": "C-G1-trigger-anchor",
+          "kind": "range",
+          "target": "trigger",
+          "metric": "y",
+          "min": 110.16666412353516,
+          "max": 110.16666412353516
+        }
+      ],
+      "actionAt": 629,
+      "actionVideoOffset": 1.021,
+      "recording": "raw/motion-firefox-expressive-open.json",
+      "frames": 103,
+      "visibleSamples": 98,
+      "intermediateSamples": 24,
+      "distinctIntermediateHeights": 24,
+      "heightRange": [
+        0,
+        152.25
+      ],
+      "opacityRange": [
+        0,
+        1
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 98
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 98
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 98
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 98
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 98
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 103
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "endpoint": {
+        "height": 150,
+        "hidden": false,
+        "expanded": "true",
+        "transition": "height 0.5s linear(0 0%, 0.0012 0.5%, 0.0054 1.1%, 0.0112 1.6%, 0.0205 2.2%, 0.046 3.4%, 0.0644 4.1%, 0.0851 4.8%, 0.1248 6%, 0.1762 7.4%, 0.2394 9%, 0.3995 12.9%, 0.4754 14.8%, 0.551 16.8%, 0.6176 18.7%, 0.6874 20.9%, 0.7492 23.1%, 0.8027 25.3%, 0.8502 27.6%, 0.8717 28.8%, 0.8928 30.1%, 0.9115 31.4%, 0.928 32.7%, 0.9571 35.5%, 0.9792 38.4%, 0.9953 41.5%, 1.0066 45%, 1.0131 49%, 1.0152 53.7%, 1.0029 79.4%, 0.9999 99.9%, 1 100%), opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "animations": []
+      },
+      "normalInterpolationAdequate": true,
+      "endpointOk": true,
+      "video": "videos/firefox-expressive.webm"
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "scheme": "expressive",
+      "direction": "close",
+      "H": 150,
+      "rules": [
+        {
+          "id": "C-G1-panel-x",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-width",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-top",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "panel",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-following-flow",
+          "kind": "gap",
+          "target": "panel",
+          "other": "after",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-M1-height-envelope",
+          "kind": "range",
+          "target": "panel",
+          "metric": "height",
+          "min": 0,
+          "max": 165
+        },
+        {
+          "id": "C-G1-trigger-anchor",
+          "kind": "range",
+          "target": "trigger",
+          "metric": "y",
+          "min": 110.16666412353516,
+          "max": 110.16666412353516
+        }
+      ],
+      "actionAt": 1640,
+      "actionVideoOffset": 2.033,
+      "recording": "raw/motion-firefox-expressive-close.json",
+      "frames": 104,
+      "visibleSamples": 67,
+      "intermediateSamples": 24,
+      "distinctIntermediateHeights": 24,
+      "heightRange": [
+        0,
+        150
+      ],
+      "opacityRange": [
+        0,
+        1
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 67
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 67
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 67
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 67
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 67
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 104
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 11,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "endpoint": {
+        "height": 0,
+        "hidden": true,
+        "expanded": "false",
+        "transition": "height 0.5s linear(0 0%, 0.0012 0.5%, 0.0054 1.1%, 0.0112 1.6%, 0.0205 2.2%, 0.046 3.4%, 0.0644 4.1%, 0.0851 4.8%, 0.1248 6%, 0.1762 7.4%, 0.2394 9%, 0.3995 12.9%, 0.4754 14.8%, 0.551 16.8%, 0.6176 18.7%, 0.6874 20.9%, 0.7492 23.1%, 0.8027 25.3%, 0.8502 27.6%, 0.8717 28.8%, 0.8928 30.1%, 0.9115 31.4%, 0.928 32.7%, 0.9571 35.5%, 0.9792 38.4%, 0.9953 41.5%, 1.0066 45%, 1.0131 49%, 1.0152 53.7%, 1.0029 79.4%, 0.9999 99.9%, 1 100%), opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "animations": []
+      },
+      "normalInterpolationAdequate": true,
+      "endpointOk": true,
+      "video": "videos/firefox-expressive.webm"
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "scheme": "expressive",
+      "direction": "interrupt",
+      "H": 150,
+      "rules": [
+        {
+          "id": "C-G1-panel-x",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-width",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-top",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "panel",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-following-flow",
+          "kind": "gap",
+          "target": "panel",
+          "other": "after",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-M1-height-envelope",
+          "kind": "range",
+          "target": "panel",
+          "metric": "height",
+          "min": 0,
+          "max": 165
+        },
+        {
+          "id": "C-G1-trigger-anchor",
+          "kind": "range",
+          "target": "trigger",
+          "metric": "y",
+          "min": 110.16666412353516,
+          "max": 110.16666412353516
+        }
+      ],
+      "actionAt": 2642,
+      "actionVideoOffset": 3.033,
+      "recording": "raw/motion-firefox-expressive-interrupt.json",
+      "frames": 132,
+      "visibleSamples": 127,
+      "intermediateSamples": 52,
+      "distinctIntermediateHeights": 51,
+      "heightRange": [
+        0,
+        152.1999969482422
+      ],
+      "opacityRange": [
+        0,
+        1
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 127
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 127
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 127
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 127
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 127
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 132
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 13,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "endpoint": {
+        "height": 150,
+        "hidden": false,
+        "expanded": "true",
+        "transition": "height 0.5s linear(0 0%, 0.0012 0.5%, 0.0054 1.1%, 0.0112 1.6%, 0.0205 2.2%, 0.046 3.4%, 0.0644 4.1%, 0.0851 4.8%, 0.1248 6%, 0.1762 7.4%, 0.2394 9%, 0.3995 12.9%, 0.4754 14.8%, 0.551 16.8%, 0.6176 18.7%, 0.6874 20.9%, 0.7492 23.1%, 0.8027 25.3%, 0.8502 27.6%, 0.8717 28.8%, 0.8928 30.1%, 0.9115 31.4%, 0.928 32.7%, 0.9571 35.5%, 0.9792 38.4%, 0.9953 41.5%, 1.0066 45%, 1.0131 49%, 1.0152 53.7%, 1.0029 79.4%, 0.9999 99.9%, 1 100%), opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "animations": []
+      },
+      "normalInterpolationAdequate": true,
+      "endpointOk": true,
+      "video": "videos/firefox-expressive.webm"
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "scheme": "standard",
+      "direction": "open",
+      "H": 150,
+      "rules": [
+        {
+          "id": "C-G1-panel-x",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-width",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-top",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "panel",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-following-flow",
+          "kind": "gap",
+          "target": "panel",
+          "other": "after",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-M1-height-envelope",
+          "kind": "range",
+          "target": "panel",
+          "metric": "height",
+          "min": 0,
+          "max": 165
+        },
+        {
+          "id": "C-G1-trigger-anchor",
+          "kind": "range",
+          "target": "trigger",
+          "metric": "y",
+          "min": 110.16666412353516,
+          "max": 110.16666412353516
+        }
+      ],
+      "actionAt": 479,
+      "actionVideoOffset": 0.592,
+      "recording": "raw/motion-firefox-standard-open.json",
+      "frames": 104,
+      "visibleSamples": 98,
+      "intermediateSamples": 24,
+      "distinctIntermediateHeights": 24,
+      "heightRange": [
+        0,
+        150.21665954589844
+      ],
+      "opacityRange": [
+        0,
+        1
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 98
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 98
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 98
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 98
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 98
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 104
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "endpoint": {
+        "height": 150,
+        "hidden": false,
+        "expanded": "true",
+        "transition": "height 0.5s linear(0 0%, 0.0014 0.4%, 0.0053 0.8%, 0.0115 1.2%, 0.0221 1.7%, 0.0356 2.2%, 0.0515 2.7%, 0.0936 3.8%, 0.1335 4.7%, 0.1817 5.7%, 0.3877 9.7%, 0.4858 11.7%, 0.5317 12.7%, 0.5752 13.7%, 0.6161 14.7%, 0.6542 15.7%, 0.7161 17.5%, 0.7722 19.4%, 0.8194 21.3%, 0.8604 23.3%, 0.8812 24.5%, 0.9008 25.8%, 0.9177 27.1%, 0.9322 28.4%, 0.9454 29.8%, 0.9572 31.3%, 0.9761 34.6%, 0.9884 38.1%, 0.9963 42.3%, 1.0003 47.4%, 1.0015 54.5%, 1 100%), opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "animations": []
+      },
+      "normalInterpolationAdequate": true,
+      "endpointOk": true,
+      "video": "videos/firefox-standard.webm"
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "scheme": "standard",
+      "direction": "close",
+      "H": 150,
+      "rules": [
+        {
+          "id": "C-G1-panel-x",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-width",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-top",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "panel",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-following-flow",
+          "kind": "gap",
+          "target": "panel",
+          "other": "after",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-M1-height-envelope",
+          "kind": "range",
+          "target": "panel",
+          "metric": "height",
+          "min": 0,
+          "max": 165
+        },
+        {
+          "id": "C-G1-trigger-anchor",
+          "kind": "range",
+          "target": "trigger",
+          "metric": "y",
+          "min": 110.16666412353516,
+          "max": 110.16666412353516
+        }
+      ],
+      "actionAt": 1500,
+      "actionVideoOffset": 1.614,
+      "recording": "raw/motion-firefox-standard-close.json",
+      "frames": 103,
+      "visibleSamples": 67,
+      "intermediateSamples": 24,
+      "distinctIntermediateHeights": 24,
+      "heightRange": [
+        0,
+        150
+      ],
+      "opacityRange": [
+        0,
+        1
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 67
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 67
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 67
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 67
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 67
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 103
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 10,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "endpoint": {
+        "height": 0,
+        "hidden": true,
+        "expanded": "false",
+        "transition": "height 0.5s linear(0 0%, 0.0014 0.4%, 0.0053 0.8%, 0.0115 1.2%, 0.0221 1.7%, 0.0356 2.2%, 0.0515 2.7%, 0.0936 3.8%, 0.1335 4.7%, 0.1817 5.7%, 0.3877 9.7%, 0.4858 11.7%, 0.5317 12.7%, 0.5752 13.7%, 0.6161 14.7%, 0.6542 15.7%, 0.7161 17.5%, 0.7722 19.4%, 0.8194 21.3%, 0.8604 23.3%, 0.8812 24.5%, 0.9008 25.8%, 0.9177 27.1%, 0.9322 28.4%, 0.9454 29.8%, 0.9572 31.3%, 0.9761 34.6%, 0.9884 38.1%, 0.9963 42.3%, 1.0003 47.4%, 1.0015 54.5%, 1 100%), opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "animations": []
+      },
+      "normalInterpolationAdequate": true,
+      "endpointOk": true,
+      "video": "videos/firefox-standard.webm"
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "scheme": "standard",
+      "direction": "interrupt",
+      "H": 150,
+      "rules": [
+        {
+          "id": "C-G1-panel-x",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-width",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-top",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "panel",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-following-flow",
+          "kind": "gap",
+          "target": "panel",
+          "other": "after",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-M1-height-envelope",
+          "kind": "range",
+          "target": "panel",
+          "metric": "height",
+          "min": 0,
+          "max": 165
+        },
+        {
+          "id": "C-G1-trigger-anchor",
+          "kind": "range",
+          "target": "trigger",
+          "metric": "y",
+          "min": 110.16666412353516,
+          "max": 110.16666412353516
+        }
+      ],
+      "actionAt": 2492,
+      "actionVideoOffset": 2.606,
+      "recording": "raw/motion-firefox-standard-interrupt.json",
+      "frames": 131,
+      "visibleSamples": 126,
+      "intermediateSamples": 50,
+      "distinctIntermediateHeights": 48,
+      "heightRange": [
+        0,
+        150.21665954589844
+      ],
+      "opacityRange": [
+        0,
+        1
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 126
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 126
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 126
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 126
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 126
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 131
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 13,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "endpoint": {
+        "height": 150,
+        "hidden": false,
+        "expanded": "true",
+        "transition": "height 0.5s linear(0 0%, 0.0014 0.4%, 0.0053 0.8%, 0.0115 1.2%, 0.0221 1.7%, 0.0356 2.2%, 0.0515 2.7%, 0.0936 3.8%, 0.1335 4.7%, 0.1817 5.7%, 0.3877 9.7%, 0.4858 11.7%, 0.5317 12.7%, 0.5752 13.7%, 0.6161 14.7%, 0.6542 15.7%, 0.7161 17.5%, 0.7722 19.4%, 0.8194 21.3%, 0.8604 23.3%, 0.8812 24.5%, 0.9008 25.8%, 0.9177 27.1%, 0.9322 28.4%, 0.9454 29.8%, 0.9572 31.3%, 0.9761 34.6%, 0.9884 38.1%, 0.9963 42.3%, 1.0003 47.4%, 1.0015 54.5%, 1 100%), opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "animations": []
+      },
+      "normalInterpolationAdequate": true,
+      "endpointOk": true,
+      "video": "videos/firefox-standard.webm"
+    },
+    {
+      "engine": "firefox",
+      "scheme": "expressive",
+      "reduced": true,
+      "direction": "open",
+      "frames": 34,
+      "css": {
+        "height": 150,
+        "transition": "none",
+        "hidden": false,
+        "animations": 0
+      },
+      "recording": "raw/motion-firefox-reduced-open.json",
+      "truncated": false,
+      "maxGap": 11
+    },
+    {
+      "engine": "firefox",
+      "scheme": "expressive",
+      "reduced": true,
+      "direction": "close",
+      "frames": 33,
+      "css": {
+        "height": 0,
+        "transition": "none",
+        "hidden": true,
+        "animations": 0
+      },
+      "recording": "raw/motion-firefox-reduced-close.json",
+      "truncated": false,
+      "maxGap": 10
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "scheme": "expressive",
+      "direction": "open",
+      "H": 156,
+      "rules": [
+        {
+          "id": "C-G1-panel-x",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-width",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-top",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "panel",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-following-flow",
+          "kind": "gap",
+          "target": "panel",
+          "other": "after",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-M1-height-envelope",
+          "kind": "range",
+          "target": "panel",
+          "metric": "height",
+          "min": 0,
+          "max": 171.60000000000002
+        },
+        {
+          "id": "C-G1-trigger-anchor",
+          "kind": "range",
+          "target": "trigger",
+          "metric": "y",
+          "min": 115.15625,
+          "max": 115.15625
+        }
+      ],
+      "actionAt": 592,
+      "actionVideoOffset": 0.787,
+      "recording": "raw/motion-webkit-expressive-open.json",
+      "frames": 54,
+      "visibleSamples": 49,
+      "intermediateSamples": 12,
+      "distinctIntermediateHeights": 12,
+      "heightRange": [
+        0,
+        158.265625
+      ],
+      "opacityRange": [
+        0,
+        1
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 49
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 49
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 49
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 49
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 49
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 54
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 24,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "endpoint": {
+        "height": 156,
+        "hidden": false,
+        "expanded": "true",
+        "transition": "height 0.5s linear(0 0%, 0.0012 0.5%, 0.0054 1.1%, 0.0112 1.6%, 0.0205 2.2%, 0.046 3.4%, 0.0644 4.1%, 0.0851 4.8%, 0.1248 6%, 0.1762 7.4%, 0.2394 9%, 0.3995 12.9%, 0.4754 14.8%, 0.551 16.8%, 0.6176 18.7%, 0.6874 20.9%, 0.7492 23.1%, 0.8027 25.3%, 0.8502 27.6%, 0.8717 28.8%, 0.8928 30.1%, 0.9115 31.4%, 0.928 32.7%, 0.9571 35.5%, 0.9792 38.4%, 0.9953 41.5%, 1.0066 45%, 1.0131 49%, 1.0152 53.7%, 1.0029 79.4%, 0.9999 99.9%, 1 100%), opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "animations": []
+      },
+      "normalInterpolationAdequate": true,
+      "endpointOk": true,
+      "video": "videos/webkit-expressive.webm"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "scheme": "expressive",
+      "direction": "close",
+      "H": 156,
+      "rules": [
+        {
+          "id": "C-G1-panel-x",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-width",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-top",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "panel",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-following-flow",
+          "kind": "gap",
+          "target": "panel",
+          "other": "after",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-M1-height-envelope",
+          "kind": "range",
+          "target": "panel",
+          "metric": "height",
+          "min": 0,
+          "max": 171.60000000000002
+        },
+        {
+          "id": "C-G1-trigger-anchor",
+          "kind": "range",
+          "target": "trigger",
+          "metric": "y",
+          "min": 115.15625,
+          "max": 115.15625
+        }
+      ],
+      "actionAt": 1540,
+      "actionVideoOffset": 1.734,
+      "recording": "raw/motion-webkit-expressive-close.json",
+      "frames": 54,
+      "visibleSamples": 36,
+      "intermediateSamples": 12,
+      "distinctIntermediateHeights": 12,
+      "heightRange": [
+        0,
+        156
+      ],
+      "opacityRange": [
+        0,
+        1
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 36
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 36
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 36
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 36
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 36
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 54
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 24,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "endpoint": {
+        "height": 0,
+        "hidden": true,
+        "expanded": "false",
+        "transition": "height 0.5s linear(0 0%, 0.0012 0.5%, 0.0054 1.1%, 0.0112 1.6%, 0.0205 2.2%, 0.046 3.4%, 0.0644 4.1%, 0.0851 4.8%, 0.1248 6%, 0.1762 7.4%, 0.2394 9%, 0.3995 12.9%, 0.4754 14.8%, 0.551 16.8%, 0.6176 18.7%, 0.6874 20.9%, 0.7492 23.1%, 0.8027 25.3%, 0.8502 27.6%, 0.8717 28.8%, 0.8928 30.1%, 0.9115 31.4%, 0.928 32.7%, 0.9571 35.5%, 0.9792 38.4%, 0.9953 41.5%, 1.0066 45%, 1.0131 49%, 1.0152 53.7%, 1.0029 79.4%, 0.9999 99.9%, 1 100%), opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "animations": []
+      },
+      "normalInterpolationAdequate": true,
+      "endpointOk": true,
+      "video": "videos/webkit-expressive.webm"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "scheme": "expressive",
+      "direction": "interrupt",
+      "H": 156,
+      "rules": [
+        {
+          "id": "C-G1-panel-x",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-width",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-top",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "panel",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-following-flow",
+          "kind": "gap",
+          "target": "panel",
+          "other": "after",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-M1-height-envelope",
+          "kind": "range",
+          "target": "panel",
+          "metric": "height",
+          "min": 0,
+          "max": 171.60000000000002
+        },
+        {
+          "id": "C-G1-trigger-anchor",
+          "kind": "range",
+          "target": "trigger",
+          "metric": "y",
+          "min": 115.15625,
+          "max": 115.15625
+        }
+      ],
+      "actionAt": 2444,
+      "actionVideoOffset": 2.639,
+      "recording": "raw/motion-webkit-expressive-interrupt.json",
+      "frames": 70,
+      "visibleSamples": 65,
+      "intermediateSamples": 27,
+      "distinctIntermediateHeights": 25,
+      "heightRange": [
+        0,
+        158.09375
+      ],
+      "opacityRange": [
+        0,
+        1
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 65
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 65
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 65
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 65
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 65
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 70
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 23,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "endpoint": {
+        "height": 156,
+        "hidden": false,
+        "expanded": "true",
+        "transition": "height 0.5s linear(0 0%, 0.0012 0.5%, 0.0054 1.1%, 0.0112 1.6%, 0.0205 2.2%, 0.046 3.4%, 0.0644 4.1%, 0.0851 4.8%, 0.1248 6%, 0.1762 7.4%, 0.2394 9%, 0.3995 12.9%, 0.4754 14.8%, 0.551 16.8%, 0.6176 18.7%, 0.6874 20.9%, 0.7492 23.1%, 0.8027 25.3%, 0.8502 27.6%, 0.8717 28.8%, 0.8928 30.1%, 0.9115 31.4%, 0.928 32.7%, 0.9571 35.5%, 0.9792 38.4%, 0.9953 41.5%, 1.0066 45%, 1.0131 49%, 1.0152 53.7%, 1.0029 79.4%, 0.9999 99.9%, 1 100%), opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "animations": []
+      },
+      "normalInterpolationAdequate": true,
+      "endpointOk": true,
+      "video": "videos/webkit-expressive.webm"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "scheme": "standard",
+      "direction": "open",
+      "H": 156,
+      "rules": [
+        {
+          "id": "C-G1-panel-x",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-width",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-top",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "panel",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-following-flow",
+          "kind": "gap",
+          "target": "panel",
+          "other": "after",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-M1-height-envelope",
+          "kind": "range",
+          "target": "panel",
+          "metric": "height",
+          "min": 0,
+          "max": 171.60000000000002
+        },
+        {
+          "id": "C-G1-trigger-anchor",
+          "kind": "range",
+          "target": "trigger",
+          "metric": "y",
+          "min": 115.15625,
+          "max": 115.15625
+        }
+      ],
+      "actionAt": 562,
+      "actionVideoOffset": 0.72,
+      "recording": "raw/motion-webkit-standard-open.json",
+      "frames": 52,
+      "visibleSamples": 47,
+      "intermediateSamples": 10,
+      "distinctIntermediateHeights": 10,
+      "heightRange": [
+        0,
+        156.21875
+      ],
+      "opacityRange": [
+        0,
+        1
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 47
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 47
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 47
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 47
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 47
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 52
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 52,
+        "truncated": false,
+        "samplingAdequate": false
+      },
+      "endpoint": {
+        "height": 156,
+        "hidden": false,
+        "expanded": "true",
+        "transition": "height 0.5s linear(0 0%, 0.0014 0.4%, 0.0053 0.8%, 0.0115 1.2%, 0.0221 1.7%, 0.0356 2.2%, 0.0515 2.7%, 0.0936 3.8%, 0.1335 4.7%, 0.1817 5.7%, 0.3877 9.7%, 0.4858 11.7%, 0.5317 12.7%, 0.5752 13.7%, 0.6161 14.7%, 0.6542 15.7%, 0.7161 17.5%, 0.7722 19.4%, 0.8194 21.3%, 0.8604 23.3%, 0.8812 24.5%, 0.9008 25.8%, 0.9177 27.1%, 0.9322 28.4%, 0.9454 29.8%, 0.9572 31.3%, 0.9761 34.6%, 0.9884 38.1%, 0.9963 42.3%, 1.0003 47.4%, 1.0015 54.5%, 1 100%), opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "animations": []
+      },
+      "normalInterpolationAdequate": true,
+      "endpointOk": true,
+      "video": "videos/webkit-standard.webm"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "scheme": "standard",
+      "direction": "close",
+      "H": 156,
+      "rules": [
+        {
+          "id": "C-G1-panel-x",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-width",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-top",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "panel",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-following-flow",
+          "kind": "gap",
+          "target": "panel",
+          "other": "after",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-M1-height-envelope",
+          "kind": "range",
+          "target": "panel",
+          "metric": "height",
+          "min": 0,
+          "max": 171.60000000000002
+        },
+        {
+          "id": "C-G1-trigger-anchor",
+          "kind": "range",
+          "target": "trigger",
+          "metric": "y",
+          "min": 115.15625,
+          "max": 115.15625
+        }
+      ],
+      "actionAt": 1470,
+      "actionVideoOffset": 1.627,
+      "recording": "raw/motion-webkit-standard-close.json",
+      "frames": 54,
+      "visibleSamples": 36,
+      "intermediateSamples": 12,
+      "distinctIntermediateHeights": 12,
+      "heightRange": [
+        0,
+        156
+      ],
+      "opacityRange": [
+        0,
+        1
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 36
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 36
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 36
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 36
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 36
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 54
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 23,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "endpoint": {
+        "height": 0,
+        "hidden": true,
+        "expanded": "false",
+        "transition": "height 0.5s linear(0 0%, 0.0014 0.4%, 0.0053 0.8%, 0.0115 1.2%, 0.0221 1.7%, 0.0356 2.2%, 0.0515 2.7%, 0.0936 3.8%, 0.1335 4.7%, 0.1817 5.7%, 0.3877 9.7%, 0.4858 11.7%, 0.5317 12.7%, 0.5752 13.7%, 0.6161 14.7%, 0.6542 15.7%, 0.7161 17.5%, 0.7722 19.4%, 0.8194 21.3%, 0.8604 23.3%, 0.8812 24.5%, 0.9008 25.8%, 0.9177 27.1%, 0.9322 28.4%, 0.9454 29.8%, 0.9572 31.3%, 0.9761 34.6%, 0.9884 38.1%, 0.9963 42.3%, 1.0003 47.4%, 1.0015 54.5%, 1 100%), opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "animations": []
+      },
+      "normalInterpolationAdequate": true,
+      "endpointOk": true,
+      "video": "videos/webkit-standard.webm"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "scheme": "standard",
+      "direction": "interrupt",
+      "H": 156,
+      "rules": [
+        {
+          "id": "C-G1-panel-x",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "x",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-width",
+          "kind": "relative",
+          "target": "panel",
+          "other": "root",
+          "metric": "width",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-panel-top",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "panel",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-G1-following-flow",
+          "kind": "gap",
+          "target": "panel",
+          "other": "after",
+          "axis": "y",
+          "min": 0,
+          "max": 0
+        },
+        {
+          "id": "C-M1-height-envelope",
+          "kind": "range",
+          "target": "panel",
+          "metric": "height",
+          "min": 0,
+          "max": 171.60000000000002
+        },
+        {
+          "id": "C-G1-trigger-anchor",
+          "kind": "range",
+          "target": "trigger",
+          "metric": "y",
+          "min": 115.15625,
+          "max": 115.15625
+        }
+      ],
+      "actionAt": 2362,
+      "actionVideoOffset": 2.52,
+      "recording": "raw/motion-webkit-standard-interrupt.json",
+      "frames": 72,
+      "visibleSamples": 66,
+      "intermediateSamples": 28,
+      "distinctIntermediateHeights": 26,
+      "heightRange": [
+        0,
+        156.203125
+      ],
+      "opacityRange": [
+        0,
+        1
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "C-G1-panel-x",
+            "samples": 66
+          },
+          {
+            "rule": "C-G1-panel-width",
+            "samples": 66
+          },
+          {
+            "rule": "C-G1-panel-top",
+            "samples": 66
+          },
+          {
+            "rule": "C-G1-following-flow",
+            "samples": 66
+          },
+          {
+            "rule": "C-M1-height-envelope",
+            "samples": 66
+          },
+          {
+            "rule": "C-G1-trigger-anchor",
+            "samples": 72
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 24,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "endpoint": {
+        "height": 156,
+        "hidden": false,
+        "expanded": "true",
+        "transition": "height 0.5s linear(0 0%, 0.0014 0.4%, 0.0053 0.8%, 0.0115 1.2%, 0.0221 1.7%, 0.0356 2.2%, 0.0515 2.7%, 0.0936 3.8%, 0.1335 4.7%, 0.1817 5.7%, 0.3877 9.7%, 0.4858 11.7%, 0.5317 12.7%, 0.5752 13.7%, 0.6161 14.7%, 0.6542 15.7%, 0.7161 17.5%, 0.7722 19.4%, 0.8194 21.3%, 0.8604 23.3%, 0.8812 24.5%, 0.9008 25.8%, 0.9177 27.1%, 0.9322 28.4%, 0.9454 29.8%, 0.9572 31.3%, 0.9761 34.6%, 0.9884 38.1%, 0.9963 42.3%, 1.0003 47.4%, 1.0015 54.5%, 1 100%), opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)",
+        "animations": []
+      },
+      "normalInterpolationAdequate": true,
+      "endpointOk": true,
+      "video": "videos/webkit-standard.webm"
+    },
+    {
+      "engine": "webkit",
+      "scheme": "expressive",
+      "reduced": true,
+      "direction": "open",
+      "frames": 19,
+      "css": {
+        "height": 156,
+        "transition": "none",
+        "hidden": false,
+        "animations": 0
+      },
+      "recording": "raw/motion-webkit-reduced-open.json",
+      "truncated": false,
+      "maxGap": 22
+    },
+    {
+      "engine": "webkit",
+      "scheme": "expressive",
+      "reduced": true,
+      "direction": "close",
+      "frames": 20,
+      "css": {
+        "height": 0,
+        "transition": "none",
+        "hidden": true,
+        "animations": 0
+      },
+      "recording": "raw/motion-webkit-reduced-close.json",
+      "truncated": false,
+      "maxGap": 18
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-11-29T18:12:40.697Z"
+}

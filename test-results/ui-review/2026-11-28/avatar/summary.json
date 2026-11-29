@@ -1,0 +1,299 @@
+{
+  "component": "Avatar",
+  "slug": "avatar",
+  "overallResult": "FAIL",
+  "reviewer": "Dedicated independent Avatar UI QA agent",
+  "discoverySavedAt": "2026-11-28T21:43:03.198Z",
+  "firstUiCheckAt": "2026-11-28T21:46:08.228Z",
+  "completedAt": "2026-11-29T00:25:00.813Z",
+  "worktree": "/Users/abriginets/react-md3e",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "browsers": [
+    {
+      "name": "Chromium",
+      "version": "156.0.8078.4",
+      "executed": [
+        "normal",
+        "reduced",
+        "emulated touch",
+        "forced colors",
+        "SSR/no-JS",
+        "hydration",
+        "streaming",
+        "native video"
+      ]
+    },
+    {
+      "name": "Firefox",
+      "version": "157.0",
+      "executed": [
+        "normal",
+        "reduced",
+        "SSR/no-JS",
+        "hydration"
+      ],
+      "environmentWorkaround": "CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-avatar for this spawned browser only"
+    },
+    {
+      "name": "WebKit",
+      "version": "27.2",
+      "executed": [
+        "normal",
+        "reduced",
+        "SSR/no-JS",
+        "hydration"
+      ]
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": "AV-N1 root hidden fails; AV-S1/S2 fallback/lifecycle/srcSet/ref/callback checks pass in all six engine-motion runs."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": "AV-N1 repeated native hidden toggling fails in minimal consumer; rapid source replacement/recovery and passive focus pass."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": "AV-N1 visible hidden avatars confirmed in viewed minimal images; ordinary size/shape/crop/fallback images inspected in all3 engines. Bounded enlargement followupAV-E4/AV-F02 also fails in all3 engines; see enlargement-control.json."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "PASS",
+      "evidence": "AV-M1 stationary source-swap contract:6 complete actual-rectangle recordings,0 sampled violations,15–36 frames, max rAF gaps11–45.2ms; normal/reduced poses and native video frames viewed. No geometric animation is promised or observed; interpolation/overshoot requirement N/A."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": "AV-L1 source-only box and sibling alignment pass; hidden root incorrectly retains40×40 allocation. Bounded enlargement followupAV-E4/AV-F02 also fails in all3 engines; see enlargement-control.json."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": "AV-N1 hidden avatars remain in browser role snapshot; AV-A1 names/decorative suppression and six axe scans plus touch scoped scan pass. Physical AT unverified. AV-E3 standalone/native zoom policy remainsUNVERIFIED; newAV-F02 is a derived visual/identity finding, not universal WCAG1.4.4 failure."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "evidence": "AV-I1 passive Avatar excluded from sequential focus; native equivalence control passes all3 engines. WebKit plain Tab differs from button-order assumption; retained initial failures and justified oracle correction."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": "AV-I1 Chromium emulated390×844 touch: actual viewport390, explicit root callback once, source-control tap successful. Physical device unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "evidence": "AV-G1/L1 default sizes retained in constrained120px flex parent and320px RTL viewport;390px mobile CSS viewport confirmed; no document horizontal overflow. Full browser zoom unverified. FollowupAV-E4/AV-F02: true root200 glyph scaling exposes nearly invisible wrappedAB in ListItem32/40px masks; prior wrapper200 did not enlarge Avatar glyphs. Native browser zoom remains unverified."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": "AV-N1 native visibility contract fails; named Avatar within Dialog→Popover, List default40px and nested theme composition pass. Source replacement while nested overlay open unexecuted. Bounded enlargement followupAV-E4/AV-F02 also fails in all3 engines; see enlargement-control.json."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidence": "AV-V1 Avatar own light/dark/nested theme colors correct in all3 engines; initial contrast6.07:1 and dark6.04:1; Chromium forced-colors1px boundary visually inspected. Unrelated List surface observation routed unconfirmed to parent."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": "AV-G1/X1 actual RTL320px in all3 engines; Chromium touch390px native panel viewed. Avatar's own geometry/contents preserved."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "AV-X1 production Next /selection-controls no-JS HTML/image-src and hydrated image in all3 engines; initials/images retained documented dimensions; no hydration/page errors. Prehydration native event replay is not promised."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": "AV-X1 actual server-owned Next page imports Avatar from built public package, passive initials render without JS, Chromium streamed Avatar40px. Built wrapper lacks use-client; private image branch retains directive. Native Node export graph/import was not independently executed."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": "AV-N1 reproduced in Chromium156.0.8078.4/Firefox157.0/WebKit27.2; remaining finite core matrix passes after native-keyboard oracle control. macOS only. Bounded enlargement followupAV-E4/AV-F02 also fails in all3 engines; see enlargement-control.json."
+    }
+  ],
+  "findingsCount": 2,
+  "findingsBySeverity": {
+    "medium": 2
+  },
+  "findingsByConfidence": {
+    "confirmed": 2
+  },
+  "findingIds": [
+    "AV-F01",
+    "AV-F02"
+  ],
+  "finiteMatrix": {
+    "mainChecks": 241,
+    "mainContexts": 6,
+    "originalFailures": {
+      "nativeHidden": 6,
+      "invalidWebKitNextButtonOracle": 2
+    },
+    "nativeControlContexts": 3,
+    "axeViolations": 0,
+    "motion": {
+      "frames": [
+        36,
+        20,
+        30,
+        30,
+        18,
+        15
+      ],
+      "maxFrameGapMs": [
+        45.2,
+        44.6,
+        13,
+        11,
+        18,
+        17
+      ],
+      "sampledViolations": 0,
+      "truncated": false,
+      "samplingAdequate": true,
+      "contract": "Stationary square/image/neighbor during source-only transitions. Geometric interpolation not promised or observed."
+    }
+  },
+  "methodologyGaps": [
+    "Native prop forwarding tests must compare meaningful behavior against equivalent native elements, including hidden, rather than attribute presence alone.",
+    "Browser-native keyboard preferences require native sequence controls; hardcoded next-button expectations produced false failures on WebKit/macOS.",
+    "Image error fixtures need undecodable content; HTTP404 with valid SVG loaded in both Avatar and native img.",
+    "Ad-hoc diagnostics need syntax checking, bounded waits, and distinct preference/spatial metadata fields.",
+    "Current central seed registry has no applicable Avatar requirement IDs; existing Avatar tests omit native hidden, srcSet-only, latest-source race, and paired intermediate geometry.",
+    "Inherited-wrapper font-size200% does not establish200% glyph enlargement for explicit rem typography; measure actual root/glyph metrics.",
+    "A single-line canvas ink approximation cannot quantify wrapped text; direct-string Range line rectangles and viewed images are required."
+  ],
+  "unverified": [
+    "Full Figma/official visual parity (outside requested scope)",
+    "Physical touch devices and physical assistive technology",
+    "Full browser zoom/large text combinations",
+    "Native hidden-until-found and every img-native attribute",
+    "Additional OSes, browsers/distributions and browser versions",
+    "Source replacement during an open nested overlay",
+    "Native Node export import/CSS-free graph execution",
+    "Production bundle tree-shaking and performance benchmarks",
+    "Baseline equality and human image/diff signoff",
+    "AV-E3 standalone fixed-graphic versus text enlargement policy; physical root200 side clipping observed, policy/conformance classification unresolved."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/avatar/official-list-specs.png",
+    "test-results/ui-review/2026-11-28/avatar/images/chromium-no-preference-matrix.png",
+    "test-results/ui-review/2026-11-28/avatar/images/chromium-no-preference-native-hidden.png",
+    "test-results/ui-review/2026-11-28/avatar/images/chromium-dark.png",
+    "test-results/ui-review/2026-11-28/avatar/images/chromium-no-preference-rtl320.png",
+    "test-results/ui-review/2026-11-28/avatar/images/nested-overlays.png",
+    "test-results/ui-review/2026-11-28/avatar/images/lifecycle-loading.png",
+    "test-results/ui-review/2026-11-28/avatar/images/lifecycle-success.png",
+    "test-results/ui-review/2026-11-28/avatar/images/lifecycle-error.png",
+    "test-results/ui-review/2026-11-28/avatar/images/firefox-no-preference-matrix.png",
+    "test-results/ui-review/2026-11-28/avatar/images/webkit-no-preference-matrix.png",
+    "test-results/ui-review/2026-11-28/avatar/images/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/avatar/images/story-in-list.png",
+    "test-results/ui-review/2026-11-28/avatar/images/story-image.png",
+    "test-results/ui-review/2026-11-28/avatar/images/chromium-minimal-hidden.png",
+    "test-results/ui-review/2026-11-28/avatar/images/webkit-minimal-hidden.png",
+    "test-results/ui-review/2026-11-28/avatar/images/next-ssr-nojs.png",
+    "test-results/ui-review/2026-11-28/avatar/images/touch390-rtl-native.png",
+    "test-results/ui-review/2026-11-28/avatar/images/native-video-contact.png",
+    "test-results/ui-review/2026-11-28/avatar/images/native-lifecycle-contact.png",
+    "test-results/ui-review/2026-11-28/avatar/images/reduced-loading.png",
+    "test-results/ui-review/2026-11-28/avatar/images/reduced-v2-success.png",
+    "test-results/ui-review/2026-11-28/avatar/images/reduced-v3-success.png",
+    "test-results/ui-review/2026-11-28/avatar/images/reduced-v3-error.png",
+    "test-results/ui-review/2026-11-28/avatar/enlargement-images/chromium-baseline.png",
+    "test-results/ui-review/2026-11-28/avatar/enlargement-images/chromium-wrapper200.png",
+    "test-results/ui-review/2026-11-28/avatar/enlargement-images/chromium-root200.png",
+    "test-results/ui-review/2026-11-28/avatar/enlargement-images/firefox-root200.png",
+    "test-results/ui-review/2026-11-28/avatar/enlargement-images/webkit-root200.png",
+    "test-results/ui-review/2026-11-28/avatar/enlargement-images/chromium-root200-direct-wrap.png",
+    "test-results/ui-review/2026-11-28/avatar/enlargement-images/firefox-root200-direct-wrap.png",
+    "test-results/ui-review/2026-11-28/avatar/enlargement-images/webkit-root200-direct-wrap.png"
+  ],
+  "accessibleReferences": [
+    {
+      "url": "https://m3.material.io/components/lists/specs",
+      "access": "Real Chromium HTTP200,10871 visible characters;2026-11-28T21:41:18.975Z",
+      "revision": "Not exposed"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ListTokens.kt",
+      "access": "Direct HTTPS succeeded",
+      "revision": "89d9aa6a5b9fc6e4847002be42f3c6891b091c9e"
+    },
+    {
+      "url": "https://base-ui.com/react/components/avatar",
+      "access": "Web text content accessed",
+      "revision": "1.9.0 docs"
+    },
+    {
+      "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+      "access": "Web text content accessed",
+      "revision": "Living Standard updated2026-11-27"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html",
+      "access": "Web text content accessed during discovery"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "access": "Accessed after testing to clarify predeclared criterion"
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+      "note": "Accessed2026-11-29; updated2026-09-06; at least one supported resizing mechanism and image-of-text exception considered; no automatic conformance failure from root-style simulation."
+    },
+    {
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/images-of-text.html",
+      "note": "Accessed2026-11-29; updated2026-06-28; graphical/essential presentation exceptions considered, not presumed."
+    }
+  ],
+  "unrelatedOwnerObservations": [
+    {
+      "component": "List",
+      "status": "unconfirmed anomaly, routed to parent for dedicated reviewer after discovery",
+      "evidence": "test-results/ui-review/2026-11-28/avatar/images/chromium-dark.png",
+      "consumer": "test-results/ui-review/2026-11-28/avatar/harness-v1.tsx",
+      "note": "Dark scope appears to have light List surface/pale text; Avatar own theme colors pass. No List defect asserted."
+    }
+  ],
+  "files": {
+    "initialInventory": "test-results/ui-review/2026-11-28/avatar/initial-inventory.md",
+    "report": "test-results/ui-review/2026-11-28/avatar/report.md",
+    "findings": "test-results/ui-review/2026-11-28/avatar/findings.json",
+    "raw": "test-results/ui-review/2026-11-28/avatar/raw"
+  },
+  "baselineApproval": "No candidates generated or approved",
+  "productChanges": "None",
+  "githubActions": "No Issues, uploads or reviews by component reviewer",
+  "enlargementFollowup": {
+    "file": "test-results/ui-review/2026-11-28/avatar/enlargement-control.json",
+    "inventory": "test-results/ui-review/2026-11-28/avatar/enlargement-inventory.md",
+    "wrapAmendment": "test-results/ui-review/2026-11-28/avatar/enlargement-wrap-amendment.md",
+    "timings": {
+      "discoverySavedAt": "2026-11-29T00:18:21.180Z",
+      "startedAt": "2026-11-29T00:20:08.925Z",
+      "firstNewUiCheckAt": "2026-11-29T00:20:09.247Z",
+      "completedAt": "2026-11-29T00:20:14.219Z",
+      "discoverySavedAtRaw": "2026-11-29T00:18:21.180Z.",
+      "reviewCompletedAt": "2026-11-29T00:25:00.809Z"
+    },
+    "browserContexts": 12,
+    "matrix": "3engines×3font modes×3sizes, plus3engine root200 direct/wrapped/native-nowrap discriminator",
+    "newFinding": "AV-F02 medium/P2 confirmed narrow visual integration defect",
+    "unverified": "Standalone partial side clipping/fixed-graphic scaling policy and full native zoom/WCAG conformance remainUNVERIFIED."
+  },
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/avatar/androidx-ListTokens.kt"
+  ]
+}

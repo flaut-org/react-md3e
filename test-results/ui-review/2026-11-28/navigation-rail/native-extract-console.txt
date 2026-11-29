@@ -1,0 +1,30 @@
+node:internal/errors:999
+  const err = new Error(message);
+              ^
+
+Error: Command failed: /Users/abriginets/Library/Caches/ms-playwright/ffmpeg-1011/ffmpeg-mac -hide_banner -loglevel error -y -ss 0.267 -i /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/chromium-standard-expressive-ltr-no-preference/page@98b389189c586ff6897c16d19508e05e.webm -frames:v 1 test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/chromium-standard-expressive-ltr-no-preference-0.png
+[vist#0:0/vp9 @ 0x77a900c180] Decoding requested, but no decoder found for: vp9
+[vost#0:0/png @ 0x77a9120000] Error initializing a simple filtergraph
+Error opening output file test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/chromium-standard-expressive-ltr-no-preference-0.png.
+Error opening output files: Invalid argument
+
+    at genericNodeError (node:internal/errors:999:15)
+    at wrappedFn (node:internal/errors:544:14)
+    at ChildProcess.exithandler (node:child_process:420:12)
+    at ChildProcess.emit (node:events:514:20)
+    at maybeClose (node:internal/child_process:1156:16)
+    at Socket.<anonymous> (node:internal/child_process:526:11)
+    at Socket.emit (node:events:514:20)
+    at Pipe.<anonymous> (node:net:362:12) {
+  code: 234,
+  killed: false,
+  signal: null,
+  cmd: '/Users/abriginets/Library/Caches/ms-playwright/ffmpeg-1011/ffmpeg-mac -hide_banner -loglevel error -y -ss 0.267 -i /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/chromium-standard-expressive-ltr-no-preference/page@98b389189c586ff6897c16d19508e05e.webm -frames:v 1 test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/chromium-standard-expressive-ltr-no-preference-0.png',
+  stdout: '',
+  stderr: '[vist#0:0/vp9 @ 0x77a900c180] Decoding requested, but no decoder found for: vp9\n' +
+    '[vost#0:0/png @ 0x77a9120000] Error initializing a simple filtergraph\n' +
+    'Error opening output file test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/chromium-standard-expressive-ltr-no-preference-0.png.\n' +
+    'Error opening output files: Invalid argument\n'
+}
+
+Node.js v26.13.1

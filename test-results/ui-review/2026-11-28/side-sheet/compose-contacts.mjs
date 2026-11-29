@@ -1,0 +1,5 @@
+import {chromium} from '@playwright/test';import {readFile,writeFile} from 'node:fs/promises';
+const out='test-results/ui-review/2026-11-28/side-sheet';const frames=JSON.parse(await readFile(out+'/native-frame-manifest.json','utf8')).labels;
+const b=await chromium.launch();const p=await b.newPage({viewport:{width:2560,height:2200},deviceScaleFactor:1});await p.setContent('<canvas id="c" width="2560" height="2125"></canvas>');
+for(let i=0;i<frames.length;i++){const f=frames[i],data=(await readFile(f.path)).toString('base64');await p.evaluate(async({data,i,label})=>{const c=document.querySelector('canvas'),ctx=c.getContext('2d'),image=new Image();image.src='data:image/png;base64,'+data;await image.decode();const x=i%4*640,y=Math.floor(i/4)*425;ctx.fillStyle='white';ctx.fillRect(x,y,640,425);ctx.fillStyle='black';ctx.font='16px sans-serif';ctx.fillText(label+', native video frame, 50%',x+5,y+20);ctx.drawImage(image,x,y+25,640,400);},{data,i,label:f.name+' '+f.time+'s'});}
+await p.locator('canvas').screenshot({path:out+'/native-motion-contact.png'});await b.close();

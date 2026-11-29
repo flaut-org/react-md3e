@@ -1,0 +1,1010 @@
+{
+  "startedAt": "2026-11-29T19:47:13.587Z",
+  "records": [
+    {
+      "reducedMotion": "no-preference",
+      "phase": "opening",
+      "actionVideoMs": 1551,
+      "actionPerformance": 1549.7000000476837,
+      "settled": {
+        "popup": {
+          "x": 28,
+          "y": 147,
+          "width": 280,
+          "height": 210,
+          "top": 147,
+          "right": 308,
+          "bottom": 357,
+          "left": 28
+        },
+        "item": {
+          "x": 32,
+          "y": 151,
+          "width": 272,
+          "height": 52,
+          "top": 151,
+          "right": 304,
+          "bottom": 203,
+          "left": 32
+        },
+        "text": {
+          "x": 80,
+          "y": 161,
+          "width": 48.5,
+          "height": 16,
+          "top": 161,
+          "right": 128.5,
+          "bottom": 177,
+          "left": 80
+        },
+        "trigger": {
+          "x": 28,
+          "y": 103.46875,
+          "width": 159.546875,
+          "height": 40,
+          "top": 103.46875,
+          "right": 187.546875,
+          "bottom": 143.46875,
+          "left": 28
+        }
+      },
+      "rules": [
+        {
+          "id": "MCI-09-popup-envelope",
+          "kind": "range",
+          "target": "popup",
+          "metric": "height",
+          "min": 0.21,
+          "max": 220.5
+        },
+        {
+          "id": "MCI-09-popup-width",
+          "kind": "range",
+          "target": "popup",
+          "metric": "width",
+          "min": 280,
+          "max": 280
+        },
+        {
+          "id": "MCI-09-item-x",
+          "kind": "range",
+          "target": "item",
+          "metric": "x",
+          "min": 32,
+          "max": 32
+        },
+        {
+          "id": "MCI-09-item-width",
+          "kind": "range",
+          "target": "item",
+          "metric": "width",
+          "min": 272,
+          "max": 272
+        },
+        {
+          "id": "MCI-09-text-height",
+          "kind": "range",
+          "target": "text",
+          "metric": "height",
+          "min": 16,
+          "max": 16
+        },
+        {
+          "id": "MCI-09-text-width",
+          "kind": "range",
+          "target": "text",
+          "metric": "width",
+          "min": 48.5,
+          "max": 48.5
+        },
+        {
+          "id": "MCI-09-text-y",
+          "kind": "range",
+          "target": "text",
+          "metric": "y",
+          "min": 124.96875,
+          "max": 171.5
+        },
+        {
+          "id": "MCI-09-popup-viewport",
+          "kind": "containment",
+          "target": "popup",
+          "boundary": "viewport"
+        }
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MCI-09-popup-envelope",
+            "samples": 45
+          },
+          {
+            "rule": "MCI-09-popup-width",
+            "samples": 45
+          },
+          {
+            "rule": "MCI-09-item-x",
+            "samples": 45
+          },
+          {
+            "rule": "MCI-09-item-width",
+            "samples": 45
+          },
+          {
+            "rule": "MCI-09-text-height",
+            "samples": 45
+          },
+          {
+            "rule": "MCI-09-text-width",
+            "samples": 45
+          },
+          {
+            "rule": "MCI-09-text-y",
+            "samples": 45
+          },
+          {
+            "rule": "MCI-09-popup-viewport",
+            "samples": 45
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.099999964237213,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 49,
+      "intermediatePoses": 9,
+      "poses": [
+        "19.48",
+        "62.27",
+        "110.63",
+        "154.78",
+        "189.20",
+        "208.93",
+        "208.43",
+        "208.23",
+        "208.58"
+      ],
+      "videoPending": false,
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/native-v2-no-preference.webm"
+    },
+    {
+      "reducedMotion": "no-preference",
+      "phase": "closing",
+      "actionVideoMs": 2397,
+      "actionPerformance": 2396,
+      "settled": {
+        "popup": {
+          "x": 28,
+          "y": 147,
+          "width": 280,
+          "height": 210,
+          "top": 147,
+          "right": 308,
+          "bottom": 357,
+          "left": 28
+        },
+        "item": {
+          "x": 32,
+          "y": 151,
+          "width": 272,
+          "height": 52,
+          "top": 151,
+          "right": 304,
+          "bottom": 203,
+          "left": 32
+        },
+        "text": {
+          "x": 80,
+          "y": 161,
+          "width": 48.5,
+          "height": 16,
+          "top": 161,
+          "right": 128.5,
+          "bottom": 177,
+          "left": 80
+        },
+        "trigger": {
+          "x": 28,
+          "y": 103.46875,
+          "width": 159.546875,
+          "height": 40,
+          "top": 103.46875,
+          "right": 187.546875,
+          "bottom": 143.46875,
+          "left": 28
+        }
+      },
+      "rules": [
+        {
+          "id": "MCI-09-popup-envelope",
+          "kind": "range",
+          "target": "popup",
+          "metric": "height",
+          "min": 0.21,
+          "max": 220.5
+        },
+        {
+          "id": "MCI-09-popup-width",
+          "kind": "range",
+          "target": "popup",
+          "metric": "width",
+          "min": 280,
+          "max": 280
+        },
+        {
+          "id": "MCI-09-item-x",
+          "kind": "range",
+          "target": "item",
+          "metric": "x",
+          "min": 32,
+          "max": 32
+        },
+        {
+          "id": "MCI-09-item-width",
+          "kind": "range",
+          "target": "item",
+          "metric": "width",
+          "min": 272,
+          "max": 272
+        },
+        {
+          "id": "MCI-09-text-height",
+          "kind": "range",
+          "target": "text",
+          "metric": "height",
+          "min": 16,
+          "max": 16
+        },
+        {
+          "id": "MCI-09-text-width",
+          "kind": "range",
+          "target": "text",
+          "metric": "width",
+          "min": 48.5,
+          "max": 48.5
+        },
+        {
+          "id": "MCI-09-text-y",
+          "kind": "range",
+          "target": "text",
+          "metric": "y",
+          "min": 124.96875,
+          "max": 171.5
+        },
+        {
+          "id": "MCI-09-popup-viewport",
+          "kind": "containment",
+          "target": "popup",
+          "boundary": "viewport"
+        }
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MCI-09-popup-envelope",
+            "samples": 24
+          },
+          {
+            "rule": "MCI-09-popup-width",
+            "samples": 24
+          },
+          {
+            "rule": "MCI-09-item-x",
+            "samples": 24
+          },
+          {
+            "rule": "MCI-09-item-width",
+            "samples": 24
+          },
+          {
+            "rule": "MCI-09-text-height",
+            "samples": 24
+          },
+          {
+            "rule": "MCI-09-text-width",
+            "samples": 24
+          },
+          {
+            "rule": "MCI-09-text-y",
+            "samples": 24
+          },
+          {
+            "rule": "MCI-09-popup-viewport",
+            "samples": 24
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 19.69999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 48,
+      "intermediatePoses": 6,
+      "poses": [
+        "190.52",
+        "147.73",
+        "99.37",
+        "54.98",
+        "20.80",
+        "0.21"
+      ],
+      "videoPending": false,
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/native-v2-no-preference.webm"
+    },
+    {
+      "reducedMotion": "no-preference",
+      "phase": "interrupted",
+      "actionVideoMs": 3770,
+      "actionPerformance": 3769,
+      "settled": {
+        "popup": {
+          "x": 28,
+          "y": 147,
+          "width": 280,
+          "height": 210,
+          "top": 147,
+          "right": 308,
+          "bottom": 357,
+          "left": 28
+        },
+        "item": {
+          "x": 32,
+          "y": 151,
+          "width": 272,
+          "height": 52,
+          "top": 151,
+          "right": 304,
+          "bottom": 203,
+          "left": 32
+        },
+        "text": {
+          "x": 80,
+          "y": 161,
+          "width": 48.5,
+          "height": 16,
+          "top": 161,
+          "right": 128.5,
+          "bottom": 177,
+          "left": 80
+        },
+        "trigger": {
+          "x": 28,
+          "y": 103.46875,
+          "width": 159.546875,
+          "height": 40,
+          "top": 103.46875,
+          "right": 187.546875,
+          "bottom": 143.46875,
+          "left": 28
+        }
+      },
+      "rules": [
+        {
+          "id": "MCI-09-popup-envelope",
+          "kind": "range",
+          "target": "popup",
+          "metric": "height",
+          "min": 0.21,
+          "max": 220.5
+        },
+        {
+          "id": "MCI-09-popup-width",
+          "kind": "range",
+          "target": "popup",
+          "metric": "width",
+          "min": 280,
+          "max": 280
+        },
+        {
+          "id": "MCI-09-item-x",
+          "kind": "range",
+          "target": "item",
+          "metric": "x",
+          "min": 32,
+          "max": 32
+        },
+        {
+          "id": "MCI-09-item-width",
+          "kind": "range",
+          "target": "item",
+          "metric": "width",
+          "min": 272,
+          "max": 272
+        },
+        {
+          "id": "MCI-09-text-height",
+          "kind": "range",
+          "target": "text",
+          "metric": "height",
+          "min": 16,
+          "max": 16
+        },
+        {
+          "id": "MCI-09-text-width",
+          "kind": "range",
+          "target": "text",
+          "metric": "width",
+          "min": 48.5,
+          "max": 48.5
+        },
+        {
+          "id": "MCI-09-text-y",
+          "kind": "range",
+          "target": "text",
+          "metric": "y",
+          "min": 124.96875,
+          "max": 171.5
+        },
+        {
+          "id": "MCI-09-popup-viewport",
+          "kind": "containment",
+          "target": "popup",
+          "boundary": "viewport"
+        }
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MCI-09-popup-envelope",
+            "samples": 5
+          },
+          {
+            "rule": "MCI-09-popup-width",
+            "samples": 5
+          },
+          {
+            "rule": "MCI-09-item-x",
+            "samples": 5
+          },
+          {
+            "rule": "MCI-09-item-width",
+            "samples": 5
+          },
+          {
+            "rule": "MCI-09-text-height",
+            "samples": 5
+          },
+          {
+            "rule": "MCI-09-text-width",
+            "samples": 5
+          },
+          {
+            "rule": "MCI-09-text-y",
+            "samples": 5
+          },
+          {
+            "rule": "MCI-09-popup-viewport",
+            "samples": 5
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 19.399999976158142,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 55,
+      "intermediatePoses": 1,
+      "poses": [
+        "19.53"
+      ],
+      "videoPending": false,
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/native-v2-no-preference.webm"
+    },
+    {
+      "reducedMotion": "reduce",
+      "phase": "opening",
+      "actionVideoMs": 1479,
+      "actionPerformance": 1477.5,
+      "settled": {
+        "popup": {
+          "x": 28,
+          "y": 147,
+          "width": 280,
+          "height": 210,
+          "top": 147,
+          "right": 308,
+          "bottom": 357,
+          "left": 28
+        },
+        "item": {
+          "x": 32,
+          "y": 151,
+          "width": 272,
+          "height": 52,
+          "top": 151,
+          "right": 304,
+          "bottom": 203,
+          "left": 32
+        },
+        "text": {
+          "x": 80,
+          "y": 161,
+          "width": 48.5,
+          "height": 16,
+          "top": 161,
+          "right": 128.5,
+          "bottom": 177,
+          "left": 80
+        },
+        "trigger": {
+          "x": 28,
+          "y": 103.46875,
+          "width": 159.546875,
+          "height": 40,
+          "top": 103.46875,
+          "right": 187.546875,
+          "bottom": 143.46875,
+          "left": 28
+        }
+      },
+      "rules": [
+        {
+          "id": "MCI-09-popup-envelope",
+          "kind": "range",
+          "target": "popup",
+          "metric": "height",
+          "min": 0.21,
+          "max": 220.5
+        },
+        {
+          "id": "MCI-09-popup-width",
+          "kind": "range",
+          "target": "popup",
+          "metric": "width",
+          "min": 280,
+          "max": 280
+        },
+        {
+          "id": "MCI-09-item-x",
+          "kind": "range",
+          "target": "item",
+          "metric": "x",
+          "min": 32,
+          "max": 32
+        },
+        {
+          "id": "MCI-09-item-width",
+          "kind": "range",
+          "target": "item",
+          "metric": "width",
+          "min": 272,
+          "max": 272
+        },
+        {
+          "id": "MCI-09-text-height",
+          "kind": "range",
+          "target": "text",
+          "metric": "height",
+          "min": 16,
+          "max": 16
+        },
+        {
+          "id": "MCI-09-text-width",
+          "kind": "range",
+          "target": "text",
+          "metric": "width",
+          "min": 48.5,
+          "max": 48.5
+        },
+        {
+          "id": "MCI-09-text-y",
+          "kind": "range",
+          "target": "text",
+          "metric": "y",
+          "min": 124.96875,
+          "max": 171.5
+        },
+        {
+          "id": "MCI-09-popup-viewport",
+          "kind": "containment",
+          "target": "popup",
+          "boundary": "viewport"
+        }
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MCI-09-popup-envelope",
+            "samples": 45
+          },
+          {
+            "rule": "MCI-09-popup-width",
+            "samples": 45
+          },
+          {
+            "rule": "MCI-09-item-x",
+            "samples": 45
+          },
+          {
+            "rule": "MCI-09-item-width",
+            "samples": 45
+          },
+          {
+            "rule": "MCI-09-text-height",
+            "samples": 45
+          },
+          {
+            "rule": "MCI-09-text-width",
+            "samples": 45
+          },
+          {
+            "rule": "MCI-09-text-y",
+            "samples": 45
+          },
+          {
+            "rule": "MCI-09-popup-viewport",
+            "samples": 45
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.399999976158142,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 50,
+      "intermediatePoses": 0,
+      "poses": [],
+      "videoPending": false,
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/native-v2-reduce.webm"
+    },
+    {
+      "reducedMotion": "reduce",
+      "phase": "closing",
+      "actionVideoMs": 2314,
+      "actionPerformance": 2312.300000011921,
+      "settled": {
+        "popup": {
+          "x": 28,
+          "y": 147,
+          "width": 280,
+          "height": 210,
+          "top": 147,
+          "right": 308,
+          "bottom": 357,
+          "left": 28
+        },
+        "item": {
+          "x": 32,
+          "y": 151,
+          "width": 272,
+          "height": 52,
+          "top": 151,
+          "right": 304,
+          "bottom": 203,
+          "left": 32
+        },
+        "text": {
+          "x": 80,
+          "y": 161,
+          "width": 48.5,
+          "height": 16,
+          "top": 161,
+          "right": 128.5,
+          "bottom": 177,
+          "left": 80
+        },
+        "trigger": {
+          "x": 28,
+          "y": 103.46875,
+          "width": 159.546875,
+          "height": 40,
+          "top": 103.46875,
+          "right": 187.546875,
+          "bottom": 143.46875,
+          "left": 28
+        }
+      },
+      "rules": [
+        {
+          "id": "MCI-09-popup-envelope",
+          "kind": "range",
+          "target": "popup",
+          "metric": "height",
+          "min": 0.21,
+          "max": 220.5
+        },
+        {
+          "id": "MCI-09-popup-width",
+          "kind": "range",
+          "target": "popup",
+          "metric": "width",
+          "min": 280,
+          "max": 280
+        },
+        {
+          "id": "MCI-09-item-x",
+          "kind": "range",
+          "target": "item",
+          "metric": "x",
+          "min": 32,
+          "max": 32
+        },
+        {
+          "id": "MCI-09-item-width",
+          "kind": "range",
+          "target": "item",
+          "metric": "width",
+          "min": 272,
+          "max": 272
+        },
+        {
+          "id": "MCI-09-text-height",
+          "kind": "range",
+          "target": "text",
+          "metric": "height",
+          "min": 16,
+          "max": 16
+        },
+        {
+          "id": "MCI-09-text-width",
+          "kind": "range",
+          "target": "text",
+          "metric": "width",
+          "min": 48.5,
+          "max": 48.5
+        },
+        {
+          "id": "MCI-09-text-y",
+          "kind": "range",
+          "target": "text",
+          "metric": "y",
+          "min": 124.96875,
+          "max": 171.5
+        },
+        {
+          "id": "MCI-09-popup-viewport",
+          "kind": "containment",
+          "target": "popup",
+          "boundary": "viewport"
+        }
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MCI-09-popup-envelope",
+            "samples": 2
+          },
+          {
+            "rule": "MCI-09-popup-width",
+            "samples": 2
+          },
+          {
+            "rule": "MCI-09-item-x",
+            "samples": 2
+          },
+          {
+            "rule": "MCI-09-item-width",
+            "samples": 2
+          },
+          {
+            "rule": "MCI-09-text-height",
+            "samples": 2
+          },
+          {
+            "rule": "MCI-09-text-width",
+            "samples": 2
+          },
+          {
+            "rule": "MCI-09-text-y",
+            "samples": 2
+          },
+          {
+            "rule": "MCI-09-popup-viewport",
+            "samples": 2
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.299999952316284,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 47,
+      "intermediatePoses": 0,
+      "poses": [],
+      "videoPending": false,
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/native-v2-reduce.webm"
+    },
+    {
+      "reducedMotion": "reduce",
+      "phase": "interrupted",
+      "actionVideoMs": 3680,
+      "actionPerformance": 3679.699999988079,
+      "settled": {
+        "popup": {
+          "x": 28,
+          "y": 147,
+          "width": 280,
+          "height": 210,
+          "top": 147,
+          "right": 308,
+          "bottom": 357,
+          "left": 28
+        },
+        "item": {
+          "x": 32,
+          "y": 151,
+          "width": 272,
+          "height": 52,
+          "top": 151,
+          "right": 304,
+          "bottom": 203,
+          "left": 32
+        },
+        "text": {
+          "x": 80,
+          "y": 161,
+          "width": 48.5,
+          "height": 16,
+          "top": 161,
+          "right": 128.5,
+          "bottom": 177,
+          "left": 80
+        },
+        "trigger": {
+          "x": 28,
+          "y": 103.46875,
+          "width": 159.546875,
+          "height": 40,
+          "top": 103.46875,
+          "right": 187.546875,
+          "bottom": 143.46875,
+          "left": 28
+        }
+      },
+      "rules": [
+        {
+          "id": "MCI-09-popup-envelope",
+          "kind": "range",
+          "target": "popup",
+          "metric": "height",
+          "min": 0.21,
+          "max": 220.5
+        },
+        {
+          "id": "MCI-09-popup-width",
+          "kind": "range",
+          "target": "popup",
+          "metric": "width",
+          "min": 280,
+          "max": 280
+        },
+        {
+          "id": "MCI-09-item-x",
+          "kind": "range",
+          "target": "item",
+          "metric": "x",
+          "min": 32,
+          "max": 32
+        },
+        {
+          "id": "MCI-09-item-width",
+          "kind": "range",
+          "target": "item",
+          "metric": "width",
+          "min": 272,
+          "max": 272
+        },
+        {
+          "id": "MCI-09-text-height",
+          "kind": "range",
+          "target": "text",
+          "metric": "height",
+          "min": 16,
+          "max": 16
+        },
+        {
+          "id": "MCI-09-text-width",
+          "kind": "range",
+          "target": "text",
+          "metric": "width",
+          "min": 48.5,
+          "max": 48.5
+        },
+        {
+          "id": "MCI-09-text-y",
+          "kind": "range",
+          "target": "text",
+          "metric": "y",
+          "min": 124.96875,
+          "max": 171.5
+        },
+        {
+          "id": "MCI-09-popup-viewport",
+          "kind": "containment",
+          "target": "popup",
+          "boundary": "viewport"
+        }
+      ],
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MCI-09-popup-envelope",
+            "samples": 4
+          },
+          {
+            "rule": "MCI-09-popup-width",
+            "samples": 4
+          },
+          {
+            "rule": "MCI-09-item-x",
+            "samples": 4
+          },
+          {
+            "rule": "MCI-09-item-width",
+            "samples": 4
+          },
+          {
+            "rule": "MCI-09-text-height",
+            "samples": 4
+          },
+          {
+            "rule": "MCI-09-text-width",
+            "samples": 4
+          },
+          {
+            "rule": "MCI-09-text-y",
+            "samples": 4
+          },
+          {
+            "rule": "MCI-09-popup-viewport",
+            "samples": 4
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.399999976158142,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frameCount": 54,
+      "intermediatePoses": 0,
+      "poses": [],
+      "videoPending": false,
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/native-v2-reduce.webm"
+    }
+  ],
+  "touch": {
+    "viewport": 320,
+    "clientWidth": 320,
+    "coarse": true,
+    "checked": "true",
+    "height": 48,
+    "events": [
+      {
+        "id": "menu",
+        "type": "open",
+        "defaultPrevented": false,
+        "eventType": "mousedown",
+        "at": 205.79999995231628
+      },
+      {
+        "id": "basic",
+        "type": "click",
+        "defaultPrevented": false,
+        "eventType": "click",
+        "at": 877.0999999642372
+      },
+      {
+        "id": "basic",
+        "type": "change",
+        "checked": true,
+        "defaultPrevented": false,
+        "eventType": "click",
+        "at": 877.1999999880791
+      }
+    ]
+  },
+  "forcedColors": {
+    "active": true,
+    "support": true,
+    "checkboxColor": "rgb(255, 255, 255)",
+    "background": "rgba(5, 0, 73, 0.8)",
+    "outline": "rgba(5, 0, 73, 0.8) solid 3px"
+  }
+}

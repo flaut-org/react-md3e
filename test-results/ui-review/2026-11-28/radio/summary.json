@@ -1,0 +1,235 @@
+{
+  "component": "Radio",
+  "slug": "radio",
+  "discoverySavedAt": "2026-11-28T23:32:12.547Z",
+  "firstUiCheckAt": "2026-11-28T23:35:16.158Z",
+  "initialInventorySha256": "4bc8ba0db559eb120133bb703a9f89f6e6c9c8a120dafd80eaa3f49446094f8b",
+  "reportSavedAt": "2026-11-28T23:47:44.072Z",
+  "browsers": [
+    {
+      "name": "Chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "Firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "WebKit",
+      "version": "27.2"
+    }
+  ],
+  "environment": {
+    "os": "macOS arm64",
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2",
+    "node": "26.13.1 via asdf exec",
+    "packageHead": "7d51532e4ab8785c9ccca063079a47de7272f435",
+    "fixture": "built public package through diagnostic Vite6206; built Storybook6106; production Next3100",
+    "firefoxWorkaround": "CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-radio for spawned browser only"
+  },
+  "overallResult": "FAIL",
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/radio/raw/results-v1.json",
+        "test-results/ui-review/2026-11-28/radio/raw/targeted-v1.json",
+        "test-results/ui-review/2026-11-28/radio/raw/final-controls-v1.json"
+      ],
+      "limits": "R02/R03/R04: ordinary controlled/cancelled/null/required/native submission PASS; reset and fieldset FAIL."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/radio/raw/results-v1.json",
+        "test-results/ui-review/2026-11-28/radio/raw/targeted-v1.json"
+      ],
+      "limits": "R03/R05: restrictions/rapid input checked; native fieldset interaction and readOnly reentry violate contract."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/radio/images/baseline-light.png",
+        "test-results/ui-review/2026-11-28/radio/images/baseline-dark-forest-standard.png",
+        "test-results/ui-review/2026-11-28/radio/images/hidden-native-comparison.png",
+        "test-results/ui-review/2026-11-28/radio/images/reset-submits-alpha.png"
+      ],
+      "limits": "R01/R06 normal sampled anatomy and theme state cues PASS; hidden remains visible and reset shows wrong choice. Figma parity UNVERIFIED."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/radio/raw/motion-analysis-v1.json",
+        "test-results/ui-review/2026-11-28/radio/raw/reduced-spatial-v3.json",
+        "test-results/ui-review/2026-11-28/radio/raw/targeted-v1.json",
+        "test-results/ui-review/2026-11-28/radio/images/native-normal-contact.png",
+        "test-results/ui-review/2026-11-28/radio/images/native-reduced-contact.png"
+      ],
+      "limits": "R07 normal native intermediate fade/spatial envelope PASS; reduced finite dot fade FAIL(R07b). Cross-engine detailed native video not executed."
+    },
+    {
+      "category": "Layout stability",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/radio/raw/motion-analysis-v1.json",
+        "test-results/ui-review/2026-11-28/radio/raw/reduced-spatial-v3.json",
+        "test-results/ui-review/2026-11-28/radio/images/layout-rtl-320-200pct-settled-dark.png"
+      ],
+      "limits": "R01/R07/R08: actual root/ring/neighbor paired rectangles stable with 0.5px tolerance, no violations, normal 64/reduced 63 frames. Absent reduced ink rule N/A. No subframe certainty."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/radio/raw/axe-chromium.json",
+        "test-results/ui-review/2026-11-28/radio/raw/axe-firefox.json",
+        "test-results/ui-review/2026-11-28/radio/raw/axe-webkit.json",
+        "test-results/ui-review/2026-11-28/radio/raw/targeted-v1.json",
+        "test-results/ui-review/2026-11-28/radio/images/forced-colors-focus-settled.png"
+      ],
+      "limits": "R06/R09 names/role/error/focus/solid enabled contrast/manual forced-colors plus axe PASS in exercised baseline; reset ARIA/native mismatch and disabled-fieldset semantics FAIL. Physical AT UNVERIFIED."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/radio/raw/results-v1.json",
+        "test-results/ui-review/2026-11-28/radio/raw/targeted-v1.json",
+        "test-results/ui-review/2026-11-28/radio/raw/final-controls-v1.json"
+      ],
+      "limits": "R05: fresh pointer/keyboard entry, arrows/Space, RTL exercised all3. ReadOnly reentry and fieldset traversal FAIL. WebKit native button-skipping two original assertions invalid (preserved)."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/radio/raw/integration-v2.json",
+        "test-results/ui-review/2026-11-28/radio/images/touch-320.png"
+      ],
+      "limits": "Chromium emulated touch 320px actual innerWidth/clientWidth: enabled b selects once, readOnly remains unchecked. Physical devices and extended native-fieldset touch combinations UNVERIFIED."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/radio/raw/results-v1.json",
+        "test-results/ui-review/2026-11-28/radio/images/layout-rtl-320-200pct-settled-dark.png"
+      ],
+      "limits": "R08 finite320/900px viewport,180px parent,200% font, localized wrapping and resize preserve 48px target/value all3. No general arbitrary consumer layout claim."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/radio/raw/results-v1.json",
+        "test-results/ui-review/2026-11-28/radio/raw/final-controls-v1.json",
+        "test-results/ui-review/2026-11-28/radio/raw/integration-v2.json",
+        "test-results/ui-review/2026-11-28/radio/images/nested-dialog-popover.png"
+      ],
+      "limits": "R04/R08 constrained/hidden parent and nested Dialog/Popover actual selection/dismissal PASS; native fieldset/reset/hidden-root integration FAIL."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/radio/images/baseline-light.png",
+        "test-results/ui-review/2026-11-28/radio/images/baseline-dark-forest-standard.png",
+        "test-results/ui-review/2026-11-28/radio/raw/final-controls-v1.json",
+        "test-results/ui-review/2026-11-28/radio/images/forced-colors-focus-settled.png"
+      ],
+      "limits": "R06: light material/expressive, dark forest/standard and forced-colors state/focus visually examined. Enabled solid ring contrast>=6.04light,>=7.20dark. Disabled contrast deliberately not judged (inactive exception)."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/radio/raw/final-controls-v1.json",
+        "test-results/ui-review/2026-11-28/radio/raw/results-v1.json",
+        "test-results/ui-review/2026-11-28/radio/images/layout-rtl-320-200pct-settled-dark.png"
+      ],
+      "limits": "Explicit RTL row ArrowRight selects/focuses b all3, localized constrained text has stable 48px target; label content authored in fixture."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/radio/raw/selection-controls-server.html",
+        "test-results/ui-review/2026-11-28/radio/raw/integration-v2.json",
+        "test-results/ui-review/2026-11-28/radio/images/production-nojs.png",
+        "test-results/ui-review/2026-11-28/radio/images/production-hydrated.png"
+      ],
+      "limits": "R10: production HTTP200/no-JS explicit named selected server radio 48px/ring 20px and hydrated second-choice interaction; no hydration/pageerror. Avatar404 separately attributed. This is route-specific."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/radio/raw/selection-controls-server.html",
+        "test-results/ui-review/2026-11-28/radio/raw/integration-v2.json"
+      ],
+      "limits": "Production server-page→client Radio composition and preserved built use-client entry inspected. Independent streaming and complete package/server graph validation not rerun in this owner scope; no claim Radio is passive server component."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/radio/raw/results-v1.json",
+        "test-results/ui-review/2026-11-28/radio/raw/targeted-v1.json",
+        "test-results/ui-review/2026-11-28/radio/raw/final-controls-v1.json"
+      ],
+      "limits": "All three actual installed engines completed finite core/form/keyboard/layout matrix. Five confirmed findings reproduce all3. Detailed motion/native-video, touch, forced-colors and production SSR visual checks Chromium only; no physical Safari/iOS claim."
+    }
+  ],
+  "findingsCount": 5,
+  "methodologyGaps": [
+    "Public Radio behavior tests cover two happy-path/restriction cases but omit native uncontrolled reset state-versus-FormData, native fieldset inheritance/first-legend controls, native hidden presentation, readOnly actual exit/reentry, and pseudo-element reduced-motion interpolation.",
+    "A shared recorder cannot directly sample pseudo-element bounding rectangles; ring/root actual rectangles plus native frames and per-rAF pseudo opacity are needed; computed transform alone is insufficient.",
+    "Spatial utility coverage must distinguish intentionally absent optional ink from missing required geometry. Original reduced report is inadequate for its absent-ink rule; documented applicability correction reanalyzes only rendered targets with unchanged thresholds.",
+    "macOS WebKit native sequential keyboard policy skips ordinary buttons; compare equivalent native controls and assert leaving the group, not a platform-invariant after-button destination.",
+    "Diagnostic tooling failures are retained: axe requires explicit browser.newContext; final logging variable shadowed console after evidence was saved; bundled Playwright ffmpeg lacks fps/tile filters, so native extraction plus sharp contact composition used. No product failures inferred from these."
+  ],
+  "unverified": [
+    "Figma parity: no Figma nodes accessed.",
+    "Physical touch devices, real assistive technology and physical Safari/iOS.",
+    "Detailed Firefox/WebKit native motion video and screenshots; their core geometry/behavior/forms plus reduced pseudo samples were executed.",
+    "Full independent RSC streaming/package graph validation and root build/lint/type/test suites, which were prohibited for concurrent owner audit.",
+    "Cross-product performance/tree shaking: development Vite root import is not an oracle. No performance defect or PASS claimed.",
+    "Fixes and post-fix independent re-verification; audit-only task makes no component changes.",
+    "New/changed visual baselines and human signoff: no candidate generated or approval given."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/radio/sources/md3-specs.png",
+    "test-results/ui-review/2026-11-28/radio/sources/md3-measurements-viewed.png",
+    "test-results/ui-review/2026-11-28/radio/images/baseline-light.png",
+    "test-results/ui-review/2026-11-28/radio/images/baseline-dark-forest-standard.png",
+    "test-results/ui-review/2026-11-28/radio/images/layout-rtl-320-200pct.png",
+    "test-results/ui-review/2026-11-28/radio/images/fieldset-disabled-pointer.png",
+    "test-results/ui-review/2026-11-28/radio/images/hidden-native-comparison.png",
+    "test-results/ui-review/2026-11-28/radio/images/native-normal-contact.png",
+    "test-results/ui-review/2026-11-28/radio/images/native-reduced-contact.png",
+    "test-results/ui-review/2026-11-28/radio/images/nested-dialog-popover.png",
+    "test-results/ui-review/2026-11-28/radio/images/forced-colors-focus.png",
+    "test-results/ui-review/2026-11-28/radio/images/reset-submits-alpha.png",
+    "test-results/ui-review/2026-11-28/radio/images/storybook-playground.png",
+    "test-results/ui-review/2026-11-28/radio/images/production-nojs.png",
+    "test-results/ui-review/2026-11-28/radio/images/forced-colors-focus-settled.png",
+    "test-results/ui-review/2026-11-28/radio/images/layout-rtl-320-200pct-settled-dark.png",
+    "test-results/ui-review/2026-11-28/radio/images/touch-320.png",
+    "test-results/ui-review/2026-11-28/radio/images/production-hydrated.png",
+    "test-results/ui-review/2026-11-28/radio/images/disable-ripple-focus.png",
+    "test-results/ui-review/2026-11-28/radio/images/readonly-keyboard-reentry.png",
+    "test-results/ui-review/2026-11-28/radio/images/fieldset-disabled-settled.png",
+    "test-results/ui-review/2026-11-28/radio/images/readonly-keyboard-reentry-settled.png"
+  ],
+  "sourceAccess": {
+    "officialMd3": "All4 exact Radio pages rendered HTTP200 in real Chromium before library UI; no Figma parity",
+    "pinnedAndroidX": "89d9aa6a5b9fc6e4847002be42f3c6891b091c9e RadioButtonTokens v0_117 HTTP200"
+  },
+  "independence": "Public implementation coverage prose incidentally seen in mandatory design doc and recorded. No existing results/screenshots used as oracle. Parent cross-owner leads received after immutable discovery and independently reproduced."
+}

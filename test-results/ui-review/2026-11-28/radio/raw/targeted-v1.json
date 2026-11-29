@@ -1,0 +1,4958 @@
+[
+  {
+    "browser": "chromium",
+    "scenario": "reset immediate vs350ms",
+    "immediate": {
+      "active": {
+        "id": "reset",
+        "testid": null,
+        "tag": "BUTTON",
+        "type": "reset"
+      },
+      "radios": [
+        {
+          "id": "form-choice-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "form-choice-b",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-choice-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-choice-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "required-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "required-b",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "external-choice-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "external-choice-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        }
+      ],
+      "inputs": [
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "form-choice",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "form-choice",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "disabled-choice",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "disabled-choice",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "required",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "required",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "external-choice",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "external-choice",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        }
+      ],
+      "events": [
+        {
+          "id": "form-choice",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 898,
+          "defaultPrevented": false
+        },
+        {
+          "id": "required",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 978.0999999642372,
+          "defaultPrevented": false
+        }
+      ]
+    },
+    "delayed": {
+      "active": {
+        "id": "reset",
+        "testid": null,
+        "tag": "BUTTON",
+        "type": "reset"
+      },
+      "radios": [
+        {
+          "id": "form-choice-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "form-choice-b",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-choice-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-choice-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "required-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "required-b",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "external-choice-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "external-choice-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        }
+      ],
+      "inputs": [
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "form-choice",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "form-choice",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "disabled-choice",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "disabled-choice",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "required",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "required",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "external-choice",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "external-choice",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        }
+      ],
+      "events": [
+        {
+          "id": "form-choice",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 898,
+          "defaultPrevented": false
+        },
+        {
+          "id": "required",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 978.0999999642372,
+          "defaultPrevented": false
+        }
+      ]
+    }
+  },
+  {
+    "browser": "chromium",
+    "scenario": "native reset control",
+    "a": true,
+    "b": false
+  },
+  {
+    "browser": "chromium",
+    "scenario": "native sequential Tab control",
+    "after": {
+      "id": "native-after",
+      "tag": "BUTTON"
+    }
+  },
+  {
+    "browser": "chromium",
+    "scenario": "selected disabled omission and per-radio required",
+    "invalid": {
+      "valid": false,
+      "data": []
+    },
+    "valid": {
+      "valid": true,
+      "data": [
+        [
+          "per-required",
+          "b"
+        ]
+      ]
+    }
+  },
+  {
+    "browser": "chromium",
+    "scenario": "readOnly arrow tab entry",
+    "arrow": {
+      "active": {
+        "id": "base-ui-_r_a_",
+        "testid": "primary-ro",
+        "tag": "SPAN"
+      },
+      "radios": [
+        {
+          "id": "primary-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-b",
+          "checked": "true",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-x",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-ro",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "inkless-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "inkless-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "disabled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "readonly-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "readonly-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "frozen-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "frozen-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "empty-a",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "empty-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "updated-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "updated-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        }
+      ],
+      "inputs": [
+        {
+          "checked": false,
+          "defaultChecked": true,
+          "name": "primary",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "x",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "ro",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "error",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "error",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "inkless",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "inkless",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "disabled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "disabled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "readonly",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "readonly",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "frozen",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "frozen",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "cancelled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "cancelled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "updated",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "updated",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        }
+      ],
+      "events": [
+        {
+          "id": "primary",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 831.6999999880791,
+          "defaultPrevented": false
+        }
+      ]
+    },
+    "tab": {
+      "active": {
+        "id": "primary-after",
+        "testid": null,
+        "tag": "BUTTON",
+        "type": "submit"
+      },
+      "radios": [
+        {
+          "id": "primary-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-b",
+          "checked": "true",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-x",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-ro",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "inkless-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "inkless-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "disabled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "readonly-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "readonly-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "frozen-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "frozen-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "empty-a",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "empty-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "updated-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "updated-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        }
+      ],
+      "inputs": [
+        {
+          "checked": false,
+          "defaultChecked": true,
+          "name": "primary",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "x",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "ro",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "error",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "error",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "inkless",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "inkless",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "disabled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "disabled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "readonly",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "readonly",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "frozen",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "frozen",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "cancelled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "cancelled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "updated",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "updated",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        }
+      ],
+      "events": [
+        {
+          "id": "primary",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 831.6999999880791,
+          "defaultPrevented": false
+        }
+      ]
+    },
+    "reentry": {
+      "active": {
+        "id": "base-ui-_r_a_",
+        "testid": "primary-ro",
+        "tag": "SPAN"
+      },
+      "radios": [
+        {
+          "id": "primary-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-b",
+          "checked": "true",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-x",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-ro",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "inkless-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "inkless-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "disabled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "readonly-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "readonly-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "frozen-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "frozen-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "empty-a",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "empty-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "updated-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "updated-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        }
+      ],
+      "inputs": [
+        {
+          "checked": false,
+          "defaultChecked": true,
+          "name": "primary",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "x",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "ro",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "error",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "error",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "inkless",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "inkless",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "disabled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "disabled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "readonly",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "readonly",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "frozen",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "frozen",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "cancelled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "cancelled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "updated",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "updated",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        }
+      ],
+      "events": [
+        {
+          "id": "primary",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 831.6999999880791,
+          "defaultPrevented": false
+        }
+      ]
+    }
+  },
+  {
+    "browser": "chromium",
+    "scenario": "48px target edge1px",
+    "checked": "true",
+    "edge": {
+      "active": {
+        "id": "base-ui-_r_1_",
+        "testid": "primary-a",
+        "tag": "SPAN"
+      },
+      "radios": [
+        {
+          "id": "primary-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "primary-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-x",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-ro",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "error-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "inkless-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "inkless-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "disabled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "readonly-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "readonly-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "frozen-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "frozen-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "empty-a",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "empty-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "updated-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "updated-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        }
+      ],
+      "inputs": [
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "primary",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "x",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "ro",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "error",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "error",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "inkless",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "inkless",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "disabled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "disabled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "readonly",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "readonly",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "frozen",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "frozen",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "cancelled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "cancelled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "updated",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "updated",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        }
+      ],
+      "events": [
+        {
+          "id": "primary",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 845.1000000238419,
+          "defaultPrevented": false
+        },
+        {
+          "id": "primary",
+          "value": "a",
+          "type": "click",
+          "native": true,
+          "time": 862.3000000119209,
+          "defaultPrevented": false
+        }
+      ]
+    }
+  },
+  {
+    "browser": "chromium",
+    "scenario": "native fieldset actual Tab traversal",
+    "path": [
+      {
+        "id": "toggle-fieldset",
+        "testid": null,
+        "tag": "BUTTON"
+      },
+      {
+        "id": "base-ui-_r_1_",
+        "testid": "legend-a",
+        "tag": "SPAN"
+      },
+      {
+        "id": "base-ui-_r_8_",
+        "testid": "fieldset-a",
+        "tag": "SPAN"
+      },
+      {
+        "id": "",
+        "testid": null,
+        "tag": "INPUT"
+      },
+      {
+        "id": "after",
+        "testid": null,
+        "tag": "BUTTON"
+      },
+      {
+        "id": "",
+        "testid": null,
+        "tag": "BODY"
+      }
+    ]
+  },
+  {
+    "browser": "chromium",
+    "scenario": "reduced motion actual dot opacity",
+    "samples": [
+      {
+        "time": 829.6999999880791,
+        "opacity": "0",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 850.8000000119209,
+        "opacity": "0.608365",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 867.6000000238419,
+        "opacity": "0.812883",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 884.1999999880791,
+        "opacity": "0.915923",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 900.8000000119209,
+        "opacity": "0.962949",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 917.3999999761581,
+        "opacity": "0.984495",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 934.1999999880791,
+        "opacity": "0.993386",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 950.8999999761581,
+        "opacity": "0.997371",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 967.6999999880791,
+        "opacity": "1",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 984.3000000119209,
+        "opacity": "1",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1000.8000000119209,
+        "opacity": "1",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1018.3000000119209,
+        "opacity": "1",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1034.3999999761581,
+        "opacity": "1",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1050.800000011921,
+        "opacity": "1",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      }
+    ]
+  },
+  {
+    "browser": "firefox",
+    "scenario": "reset immediate vs350ms",
+    "immediate": {
+      "active": {
+        "id": "reset",
+        "testid": null,
+        "tag": "BUTTON",
+        "type": "reset"
+      },
+      "radios": [
+        {
+          "id": "form-choice-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "form-choice-b",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-choice-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-choice-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "required-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "required-b",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "external-choice-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "external-choice-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        }
+      ],
+      "inputs": [
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "form-choice",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "form-choice",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "disabled-choice",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "disabled-choice",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "required",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "required",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "external-choice",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "external-choice",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        }
+      ],
+      "events": [
+        {
+          "id": "form-choice",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 1110,
+          "defaultPrevented": false
+        },
+        {
+          "id": "required",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 1143,
+          "defaultPrevented": false
+        }
+      ]
+    },
+    "delayed": {
+      "active": {
+        "id": "reset",
+        "testid": null,
+        "tag": "BUTTON",
+        "type": "reset"
+      },
+      "radios": [
+        {
+          "id": "form-choice-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "form-choice-b",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-choice-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-choice-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "required-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "required-b",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "external-choice-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "external-choice-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        }
+      ],
+      "inputs": [
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "form-choice",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "form-choice",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "disabled-choice",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "disabled-choice",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "required",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "required",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "external-choice",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "external-choice",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        }
+      ],
+      "events": [
+        {
+          "id": "form-choice",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 1110,
+          "defaultPrevented": false
+        },
+        {
+          "id": "required",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 1143,
+          "defaultPrevented": false
+        }
+      ]
+    }
+  },
+  {
+    "browser": "firefox",
+    "scenario": "native reset control",
+    "a": true,
+    "b": false
+  },
+  {
+    "browser": "firefox",
+    "scenario": "native sequential Tab control",
+    "after": {
+      "id": "native-after",
+      "tag": "BUTTON"
+    }
+  },
+  {
+    "browser": "firefox",
+    "scenario": "selected disabled omission and per-radio required",
+    "invalid": {
+      "valid": false,
+      "data": []
+    },
+    "valid": {
+      "valid": true,
+      "data": [
+        [
+          "per-required",
+          "b"
+        ]
+      ]
+    }
+  },
+  {
+    "browser": "firefox",
+    "scenario": "readOnly arrow tab entry",
+    "arrow": {
+      "active": {
+        "id": "base-ui-_r_a_",
+        "testid": "primary-ro",
+        "tag": "SPAN"
+      },
+      "radios": [
+        {
+          "id": "primary-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-b",
+          "checked": "true",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-x",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-ro",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "inkless-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "inkless-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "disabled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "readonly-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "readonly-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "frozen-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "frozen-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "empty-a",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "empty-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "updated-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "updated-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        }
+      ],
+      "inputs": [
+        {
+          "checked": false,
+          "defaultChecked": true,
+          "name": "primary",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "x",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "ro",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "error",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "error",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "inkless",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "inkless",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "disabled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "disabled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "readonly",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "readonly",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "frozen",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "frozen",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "cancelled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "cancelled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "updated",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "updated",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        }
+      ],
+      "events": [
+        {
+          "id": "primary",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 973,
+          "defaultPrevented": false
+        }
+      ]
+    },
+    "tab": {
+      "active": {
+        "id": "primary-after",
+        "testid": null,
+        "tag": "BUTTON",
+        "type": "submit"
+      },
+      "radios": [
+        {
+          "id": "primary-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-b",
+          "checked": "true",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-x",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-ro",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "inkless-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "inkless-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "disabled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "readonly-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "readonly-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "frozen-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "frozen-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "empty-a",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "empty-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "updated-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "updated-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        }
+      ],
+      "inputs": [
+        {
+          "checked": false,
+          "defaultChecked": true,
+          "name": "primary",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "x",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "ro",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "error",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "error",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "inkless",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "inkless",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "disabled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "disabled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "readonly",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "readonly",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "frozen",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "frozen",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "cancelled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "cancelled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "updated",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "updated",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        }
+      ],
+      "events": [
+        {
+          "id": "primary",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 973,
+          "defaultPrevented": false
+        }
+      ]
+    },
+    "reentry": {
+      "active": {
+        "id": "base-ui-_r_a_",
+        "testid": "primary-ro",
+        "tag": "SPAN"
+      },
+      "radios": [
+        {
+          "id": "primary-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-b",
+          "checked": "true",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-x",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-ro",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "inkless-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "inkless-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "disabled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "readonly-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "readonly-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "frozen-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "frozen-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "empty-a",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "empty-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "updated-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "updated-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        }
+      ],
+      "inputs": [
+        {
+          "checked": false,
+          "defaultChecked": true,
+          "name": "primary",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "x",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "ro",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "error",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "error",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "inkless",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "inkless",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "disabled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "disabled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "readonly",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "readonly",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "frozen",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "frozen",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "cancelled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "cancelled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "updated",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "updated",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        }
+      ],
+      "events": [
+        {
+          "id": "primary",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 973,
+          "defaultPrevented": false
+        }
+      ]
+    }
+  },
+  {
+    "browser": "firefox",
+    "scenario": "48px target edge1px",
+    "checked": "true",
+    "edge": {
+      "active": {
+        "id": "base-ui-_r_1_",
+        "testid": "primary-a",
+        "tag": "SPAN"
+      },
+      "radios": [
+        {
+          "id": "primary-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "primary-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-x",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-ro",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "error-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "inkless-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "inkless-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "disabled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "readonly-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "readonly-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "frozen-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "frozen-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "empty-a",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "empty-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "updated-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "updated-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        }
+      ],
+      "inputs": [
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "primary",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "x",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "ro",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "error",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "error",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "inkless",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "inkless",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "disabled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "disabled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "readonly",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "readonly",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "frozen",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "frozen",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "cancelled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "cancelled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "updated",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "updated",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        }
+      ],
+      "events": [
+        {
+          "id": "primary",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 965,
+          "defaultPrevented": false
+        },
+        {
+          "id": "primary",
+          "value": "a",
+          "type": "click",
+          "native": true,
+          "time": 996,
+          "defaultPrevented": false
+        }
+      ]
+    }
+  },
+  {
+    "browser": "firefox",
+    "scenario": "native fieldset actual Tab traversal",
+    "path": [
+      {
+        "id": "toggle-fieldset",
+        "testid": null,
+        "tag": "BUTTON"
+      },
+      {
+        "id": "base-ui-_r_1_",
+        "testid": "legend-a",
+        "tag": "SPAN"
+      },
+      {
+        "id": "base-ui-_r_8_",
+        "testid": "fieldset-a",
+        "tag": "SPAN"
+      },
+      {
+        "id": "",
+        "testid": null,
+        "tag": "INPUT"
+      },
+      {
+        "id": "after",
+        "testid": null,
+        "tag": "BUTTON"
+      },
+      {
+        "id": "after",
+        "testid": null,
+        "tag": "BUTTON"
+      }
+    ]
+  },
+  {
+    "browser": "firefox",
+    "scenario": "reduced motion actual dot opacity",
+    "samples": [
+      {
+        "time": 934,
+        "opacity": "0",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 942,
+        "opacity": "0.000377939",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 948,
+        "opacity": "0.338723",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 958,
+        "opacity": "0.529266",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 966,
+        "opacity": "0.666519",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 974,
+        "opacity": "0.767914",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 982,
+        "opacity": "0.839515",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 991,
+        "opacity": "0.896337",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1000,
+        "opacity": "0.930773",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1008,
+        "opacity": "0.954569",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1016,
+        "opacity": "0.97032",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1025,
+        "opacity": "0.980375",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1033,
+        "opacity": "0.987073",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1040,
+        "opacity": "0.991951",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      }
+    ]
+  },
+  {
+    "browser": "webkit",
+    "scenario": "reset immediate vs350ms",
+    "immediate": {
+      "active": {
+        "id": "",
+        "testid": null,
+        "tag": "BODY"
+      },
+      "radios": [
+        {
+          "id": "form-choice-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "form-choice-b",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-choice-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-choice-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "required-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "required-b",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "external-choice-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "external-choice-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        }
+      ],
+      "inputs": [
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "form-choice",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "form-choice",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "disabled-choice",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "disabled-choice",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "required",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "required",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "external-choice",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "external-choice",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        }
+      ],
+      "events": [
+        {
+          "id": "form-choice",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 1113,
+          "defaultPrevented": false
+        },
+        {
+          "id": "required",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 1156,
+          "defaultPrevented": false
+        }
+      ]
+    },
+    "delayed": {
+      "active": {
+        "id": "",
+        "testid": null,
+        "tag": "BODY"
+      },
+      "radios": [
+        {
+          "id": "form-choice-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "form-choice-b",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-choice-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-choice-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "required-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "required-b",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "external-choice-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "external-choice-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        }
+      ],
+      "inputs": [
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "form-choice",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "form-choice",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "disabled-choice",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "disabled-choice",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "required",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "required",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "external-choice",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "external-choice",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        }
+      ],
+      "events": [
+        {
+          "id": "form-choice",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 1113,
+          "defaultPrevented": false
+        },
+        {
+          "id": "required",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 1156,
+          "defaultPrevented": false
+        }
+      ]
+    }
+  },
+  {
+    "browser": "webkit",
+    "scenario": "native reset control",
+    "a": true,
+    "b": false
+  },
+  {
+    "browser": "webkit",
+    "scenario": "native sequential Tab control",
+    "after": {
+      "id": "native-text-after",
+      "tag": "INPUT"
+    }
+  },
+  {
+    "browser": "webkit",
+    "scenario": "selected disabled omission and per-radio required",
+    "invalid": {
+      "valid": false,
+      "data": []
+    },
+    "valid": {
+      "valid": true,
+      "data": [
+        [
+          "per-required",
+          "b"
+        ]
+      ]
+    }
+  },
+  {
+    "browser": "webkit",
+    "scenario": "readOnly arrow tab entry",
+    "arrow": {
+      "active": {
+        "id": "base-ui-_r_a_",
+        "testid": "primary-ro",
+        "tag": "SPAN"
+      },
+      "radios": [
+        {
+          "id": "primary-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-b",
+          "checked": "true",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-x",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-ro",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "inkless-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "inkless-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "disabled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "readonly-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "readonly-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "frozen-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "frozen-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "empty-a",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "empty-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "updated-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "updated-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        }
+      ],
+      "inputs": [
+        {
+          "checked": false,
+          "defaultChecked": true,
+          "name": "primary",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "x",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "ro",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "error",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "error",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "inkless",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "inkless",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "disabled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "disabled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "readonly",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "readonly",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "frozen",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "frozen",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "cancelled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "cancelled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "updated",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "updated",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        }
+      ],
+      "events": [
+        {
+          "id": "primary",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 980,
+          "defaultPrevented": false
+        }
+      ]
+    },
+    "tab": {
+      "active": {
+        "id": "base-ui-_r_e_",
+        "testid": "error-a",
+        "tag": "SPAN"
+      },
+      "radios": [
+        {
+          "id": "primary-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-b",
+          "checked": "true",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-x",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-ro",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "inkless-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "inkless-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "disabled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "readonly-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "readonly-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "frozen-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "frozen-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "empty-a",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "empty-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "updated-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "updated-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        }
+      ],
+      "inputs": [
+        {
+          "checked": false,
+          "defaultChecked": true,
+          "name": "primary",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "x",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "ro",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "error",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "error",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "inkless",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "inkless",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "disabled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "disabled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "readonly",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "readonly",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "frozen",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "frozen",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "cancelled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "cancelled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "updated",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "updated",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        }
+      ],
+      "events": [
+        {
+          "id": "primary",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 980,
+          "defaultPrevented": false
+        }
+      ]
+    },
+    "reentry": {
+      "active": {
+        "id": "base-ui-_r_a_",
+        "testid": "primary-ro",
+        "tag": "SPAN"
+      },
+      "radios": [
+        {
+          "id": "primary-a",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-b",
+          "checked": "true",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-x",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-ro",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "inkless-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "inkless-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "disabled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "readonly-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "readonly-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "frozen-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "frozen-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "empty-a",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "empty-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "updated-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "updated-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        }
+      ],
+      "inputs": [
+        {
+          "checked": false,
+          "defaultChecked": true,
+          "name": "primary",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "x",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "ro",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "error",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "error",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "inkless",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "inkless",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "disabled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "disabled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "readonly",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "readonly",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "frozen",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "frozen",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "cancelled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "cancelled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "updated",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "updated",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        }
+      ],
+      "events": [
+        {
+          "id": "primary",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 980,
+          "defaultPrevented": false
+        }
+      ]
+    }
+  },
+  {
+    "browser": "webkit",
+    "scenario": "48px target edge1px",
+    "checked": "true",
+    "edge": {
+      "active": {
+        "id": "base-ui-_r_1_",
+        "testid": "primary-a",
+        "tag": "SPAN"
+      },
+      "radios": [
+        {
+          "id": "primary-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "primary-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-x",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "primary-ro",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "error-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "error-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "inkless-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "inkless-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "disabled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "disabled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "readonly-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "readonly-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "frozen-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "frozen-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "cancelled-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "empty-a",
+          "checked": "false",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "empty-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        },
+        {
+          "id": "updated-a",
+          "checked": "true",
+          "tabIndex": 0,
+          "readonly": null
+        },
+        {
+          "id": "updated-b",
+          "checked": "false",
+          "tabIndex": -1,
+          "readonly": null
+        }
+      ],
+      "inputs": [
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "primary",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "x",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "primary",
+          "value": "ro",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "error",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "error",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "inkless",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "inkless",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "disabled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "disabled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": true
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "readonly",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "readonly",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "frozen",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "frozen",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "cancelled",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "cancelled",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "empty",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": true,
+          "defaultChecked": true,
+          "name": "updated",
+          "value": "a",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        },
+        {
+          "checked": false,
+          "defaultChecked": false,
+          "name": "updated",
+          "value": "b",
+          "tabIndex": -1,
+          "matchesDisabled": false
+        }
+      ],
+      "events": [
+        {
+          "id": "primary",
+          "value": "b",
+          "type": "click",
+          "native": true,
+          "time": 962,
+          "defaultPrevented": false
+        },
+        {
+          "id": "primary",
+          "value": "a",
+          "type": "click",
+          "native": true,
+          "time": 986,
+          "defaultPrevented": false
+        }
+      ]
+    }
+  },
+  {
+    "browser": "webkit",
+    "scenario": "native fieldset actual Tab traversal",
+    "path": [
+      {
+        "id": "base-ui-_r_1_",
+        "testid": "legend-a",
+        "tag": "SPAN"
+      },
+      {
+        "id": "base-ui-_r_8_",
+        "testid": "fieldset-a",
+        "tag": "SPAN"
+      },
+      {
+        "id": "",
+        "testid": null,
+        "tag": "BODY"
+      },
+      {
+        "id": "base-ui-_r_1_",
+        "testid": "legend-a",
+        "tag": "SPAN"
+      },
+      {
+        "id": "base-ui-_r_8_",
+        "testid": "fieldset-a",
+        "tag": "SPAN"
+      },
+      {
+        "id": "",
+        "testid": null,
+        "tag": "BODY"
+      }
+    ]
+  },
+  {
+    "browser": "webkit",
+    "scenario": "reduced motion actual dot opacity",
+    "samples": [
+      {
+        "time": 958,
+        "opacity": "0.002909",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 969,
+        "opacity": "0.21481",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 983,
+        "opacity": "0.495253",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1000,
+        "opacity": "0.753247",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1018,
+        "opacity": "0.894241",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1035,
+        "opacity": "0.954741",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1050,
+        "opacity": "0.978546",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1066,
+        "opacity": "0.991042",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1085,
+        "opacity": "0.996686",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1102,
+        "opacity": "0.999369",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1118,
+        "opacity": "1",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1135,
+        "opacity": "1",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1151,
+        "opacity": "1",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      {
+        "time": 1170,
+        "opacity": "1",
+        "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      }
+    ]
+  }
+]

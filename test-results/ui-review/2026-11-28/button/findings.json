@@ -1,0 +1,259 @@
+[
+  {
+    "id": "BTN-F01",
+    "component": "Button",
+    "title": "[Button] Custom non-native components lose the button role and keyboard activation",
+    "category": "accessibility",
+    "severity": "high",
+    "priority": "P1",
+    "confidence": "confirmed",
+    "description": "The generic component prop accepts a custom component that forwards DOM props and refs. When that component renders a div, the result is focusable but has no button role and Enter/Space do not invoke onClick. An equivalent component=\"div\" has role=\"button\" and both keys activate. This makes an accepted composition inaccessible to keyboard and assistive-technology users. Reproduced independently in all three engines. A focused cache-control recheck reproduced this with a new immutable diagnostic module and an actual React-rendered version marker in all three engines; see cache-control-results.json.",
+    "steps": [
+      "Use the built package in a client consumer: const CustomDiv = forwardRef((props, ref) => <div {...props} ref={ref} />); render <Button component={CustomDiv} onClick={onClick}>Custom div</Button>.",
+      "Render <Button component=\"div\" onClick={controlClick}>String div</Button> alongside it as the control.",
+      "Focus each with Tab (or normal focus), then press Enter and Space once. Inspect role and callback counts.",
+      "Minimal executable consumer: boundary.html + boundary.tsx. Diagnostic command: asdf exec node test-results/ui-review/2026-11-28/button/isolation.mjs."
+    ],
+    "expected": "Both supported non-native compositions expose role=button and activate exactly once for Enter and once for Space, while retaining disabled behavior. If an explicit nativeButton contract is necessary, expose and document it rather than silently choosing incorrect semantics.",
+    "actual": "String div: role=button, two callbacks. CustomDiv: tabindex=0, no role, zero callbacks. All engines emit Base UI warning that nativeButton=true expected a native button.",
+    "environment": "macOS arm64; Node 26.13.1; Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2. Firefox used isolated CFFIXED_USER_HOME workaround. Built public package at 7d51532e4ab8785c9ccca063079a47de7272f435.",
+    "invariantIds": [
+      "BTN-A01",
+      "BTN-A11"
+    ],
+    "sources": [
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+        "note": "Accessible button role and Enter/Space activation; accessed 2026-11-28."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/button/button.types.ts",
+        "note": "ButtonProps<C extends ElementType> accepts custom components."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/button.md",
+        "note": "Custom components must forward DOM attributes, events and refs."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button/contact-sheet.png",
+      "test-results/ui-review/2026-11-28/button/chromium-custom-component.png",
+      "test-results/ui-review/2026-11-28/button/isolation-results.json",
+      "test-results/ui-review/2026-11-28/button/boundary.tsx",
+      "test-results/ui-review/2026-11-28/button/boundary.html",
+      "test-results/ui-review/2026-11-28/button/isolation.mjs",
+      "test-results/ui-review/2026-11-28/button/cache-control-results.json",
+      "test-results/ui-review/2026-11-28/button/cache-control-recheck.mjs",
+      "test-results/ui-review/2026-11-28/button/button-cache-control-v2.tsx",
+      "test-results/ui-review/2026-11-28/button/button-cache-control-v2.html",
+      "test-results/ui-review/2026-11-28/button/chromium-cache-control-v2-200.png"
+    ],
+    "rootCause": "button.component.tsx:110 sets nativeButton=true for every non-string component. A function/forwardRef component can render a non-button element, so Base UI omits its non-native semantics and keyboard adapter.",
+    "suggestedSolution": "Provide a correct public/native-button decision for custom components (e.g. explicit supported nativeButton option or safe DOM-aware adaptation), and keep native-button and href-routing semantics intact. Test the rendered DOM rather than inferring its semantics solely from typeof component.",
+    "acceptanceCriteria": [
+      "Forwarded CustomDiv exposes button semantics and Enter/Space each invoke onClick once.",
+      "Disabled and loading custom non-native components cannot activate.",
+      "Native button, component=\"div\", component=\"a\", href and routing-link paths retain their existing correct semantics.",
+      "No Base UI nativeButton mismatch warning for supported configurations."
+    ],
+    "regressionRecommendations": [
+      "Add a built-package browser regression with both intrinsic-string and forwardRef function non-native components; assert computed role, focused element and actual keyboard callbacks.",
+      "Run the same interaction in Chromium, Firefox and WebKit; cover disabled/loading and native custom button controls."
+    ],
+    "affectedComponents": [
+      "Button"
+    ]
+  },
+  {
+    "id": "BTN-F02",
+    "component": "Button",
+    "title": "[Button] Full-width labels overflow their surface and viewport when text is enlarged",
+    "category": "visual defect",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "A normal localized label fits its full-width button at 100% text but becomes partly invisible at 200%. The root maintains its fixed height/width and centered nowrap label, so text extends beyond the filled surface in white and beyond the left viewport edge. The corrected isolated fixture has a 280px parent fully within a 320px viewport; this is not caused by an oversized parent or the matrix stress fixture. A focused cache-control recheck reproduced this with a new immutable diagnostic module and an actual React-rendered version marker in all three engines; see cache-control-results.json. Official-source reconciliation added a concise3word control (Verfügbare Flüge suchen): at200%, label317.67px exceeds the278px button and begins at x−2.83; the same contrast/content loss remains. The official source does not justify unqualified wrapping/truncation as a fix.",
+    "steps": [
+      "Render a ThemeProvider with ordinary 16px padding in a 320px viewport and a 280px-wide parent.",
+      "Render <Button fullWidth>Nach verfügbaren Flügen suchen</Button> inside that parent, with default small/filled styles.",
+      "Observe the complete label at the default root font size. Set document.documentElement.style.fontSize=\"200%\" (text-only resizing; no component CSS override).",
+      "Compare the native 100%/200% screenshots and label/button bounding boxes in isolation-results.json. The minimal consumer is boundary.tsx."
+    ],
+    "expected": "Text enlargement and concise localized full-width content should keep the complete action label perceivable. Official MD3 guidance keeps labels on one line and sizes containers to fit; reconcile intrinsic/minimum width and responsive consumer composition without losing text before the scroll origin. Any accessibility-motivated web adaptation must be explicit, rather than silently clipping/truncating labels.",
+    "actual": "At 200% in Chromium: button x17..295, width278px; parent x16..296; label x−53.28..365.28, width418.56px. Leading text is outside the scroll origin and white text outside the purple surface is effectively invisible. Firefox and WebKit reproduce the same geometry/appearance. At 100% the whole label fits.",
+    "environment": "macOS arm64; Node 26.13.1; Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2. Firefox used isolated CFFIXED_USER_HOME workaround. Built public package at 7d51532e4ab8785c9ccca063079a47de7272f435. Reproduction viewport 320×760, light/LTR, root text 200%.",
+    "invariantIds": [
+      "BTN-A07",
+      "BTN-A17"
+    ],
+    "sources": [
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+        "note": "Text enlargement should preserve content/function; derived component reflow invariant, not a full WCAG conformance audit."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/button.md",
+        "note": "fullWidth fills containing block; default label typography adapts through rem tokens."
+      },
+      {
+        "url": "https://developer.android.com/develop/ui/compose/components/button",
+        "note": "Accessible official M3/Expressive button role/sizing context; web label overflow is assessed by public contract and usability rationale."
+      },
+      {
+        "url": "https://m3.material.io/components/buttons/guidelines",
+        "note": "Verified real-browser access2026-11-28. Label should remain fully readable and single-line; container should fit it. Preserve this guidance when choosing a web resizing strategy."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button/contact-sheet.png",
+      "test-results/ui-review/2026-11-28/button/chromium-isolated-100.png",
+      "test-results/ui-review/2026-11-28/button/chromium-isolated-200.png",
+      "test-results/ui-review/2026-11-28/button/firefox-isolated-200.png",
+      "test-results/ui-review/2026-11-28/button/webkit-isolated-200.png",
+      "test-results/ui-review/2026-11-28/button/isolation-results.json",
+      "test-results/ui-review/2026-11-28/button/boundary.tsx",
+      "test-results/ui-review/2026-11-28/button/isolation.mjs",
+      "test-results/ui-review/2026-11-28/button/cache-control-results.json",
+      "test-results/ui-review/2026-11-28/button/cache-control-recheck.mjs",
+      "test-results/ui-review/2026-11-28/button/button-cache-control-v2.tsx",
+      "test-results/ui-review/2026-11-28/button/button-cache-control-v2.html",
+      "test-results/ui-review/2026-11-28/button/chromium-cache-control-v2-200.png",
+      "test-results/ui-review/2026-11-28/button/reconciled-label-100.png",
+      "test-results/ui-review/2026-11-28/button/reconciled-label-200.png",
+      "test-results/ui-review/2026-11-28/button/source-reconciliation-label-results.json",
+      "test-results/ui-review/2026-11-28/button/button-official-reconcile-v4.tsx",
+      "test-results/ui-review/2026-11-28/button/button-official-reconcile-v4.html",
+      "test-results/ui-review/2026-11-28/button/source-access-control.json"
+    ],
+    "rootCause": "button.styles.ts sets fixed blockSize and whiteSpace:nowrap on the root; fullWidth only sets inlineSize:100%, while the centered label has no fitting/wrapping/overflow strategy.",
+    "suggestedSolution": "Define a source-consistent accessible sizing strategy: preserve readable one-line labels through appropriate intrinsic/minimum sizing and responsive composition guidance, or document an intentional accessibility-driven web adaptation. Reconcile fullWidth constraints explicitly, preserve enlarged typography, and avoid invisible overflow or content lost before the scroll origin. Do not blindly hide, truncate or wrap label text as a default correction.",
+    "acceptanceCriteria": [
+      "The provided320px/280px100%/200% localized consumer retains the complete perceivable action label, with documented accessible reflow/scroll/composition if necessary; no text is inaccessible before the scroll origin.",
+      "Text does not paint invisibly outside the filled surface or before the viewport scroll origin.",
+      "Button remains operable and loading/name/layout behavior remains coherent.",
+      "Check LTR/RTL, text/outlined/filled variants and icon adornments at enlarged text.",
+      "Default correction respects MD3 single-line label guidance; any web adaptation is justified and documented."
+    ],
+    "regressionRecommendations": [
+      "Add an independent requirement for constrained fullWidth labels at 200% text, with label/surface/viewport geometry and visually inspected screenshots.",
+      "Use a parent that fits the viewport, and a real localized label that fits at 100%; retain 100% control to distinguish fixture overflow.",
+      "Cover all three engines and RTL; do not mask overflow with clipping or automatically approve baselines."
+    ],
+    "affectedComponents": [
+      "Button"
+    ]
+  },
+  {
+    "id": "BTN-F03",
+    "component": "Button",
+    "title": "[Button] Reconcile documentation that denies implemented loading and link APIs",
+    "category": "API inconsistency",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "The public Button guide says there is no synthetic loading UI or link polymorphism at lines 33–34, but its Loading and navigation section documents loading/loadingIndicator/href/component and the public types and executed browsers implement them. The main API table also omits these added props. Consumers receive contradictory guidance about available APIs.",
+    "steps": [
+      "Read docs/components/button.md: compare the exclusion paragraph after the API table with its Loading and navigation section.",
+      "Compare the public ButtonProps/ButtonLinkProps types and the working loading/link stories or isolated harness."
+    ],
+    "expected": "The public guide and API table consistently describe supported loading, navigation, fullWidth and component/ref semantics and distinguish intentional unsupported APIs.",
+    "actual": "One paragraph explicitly denies loading/link support that the same document later describes and the built package implements.",
+    "environment": "Documentation and built package at 7d51532e4ab8785c9ccca063079a47de7272f435",
+    "invariantIds": [
+      "BTN-A03",
+      "BTN-A11"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/button.md#api",
+        "note": "Stale exclusion paragraph and incomplete API table."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/button.md#loading-and-navigation",
+        "note": "Later documentation of implemented loading/link APIs."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/button/button.types.ts",
+        "note": "Current public prop surface."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button/report.md",
+      "test-results/ui-review/2026-11-28/button/results.json"
+    ],
+    "rootCause": "The original exclusion paragraph/API table were not fully reconciled when the Loading and navigation section was added.",
+    "suggestedSolution": "Remove obsolete exclusions and update the main API table for loading/loadingIndicator/fullWidth/href/component and relevant ref/disabled-link semantics, retaining actual intentional exclusions.",
+    "acceptanceCriteria": [
+      "The Button guide has no contradictory support statements.",
+      "The main API table includes implemented loading, width and navigation props.",
+      "Examples and prose match the public types and actual supported semantics."
+    ],
+    "regressionRecommendations": [
+      "Review documentation against public types during API additions; no new runtime test is required for a prose-only correction."
+    ],
+    "affectedComponents": [
+      "Button"
+    ]
+  },
+  {
+    "id": "BTN-F04",
+    "component": "Button",
+    "title": "[Button] Default component display styling defeats the native hidden attribute",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Ordinary hidden=true is forwarded to the native Button/anchor DOM but the default authored display:inline-flex overrides the user-agent hidden styling. Hidden default, fullWidth and href Buttons remain painted, focusable, actionable and present in the ARIA snapshot. Bare native button/anchor controls with the same hidden attribute correctly disappear. No consumer display override is involved. This is independently established only for Button here; parent may consolidate the shared styling mechanism with separately verified components.",
+    "steps": [
+      "Render <Button hidden onClick={log}>Hidden library button</Button>, <Button hidden fullWidth>Hidden fullWidth button</Button>, and <Button hidden href=\"#\">Hidden library link</Button> using built public exports and default styles.",
+      "Render equivalent bare <button hidden> and <a hidden href=\"#\"> native controls alongside hidden=false positive controls. Do not author a display style.",
+      "Inspect hidden attribute, computed display and native rectangles; Tab through controls and click the painted hidden library roots.",
+      "Fresh immutable reproducer: hidden-native-v3.tsx/HTML; command: asdf exec node test-results/ui-review/2026-11-28/button/hidden-check.mjs. Actual rendered data-harness-version=button-native-hidden-v3 is verified in all three engines."
+    ],
+    "expected": "Without an explicit consumer override, native hidden=true remains a non-rendered state: zero rendered rectangles, no ordinary focus/navigation/pointing path and no exposed standalone action in the accessibility representation. hidden=false retains the normal visible control. Deliberate author display overrides and hidden-until-found are outside this check.",
+    "actual": "In Chromium156, Firefox157 and WebKit27.2, all three hidden library roots compute display:inline-flex, have one client rectangle and40px height, accept native focus and pointer callbacks, and appear in ARIA snapshots. Default/fullWidth hidden buttons appear in actual Tab navigation; Chromium/Firefox also include the hidden link (WebKit macOS tab policy differs for links). Bare hidden native button/anchor compute display:none, have zero rectangles, reject native focus and produce empty ARIA snapshots.",
+    "environment": "macOS arm64; Node26.13.1; Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 with isolated CFFIXED_USER_HOME, WebKit27.2; viewport900×760; HEAD7d51532e4ab8785c9ccca063079a47de7272f435. Fresh immutable module SHA256 c8436ba6b0953ae6b038dafa171afb557231bf25855a352426993e270bc1f407.",
+    "invariantIds": [
+      "BTN-A16"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Living Standard updated2026-11-27, accessed2026-11-28: hidden state and author stylesheet responsibility; CSS can deliberately override hidden, which is an excluded consumer override case."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/button/button.types.ts",
+        "note": "Public ButtonProps inherits native DOM attributes."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/button/button.styles.ts",
+        "note": "Unconditional root display:inline-flex with no default hidden preservation rule."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button/chromium-native-hidden-v3.png",
+      "test-results/ui-review/2026-11-28/button/firefox-native-hidden-v3.png",
+      "test-results/ui-review/2026-11-28/button/webkit-native-hidden-v3.png",
+      "test-results/ui-review/2026-11-28/button/hidden-results.json",
+      "test-results/ui-review/2026-11-28/button/hidden-native-v3.tsx",
+      "test-results/ui-review/2026-11-28/button/hidden-native-v3.html",
+      "test-results/ui-review/2026-11-28/button/hidden-check.mjs"
+    ],
+    "rootCause": "Button root class applies authored display:inline-flex unconditionally. It wins over normal user-agent [hidden] display:none. Native hidden prop forwarding alone therefore does not preserve its presentation semantics.",
+    "suggestedSolution": "Preserve ordinary native hidden semantics in extracted component styles, while retaining intentional component layout for visible roots and documenting any explicit override boundaries. Apply the solution consistently only to independently verified affected styled roots.",
+    "acceptanceCriteria": [
+      "Default, fullWidth and href Button hidden=true have no rendered rectangles or visible interactive surface without consumer display overrides.",
+      "Hidden roots do not enter ordinary focus/pointer or accessibility action paths; visible controls retain expected behavior.",
+      "The native hidden=false controls and all default visible Button dimensions remain unchanged.",
+      "Keep hidden-until-found behavior distinct and do not force the wrong semantics on it."
+    ],
+    "regressionRecommendations": [
+      "Add a native-attribute integration regression comparing library default/fullWidth/link roots against bare native hidden controls in3engines.",
+      "Check computed display, actual client rectangles, real Tab/pointer behavior and accessible representation; a forwarded hidden attribute alone is insufficient evidence.",
+      "Keep explicit consumer display overrides as documented exception controls rather than weakening the default hidden requirement."
+    ],
+    "affectedComponents": [
+      "Button"
+    ]
+  }
+]

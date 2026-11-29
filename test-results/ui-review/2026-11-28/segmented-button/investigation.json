@@ -1,0 +1,1529 @@
+{
+  "startedAt": "2026-11-29T18:50:15.698Z",
+  "engines": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "keyboard": [
+        {
+          "target": "Day",
+          "key": "Tab",
+          "initial": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "true"
+            }
+          ],
+          "clicked": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ],
+          "afterKey": {
+            "id": "after",
+            "text": "",
+            "tag": "INPUT"
+          },
+          "afterState": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ]
+        },
+        {
+          "target": "Day",
+          "key": "Shift+Tab",
+          "initial": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "true"
+            }
+          ],
+          "clicked": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ],
+          "afterKey": {
+            "id": "before",
+            "text": "",
+            "tag": "INPUT"
+          },
+          "afterState": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ]
+        },
+        {
+          "target": "Week",
+          "key": "Tab",
+          "initial": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "true"
+            }
+          ],
+          "clicked": [
+            {
+              "text": "Day",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ],
+          "afterKey": {
+            "id": "after",
+            "text": "",
+            "tag": "INPUT"
+          },
+          "afterState": [
+            {
+              "text": "Day",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ]
+        },
+        {
+          "target": "Week",
+          "key": "Shift+Tab",
+          "initial": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "true"
+            }
+          ],
+          "clicked": [
+            {
+              "text": "Day",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ],
+          "afterKey": {
+            "id": "before",
+            "text": "",
+            "tag": "INPUT"
+          },
+          "afterState": [
+            {
+              "text": "Day",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ]
+        }
+      ],
+      "hiddenBefore": [
+        {
+          "id": "hidden-probe",
+          "hidden": true,
+          "display": "inline-grid",
+          "rect": {
+            "x": 16,
+            "y": 127.546875,
+            "width": 275.765625,
+            "height": 48,
+            "top": 127.546875,
+            "right": 291.765625,
+            "bottom": 175.546875,
+            "left": 16
+          },
+          "buttons": [
+            {
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ],
+          "hit": "Week"
+        },
+        {
+          "id": "native-hidden-probe",
+          "hidden": true,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "buttons": [
+            {
+              "tabIndex": 0,
+              "checked": null
+            }
+          ],
+          "hit": null
+        }
+      ],
+      "hiddenAfter": {
+        "selected": "Week",
+        "events": [
+          {
+            "time": 713.4000000357628,
+            "kind": "change",
+            "id": "hidden-probe",
+            "value": "week",
+            "type": "click",
+            "trusted": true,
+            "defaultPrevented": false
+          }
+        ],
+        "aria": "- radiogroup \"hidden-probe\":\n  - radio \"Day\"\n  - radio \"Week\" [checked]\n  - radio \"Month\""
+      },
+      "hiddenTab": {
+        "id": "hidden-after",
+        "text": "",
+        "tag": "INPUT"
+      },
+      "freshKeyboard": {
+        "entry": {
+          "id": "",
+          "text": "Day",
+          "tag": "BUTTON"
+        },
+        "state": [
+          {
+            "text": "Day",
+            "tabIndex": 0,
+            "checked": "false"
+          },
+          {
+            "text": "Week",
+            "tabIndex": -1,
+            "checked": "false"
+          },
+          {
+            "text": "Month",
+            "tabIndex": -1,
+            "checked": "true"
+          }
+        ]
+      },
+      "empty": {
+        "count": 0,
+        "bodyWidth": 0
+      },
+      "restore": 3,
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                "#forced-none"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.99 (foreground color: #ff0000, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "geometry": {
+        "root": {
+          "x": 16,
+          "y": -41.453125,
+          "width": 275.765625,
+          "height": 48,
+          "top": -41.453125,
+          "right": 291.765625,
+          "bottom": 6.546875,
+          "left": 16
+        },
+        "segments": [
+          {
+            "text": "Day",
+            "rect": {
+              "x": 16,
+              "y": -41.453125,
+              "width": 91.921875,
+              "height": 48,
+              "top": -41.453125,
+              "right": 107.921875,
+              "bottom": 6.546875,
+              "left": 16
+            },
+            "visual": {
+              "x": 16,
+              "y": -37.453125,
+              "width": 91.921875,
+              "height": 40,
+              "top": -37.453125,
+              "right": 107.921875,
+              "bottom": 2.546875,
+              "left": 16
+            },
+            "borders": [
+              "1px",
+              "1px",
+              "1px"
+            ],
+            "radii": [
+              "9999px",
+              "0px"
+            ],
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "rgb(125, 121, 131)",
+            "font": "14px",
+            "hitTop": false,
+            "hitBottom": true
+          },
+          {
+            "text": "Week",
+            "rect": {
+              "x": 107.921875,
+              "y": -41.453125,
+              "width": 91.921875,
+              "height": 48,
+              "top": -41.453125,
+              "right": 199.84375,
+              "bottom": 6.546875,
+              "left": 107.921875
+            },
+            "visual": {
+              "x": 107.921875,
+              "y": -37.453125,
+              "width": 91.921875,
+              "height": 40,
+              "top": -37.453125,
+              "right": 199.84375,
+              "bottom": 2.546875,
+              "left": 107.921875
+            },
+            "borders": [
+              "0px",
+              "1px",
+              "1px"
+            ],
+            "radii": [
+              "0px",
+              "0px"
+            ],
+            "color": "rgb(85, 79, 99)",
+            "bg": "rgb(232, 222, 248)",
+            "border": "rgb(125, 121, 131)",
+            "font": "14px",
+            "hitTop": false,
+            "hitBottom": true
+          },
+          {
+            "text": "Month",
+            "rect": {
+              "x": 199.84375,
+              "y": -41.453125,
+              "width": 91.921875,
+              "height": 48,
+              "top": -41.453125,
+              "right": 291.765625,
+              "bottom": 6.546875,
+              "left": 199.84375
+            },
+            "visual": {
+              "x": 199.84375,
+              "y": -37.453125,
+              "width": 91.921875,
+              "height": 40,
+              "top": -37.453125,
+              "right": 291.765625,
+              "bottom": 2.546875,
+              "left": 199.84375
+            },
+            "borders": [
+              "0px",
+              "1px",
+              "1px"
+            ],
+            "radii": [
+              "0px",
+              "9999px"
+            ],
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "rgb(125, 121, 131)",
+            "font": "14px",
+            "hitTop": false,
+            "hitBottom": true
+          }
+        ]
+      },
+      "background": {
+        "surface": "rgb(253, 247, 254)",
+        "color": "rgb(52, 49, 58)"
+      },
+      "readOnly": {
+        "focus": {
+          "id": "",
+          "text": "Week",
+          "tag": "BUTTON"
+        },
+        "selection": "Day",
+        "callbacks": [],
+        "ripple": 0
+      }
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "keyboard": [
+        {
+          "target": "Day",
+          "key": "Tab",
+          "initial": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "true"
+            }
+          ],
+          "clicked": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ],
+          "afterKey": {
+            "id": "after",
+            "text": "",
+            "tag": "INPUT"
+          },
+          "afterState": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ]
+        },
+        {
+          "target": "Day",
+          "key": "Shift+Tab",
+          "initial": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "true"
+            }
+          ],
+          "clicked": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ],
+          "afterKey": {
+            "id": "before",
+            "text": "",
+            "tag": "INPUT"
+          },
+          "afterState": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ]
+        },
+        {
+          "target": "Week",
+          "key": "Tab",
+          "initial": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "true"
+            }
+          ],
+          "clicked": [
+            {
+              "text": "Day",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ],
+          "afterKey": {
+            "id": "after",
+            "text": "",
+            "tag": "INPUT"
+          },
+          "afterState": [
+            {
+              "text": "Day",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ]
+        },
+        {
+          "target": "Week",
+          "key": "Shift+Tab",
+          "initial": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "true"
+            }
+          ],
+          "clicked": [
+            {
+              "text": "Day",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ],
+          "afterKey": {
+            "id": "before",
+            "text": "",
+            "tag": "INPUT"
+          },
+          "afterState": [
+            {
+              "text": "Day",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ]
+        }
+      ],
+      "hiddenBefore": [
+        {
+          "id": "hidden-probe",
+          "hidden": true,
+          "display": "inline-grid",
+          "rect": {
+            "x": 16,
+            "y": 130.56666564941406,
+            "width": 275.8500061035156,
+            "height": 48,
+            "top": 130.56666564941406,
+            "right": 291.8500061035156,
+            "bottom": 178.56666564941406,
+            "left": 16
+          },
+          "buttons": [
+            {
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ],
+          "hit": "Week"
+        },
+        {
+          "id": "native-hidden-probe",
+          "hidden": true,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "buttons": [
+            {
+              "tabIndex": 0,
+              "checked": null
+            }
+          ],
+          "hit": null
+        }
+      ],
+      "hiddenAfter": {
+        "selected": "Week",
+        "events": [
+          {
+            "time": 894,
+            "kind": "change",
+            "id": "hidden-probe",
+            "value": "week",
+            "type": "click",
+            "trusted": true,
+            "defaultPrevented": false
+          }
+        ],
+        "aria": "- radiogroup \"hidden-probe\":\n  - radio \"Day\"\n  - radio \"Week\" [checked]\n  - radio \"Month\""
+      },
+      "hiddenTab": {
+        "id": "hidden-after",
+        "text": "",
+        "tag": "INPUT"
+      },
+      "freshKeyboard": {
+        "entry": {
+          "id": "",
+          "text": "Day",
+          "tag": "BUTTON"
+        },
+        "state": [
+          {
+            "text": "Day",
+            "tabIndex": 0,
+            "checked": "false"
+          },
+          {
+            "text": "Week",
+            "tabIndex": -1,
+            "checked": "false"
+          },
+          {
+            "text": "Month",
+            "tabIndex": -1,
+            "checked": "true"
+          }
+        ]
+      },
+      "empty": {
+        "count": 0,
+        "bodyWidth": 0
+      },
+      "restore": 3,
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                "#forced-none"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.99 (foreground color: #ff0000, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "geometry": {
+        "root": {
+          "x": 16,
+          "y": -11.433334350585938,
+          "width": 275.8500061035156,
+          "height": 48,
+          "top": -11.433334350585938,
+          "right": 291.8500061035156,
+          "bottom": 36.56666564941406,
+          "left": 16
+        },
+        "segments": [
+          {
+            "text": "Day",
+            "rect": {
+              "x": 16,
+              "y": -11.433334350585938,
+              "width": 91.94999694824219,
+              "height": 48,
+              "top": -11.433334350585938,
+              "right": 107.94999694824219,
+              "bottom": 36.56666564941406,
+              "left": 16
+            },
+            "visual": {
+              "x": 16,
+              "y": -7.4333343505859375,
+              "width": 91.94999694824219,
+              "height": 40,
+              "top": -7.4333343505859375,
+              "right": 107.94999694824219,
+              "bottom": 32.56666564941406,
+              "left": 16
+            },
+            "borders": [
+              "1px",
+              "1px",
+              "1px"
+            ],
+            "radii": [
+              "9999px",
+              "0px"
+            ],
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "rgb(125, 121, 131)",
+            "font": "14px",
+            "hitTop": false,
+            "hitBottom": true
+          },
+          {
+            "text": "Week",
+            "rect": {
+              "x": 107.94999694824219,
+              "y": -11.433334350585938,
+              "width": 91.94999694824219,
+              "height": 48,
+              "top": -11.433334350585938,
+              "right": 199.89999389648438,
+              "bottom": 36.56666564941406,
+              "left": 107.94999694824219
+            },
+            "visual": {
+              "x": 107.94999694824219,
+              "y": -7.4333343505859375,
+              "width": 91.94999694824219,
+              "height": 40,
+              "top": -7.4333343505859375,
+              "right": 199.89999389648438,
+              "bottom": 32.56666564941406,
+              "left": 107.94999694824219
+            },
+            "borders": [
+              "0px",
+              "1px",
+              "1px"
+            ],
+            "radii": [
+              "0px",
+              "0px"
+            ],
+            "color": "rgb(85, 79, 99)",
+            "bg": "rgb(232, 222, 248)",
+            "border": "rgb(125, 121, 131)",
+            "font": "14px",
+            "hitTop": false,
+            "hitBottom": true
+          },
+          {
+            "text": "Month",
+            "rect": {
+              "x": 199.89999389648438,
+              "y": -11.433334350585938,
+              "width": 91.95001220703125,
+              "height": 48,
+              "top": -11.433334350585938,
+              "right": 291.8500061035156,
+              "bottom": 36.56666564941406,
+              "left": 199.89999389648438
+            },
+            "visual": {
+              "x": 199.89999389648438,
+              "y": -7.4333343505859375,
+              "width": 91.95001220703125,
+              "height": 40,
+              "top": -7.4333343505859375,
+              "right": 291.8500061035156,
+              "bottom": 32.56666564941406,
+              "left": 199.89999389648438
+            },
+            "borders": [
+              "0px",
+              "1px",
+              "1px"
+            ],
+            "radii": [
+              "0px",
+              "9999px"
+            ],
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "rgb(125, 121, 131)",
+            "font": "14px",
+            "hitTop": false,
+            "hitBottom": true
+          }
+        ]
+      },
+      "background": {
+        "surface": "rgb(253, 247, 254)",
+        "color": "rgb(52, 49, 58)"
+      },
+      "readOnly": {
+        "focus": {
+          "id": "",
+          "text": "Week",
+          "tag": "BUTTON"
+        },
+        "selection": "Day",
+        "callbacks": [],
+        "ripple": 0
+      }
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "keyboard": [
+        {
+          "target": "Day",
+          "key": "Tab",
+          "initial": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "true"
+            }
+          ],
+          "clicked": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ],
+          "afterKey": {
+            "id": "after",
+            "text": "",
+            "tag": "INPUT"
+          },
+          "afterState": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ]
+        },
+        {
+          "target": "Day",
+          "key": "Shift+Tab",
+          "initial": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "true"
+            }
+          ],
+          "clicked": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ],
+          "afterKey": {
+            "id": "",
+            "text": "Day",
+            "tag": "BUTTON"
+          },
+          "afterState": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ]
+        },
+        {
+          "target": "Week",
+          "key": "Tab",
+          "initial": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "true"
+            }
+          ],
+          "clicked": [
+            {
+              "text": "Day",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ],
+          "afterKey": {
+            "id": "after",
+            "text": "",
+            "tag": "INPUT"
+          },
+          "afterState": [
+            {
+              "text": "Day",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ]
+        },
+        {
+          "target": "Week",
+          "key": "Shift+Tab",
+          "initial": [
+            {
+              "text": "Day",
+              "tabIndex": 0,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "true"
+            }
+          ],
+          "clicked": [
+            {
+              "text": "Day",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ],
+          "afterKey": {
+            "id": "",
+            "text": "Week",
+            "tag": "BUTTON"
+          },
+          "afterState": [
+            {
+              "text": "Day",
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "text": "Week",
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "text": "Month",
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ]
+        }
+      ],
+      "hiddenBefore": [
+        {
+          "id": "hidden-probe",
+          "hidden": true,
+          "display": "inline-grid",
+          "rect": {
+            "x": 16,
+            "y": 127.546875,
+            "width": 275.765625,
+            "height": 48,
+            "top": 127.546875,
+            "right": 291.765625,
+            "bottom": 175.546875,
+            "left": 16
+          },
+          "buttons": [
+            {
+              "tabIndex": 0,
+              "checked": "true"
+            },
+            {
+              "tabIndex": -1,
+              "checked": "false"
+            },
+            {
+              "tabIndex": -1,
+              "checked": "false"
+            }
+          ],
+          "hit": "Week"
+        },
+        {
+          "id": "native-hidden-probe",
+          "hidden": true,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "buttons": [
+            {
+              "tabIndex": 0,
+              "checked": null
+            }
+          ],
+          "hit": null
+        }
+      ],
+      "hiddenAfter": {
+        "selected": "Week",
+        "events": [
+          {
+            "time": 911,
+            "kind": "change",
+            "id": "hidden-probe",
+            "value": "week",
+            "type": "click",
+            "trusted": true,
+            "defaultPrevented": false
+          }
+        ],
+        "aria": "- radiogroup \"hidden-probe\":\n  - radio \"Day\"\n  - radio \"Week\" [checked]\n  - radio \"Month\""
+      },
+      "hiddenTab": {
+        "id": "hidden-after",
+        "text": "",
+        "tag": "INPUT"
+      },
+      "freshKeyboard": {
+        "entry": {
+          "id": "",
+          "text": "Day",
+          "tag": "BUTTON"
+        },
+        "state": [
+          {
+            "text": "Day",
+            "tabIndex": 0,
+            "checked": "false"
+          },
+          {
+            "text": "Week",
+            "tabIndex": -1,
+            "checked": "false"
+          },
+          {
+            "text": "Month",
+            "tabIndex": -1,
+            "checked": "true"
+          }
+        ]
+      },
+      "empty": {
+        "count": 0,
+        "bodyWidth": 0
+      },
+      "restore": 3,
+      "axe": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                "#forced-none"
+              ],
+              "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.99 (foreground color: #ff0000, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "geometry": {
+        "root": {
+          "x": 16,
+          "y": -9.453125,
+          "width": 275.765625,
+          "height": 48,
+          "top": -9.453125,
+          "right": 291.765625,
+          "bottom": 38.546875,
+          "left": 16
+        },
+        "segments": [
+          {
+            "text": "Day",
+            "rect": {
+              "x": 16,
+              "y": -9.453125,
+              "width": 91.921875,
+              "height": 48,
+              "top": -9.453125,
+              "right": 107.921875,
+              "bottom": 38.546875,
+              "left": 16
+            },
+            "visual": {
+              "x": 16,
+              "y": -5.453125,
+              "width": 91.921875,
+              "height": 40,
+              "top": -5.453125,
+              "right": 107.921875,
+              "bottom": 34.546875,
+              "left": 16
+            },
+            "borders": [
+              "1px",
+              "1px",
+              "1px"
+            ],
+            "radii": [
+              "9999px",
+              "0px"
+            ],
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "rgb(125, 121, 131)",
+            "font": "14px",
+            "hitTop": false,
+            "hitBottom": true
+          },
+          {
+            "text": "Week",
+            "rect": {
+              "x": 107.921875,
+              "y": -9.453125,
+              "width": 91.921875,
+              "height": 48,
+              "top": -9.453125,
+              "right": 199.84375,
+              "bottom": 38.546875,
+              "left": 107.921875
+            },
+            "visual": {
+              "x": 107.921875,
+              "y": -5.453125,
+              "width": 91.921875,
+              "height": 40,
+              "top": -5.453125,
+              "right": 199.84375,
+              "bottom": 34.546875,
+              "left": 107.921875
+            },
+            "borders": [
+              "0px",
+              "1px",
+              "1px"
+            ],
+            "radii": [
+              "0px",
+              "0px"
+            ],
+            "color": "rgb(85, 79, 99)",
+            "bg": "rgb(232, 222, 248)",
+            "border": "rgb(125, 121, 131)",
+            "font": "14px",
+            "hitTop": false,
+            "hitBottom": true
+          },
+          {
+            "text": "Month",
+            "rect": {
+              "x": 199.84375,
+              "y": -9.453125,
+              "width": 91.921875,
+              "height": 48,
+              "top": -9.453125,
+              "right": 291.765625,
+              "bottom": 38.546875,
+              "left": 199.84375
+            },
+            "visual": {
+              "x": 199.84375,
+              "y": -5.453125,
+              "width": 91.921875,
+              "height": 40,
+              "top": -5.453125,
+              "right": 291.765625,
+              "bottom": 34.546875,
+              "left": 199.84375
+            },
+            "borders": [
+              "0px",
+              "1px",
+              "1px"
+            ],
+            "radii": [
+              "0px",
+              "9999px"
+            ],
+            "color": "rgb(52, 49, 58)",
+            "bg": "rgba(0, 0, 0, 0)",
+            "border": "rgb(125, 121, 131)",
+            "font": "14px",
+            "hitTop": false,
+            "hitBottom": true
+          }
+        ]
+      },
+      "background": {
+        "surface": "rgb(253, 247, 254)",
+        "color": "rgb(52, 49, 58)"
+      },
+      "readOnly": {
+        "focus": {
+          "id": "",
+          "text": "Week",
+          "tag": "BUTTON"
+        },
+        "selection": "Day",
+        "callbacks": [],
+        "ripple": 0
+      }
+    }
+  ],
+  "images": [
+    "hidden-chromium.png",
+    "focus-chromium.png",
+    "hidden-firefox.png",
+    "focus-firefox.png",
+    "hidden-webkit.png",
+    "focus-webkit.png"
+  ],
+  "finishedAt": "2026-11-29T18:50:35.667Z"
+}

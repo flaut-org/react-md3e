@@ -1,0 +1,4886 @@
+[
+  {
+    "name": "motion-outlined-no-preference",
+    "reducedMotion": "no-preference",
+    "variant": "outlined",
+    "gate": {
+      "marker": "drf-v1",
+      "width": 1000,
+      "overlay": false
+    },
+    "initial": {
+      "host": {
+        "x": 20,
+        "y": 133.15625,
+        "width": 560,
+        "height": 56
+      },
+      "field": {
+        "x": 20,
+        "y": 133.15625,
+        "width": 560,
+        "height": 56
+      },
+      "container": {
+        "x": 20,
+        "y": 133.15625,
+        "width": 560,
+        "height": 56
+      },
+      "input": {
+        "x": 36,
+        "y": 133.15625,
+        "width": 468,
+        "height": 56
+      },
+      "label": {
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24
+      },
+      "clear": {
+        "x": 516,
+        "y": 137.15625,
+        "width": 48,
+        "height": 48
+      }
+    },
+    "rules": [
+      {
+        "id": "field-in-host",
+        "kind": "containment",
+        "target": "field",
+        "boundary": "host"
+      },
+      {
+        "id": "input-in-field",
+        "kind": "containment",
+        "target": "input",
+        "boundary": "field"
+      },
+      {
+        "id": "clear-in-field",
+        "kind": "containment",
+        "target": "clear",
+        "boundary": "field"
+      },
+      {
+        "id": "label-x-left",
+        "kind": "relative",
+        "target": "label",
+        "other": "container",
+        "metric": "x",
+        "min": 0,
+        "max": 560
+      },
+      {
+        "id": "label-x-right",
+        "kind": "relative",
+        "target": "label",
+        "other": "container",
+        "metric": "right",
+        "min": -560,
+        "max": 0
+      },
+      {
+        "id": "label-y-envelope",
+        "kind": "relative",
+        "target": "label",
+        "other": "container",
+        "metric": "y",
+        "min": -24,
+        "max": 56
+      },
+      {
+        "id": "input-stable-y",
+        "kind": "relative",
+        "target": "input",
+        "other": "container",
+        "metric": "y",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "id": "label-clear-gap",
+        "kind": "gap",
+        "target": "label",
+        "other": "clear",
+        "axis": "x",
+        "min": 0,
+        "max": 560
+      }
+    ],
+    "focusAt": {
+      "nodeMs": 1795990285456,
+      "videoOffsetGuess": 0.722,
+      "browserMs": 673.1999999880791
+    },
+    "blurAt": {
+      "videoOffsetGuess": 1.423,
+      "browserMs": 1374.699999988079
+    },
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "field-in-host",
+          "samples": 132
+        },
+        {
+          "rule": "input-in-field",
+          "samples": 132
+        },
+        {
+          "rule": "clear-in-field",
+          "samples": 132
+        },
+        {
+          "rule": "label-x-left",
+          "samples": 132
+        },
+        {
+          "rule": "label-x-right",
+          "samples": 132
+        },
+        {
+          "rule": "label-y-envelope",
+          "samples": 132
+        },
+        {
+          "rule": "input-stable-y",
+          "samples": 132
+        },
+        {
+          "rule": "label-clear-gap",
+          "samples": 132
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 47.5,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "assertion": "PASS",
+    "distinctPoses": 63,
+    "labelFrames": [
+      {
+        "time": 672.3999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 672.5999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 689.0999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 707.3999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 754.8999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 5
+      },
+      {
+        "time": 755.5,
+        "x": 36,
+        "y": 146.921875,
+        "width": 97.515625,
+        "height": 23.25,
+        "animations": 5
+      },
+      {
+        "time": 774.3999999761581,
+        "x": 36,
+        "y": 136.4765625,
+        "width": 86.796875,
+        "height": 19.765625,
+        "animations": 5
+      },
+      {
+        "time": 790.0999999642372,
+        "x": 36,
+        "y": 131.3984375,
+        "width": 81.609375,
+        "height": 18.078125,
+        "animations": 5
+      },
+      {
+        "time": 807.7999999523163,
+        "x": 36,
+        "y": 127.5,
+        "width": 77.609375,
+        "height": 16.78125,
+        "animations": 5
+      },
+      {
+        "time": 824.2999999523163,
+        "x": 36,
+        "y": 124.8984375,
+        "width": 74.890625,
+        "height": 15.921875,
+        "animations": 5
+      },
+      {
+        "time": 841.0999999642372,
+        "x": 36,
+        "y": 123.453125,
+        "width": 73.40625,
+        "height": 15.4375,
+        "animations": 5
+      },
+      {
+        "time": 857.8999999761581,
+        "x": 36,
+        "y": 122.9375,
+        "width": 72.859375,
+        "height": 15.25,
+        "animations": 5
+      },
+      {
+        "time": 874.2999999523163,
+        "x": 36,
+        "y": 123,
+        "width": 72.921875,
+        "height": 15.28125,
+        "animations": 4
+      },
+      {
+        "time": 891.0999999642372,
+        "x": 36,
+        "y": 123.4140625,
+        "width": 73.34375,
+        "height": 15.421875,
+        "animations": 4
+      },
+      {
+        "time": 907.5999999642372,
+        "x": 36,
+        "y": 123.9296875,
+        "width": 73.90625,
+        "height": 15.578125,
+        "animations": 4
+      },
+      {
+        "time": 922.5999999642372,
+        "x": 36,
+        "y": 124.421875,
+        "width": 74.390625,
+        "height": 15.75,
+        "animations": 4
+      },
+      {
+        "time": 941,
+        "x": 36,
+        "y": 124.8125,
+        "width": 74.828125,
+        "height": 15.875,
+        "animations": 4
+      },
+      {
+        "time": 956.2999999523163,
+        "x": 36,
+        "y": 125.09375,
+        "width": 75.078125,
+        "height": 15.96875,
+        "animations": 4
+      },
+      {
+        "time": 974.1999999880791,
+        "x": 36,
+        "y": 125.2734375,
+        "width": 75.3125,
+        "height": 16.046875,
+        "animations": 4
+      },
+      {
+        "time": 990.5999999642372,
+        "x": 36,
+        "y": 125.328125,
+        "width": 75.328125,
+        "height": 16.0625,
+        "animations": 4
+      },
+      {
+        "time": 1007.5,
+        "x": 36,
+        "y": 125.359375,
+        "width": 75.375,
+        "height": 16.0625,
+        "animations": 4
+      },
+      {
+        "time": 1024.0999999642372,
+        "x": 36,
+        "y": 125.3203125,
+        "width": 75.328125,
+        "height": 16.046875,
+        "animations": 4
+      },
+      {
+        "time": 1040.2999999523163,
+        "x": 36,
+        "y": 125.2734375,
+        "width": 75.3125,
+        "height": 16.046875,
+        "animations": 4
+      },
+      {
+        "time": 1057.199999988079,
+        "x": 36,
+        "y": 125.234375,
+        "width": 75.265625,
+        "height": 16.03125,
+        "animations": 4
+      },
+      {
+        "time": 1072.5999999642372,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1090.699999988079,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1107.3999999761581,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1123.8999999761581,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1140.5999999642372,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1157.199999988079,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1173.7999999523163,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1189.3999999761581,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1207.199999988079,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1223.699999988079,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1239.3999999761581,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1256.3999999761581,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1272.8999999761581,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1288.7999999523163,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1307,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1324,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1340.5999999642372,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1356.2999999523163,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1374,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1390.5,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1407.2999999523163,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1424.0999999642372,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 5
+      },
+      {
+        "time": 1440.199999988079,
+        "x": 36,
+        "y": 127.3515625,
+        "width": 77.421875,
+        "height": 16.734375,
+        "animations": 5
+      },
+      {
+        "time": 1457.5,
+        "x": 36,
+        "y": 132.203125,
+        "width": 82.40625,
+        "height": 18.34375,
+        "animations": 5
+      },
+      {
+        "time": 1474.199999988079,
+        "x": 36,
+        "y": 137.796875,
+        "width": 88.140625,
+        "height": 20.21875,
+        "animations": 5
+      },
+      {
+        "time": 1490.8999999761581,
+        "x": 36,
+        "y": 142.8359375,
+        "width": 93.328125,
+        "height": 21.890625,
+        "animations": 5
+      },
+      {
+        "time": 1507.5999999642372,
+        "x": 36,
+        "y": 146.7578125,
+        "width": 97.390625,
+        "height": 23.203125,
+        "animations": 5
+      },
+      {
+        "time": 1524.199999988079,
+        "x": 36,
+        "y": 149.3984375,
+        "width": 100.109375,
+        "height": 24.078125,
+        "animations": 5
+      },
+      {
+        "time": 1540.7999999523163,
+        "x": 36,
+        "y": 150.859375,
+        "width": 101.59375,
+        "height": 24.5625,
+        "animations": 5
+      },
+      {
+        "time": 1557.5,
+        "x": 36,
+        "y": 151.375,
+        "width": 102.140625,
+        "height": 24.75,
+        "animations": 5
+      },
+      {
+        "time": 1572.5999999642372,
+        "x": 36,
+        "y": 151.3125,
+        "width": 102.078125,
+        "height": 24.71875,
+        "animations": 4
+      },
+      {
+        "time": 1590.8999999761581,
+        "x": 36,
+        "y": 150.8984375,
+        "width": 101.640625,
+        "height": 24.578125,
+        "animations": 4
+      },
+      {
+        "time": 1607.7999999523163,
+        "x": 36,
+        "y": 150.3984375,
+        "width": 101.09375,
+        "height": 24.421875,
+        "animations": 4
+      },
+      {
+        "time": 1624.2999999523163,
+        "x": 36,
+        "y": 149.890625,
+        "width": 100.59375,
+        "height": 24.25,
+        "animations": 4
+      },
+      {
+        "time": 1640.8999999761581,
+        "x": 36,
+        "y": 149.5,
+        "width": 100.109375,
+        "height": 24.125,
+        "animations": 4
+      },
+      {
+        "time": 1657.5999999642372,
+        "x": 36,
+        "y": 149.21875,
+        "width": 99.921875,
+        "height": 24.03125,
+        "animations": 4
+      },
+      {
+        "time": 1674.199999988079,
+        "x": 36,
+        "y": 149.0234375,
+        "width": 99.671875,
+        "height": 23.953125,
+        "animations": 4
+      },
+      {
+        "time": 1690.2999999523163,
+        "x": 36,
+        "y": 148.96875,
+        "width": 99.671875,
+        "height": 23.9375,
+        "animations": 4
+      },
+      {
+        "time": 1705.5,
+        "x": 36,
+        "y": 148.9375,
+        "width": 99.609375,
+        "height": 23.9375,
+        "animations": 4
+      },
+      {
+        "time": 1723.3999999761581,
+        "x": 36,
+        "y": 148.9765625,
+        "width": 99.671875,
+        "height": 23.953125,
+        "animations": 4
+      },
+      {
+        "time": 1740.699999988079,
+        "x": 36,
+        "y": 149.0234375,
+        "width": 99.671875,
+        "height": 23.953125,
+        "animations": 4
+      },
+      {
+        "time": 1757.3999999761581,
+        "x": 36,
+        "y": 149.0625,
+        "width": 99.734375,
+        "height": 23.96875,
+        "animations": 4
+      },
+      {
+        "time": 1774.0999999642372,
+        "x": 36,
+        "y": 149.140625,
+        "width": 99.796875,
+        "height": 24,
+        "animations": 4
+      },
+      {
+        "time": 1790.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1807.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1823.8999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1840.5999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1855.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1873.8999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1890.5999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1907.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1923.3999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1938.699999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1956.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1973,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1988.699999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2006.8999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2023.8999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2040.5999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2055.899999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2073.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2090.099999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2107.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 5
+      },
+      {
+        "time": 2124.199999988079,
+        "x": 36,
+        "y": 146.9453125,
+        "width": 97.578125,
+        "height": 23.265625,
+        "animations": 5
+      },
+      {
+        "time": 2141.099999964237,
+        "x": 36,
+        "y": 142.0546875,
+        "width": 92.53125,
+        "height": 21.640625,
+        "animations": 5
+      },
+      {
+        "time": 2155.899999976158,
+        "x": 36,
+        "y": 136.5390625,
+        "width": 86.859375,
+        "height": 19.796875,
+        "animations": 5
+      },
+      {
+        "time": 2174.199999988079,
+        "x": 36,
+        "y": 131.421875,
+        "width": 81.609375,
+        "height": 18.09375,
+        "animations": 5
+      },
+      {
+        "time": 2190.699999988079,
+        "x": 36,
+        "y": 127.5234375,
+        "width": 77.609375,
+        "height": 16.796875,
+        "animations": 5
+      },
+      {
+        "time": 2205.599999964237,
+        "x": 36,
+        "y": 127.5234375,
+        "width": 77.609375,
+        "height": 16.796875,
+        "animations": 5
+      },
+      {
+        "time": 2223.7999999523163,
+        "x": 36,
+        "y": 129.8984375,
+        "width": 80.0625,
+        "height": 17.578125,
+        "animations": 5
+      },
+      {
+        "time": 2240.899999976158,
+        "x": 36,
+        "y": 135.015625,
+        "width": 85.3125,
+        "height": 19.28125,
+        "animations": 5
+      },
+      {
+        "time": 2257.399999976158,
+        "x": 36,
+        "y": 140.515625,
+        "width": 90.984375,
+        "height": 21.125,
+        "animations": 5
+      },
+      {
+        "time": 2274.199999988079,
+        "x": 36,
+        "y": 145.1640625,
+        "width": 95.734375,
+        "height": 22.671875,
+        "animations": 5
+      },
+      {
+        "time": 2290.5,
+        "x": 36,
+        "y": 148.4453125,
+        "width": 99.125,
+        "height": 23.765625,
+        "animations": 5
+      },
+      {
+        "time": 2306.699999988079,
+        "x": 36,
+        "y": 150.3359375,
+        "width": 101.03125,
+        "height": 24.390625,
+        "animations": 5
+      },
+      {
+        "time": 2323.899999976158,
+        "x": 36,
+        "y": 151.109375,
+        "width": 101.828125,
+        "height": 24.65625,
+        "animations": 5
+      },
+      {
+        "time": 2340.899999976158,
+        "x": 36,
+        "y": 151.140625,
+        "width": 101.890625,
+        "height": 24.65625,
+        "animations": 5
+      },
+      {
+        "time": 2357.699999988079,
+        "x": 36,
+        "y": 150.734375,
+        "width": 101.46875,
+        "height": 24.53125,
+        "animations": 4
+      },
+      {
+        "time": 2374.199999988079,
+        "x": 36,
+        "y": 150.2265625,
+        "width": 100.96875,
+        "height": 24.359375,
+        "animations": 4
+      },
+      {
+        "time": 2390.7999999523163,
+        "x": 36,
+        "y": 149.7421875,
+        "width": 100.421875,
+        "height": 24.203125,
+        "animations": 4
+      },
+      {
+        "time": 2407.5,
+        "x": 36,
+        "y": 149.3515625,
+        "width": 100.046875,
+        "height": 24.078125,
+        "animations": 4
+      },
+      {
+        "time": 2424.099999964237,
+        "x": 36,
+        "y": 149.125,
+        "width": 99.796875,
+        "height": 24,
+        "animations": 4
+      },
+      {
+        "time": 2440.699999988079,
+        "x": 36,
+        "y": 149.0078125,
+        "width": 99.671875,
+        "height": 23.953125,
+        "animations": 4
+      },
+      {
+        "time": 2457.2999999523163,
+        "x": 36,
+        "y": 148.953125,
+        "width": 99.609375,
+        "height": 23.9375,
+        "animations": 4
+      },
+      {
+        "time": 2473.899999976158,
+        "x": 36,
+        "y": 148.9921875,
+        "width": 99.671875,
+        "height": 23.953125,
+        "animations": 4
+      },
+      {
+        "time": 2490.699999988079,
+        "x": 36,
+        "y": 149.03125,
+        "width": 99.734375,
+        "height": 23.96875,
+        "animations": 4
+      },
+      {
+        "time": 2507.399999976158,
+        "x": 36,
+        "y": 149.078125,
+        "width": 99.734375,
+        "height": 23.96875,
+        "animations": 4
+      },
+      {
+        "time": 2524,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2540.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2557,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2573.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2589.099999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2607.099999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2623.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2640.399999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2657.099999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2673.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2690.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2707.399999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2723.899999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2740.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2757.099999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2774.099999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2790.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2807.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2823.099999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2841.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2850,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      }
+    ],
+    "consoleErrors": [],
+    "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-range-field/videos/page@e8215659d7ce95d0e42d52be98530d42.webm"
+  },
+  {
+    "name": "motion-filled-no-preference",
+    "reducedMotion": "no-preference",
+    "variant": "filled",
+    "gate": {
+      "marker": "drf-v1",
+      "width": 1000,
+      "overlay": false
+    },
+    "initial": {
+      "host": {
+        "x": 20,
+        "y": 133.15625,
+        "width": 560,
+        "height": 56
+      },
+      "field": {
+        "x": 20,
+        "y": 133.15625,
+        "width": 560,
+        "height": 56
+      },
+      "container": {
+        "x": 20,
+        "y": 133.15625,
+        "width": 560,
+        "height": 56
+      },
+      "input": {
+        "x": 36,
+        "y": 133.15625,
+        "width": 468,
+        "height": 56
+      },
+      "label": {
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24
+      },
+      "clear": {
+        "x": 516,
+        "y": 137.15625,
+        "width": 48,
+        "height": 48
+      }
+    },
+    "rules": [
+      {
+        "id": "field-in-host",
+        "kind": "containment",
+        "target": "field",
+        "boundary": "host"
+      },
+      {
+        "id": "input-in-field",
+        "kind": "containment",
+        "target": "input",
+        "boundary": "field"
+      },
+      {
+        "id": "clear-in-field",
+        "kind": "containment",
+        "target": "clear",
+        "boundary": "field"
+      },
+      {
+        "id": "label-x-left",
+        "kind": "relative",
+        "target": "label",
+        "other": "container",
+        "metric": "x",
+        "min": 0,
+        "max": 560
+      },
+      {
+        "id": "label-x-right",
+        "kind": "relative",
+        "target": "label",
+        "other": "container",
+        "metric": "right",
+        "min": -560,
+        "max": 0
+      },
+      {
+        "id": "label-y-envelope",
+        "kind": "relative",
+        "target": "label",
+        "other": "container",
+        "metric": "y",
+        "min": -24,
+        "max": 56
+      },
+      {
+        "id": "input-stable-y",
+        "kind": "relative",
+        "target": "input",
+        "other": "container",
+        "metric": "y",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "id": "label-clear-gap",
+        "kind": "gap",
+        "target": "label",
+        "other": "clear",
+        "axis": "x",
+        "min": 0,
+        "max": 560
+      }
+    ],
+    "focusAt": {
+      "nodeMs": 1795990288621,
+      "videoOffsetGuess": 0.684,
+      "browserMs": 649.1999999880791
+    },
+    "blurAt": {
+      "videoOffsetGuess": 1.365,
+      "browserMs": 1330.3999999761581
+    },
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "field-in-host",
+          "samples": 131
+        },
+        {
+          "rule": "input-in-field",
+          "samples": 131
+        },
+        {
+          "rule": "clear-in-field",
+          "samples": 131
+        },
+        {
+          "rule": "label-x-left",
+          "samples": 131
+        },
+        {
+          "rule": "label-x-right",
+          "samples": 131
+        },
+        {
+          "rule": "label-y-envelope",
+          "samples": 131
+        },
+        {
+          "rule": "input-stable-y",
+          "samples": 131
+        },
+        {
+          "rule": "label-clear-gap",
+          "samples": 131
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 53.80000001192093,
+      "truncated": false,
+      "samplingAdequate": false
+    },
+    "assertion": "rAF gaps must fit the component sampling contract; inspect video if they do not\n\nexpect(received).toBeLessThanOrEqual(expected)\n\nExpected: <= 50\nReceived:    53.80000001192093",
+    "distinctPoses": 66,
+    "labelFrames": [
+      {
+        "time": 648.6999999880791,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 648.8000000119209,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 653.8999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 670.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 724.3000000119209,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 6
+      },
+      {
+        "time": 724.8000000119209,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 6
+      },
+      {
+        "time": 737.6999999880791,
+        "x": 36,
+        "y": 148.74102783203125,
+        "width": 97.515625,
+        "height": 23.265625,
+        "animations": 6
+      },
+      {
+        "time": 754.3999999761581,
+        "x": 36,
+        "y": 147.60958862304688,
+        "width": 92.53125,
+        "height": 21.625,
+        "animations": 6
+      },
+      {
+        "time": 771.0999999642372,
+        "x": 36,
+        "y": 145.94232177734375,
+        "width": 86.84375,
+        "height": 19.78125,
+        "animations": 6
+      },
+      {
+        "time": 787.6999999880791,
+        "x": 36,
+        "y": 144.02005004882812,
+        "width": 81.609375,
+        "height": 18.09375,
+        "animations": 6
+      },
+      {
+        "time": 804.3000000119209,
+        "x": 36,
+        "y": 142.28402709960938,
+        "width": 77.609375,
+        "height": 16.78125,
+        "animations": 6
+      },
+      {
+        "time": 821.0999999642372,
+        "x": 36,
+        "y": 141.02145385742188,
+        "width": 74.890625,
+        "height": 15.921875,
+        "animations": 6
+      },
+      {
+        "time": 837.8000000119209,
+        "x": 36,
+        "y": 140.26852416992188,
+        "width": 73.40625,
+        "height": 15.4375,
+        "animations": 6
+      },
+      {
+        "time": 854.3999999761581,
+        "x": 36,
+        "y": 139.9903564453125,
+        "width": 72.859375,
+        "height": 15.25,
+        "animations": 6
+      },
+      {
+        "time": 871.0999999642372,
+        "x": 36,
+        "y": 140.03378295898438,
+        "width": 72.921875,
+        "height": 15.28125,
+        "animations": 6
+      },
+      {
+        "time": 887.6999999880791,
+        "x": 36,
+        "y": 140.2493896484375,
+        "width": 73.34375,
+        "height": 15.421875,
+        "animations": 5
+      },
+      {
+        "time": 904.3999999761581,
+        "x": 36,
+        "y": 140.513671875,
+        "width": 73.90625,
+        "height": 15.578125,
+        "animations": 5
+      },
+      {
+        "time": 920.8999999761581,
+        "x": 36,
+        "y": 140.77590942382812,
+        "width": 74.390625,
+        "height": 15.75,
+        "animations": 5
+      },
+      {
+        "time": 937.5,
+        "x": 36,
+        "y": 140.96168518066406,
+        "width": 74.828125,
+        "height": 15.875015258789062,
+        "animations": 5
+      },
+      {
+        "time": 954.3000000119209,
+        "x": 36,
+        "y": 141.1031036376953,
+        "width": 75.078125,
+        "height": 15.96875,
+        "animations": 5
+      },
+      {
+        "time": 971,
+        "x": 36,
+        "y": 141.20901489257812,
+        "width": 75.3125,
+        "height": 16.046875,
+        "animations": 5
+      },
+      {
+        "time": 987.3999999761581,
+        "x": 36,
+        "y": 141.23704528808594,
+        "width": 75.328125,
+        "height": 16.0625,
+        "animations": 5
+      },
+      {
+        "time": 1005.5,
+        "x": 36,
+        "y": 141.24481201171875,
+        "width": 75.375,
+        "height": 16.0625,
+        "animations": 5
+      },
+      {
+        "time": 1020.6999999880791,
+        "x": 36,
+        "y": 141.2270050048828,
+        "width": 75.328125,
+        "height": 16.046875,
+        "animations": 5
+      },
+      {
+        "time": 1037.3999999761581,
+        "x": 36,
+        "y": 141.20904541015625,
+        "width": 75.3125,
+        "height": 16.046875,
+        "animations": 5
+      },
+      {
+        "time": 1054.300000011921,
+        "x": 36,
+        "y": 141.1912078857422,
+        "width": 75.265625,
+        "height": 16.03125,
+        "animations": 5
+      },
+      {
+        "time": 1070.800000011921,
+        "x": 36,
+        "y": 141.15496826171875,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 5
+      },
+      {
+        "time": 1087.3999999761581,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1104,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1120.5,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1137.199999988079,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1153.8999999761581,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1170.5,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1187.199999988079,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1203.8999999761581,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1220.5999999642372,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1237.5,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1254.199999988079,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1271.199999988079,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1287.5999999642372,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1304.199999988079,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1320.800000011921,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1337.5,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1354.0999999642372,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1371.0999999642372,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 6
+      },
+      {
+        "time": 1387.5999999642372,
+        "x": 36,
+        "y": 142.22251892089844,
+        "width": 77.484375,
+        "height": 16.75,
+        "animations": 6
+      },
+      {
+        "time": 1404.3999999761581,
+        "x": 36,
+        "y": 144.3529052734375,
+        "width": 82.46875,
+        "height": 18.375,
+        "animations": 6
+      },
+      {
+        "time": 1421,
+        "x": 36,
+        "y": 146.3607177734375,
+        "width": 88.140625,
+        "height": 20.21875,
+        "animations": 6
+      },
+      {
+        "time": 1437.699999988079,
+        "x": 36,
+        "y": 147.81988525390625,
+        "width": 93.390625,
+        "height": 21.90625,
+        "animations": 6
+      },
+      {
+        "time": 1454.300000011921,
+        "x": 36,
+        "y": 148.71878051757812,
+        "width": 97.390625,
+        "height": 23.203125,
+        "animations": 6
+      },
+      {
+        "time": 1471,
+        "x": 36,
+        "y": 149.1977996826172,
+        "width": 100.109375,
+        "height": 24.078109741210938,
+        "animations": 6
+      },
+      {
+        "time": 1487.5999999642372,
+        "x": 36,
+        "y": 149.40823364257812,
+        "width": 101.59375,
+        "height": 24.5625,
+        "animations": 6
+      },
+      {
+        "time": 1504.300000011921,
+        "x": 36,
+        "y": 149.49008178710938,
+        "width": 102.140625,
+        "height": 24.75,
+        "animations": 6
+      },
+      {
+        "time": 1521,
+        "x": 36,
+        "y": 149.47781372070312,
+        "width": 102.078125,
+        "height": 24.71875,
+        "animations": 6
+      },
+      {
+        "time": 1537.5999999642372,
+        "x": 36,
+        "y": 149.4252166748047,
+        "width": 101.640625,
+        "height": 24.578125,
+        "animations": 5
+      },
+      {
+        "time": 1554.199999988079,
+        "x": 36,
+        "y": 149.34161376953125,
+        "width": 101.09375,
+        "height": 24.421875,
+        "animations": 5
+      },
+      {
+        "time": 1570.800000011921,
+        "x": 36,
+        "y": 149.26431274414062,
+        "width": 100.59375,
+        "height": 24.25,
+        "animations": 5
+      },
+      {
+        "time": 1587.5,
+        "x": 36,
+        "y": 149.19606018066406,
+        "width": 100.109375,
+        "height": 24.125,
+        "animations": 5
+      },
+      {
+        "time": 1604.0999999642372,
+        "x": 36,
+        "y": 149.1500701904297,
+        "width": 99.921875,
+        "height": 24.031234741210938,
+        "animations": 5
+      },
+      {
+        "time": 1620.8999999761581,
+        "x": 36,
+        "y": 149.13153076171875,
+        "width": 99.671875,
+        "height": 23.953125,
+        "animations": 5
+      },
+      {
+        "time": 1637.5,
+        "x": 36,
+        "y": 149.12046813964844,
+        "width": 99.671875,
+        "height": 23.937484741210938,
+        "animations": 5
+      },
+      {
+        "time": 1654.199999988079,
+        "x": 36,
+        "y": 149.11636352539062,
+        "width": 99.609375,
+        "height": 23.9375,
+        "animations": 5
+      },
+      {
+        "time": 1670.699999988079,
+        "x": 36,
+        "y": 149.12013244628906,
+        "width": 99.671875,
+        "height": 23.953109741210938,
+        "animations": 5
+      },
+      {
+        "time": 1687.3999999761581,
+        "x": 36,
+        "y": 149.13128662109375,
+        "width": 99.671875,
+        "height": 23.953125,
+        "animations": 5
+      },
+      {
+        "time": 1704.300000011921,
+        "x": 36,
+        "y": 149.13478088378906,
+        "width": 99.734375,
+        "height": 23.968734741210938,
+        "animations": 5
+      },
+      {
+        "time": 1720.8999999761581,
+        "x": 36,
+        "y": 149.14093017578125,
+        "width": 99.796875,
+        "height": 24,
+        "animations": 5
+      },
+      {
+        "time": 1737.3999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1754,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1770.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1787.0999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1804.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1820.699999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1837.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1853.800000011921,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1870.699999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1887.300000011921,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1904,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1920.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1937.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1953.8999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1970.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1987.3999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2003.800000011921,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2020.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2037.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2054.099999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 6
+      },
+      {
+        "time": 2070.800000011921,
+        "x": 36,
+        "y": 148.75038146972656,
+        "width": 97.515625,
+        "height": 23.250015258789062,
+        "animations": 6
+      },
+      {
+        "time": 2087.5,
+        "x": 36,
+        "y": 147.61257934570312,
+        "width": 92.515625,
+        "height": 21.625,
+        "animations": 6
+      },
+      {
+        "time": 2104.300000011921,
+        "x": 36,
+        "y": 145.929443359375,
+        "width": 86.84375,
+        "height": 19.78125,
+        "animations": 6
+      },
+      {
+        "time": 2120.899999976158,
+        "x": 36,
+        "y": 144.0251922607422,
+        "width": 81.671875,
+        "height": 18.109375,
+        "animations": 6
+      },
+      {
+        "time": 2137.399999976158,
+        "x": 36,
+        "y": 142.29319763183594,
+        "width": 77.609375,
+        "height": 16.796875,
+        "animations": 6
+      },
+      {
+        "time": 2154.300000011921,
+        "x": 36,
+        "y": 141.45465087890625,
+        "width": 77.609375,
+        "height": 16.796875,
+        "animations": 6
+      },
+      {
+        "time": 2171,
+        "x": 36,
+        "y": 141.49835205078125,
+        "width": 80.0625,
+        "height": 17.578125,
+        "animations": 6
+      },
+      {
+        "time": 2187.599999964237,
+        "x": 36,
+        "y": 143.1868438720703,
+        "width": 85.3125,
+        "height": 19.28125,
+        "animations": 6
+      },
+      {
+        "time": 2204.199999988079,
+        "x": 36,
+        "y": 145.1321563720703,
+        "width": 90.984375,
+        "height": 21.125,
+        "animations": 6
+      },
+      {
+        "time": 2220.800000011921,
+        "x": 36,
+        "y": 146.8254852294922,
+        "width": 95.796875,
+        "height": 22.6875,
+        "animations": 6
+      },
+      {
+        "time": 2237.5,
+        "x": 36,
+        "y": 148.08865356445312,
+        "width": 99.125,
+        "height": 23.765625,
+        "animations": 6
+      },
+      {
+        "time": 2254.199999988079,
+        "x": 36,
+        "y": 148.94845581054688,
+        "width": 101.03125,
+        "height": 24.390625,
+        "animations": 6
+      },
+      {
+        "time": 2270.899999976158,
+        "x": 36,
+        "y": 149.43252563476562,
+        "width": 101.828125,
+        "height": 24.65625,
+        "animations": 6
+      },
+      {
+        "time": 2287.5,
+        "x": 36,
+        "y": 149.67251586914062,
+        "width": 101.890625,
+        "height": 24.65625,
+        "animations": 6
+      },
+      {
+        "time": 2304.300000011921,
+        "x": 36,
+        "y": 149.65249633789062,
+        "width": 101.46875,
+        "height": 24.53125,
+        "animations": 5
+      },
+      {
+        "time": 2321,
+        "x": 36,
+        "y": 149.5669403076172,
+        "width": 100.90625,
+        "height": 24.359375,
+        "animations": 5
+      },
+      {
+        "time": 2337.599999964237,
+        "x": 36,
+        "y": 149.43235778808594,
+        "width": 100.421875,
+        "height": 24.203125,
+        "animations": 5
+      },
+      {
+        "time": 2354.199999988079,
+        "x": 36,
+        "y": 149.29660034179688,
+        "width": 100.046875,
+        "height": 24.078125,
+        "animations": 5
+      },
+      {
+        "time": 2370.699999988079,
+        "x": 36,
+        "y": 149.20953369140625,
+        "width": 99.796875,
+        "height": 24,
+        "animations": 5
+      },
+      {
+        "time": 2387.399999976158,
+        "x": 36,
+        "y": 149.15174865722656,
+        "width": 99.671875,
+        "height": 23.953140258789062,
+        "animations": 5
+      },
+      {
+        "time": 2404,
+        "x": 36,
+        "y": 149.09278869628906,
+        "width": 99.609375,
+        "height": 23.9375,
+        "animations": 5
+      },
+      {
+        "time": 2420.599999964237,
+        "x": 36,
+        "y": 149.09642028808594,
+        "width": 99.671875,
+        "height": 23.953125,
+        "animations": 5
+      },
+      {
+        "time": 2437.399999976158,
+        "x": 36,
+        "y": 149.09991455078125,
+        "width": 99.734375,
+        "height": 23.96875,
+        "animations": 5
+      },
+      {
+        "time": 2454.199999988079,
+        "x": 36,
+        "y": 149.109375,
+        "width": 99.734375,
+        "height": 23.96875,
+        "animations": 4
+      },
+      {
+        "time": 2470.699999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2487.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2503.800000011921,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2520.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2537.399999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2553.800000011921,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2570.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2587.099999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2603.899999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2620.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2637.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2653.800000011921,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2670.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2687.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2704.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2720.899999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2737.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2754.099999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2770.800000011921,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2787.399999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2796.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      }
+    ],
+    "consoleErrors": [],
+    "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-range-field/videos/page@d9c1571c437696eb233155725d1d4530.webm"
+  },
+  {
+    "name": "motion-outlined-reduce",
+    "reducedMotion": "reduce",
+    "variant": "outlined",
+    "gate": {
+      "marker": "drf-v1",
+      "width": 1000,
+      "overlay": false
+    },
+    "initial": {
+      "host": {
+        "x": 20,
+        "y": 133.15625,
+        "width": 560,
+        "height": 56
+      },
+      "field": {
+        "x": 20,
+        "y": 133.15625,
+        "width": 560,
+        "height": 56
+      },
+      "container": {
+        "x": 20,
+        "y": 133.15625,
+        "width": 560,
+        "height": 56
+      },
+      "input": {
+        "x": 36,
+        "y": 133.15625,
+        "width": 468,
+        "height": 56
+      },
+      "label": {
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24
+      },
+      "clear": {
+        "x": 516,
+        "y": 137.15625,
+        "width": 48,
+        "height": 48
+      }
+    },
+    "rules": [
+      {
+        "id": "field-in-host",
+        "kind": "containment",
+        "target": "field",
+        "boundary": "host"
+      },
+      {
+        "id": "input-in-field",
+        "kind": "containment",
+        "target": "input",
+        "boundary": "field"
+      },
+      {
+        "id": "clear-in-field",
+        "kind": "containment",
+        "target": "clear",
+        "boundary": "field"
+      },
+      {
+        "id": "label-x-left",
+        "kind": "relative",
+        "target": "label",
+        "other": "container",
+        "metric": "x",
+        "min": 0,
+        "max": 560
+      },
+      {
+        "id": "label-x-right",
+        "kind": "relative",
+        "target": "label",
+        "other": "container",
+        "metric": "right",
+        "min": -560,
+        "max": 0
+      },
+      {
+        "id": "label-y-envelope",
+        "kind": "relative",
+        "target": "label",
+        "other": "container",
+        "metric": "y",
+        "min": -24,
+        "max": 56
+      },
+      {
+        "id": "input-stable-y",
+        "kind": "relative",
+        "target": "input",
+        "other": "container",
+        "metric": "y",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "id": "label-clear-gap",
+        "kind": "gap",
+        "target": "label",
+        "other": "clear",
+        "axis": "x",
+        "min": 0,
+        "max": 560
+      }
+    ],
+    "focusAt": {
+      "nodeMs": 1795990291742,
+      "videoOffsetGuess": 0.685,
+      "browserMs": 652.2999999523163
+    },
+    "blurAt": {
+      "videoOffsetGuess": 1.37,
+      "browserMs": 1336.5999999642372
+    },
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "field-in-host",
+          "samples": 130
+        },
+        {
+          "rule": "input-in-field",
+          "samples": 130
+        },
+        {
+          "rule": "clear-in-field",
+          "samples": 130
+        },
+        {
+          "rule": "label-x-left",
+          "samples": 130
+        },
+        {
+          "rule": "label-x-right",
+          "samples": 130
+        },
+        {
+          "rule": "label-y-envelope",
+          "samples": 130
+        },
+        {
+          "rule": "input-stable-y",
+          "samples": 130
+        },
+        {
+          "rule": "label-clear-gap",
+          "samples": 130
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 48.69999998807907,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "assertion": "PASS",
+    "distinctPoses": 2,
+    "labelFrames": [
+      {
+        "time": 651.1999999880791,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 651.5999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 658.6999999880791,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 676.1999999880791,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 724.8999999761581,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 725.1999999880791,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 741,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 758.0999999642372,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 775.3999999761581,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 792.2999999523163,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 808.2999999523163,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 825.0999999642372,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 841.7999999523163,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 858.5999999642372,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 874.7999999523163,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 892.8999999761581,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 909.5999999642372,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 926.1999999880791,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 942.3999999761581,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 958.0999999642372,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 975.0999999642372,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 991.1999999880791,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1009.5,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1024.699999988079,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1042.8999999761581,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1059.199999988079,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1074.699999988079,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1091.5,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1108,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1126.199999988079,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1142.8999999761581,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1158,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1176.199999988079,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1191.8999999761581,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1208,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1225.7999999523163,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1241.2999999523163,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1258,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1276.0999999642372,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1292.7999999523163,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1309.5,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1324.5999999642372,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1341.2999999523163,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1358,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1376.0999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1391.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1409.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1425.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1442.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1459.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1475.699999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1491,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1508,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1525.699999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1542.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1559.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1575,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1591.5999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1609.3999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1626.0999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1641.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1659.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1676.0999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1690.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1709.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1725.5999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1741.5999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1758.5999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1774.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1792.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1808,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1824.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1841.2999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1859.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1875.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1891.3999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1909.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1926.0999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1942.2999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1959.3999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1975.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1992.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2009.3999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2025,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2041.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2059.199999988079,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 2074.699999988079,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 2092.7999999523163,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 2109.399999976158,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 2126.099999964237,
+        "x": 36,
+        "y": 125.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 2142.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2158.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2175.399999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2192.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2207.899999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2226.099999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2241.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2258.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2275.899999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2293.099999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2309.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2326.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2343.399999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2358.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2374.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2393.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2410,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2425.099999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2442.099999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2459.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2474.699999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2492.899999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2508.099999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2525.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2543,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2560,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2576.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2593,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2609.899999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2626.399999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2642,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2657.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2675.399999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2692.099999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2709.399999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2724.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2742.699999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2757.899999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2775.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2782,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      }
+    ],
+    "consoleErrors": [],
+    "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-range-field/videos/page@e5c62aff9fce00645bd3626cab434f64.webm"
+  },
+  {
+    "name": "motion-filled-reduce",
+    "reducedMotion": "reduce",
+    "variant": "filled",
+    "gate": {
+      "marker": "drf-v1",
+      "width": 1000,
+      "overlay": false
+    },
+    "initial": {
+      "host": {
+        "x": 20,
+        "y": 133.15625,
+        "width": 560,
+        "height": 56
+      },
+      "field": {
+        "x": 20,
+        "y": 133.15625,
+        "width": 560,
+        "height": 56
+      },
+      "container": {
+        "x": 20,
+        "y": 133.15625,
+        "width": 560,
+        "height": 56
+      },
+      "input": {
+        "x": 36,
+        "y": 133.15625,
+        "width": 468,
+        "height": 56
+      },
+      "label": {
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24
+      },
+      "clear": {
+        "x": 516,
+        "y": 137.15625,
+        "width": 48,
+        "height": 48
+      }
+    },
+    "rules": [
+      {
+        "id": "field-in-host",
+        "kind": "containment",
+        "target": "field",
+        "boundary": "host"
+      },
+      {
+        "id": "input-in-field",
+        "kind": "containment",
+        "target": "input",
+        "boundary": "field"
+      },
+      {
+        "id": "clear-in-field",
+        "kind": "containment",
+        "target": "clear",
+        "boundary": "field"
+      },
+      {
+        "id": "label-x-left",
+        "kind": "relative",
+        "target": "label",
+        "other": "container",
+        "metric": "x",
+        "min": 0,
+        "max": 560
+      },
+      {
+        "id": "label-x-right",
+        "kind": "relative",
+        "target": "label",
+        "other": "container",
+        "metric": "right",
+        "min": -560,
+        "max": 0
+      },
+      {
+        "id": "label-y-envelope",
+        "kind": "relative",
+        "target": "label",
+        "other": "container",
+        "metric": "y",
+        "min": -24,
+        "max": 56
+      },
+      {
+        "id": "input-stable-y",
+        "kind": "relative",
+        "target": "input",
+        "other": "container",
+        "metric": "y",
+        "min": 0,
+        "max": 0
+      },
+      {
+        "id": "label-clear-gap",
+        "kind": "gap",
+        "target": "label",
+        "other": "clear",
+        "axis": "x",
+        "min": 0,
+        "max": 560
+      }
+    ],
+    "focusAt": {
+      "nodeMs": 1795990294885,
+      "videoOffsetGuess": 0.708,
+      "browserMs": 658.0999999642372
+    },
+    "blurAt": {
+      "videoOffsetGuess": 1.409,
+      "browserMs": 1358.5
+    },
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "field-in-host",
+          "samples": 133
+        },
+        {
+          "rule": "input-in-field",
+          "samples": 133
+        },
+        {
+          "rule": "clear-in-field",
+          "samples": 133
+        },
+        {
+          "rule": "label-x-left",
+          "samples": 133
+        },
+        {
+          "rule": "label-x-right",
+          "samples": 133
+        },
+        {
+          "rule": "label-y-envelope",
+          "samples": 133
+        },
+        {
+          "rule": "input-stable-y",
+          "samples": 133
+        },
+        {
+          "rule": "label-clear-gap",
+          "samples": 133
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 51.69999998807907,
+      "truncated": false,
+      "samplingAdequate": false
+    },
+    "assertion": "rAF gaps must fit the component sampling contract; inspect video if they do not\n\nexpect(received).toBeLessThanOrEqual(expected)\n\nExpected: <= 50\nReceived:    51.69999998807907",
+    "distinctPoses": 2,
+    "labelFrames": [
+      {
+        "time": 654.3999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 654.8999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 656.6999999880791,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 673.6999999880791,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 690.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 742.1999999880791,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 742.6999999880791,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 757,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 773.5999999642372,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 790.2999999523163,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 807,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 823.6999999880791,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 840.2999999523163,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 857,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 873.5999999642372,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 890.1999999880791,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 906.8999999761581,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 923.6999999880791,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 940.2999999523163,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 957.2999999523163,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 973.5999999642372,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 990.2999999523163,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1008,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1023.5999999642372,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1040.2999999523163,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1057.3999999761581,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1073.5999999642372,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1090.199999988079,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1106.8999999761581,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1123.5999999642372,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1140.199999988079,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1157,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1173.7999999523163,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1190.5,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1207.199999988079,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1223.8999999761581,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1240.5,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1257.199999988079,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1273.7999999523163,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1290.5999999642372,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1307.5,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1324.3999999761581,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1340.5,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1357.5,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1374,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1390.5999999642372,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 1407.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1423.5999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1440.2999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1456.8999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1473.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1490.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1506.8999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1523.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1540.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1557,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1573.5999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1590.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1606.8999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1623.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1640.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1657.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1673.8999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1690.8999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1707.699999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1723.8999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1740.699999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1757.5999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1774.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1790.8999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1807.5999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1824.5999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1840.2999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1857,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1873.699999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1890.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1907,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1923.5999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1940.2999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1957.2999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1973.5999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 1990.2999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2006.8999999761581,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2023.5999999642372,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2040.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2056.899999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2073.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2090.399999976158,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 2107.099999964237,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 2123.699999988079,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 2140.2999999523163,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 2156.899999976158,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 2173.5,
+        "x": 36,
+        "y": 141.15625,
+        "width": 75.203125,
+        "height": 16,
+        "animations": 0
+      },
+      {
+        "time": 2190.2999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2207,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2223.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2240.2999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2256.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2273.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2290.2999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2306.899999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2323.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2340.2999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2356.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2373.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2390.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2406.899999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2423.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2440.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2457.2999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2475.899999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2490.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2507.2999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2524.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2540.5,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2557.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2573.899999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2590.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2607.2999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2624.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2640.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2657.199999988079,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2673.7999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2691,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2707,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2723.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2740.2999999523163,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2756.899999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2773.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2790.399999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2807,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2823.599999964237,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      },
+      {
+        "time": 2827.899999976158,
+        "x": 36,
+        "y": 149.15625,
+        "width": 99.859375,
+        "height": 24,
+        "animations": 0
+      }
+    ],
+    "consoleErrors": [],
+    "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-range-field/videos/page@b209c8d36bb042234fef2cbb87d4630b.webm"
+  }
+]

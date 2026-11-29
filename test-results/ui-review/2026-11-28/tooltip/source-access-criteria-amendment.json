@@ -1,0 +1,22 @@
+{
+  "id": "TT-23",
+  "category": "state",
+  "relatedCategories": [
+    "interaction",
+    "integration"
+  ],
+  "declaredAt": "2026-11-28T23:44:06.621Z",
+  "timing": "Discovered after original audit from newly rendered official guidance; before this bounded consumer check.",
+  "source": "https://m3.material.io/components/tooltips/guidelines",
+  "sourceRevision": null,
+  "classification": "explicit official statement, with derived web-state measurement",
+  "scenario": "Two uncontrolled enabled plain Tooltips, pointer-only input, no focus inside prior hint, first leaveDelay1500ms and second enterDelay0ms are supported public props.",
+  "expected": "Opening the second through native pointer hover closes the first active tooltip. Only one surface may remain in its active-open state after the second is visibly open.",
+  "exceptions": [
+    "Outgoing first surface may remain mounted during its actual exit transition; ending-style is not counted as active.",
+    "Deliberately consumer-controlled open props are outside this criterion.",
+    "No persistent-rich or focused-action override is adjudicated by this bounded plain pointer check."
+  ],
+  "verification": "Native Chromium hover first then second. Inspect data-open/ending attributes, opacity, per-root event logs and real images at100/650ms after second hover. Both actively open after650ms violates; first ending/unmounted and second open passes. 100ms image is diagnostic, not a new timing promise.",
+  "decisionTolerance": "No arbitrary pixel or animation threshold; active-state exclusion is the criterion. Timing samples are separated from the documented1500ms leave delay and preserve outgoing-fade exception."
+}

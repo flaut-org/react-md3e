@@ -1,0 +1,63 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('searchbox', { name: 'Isolated Search', exact: true })[22m
+[2m    - locator resolved to <input value="" type="text" id="_r_2_-input" role="searchbox" class="s1v6tmjs" inputmode="search" autocomplete="off" enterkeyhint="search" aria-haspopup="dialog" data-md3-search-input="" aria-label="Isolated Search" placeholder="Isolated Search"/>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <vite-error-overlay></vite-error-overlay> intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <vite-error-overlay></vite-error-overlay> intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <vite-error-overlay></vite-error-overlay> intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at open (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/search/controls-v1.mjs:3:576)
+    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/search/controls-v1.mjs:4:595 {
+  log: [
+    "  - waiting for getByRole('searchbox', { name: 'Isolated Search', exact: true })",
+    '    - locator resolved to <input value="" type="text" id="_r_2_-input" role="searchbox" class="s1v6tmjs" inputmode="search" autocomplete="off" enterkeyhint="search" aria-haspopup="dialog" data-md3-search-input="" aria-label="Isolated Search" placeholder="Isolated Search"/>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <vite-error-overlay></vite-error-overlay> intercepts pointer events',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <vite-error-overlay></vite-error-overlay> intercepts pointer events',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    58 × waiting for element to be visible, enabled and stable',
+    '       - element is visible, enabled and stable',
+    '       - scrolling into view if needed',
+    '       - done scrolling',
+    '       - <vite-error-overlay></vite-error-overlay> intercepts pointer events',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.13.1

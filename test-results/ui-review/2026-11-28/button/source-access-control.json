@@ -1,0 +1,57 @@
+{
+  "component": "Button",
+  "checkedAt": "2026-11-28T21:41:25.086Z",
+  "method": "JavaScript-enabled real Chromium156.0.8078.4; exact component routes, DOM text and relevant source crops inspected. Earlier web.open JS shell was tool-limited.",
+  "pages": [
+    {
+      "requestedURL": "https://m3.material.io/components/buttons/styles",
+      "status": 404,
+      "finalURL": "https://m3.material.io/components/buttons/overview",
+      "title": "Buttons – Material Design 3",
+      "accessDate": "2026-11-28T21:41:28.178Z",
+      "visibleBodyCharacters": 3066,
+      "briefRelevantFacts": "Requested route returned404 and client-navigated to overview; actual source tabs use Overview/Specs/Guidelines/Accessibility."
+    },
+    {
+      "requestedURL": "https://m3.material.io/components/buttons/specs",
+      "status": 200,
+      "finalURL": "https://m3.material.io/components/buttons/specs",
+      "title": "Buttons – Material Design 3",
+      "accessDate": "2026-11-28T21:41:31.686Z",
+      "visibleBodyCharacters": 6674,
+      "briefRelevantFacts": "Default/toggle variants and no text-toggle; five Expressive sizes, round/square configuration,16dp small padding and square/pressed corner scales match documented adaptation."
+    },
+    {
+      "requestedURL": "https://m3.material.io/components/buttons/guidelines",
+      "status": 200,
+      "finalURL": "https://m3.material.io/components/buttons/guidelines",
+      "title": "Buttons – Material Design 3",
+      "accessDate": "2026-11-28T21:41:35.604Z",
+      "visibleBodyCharacters": 11346,
+      "briefRelevantFacts": "Concise labels remain readable on one line; container should fit text. Leading icons follow direction; documented trailing/dual-icon API is a public web composition extension."
+    },
+    {
+      "requestedURL": "https://m3.material.io/components/buttons/overview",
+      "status": 200,
+      "finalURL": "https://m3.material.io/components/buttons/overview",
+      "accessDate": "2026-11-28T21:43:03Z",
+      "briefRelevantFacts": "Expressive overview confirms expanded shapes/sizes and selection/press morphing."
+    }
+  ],
+  "reconciliation": {
+    "status": "completed",
+    "newInvariant": "BTN-A17 (single-line visible label/container relationship), appended before bounded rerun; original inventory retained.",
+    "findingsBefore": 4,
+    "findingsAfter": 4,
+    "dispositionChanges": 0,
+    "recommendationChanges": [
+      "BTN-F02 solution/acceptance updated to preserve official single-line label guidance rather than recommending unqualified wrapping/truncation."
+    ],
+    "boundedControl": "Fresh button-official-reconcile-v4 fixture; concise3word label;100%/200% measured in Chromium; existing broader3engine evidence unchanged.",
+    "limitations": [
+      "Figma not accessed; no full pixel/token/animated-reference parity claim.",
+      "Some lazy-loaded source image diagrams were blurred/not fully resolved in crops; text and DOM table content were readable.",
+      "No component-specific /styles route;404 client fallback overview recorded honestly."
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "recordedAt": "2026-11-29T21:25:12.821Z",
+    "ids": [
+      "NI-08"
+    ],
+    "timing": "discovered after observation; before corrected rerun",
+    "trigger": "run-v1 boundary query omitted expanded=true, and nav helper overwrote options.expanded with the false state; actual rail remained 96px and inline labels had width 0.",
+    "correction": "Use existing immutable harness with explicit expanded=true URL, verify nav data-expanded/220px and actual inline label font 28px before judging full-label visibility. Font measurement applies to inline label text rather than the outer 24px item typography.",
+    "rationale": "Public contract promises expanded labelLarge; initial evidence did not execute that precondition. Original failures and screenshot remain retained, do not represent product failures.",
+    "rerun": "corrected-v1.mjs in all engines"
+  },
+  {
+    "recordedAt": "2026-11-29T21:25:12.821Z",
+    "ids": [
+      "NI-11"
+    ],
+    "timing": "discovered after observation; before more discriminating rerun",
+    "trigger": "run-v1 trailing test used the wide Saved+badge target; nav-right-25px accidentally lay within that pill, so its PASS did not examine unused row space.",
+    "correction": "Use Account's shorter content target; independently verify tested x is inside rail insets but beyond target right (or before left in RTL). Click unused space then pill and compare current/events.",
+    "rationale": "Strengthens evidence for the original unchanged official full-width invariant; no threshold or requirement relaxation.",
+    "rerun": "corrected-v1.mjs in all engines"
+  },
+  {
+    "recordedAt": "2026-11-29T21:25:12.821Z",
+    "ids": [
+      "NI-05",
+      "NI-11"
+    ],
+    "timing": "coordination exposure after immutable discovery",
+    "trigger": "Parent disclosed its Rail agent also measured unused trailing area and its Bar agent owns an unsafe-inline-centering issue.",
+    "correction": "No oracle change. Retain own independent hit measurements and consolidate shared Rail finding at parent. Do not attribute parent Bar overflow mechanism to NavigationItem.",
+    "rationale": "Avoid duplicate tickets; NI-11 independently existed before disclosure. NI-05 polymorphic mismatch discovered locally and reported to parent.",
+    "rerun": "Independent finite controls retained."
+  },
+  {
+    "recordedAt": "2026-11-29T21:33:15.554Z",
+    "ids": [
+      "NI-12"
+    ],
+    "timing": "discovered after observation; before WebKit control",
+    "trigger": "Supplement assumed a pointer click focuses the external native Toggle button; WebKit focus-acquisition result stayed expand rather than Account.",
+    "correction": "Enter expansion using actual keyboard Tab from a text input to focused toggle and Space, then Shift+Tab. Compare bare native button click focus before attribution.",
+    "rationale": "macOS WebKit native mouse focus is platform dependent; original failure retained.",
+    "rerun": "webkit-focus-control-v1.mjs"
+  },
+  {
+    "recordedAt": "2026-11-29T21:33:15.554Z",
+    "ids": [
+      "NI-12"
+    ],
+    "timing": "post-observation diagnostic-summary correction",
+    "trigger": "Motion v1 parent intermediate count used 220 as a reference though constrained intrinsic host final width is about197.7. Reduced cases therefore counted repeated final poses as intermediate.",
+    "correction": "motion-adequacy.json reports distinct actual width poses and poses strictly between that record first/final endpoints; raw original kept. Spatial envelopes/thresholds remain unchanged.",
+    "rationale": "Normal has26–60 parent poses; reduced exactly2. Do not infer interpolation from an arbitrary endpoint summary or timestamps.",
+    "rerun": "Existing unchanged paired recordings reanalyzed; native frames reviewed."
+  }
+]

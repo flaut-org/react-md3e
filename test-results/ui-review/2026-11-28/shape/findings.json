@@ -1,0 +1,114 @@
+[
+  {
+    "id": "SH-F01",
+    "component": "Shape",
+    "title": "Shape ignores native hidden visibility through its display rule",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Shape accepts native div props, but hidden={true} remains painted, occupies an 80×80 box and remains hit-testable in all three tested engines. Chromium also exposes the named hidden Shape in its actual accessibility tree. An equivalent bare hidden div is not rendered. Removing only the generated Shape class restores hiding.",
+    "steps": [
+      "Import Shape from the built @flaut-travel/react-md3e package with its automatic CSS.",
+      "Render <Shape hidden aria-label=\"Hidden meaningful illustration\" /> beside <div hidden /> without an inline display override.",
+      "Inspect painting, getClientRects(), computed display, hit testing, and the accessibility tree.",
+      "Remove only the Shape generated class as a discriminating control."
+    ],
+    "expected": "The ordinary hidden=true wrapper has no rendered box, paint, pointer hit target or exposed illustration, matching the accepted native div contract.",
+    "actual": "Shape computes to grid, remains 80×80 and is visible/hit-testable. Bare hidden div computes to none with zero dimensions. Removing the generated class makes the hidden Shape display:none. Chromium CDP reports the hidden named Shape as ignored:false, role image.",
+    "environment": "HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; macOS arm64; Node 26.13.1; Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0 with isolated CFFIXED_USER_HOME, WebKit 27.2; desktop normal and reduced motion; immutable built-package harness v1/v2.",
+    "invariantIds": [
+      "SH-I1",
+      "SH-S1"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "HTML Living Standard, accessed 2026-11-28; ordinary hidden semantics."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/shape.md",
+        "note": "Public contract accepts native div props. Native hidden behavior is a derived interoperability expectation; the HTML standard permits author CSS overrides, but the consumer did not request a display override."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/shape/images/hidden-native-control.png",
+      "test-results/ui-review/2026-11-28/shape/images/chromium-no-preference-catalog.png",
+      "test-results/ui-review/2026-11-28/shape/images/firefox-no-preference-catalog.png",
+      "test-results/ui-review/2026-11-28/shape/images/webkit-no-preference-catalog.png",
+      "test-results/ui-review/2026-11-28/shape/raw/supplement-v2.json",
+      "test-results/ui-review/2026-11-28/shape/raw/chromium.json",
+      "test-results/ui-review/2026-11-28/shape/raw/firefox.json",
+      "test-results/ui-review/2026-11-28/shape/raw/webkit.json",
+      "test-results/ui-review/2026-11-28/shape/raw/ax-control.json"
+    ],
+    "rootCause": "The generated .smdepta rule sets display:inline-grid without a hidden visibility exception. The author rule overrides user-agent hidden presentation; the native hidden attribute itself is forwarded correctly.",
+    "suggestedSolution": "Preserve ordinary native hidden=true behavior in Shape compiled styles, following the library-wide hidden policy chosen by maintainers. Retain correct display restoration when hidden becomes false.",
+    "acceptanceCriteria": [
+      "With hidden=true, Shape has no rendered client rectangles and is not a hit target in Chromium, Firefox and WebKit.",
+      "A named hidden Shape is absent from the exposed accessibility tree.",
+      "Removing/toggling hidden restores the selected silhouette, dimensions and semantics.",
+      "Native style overrides and ordinary visible Shape morphing retain their documented behavior."
+    ],
+    "regressionRecommendations": [
+      "Add a requirement ID for accepted native hidden semantics.",
+      "Compare Shape hidden=true and false against equivalent bare div controls, including rendering and hit tests rather than attribute presence alone.",
+      "Exercise named/decorative wrappers and normal/reduced modes; test actual accessibility exclusion for the meaningful illustration."
+    ],
+    "affectedComponents": [
+      "Shape"
+    ]
+  },
+  {
+    "id": "SH-F02",
+    "component": "Shape",
+    "title": "Document explicit hiding for decorative SVG children of a named Shape",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "The documentation says a named wrapper is one image, and accepts decorative SVG children. In Chromium the raw decorative SVG used in the diagnostic consumer remains a separate unnamed image in CDP, as it also does in an equivalent bare role=img wrapper. Explicit aria-hidden=true on the decorative SVG removes that extra node. This is a contextual documentation/example improvement, not a proven assistive-technology defect or a universal rule for meaningful/focusable graphics.",
+    "steps": [
+      "Render a named Shape containing a decorative <svg focusable=\"false\"> without aria-hidden.",
+      "Compare Chromium Accessibility.getPartialAXTree with an equivalent bare role=img wrapper.",
+      "Add aria-hidden=true only to the decorative SVG in the bare control; compare the resulting tree."
+    ],
+    "expected": "Guidance for decorative SVG children supplied to an already named aggregate illustration explains how consumers can avoid redundant child-image exposure, and distinguishes decorative graphics from meaningful/focusable content.",
+    "actual": "The Shape docs advise empty alt on child images but do not give corresponding explicit aria-hidden guidance for decorative SVGs. The tested raw SVG is an extra unnamed image in Chromium AX data, as in the native control; its user-facing AT announcement impact remains unverified.",
+    "environment": "Chromium 156.0.8078.4 on macOS arm64; independent built-package harness and bare HTML control; Playwright ARIA snapshots plus CDP AX tree. No screen-reader session performed.",
+    "invariantIds": [
+      "SH-S1"
+    ],
+    "sources": [
+      {
+        "url": "https://www.w3.org/TR/wai-aria-1.2/#img",
+        "note": "WAI-ARIA 1.2, 2023-06-06; aggregate image role and presentational descendants."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/shape.md",
+        "note": "Semantics and limits: named aggregate illustration; empty-alt guidance is currently specific to img children."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/shape/raw/ax-control.json",
+      "test-results/ui-review/2026-11-28/shape/raw/svg-ax-control.json",
+      "test-results/ui-review/2026-11-28/shape/raw/svg-ax-control.log",
+      "test-results/ui-review/2026-11-28/shape/harness-v2.tsx"
+    ],
+    "rootCause": "Native Chromium accessibility mapping retains the raw SVG image node under a role=img wrapper. This was reproduced without Shape; component-generated mapping failure is not established.",
+    "suggestedSolution": "Add an optional example showing aria-hidden=true and focusable=false for a decorative SVG whose meaning is already conveyed by the named Shape. Avoid promising identical screen-reader announcements without platform verification.",
+    "acceptanceCriteria": [
+      "Guidance is limited to decorative child SVGs inside an already named aggregate.",
+      "Meaningful/focusable graphics are not hidden indiscriminately.",
+      "Example has one exposed aggregate image in the tested browser accessibility tree.",
+      "Any AT conformance claim names the actual AT/browser/platform tested."
+    ],
+    "regressionRecommendations": [
+      "Retain a named-wrapper/decorative-SVG accessibility example.",
+      "Inspect the browser AX tree in addition to axe and getByRole assertions; perform actual AT verification before classifying a user-facing duplicate announcement."
+    ],
+    "affectedComponents": [
+      "Shape"
+    ]
+  }
+]

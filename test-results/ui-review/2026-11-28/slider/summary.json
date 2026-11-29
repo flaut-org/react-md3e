@@ -1,0 +1,269 @@
+{
+  "component": "Slider",
+  "slug": "slider",
+  "overallResult": "FAIL",
+  "discoverySavedAt": "2026-11-28T23:10:47.654Z",
+  "firstUiCheckAt": "2026-11-28T23:12:53.134Z",
+  "reportSavedAt": "2026-11-29T00:15:39.694Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "platform": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "platform": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "platform": "darwin",
+      "arch": "arm64"
+    }
+  ],
+  "checklist": {
+    "Functional correctness": {
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/slider/raw/core-results.json",
+        "test-results/ui-review/2026-11-28/slider/raw/api-boundaries.json",
+        "test-results/ui-review/2026-11-28/slider/raw/last-evidence.json",
+        "test-results/ui-review/2026-11-28/slider/raw/native-form-reset-control.json"
+      ],
+      "limits": "SL-06 disabled-fieldset pointer defect. Defaults, clamping/sorting, step/separation, controlled/veto/prevent, native form ownership and bounded marks passed tested cases. Follow-up: uncontrolled native-reset restoration is explicitly excluded; edited UI/ARIA/native/FormData remain consistent all3, no fabricated reset change events, and documented remount works."
+    },
+    "Behavioral correctness": {
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/slider/raw/core-results.json",
+        "test-results/ui-review/2026-11-28/slider/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/slider/raw/investigation-results.json"
+      ],
+      "limits": "SL-06 pointer bypass; normal focus, cancellation, repeats and active-value stacking exercised. Touch cardinality is an open proposal."
+    },
+    "Visual correctness": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/slider/images/chromium-visuals-light.png",
+        "test-results/ui-review/2026-11-28/slider/images/chromium-visuals-dark.png",
+        "test-results/ui-review/2026-11-28/slider/images/next-minimum-label-occlusion.png",
+        "test-results/ui-review/2026-11-28/slider/raw/text-enlargement-control.json"
+      ],
+      "limits": "Five-size/scalar/range/icon/centered/disabled references actually viewed all3. SL-19 temporary caption overlap policy unresolved; no Figma or baseline parity claim. Measured CSS root-font200% doubles caption/value14→28px and marks12→24px all3 without tested text truncation/page overflow; keyboard50→55 remains usable. Parent-only200% grows inherited bare captions/text, not rem Slider text; actual browser text-only preference remains UNVERIFIED."
+    },
+    "Motion correctness": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/slider/raw/motion-summary.json",
+        "test-results/ui-review/2026-11-28/slider/raw/cross-motion-summary.json",
+        "test-results/ui-review/2026-11-28/slider/images/native-motion-contact.png",
+        "test-results/ui-review/2026-11-28/slider/images/native-motion-contact-cross.png"
+      ],
+      "limits": "Horizontal XS normal/reduced geometry and actual poses passed all3; standard scheme also Chromium. Vertical/per-size normal trajectories and standard scheme Firefox/WebKit not exhaustively run."
+    },
+    "Layout stability": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/slider/raw/motion-summary.json",
+        "test-results/ui-review/2026-11-28/slider/raw/cross-motion-summary.json",
+        "test-results/ui-review/2026-11-28/slider/raw/rest-results.json"
+      ],
+      "limits": "Paired target/root/sibling/gap relationships passed sampled horizontal motion; resizing retained values. Caption-overlap intent unresolved; custom-long content overflow recorded."
+    },
+    "Accessibility": {
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/slider/raw/chromium-axe.json",
+        "test-results/ui-review/2026-11-28/slider/raw/firefox-axe.json",
+        "test-results/ui-review/2026-11-28/slider/raw/webkit-axe.json",
+        "test-results/ui-review/2026-11-28/slider/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/slider/raw/text-enlargement-control.json"
+      ],
+      "limits": "Static axe0 violations and manual native names/values/orientation/field disabled traversal passed. Pointer changes despite native disabled semantics violate SL-06. No screen reader or physical touch AT. Measured CSS root-font200% doubles caption/value14→28px and marks12→24px all3 without tested text truncation/page overflow; keyboard50→55 remains usable. Parent-only200% grows inherited bare captions/text, not rem Slider text; actual browser text-only preference remains UNVERIFIED."
+    },
+    "Keyboard interaction": {
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/slider/raw/core-results.json",
+        "test-results/ui-review/2026-11-28/slider/raw/rest-results.json",
+        "test-results/ui-review/2026-11-28/slider/raw/final-controls.json",
+        "test-results/ui-review/2026-11-28/slider/raw/last-evidence.json"
+      ],
+      "limits": "Tested scalar/range step/large/Home/End/separation, entry/exit, fresh pointer-first and keyboard-first, RTL/vertical. WebKit uses sourced native Option-Tab policy; original ordinary-Tab failures retained."
+    },
+    "Touch interaction": {
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/slider/raw/rest-results.json",
+        "test-results/ui-review/2026-11-28/slider/raw/investigation-results.json",
+        "test-results/ui-review/2026-11-28/slider/images/touch-390.png"
+      ],
+      "limits": "Chromium emulated touch tap/drag70→20, no page scroll, one release commit; physical devices/AT and other-engine touch drags unexecuted. Duplicate notifications retained as proposal."
+    },
+    "Responsive behavior": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/slider/raw/rest-results.json",
+        "test-results/ui-review/2026-11-28/slider/images/stress-320.png",
+        "test-results/ui-review/2026-11-28/slider/images/css-zoom-200.png",
+        "test-results/ui-review/2026-11-28/slider/images/dialog-320.png",
+        "test-results/ui-review/2026-11-28/slider/raw/text-enlargement-control.json"
+      ],
+      "limits": "320/600/1000px,120px parent and open dialog resize exercised. Long formatter/mark text overflows as recorded; Actual browser text-only setting remains unverified; CSSzoom2 and measured CSS root/inherited-font controls are recorded. Measured CSS root-font200% doubles caption/value14→28px and marks12→24px all3 without tested text truncation/page overflow; keyboard50→55 remains usable. Parent-only200% grows inherited bare captions/text, not rem Slider text; actual browser text-only preference remains UNVERIFIED."
+    },
+    "Integration": {
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/slider/raw/core-results.json",
+        "test-results/ui-review/2026-11-28/slider/raw/rest-results.json",
+        "test-results/ui-review/2026-11-28/slider/raw/last-evidence.json",
+        "test-results/ui-review/2026-11-28/slider/raw/native-form-reset-control.json"
+      ],
+      "limits": "Native fieldset defect. External forms/range entries, transformed scrolling parent, nested Dialog input and scoped direction/theme exercised; no independent Dialog signoff. Follow-up: uncontrolled native-reset restoration is explicitly excluded; edited UI/ARIA/native/FormData remain consistent all3, no fabricated reset change events, and documented remount works."
+    },
+    "Theme compatibility": {
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/slider/images/chromium-visuals-light.png",
+        "test-results/ui-review/2026-11-28/slider/images/chromium-visuals-dark.png",
+        "test-results/ui-review/2026-11-28/slider/images/chromium-visuals-forced-colors.png",
+        "test-results/ui-review/2026-11-28/slider/raw/rest-results.json",
+        "test-results/ui-review/2026-11-28/slider/raw/core-results.json"
+      ],
+      "limits": "Tested generated6750a4 light/dark and actual forced-colors system palette/outline; standard/expressive scoped themes. No arbitrary brand-palette or real OS high-contrast claim."
+    },
+    "RTL": {
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/slider/raw/core-results.json",
+        "test-results/ui-review/2026-11-28/slider/images/rtl-vertical.png"
+      ],
+      "limits": "Inherited horizontal RTL pointer/key reversal all3 and viewed logical layout; vertical RTL pictured. Vertical RTL intermediate label-side contract remains outside this narrow PASS."
+    },
+    "SSR and hydration": {
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/slider/raw/next-sliders-server.html",
+        "test-results/ui-review/2026-11-28/slider/raw/rest-results.json",
+        "test-results/ui-review/2026-11-28/slider/images/next-nojs.png"
+      ],
+      "limits": "Production /sliders server HTML with JS disabled has named native25/geometry; hydrated Volume changes40→41 without console errors (Chromium)."
+    },
+    "RSC compatibility": {
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/slider/raw/api-boundaries.json",
+        "test-results/ui-review/2026-11-28/slider/raw/last-evidence.json"
+      ],
+      "limits": "Production server composition and /streaming35 worked; distributed Slider preserves use client while node/root/theme wrappers do not promote client boundary. Narrow built-artifact evidence, no complete global package rebuild."
+    },
+    "Browser compatibility": {
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/slider/raw/core-results.json",
+        "test-results/ui-review/2026-11-28/slider/raw/cross-motion-summary.json",
+        "test-results/ui-review/2026-11-28/slider/raw/last-evidence.json"
+      ],
+      "limits": "Actual Chromium156.0.8078.4/Firefox157.0/WebKit27.2 on macOS arm64; native fieldset violation reproduced all3. Engine/device/version coverage limited to these actual runs."
+    }
+  },
+  "findingsCount": 4,
+  "confirmedDefects": 1,
+  "proposals": 3,
+  "methodologyGaps": [
+    "Existing Slider browser tests check disabled prop but do not compare fieldset-effective disabled pointer behavior with bare native controls/dynamic toggling/first-legend exception.",
+    "Existing keyboard tests usually start from input.focus(), which misses actual Tab entry and platform-native keyboard policy; independent ordinary WebKit Tab failures required bare-native and Option-Tab controls.",
+    "Existing motion tests pause/finish native animations and sample known playheads; they lack the independent real-clock paired-rectangle cadence/native-frame trajectory checks used here.",
+    "Slider has no seed registry IDs in docs/testing/ui-requirements.json; new reusable regressions need local SL IDs promoted by implementation owner.",
+    "Axe and green final-value checks do not resolve caption/value-pill paint readability or duplicate consumer work. Do not turn overlapping boxes alone into visual defects.",
+    "Native reset exclusion must be checked before classifying a reset observation: Slider retained consistent edited native/UI state and the documented remount workaround worked. Root-font enlargement must be measured separately from inherited-only font changes or CSS zoom."
+  ],
+  "unverified": [
+    "SL-19 caption-overlay intention; proposed readability improvement, not confirmed defect.",
+    "SL-20 desired callback cardinality for overlapping native pointer/touch streams; proposal only.",
+    "Vertical and all-size intermediate label/handle trajectories, standard-motion Firefox/WebKit and all themes/sizes/axes cross-product.",
+    "Physical touch/keyboard devices, screen readers/touch AT, real Safari/iOS and Linux baseline equality.",
+    "Actual browser text-only200% setting remains UNVERIFIED; CSSzoom2 plus measured CSS html font-size200% and inherited-parent200% controls are now executed all3.",
+    "Figma node inspection/pixel parity, exhaustive locales/custom JSX/CSS and performance benchmarking.",
+    "Independent post-fix re-verification: no implementation was changed and no fix exists in this audit."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/slider/images/storybook-playground.png",
+    "test-results/ui-review/2026-11-28/slider/images/harness-basic-initial.png",
+    "test-results/ui-review/2026-11-28/slider/images/chromium-visuals-light.png",
+    "test-results/ui-review/2026-11-28/slider/images/chromium-visuals-dark.png",
+    "test-results/ui-review/2026-11-28/slider/images/chromium-visuals-forced-colors.png",
+    "test-results/ui-review/2026-11-28/slider/images/chromium-fieldset-disabled.png",
+    "test-results/ui-review/2026-11-28/slider/images/motion-expressive-no-preference-opening.png",
+    "test-results/ui-review/2026-11-28/slider/images/motion-expressive-no-preference-closing.png",
+    "test-results/ui-review/2026-11-28/slider/images/motion-standard-no-preference-opening.png",
+    "test-results/ui-review/2026-11-28/slider/images/range-focus-switch-30ms.png",
+    "test-results/ui-review/2026-11-28/slider/images/firefox-visuals-light.png",
+    "test-results/ui-review/2026-11-28/slider/images/webkit-visuals-light.png",
+    "test-results/ui-review/2026-11-28/slider/images/native-motion-contact.png",
+    "test-results/ui-review/2026-11-28/slider/images/chromium-auto-range-overlap.png",
+    "test-results/ui-review/2026-11-28/slider/images/stress-320.png",
+    "test-results/ui-review/2026-11-28/slider/images/dialog-320.png",
+    "test-results/ui-review/2026-11-28/slider/images/touch-390.png",
+    "test-results/ui-review/2026-11-28/slider/images/next-nojs.png",
+    "test-results/ui-review/2026-11-28/slider/images/css-zoom-200.png",
+    "test-results/ui-review/2026-11-28/slider/images/chromium-active-lower-value-occluded.png",
+    "test-results/ui-review/2026-11-28/slider/images/chromium-active-lower-settled.png",
+    "test-results/ui-review/2026-11-28/slider/images/firefox-active-lower-value-occluded.png",
+    "test-results/ui-review/2026-11-28/slider/images/webkit-active-lower-value-occluded.png",
+    "test-results/ui-review/2026-11-28/slider/images/storybook-minimum-label-occlusion.png",
+    "test-results/ui-review/2026-11-28/slider/images/next-minimum-label-occlusion.png",
+    "test-results/ui-review/2026-11-28/slider/images/native-motion-contact-cross.png",
+    "test-results/ui-review/2026-11-28/slider/images/firefox-motion-no-preference-opening.png",
+    "test-results/ui-review/2026-11-28/slider/images/webkit-motion-no-preference-opening.png",
+    "test-results/ui-review/2026-11-28/slider/images/fieldset-pointer-proof.png",
+    "test-results/ui-review/2026-11-28/slider/images/rtl-vertical.png",
+    "test-results/ui-review/2026-11-28/slider/images/motion-expressive-reduce-opening.png",
+    "test-results/ui-review/2026-11-28/slider/images/motion-expressive-reduce-closing.png",
+    "test-results/ui-review/2026-11-28/slider/images/motion-standard-reduce-opening.png",
+    "test-results/ui-review/2026-11-28/slider/images/motion-standard-reduce-closing.png",
+    "test-results/ui-review/2026-11-28/slider/images/firefox-motion-reduce-opening.png",
+    "test-results/ui-review/2026-11-28/slider/images/webkit-motion-reduce-opening.png",
+    "test-results/ui-review/2026-11-28/slider/images/firefox-fieldset-disabled.png",
+    "test-results/ui-review/2026-11-28/slider/images/webkit-fieldset-disabled.png",
+    "test-results/ui-review/2026-11-28/slider/images/chromium-native-reset-button.png",
+    "test-results/ui-review/2026-11-28/slider/images/chromium-font-baseline.png",
+    "test-results/ui-review/2026-11-28/slider/images/chromium-font-root200.png",
+    "test-results/ui-review/2026-11-28/slider/images/chromium-font-parent200.png",
+    "test-results/ui-review/2026-11-28/slider/images/firefox-native-reset-button.png",
+    "test-results/ui-review/2026-11-28/slider/images/webkit-native-reset-button.png",
+    "test-results/ui-review/2026-11-28/slider/images/firefox-font-root200.png",
+    "test-results/ui-review/2026-11-28/slider/images/webkit-font-root200.png",
+    "test-results/ui-review/2026-11-28/slider/images/firefox-font-parent200.png",
+    "test-results/ui-review/2026-11-28/slider/images/webkit-font-parent200.png"
+  ],
+  "followups": [
+    {
+      "scope": "SL-21 native uncontrolled reset",
+      "result": {
+        "nativeAutomaticRestoration": "NOT APPLICABLE: explicitly excluded from current public reset contract; capability gap documented",
+        "stateConsistency": "PASS",
+        "bareNativeComparator": "PASS",
+        "documentedRemountWorkaround": "PASS",
+        "resetEventSemantics": "PASS",
+        "newConfirmedDefects": 0
+      },
+      "evidence": "test-results/ui-review/2026-11-28/slider/raw/native-form-reset-control.json"
+    },
+    {
+      "scope": "SL-22 measured root/inherited font200%",
+      "result": {
+        "rootCssFontEnlargement": "PASS",
+        "parentInheritedFontControl": "PASS: rem typography intentionally follows root, inherited comparison text grows",
+        "actualBrowserTextOnlySetting": "UNVERIFIED",
+        "captionOverlayIntent": "UNVERIFIED: retained separate low proposal",
+        "newConfirmedDefects": 0
+      },
+      "evidence": "test-results/ui-review/2026-11-28/slider/raw/text-enlargement-control.json"
+    }
+  ]
+}

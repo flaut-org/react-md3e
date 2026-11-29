@@ -1,0 +1,73 @@
+[
+  {
+    "id": "BD-F01",
+    "component": "Badge",
+    "title": "Badge native hidden attributes do not hide the root or indicator",
+    "category": "API inconsistency",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Badge advertises native span props on the root and indicator slot, but hidden=true leaves both visibly rendered. Equivalent plain spans disappear. This breaks consumers using ordinary native visibility and differs from the distinct invisible prop, which only hides the indicator.",
+    "steps": [
+      "Open the diagnostic harness-v1.html at the shared Vite server.",
+      "Compare Badge outer hidden and Badge slot hidden with Plain outer hidden and Plain child hidden.",
+      "Toggle native hidden to false and back; repeat in Chromium, Firefox and WebKit."
+    ],
+    "expected": "Native hidden on the outer span suppresses the entire Badge subtree; native hidden on slotProps.badge suppresses the indicator. Equivalent bare spans behave the same. Hidden=false restores rendering.",
+    "actual": "All three engines render the hidden Badge root at24x24px and indicator at16x16px. Both attributes are present; computed author display is inline-flex/flex. Plain hidden spans have display:none and zero rectangles.",
+    "environment": {
+      "os": "macOS arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "worktree": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "harnessVersion": "badge-v1",
+      "viewport": "1024x900"
+    },
+    "invariantIds": [
+      "BD-08"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Hidden state should not render; author CSS must preserve native behavior. Living Standard accessed2026-11-28."
+      },
+      {
+        "url": "docs/components/badge.md",
+        "note": "Public API documents native span props for root and slotProps.badge; passive component, no native-hidden exception."
+      },
+      {
+        "url": "packages/react-md3e/src/components/badge/badge.types.ts",
+        "note": "Both span ownership scopes accept native hidden."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/badge/chromium-native-hidden.png",
+      "test-results/ui-review/2026-11-28/badge/firefox-native-hidden.png",
+      "test-results/ui-review/2026-11-28/badge/webkit-native-hidden.png",
+      "test-results/ui-review/2026-11-28/badge/raw-results-v1.json",
+      "test-results/ui-review/2026-11-28/badge/harness-v1.tsx",
+      "test-results/ui-review/2026-11-28/badge/followup-v4.json"
+    ],
+    "rootCause": "Unconditional author display:inline-flex on badgeRoot and badgeIndicator overrides the user-agent [hidden] rendering rule; the absolutely positioned indicator computes to flex.",
+    "suggestedSolution": "Preserve native hidden semantics in both root and indicator styling while retaining the separate invisible indicator animation contract.",
+    "acceptanceCriteria": [
+      "Root hidden=true suppresses its subtree, matching a bare span, in all three engines.",
+      "Indicator hidden=true suppresses only the indicator and retains the icon anchor.",
+      "Hidden=false restores both native control scopes.",
+      "Anchored and standalone cases, refs, invisible transitions and ordinary keyboard/pointer behavior remain correct."
+    ],
+    "regressionRecommendations": [
+      "Add real-browser hidden=true/false controls for root and indicator slot with equivalent bare spans.",
+      "Cover anchored and standalone badges in Chromium, Firefox and WebKit.",
+      "Include requirement IDs in the specification inventory and independently reverify after a fix."
+    ],
+    "affectedComponents": [
+      "Badge"
+    ]
+  }
+]

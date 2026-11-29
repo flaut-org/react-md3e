@@ -1,0 +1,403 @@
+{
+  "startedAt": "2026-11-29T18:06:49.570Z",
+  "checks": [
+    {
+      "name": "ordinary CSS-free Node SSR",
+      "status": "PASS",
+      "detail": {
+        "html": "<div class=\"s1gzcx1l\" data-md3-search-bar=\"\" data-disabled=\"false\" data-full-width=\"false\"><span class=\"s13wvtf1\" data-md3-search-leading=\"\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M10 3a7 7 0 1 0 4.9 12l5.55 5.55 1.4-1.4L16.3 13.6A7 7 0 0 0 10 3m0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10\"></path></svg></span><input id=\"_R_0_-input\" role=\"searchbox\" type=\"text\" inputMode=\"search\" enterKeyHint=\"search\" placeholder=\"SSR independent query\" aria-label=\"SSR independent query\" autoComplete=\"off\" data-md3-search-input=\"\" class=\"s1v6tmjs\" name=\"q\" value=\"Rome\"/><button type=\"button\" tabindex=\"0\" data-md3-search-clear=\"\" aria-label=\"Clear search\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span class=\"ilndizp\" data-md3-icon-button-container=\"\" aria-hidden=\"true\"><span class=\"r1et3fq5\"></span><span class=\"i1bittn1\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4L12 13.4 6.4 19 5 17.6l5.6-5.6L5 6.4z\"></path></svg></span></span></button></div>"
+      }
+    },
+    {
+      "name": "intentional emitted client boundary and passive root barrel",
+      "status": "PASS",
+      "detail": {
+        "componentFirstLines": [
+          "\"use client\";",
+          "import { jsxs, jsx } from \"react/jsx-runtime\";",
+          "import { useId, useRef } from \"react\";",
+          "import { Input } from \"@base-ui/react/input\";",
+          "import { IconButton } from \"../../icon-button/icon-button.component.js\";"
+        ],
+        "rootClientDirective": false
+      }
+    },
+    {
+      "name": "production server HTML contains persistent SearchBar",
+      "status": "PASS",
+      "detail": {
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "native": "<input id=\"_R_a5fivb_-input\" role=\"searchbox\" type=\"text\" inputMode=\"search\" enterKeyHint=\"search\" placeholder=\"Server search bar\" aria-label=\"Server search bar\" autoComplete=\"off\" data-md3-search-input=\"\" class=\"s1v6tmjs\" value=\"Server-rendered query\"/>"
+      }
+    },
+    {
+      "name": "actual Next RSC route returns server-authored SearchBar client reference",
+      "status": "PASS",
+      "detail": {
+        "status": 200,
+        "contentType": "text/x-component",
+        "relevantLines": [
+          "32:I[86000,[\"$2\",\"$28\",\"$29\",\"$2a\",\"$2b\",\"$2c\",\"$2d\",\"$2e\",\"$2f\",\"$30\"],\"SearchBar\"]",
+          "8:[\"$\",\"main\",null,{\"className\":\"search-examples\",\"children\":[[\"$\",\"h1\",null,{\"children\":\"Material 3 Expressive Search\"}],[\"$\",\"p\",null,{\"children\":\"Contained search with docked results and a fullscreen view on compact screens.\"}],[\"$\",\"$L31\",null,{}],[\"$\",\"section\",null,{\"data-testid\":\"server-search\",\"children\":[[\"$\",\"h2\",null,{\"children\":\"Server composition\"}],[\"$\",\"$L32\",null,{\"label\":\"Server search bar\",\"defaultValue\":\"Server-rendered query\"}],[\"$\",\"$L33\",null,{\"label\":\"Server search\",\"children\":[\"$\",\"p\",null,{\"className\":\"search-example-message\",\"children\":\"Server-created results\"}]}]]}],[\"$\",\"div\",null,{\"data-testid\":\"search-dark-theme\",\"className\":\"t18l6vzx\",\"data-md3-theme\":\"\",\"data-color-scheme\":\"dark\",\"style\":{\"--md-sys-motion-spring-fast-spatial-damping\":\"0.6\",\"--md-sys-motion-spring-fast-spatial-stiffness\":\"800\",\"--md-sys-motion-spring-fast-spatial-duration\":\"350ms\",\"--md-sys-motion-spring-fast-spatial-easing\":\"linear(0, 0.0017 0.6%, 0.0079 1.3%, 0.0164 1.9%, 0.0298 2.6%, 0.0665 4%, 0.1178 5.5%, 0.1742 6.9%, 0.2412 8.4%, 0.5471 14.7%, 0.6213 16.3%, 0.6871 17.8%, 0.7523 19.4%, 0.8119 21%, 0.8655 22.6%, 0.9129 24.2%, 0.9564 25.9%, 0.995 27.7%, 1.0264 29.5%, 1.0521 31.4%, 1.071 33.3%, 1.0843 35.3%, 1.0922 37.4%, 1.0948 39.7%, 1.0919 42.3%, 1.0835 45.2%, 1.0299 57.4%, 1.0082 63.9%, 0.9951 71%, 0.991 79.3%, 0.9982 99.9%, 1)\",\"--md-sys-motion-spring-fast-effects-damping\":\"1\",\"--md-sys-motion-spring-fast-effects-stiffness\":\"3800\",\"--md-sys-motion-spring-fast-effects-duration\":\"150ms\",\"--md-sys-motion-spring-fast-effects-easing\":\"linear(0, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1)\",\"--md-sys-motion-spring-default-spatial-damping\":\"0.8\",\"--md-sys-motion-spring-default-spatial-stiffness\":\"380\",\"--md-sys-motion-spring-default-spatial-duration\":\"500ms\",\"--md-sys-motion-spring-default-spatial-easing\":\"linear(0, 0.0012 0.5%, 0.0054 1.1%, 0.0112 1.6%, 0.0205 2.2%, 0.046 3.4%, 0.0644 4.1%, 0.0851 4.8%, 0.1248 6%, 0.1762 7.4%, 0.2394 9%, 0.3995 12.9%, 0.4754 14.8%, 0.551 16.8%, 0.6176 18.7%, 0.6874 20"
+        ],
+        "limit": "Next actual RSC execution, not standalone react-server import."
+      }
+    },
+    {
+      "name": "production streaming delivers SearchBar after shell",
+      "status": "PASS",
+      "detail": {
+        "chunks": [
+          {
+            "milliseconds": 0,
+            "bytes": 8987,
+            "hasSearchBar": false,
+            "hasFallback": true
+          },
+          {
+            "milliseconds": 0,
+            "bytes": 60,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 0,
+            "bytes": 3778,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 0,
+            "bytes": 3559,
+            "hasSearchBar": false,
+            "hasFallback": true
+          },
+          {
+            "milliseconds": 0,
+            "bytes": 369,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 0,
+            "bytes": 522,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 0,
+            "bytes": 2866,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 0,
+            "bytes": 4843,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 0,
+            "bytes": 4818,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 0,
+            "bytes": 781,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 0,
+            "bytes": 195,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 0,
+            "bytes": 334,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 783,
+            "bytes": 1395,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 783,
+            "bytes": 261,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 783,
+            "bytes": 5865,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 783,
+            "bytes": 5136,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 783,
+            "bytes": 4781,
+            "hasSearchBar": true,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 783,
+            "bytes": 602,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 783,
+            "bytes": 3324,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 784,
+            "bytes": 13060,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 784,
+            "bytes": 16384,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 784,
+            "bytes": 16384,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 784,
+            "bytes": 9593,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 784,
+            "bytes": 6791,
+            "hasSearchBar": true,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 784,
+            "bytes": 13735,
+            "hasSearchBar": false,
+            "hasFallback": false
+          },
+          {
+            "milliseconds": 784,
+            "bytes": 14,
+            "hasSearchBar": false,
+            "hasFallback": false
+          }
+        ],
+        "label": true,
+        "initialQuery": true
+      }
+    },
+    {
+      "name": "real JS-disabled server bar is visible and styled",
+      "status": "PASS",
+      "detail": {
+        "value": "Server-rendered query",
+        "geometry": {
+          "x": 116,
+          "y": 1613.3125,
+          "width": 360,
+          "height": 56
+        }
+      }
+    },
+    {
+      "name": "production server-authored bar hydrates for edit and clear",
+      "status": "PASS",
+      "detail": {
+        "value": "",
+        "console": []
+      }
+    },
+    {
+      "name": "streamed SearchBar hydrates for actual typing",
+      "status": "PASS",
+      "detail": {
+        "value": "Streaming edit",
+        "console": []
+      }
+    }
+  ],
+  "console": [],
+  "stream": [
+    {
+      "milliseconds": 0,
+      "bytes": 8987,
+      "hasSearchBar": false,
+      "hasFallback": true
+    },
+    {
+      "milliseconds": 0,
+      "bytes": 60,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 0,
+      "bytes": 3778,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 0,
+      "bytes": 3559,
+      "hasSearchBar": false,
+      "hasFallback": true
+    },
+    {
+      "milliseconds": 0,
+      "bytes": 369,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 0,
+      "bytes": 522,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 0,
+      "bytes": 2866,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 0,
+      "bytes": 4843,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 0,
+      "bytes": 4818,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 0,
+      "bytes": 781,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 0,
+      "bytes": 195,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 0,
+      "bytes": 334,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 783,
+      "bytes": 1395,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 783,
+      "bytes": 261,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 783,
+      "bytes": 5865,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 783,
+      "bytes": 5136,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 783,
+      "bytes": 4781,
+      "hasSearchBar": true,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 783,
+      "bytes": 602,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 783,
+      "bytes": 3324,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 784,
+      "bytes": 13060,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 784,
+      "bytes": 16384,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 784,
+      "bytes": 16384,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 784,
+      "bytes": 9593,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 784,
+      "bytes": 6791,
+      "hasSearchBar": true,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 784,
+      "bytes": 13735,
+      "hasSearchBar": false,
+      "hasFallback": false
+    },
+    {
+      "milliseconds": 784,
+      "bytes": 14,
+      "hasSearchBar": false,
+      "hasFallback": false
+    }
+  ],
+  "finishedAt": "2026-11-29T18:06:51.752Z"
+}

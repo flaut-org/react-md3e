@@ -1,0 +1,8 @@
+# Amendments after initial observation (initial-inventory.md preserved)
+
+Amendment timing recorded mechanically in `amendment-timestamps.json` before isolated rerun.
+
+- LI-11 (derived geometry/layout/visual, expands LI-03/04/09): `size` is publicly a CSS width and docs promise proportional square scaling. OfficialMD3 guidelines Responsive layout explicitly retain container/active ratio; specs show circular contained surface. For a parent200×120 with size="50%" and no explicit height style, expect100×100 root (0.5px rounding). Same size in parent200×200 and100px pixel control are discriminating controls. Parent200×120 has enough room for100×100; no constrained-fit exception applies. First observed79×49 in atlas rectangular160×100 bordered parent triggered isolation; this is a discovered boundary clarification, not a threshold change. Source: publictypes/docs atHEAD and already accessedMD3 guidance. All3engine rerun required.
+- LI-12 (explicit integration/visual, expandsLI-07): documented component CSS overrides `--md-loading-indicator-color` and `--md-loading-indicator-container-color` should apply when supplied directly to root in primary/secondary/tertiary color variants. No documented exclusion; selected color can supply fallback role while explicit override is meaningful. Check identical ink(10,20,30)/surface(230,235,240), contained+plain; exact resolvedRGB expected. Source: public docs Theme and motion atHEAD; possible issue spotted in source after discovery. Not accepted on source evidence alone; isolated browser controls required. Consumer inherit color is excluded because publicinherit intentionally owns ink.
+
+No original thresholds or exceptions relaxed. Known nativehidden failure is retained underLI-09.

@@ -1,0 +1,3560 @@
+[
+  {
+    "engine": "chromium",
+    "startedAt": "2026-11-29T19:44:42.661Z",
+    "console": [],
+    "version": "156.0.8078.4",
+    "state": {
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#change-prevent')\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"-1\" class=\"m1gepkuw\" data-unchecked=\"\" id=\"change-prevent\" aria-checked=\"false\" data-md3-menu-item=\"\" role=\"menuitemcheckbox\" aria-labelledby=\"_r_s_\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <button id=\"opener\" tabindex=\"0\" type=\"button\" data-size=\"small\" data-md3-button=\"\" data-shape=\"round\" aria-haspopup=\"menu\" data-loading=\"false\" aria-expanded=\"false\" data-variant=\"filled\" data-ripple=\"enabled\" data-full-width=\"false\" class=\"b1bjfiiu m1jxmpmv\">…</button> from <div id=\"constraint\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <button id=\"opener\" tabindex=\"0\" type=\"button\" data-size=\"small\" data-md3-button=\"\" data-shape=\"round\" aria-haspopup=\"menu\" data-loading=\"false\" aria-expanded=\"false\" data-variant=\"filled\" data-ripple=\"enabled\" data-full-width=\"false\" class=\"b1bjfiiu m1jxmpmv\">…</button> from <div id=\"constraint\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 100ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#change-prevent')\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"-1\" class=\"m1gepkuw\" data-unchecked=\"\" id=\"change-prevent\" aria-checked=\"false\" data-md3-menu-item=\"\" role=\"menuitemcheckbox\" aria-labelledby=\"_r_s_\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <button id=\"opener\" tabindex=\"0\" type=\"button\" data-size=\"small\" data-md3-button=\"\" data-shape=\"round\" aria-haspopup=\"menu\" data-loading=\"false\" aria-expanded=\"false\" data-variant=\"filled\" data-ripple=\"enabled\" data-full-width=\"false\" class=\"b1bjfiiu m1jxmpmv\">…</button> from <div id=\"constraint\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <button id=\"opener\" tabindex=\"0\" type=\"button\" data-size=\"small\" data-md3-button=\"\" data-shape=\"round\" aria-haspopup=\"menu\" data-loading=\"false\" aria-expanded=\"false\" data-variant=\"filled\" data-ripple=\"enabled\" data-full-width=\"false\" class=\"b1bjfiiu m1jxmpmv\">…</button> from <div id=\"constraint\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 100ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-checkbox-item/audit.ts:29:131\n    at async check (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-checkbox-item/audit.ts:12:54)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-checkbox-item/audit.ts:24:3"
+    },
+    "freshPointer": {
+      "openFocus": {
+        "id": "audit-menu",
+        "role": "menu",
+        "text": "★SidebarShows the sidebarCtrl+BBookmarksDisabled settingZebra setting"
+      },
+      "afterActivation": {
+        "state": {
+          "id": "basic",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 151,
+            "width": 272,
+            "height": 52,
+            "top": 151,
+            "right": 304,
+            "bottom": 203,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgba(0, 0, 0, 0)",
+          "outline": "rgb(95, 57, 86) none 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"0\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-highlighted=\"\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+        },
+        "focus": {
+          "id": "basic",
+          "role": "menuitemcheckbox",
+          "text": "SidebarShows the sidebarCtrl+B"
+        }
+      },
+      "tabExit": {
+        "focus": {
+          "id": "after",
+          "role": null,
+          "text": ""
+        },
+        "menuOpen": false
+      },
+      "shiftTabExit": {
+        "focus": {
+          "id": "opener",
+          "role": null,
+          "text": "Workspace settings"
+        },
+        "menuOpen": false
+      }
+    },
+    "freshKeyboard": {
+      "opened": {
+        "id": "basic",
+        "role": "menuitemcheckbox",
+        "text": "★SidebarShows the sidebarCtrl+B"
+      },
+      "space": {
+        "state": {
+          "id": "basic",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 151,
+            "width": 272,
+            "height": 52,
+            "top": 151,
+            "right": 304,
+            "bottom": 203,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgba(244, 191, 227, 0.275)",
+          "outline": "rgb(98, 92, 113) solid 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"0\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-highlighted=\"\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+        },
+        "focus": {
+          "id": "basic",
+          "role": "menuitemcheckbox",
+          "text": "SidebarShows the sidebarCtrl+B"
+        }
+      },
+      "enter": {
+        "state": {
+          "id": "basic",
+          "checked": "false",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 151,
+            "width": 272,
+            "height": 52,
+            "top": 151,
+            "right": 304,
+            "bottom": 203,
+            "left": 32
+          },
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(244, 191, 227, 0.275)",
+          "outline": "rgb(98, 92, 113) solid 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"0\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-highlighted=\"\" data-unchecked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span aria-label=\"decorative star\">★</span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+        },
+        "focus": {
+          "id": "basic",
+          "role": "menuitemcheckbox",
+          "text": "★SidebarShows the sidebarCtrl+B"
+        }
+      },
+      "disabledFocus": {
+        "id": "disabled",
+        "role": "menuitemcheckbox",
+        "text": "Disabled setting"
+      },
+      "disabled": {
+        "id": "disabled",
+        "checked": "false",
+        "disabled": "true",
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "rect": {
+          "x": 32,
+          "y": 255,
+          "width": 272,
+          "height": 48,
+          "top": 255,
+          "right": 304,
+          "bottom": 303,
+          "left": 32
+        },
+        "color": "color(srgb 0.203922 0.192157 0.227451 / 0.38)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(98, 92, 113) solid 3px",
+        "html": "<div data-disabled=\"\" data-unchecked=\"\" role=\"menuitemcheckbox\" aria-disabled=\"true\" id=\"disabled\" tabindex=\"0\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_d_\" class=\"m1gepkuw\" data-highlighted=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_d_\">Disabled setting</span></span></span></span></div>"
+      },
+      "end": {
+        "id": "last",
+        "role": "menuitemcheckbox",
+        "text": "Zebra setting"
+      },
+      "home": {
+        "id": "basic",
+        "role": "menuitemcheckbox",
+        "text": "★SidebarShows the sidebarCtrl+B"
+      },
+      "typeahead": {
+        "id": "basic",
+        "role": "menuitemcheckbox",
+        "text": "★SidebarShows the sidebarCtrl+B"
+      },
+      "escape": {
+        "focus": {
+          "id": "opener",
+          "role": null,
+          "text": "Workspace settings"
+        },
+        "menuOpen": false
+      },
+      "events": [
+        {
+          "id": "menu",
+          "type": "open",
+          "defaultPrevented": true,
+          "eventType": "keydown",
+          "at": 95.5
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 662.8999999761581
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": true,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 663
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 683.6999999880791
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": false,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 683.6999999880791
+        },
+        {
+          "id": "menu",
+          "type": "close",
+          "defaultPrevented": false,
+          "eventType": "keydown",
+          "at": 708.5
+        }
+      ]
+    },
+    "rapidAndUnmount": {
+      "afterSix": {
+        "id": "basic",
+        "checked": "false",
+        "disabled": null,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "rect": {
+          "x": 32,
+          "y": 151,
+          "width": 272,
+          "height": 52,
+          "top": 151,
+          "right": 304,
+          "bottom": 203,
+          "left": 32
+        },
+        "color": "rgb(52, 49, 58)",
+        "background": "rgba(244, 191, 227, 0.59)",
+        "outline": "rgb(52, 49, 58) none 3px",
+        "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"0\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-highlighted=\"\" data-unchecked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\"></span><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\"></span><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\"></span><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\"></span><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\"></span><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span aria-label=\"decorative star\">★</span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+      },
+      "events": [
+        {
+          "id": "menu",
+          "type": "open",
+          "defaultPrevented": false,
+          "eventType": "mousedown",
+          "at": 143.10000002384186
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 789.7000000476837
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": true,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 789.7000000476837
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 851.8000000119209
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": false,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 851.9000000357628
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 901.6000000238419
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": true,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 901.6000000238419
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 950.6000000238419
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": false,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 950.6000000238419
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 1000.3000000119209
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": true,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 1000.4000000357628
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 1050.6000000238419
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": false,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 1050.6000000238419
+        }
+      ],
+      "unmountedDefault": {
+        "id": "basic",
+        "checked": "false",
+        "disabled": null,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "rect": {
+          "x": 32,
+          "y": 151,
+          "width": 272,
+          "height": 52,
+          "top": 151,
+          "right": 304,
+          "bottom": 203,
+          "left": 32
+        },
+        "color": "rgb(52, 49, 58)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(52, 49, 58) none 3px",
+        "html": "<div data-unchecked=\"\" role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"-1\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_k_\" aria-describedby=\"_r_l_\" data-testid=\"basic\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span aria-label=\"decorative star\">★</span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_k_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_l_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+      }
+    },
+    "hidden": {
+      "item": {
+        "id": "hidden-item",
+        "checked": "false",
+        "disabled": null,
+        "hidden": true,
+        "display": "none",
+        "visibility": "visible",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "color": "rgb(52, 49, 58)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(52, 49, 58) none 3px",
+        "html": "<div data-unchecked=\"\" role=\"menuitemcheckbox\" id=\"hidden-item\" tabindex=\"-1\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" hidden=\"\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\">Hidden preference</span></span></span></span></div>"
+      },
+      "bare": {
+        "id": "bare-hidden",
+        "checked": null,
+        "disabled": null,
+        "hidden": true,
+        "display": "none",
+        "visibility": "visible",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "color": "rgb(52, 49, 58)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(52, 49, 58) none 3px",
+        "html": "<div id=\"bare-hidden\" hidden=\"\" tabindex=\"0\" data-base-ui-inert=\"\">Bare hidden</div>"
+      },
+      "ax": "- menu \"Workspace settings\":\n  - menuitemcheckbox \"Sidebar\": Sidebar Shows the sidebar Ctrl+B\n  - menuitemcheckbox \"Last setting\"",
+      "homeFocus": {
+        "id": "basic",
+        "role": "menuitemcheckbox",
+        "text": "★SidebarShows the sidebarCtrl+B"
+      },
+      "typeaheadFocus": {
+        "id": "basic",
+        "role": "menuitemcheckbox",
+        "text": "★SidebarShows the sidebarCtrl+B"
+      },
+      "events": [
+        {
+          "id": "menu",
+          "type": "open",
+          "defaultPrevented": false,
+          "eventType": "mousedown",
+          "at": 125.69999998807907
+        }
+      ]
+    },
+    "accessibility": {
+      "ax": "- menu \"Workspace settings\":\n  - menuitemcheckbox \"Sidebar\": Sidebar Shows the sidebar Ctrl+B\n  - menuitemcheckbox \"Bookmarks\" [checked]\n  - menuitemcheckbox \"Disabled setting\" [disabled]\n  - menuitemcheckbox \"Zebra setting\"",
+      "basic": {
+        "id": "basic",
+        "checked": "false",
+        "disabled": null,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "rect": {
+          "x": 32,
+          "y": 151,
+          "width": 272,
+          "height": 52,
+          "top": 151,
+          "right": 304,
+          "bottom": 203,
+          "left": 32
+        },
+        "color": "rgb(52, 49, 58)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(98, 92, 113) solid 3px",
+        "html": "<div data-unchecked=\"\" role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"0\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-highlighted=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span aria-label=\"decorative star\">★</span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+      },
+      "violations": []
+    },
+    "themes": [
+      {
+        "scheme": "light",
+        "variant": "standard",
+        "basic": {
+          "id": "basic",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 151,
+            "width": 272,
+            "height": 52,
+            "top": 151,
+            "right": 304,
+            "bottom": 203,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "outline": "rgb(95, 57, 86) none 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+        },
+        "popup": {
+          "colorScheme": "light",
+          "background": "rgb(248, 241, 250)",
+          "direction": "ltr"
+        }
+      },
+      {
+        "scheme": "dark",
+        "variant": "standard",
+        "basic": {
+          "id": "basic",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 151,
+            "width": 272,
+            "height": 52,
+            "top": 151,
+            "right": 304,
+            "bottom": 203,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "outline": "rgb(95, 57, 86) none 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+        },
+        "popup": {
+          "colorScheme": "dark",
+          "background": "rgb(20, 18, 24)",
+          "direction": "ltr"
+        }
+      },
+      {
+        "scheme": "dark",
+        "variant": "vibrant",
+        "basic": {
+          "id": "basic",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 151,
+            "width": 272,
+            "height": 52,
+            "top": 151,
+            "right": 304,
+            "bottom": 203,
+            "left": 32
+          },
+          "color": "rgb(105, 65, 95)",
+          "background": "rgb(255, 207, 239)",
+          "outline": "rgb(105, 65, 95) none 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+        },
+        "popup": {
+          "colorScheme": "dark",
+          "background": "rgb(244, 191, 227)",
+          "direction": "ltr"
+        }
+      }
+    ],
+    "density": [
+      {
+        "density": 0,
+        "item": {
+          "id": "initial",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 205,
+            "width": 272,
+            "height": 48,
+            "top": 205,
+            "right": 304,
+            "bottom": 253,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "outline": "rgb(95, 57, 86) none 3px",
+          "html": "<div data-checked=\"\" role=\"menuitemcheckbox\" id=\"initial\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_a_\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_a_\">Bookmarks</span></span></span></span></div>"
+        }
+      },
+      {
+        "density": -1,
+        "item": {
+          "id": "initial",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 205,
+            "width": 272,
+            "height": 44,
+            "top": 205,
+            "right": 304,
+            "bottom": 249,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "outline": "rgb(95, 57, 86) none 3px",
+          "html": "<div data-checked=\"\" role=\"menuitemcheckbox\" id=\"initial\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_a_\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_a_\">Bookmarks</span></span></span></span></div>"
+        }
+      },
+      {
+        "density": -2,
+        "item": {
+          "id": "initial",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 205,
+            "width": 272,
+            "height": 40,
+            "top": 205,
+            "right": 304,
+            "bottom": 245,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "outline": "rgb(95, 57, 86) none 3px",
+          "html": "<div data-checked=\"\" role=\"menuitemcheckbox\" id=\"initial\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_a_\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_a_\">Bookmarks</span></span></span></span></div>"
+        }
+      },
+      {
+        "density": -3,
+        "item": {
+          "id": "initial",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 205,
+            "width": 272,
+            "height": 36,
+            "top": 205,
+            "right": 304,
+            "bottom": 241,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "outline": "rgb(95, 57, 86) none 3px",
+          "html": "<div data-checked=\"\" role=\"menuitemcheckbox\" id=\"initial\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_a_\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_a_\">Bookmarks</span></span></span></span></div>"
+        }
+      }
+    ],
+    "layout": [
+      {
+        "label": "normal-short",
+        "width": 280,
+        "scale": 1,
+        "shortcut": 0,
+        "dir": "ltr",
+        "measures": {
+          "item": {
+            "x": 32,
+            "y": 176,
+            "width": 272,
+            "height": 108,
+            "top": 176,
+            "right": 304,
+            "bottom": 284,
+            "left": 32
+          },
+          "primary": {
+            "x": 80,
+            "y": 184,
+            "width": 174.15625,
+            "height": 60,
+            "top": 184,
+            "right": 254.15625,
+            "bottom": 244,
+            "left": 80
+          },
+          "secondary": {
+            "x": 80,
+            "y": 244,
+            "width": 174.15625,
+            "height": 32,
+            "top": 244,
+            "right": 254.15625,
+            "bottom": 276,
+            "left": 80
+          },
+          "trailing": {
+            "x": 266.15625,
+            "y": 220,
+            "width": 21.84375,
+            "height": 20,
+            "top": 220,
+            "right": 288,
+            "bottom": 240,
+            "left": 266.15625
+          },
+          "text": {
+            "x": 80,
+            "y": 186,
+            "width": 162.796875,
+            "height": 56,
+            "top": 186,
+            "right": 242.796875,
+            "bottom": 242,
+            "left": 80
+          },
+          "font": "14px",
+          "line": "20px",
+          "docWidth": 320,
+          "viewport": 320,
+          "clientWidth": 320,
+          "scrollbar": false
+        },
+        "after": {
+          "id": "long",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 176,
+            "width": 272,
+            "height": 108,
+            "top": 176,
+            "right": 304,
+            "bottom": 284,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgba(0, 0, 0, 0)",
+          "outline": "rgb(95, 57, 86) none 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"long\" tabindex=\"0\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" class=\"m1gepkuw\" data-highlighted=\"\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 292.6567955814456px; --_ripple-start-x: -10.32839779072279px; --_ripple-start-y: -92.32839779072279px;\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-long\">Show bookmarks for this workspace and upcoming journeys</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Show saved destinations and recently opened travel plans</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">⌘B</span></span></span></span></div>"
+        },
+        "events": [
+          {
+            "id": "menu",
+            "type": "open",
+            "defaultPrevented": false,
+            "eventType": "mousedown",
+            "at": 140.19999998807907
+          },
+          {
+            "id": "long",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 793.3000000119209
+          }
+        ]
+      },
+      {
+        "label": "large-long",
+        "width": 280,
+        "scale": 2,
+        "shortcut": 1,
+        "dir": "ltr",
+        "measures": {
+          "item": {
+            "x": 32,
+            "y": 176,
+            "width": 272,
+            "height": 3504,
+            "top": 176,
+            "right": 304,
+            "bottom": 3680,
+            "left": 32
+          },
+          "primary": {
+            "x": 80,
+            "y": 184,
+            "width": 0,
+            "height": 1920,
+            "top": 184,
+            "right": 80,
+            "bottom": 2104,
+            "left": 80
+          },
+          "secondary": {
+            "x": 80,
+            "y": 2104,
+            "width": 0,
+            "height": 1568,
+            "top": 2104,
+            "right": 80,
+            "bottom": 3672,
+            "left": 80
+          },
+          "trailing": {
+            "x": 92,
+            "y": 1908,
+            "width": 206.625,
+            "height": 40,
+            "top": 1908,
+            "right": 298.625,
+            "bottom": 1948,
+            "left": 92
+          },
+          "text": {
+            "x": 80,
+            "y": 187,
+            "width": 24.5,
+            "height": 1913,
+            "top": 187,
+            "right": 104.5,
+            "bottom": 2100,
+            "left": 80
+          },
+          "font": "28px",
+          "line": "40px",
+          "docWidth": 320,
+          "viewport": 320,
+          "clientWidth": 320,
+          "scrollbar": true
+        },
+        "after": {
+          "id": "long",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 176,
+            "width": 272,
+            "height": 3504,
+            "top": 176,
+            "right": 304,
+            "bottom": 3680,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgba(0, 0, 0, 0)",
+          "outline": "rgb(95, 57, 86) none 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"long\" tabindex=\"0\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" class=\"m1gepkuw\" data-highlighted=\"\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 6709.515630803761px; --_ripple-start-x: -3218.7578154018806px; --_ripple-start-y: -3202.7578154018806px;\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-long\">Show bookmarks for this workspace and upcoming journeys</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Show saved destinations and recently opened travel plans</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+Shift+Alt+N</span></span></span></span></div>"
+        },
+        "events": [
+          {
+            "id": "menu",
+            "type": "open",
+            "defaultPrevented": false,
+            "eventType": "mousedown",
+            "at": 122.39999997615814
+          },
+          {
+            "id": "long",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 775.8000000119209
+          }
+        ]
+      },
+      {
+        "label": "large-short",
+        "width": 280,
+        "scale": 2,
+        "shortcut": 0,
+        "dir": "ltr",
+        "measures": {
+          "item": {
+            "x": 32,
+            "y": 176,
+            "width": 272,
+            "height": 456,
+            "top": 176,
+            "right": 304,
+            "bottom": 632,
+            "left": 32
+          },
+          "primary": {
+            "x": 80,
+            "y": 184,
+            "width": 151.84375,
+            "height": 280,
+            "top": 184,
+            "right": 231.84375,
+            "bottom": 464,
+            "left": 80
+          },
+          "secondary": {
+            "x": 80,
+            "y": 464,
+            "width": 151.84375,
+            "height": 160,
+            "top": 464,
+            "right": 231.84375,
+            "bottom": 624,
+            "left": 80
+          },
+          "trailing": {
+            "x": 243.84375,
+            "y": 384,
+            "width": 44.15625,
+            "height": 40,
+            "top": 384,
+            "right": 288,
+            "bottom": 424,
+            "left": 243.84375
+          },
+          "text": {
+            "x": 80,
+            "y": 187,
+            "width": 141.40625,
+            "height": 273,
+            "top": 187,
+            "right": 221.40625,
+            "bottom": 460,
+            "left": 80
+          },
+          "font": "28px",
+          "line": "40px",
+          "docWidth": 320,
+          "viewport": 320,
+          "clientWidth": 320,
+          "scrollbar": true
+        },
+        "after": {
+          "id": "long",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 176,
+            "width": 272,
+            "height": 456,
+            "top": 176,
+            "right": 304,
+            "bottom": 632,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgba(0, 0, 0, 0)",
+          "outline": "rgb(95, 57, 86) none 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"long\" tabindex=\"0\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" class=\"m1gepkuw\" data-highlighted=\"\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 666.0690654879567px; --_ripple-start-x: -197.03453274397833px; --_ripple-start-y: -181.03453274397833px;\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-long\">Show bookmarks for this workspace and upcoming journeys</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Show saved destinations and recently opened travel plans</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">⌘B</span></span></span></span></div>"
+        },
+        "events": [
+          {
+            "id": "menu",
+            "type": "open",
+            "defaultPrevented": false,
+            "eventType": "mousedown",
+            "at": 127
+          },
+          {
+            "id": "long",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 780.1999999880791
+          }
+        ]
+      },
+      {
+        "label": "rtl-narrow",
+        "width": 220,
+        "scale": 1,
+        "shortcut": 0,
+        "dir": "rtl",
+        "measures": {
+          "item": {
+            "x": 76,
+            "y": 176,
+            "width": 212,
+            "height": 180,
+            "top": 176,
+            "right": 288,
+            "bottom": 356,
+            "left": 76
+          },
+          "primary": {
+            "x": 125.859375,
+            "y": 184,
+            "width": 114.140625,
+            "height": 100,
+            "top": 184,
+            "right": 240,
+            "bottom": 284,
+            "left": 125.859375
+          },
+          "secondary": {
+            "x": 125.859375,
+            "y": 284,
+            "width": 114.140625,
+            "height": 64,
+            "top": 284,
+            "right": 240,
+            "bottom": 348,
+            "left": 125.859375
+          },
+          "trailing": {
+            "x": 92,
+            "y": 256,
+            "width": 21.859375,
+            "height": 20,
+            "top": 256,
+            "right": 113.859375,
+            "bottom": 276,
+            "left": 92
+          },
+          "text": {
+            "x": 130.265625,
+            "y": 186,
+            "width": 109.734375,
+            "height": 96,
+            "top": 186,
+            "right": 240,
+            "bottom": 282,
+            "left": 130.265625
+          },
+          "font": "14px",
+          "line": "20px",
+          "docWidth": 320,
+          "viewport": 320,
+          "clientWidth": 320,
+          "scrollbar": true
+        },
+        "after": {
+          "id": "long",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 76,
+            "y": 176,
+            "width": 212,
+            "height": 180,
+            "top": 176,
+            "right": 288,
+            "bottom": 356,
+            "left": 76
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgba(0, 0, 0, 0)",
+          "outline": "rgb(95, 57, 86) none 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"long\" tabindex=\"0\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" class=\"m1gepkuw\" data-highlighted=\"\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 278.10789273229915px; --_ripple-start-x: -33.053946366149574px; --_ripple-start-y: -49.053946366149574px;\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-long\">Show bookmarks for this workspace and upcoming journeys</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Show saved destinations and recently opened travel plans</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">⌘B</span></span></span></span></div>"
+        },
+        "events": [
+          {
+            "id": "menu",
+            "type": "open",
+            "defaultPrevented": false,
+            "eventType": "mousedown",
+            "at": 123.30000001192093
+          },
+          {
+            "id": "long",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 775.4000000357628
+          }
+        ]
+      },
+      {
+        "resize": {
+          "popup": {
+            "x": 352,
+            "y": 147,
+            "width": 220,
+            "height": 348
+          },
+          "basic": {
+            "id": "basic",
+            "checked": "false",
+            "disabled": null,
+            "hidden": false,
+            "display": "flex",
+            "visibility": "visible",
+            "rect": {
+              "x": 356,
+              "y": 423,
+              "width": 212,
+              "height": 68,
+              "top": 423,
+              "right": 568,
+              "bottom": 491,
+              "left": 356
+            },
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(52, 49, 58) none 3px",
+            "html": "<div data-unchecked=\"\" role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"-1\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_d_\" aria-describedby=\"_r_e_\" data-testid=\"basic\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span aria-label=\"decorative star\">★</span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_d_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_e_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+          }
+        }
+      }
+    ],
+    "nested": {
+      "nestedFocus": {
+        "id": "nested",
+        "role": "menuitemcheckbox",
+        "text": "Emphasis"
+      },
+      "changed": {
+        "id": "nested",
+        "checked": "false",
+        "disabled": null,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "rect": {
+          "x": 628,
+          "y": 506,
+          "width": 104,
+          "height": 48,
+          "top": 506,
+          "right": 732,
+          "bottom": 554,
+          "left": 628
+        },
+        "color": "rgb(52, 49, 58)",
+        "background": "rgb(244, 191, 227)",
+        "outline": "rgb(98, 92, 113) solid 3px",
+        "html": "<div role=\"menuitemcheckbox\" id=\"nested\" tabindex=\"0\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_j_\" class=\"m1gepkuw\" data-highlighted=\"\" data-unchecked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" data-leaving=\"true\" style=\"--_ripple-size: 134.85010285216282px; --_ripple-start-x: -4.434079031732665px; --_ripple-start-y: -43.42505142608141px;\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_j_\">Emphasis</span></span></span></span></div>"
+      },
+      "firstEscape": {
+        "dialogOpen": true,
+        "menus": 1,
+        "focus": {
+          "id": "_r_a_",
+          "role": "menuitem",
+          "text": "Formatting"
+        }
+      },
+      "secondEscape": {
+        "dialogOpen": true,
+        "menus": 0,
+        "focus": {
+          "id": "opener",
+          "role": null,
+          "text": "Workspace settings"
+        }
+      },
+      "events": [
+        {
+          "id": "menu",
+          "type": "open",
+          "defaultPrevented": true,
+          "eventType": "keydown",
+          "at": 732.9000000357628
+        },
+        {
+          "id": "nested",
+          "type": "change",
+          "checked": false,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 1898.6000000238419
+        },
+        {
+          "id": "menu",
+          "type": "close",
+          "defaultPrevented": false,
+          "eventType": "keydown",
+          "at": 2479.800000011921
+        }
+      ]
+    },
+    "production": {
+      "status": 200,
+      "before": "false",
+      "after": "true",
+      "menuOpen": true,
+      "hasFlight": true
+    },
+    "finishedAt": "2026-11-29T19:45:38.060Z"
+  },
+  {
+    "engine": "firefox",
+    "startedAt": "2026-11-29T19:45:38.061Z",
+    "console": [],
+    "version": "157.0",
+    "state": {
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#change-prevent')\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"-1\" class=\"m1gepkuw\" data-unchecked=\"\" id=\"change-prevent\" aria-checked=\"false\" data-md3-menu-item=\"\" role=\"menuitemcheckbox\" aria-labelledby=\"_r_s_\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <button id=\"opener\" tabindex=\"0\" type=\"button\" data-size=\"small\" data-md3-button=\"\" data-shape=\"round\" aria-haspopup=\"menu\" data-loading=\"false\" aria-expanded=\"false\" data-variant=\"filled\" data-ripple=\"enabled\" data-full-width=\"false\" class=\"b1bjfiiu m1jxmpmv\">…</button> from <div id=\"constraint\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <button id=\"opener\" tabindex=\"0\" type=\"button\" data-size=\"small\" data-md3-button=\"\" data-shape=\"round\" aria-haspopup=\"menu\" data-loading=\"false\" aria-expanded=\"false\" data-variant=\"filled\" data-ripple=\"enabled\" data-full-width=\"false\" class=\"b1bjfiiu m1jxmpmv\">…</button> from <div id=\"constraint\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 100ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#change-prevent')\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"-1\" class=\"m1gepkuw\" data-unchecked=\"\" id=\"change-prevent\" aria-checked=\"false\" data-md3-menu-item=\"\" role=\"menuitemcheckbox\" aria-labelledby=\"_r_s_\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <button id=\"opener\" tabindex=\"0\" type=\"button\" data-size=\"small\" data-md3-button=\"\" data-shape=\"round\" aria-haspopup=\"menu\" data-loading=\"false\" aria-expanded=\"false\" data-variant=\"filled\" data-ripple=\"enabled\" data-full-width=\"false\" class=\"b1bjfiiu m1jxmpmv\">…</button> from <div id=\"constraint\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <button id=\"opener\" tabindex=\"0\" type=\"button\" data-size=\"small\" data-md3-button=\"\" data-shape=\"round\" aria-haspopup=\"menu\" data-loading=\"false\" aria-expanded=\"false\" data-variant=\"filled\" data-ripple=\"enabled\" data-full-width=\"false\" class=\"b1bjfiiu m1jxmpmv\">…</button> from <div id=\"constraint\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 100ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-checkbox-item/audit.ts:29:131\n    at async check (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-checkbox-item/audit.ts:12:54)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-checkbox-item/audit.ts:24:3"
+    },
+    "freshPointer": {
+      "openFocus": {
+        "id": "audit-menu",
+        "role": "menu",
+        "text": "★SidebarShows the sidebarCtrl+BBookmarksDisabled settingZebra setting"
+      },
+      "afterActivation": {
+        "state": {
+          "id": "basic",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 154,
+            "width": 272,
+            "height": 52,
+            "top": 154,
+            "right": 304,
+            "bottom": 206,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgba(244, 191, 227, 0.095)",
+          "outline": "rgb(95, 57, 86) 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"0\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-highlighted=\"\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+        },
+        "focus": {
+          "id": "basic",
+          "role": "menuitemcheckbox",
+          "text": "SidebarShows the sidebarCtrl+B"
+        }
+      },
+      "tabExit": {
+        "focus": {
+          "id": "after",
+          "role": null,
+          "text": ""
+        },
+        "menuOpen": false
+      },
+      "shiftTabExit": {
+        "focus": {
+          "id": "opener",
+          "role": null,
+          "text": "Workspace settings"
+        },
+        "menuOpen": false
+      }
+    },
+    "freshKeyboard": {
+      "opened": {
+        "id": "basic",
+        "role": "menuitemcheckbox",
+        "text": "★SidebarShows the sidebarCtrl+B"
+      },
+      "space": {
+        "state": {
+          "id": "basic",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 154,
+            "width": 272,
+            "height": 52,
+            "top": 154,
+            "right": 304,
+            "bottom": 206,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgba(244, 191, 227, 0)",
+          "outline": "rgb(98, 92, 113) solid 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"0\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-highlighted=\"\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+        },
+        "focus": {
+          "id": "basic",
+          "role": "menuitemcheckbox",
+          "text": "SidebarShows the sidebarCtrl+B"
+        }
+      },
+      "enter": {
+        "state": {
+          "id": "basic",
+          "checked": "false",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 154,
+            "width": 272,
+            "height": 52,
+            "top": 154,
+            "right": 304,
+            "bottom": 206,
+            "left": 32
+          },
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(244, 191, 227, 0.372)",
+          "outline": "rgb(98, 92, 113) solid 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"0\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-highlighted=\"\" data-unchecked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span aria-label=\"decorative star\">★</span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+        },
+        "focus": {
+          "id": "basic",
+          "role": "menuitemcheckbox",
+          "text": "★SidebarShows the sidebarCtrl+B"
+        }
+      },
+      "disabledFocus": {
+        "id": "disabled",
+        "role": "menuitemcheckbox",
+        "text": "Disabled setting"
+      },
+      "disabled": {
+        "id": "disabled",
+        "checked": "false",
+        "disabled": "true",
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "rect": {
+          "x": 32,
+          "y": 258,
+          "width": 272,
+          "height": 48,
+          "top": 258,
+          "right": 304,
+          "bottom": 306,
+          "left": 32
+        },
+        "color": "color(srgb 0.203922 0.192157 0.227451 / 0.38)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(98, 92, 113) solid 3px",
+        "html": "<div data-disabled=\"\" data-unchecked=\"\" role=\"menuitemcheckbox\" aria-disabled=\"true\" id=\"disabled\" tabindex=\"0\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_d_\" class=\"m1gepkuw\" data-highlighted=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_d_\">Disabled setting</span></span></span></span></div>"
+      },
+      "end": {
+        "id": "last",
+        "role": "menuitemcheckbox",
+        "text": "Zebra setting"
+      },
+      "home": {
+        "id": "basic",
+        "role": "menuitemcheckbox",
+        "text": "★SidebarShows the sidebarCtrl+B"
+      },
+      "typeahead": {
+        "id": "basic",
+        "role": "menuitemcheckbox",
+        "text": "★SidebarShows the sidebarCtrl+B"
+      },
+      "escape": {
+        "focus": {
+          "id": "opener",
+          "role": null,
+          "text": "Workspace settings"
+        },
+        "menuOpen": false
+      },
+      "events": [
+        {
+          "id": "menu",
+          "type": "open",
+          "defaultPrevented": true,
+          "eventType": "keydown",
+          "at": 234
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 812
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": true,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 812
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 829
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": false,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 829
+        },
+        {
+          "id": "menu",
+          "type": "close",
+          "defaultPrevented": false,
+          "eventType": "keydown",
+          "at": 856
+        }
+      ]
+    },
+    "rapidAndUnmount": {
+      "afterSix": {
+        "id": "basic",
+        "checked": "false",
+        "disabled": null,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "rect": {
+          "x": 32,
+          "y": 154,
+          "width": 272,
+          "height": 52,
+          "top": 154,
+          "right": 304,
+          "bottom": 206,
+          "left": 32
+        },
+        "color": "rgb(52, 49, 58)",
+        "background": "rgba(244, 191, 227, 0.643)",
+        "outline": "rgb(52, 49, 58) 3px",
+        "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"0\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-highlighted=\"\" data-unchecked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span aria-label=\"decorative star\">★</span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+      },
+      "events": [
+        {
+          "id": "menu",
+          "type": "open",
+          "defaultPrevented": false,
+          "eventType": "mousedown",
+          "at": 249
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 888
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": true,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 888
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 920
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": false,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 920
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 952
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": true,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 952
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 986
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": false,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 986
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 1019
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": true,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 1019
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 1052
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": false,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 1052
+        }
+      ],
+      "unmountedDefault": {
+        "id": "basic",
+        "checked": "false",
+        "disabled": null,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "rect": {
+          "x": 32,
+          "y": 154,
+          "width": 272,
+          "height": 52,
+          "top": 154,
+          "right": 304,
+          "bottom": 206,
+          "left": 32
+        },
+        "color": "rgb(52, 49, 58)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(52, 49, 58) 3px",
+        "html": "<div data-unchecked=\"\" role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"-1\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_k_\" aria-describedby=\"_r_l_\" data-testid=\"basic\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span aria-label=\"decorative star\">★</span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_k_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_l_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+      }
+    },
+    "hidden": {
+      "item": {
+        "id": "hidden-item",
+        "checked": "false",
+        "disabled": null,
+        "hidden": true,
+        "display": "none",
+        "visibility": "visible",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "color": "rgb(52, 49, 58)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(52, 49, 58) 3px",
+        "html": "<div data-unchecked=\"\" role=\"menuitemcheckbox\" id=\"hidden-item\" tabindex=\"-1\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" hidden=\"\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\">Hidden preference</span></span></span></span></div>"
+      },
+      "bare": {
+        "id": "bare-hidden",
+        "checked": null,
+        "disabled": null,
+        "hidden": true,
+        "display": "none",
+        "visibility": "visible",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "color": "rgb(52, 49, 58)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(52, 49, 58) 3px",
+        "html": "<div id=\"bare-hidden\" hidden=\"\" tabindex=\"0\" data-base-ui-inert=\"\">Bare hidden</div>"
+      },
+      "ax": "- menu \"Workspace settings\":\n  - menuitemcheckbox \"Sidebar\": Sidebar Shows the sidebar Ctrl+B\n  - menuitemcheckbox \"Last setting\"",
+      "homeFocus": {
+        "id": "basic",
+        "role": "menuitemcheckbox",
+        "text": "★SidebarShows the sidebarCtrl+B"
+      },
+      "typeaheadFocus": {
+        "id": "basic",
+        "role": "menuitemcheckbox",
+        "text": "★SidebarShows the sidebarCtrl+B"
+      },
+      "events": [
+        {
+          "id": "menu",
+          "type": "open",
+          "defaultPrevented": false,
+          "eventType": "mousedown",
+          "at": 259
+        }
+      ]
+    },
+    "accessibility": {
+      "ax": "- menu \"Workspace settings\":\n  - menuitemcheckbox \"Sidebar\": Sidebar Shows the sidebar Ctrl+B\n  - menuitemcheckbox \"Bookmarks\" [checked]\n  - menuitemcheckbox \"Disabled setting\" [disabled]\n  - menuitemcheckbox \"Zebra setting\"",
+      "basic": {
+        "id": "basic",
+        "checked": "false",
+        "disabled": null,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "rect": {
+          "x": 32,
+          "y": 154,
+          "width": 272,
+          "height": 52,
+          "top": 154,
+          "right": 304,
+          "bottom": 206,
+          "left": 32
+        },
+        "color": "rgb(52, 49, 58)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "rgb(98, 92, 113) solid 3px",
+        "html": "<div data-unchecked=\"\" role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"0\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-highlighted=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span aria-label=\"decorative star\">★</span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+      },
+      "violations": []
+    },
+    "themes": [
+      {
+        "scheme": "light",
+        "variant": "standard",
+        "basic": {
+          "id": "basic",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 154,
+            "width": 272,
+            "height": 52,
+            "top": 154,
+            "right": 304,
+            "bottom": 206,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "outline": "rgb(95, 57, 86) 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+        },
+        "popup": {
+          "colorScheme": "light",
+          "background": "rgb(248, 241, 250)",
+          "direction": "ltr"
+        }
+      },
+      {
+        "scheme": "dark",
+        "variant": "standard",
+        "basic": {
+          "id": "basic",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 154,
+            "width": 272,
+            "height": 52,
+            "top": 154,
+            "right": 304,
+            "bottom": 206,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "outline": "rgb(95, 57, 86) 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+        },
+        "popup": {
+          "colorScheme": "dark",
+          "background": "rgb(20, 18, 24)",
+          "direction": "ltr"
+        }
+      },
+      {
+        "scheme": "dark",
+        "variant": "vibrant",
+        "basic": {
+          "id": "basic",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 154,
+            "width": 272,
+            "height": 52,
+            "top": 154,
+            "right": 304,
+            "bottom": 206,
+            "left": 32
+          },
+          "color": "rgb(105, 65, 95)",
+          "background": "rgb(255, 207, 239)",
+          "outline": "rgb(105, 65, 95) 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+        },
+        "popup": {
+          "colorScheme": "dark",
+          "background": "rgb(244, 191, 227)",
+          "direction": "ltr"
+        }
+      }
+    ],
+    "density": [
+      {
+        "density": 0,
+        "item": {
+          "id": "initial",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 208,
+            "width": 272,
+            "height": 48,
+            "top": 208,
+            "right": 304,
+            "bottom": 256,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "outline": "rgb(95, 57, 86) 3px",
+          "html": "<div data-checked=\"\" role=\"menuitemcheckbox\" id=\"initial\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_a_\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_a_\">Bookmarks</span></span></span></span></div>"
+        }
+      },
+      {
+        "density": -1,
+        "item": {
+          "id": "initial",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 208,
+            "width": 272,
+            "height": 44,
+            "top": 208,
+            "right": 304,
+            "bottom": 252,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "outline": "rgb(95, 57, 86) 3px",
+          "html": "<div data-checked=\"\" role=\"menuitemcheckbox\" id=\"initial\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_a_\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_a_\">Bookmarks</span></span></span></span></div>"
+        }
+      },
+      {
+        "density": -2,
+        "item": {
+          "id": "initial",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 208,
+            "width": 272,
+            "height": 40,
+            "top": 208,
+            "right": 304,
+            "bottom": 248,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "outline": "rgb(95, 57, 86) 3px",
+          "html": "<div data-checked=\"\" role=\"menuitemcheckbox\" id=\"initial\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_a_\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_a_\">Bookmarks</span></span></span></span></div>"
+        }
+      },
+      {
+        "density": -3,
+        "item": {
+          "id": "initial",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 208,
+            "width": 272,
+            "height": 36,
+            "top": 208,
+            "right": 304,
+            "bottom": 244,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "outline": "rgb(95, 57, 86) 3px",
+          "html": "<div data-checked=\"\" role=\"menuitemcheckbox\" id=\"initial\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_a_\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_a_\">Bookmarks</span></span></span></span></div>"
+        }
+      }
+    ],
+    "layout": [
+      {
+        "label": "normal-short",
+        "width": 280,
+        "scale": 1,
+        "shortcut": 0,
+        "dir": "ltr",
+        "measures": {
+          "item": {
+            "x": 32,
+            "y": 181,
+            "width": 272,
+            "height": 108,
+            "top": 181,
+            "right": 304,
+            "bottom": 289,
+            "left": 32
+          },
+          "primary": {
+            "x": 80,
+            "y": 189,
+            "width": 174.1666717529297,
+            "height": 60,
+            "top": 189,
+            "right": 254.1666717529297,
+            "bottom": 249,
+            "left": 80
+          },
+          "secondary": {
+            "x": 80,
+            "y": 249,
+            "width": 174.1666717529297,
+            "height": 32,
+            "top": 249,
+            "right": 254.1666717529297,
+            "bottom": 281,
+            "left": 80
+          },
+          "trailing": {
+            "x": 266.16668701171875,
+            "y": 225,
+            "width": 21.833328247070312,
+            "height": 20,
+            "top": 225,
+            "right": 288.00001525878906,
+            "bottom": 245,
+            "left": 266.16668701171875
+          },
+          "text": {
+            "x": 80,
+            "y": 190.5,
+            "width": 162.8000030517578,
+            "height": 57,
+            "top": 190.5,
+            "right": 242.8000030517578,
+            "bottom": 247.5,
+            "left": 80
+          },
+          "font": "14px",
+          "line": "20px",
+          "docWidth": 320,
+          "viewport": 320,
+          "clientWidth": 320,
+          "scrollbar": false
+        },
+        "after": {
+          "id": "long",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 181,
+            "width": 272,
+            "height": 108,
+            "top": 181,
+            "right": 304,
+            "bottom": 289,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgba(0, 0, 0, 0)",
+          "outline": "rgb(95, 57, 86) 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"long\" tabindex=\"0\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" class=\"m1gepkuw\" data-highlighted=\"\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 292.6567955814455px; --_ripple-start-x: -10.32839779072276px; --_ripple-start-y: -92.32839779072276px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-long\">Show bookmarks for this workspace and upcoming journeys</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Show saved destinations and recently opened travel plans</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">⌘B</span></span></span></span></div>"
+        },
+        "events": [
+          {
+            "id": "menu",
+            "type": "open",
+            "defaultPrevented": false,
+            "eventType": "mousedown",
+            "at": 253
+          },
+          {
+            "id": "long",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 908
+          }
+        ]
+      },
+      {
+        "label": "large-long",
+        "width": 280,
+        "scale": 2,
+        "shortcut": 1,
+        "dir": "ltr",
+        "measures": {
+          "item": {
+            "x": 32,
+            "y": 181,
+            "width": 272,
+            "height": 3504,
+            "top": 181,
+            "right": 304,
+            "bottom": 3685,
+            "left": 32
+          },
+          "primary": {
+            "x": 80,
+            "y": 189,
+            "width": 0,
+            "height": 1920,
+            "top": 189,
+            "right": 80,
+            "bottom": 2109,
+            "left": 80
+          },
+          "secondary": {
+            "x": 80,
+            "y": 2109,
+            "width": 0,
+            "height": 1568,
+            "top": 2109,
+            "right": 80,
+            "bottom": 3677,
+            "left": 80
+          },
+          "trailing": {
+            "x": 92,
+            "y": 1913,
+            "width": 206.61666870117188,
+            "height": 40,
+            "top": 1913,
+            "right": 298.6166687011719,
+            "bottom": 1953,
+            "left": 92
+          },
+          "text": {
+            "x": 80,
+            "y": 192.5,
+            "width": 24.48333740234375,
+            "height": 1913,
+            "top": 192.5,
+            "right": 104.48333740234375,
+            "bottom": 2105.5,
+            "left": 80
+          },
+          "font": "28px",
+          "line": "40px",
+          "docWidth": 320,
+          "viewport": 320,
+          "clientWidth": 320,
+          "scrollbar": true
+        },
+        "after": {
+          "id": "long",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 181,
+            "width": 272,
+            "height": 3504,
+            "top": 181,
+            "right": 304,
+            "bottom": 3685,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgba(0, 0, 0, 0)",
+          "outline": "rgb(95, 57, 86) 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"long\" tabindex=\"0\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" class=\"m1gepkuw\" data-highlighted=\"\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 6715.510702843083px; --_ripple-start-x: -3221.7553514215415px; --_ripple-start-y: -3208.7553514215415px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-long\">Show bookmarks for this workspace and upcoming journeys</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Show saved destinations and recently opened travel plans</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+Shift+Alt+N</span></span></span></span></div>"
+        },
+        "events": [
+          {
+            "id": "menu",
+            "type": "open",
+            "defaultPrevented": false,
+            "eventType": "mousedown",
+            "at": 255
+          },
+          {
+            "id": "long",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 905
+          }
+        ]
+      },
+      {
+        "label": "large-short",
+        "width": 280,
+        "scale": 2,
+        "shortcut": 0,
+        "dir": "ltr",
+        "measures": {
+          "item": {
+            "x": 32,
+            "y": 181,
+            "width": 272,
+            "height": 456,
+            "top": 181,
+            "right": 304,
+            "bottom": 637,
+            "left": 32
+          },
+          "primary": {
+            "x": 80,
+            "y": 189,
+            "width": 151.8333282470703,
+            "height": 280,
+            "top": 189,
+            "right": 231.8333282470703,
+            "bottom": 469,
+            "left": 80
+          },
+          "secondary": {
+            "x": 80,
+            "y": 469,
+            "width": 151.8333282470703,
+            "height": 160,
+            "top": 469,
+            "right": 231.8333282470703,
+            "bottom": 629,
+            "left": 80
+          },
+          "trailing": {
+            "x": 243.8333282470703,
+            "y": 389,
+            "width": 44.16667175292969,
+            "height": 40,
+            "top": 389,
+            "right": 288,
+            "bottom": 429,
+            "left": 243.8333282470703
+          },
+          "text": {
+            "x": 80,
+            "y": 192.5,
+            "width": 141.39999389648438,
+            "height": 273,
+            "top": 192.5,
+            "right": 221.39999389648438,
+            "bottom": 465.5,
+            "left": 80
+          },
+          "font": "28px",
+          "line": "40px",
+          "docWidth": 320,
+          "viewport": 320,
+          "clientWidth": 320,
+          "scrollbar": true
+        },
+        "after": {
+          "id": "long",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 181,
+            "width": 272,
+            "height": 456,
+            "top": 181,
+            "right": 304,
+            "bottom": 637,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgba(0, 0, 0, 0)",
+          "outline": "rgb(95, 57, 86) 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"long\" tabindex=\"0\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" class=\"m1gepkuw\" data-highlighted=\"\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 671.5504448662066px; --_ripple-start-x: -199.7752224331033px; --_ripple-start-y: -186.7752224331033px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-long\">Show bookmarks for this workspace and upcoming journeys</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Show saved destinations and recently opened travel plans</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">⌘B</span></span></span></span></div>"
+        },
+        "events": [
+          {
+            "id": "menu",
+            "type": "open",
+            "defaultPrevented": false,
+            "eventType": "mousedown",
+            "at": 271
+          },
+          {
+            "id": "long",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 926
+          }
+        ]
+      },
+      {
+        "label": "rtl-narrow",
+        "width": 220,
+        "scale": 1,
+        "shortcut": 0,
+        "dir": "rtl",
+        "measures": {
+          "item": {
+            "x": 76,
+            "y": 181,
+            "width": 212,
+            "height": 180,
+            "top": 181,
+            "right": 288,
+            "bottom": 361,
+            "left": 76
+          },
+          "primary": {
+            "x": 125.83332824707031,
+            "y": 189,
+            "width": 114.16667175292969,
+            "height": 100,
+            "top": 189,
+            "right": 240,
+            "bottom": 289,
+            "left": 125.83332824707031
+          },
+          "secondary": {
+            "x": 125.83332824707031,
+            "y": 289,
+            "width": 114.16667175292969,
+            "height": 64,
+            "top": 289,
+            "right": 240,
+            "bottom": 353,
+            "left": 125.83332824707031
+          },
+          "trailing": {
+            "x": 92,
+            "y": 261,
+            "width": 21.833328247070312,
+            "height": 20,
+            "top": 261,
+            "right": 113.83332824707031,
+            "bottom": 281,
+            "left": 92
+          },
+          "text": {
+            "x": 130.25,
+            "y": 190.5,
+            "width": 109.75,
+            "height": 97,
+            "top": 190.5,
+            "right": 240,
+            "bottom": 287.5,
+            "left": 130.25
+          },
+          "font": "14px",
+          "line": "20px",
+          "docWidth": 320,
+          "viewport": 320,
+          "clientWidth": 320,
+          "scrollbar": true
+        },
+        "after": {
+          "id": "long",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 76,
+            "y": 181,
+            "width": 212,
+            "height": 180,
+            "top": 181,
+            "right": 288,
+            "bottom": 361,
+            "left": 76
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgba(0, 0, 0, 0)",
+          "outline": "rgb(95, 57, 86) 3px",
+          "html": "<div role=\"menuitemcheckbox\" id=\"long\" tabindex=\"0\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" class=\"m1gepkuw\" data-highlighted=\"\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 278.10789273229915px; --_ripple-start-x: -33.053946366149574px; --_ripple-start-y: -49.053946366149574px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-long\">Show bookmarks for this workspace and upcoming journeys</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Show saved destinations and recently opened travel plans</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">⌘B</span></span></span></span></div>"
+        },
+        "events": [
+          {
+            "id": "menu",
+            "type": "open",
+            "defaultPrevented": false,
+            "eventType": "mousedown",
+            "at": 255
+          },
+          {
+            "id": "long",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 916
+          }
+        ]
+      },
+      {
+        "resize": {
+          "popup": {
+            "x": 352,
+            "y": 150,
+            "width": 220,
+            "height": 348
+          },
+          "basic": {
+            "id": "basic",
+            "checked": "false",
+            "disabled": null,
+            "hidden": false,
+            "display": "flex",
+            "visibility": "visible",
+            "rect": {
+              "x": 356,
+              "y": 426,
+              "width": 212,
+              "height": 68,
+              "top": 426,
+              "right": 568,
+              "bottom": 494,
+              "left": 356
+            },
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "outline": "rgb(52, 49, 58) 3px",
+            "html": "<div data-unchecked=\"\" role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"-1\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_d_\" aria-describedby=\"_r_e_\" data-testid=\"basic\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span aria-label=\"decorative star\">★</span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_d_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_e_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+          }
+        }
+      }
+    ],
+    "nested": {
+      "nestedFocus": {
+        "id": "nested",
+        "role": "menuitemcheckbox",
+        "text": "Emphasis"
+      },
+      "changed": {
+        "id": "nested",
+        "checked": "false",
+        "disabled": null,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "rect": {
+          "x": 610,
+          "y": 506,
+          "width": 104,
+          "height": 48,
+          "top": 506,
+          "right": 714,
+          "bottom": 554,
+          "left": 610
+        },
+        "color": "rgb(52, 49, 58)",
+        "background": "rgba(244, 191, 227, 0.886)",
+        "outline": "rgb(52, 49, 58) 3px",
+        "html": "<div role=\"menuitemcheckbox\" id=\"nested\" tabindex=\"0\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_j_\" class=\"m1gepkuw\" data-highlighted=\"\" data-unchecked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 134.91105134372052px; --_ripple-start-x: -4.497162259650381px; --_ripple-start-y: -43.45552567186026px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_j_\">Emphasis</span></span></span></span></div>"
+      },
+      "firstEscape": {
+        "dialogOpen": true,
+        "menus": 1,
+        "focus": {
+          "id": "_r_a_",
+          "role": "menuitem",
+          "text": "Formatting"
+        }
+      },
+      "secondEscape": {
+        "dialogOpen": true,
+        "menus": 0,
+        "focus": {
+          "id": "opener",
+          "role": null,
+          "text": "Workspace settings"
+        }
+      },
+      "events": [
+        {
+          "id": "menu",
+          "type": "open",
+          "defaultPrevented": true,
+          "eventType": "keydown",
+          "at": 878
+        },
+        {
+          "id": "nested",
+          "type": "change",
+          "checked": false,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 2044
+        },
+        {
+          "id": "menu",
+          "type": "close",
+          "defaultPrevented": false,
+          "eventType": "keydown",
+          "at": 2623
+        }
+      ]
+    },
+    "production": {
+      "status": 200,
+      "before": "false",
+      "after": "true",
+      "menuOpen": true,
+      "hasFlight": true
+    },
+    "finishedAt": "2026-11-29T19:46:37.364Z"
+  },
+  {
+    "engine": "webkit",
+    "startedAt": "2026-11-29T19:46:37.365Z",
+    "console": [],
+    "version": "27.2",
+    "state": {
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#change-prevent')\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"-1\" class=\"m1gepkuw\" data-unchecked=\"\" id=\"change-prevent\" aria-checked=\"false\" data-md3-menu-item=\"\" role=\"menuitemcheckbox\" aria-labelledby=\"_r_s_\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <button id=\"opener\" tabindex=\"0\" type=\"button\" data-size=\"small\" data-md3-button=\"\" data-shape=\"round\" aria-haspopup=\"menu\" data-loading=\"false\" aria-expanded=\"false\" data-variant=\"filled\" data-ripple=\"enabled\" data-full-width=\"false\" class=\"b1bjfiiu m1jxmpmv\">…</button> from <div id=\"constraint\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <button id=\"opener\" tabindex=\"0\" type=\"button\" data-size=\"small\" data-md3-button=\"\" data-shape=\"round\" aria-haspopup=\"menu\" data-loading=\"false\" aria-expanded=\"false\" data-variant=\"filled\" data-ripple=\"enabled\" data-full-width=\"false\" class=\"b1bjfiiu m1jxmpmv\">…</button> from <div id=\"constraint\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 100ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+      "stack": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#change-prevent')\u001b[22m\n\u001b[2m    - locator resolved to <div tabindex=\"-1\" class=\"m1gepkuw\" data-unchecked=\"\" id=\"change-prevent\" aria-checked=\"false\" data-md3-menu-item=\"\" role=\"menuitemcheckbox\" aria-labelledby=\"_r_s_\">…</div>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <button id=\"opener\" tabindex=\"0\" type=\"button\" data-size=\"small\" data-md3-button=\"\" data-shape=\"round\" aria-haspopup=\"menu\" data-loading=\"false\" aria-expanded=\"false\" data-variant=\"filled\" data-ripple=\"enabled\" data-full-width=\"false\" class=\"b1bjfiiu m1jxmpmv\">…</button> from <div id=\"constraint\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <button id=\"opener\" tabindex=\"0\" type=\"button\" data-size=\"small\" data-md3-button=\"\" data-shape=\"round\" aria-haspopup=\"menu\" data-loading=\"false\" aria-expanded=\"false\" data-variant=\"filled\" data-ripple=\"enabled\" data-full-width=\"false\" class=\"b1bjfiiu m1jxmpmv\">…</button> from <div id=\"constraint\">…</div> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 100ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is not stable\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-checkbox-item/audit.ts:29:131\n    at async check (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-checkbox-item/audit.ts:12:54)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu-checkbox-item/audit.ts:24:3"
+    },
+    "freshPointer": {
+      "openFocus": {
+        "id": "audit-menu",
+        "role": "menu",
+        "text": "★SidebarShows the sidebarCtrl+BBookmarksDisabled settingZebra setting"
+      },
+      "afterActivation": {
+        "state": {
+          "id": "basic",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 152,
+            "width": 272,
+            "height": 52,
+            "top": 152,
+            "right": 304,
+            "bottom": 204,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgba(0, 0, 0, 0)",
+          "outline": "3px none rgb(95, 57, 86)",
+          "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"0\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-highlighted=\"\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+        },
+        "focus": {
+          "id": "basic",
+          "role": "menuitemcheckbox",
+          "text": "SidebarShows the sidebarCtrl+B"
+        }
+      },
+      "tabExit": {
+        "focus": {
+          "id": "after",
+          "role": null,
+          "text": ""
+        },
+        "menuOpen": false
+      },
+      "shiftTabExit": {
+        "focus": {
+          "id": "opener",
+          "role": null,
+          "text": "Workspace settings"
+        },
+        "menuOpen": false
+      }
+    },
+    "freshKeyboard": {
+      "opened": {
+        "id": "basic",
+        "role": "menuitemcheckbox",
+        "text": "★SidebarShows the sidebarCtrl+B"
+      },
+      "space": {
+        "state": {
+          "id": "basic",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 152,
+            "width": 272,
+            "height": 52,
+            "top": 152,
+            "right": 304,
+            "bottom": 204,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgba(244, 191, 227, 0.004)",
+          "outline": "3px solid rgb(98, 92, 113)",
+          "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"0\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-highlighted=\"\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+        },
+        "focus": {
+          "id": "basic",
+          "role": "menuitemcheckbox",
+          "text": "SidebarShows the sidebarCtrl+B"
+        }
+      },
+      "enter": {
+        "state": {
+          "id": "basic",
+          "checked": "false",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 152,
+            "width": 272,
+            "height": 52,
+            "top": 152,
+            "right": 304,
+            "bottom": 204,
+            "left": 32
+          },
+          "color": "rgb(52, 49, 58)",
+          "background": "rgba(244, 191, 227, 0.004)",
+          "outline": "3px solid rgb(98, 92, 113)",
+          "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"0\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-highlighted=\"\" data-unchecked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span aria-label=\"decorative star\">★</span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+        },
+        "focus": {
+          "id": "basic",
+          "role": "menuitemcheckbox",
+          "text": "★SidebarShows the sidebarCtrl+B"
+        }
+      },
+      "disabledFocus": {
+        "id": "disabled",
+        "role": "menuitemcheckbox",
+        "text": "Disabled setting"
+      },
+      "disabled": {
+        "id": "disabled",
+        "checked": "false",
+        "disabled": "true",
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "rect": {
+          "x": 32,
+          "y": 256,
+          "width": 272,
+          "height": 48,
+          "top": 256,
+          "right": 304,
+          "bottom": 304,
+          "left": 32
+        },
+        "color": "color(srgb 0.203922 0.192157 0.227451 / 0.38)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "3px solid rgb(98, 92, 113)",
+        "html": "<div data-disabled=\"\" data-unchecked=\"\" role=\"menuitemcheckbox\" aria-disabled=\"true\" id=\"disabled\" tabindex=\"0\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_d_\" class=\"m1gepkuw\" data-highlighted=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_d_\">Disabled setting</span></span></span></span></div>"
+      },
+      "end": {
+        "id": "last",
+        "role": "menuitemcheckbox",
+        "text": "Zebra setting"
+      },
+      "home": {
+        "id": "basic",
+        "role": "menuitemcheckbox",
+        "text": "★SidebarShows the sidebarCtrl+B"
+      },
+      "typeahead": {
+        "id": "basic",
+        "role": "menuitemcheckbox",
+        "text": "★SidebarShows the sidebarCtrl+B"
+      },
+      "escape": {
+        "focus": {
+          "id": "opener",
+          "role": null,
+          "text": "Workspace settings"
+        },
+        "menuOpen": false
+      },
+      "events": [
+        {
+          "id": "menu",
+          "type": "open",
+          "defaultPrevented": true,
+          "eventType": "keydown",
+          "at": 192
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 758
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": true,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 758
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 773
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": false,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 773
+        },
+        {
+          "id": "menu",
+          "type": "close",
+          "defaultPrevented": false,
+          "eventType": "keydown",
+          "at": 804
+        }
+      ]
+    },
+    "rapidAndUnmount": {
+      "afterSix": {
+        "id": "basic",
+        "checked": "false",
+        "disabled": null,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "rect": {
+          "x": 32,
+          "y": 152,
+          "width": 272,
+          "height": 52,
+          "top": 152,
+          "right": 304,
+          "bottom": 204,
+          "left": 32
+        },
+        "color": "rgb(52, 49, 58)",
+        "background": "rgba(244, 191, 227, 0.706)",
+        "outline": "3px none rgb(52, 49, 58)",
+        "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"0\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-highlighted=\"\" data-unchecked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 276.9259828907356px; --_ripple-start-x: -2.4629914453678055px; --_ripple-start-y: -112.4629914453678px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span aria-label=\"decorative star\">★</span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+      },
+      "events": [
+        {
+          "id": "menu",
+          "type": "open",
+          "defaultPrevented": false,
+          "eventType": "mousedown",
+          "at": 244
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 870
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": true,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 870
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 919
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": false,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 919
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 969
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": true,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 969
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 1018
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": false,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 1018
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 1067
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": true,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 1067
+        },
+        {
+          "id": "basic",
+          "type": "click",
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 1116
+        },
+        {
+          "id": "basic",
+          "type": "change",
+          "checked": false,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 1116
+        }
+      ],
+      "unmountedDefault": {
+        "id": "basic",
+        "checked": "false",
+        "disabled": null,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "rect": {
+          "x": 32,
+          "y": 152,
+          "width": 272,
+          "height": 52,
+          "top": 152,
+          "right": 304,
+          "bottom": 204,
+          "left": 32
+        },
+        "color": "rgb(52, 49, 58)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "3px none rgb(52, 49, 58)",
+        "html": "<div data-unchecked=\"\" role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"-1\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_k_\" aria-describedby=\"_r_l_\" data-testid=\"basic\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span aria-label=\"decorative star\">★</span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_k_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_l_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+      }
+    },
+    "hidden": {
+      "item": {
+        "id": "hidden-item",
+        "checked": "false",
+        "disabled": null,
+        "hidden": true,
+        "display": "none",
+        "visibility": "visible",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "color": "rgb(52, 49, 58)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "3px none rgb(52, 49, 58)",
+        "html": "<div data-unchecked=\"\" role=\"menuitemcheckbox\" id=\"hidden-item\" tabindex=\"-1\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" hidden=\"\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\">Hidden preference</span></span></span></span></div>"
+      },
+      "bare": {
+        "id": "bare-hidden",
+        "checked": null,
+        "disabled": null,
+        "hidden": true,
+        "display": "none",
+        "visibility": "visible",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "color": "rgb(52, 49, 58)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "3px none rgb(52, 49, 58)",
+        "html": "<div id=\"bare-hidden\" hidden=\"\" tabindex=\"0\" data-base-ui-inert=\"\">Bare hidden</div>"
+      },
+      "ax": "- menu \"Workspace settings\":\n  - menuitemcheckbox \"Sidebar\": Sidebar Shows the sidebar Ctrl+B\n  - menuitemcheckbox \"Last setting\"",
+      "homeFocus": {
+        "id": "basic",
+        "role": "menuitemcheckbox",
+        "text": "★SidebarShows the sidebarCtrl+B"
+      },
+      "typeaheadFocus": {
+        "id": "basic",
+        "role": "menuitemcheckbox",
+        "text": "★SidebarShows the sidebarCtrl+B"
+      },
+      "events": [
+        {
+          "id": "menu",
+          "type": "open",
+          "defaultPrevented": false,
+          "eventType": "mousedown",
+          "at": 264
+        }
+      ]
+    },
+    "accessibility": {
+      "ax": "- menu \"Workspace settings\":\n  - menuitemcheckbox \"Sidebar\": Sidebar Shows the sidebar Ctrl+B\n  - menuitemcheckbox \"Bookmarks\" [checked]\n  - menuitemcheckbox \"Disabled setting\" [disabled]\n  - menuitemcheckbox \"Zebra setting\"",
+      "basic": {
+        "id": "basic",
+        "checked": "false",
+        "disabled": null,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "rect": {
+          "x": 32,
+          "y": 152,
+          "width": 272,
+          "height": 52,
+          "top": 152,
+          "right": 304,
+          "bottom": 204,
+          "left": 32
+        },
+        "color": "rgb(52, 49, 58)",
+        "background": "rgba(0, 0, 0, 0)",
+        "outline": "3px solid rgb(98, 92, 113)",
+        "html": "<div data-unchecked=\"\" role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"0\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-highlighted=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span aria-label=\"decorative star\">★</span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+      },
+      "violations": []
+    },
+    "themes": [
+      {
+        "scheme": "light",
+        "variant": "standard",
+        "basic": {
+          "id": "basic",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 152,
+            "width": 272,
+            "height": 52,
+            "top": 152,
+            "right": 304,
+            "bottom": 204,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "outline": "3px none rgb(95, 57, 86)",
+          "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+        },
+        "popup": {
+          "colorScheme": "light",
+          "background": "rgb(248, 241, 250)",
+          "direction": "ltr"
+        }
+      },
+      {
+        "scheme": "dark",
+        "variant": "standard",
+        "basic": {
+          "id": "basic",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 152,
+            "width": 272,
+            "height": 52,
+            "top": 152,
+            "right": 304,
+            "bottom": 204,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "outline": "3px none rgb(95, 57, 86)",
+          "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+        },
+        "popup": {
+          "colorScheme": "dark",
+          "background": "rgb(20, 18, 24)",
+          "direction": "ltr"
+        }
+      },
+      {
+        "scheme": "dark",
+        "variant": "vibrant",
+        "basic": {
+          "id": "basic",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 152,
+            "width": 272,
+            "height": 52,
+            "top": 152,
+            "right": 304,
+            "bottom": 204,
+            "left": 32
+          },
+          "color": "rgb(105, 65, 95)",
+          "background": "rgb(255, 207, 239)",
+          "outline": "3px none rgb(105, 65, 95)",
+          "html": "<div role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" data-testid=\"basic\" class=\"m1gepkuw\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+        },
+        "popup": {
+          "colorScheme": "dark",
+          "background": "rgb(244, 191, 227)",
+          "direction": "ltr"
+        }
+      }
+    ],
+    "density": [
+      {
+        "density": 0,
+        "item": {
+          "id": "initial",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 206,
+            "width": 272,
+            "height": 48,
+            "top": 206,
+            "right": 304,
+            "bottom": 254,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "outline": "3px none rgb(95, 57, 86)",
+          "html": "<div data-checked=\"\" role=\"menuitemcheckbox\" id=\"initial\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_a_\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_a_\">Bookmarks</span></span></span></span></div>"
+        }
+      },
+      {
+        "density": -1,
+        "item": {
+          "id": "initial",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 206,
+            "width": 272,
+            "height": 44,
+            "top": 206,
+            "right": 304,
+            "bottom": 250,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "outline": "3px none rgb(95, 57, 86)",
+          "html": "<div data-checked=\"\" role=\"menuitemcheckbox\" id=\"initial\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_a_\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_a_\">Bookmarks</span></span></span></span></div>"
+        }
+      },
+      {
+        "density": -2,
+        "item": {
+          "id": "initial",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 206,
+            "width": 272,
+            "height": 40,
+            "top": 206,
+            "right": 304,
+            "bottom": 246,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "outline": "3px none rgb(95, 57, 86)",
+          "html": "<div data-checked=\"\" role=\"menuitemcheckbox\" id=\"initial\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_a_\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_a_\">Bookmarks</span></span></span></span></div>"
+        }
+      },
+      {
+        "density": -3,
+        "item": {
+          "id": "initial",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 206,
+            "width": 272,
+            "height": 36,
+            "top": 206,
+            "right": 304,
+            "bottom": 242,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgb(244, 191, 227)",
+          "outline": "3px none rgb(95, 57, 86)",
+          "html": "<div data-checked=\"\" role=\"menuitemcheckbox\" id=\"initial\" tabindex=\"-1\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_a_\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_a_\">Bookmarks</span></span></span></span></div>"
+        }
+      }
+    ],
+    "layout": [
+      {
+        "label": "normal-short",
+        "width": 280,
+        "scale": 1,
+        "shortcut": 0,
+        "dir": "ltr",
+        "measures": {
+          "item": {
+            "x": 32,
+            "y": 177,
+            "width": 272,
+            "height": 108,
+            "top": 177,
+            "right": 304,
+            "bottom": 285,
+            "left": 32
+          },
+          "primary": {
+            "x": 80,
+            "y": 185,
+            "width": 174.15625,
+            "height": 60,
+            "top": 185,
+            "right": 254.15625,
+            "bottom": 245,
+            "left": 80
+          },
+          "secondary": {
+            "x": 80,
+            "y": 245,
+            "width": 174.15625,
+            "height": 32,
+            "top": 245,
+            "right": 254.15625,
+            "bottom": 277,
+            "left": 80
+          },
+          "trailing": {
+            "x": 266.15625,
+            "y": 221,
+            "width": 21.84375,
+            "height": 20,
+            "top": 221,
+            "right": 288,
+            "bottom": 241,
+            "left": 266.15625
+          },
+          "text": {
+            "x": 80,
+            "y": 186.796875,
+            "width": 162.79666137695312,
+            "height": 56.40625,
+            "top": 186.796875,
+            "right": 242.79666137695312,
+            "bottom": 243.203125,
+            "left": 80
+          },
+          "font": "14px",
+          "line": "20px",
+          "docWidth": 320,
+          "viewport": 320,
+          "clientWidth": 320,
+          "scrollbar": false
+        },
+        "after": {
+          "id": "long",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 177,
+            "width": 272,
+            "height": 108,
+            "top": 177,
+            "right": 304,
+            "bottom": 285,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgba(0, 0, 0, 0)",
+          "outline": "3px none rgb(95, 57, 86)",
+          "html": "<div role=\"menuitemcheckbox\" id=\"long\" tabindex=\"0\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" class=\"m1gepkuw\" data-highlighted=\"\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 292.6567955814455px; --_ripple-start-x: -10.32839779072276px; --_ripple-start-y: -92.32839779072276px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-long\">Show bookmarks for this workspace and upcoming journeys</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Show saved destinations and recently opened travel plans</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">⌘B</span></span></span></span></div>"
+        },
+        "events": [
+          {
+            "id": "menu",
+            "type": "open",
+            "defaultPrevented": false,
+            "eventType": "mousedown",
+            "at": 240
+          },
+          {
+            "id": "long",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 914
+          }
+        ]
+      },
+      {
+        "label": "large-long",
+        "width": 280,
+        "scale": 2,
+        "shortcut": 1,
+        "dir": "ltr",
+        "measures": {
+          "item": {
+            "x": 32,
+            "y": 177,
+            "width": 272,
+            "height": 3504,
+            "top": 177,
+            "right": 304,
+            "bottom": 3681,
+            "left": 32
+          },
+          "primary": {
+            "x": 80,
+            "y": 185,
+            "width": 0,
+            "height": 1920,
+            "top": 185,
+            "right": 80,
+            "bottom": 2105,
+            "left": 80
+          },
+          "secondary": {
+            "x": 80,
+            "y": 2105,
+            "width": 0,
+            "height": 1568,
+            "top": 2105,
+            "right": 80,
+            "bottom": 3673,
+            "left": 80
+          },
+          "trailing": {
+            "x": 92,
+            "y": 1909,
+            "width": 206.625,
+            "height": 40,
+            "top": 1909,
+            "right": 298.625,
+            "bottom": 1949,
+            "left": 92
+          },
+          "text": {
+            "x": 80,
+            "y": 188.59375,
+            "width": 24.490623474121094,
+            "height": 1912.8125,
+            "top": 188.59375,
+            "right": 104.4906234741211,
+            "bottom": 2101.40625,
+            "left": 80
+          },
+          "font": "28px",
+          "line": "40px",
+          "docWidth": 320,
+          "viewport": 320,
+          "clientWidth": 320,
+          "scrollbar": true
+        },
+        "after": {
+          "id": "long",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 177,
+            "width": 272,
+            "height": 3504,
+            "top": 177,
+            "right": 304,
+            "bottom": 3681,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgba(0, 0, 0, 0)",
+          "outline": "3px none rgb(95, 57, 86)",
+          "html": "<div role=\"menuitemcheckbox\" id=\"long\" tabindex=\"0\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" class=\"m1gepkuw\" data-highlighted=\"\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 6711.513987171598px; --_ripple-start-x: -3219.756993585799px; --_ripple-start-y: -3204.756993585799px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-long\">Show bookmarks for this workspace and upcoming journeys</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Show saved destinations and recently opened travel plans</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+Shift+Alt+N</span></span></span></span></div>"
+        },
+        "events": [
+          {
+            "id": "menu",
+            "type": "open",
+            "defaultPrevented": false,
+            "eventType": "mousedown",
+            "at": 239
+          },
+          {
+            "id": "long",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 895
+          }
+        ]
+      },
+      {
+        "label": "large-short",
+        "width": 280,
+        "scale": 2,
+        "shortcut": 0,
+        "dir": "ltr",
+        "measures": {
+          "item": {
+            "x": 32,
+            "y": 177,
+            "width": 272,
+            "height": 456,
+            "top": 177,
+            "right": 304,
+            "bottom": 633,
+            "left": 32
+          },
+          "primary": {
+            "x": 80,
+            "y": 185,
+            "width": 151.828125,
+            "height": 280,
+            "top": 185,
+            "right": 231.828125,
+            "bottom": 465,
+            "left": 80
+          },
+          "secondary": {
+            "x": 80,
+            "y": 465,
+            "width": 151.828125,
+            "height": 160,
+            "top": 465,
+            "right": 231.828125,
+            "bottom": 625,
+            "left": 80
+          },
+          "trailing": {
+            "x": 243.828125,
+            "y": 385,
+            "width": 44.171875,
+            "height": 40,
+            "top": 385,
+            "right": 288,
+            "bottom": 425,
+            "left": 243.828125
+          },
+          "text": {
+            "x": 80,
+            "y": 188.59375,
+            "width": 141.40591430664062,
+            "height": 272.8125,
+            "top": 188.59375,
+            "right": 221.40591430664062,
+            "bottom": 461.40625,
+            "left": 80
+          },
+          "font": "28px",
+          "line": "40px",
+          "docWidth": 320,
+          "viewport": 320,
+          "clientWidth": 320,
+          "scrollbar": true
+        },
+        "after": {
+          "id": "long",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 32,
+            "y": 177,
+            "width": 272,
+            "height": 456,
+            "top": 177,
+            "right": 304,
+            "bottom": 633,
+            "left": 32
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgba(0, 0, 0, 0)",
+          "outline": "3px none rgb(95, 57, 86)",
+          "html": "<div role=\"menuitemcheckbox\" id=\"long\" tabindex=\"0\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" class=\"m1gepkuw\" data-highlighted=\"\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 667.8952013602134px; --_ripple-start-x: -197.9476006801067px; --_ripple-start-y: -182.9476006801067px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-long\">Show bookmarks for this workspace and upcoming journeys</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Show saved destinations and recently opened travel plans</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">⌘B</span></span></span></span></div>"
+        },
+        "events": [
+          {
+            "id": "menu",
+            "type": "open",
+            "defaultPrevented": false,
+            "eventType": "mousedown",
+            "at": 239
+          },
+          {
+            "id": "long",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 894
+          }
+        ]
+      },
+      {
+        "label": "rtl-narrow",
+        "width": 220,
+        "scale": 1,
+        "shortcut": 0,
+        "dir": "rtl",
+        "measures": {
+          "item": {
+            "x": 76,
+            "y": 177,
+            "width": 212,
+            "height": 180,
+            "top": 177,
+            "right": 288,
+            "bottom": 357,
+            "left": 76
+          },
+          "primary": {
+            "x": 125.84375,
+            "y": 185,
+            "width": 114.15625,
+            "height": 100,
+            "top": 185,
+            "right": 240,
+            "bottom": 285,
+            "left": 125.84375
+          },
+          "secondary": {
+            "x": 125.84375,
+            "y": 285,
+            "width": 114.15625,
+            "height": 64,
+            "top": 285,
+            "right": 240,
+            "bottom": 349,
+            "left": 125.84375
+          },
+          "trailing": {
+            "x": 92,
+            "y": 257,
+            "width": 21.84375,
+            "height": 20,
+            "top": 257,
+            "right": 113.84375,
+            "bottom": 277,
+            "left": 92
+          },
+          "text": {
+            "x": 130.2777557373047,
+            "y": 186.796875,
+            "width": 109.72224426269531,
+            "height": 96.40625,
+            "top": 186.796875,
+            "right": 240,
+            "bottom": 283.203125,
+            "left": 130.2777557373047
+          },
+          "font": "14px",
+          "line": "20px",
+          "docWidth": 320,
+          "viewport": 320,
+          "clientWidth": 320,
+          "scrollbar": true
+        },
+        "after": {
+          "id": "long",
+          "checked": "true",
+          "disabled": null,
+          "hidden": false,
+          "display": "flex",
+          "visibility": "visible",
+          "rect": {
+            "x": 76,
+            "y": 177,
+            "width": 212,
+            "height": 180,
+            "top": 177,
+            "right": 288,
+            "bottom": 357,
+            "left": 76
+          },
+          "color": "rgb(95, 57, 86)",
+          "background": "rgba(0, 0, 0, 0)",
+          "outline": "3px none rgb(95, 57, 86)",
+          "html": "<div role=\"menuitemcheckbox\" id=\"long\" tabindex=\"0\" aria-checked=\"true\" data-md3-menu-item=\"\" aria-labelledby=\"_r_7_\" aria-describedby=\"_r_8_\" class=\"m1gepkuw\" data-highlighted=\"\" data-checked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 278.10789273229915px; --_ripple-start-x: -33.053946366149574px; --_ripple-start-y: -49.053946366149574px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span class=\"s1lwj67w\" data-indicator=\"checkmark\" data-selected=\"true\" data-mixed=\"false\" data-disabled=\"false\" data-error=\"false\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" focusable=\"false\"><path d=\"m5 12 4 4L19 6\"></path></svg></span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_7_\"><span id=\"primary-long\">Show bookmarks for this workspace and upcoming journeys</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_8_\">Show saved destinations and recently opened travel plans</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">⌘B</span></span></span></span></div>"
+        },
+        "events": [
+          {
+            "id": "menu",
+            "type": "open",
+            "defaultPrevented": false,
+            "eventType": "mousedown",
+            "at": 239
+          },
+          {
+            "id": "long",
+            "type": "change",
+            "checked": true,
+            "defaultPrevented": false,
+            "eventType": "click",
+            "at": 892
+          }
+        ]
+      },
+      {
+        "resize": {
+          "popup": {
+            "x": 352,
+            "y": 148,
+            "width": 220,
+            "height": 348
+          },
+          "basic": {
+            "id": "basic",
+            "checked": "false",
+            "disabled": null,
+            "hidden": false,
+            "display": "flex",
+            "visibility": "visible",
+            "rect": {
+              "x": 356,
+              "y": 424,
+              "width": 212,
+              "height": 68,
+              "top": 424,
+              "right": 568,
+              "bottom": 492,
+              "left": 356
+            },
+            "color": "rgb(52, 49, 58)",
+            "background": "rgba(0, 0, 0, 0)",
+            "outline": "3px none rgb(52, 49, 58)",
+            "html": "<div data-unchecked=\"\" role=\"menuitemcheckbox\" id=\"basic\" tabindex=\"-1\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_d_\" aria-describedby=\"_r_e_\" data-testid=\"basic\" class=\"m1gepkuw\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"l1ww9qfk\" data-leading-kind=\"icon\" aria-hidden=\"true\"><span aria-label=\"decorative star\">★</span></span><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_d_\"><span id=\"primary-basic\">Sidebar</span></span></span><span class=\"l1fsd32c\" data-md3-list-secondary=\"\"><span id=\"_r_e_\">Shows the sidebar</span></span></span><span class=\"li6eqv3\" data-trailing-kind=\"text\"><span><span class=\"mh13uke\">Ctrl+B</span></span></span></span></div>"
+          }
+        }
+      }
+    ],
+    "nested": {
+      "nestedFocus": {
+        "id": "nested",
+        "role": "menuitemcheckbox",
+        "text": "Emphasis"
+      },
+      "changed": {
+        "id": "nested",
+        "checked": "false",
+        "disabled": null,
+        "hidden": false,
+        "display": "flex",
+        "visibility": "visible",
+        "rect": {
+          "x": 626,
+          "y": 506,
+          "width": 104,
+          "height": 48,
+          "top": 506,
+          "right": 730,
+          "bottom": 554,
+          "left": 626
+        },
+        "color": "rgb(52, 49, 58)",
+        "background": "rgb(244, 191, 227)",
+        "outline": "3px solid rgb(98, 92, 113)",
+        "html": "<div role=\"menuitemcheckbox\" id=\"nested\" tabindex=\"0\" aria-checked=\"false\" data-md3-menu-item=\"\" aria-labelledby=\"_r_j_\" class=\"m1gepkuw\" data-highlighted=\"\" data-unchecked=\"\"><span class=\"r1et3fq5\" aria-hidden=\"true\"><span class=\"rsesoob\" data-md3-ripple-ink=\"\" style=\"--_ripple-size: 134.90619480397007px; --_ripple-start-x: -4.492135696693175px; --_ripple-start-y: -43.45309740198503px;\" data-leaving=\"true\"></span></span><span class=\"m1tds7lc\" data-md3-menu-item-body=\"\"><span class=\"lplmw8n\"><span class=\"lipw9su\" data-md3-list-primary=\"\"><span id=\"_r_j_\">Emphasis</span></span></span></span></div>"
+      },
+      "firstEscape": {
+        "dialogOpen": true,
+        "menus": 1,
+        "focus": {
+          "id": "_r_a_",
+          "role": "menuitem",
+          "text": "Formatting"
+        }
+      },
+      "secondEscape": {
+        "dialogOpen": true,
+        "menus": 0,
+        "focus": {
+          "id": "opener",
+          "role": null,
+          "text": "Workspace settings"
+        }
+      },
+      "events": [
+        {
+          "id": "menu",
+          "type": "open",
+          "defaultPrevented": true,
+          "eventType": "keydown",
+          "at": 858
+        },
+        {
+          "id": "nested",
+          "type": "change",
+          "checked": false,
+          "defaultPrevented": false,
+          "eventType": "click",
+          "at": 2037
+        },
+        {
+          "id": "menu",
+          "type": "close",
+          "defaultPrevented": false,
+          "eventType": "keydown",
+          "at": 2626
+        }
+      ]
+    },
+    "production": {
+      "status": 200,
+      "before": "false",
+      "after": "true",
+      "menuOpen": true,
+      "hasFlight": true
+    },
+    "finishedAt": "2026-11-29T19:47:35.638Z"
+  }
+]

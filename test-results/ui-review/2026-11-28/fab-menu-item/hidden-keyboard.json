@@ -1,0 +1,95 @@
+[
+  {
+    "browser": "chromium",
+    "steps": [
+      {
+        "key": "Home",
+        "active": "item-one"
+      },
+      {
+        "key": "ArrowDown",
+        "active": "item-last"
+      },
+      {
+        "key": "ArrowDown",
+        "active": "item-one"
+      },
+      {
+        "key": "ArrowUp",
+        "active": "item-last"
+      }
+    ],
+    "events": [
+      {
+        "at": 231,
+        "kind": "open",
+        "next": true,
+        "type": "mousedown",
+        "prevented": false
+      }
+    ],
+    "snapshot": "- menu \"Create actions\":\n  - menuitem \"First visible action\"\n  - menuitem \"Last visible action\""
+  },
+  {
+    "browser": "firefox",
+    "steps": [
+      {
+        "key": "Home",
+        "active": "item-one"
+      },
+      {
+        "key": "ArrowDown",
+        "active": "item-last"
+      },
+      {
+        "key": "ArrowDown",
+        "active": "item-one"
+      },
+      {
+        "key": "ArrowUp",
+        "active": "item-last"
+      }
+    ],
+    "events": [
+      {
+        "at": 412,
+        "kind": "open",
+        "next": true,
+        "type": "mousedown",
+        "prevented": false
+      }
+    ],
+    "snapshot": "- menu \"Create actions\":\n  - menuitem \"First visible action\"\n  - menuitem \"Last visible action\""
+  },
+  {
+    "browser": "webkit",
+    "steps": [
+      {
+        "key": "Home",
+        "active": "item-one"
+      },
+      {
+        "key": "ArrowDown",
+        "active": "item-last"
+      },
+      {
+        "key": "ArrowDown",
+        "active": "item-one"
+      },
+      {
+        "key": "ArrowUp",
+        "active": "item-last"
+      }
+    ],
+    "events": [
+      {
+        "at": 421,
+        "kind": "open",
+        "next": true,
+        "type": "mousedown",
+        "prevented": false
+      }
+    ],
+    "snapshot": "- menu \"Create actions\":\n  - menuitem \"First visible action\"\n  - menuitem \"Last visible action\""
+  }
+]

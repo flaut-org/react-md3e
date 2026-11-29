@@ -1,0 +1,63 @@
+[
+  {
+    engine: 'chromium',
+    hiddenTrue: [ [Object], [Object], [Object], [Object] ],
+    tab: [
+      'toggle-hidden',
+      'bare-visible-button',
+      'library-visible-button',
+      'library-hidden-button',
+      'bare-visible-link',
+      'library-visible-link',
+      'library-hidden-link',
+      'after',
+      '',
+      'start'
+    ],
+    events: 'library-hidden-button\n' +
+      'library-hidden-link\n' +
+      'library-hidden-button\n' +
+      'library-hidden-link'
+  },
+  {
+    engine: 'firefox',
+    hiddenTrue: [ [Object], [Object], [Object], [Object] ],
+    tab: [
+      'toggle-hidden',
+      'bare-visible-button',
+      'library-visible-button',
+      'library-hidden-button',
+      'bare-visible-link',
+      'library-visible-link',
+      'library-hidden-link',
+      'after',
+      'after',
+      'after'
+    ],
+    events: 'library-hidden-button\n' +
+      'library-hidden-link\n' +
+      'library-hidden-button\n' +
+      'library-hidden-link'
+  },
+  {
+    engine: 'webkit',
+    hiddenTrue: [ [Object], [Object], [Object], [Object] ],
+    tab: [
+      'library-visible-button',
+      'library-hidden-button',
+      '',
+      'library-visible-button',
+      'library-hidden-button',
+      '',
+      'library-visible-button',
+      'library-hidden-button',
+      '',
+      'library-visible-button'
+    ],
+    events: 'library-hidden-button\n' +
+      'library-hidden-button\n' +
+      'library-hidden-button\n' +
+      'library-hidden-button\n' +
+      'library-hidden-link'
+  }
+]

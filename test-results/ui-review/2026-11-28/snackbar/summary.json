@@ -1,0 +1,298 @@
+{
+  "component": "Snackbar",
+  "slug": "snackbar",
+  "overallResult": "FAIL",
+  "discoverySavedAt": "2026-11-29T19:12:17.015Z",
+  "firstUiCheckAt": "2026-11-29T19:14:35.544Z",
+  "completedAt": "2026-11-29T19:27:59.825Z",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "initialInventorySha256": "551414757ccf786dacd2b0a8c94f2ddeb5ac7542c47de1e08a70989c12415c7b",
+  "environment": {
+    "os": "macOS27.2.1 (26B131),darwin arm64",
+    "node": "26.13.1",
+    "playwright": "1.64.1",
+    "browsers": [
+      {
+        "name": "chromium",
+        "version": "156.0.8078.4"
+      },
+      {
+        "name": "firefox",
+        "version": "157.0"
+      },
+      {
+        "name": "webkit",
+        "version": "27.2"
+      }
+    ],
+    "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+    "consumer": "Built public package via diagnostic Vite6206; built Storybook6106; production Next3100"
+  },
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/snackbar/core-results.json",
+        "test-results/ui-review/2026-11-28/snackbar/timer-results.json",
+        "test-results/ui-review/2026-11-28/snackbar/investigation-results.json"
+      ],
+      "limits": "SB01 passes controlled/uncontrolled/callback/veto scope; SB02 timer reconfiguration and SB11 hidden fail."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/snackbar/investigation-results.json",
+        "test-results/ui-review/2026-11-28/snackbar/targeted-proofs.json"
+      ],
+      "limits": "SB02 dynamic duration discards active pauses. F6 keyboard restoration passes; pointer-only dismissal BODY remains a preferred-focus behavior question."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/snackbar/storybook-action.png",
+        "test-results/ui-review/2026-11-28/snackbar/boundary-long-action.png",
+        "test-results/ui-review/2026-11-28/snackbar/webkit-short-enlarged.png"
+      ],
+      "limits": "SB12 UA heading typography; SB05/06 long-action/short-content clipping. Viewed images and exact official sources; no Figma or human baseline signoff."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/snackbar/motion-results.json"
+      ],
+      "limits": "SB08/09 representative concise content: standard/expressive entry,exit,interruption and reduced across3 engines.27 analyses adequate,zero violations,maxgap28ms,native contacts viewed; no sub-frame/Figma/velocity claim."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/snackbar/motion-results.json",
+        "test-results/ui-review/2026-11-28/snackbar/investigation-results.json"
+      ],
+      "limits": "Surrounding sentinel stable and coupled motion pass; SB05/06 responsive content can overflow fixed notification."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/snackbar/investigation-results.json",
+        "test-results/ui-review/2026-11-28/snackbar/targeted-proofs.json",
+        "test-results/ui-review/2026-11-28/snackbar/final-controls.json"
+      ],
+      "limits": "Long action/short enlarged text lose information or control access; timer can expire under focus. Polite semantic/live-update and keyboard paths verified. Assertive static axe warning has dynamic-ARIA assumption; physical speech unverified."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/snackbar/investigation-results.json",
+        "test-results/ui-review/2026-11-28/snackbar/final-controls.json"
+      ],
+      "limits": "Actual F6,Tab,Shift+Tab,Escape,Enter/Space; no trap and opener restoration in all3. Pointer-only focus restoration is separate. WebKit native Tab preference compared Option+Tab."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/snackbar/investigation-results.json",
+        "test-results/ui-review/2026-11-28/snackbar/targeted-proofs.json"
+      ],
+      "limits": "390px short-action tap/close pass in Chromium/WebKit;320px long-action close is outside viewport and actual Chromium tap fails. Physical devices unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/snackbar/core-results.json",
+        "test-results/ui-review/2026-11-28/snackbar/investigation-results.json"
+      ],
+      "limits": "320px long action and320×256/200% typography fail; open resize sequence1280→320→640×256→1280 executed."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/snackbar/core-results.json",
+        "test-results/ui-review/2026-11-28/snackbar/final-controls.json",
+        "test-results/ui-review/2026-11-28/snackbar/investigation-results.json"
+      ],
+      "limits": "Native hidden contract fails. Ordinary clipped parent escape,nested Dialog close scope,theme inheritance and consumer footer offset pass. Explicit transformed narrow custom host clips by CSS containing-block semantics."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/snackbar/core-results.json",
+        "test-results/ui-review/2026-11-28/snackbar/investigation-results.json"
+      ],
+      "limits": "Inverse light/dark/material/forest/expressive colors and focus viewed; typography fails body theme role. Chromium/Firefox actual forced-color substitution verified; WebKit media emulation unsupported for adjustment."
+    },
+    {
+      "category": "RTL",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/snackbar/core-results.json",
+        "test-results/ui-review/2026-11-28/snackbar/investigation-results.json"
+      ],
+      "limits": "Arabic text/control direction rendered and hit-tested; anchorOrigin horizontal:left lands physical right in all3. Public left/right versus logical-start semantics are unresolved; no confirmed RTL defect inferred."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/snackbar/server-results.json"
+      ],
+      "limits": "Native SSR open/defaultOpen returns only documented hidden anchor; production Next opens/closes reason correctly without hydration/console errors. Browser evidence Chromium only."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/snackbar/server-results.json",
+        "test-results/ui-review/2026-11-28/snackbar/streaming-rsc.txt"
+      ],
+      "limits": "Actual Next /streaming RSC HTTP200 text/x-component includes Snackbar client reference and server-authored message; emitted use client directive retained. No bare react-server import oracle."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/snackbar/investigation-results.json",
+        "test-results/ui-review/2026-11-28/snackbar/motion-results.json"
+      ],
+      "limits": "Current confirmed defects reproduce across Chromium156.0.8078.4,Firefox157.0,WebKit27.2 on macOS arm64. Representative behavior,motion,geometry,theme/semantics executed,not exhaustive prop Cartesian coverage."
+    }
+  ],
+  "findingsCount": 6,
+  "methodologyGaps": [
+    "Existing Snackbar tests cover basic focus-free announcement/action/close,hover-focus pause,Escape and controlled veto, but omit long actions,short/enlarged layouts,native hidden,actual message typography,dynamic duration while paused,and cross-engine intermediate motion.",
+    "Container font variables and min height are insufficient oracles for the actual Base UI h2 supporting text.",
+    "Static axe aria-hidden-focus warning requires a dynamic-focus control; W3C ACT rule assumes interaction does not change aria-hidden.",
+    "Fake-clock rect presence during retained exit content is not a dismissal oracle; use event timing plus native real-clock post-exit state.",
+    "Older installed ffmpeg decoder and absent Python PIL initially prevented native-frame extraction; installed ffmpeg1013+sharp fixed diagnostics without altering recordings."
+  ],
+  "unverified": [
+    "Physical touch devices and physical assistive-technology speech/virtual-cursor behavior (including assertive action exposure).",
+    "Actual OS/window-tab blur scheduling; listener behavior verified with dispatched window blur/focus and separate real-clock timer controls.",
+    "Pointer-only dismissal focus restoration: BODY observed, keyboard shortcut route restores opener; public contract does not prescribe a pointer return target.",
+    "RTL horizontal:left/right physical versus logical semantics; current RTL rendering mirrors flex-start/end.",
+    "Exact two-line height source conflict: MD3 prose64dp versus pinned AndroidX68dp; no exact two-line numeric failure claimed.",
+    "Native forced-colors on WebKit: media matches but CSS.supports forced-color-adjust=false and UA auto/none controls receive no substitution.",
+    "Figma parity, baseline candidate/human approval, CI/Linux baselines, exact native sub-frame motion or physical velocity continuity."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/snackbar/storybook-action.png",
+    "test-results/ui-review/2026-11-28/snackbar/boundary-long-action.png",
+    "test-results/ui-review/2026-11-28/snackbar/boundary-enlarged.png",
+    "test-results/ui-review/2026-11-28/snackbar/nested-dialog.png",
+    "test-results/ui-review/2026-11-28/snackbar/theme-dark-material.png",
+    "test-results/ui-review/2026-11-28/snackbar/theme-light-forest.png",
+    "test-results/ui-review/2026-11-28/snackbar/chromium-keyboard-focus.png",
+    "test-results/ui-review/2026-11-28/snackbar/forced-colors.png",
+    "test-results/ui-review/2026-11-28/snackbar/webkit-short-enlarged.png",
+    "test-results/ui-review/2026-11-28/snackbar/native-hidden.png",
+    "test-results/ui-review/2026-11-28/snackbar/transformed-host.png",
+    "test-results/ui-review/2026-11-28/snackbar/footer-overlap.png",
+    "test-results/ui-review/2026-11-28/snackbar/timer-focused-before.png",
+    "test-results/ui-review/2026-11-28/snackbar/timer-focused-after.png",
+    "test-results/ui-review/2026-11-28/snackbar/short-height-normalized-title-control.png",
+    "test-results/ui-review/2026-11-28/snackbar/production-next.png",
+    "test-results/ui-review/2026-11-28/snackbar/typography-simple.png",
+    "test-results/ui-review/2026-11-28/snackbar/motion/native/chromium-standard-normal-contact.png",
+    "test-results/ui-review/2026-11-28/snackbar/motion/native/chromium-expressive-normal-contact.png",
+    "test-results/ui-review/2026-11-28/snackbar/motion/native/chromium-expressive-reduced-contact.png",
+    "test-results/ui-review/2026-11-28/snackbar/motion/native/firefox-standard-normal-contact.png",
+    "test-results/ui-review/2026-11-28/snackbar/motion/native/firefox-expressive-normal-contact.png",
+    "test-results/ui-review/2026-11-28/snackbar/motion/native/firefox-expressive-reduced-contact.png",
+    "test-results/ui-review/2026-11-28/snackbar/motion/native/webkit-standard-normal-contact.png",
+    "test-results/ui-review/2026-11-28/snackbar/motion/native/webkit-expressive-normal-contact.png",
+    "test-results/ui-review/2026-11-28/snackbar/motion/native/webkit-expressive-reduced-contact.png"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/snackbar/source-access-control.json"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/snackbar/source-local/"
+  ],
+  "sourceAccess": "Official exact MD3 pages HTTP200 real Chromium JavaScript, pinned AndroidX HTTP200; W3C/Base UI sources accessed. No Figma access.",
+  "permissions": "Only own diagnostic directory written. No product/tests/docs/baselines/services edits, Issues/uploads or baseline approvals. All own browsers closed.",
+  "motion": {
+    "records": 27,
+    "spatialViolations": 0,
+    "maxRafGapMs": 28,
+    "allSamplingAdequate": true,
+    "normalIntermediateSamples": [
+      {
+        "id": "chromium-standard-normal",
+        "entry": 12,
+        "exit": 21,
+        "interrupt": 18
+      },
+      {
+        "id": "chromium-expressive-normal",
+        "entry": 21,
+        "exit": 20,
+        "interrupt": 28
+      },
+      {
+        "id": "firefox-standard-normal",
+        "entry": 27,
+        "exit": 42,
+        "interrupt": 37
+      },
+      {
+        "id": "firefox-expressive-normal",
+        "entry": 42,
+        "exit": 42,
+        "interrupt": 52
+      },
+      {
+        "id": "webkit-standard-normal",
+        "entry": 12,
+        "exit": 20,
+        "interrupt": 21
+      },
+      {
+        "id": "webkit-expressive-normal",
+        "entry": 21,
+        "exit": 20,
+        "interrupt": 29
+      }
+    ],
+    "limits": "Finite representative concise content and chosen safe detached-surface envelope; native contacts sampled, no continuous/sub-frame certainty."
+  },
+  "artifactValidationAt": "2026-11-29T19:28:56.369Z",
+  "findingsBreakdown": {
+    "total": 6,
+    "confirmed": 5,
+    "investigation": 0,
+    "proposal": 1,
+    "bySeverity": {
+      "high": 1,
+      "medium": 4,
+      "low": 1
+    }
+  },
+  "orchestrationSchemaNormalization": {
+    "at": "2026-11-29T19:32:28.482Z",
+    "note": "Parent normalized findingsCount object to required numeric count, preserving original owner totals as findingsBreakdown. No finding, evidence, checklist or invariant changed."
+  }
+}

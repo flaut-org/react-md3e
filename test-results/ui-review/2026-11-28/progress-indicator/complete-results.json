@@ -1,0 +1,1952 @@
+{
+  "startedAt": "2026-11-29T19:36:49.027Z",
+  "engines": {
+    "chromium": {
+      "version": "156.0.8078.4",
+      "hidden": [
+        {
+          "id": "hidden-progress",
+          "hidden": true,
+          "display": "inline-block",
+          "rect": {
+            "x": 45,
+            "y": 220.453125,
+            "width": 910,
+            "height": 4,
+            "top": 220.453125,
+            "right": 955,
+            "bottom": 224.453125,
+            "left": 45
+          }
+        },
+        {
+          "id": "hidden-native",
+          "hidden": true,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ],
+      "ranges": [
+        {
+          "id": "range-0",
+          "now": "15",
+          "min": "10",
+          "max": "20",
+          "indeterminate": "false",
+          "root": {
+            "x": 24,
+            "y": 405.453125,
+            "width": 952,
+            "height": 4,
+            "top": 405.453125,
+            "right": 976,
+            "bottom": 409.453125,
+            "left": 24
+          },
+          "active": {
+            "x": 24,
+            "y": 405.453125,
+            "width": 476,
+            "height": 4,
+            "top": 405.453125,
+            "right": 500,
+            "bottom": 409.453125,
+            "left": 24
+          }
+        },
+        {
+          "id": "range-1",
+          "now": "20",
+          "min": "10",
+          "max": "20",
+          "indeterminate": "false",
+          "root": {
+            "x": 24,
+            "y": 433.453125,
+            "width": 952,
+            "height": 4,
+            "top": 433.453125,
+            "right": 976,
+            "bottom": 437.453125,
+            "left": 24
+          },
+          "active": {
+            "x": 24,
+            "y": 433.453125,
+            "width": 952,
+            "height": 4,
+            "top": 433.453125,
+            "right": 976,
+            "bottom": 437.453125,
+            "left": 24
+          }
+        },
+        {
+          "id": "range-2",
+          "now": "10",
+          "min": "10",
+          "max": "20",
+          "indeterminate": "false",
+          "root": {
+            "x": 24,
+            "y": 461.453125,
+            "width": 952,
+            "height": 4,
+            "top": 461.453125,
+            "right": 976,
+            "bottom": 465.453125,
+            "left": 24
+          },
+          "active": {
+            "x": 24,
+            "y": 461.453125,
+            "width": 0,
+            "height": 4,
+            "top": 461.453125,
+            "right": 24,
+            "bottom": 465.453125,
+            "left": 24
+          }
+        },
+        {
+          "id": "range-3",
+          "now": "0",
+          "min": "-10",
+          "max": "10",
+          "indeterminate": "false",
+          "root": {
+            "x": 24,
+            "y": 489.453125,
+            "width": 952,
+            "height": 4,
+            "top": 489.453125,
+            "right": 976,
+            "bottom": 493.453125,
+            "left": 24
+          },
+          "active": {
+            "x": 24,
+            "y": 489.453125,
+            "width": 476,
+            "height": 4,
+            "top": 489.453125,
+            "right": 500,
+            "bottom": 493.453125,
+            "left": 24
+          }
+        },
+        {
+          "id": "range-4",
+          "now": null,
+          "min": "0",
+          "max": "100",
+          "indeterminate": "true",
+          "root": {
+            "x": 24,
+            "y": 517.453125,
+            "width": 952,
+            "height": 4,
+            "top": 517.453125,
+            "right": 976,
+            "bottom": 521.453125,
+            "left": 24
+          },
+          "active": {
+            "x": 267.98809814453125,
+            "y": 517.453125,
+            "width": 568.3506469726562,
+            "height": 4,
+            "top": 517.453125,
+            "right": 836.3387451171875,
+            "bottom": 521.453125,
+            "left": 267.98809814453125
+          }
+        },
+        {
+          "id": "range-5",
+          "now": null,
+          "min": "0",
+          "max": "100",
+          "indeterminate": "true",
+          "root": {
+            "x": 24,
+            "y": 545.453125,
+            "width": 952,
+            "height": 4,
+            "top": 545.453125,
+            "right": 976,
+            "bottom": 549.453125,
+            "left": 24
+          },
+          "active": {
+            "x": 267.98809814453125,
+            "y": 545.453125,
+            "width": 568.3506469726562,
+            "height": 4,
+            "top": 545.453125,
+            "right": 836.3387451171875,
+            "bottom": 549.453125,
+            "left": 267.98809814453125
+          }
+        }
+      ],
+      "clickEvents": [
+        "progress-click"
+      ],
+      "tab": "after",
+      "finite": {
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "PI07-active-bounds",
+              "samples": 86
+            },
+            {
+              "rule": "PI07-linear-parent",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-linearx",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-lineary",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-linearwidth",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-linearheight",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-wavyx",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-wavyy",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-wavywidth",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-wavyheight",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-circularx",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-circulary",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-circularwidth",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-circularheight",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-circularWavyx",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-circularWavyy",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-circularWavywidth",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-circularWavyheight",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-neighborx",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-neighbory",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-neighborwidth",
+              "samples": 108
+            },
+            {
+              "rule": "PI07-stable-neighborheight",
+              "samples": 108
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 17.899999976158142,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "frames": 108,
+        "activeWidthPoses": 41,
+        "finalNow": "0",
+        "finalHidden": "hidden",
+        "styleCountBefore": 74,
+        "styleCountAfter": 74
+      },
+      "unknownNow": null,
+      "knownNow": "0",
+      "narrowParent": {
+        "x": 24,
+        "y": 150.15625,
+        "width": 40,
+        "height": 140
+      },
+      "rtl": "matrix(-1, 0, 0, 1, 0, 0)",
+      "reduced": {
+        "before": [
+          {
+            "id": "motion-linear-flat",
+            "animations": 2
+          },
+          {
+            "id": "motion-circular-flat",
+            "animations": 4
+          },
+          {
+            "id": "motion-linear-wavy",
+            "animations": 4
+          },
+          {
+            "id": "motion-circular-wavy",
+            "animations": 5
+          }
+        ],
+        "after": [
+          {
+            "id": "motion-linear-flat",
+            "animations": 0,
+            "visible": "visible",
+            "now": null
+          },
+          {
+            "id": "motion-circular-flat",
+            "animations": 0,
+            "visible": "visible",
+            "now": null
+          },
+          {
+            "id": "motion-linear-wavy",
+            "animations": 0,
+            "visible": "visible",
+            "now": null
+          },
+          {
+            "id": "motion-circular-wavy",
+            "animations": 0,
+            "visible": "visible",
+            "now": null
+          }
+        ],
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "PI10-partial-linear-contain",
+              "samples": 63
+            },
+            {
+              "rule": "PI10-partial-wavy-contain",
+              "samples": 63
+            },
+            {
+              "rule": "PI10-circle-width",
+              "samples": 63
+            },
+            {
+              "rule": "PI10-wave-circle-width",
+              "samples": 63
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 18,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "resumed": [
+          2,
+          4,
+          4,
+          5
+        ]
+      },
+      "overlayUnknown": null,
+      "overlayNestedNow": "80",
+      "overlayHit": true,
+      "overlayClosed": 1,
+      "nextHydrated": {
+        "initial": "40",
+        "complete": "100",
+        "unknown": null
+      },
+      "stream": {
+        "now": "65",
+        "rect": {
+          "x": 116,
+          "y": 1437.4375,
+          "width": 768,
+          "height": 10,
+          "top": 1437.4375,
+          "right": 884,
+          "bottom": 1447.4375,
+          "left": 116
+        },
+        "active": "rgb(205, 192, 236)"
+      },
+      "logs": [],
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/progress-indicator/videos/chromium-finite/page@3b0b3ad3dd862002ceb49e0d7418f8aa.webm",
+      "nextNoJs": [
+        {
+          "name": "flat linear progress",
+          "now": "35",
+          "rect": {
+            "x": 116,
+            "y": 358.09375,
+            "width": 768,
+            "height": 4,
+            "top": 358.09375,
+            "right": 884,
+            "bottom": 362.09375,
+            "left": 116
+          }
+        },
+        {
+          "name": "flat circular progress",
+          "now": "35",
+          "rect": {
+            "x": 116,
+            "y": 383.3125,
+            "width": 40,
+            "height": 40,
+            "top": 383.3125,
+            "right": 156,
+            "bottom": 423.3125,
+            "left": 116
+          }
+        },
+        {
+          "name": "flat circular loading",
+          "now": null,
+          "rect": {
+            "x": 180,
+            "y": 383.3125,
+            "width": 40,
+            "height": 40,
+            "top": 383.3125,
+            "right": 220,
+            "bottom": 423.3125,
+            "left": 180
+          }
+        },
+        {
+          "name": "flat thick circular progress",
+          "now": "60",
+          "rect": {
+            "x": 244,
+            "y": 383.3125,
+            "width": 40,
+            "height": 40,
+            "top": 383.3125,
+            "right": 284,
+            "bottom": 423.3125,
+            "left": 244
+          }
+        },
+        {
+          "name": "flat thick linear loading",
+          "now": null,
+          "rect": {
+            "x": 116,
+            "y": 446.09375,
+            "width": 768,
+            "height": 8,
+            "top": 446.09375,
+            "right": 884,
+            "bottom": 454.09375,
+            "left": 116
+          }
+        },
+        {
+          "name": "wavy linear progress",
+          "now": "35",
+          "rect": {
+            "x": 116,
+            "y": 522.53125,
+            "width": 768,
+            "height": 10,
+            "top": 522.53125,
+            "right": 884,
+            "bottom": 532.53125,
+            "left": 116
+          }
+        },
+        {
+          "name": "wavy circular progress",
+          "now": "35",
+          "rect": {
+            "x": 116,
+            "y": 550.75,
+            "width": 48,
+            "height": 48,
+            "top": 550.75,
+            "right": 164,
+            "bottom": 598.75,
+            "left": 116
+          }
+        },
+        {
+          "name": "wavy circular loading",
+          "now": null,
+          "rect": {
+            "x": 188,
+            "y": 550.75,
+            "width": 48,
+            "height": 48,
+            "top": 550.75,
+            "right": 236,
+            "bottom": 598.75,
+            "left": 188
+          }
+        },
+        {
+          "name": "wavy thick circular progress",
+          "now": "60",
+          "rect": {
+            "x": 260,
+            "y": 550.75,
+            "width": 48,
+            "height": 48,
+            "top": 550.75,
+            "right": 308,
+            "bottom": 598.75,
+            "left": 260
+          }
+        },
+        {
+          "name": "wavy thick linear loading",
+          "now": null,
+          "rect": {
+            "x": 116,
+            "y": 618.53125,
+            "width": 768,
+            "height": 14,
+            "top": 618.53125,
+            "right": 884,
+            "bottom": 632.53125,
+            "left": 116
+          }
+        },
+        {
+          "name": "Controlled circular progress",
+          "now": "40",
+          "rect": {
+            "x": 188,
+            "y": 737.5625,
+            "width": 48,
+            "height": 48,
+            "top": 737.5625,
+            "right": 236,
+            "bottom": 785.5625,
+            "left": 188
+          }
+        },
+        {
+          "name": "Controlled linear progress",
+          "now": "40",
+          "rect": {
+            "x": 116,
+            "y": 807.34375,
+            "width": 768,
+            "height": 10,
+            "top": 807.34375,
+            "right": 884,
+            "bottom": 817.34375,
+            "left": 116
+          }
+        },
+        {
+          "name": "RTL progress",
+          "now": "30",
+          "rect": {
+            "x": 116,
+            "y": 984.15625,
+            "width": 768,
+            "height": 4,
+            "top": 984.15625,
+            "right": 884,
+            "bottom": 988.15625,
+            "left": 116
+          }
+        },
+        {
+          "name": "Empty progress",
+          "now": "0",
+          "rect": {
+            "x": 116,
+            "y": 1069.96875,
+            "width": 768,
+            "height": 4,
+            "top": 1069.96875,
+            "right": 884,
+            "bottom": 1073.96875,
+            "left": 116
+          }
+        },
+        {
+          "name": "Complete progress",
+          "now": "100",
+          "rect": {
+            "x": 116,
+            "y": 1087.96875,
+            "width": 768,
+            "height": 4,
+            "top": 1087.96875,
+            "right": 884,
+            "bottom": 1091.96875,
+            "left": 116
+          }
+        },
+        {
+          "name": "Custom range",
+          "now": "25",
+          "rect": {
+            "x": 116,
+            "y": 1105.96875,
+            "width": 768,
+            "height": 4,
+            "top": 1105.96875,
+            "right": 884,
+            "bottom": 1109.96875,
+            "left": 116
+          }
+        }
+      ]
+    },
+    "firefox": {
+      "version": "157.0",
+      "hidden": [
+        {
+          "id": "hidden-progress",
+          "hidden": true,
+          "display": "inline-block",
+          "rect": {
+            "x": 45,
+            "y": 224.46665954589844,
+            "width": 910,
+            "height": 4,
+            "top": 224.46665954589844,
+            "right": 955,
+            "bottom": 228.46665954589844,
+            "left": 45
+          }
+        },
+        {
+          "id": "hidden-native",
+          "hidden": true,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ],
+      "ranges": [
+        {
+          "id": "range-0",
+          "now": "15",
+          "min": "10",
+          "max": "20",
+          "indeterminate": "false",
+          "root": {
+            "x": 24,
+            "y": 414.4666748046875,
+            "width": 952,
+            "height": 4,
+            "top": 414.4666748046875,
+            "right": 976,
+            "bottom": 418.4666748046875,
+            "left": 24
+          },
+          "active": {
+            "x": 24,
+            "y": 414.4666748046875,
+            "width": 476,
+            "height": 4,
+            "top": 414.4666748046875,
+            "right": 500,
+            "bottom": 418.4666748046875,
+            "left": 24
+          }
+        },
+        {
+          "id": "range-1",
+          "now": "20",
+          "min": "10",
+          "max": "20",
+          "indeterminate": "false",
+          "root": {
+            "x": 24,
+            "y": 443.4666748046875,
+            "width": 952,
+            "height": 4,
+            "top": 443.4666748046875,
+            "right": 976,
+            "bottom": 447.4666748046875,
+            "left": 24
+          },
+          "active": {
+            "x": 24,
+            "y": 443.4666748046875,
+            "width": 952,
+            "height": 4,
+            "top": 443.4666748046875,
+            "right": 976,
+            "bottom": 447.4666748046875,
+            "left": 24
+          }
+        },
+        {
+          "id": "range-2",
+          "now": "10",
+          "min": "10",
+          "max": "20",
+          "indeterminate": "false",
+          "root": {
+            "x": 24,
+            "y": 472.4666748046875,
+            "width": 952,
+            "height": 4,
+            "top": 472.4666748046875,
+            "right": 976,
+            "bottom": 476.4666748046875,
+            "left": 24
+          },
+          "active": {
+            "x": 24,
+            "y": 472.4666748046875,
+            "width": 0,
+            "height": 0,
+            "top": 472.4666748046875,
+            "right": 24,
+            "bottom": 472.4666748046875,
+            "left": 24
+          }
+        },
+        {
+          "id": "range-3",
+          "now": "0",
+          "min": "-10",
+          "max": "10",
+          "indeterminate": "false",
+          "root": {
+            "x": 24,
+            "y": 501.4666748046875,
+            "width": 952,
+            "height": 4,
+            "top": 501.4666748046875,
+            "right": 976,
+            "bottom": 505.4666748046875,
+            "left": 24
+          },
+          "active": {
+            "x": 24,
+            "y": 501.4666748046875,
+            "width": 476,
+            "height": 4,
+            "top": 501.4666748046875,
+            "right": 500,
+            "bottom": 505.4666748046875,
+            "left": 24
+          }
+        },
+        {
+          "id": "range-4",
+          "now": null,
+          "min": "0",
+          "max": "100",
+          "indeterminate": "true",
+          "root": {
+            "x": 24,
+            "y": 530.4666748046875,
+            "width": 952,
+            "height": 4,
+            "top": 530.4666748046875,
+            "right": 976,
+            "bottom": 534.4666748046875,
+            "left": 24
+          },
+          "active": {
+            "x": 286.25,
+            "y": 530.4666748046875,
+            "width": 575.7999877929688,
+            "height": 4,
+            "top": 530.4666748046875,
+            "right": 862.0499877929688,
+            "bottom": 534.4666748046875,
+            "left": 286.25
+          }
+        },
+        {
+          "id": "range-5",
+          "now": null,
+          "min": "0",
+          "max": "100",
+          "indeterminate": "true",
+          "root": {
+            "x": 24,
+            "y": 559.4666748046875,
+            "width": 952,
+            "height": 4,
+            "top": 559.4666748046875,
+            "right": 976,
+            "bottom": 563.4666748046875,
+            "left": 24
+          },
+          "active": {
+            "x": 286.25,
+            "y": 559.4666748046875,
+            "width": 575.7999877929688,
+            "height": 4,
+            "top": 559.4666748046875,
+            "right": 862.0499877929688,
+            "bottom": 563.4666748046875,
+            "left": 286.25
+          }
+        }
+      ],
+      "clickEvents": [
+        "progress-click"
+      ],
+      "tab": "after",
+      "finite": {
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "PI07-active-bounds",
+              "samples": 170
+            },
+            {
+              "rule": "PI07-linear-parent",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-linearx",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-lineary",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-linearwidth",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-linearheight",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-wavyx",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-wavyy",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-wavywidth",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-wavyheight",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-circularx",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-circulary",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-circularwidth",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-circularheight",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-circularWavyx",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-circularWavyy",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-circularWavywidth",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-circularWavyheight",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-neighborx",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-neighbory",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-neighborwidth",
+              "samples": 214
+            },
+            {
+              "rule": "PI07-stable-neighborheight",
+              "samples": 214
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 11,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "frames": 214,
+        "activeWidthPoses": 86,
+        "finalNow": "0",
+        "finalHidden": "hidden",
+        "styleCountBefore": 74,
+        "styleCountAfter": 74
+      },
+      "unknownNow": null,
+      "knownNow": "0",
+      "narrowParent": {
+        "x": 24,
+        "y": 153.1666717529297,
+        "width": 40,
+        "height": 140.00001525878906
+      },
+      "rtl": "matrix(-1, 0, 0, 1, 0, 0)",
+      "reduced": {
+        "before": [
+          {
+            "id": "motion-linear-flat",
+            "animations": 2
+          },
+          {
+            "id": "motion-circular-flat",
+            "animations": 4
+          },
+          {
+            "id": "motion-linear-wavy",
+            "animations": 4
+          },
+          {
+            "id": "motion-circular-wavy",
+            "animations": 5
+          }
+        ],
+        "after": [
+          {
+            "id": "motion-linear-flat",
+            "animations": 0,
+            "visible": "visible",
+            "now": null
+          },
+          {
+            "id": "motion-circular-flat",
+            "animations": 0,
+            "visible": "visible",
+            "now": null
+          },
+          {
+            "id": "motion-linear-wavy",
+            "animations": 0,
+            "visible": "visible",
+            "now": null
+          },
+          {
+            "id": "motion-circular-wavy",
+            "animations": 0,
+            "visible": "visible",
+            "now": null
+          }
+        ],
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "PI10-partial-linear-contain",
+              "samples": 122
+            },
+            {
+              "rule": "PI10-partial-wavy-contain",
+              "samples": 122
+            },
+            {
+              "rule": "PI10-circle-width",
+              "samples": 122
+            },
+            {
+              "rule": "PI10-wave-circle-width",
+              "samples": 122
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 11,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "resumed": [
+          2,
+          4,
+          4,
+          5
+        ]
+      },
+      "overlayUnknown": null,
+      "overlayNestedNow": "80",
+      "overlayHit": true,
+      "overlayClosed": 1,
+      "nextHydrated": {
+        "initial": "40",
+        "complete": "100",
+        "unknown": null
+      },
+      "stream": {
+        "now": "65",
+        "rect": {
+          "x": 116,
+          "y": 1439.6666259765625,
+          "width": 768,
+          "height": 10,
+          "top": 1439.6666259765625,
+          "right": 884,
+          "bottom": 1449.6666259765625,
+          "left": 116
+        },
+        "active": "rgb(205, 192, 236)"
+      },
+      "logs": [],
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/progress-indicator/videos/firefox-finite/page@bded7d2fa26676a95892c274a2412b0b.webm",
+      "nextNoJs": [
+        {
+          "name": "flat linear progress",
+          "now": "35",
+          "rect": {
+            "x": 116,
+            "y": 364.1333312988281,
+            "width": 768,
+            "height": 4,
+            "top": 364.1333312988281,
+            "right": 884,
+            "bottom": 368.1333312988281,
+            "left": 116
+          }
+        },
+        {
+          "name": "flat circular progress",
+          "now": "35",
+          "rect": {
+            "x": 116,
+            "y": 390.33331298828125,
+            "width": 40,
+            "height": 40,
+            "top": 390.33331298828125,
+            "right": 156,
+            "bottom": 430.33331298828125,
+            "left": 116
+          }
+        },
+        {
+          "name": "flat circular loading",
+          "now": null,
+          "rect": {
+            "x": 180,
+            "y": 390.33331298828125,
+            "width": 40,
+            "height": 40,
+            "top": 390.33331298828125,
+            "right": 220,
+            "bottom": 430.33331298828125,
+            "left": 180
+          }
+        },
+        {
+          "name": "flat thick circular progress",
+          "now": "60",
+          "rect": {
+            "x": 244,
+            "y": 390.33331298828125,
+            "width": 40,
+            "height": 40,
+            "top": 390.33331298828125,
+            "right": 284,
+            "bottom": 430.33331298828125,
+            "left": 244
+          }
+        },
+        {
+          "name": "flat thick linear loading",
+          "now": null,
+          "rect": {
+            "x": 116,
+            "y": 454.1333312988281,
+            "width": 768,
+            "height": 8,
+            "top": 454.1333312988281,
+            "right": 884,
+            "bottom": 462.1333312988281,
+            "left": 116
+          }
+        },
+        {
+          "name": "wavy linear progress",
+          "now": "35",
+          "rect": {
+            "x": 116,
+            "y": 533.566650390625,
+            "width": 768,
+            "height": 10,
+            "top": 533.566650390625,
+            "right": 884,
+            "bottom": 543.566650390625,
+            "left": 116
+          }
+        },
+        {
+          "name": "wavy circular progress",
+          "now": "35",
+          "rect": {
+            "x": 116,
+            "y": 562.7666625976562,
+            "width": 48,
+            "height": 48,
+            "top": 562.7666625976562,
+            "right": 164,
+            "bottom": 610.7666625976562,
+            "left": 116
+          }
+        },
+        {
+          "name": "wavy circular loading",
+          "now": null,
+          "rect": {
+            "x": 188,
+            "y": 562.7666625976562,
+            "width": 48,
+            "height": 48,
+            "top": 562.7666625976562,
+            "right": 236,
+            "bottom": 610.7666625976562,
+            "left": 188
+          }
+        },
+        {
+          "name": "wavy thick circular progress",
+          "now": "60",
+          "rect": {
+            "x": 260,
+            "y": 562.7666625976562,
+            "width": 48,
+            "height": 48,
+            "top": 562.7666625976562,
+            "right": 308,
+            "bottom": 610.7666625976562,
+            "left": 260
+          }
+        },
+        {
+          "name": "wavy thick linear loading",
+          "now": null,
+          "rect": {
+            "x": 116,
+            "y": 631.566650390625,
+            "width": 768,
+            "height": 14,
+            "top": 631.566650390625,
+            "right": 884,
+            "bottom": 645.566650390625,
+            "left": 116
+          }
+        },
+        {
+          "name": "Controlled circular progress",
+          "now": "40",
+          "rect": {
+            "x": 188,
+            "y": 760.5999755859375,
+            "width": 48,
+            "height": 48,
+            "top": 760.5999755859375,
+            "right": 236,
+            "bottom": 808.5999755859375,
+            "left": 188
+          }
+        },
+        {
+          "name": "Controlled linear progress",
+          "now": "40",
+          "rect": {
+            "x": 116,
+            "y": 831.4000244140625,
+            "width": 768,
+            "height": 10,
+            "top": 831.4000244140625,
+            "right": 884,
+            "bottom": 841.4000244140625,
+            "left": 116
+          }
+        },
+        {
+          "name": "RTL progress",
+          "now": "30",
+          "rect": {
+            "x": 116,
+            "y": 1012.2333374023438,
+            "width": 768,
+            "height": 4,
+            "top": 1012.2333374023438,
+            "right": 884,
+            "bottom": 1016.2333374023438,
+            "left": 116
+          }
+        },
+        {
+          "name": "Empty progress",
+          "now": "0",
+          "rect": {
+            "x": 116,
+            "y": 1102.066650390625,
+            "width": 768,
+            "height": 4,
+            "top": 1102.066650390625,
+            "right": 884,
+            "bottom": 1106.066650390625,
+            "left": 116
+          }
+        },
+        {
+          "name": "Complete progress",
+          "now": "100",
+          "rect": {
+            "x": 116,
+            "y": 1122.066650390625,
+            "width": 768,
+            "height": 4,
+            "top": 1122.066650390625,
+            "right": 884,
+            "bottom": 1126.066650390625,
+            "left": 116
+          }
+        },
+        {
+          "name": "Custom range",
+          "now": "25",
+          "rect": {
+            "x": 116,
+            "y": 1142.066650390625,
+            "width": 768,
+            "height": 4,
+            "top": 1142.066650390625,
+            "right": 884,
+            "bottom": 1146.066650390625,
+            "left": 116
+          }
+        }
+      ]
+    },
+    "webkit": {
+      "version": "27.2",
+      "hidden": [
+        {
+          "id": "hidden-progress",
+          "hidden": true,
+          "display": "inline-block",
+          "rect": {
+            "x": 45,
+            "y": 228.234375,
+            "width": 910,
+            "height": 4,
+            "top": 228.234375,
+            "right": 955,
+            "bottom": 232.234375,
+            "left": 45
+          }
+        },
+        {
+          "id": "hidden-native",
+          "hidden": true,
+          "display": "none",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        }
+      ],
+      "ranges": [
+        {
+          "id": "range-0",
+          "now": "15",
+          "min": "10",
+          "max": "20",
+          "indeterminate": "false",
+          "root": {
+            "x": 24,
+            "y": 413.234375,
+            "width": 952,
+            "height": 4,
+            "top": 413.234375,
+            "right": 976,
+            "bottom": 417.234375,
+            "left": 24
+          },
+          "active": {
+            "x": 24,
+            "y": 413.234375,
+            "width": 476,
+            "height": 4,
+            "top": 413.234375,
+            "right": 500,
+            "bottom": 417.234375,
+            "left": 24
+          }
+        },
+        {
+          "id": "range-1",
+          "now": "20",
+          "min": "10",
+          "max": "20",
+          "indeterminate": "false",
+          "root": {
+            "x": 24,
+            "y": 441.234375,
+            "width": 952,
+            "height": 4,
+            "top": 441.234375,
+            "right": 976,
+            "bottom": 445.234375,
+            "left": 24
+          },
+          "active": {
+            "x": 24,
+            "y": 441.234375,
+            "width": 952,
+            "height": 4,
+            "top": 441.234375,
+            "right": 976,
+            "bottom": 445.234375,
+            "left": 24
+          }
+        },
+        {
+          "id": "range-2",
+          "now": "10",
+          "min": "10",
+          "max": "20",
+          "indeterminate": "false",
+          "root": {
+            "x": 24,
+            "y": 469.234375,
+            "width": 952,
+            "height": 4,
+            "top": 469.234375,
+            "right": 976,
+            "bottom": 473.234375,
+            "left": 24
+          },
+          "active": {
+            "x": 24,
+            "y": 469.234375,
+            "width": 0,
+            "height": 0,
+            "top": 469.234375,
+            "right": 24,
+            "bottom": 469.234375,
+            "left": 24
+          }
+        },
+        {
+          "id": "range-3",
+          "now": "0",
+          "min": "-10",
+          "max": "10",
+          "indeterminate": "false",
+          "root": {
+            "x": 24,
+            "y": 497.234375,
+            "width": 952,
+            "height": 4,
+            "top": 497.234375,
+            "right": 976,
+            "bottom": 501.234375,
+            "left": 24
+          },
+          "active": {
+            "x": 24,
+            "y": 497.234375,
+            "width": 476,
+            "height": 4,
+            "top": 497.234375,
+            "right": 500,
+            "bottom": 501.234375,
+            "left": 24
+          }
+        },
+        {
+          "id": "range-4",
+          "now": null,
+          "min": "0",
+          "max": "100",
+          "indeterminate": "true",
+          "root": {
+            "x": 24,
+            "y": 525.234375,
+            "width": 952,
+            "height": 4,
+            "top": 525.234375,
+            "right": 976,
+            "bottom": 529.234375,
+            "left": 24
+          },
+          "active": {
+            "x": 277.1668701171875,
+            "y": 525.234375,
+            "width": 572.0902099609375,
+            "height": 4,
+            "top": 525.234375,
+            "right": 849.257080078125,
+            "bottom": 529.234375,
+            "left": 277.1668701171875
+          }
+        },
+        {
+          "id": "range-5",
+          "now": null,
+          "min": "0",
+          "max": "100",
+          "indeterminate": "true",
+          "root": {
+            "x": 24,
+            "y": 553.234375,
+            "width": 952,
+            "height": 4,
+            "top": 553.234375,
+            "right": 976,
+            "bottom": 557.234375,
+            "left": 24
+          },
+          "active": {
+            "x": 277.1668701171875,
+            "y": 553.234375,
+            "width": 572.0902099609375,
+            "height": 4,
+            "top": 553.234375,
+            "right": 849.257080078125,
+            "bottom": 557.234375,
+            "left": 277.1668701171875
+          }
+        }
+      ],
+      "clickEvents": [
+        "progress-click"
+      ],
+      "tab": "after",
+      "finite": {
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "PI07-active-bounds",
+              "samples": 97
+            },
+            {
+              "rule": "PI07-linear-parent",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-linearx",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-lineary",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-linearwidth",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-linearheight",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-wavyx",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-wavyy",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-wavywidth",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-wavyheight",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-circularx",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-circulary",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-circularwidth",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-circularheight",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-circularWavyx",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-circularWavyy",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-circularWavywidth",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-circularWavyheight",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-neighborx",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-neighbory",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-neighborwidth",
+              "samples": 119
+            },
+            {
+              "rule": "PI07-stable-neighborheight",
+              "samples": 119
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 27,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "frames": 119,
+        "activeWidthPoses": 46,
+        "finalNow": "0",
+        "finalHidden": "hidden",
+        "styleCountBefore": 74,
+        "styleCountAfter": 74
+      },
+      "unknownNow": null,
+      "knownNow": "0",
+      "narrowParent": {
+        "x": 24,
+        "y": 149.15625,
+        "width": 40,
+        "height": 140
+      },
+      "rtl": "matrix(-1, 0, 0, 1, 0, 0)",
+      "reduced": {
+        "before": [
+          {
+            "id": "motion-linear-flat",
+            "animations": 2
+          },
+          {
+            "id": "motion-circular-flat",
+            "animations": 4
+          },
+          {
+            "id": "motion-linear-wavy",
+            "animations": 4
+          },
+          {
+            "id": "motion-circular-wavy",
+            "animations": 4
+          }
+        ],
+        "after": [
+          {
+            "id": "motion-linear-flat",
+            "animations": 0,
+            "visible": "visible",
+            "now": null
+          },
+          {
+            "id": "motion-circular-flat",
+            "animations": 0,
+            "visible": "visible",
+            "now": null
+          },
+          {
+            "id": "motion-linear-wavy",
+            "animations": 0,
+            "visible": "visible",
+            "now": null
+          },
+          {
+            "id": "motion-circular-wavy",
+            "animations": 0,
+            "visible": "visible",
+            "now": null
+          }
+        ],
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "PI10-partial-linear-contain",
+              "samples": 63
+            },
+            {
+              "rule": "PI10-partial-wavy-contain",
+              "samples": 63
+            },
+            {
+              "rule": "PI10-circle-width",
+              "samples": 63
+            },
+            {
+              "rule": "PI10-wave-circle-width",
+              "samples": 63
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 26,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "resumed": [
+          2,
+          4,
+          4,
+          4
+        ]
+      },
+      "overlayUnknown": null,
+      "overlayNestedNow": "80",
+      "overlayHit": true,
+      "overlayClosed": 1,
+      "nextHydrated": {
+        "initial": "40",
+        "complete": "100",
+        "unknown": null
+      },
+      "stream": {
+        "now": "65",
+        "rect": {
+          "x": 116,
+          "y": 1437.53125,
+          "width": 768,
+          "height": 10,
+          "top": 1437.53125,
+          "right": 884,
+          "bottom": 1447.53125,
+          "left": 116
+        },
+        "active": "rgb(205, 192, 236)"
+      },
+      "logs": [],
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/progress-indicator/videos/webkit-finite/page@c730582ac0e5a3cbd3b9da804dc89bf4.webm",
+      "nextNoJs": [
+        {
+          "name": "flat linear progress",
+          "now": "35",
+          "rect": {
+            "x": 116,
+            "y": 358.140625,
+            "width": 768,
+            "height": 4,
+            "top": 358.140625,
+            "right": 884,
+            "bottom": 362.140625,
+            "left": 116
+          }
+        },
+        {
+          "name": "flat circular progress",
+          "now": "35",
+          "rect": {
+            "x": 116,
+            "y": 383.3125,
+            "width": 40,
+            "height": 40,
+            "top": 383.3125,
+            "right": 156,
+            "bottom": 423.3125,
+            "left": 116
+          }
+        },
+        {
+          "name": "flat circular loading",
+          "now": null,
+          "rect": {
+            "x": 180,
+            "y": 383.3125,
+            "width": 40,
+            "height": 40,
+            "top": 383.3125,
+            "right": 220,
+            "bottom": 423.3125,
+            "left": 180
+          }
+        },
+        {
+          "name": "flat thick circular progress",
+          "now": "60",
+          "rect": {
+            "x": 244,
+            "y": 383.3125,
+            "width": 40,
+            "height": 40,
+            "top": 383.3125,
+            "right": 284,
+            "bottom": 423.3125,
+            "left": 244
+          }
+        },
+        {
+          "name": "flat thick linear loading",
+          "now": null,
+          "rect": {
+            "x": 116,
+            "y": 446.140625,
+            "width": 768,
+            "height": 8,
+            "top": 446.140625,
+            "right": 884,
+            "bottom": 454.140625,
+            "left": 116
+          }
+        },
+        {
+          "name": "wavy linear progress",
+          "now": "35",
+          "rect": {
+            "x": 116,
+            "y": 522.578125,
+            "width": 768,
+            "height": 10,
+            "top": 522.578125,
+            "right": 884,
+            "bottom": 532.578125,
+            "left": 116
+          }
+        },
+        {
+          "name": "wavy circular progress",
+          "now": "35",
+          "rect": {
+            "x": 116,
+            "y": 550.75,
+            "width": 48,
+            "height": 48,
+            "top": 550.75,
+            "right": 164,
+            "bottom": 598.75,
+            "left": 116
+          }
+        },
+        {
+          "name": "wavy circular loading",
+          "now": null,
+          "rect": {
+            "x": 188,
+            "y": 550.75,
+            "width": 48,
+            "height": 48,
+            "top": 550.75,
+            "right": 236,
+            "bottom": 598.75,
+            "left": 188
+          }
+        },
+        {
+          "name": "wavy thick circular progress",
+          "now": "60",
+          "rect": {
+            "x": 260,
+            "y": 550.75,
+            "width": 48,
+            "height": 48,
+            "top": 550.75,
+            "right": 308,
+            "bottom": 598.75,
+            "left": 260
+          }
+        },
+        {
+          "name": "wavy thick linear loading",
+          "now": null,
+          "rect": {
+            "x": 116,
+            "y": 618.578125,
+            "width": 768,
+            "height": 14,
+            "top": 618.578125,
+            "right": 884,
+            "bottom": 632.578125,
+            "left": 116
+          }
+        },
+        {
+          "name": "Controlled circular progress",
+          "now": "40",
+          "rect": {
+            "x": 188,
+            "y": 739.5625,
+            "width": 48,
+            "height": 48,
+            "top": 739.5625,
+            "right": 236,
+            "bottom": 787.5625,
+            "left": 188
+          }
+        },
+        {
+          "name": "Controlled linear progress",
+          "now": "40",
+          "rect": {
+            "x": 116,
+            "y": 809.390625,
+            "width": 768,
+            "height": 10,
+            "top": 809.390625,
+            "right": 884,
+            "bottom": 819.390625,
+            "left": 116
+          }
+        },
+        {
+          "name": "RTL progress",
+          "now": "30",
+          "rect": {
+            "x": 116,
+            "y": 986.203125,
+            "width": 768,
+            "height": 4,
+            "top": 986.203125,
+            "right": 884,
+            "bottom": 990.203125,
+            "left": 116
+          }
+        },
+        {
+          "name": "Empty progress",
+          "now": "0",
+          "rect": {
+            "x": 116,
+            "y": 1072.015625,
+            "width": 768,
+            "height": 4,
+            "top": 1072.015625,
+            "right": 884,
+            "bottom": 1076.015625,
+            "left": 116
+          }
+        },
+        {
+          "name": "Complete progress",
+          "now": "100",
+          "rect": {
+            "x": 116,
+            "y": 1090.015625,
+            "width": 768,
+            "height": 4,
+            "top": 1090.015625,
+            "right": 884,
+            "bottom": 1094.015625,
+            "left": 116
+          }
+        },
+        {
+          "name": "Custom range",
+          "now": "25",
+          "rect": {
+            "x": 116,
+            "y": 1108.015625,
+            "width": 768,
+            "height": 4,
+            "top": 1108.015625,
+            "right": 884,
+            "bottom": 1112.015625,
+            "left": 116
+          }
+        }
+      ]
+    }
+  },
+  "touch": {
+    "viewport": {
+      "innerWidth": 375,
+      "clientWidth": 375
+    },
+    "events": [
+      "progress-click"
+    ],
+    "now": "40",
+    "updated": "80"
+  },
+  "finishedAt": "2026-11-29T19:37:23.858Z"
+}

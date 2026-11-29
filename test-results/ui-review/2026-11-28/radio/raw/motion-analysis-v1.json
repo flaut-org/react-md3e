@@ -1,0 +1,339 @@
+[
+  {
+    "mode": "no-preference",
+    "frames": 64,
+    "duration": 1026.199999988079,
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "R07-root-x",
+          "samples": 64
+        },
+        {
+          "rule": "R07-root-y",
+          "samples": 64
+        },
+        {
+          "rule": "R07-root-width",
+          "samples": 64
+        },
+        {
+          "rule": "R07-root-height",
+          "samples": 64
+        },
+        {
+          "rule": "R07-ring-containment",
+          "samples": 64
+        },
+        {
+          "rule": "R07-ring-x",
+          "samples": 64
+        },
+        {
+          "rule": "R07-ring-y",
+          "samples": 64
+        },
+        {
+          "rule": "R07-ripple-containment",
+          "samples": 64
+        },
+        {
+          "rule": "R07-neighbor-y",
+          "samples": 64
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 44,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "rules": [
+      {
+        "id": "R07-root-x",
+        "kind": "range",
+        "target": "b",
+        "metric": "x",
+        "min": 37,
+        "max": 37
+      },
+      {
+        "id": "R07-root-y",
+        "kind": "range",
+        "target": "b",
+        "metric": "y",
+        "min": 269.34375,
+        "max": 269.34375
+      },
+      {
+        "id": "R07-root-width",
+        "kind": "range",
+        "target": "b",
+        "metric": "width",
+        "min": 48,
+        "max": 48
+      },
+      {
+        "id": "R07-root-height",
+        "kind": "range",
+        "target": "b",
+        "metric": "height",
+        "min": 48,
+        "max": 48
+      },
+      {
+        "id": "R07-ring-containment",
+        "kind": "containment",
+        "target": "ringB",
+        "boundary": "b"
+      },
+      {
+        "id": "R07-ring-x",
+        "kind": "range",
+        "target": "ringB",
+        "metric": "x",
+        "min": 51,
+        "max": 51
+      },
+      {
+        "id": "R07-ring-y",
+        "kind": "range",
+        "target": "ringB",
+        "metric": "y",
+        "min": 283.34375,
+        "max": 283.34375
+      },
+      {
+        "id": "R07-ripple-containment",
+        "kind": "containment",
+        "target": "ripple",
+        "boundary": "b"
+      },
+      {
+        "id": "R07-neighbor-y",
+        "kind": "range",
+        "target": "neighbor",
+        "metric": "y",
+        "min": 325.34375,
+        "max": 325.34375
+      }
+    ],
+    "shifts": [],
+    "focus": [
+      {
+        "time": 961.3999999761581,
+        "type": "focusin",
+        "target": "primary-b",
+        "related": ""
+      },
+      {
+        "time": 1294,
+        "type": "focusout",
+        "target": "primary-b",
+        "related": "primary-a"
+      },
+      {
+        "time": 1295.199999988079,
+        "type": "focusin",
+        "target": "primary-a",
+        "related": "primary-b"
+      },
+      {
+        "time": 1375.5,
+        "type": "focusout",
+        "target": "primary-a",
+        "related": "primary-b"
+      },
+      {
+        "time": 1376.5,
+        "type": "focusin",
+        "target": "primary-b",
+        "related": "primary-a"
+      },
+      {
+        "time": 1459.5999999642372,
+        "type": "focusout",
+        "target": "primary-b",
+        "related": "primary-a"
+      },
+      {
+        "time": 1460.699999988079,
+        "type": "focusin",
+        "target": "primary-a",
+        "related": "primary-b"
+      }
+    ],
+    "nativeFrames": 70
+  },
+  {
+    "mode": "reduce",
+    "frames": 63,
+    "duration": 1012.8000000119209,
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "R07-root-x",
+          "samples": 63
+        },
+        {
+          "rule": "R07-root-y",
+          "samples": 63
+        },
+        {
+          "rule": "R07-root-width",
+          "samples": 63
+        },
+        {
+          "rule": "R07-root-height",
+          "samples": 63
+        },
+        {
+          "rule": "R07-ring-containment",
+          "samples": 63
+        },
+        {
+          "rule": "R07-ring-x",
+          "samples": 63
+        },
+        {
+          "rule": "R07-ring-y",
+          "samples": 63
+        },
+        {
+          "rule": "R07-ripple-containment",
+          "samples": 0
+        },
+        {
+          "rule": "R07-neighbor-y",
+          "samples": 63
+        }
+      ],
+      "insufficient": [
+        {
+          "rule": "R07-ripple-containment",
+          "samples": 0
+        }
+      ],
+      "maxFrameGapMs": 40.80000001192093,
+      "truncated": false,
+      "samplingAdequate": false
+    },
+    "rules": [
+      {
+        "id": "R07-root-x",
+        "kind": "range",
+        "target": "b",
+        "metric": "x",
+        "min": 37,
+        "max": 37
+      },
+      {
+        "id": "R07-root-y",
+        "kind": "range",
+        "target": "b",
+        "metric": "y",
+        "min": 269.34375,
+        "max": 269.34375
+      },
+      {
+        "id": "R07-root-width",
+        "kind": "range",
+        "target": "b",
+        "metric": "width",
+        "min": 48,
+        "max": 48
+      },
+      {
+        "id": "R07-root-height",
+        "kind": "range",
+        "target": "b",
+        "metric": "height",
+        "min": 48,
+        "max": 48
+      },
+      {
+        "id": "R07-ring-containment",
+        "kind": "containment",
+        "target": "ringB",
+        "boundary": "b"
+      },
+      {
+        "id": "R07-ring-x",
+        "kind": "range",
+        "target": "ringB",
+        "metric": "x",
+        "min": 51,
+        "max": 51
+      },
+      {
+        "id": "R07-ring-y",
+        "kind": "range",
+        "target": "ringB",
+        "metric": "y",
+        "min": 283.34375,
+        "max": 283.34375
+      },
+      {
+        "id": "R07-ripple-containment",
+        "kind": "containment",
+        "target": "ripple",
+        "boundary": "b"
+      },
+      {
+        "id": "R07-neighbor-y",
+        "kind": "range",
+        "target": "neighbor",
+        "metric": "y",
+        "min": 325.34375,
+        "max": 325.34375
+      }
+    ],
+    "shifts": [],
+    "focus": [
+      {
+        "time": 944.1999999880791,
+        "type": "focusin",
+        "target": "primary-b",
+        "related": ""
+      },
+      {
+        "time": 1276.3999999761581,
+        "type": "focusout",
+        "target": "primary-b",
+        "related": "primary-a"
+      },
+      {
+        "time": 1277.7999999523163,
+        "type": "focusin",
+        "target": "primary-a",
+        "related": "primary-b"
+      },
+      {
+        "time": 1360,
+        "type": "focusout",
+        "target": "primary-a",
+        "related": "primary-b"
+      },
+      {
+        "time": 1361.3999999761581,
+        "type": "focusin",
+        "target": "primary-b",
+        "related": "primary-a"
+      },
+      {
+        "time": 1442.699999988079,
+        "type": "focusout",
+        "target": "primary-b",
+        "related": "primary-a"
+      },
+      {
+        "time": 1443.8999999761581,
+        "type": "focusin",
+        "target": "primary-a",
+        "related": "primary-b"
+      }
+    ],
+    "nativeFrames": 64
+  }
+]

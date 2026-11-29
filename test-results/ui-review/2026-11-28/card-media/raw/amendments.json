@@ -1,0 +1,51 @@
+[
+  {
+    "revision": "v2",
+    "at": "2026-11-29T00:50:59.780Z",
+    "ids": [
+      "CM-03"
+    ],
+    "timing": "after library UI observation",
+    "trigger": "All three engines render explicit width400 height200 as320x200; equivalent native image with same presentation does the same.",
+    "correction": "Replace proportional-box expectation only for an explicit numeric height with native height behavior: height attribute remains200 CSSpx under full-width320 box; cover preserves source aspect ratio while cropping content. Consumer style height:auto requests responsive box ratio. Preserve v1 failures.",
+    "source": "HTML rendering attributes for embedded content and images; CSS Images3 object-fit4.5. No public responsive-height guarantee.",
+    "rerun": "Equivalent native peer; height:auto variant; pending/success/error/recovery unchanged; all3 engines."
+  },
+  {
+    "revision": "v2",
+    "at": "2026-11-29T00:50:59.780Z",
+    "ids": [
+      "CM-06",
+      "CM-07"
+    ],
+    "timing": "after library UI observation",
+    "trigger": "Axe scrollable-region-focusable targets diagnostic .scroll-parent, not CardMedia.",
+    "correction": "New immutable harness-v2 adds tabIndex=0, role=region and accessible name to caller-owned scrolling div. No product/test/baseline changes; retain original axe failures.",
+    "source": "Axe scrollable-region-focusable, native caller-owned scrolling region.",
+    "rerun": "All3 engine axe scan on corrected fixture, manual names/keyboard unchanged."
+  },
+  {
+    "revision": "v3",
+    "at": "2026-11-29T00:56:59.744Z",
+    "ids": [
+      "CM-07"
+    ],
+    "timing": "after observation",
+    "trigger": "WebKit rounded transparent corner elementFromPoint returned IMG while Chrome/Firefox did not.",
+    "correction": "The additional diagnostic no-corner-hit assertion was overbroad for passive/native image semantics. Both direct CardMedia and equivalent bare native overflow:hidden/border-radius CSS receive identical WebKit corner clicks and both paint rounded edges. Original failure retained; no own nonrectangular hit contract was promised.",
+    "source": "Native image and bare CSS comparison in raw/corner-controls.json; viewed images/webkit-corner-native-control.png. Parent Surface lead disclosed after own observation and before control; own native comparison executed.",
+    "rerun": "Three engines actual corner click/native controls completed. Media own default passive behavior unchanged."
+  },
+  {
+    "revision": "v3-limit",
+    "at": "2026-11-29T00:56:59.744Z",
+    "ids": [
+      "CM-07"
+    ],
+    "timing": "after native video viewing",
+    "trigger": "Firefox native-resize video frame0.8s shows heading but omits media+content despite complete paired geometry.",
+    "correction": "No criterion relaxation: retain raw frame and mark continuous Firefox paint during caller-owned resize UNVERIFIED. Screenshot-free bare-native repeat with3 toggles showed intermediate images in viewed frames; original single frame did not reproduce. Recorder/platform vs paint cause unresolved, no component defect assigned.",
+    "source": "images/firefox-native-0.8.png, raw/firefox-clean-normal-resize.json, firefox-native-paint-control.mjs, raw/firefox-paint-control.json and viewed controls",
+    "rerun": "Bounded3-toggle equivalent native repeat completed; further independent capture pipeline needed to settle original one-off."
+  }
+]

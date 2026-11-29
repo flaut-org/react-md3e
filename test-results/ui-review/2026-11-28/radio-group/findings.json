@@ -1,0 +1,281 @@
+[
+  {
+    "id": "RG-F001",
+    "component": "RadioGroup",
+    "title": "Uncontrolled RadioGroup diverges from native inputs and FormData after form reset",
+    "category": "bug",
+    "severity": "high",
+    "priority": "P1",
+    "confidence": "confirmed",
+    "description": "After editing an uncontrolled group initialized with defaultValue=a, a real native reset button restores its hidden inputs and submitted value to a while the visible dot and aria-checked remain on b after350 ms. The adjacent bare native group correctly restores a. This can submit a value different from the displayed choice.",
+    "steps": [
+      "Open the owned harness.html?case=reset using the built public package.",
+      "Click the visible Option B and Native B controls.",
+      "Click the Reset form button and wait350 ms.",
+      "Compare the visible selected option/aria-checked with hidden input checkedness and new FormData(main-form)."
+    ],
+    "expected": "Uncontrolled visible, ARIA, native checkedness and FormData restore the initial default a; ordinary reset does not emit an extra change callback.",
+    "actual": "All 3 engines retain visible/ARIA b but native input and FormData reset to a. Bare native group restores a. Form onReset fires and no extra onChange hides the discrepancy.",
+    "environment": "macOS arm64; Node 26.13.1; Playwright 1.64.1; built package at HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2. Desktop1000×900 unless stated. Firefox uses isolated CFFIXED_USER_HOME app-data workaround from agent brief.",
+    "invariantIds": [
+      "RG-01",
+      "RG-05"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/input.html#the-input-element",
+        "note": "Living Standard last updated 2026-11-27; reset restores native checkedness to default checkedness. Accepted uncontrolled defaultValue and real-form contract makes visible/native/value consistency a derived requirement; controlled application ownership exempt."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/radio.md",
+        "note": "Audit HEAD public contract: group state ownership, real native forms, one tab stop, restrictions and controlled/uncontrolled values."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/radio-group/proof-reset.png",
+      "test-results/ui-review/2026-11-28/radio-group/chromium-native-reset.png",
+      "test-results/ui-review/2026-11-28/radio-group/results-all.json",
+      "test-results/ui-review/2026-11-28/radio-group/run-audit.mjs",
+      "test-results/ui-review/2026-11-28/radio-group/harness-v3.tsx"
+    ],
+    "rootCause": "The adapter state and visible accessibility state are not synchronized with native reset checkedness. Exact internal repair attribution is unknown.",
+    "suggestedSolution": "Handle native reset for uncontrolled RadioGroup state, preserve canceled-reset semantics and retain application ownership for controlled groups.",
+    "acceptanceCriteria": [
+      "After editing then native reset button/form.reset(), visible/ARIA/native state and FormData agree with the initial default.",
+      "Empty initial uncontrolled state also resets coherently.",
+      "Reset does not fabricate a selection onChange or override controlled consumer state.",
+      "Native/disabled/external-form reset behavior remains consistent in Chromium, Firefox and WebKit."
+    ],
+    "regressionRecommendations": [
+      "Add group-level native reset tests using real editing and native reset, visible+ARIA+checked+FormData assertions and a bare native comparison.",
+      "Independently reverify the retained RG-v1 contract after a fix."
+    ],
+    "affectedComponents": [
+      "RadioGroup",
+      "Radio"
+    ],
+    "dedupeGroup": "uncontrolled-native-form-reset-state"
+  },
+  {
+    "id": "RG-F002",
+    "component": "RadioGroup",
+    "title": "RadioGroup re-entry focuses an unchecked read-only radio instead of the selected value",
+    "category": "accessibility",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Arrow navigation can focus a read-only option without changing the checked value. After leaving with Tab and returning with Shift+Tab, the group re-enters that unchecked read-only option instead of its checked option. The documented checked-entry path is broken in all 3 engines.",
+    "steps": [
+      "Open focus-harness.html?case=keyboard with ordinary A/B, read-only RO and disabled D.",
+      "Click the Before text field, then Tab into A.",
+      "Press ArrowDown to select B; press ArrowDown again to focus RO without selecting it.",
+      "Tab to the After text field, then Shift+Tab back."
+    ],
+    "expected": "Group re-entry goes to checked B, while RO remains unselected and unavailable for selection.",
+    "actual": "Focus returns to unchecked RO; B remains the sole visible/ARIA/native selection. A350 ms settled image and focus trace confirm this is not a fading selection mark.",
+    "environment": "macOS arm64; Node 26.13.1; Playwright 1.64.1; built package at HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2. Desktop1000×900 unless stated. Firefox uses isolated CFFIXED_USER_HOME app-data workaround from agent brief.",
+    "invariantIds": [
+      "RG-06"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/radio-button/accessibility",
+        "note": "Exact article loaded 200 in Chromium 2026-11-28; selected radio receives group entry focus; empty reverse entry differs from APG but is not this case."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/radio.md",
+        "note": "Audit HEAD public contract: group state ownership, real native forms, one tab stop, restrictions and controlled/uncontrolled values."
+      },
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/radio/",
+        "note": "Loaded 2026-11-28; checked radio is the group entry target. Empty-group reverse-entry variation does not apply."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/radio-group/proof-reentry.png",
+      "test-results/ui-review/2026-11-28/radio-group/chromium-reentry-settled.png",
+      "test-results/ui-review/2026-11-28/radio-group/focus-controls.json",
+      "test-results/ui-review/2026-11-28/radio-group/followups.json",
+      "test-results/ui-review/2026-11-28/radio-group/focus-harness.html",
+      "test-results/ui-review/2026-11-28/radio-group/harness-v4.tsx"
+    ],
+    "rootCause": "Roving entry target remains the last focused read-only item although checked group value remains b. Exact internal repair attribution is unknown.",
+    "suggestedSolution": "Restore the checked option as the sequential group entry target on exit without making read-only options selectable.",
+    "acceptanceCriteria": [
+      "With B checked and RO merely focused, actual Tab exit then Shift+Tab entry focuses B.",
+      "The inverse entry direction and pointer-first entry/exit retain one eligible group tab stop.",
+      "RO stays immutable and disabled items remain skipped.",
+      "All 3 engines pass with equivalent eligible external controls, respecting native macOS tab preferences."
+    ],
+    "regressionRecommendations": [
+      "Assert actual focus after Tab/Shift+Tab with fresh pointer-first and keyboard-first consumers.",
+      "Retain a checked B/read-only RO discriminator; tabindex counts alone cannot cover this contract."
+    ],
+    "affectedComponents": [
+      "RadioGroup",
+      "Radio"
+    ],
+    "dedupeGroup": "radio-readonly-checked-reentry"
+  },
+  {
+    "id": "RG-F003",
+    "component": "RadioGroup",
+    "title": "RadioGroup remains editable inside a disabled fieldset",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Outside the first legend of a disabled native fieldset, hidden radio inputs are effectively disabled and omitted from FormData, but the visible controls still change selection and invoke the group callback. A bare native disabled radio ignores the same real pointer input; the legitimate first-legend exception works.",
+    "steps": [
+      "Open harness.html?case=fieldset.",
+      "Outside the first legend, click visible Option B in the disabled-fieldset group.",
+      "Focus the visible Option C and press Space.",
+      "Compare callback log, visible/ARIA/native checkedness, :disabled and FormData with the bare disabled native radios; separately select the first-legend group."
+    ],
+    "expected": "Outside the first legend, disabled fieldset blocks selection/callback and native submission; first-legend controls remain usable.",
+    "actual": "All 3 engines allow visible selection and callbacks while associated inputs match :disabled and the group is omitted from FormData. Bare native disabled B stays unchecked with zero change callbacks after real mouse input. First-legend component/native controls accept and submit selection as allowed.",
+    "environment": "macOS arm64; Node 26.13.1; Playwright 1.64.1; built package at HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2. Desktop1000×900 unless stated. Firefox uses isolated CFFIXED_USER_HOME app-data workaround from agent brief.",
+    "invariantIds": [
+      "RG-03",
+      "RG-05"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#enabling-and-disabling-form-controls:-the-disabled-attribute",
+        "note": "Living Standard last updated 2026-11-27; disabled fieldset disables descendant form controls except first legend subtree."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/radio.md",
+        "note": "Audit HEAD public contract: group state ownership, real native forms, one tab stop, restrictions and controlled/uncontrolled values."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/radio-group/proof-fieldset.png",
+      "test-results/ui-review/2026-11-28/radio-group/chromium-fieldset-settled.png",
+      "test-results/ui-review/2026-11-28/radio-group/followups.json",
+      "test-results/ui-review/2026-11-28/radio-group/results-all.json",
+      "test-results/ui-review/2026-11-28/radio-group/harness-v3.tsx"
+    ],
+    "rootCause": "Effective native fieldset disabledness is not reflected in visible custom-control activation guards. Exact internal repair attribution is unknown.",
+    "suggestedSolution": "Synchronize effective fieldset restrictions across custom radio activation, group callbacks, accessibility/presentation and native inputs, respecting the first-legend exception.",
+    "acceptanceCriteria": [
+      "Real pointer, label and Space/arrow activation outside first legend cannot change selection or invoke onChange while the fieldset is disabled.",
+      "FormData omission and accessible disabled state agree with visual behavior.",
+      "First-legend controls remain usable; removing disabled restores ordinary behavior."
+    ],
+    "regressionRecommendations": [
+      "Add native fieldset integration with real input/callback/FormData outcomes and bare native controls.",
+      "Independently reverify explicit group disabled/readOnly, fieldset disable, dynamic enable and first-legend exceptions."
+    ],
+    "affectedComponents": [
+      "RadioGroup",
+      "Radio"
+    ],
+    "dedupeGroup": "native-fieldset-custom-control-disabledness"
+  },
+  {
+    "id": "RG-F004",
+    "component": "RadioGroup",
+    "title": "RadioGroup default layout CSS overrides its accepted native hidden prop",
+    "category": "API inconsistency",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "RadioGroup accepts native div hidden, but its default display:flex rule leaves a hidden group rendered and keyboard reachable. No consumer display override is present; an equivalent native hidden div is not rendered.",
+    "steps": [
+      "Open harness.html?case=hidden.",
+      "Observe the RadioGroup despite hidden=true.",
+      "Compare computed display/client rectangles with the bare hidden div.",
+      "Move from the preceding eligible control with Tab and inspect focus."
+    ],
+    "expected": "Ordinary hidden RadioGroup has no rendered box and its options are not in sequential focus, as with a bare hidden div. Deliberate consumer display overrides are outside this reproduction.",
+    "actual": "All 3 engines show display:flex, one rendered rectangle, and Tab reaches main-a. The bare native hidden div has display:none and zero rectangles.",
+    "environment": "macOS arm64; Node 26.13.1; Playwright 1.64.1; built package at HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2. Desktop1000×900 unless stated. Firefox uses isolated CFFIXED_USER_HOME app-data workaround from agent brief.",
+    "invariantIds": [
+      "RG-11"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Loaded 2026-11-28; ordinary hidden means not rendered. Explicit warning that author display CSS can cancel hidden supports preserving accepted semantics in component default CSS. Deliberate consumer display override not used."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/radio.md",
+        "note": "Audit HEAD public contract: group state ownership, real native forms, one tab stop, restrictions and controlled/uncontrolled values."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/radio-group/proof-hidden.png",
+      "test-results/ui-review/2026-11-28/radio-group/chromium-hidden.png",
+      "test-results/ui-review/2026-11-28/radio-group/results-all.json",
+      "test-results/ui-review/2026-11-28/radio-group/harness-v3.tsx"
+    ],
+    "rootCause": "The default extracted RadioGroup display:flex rule overrides the browser hidden styling; no explicit hidden-state styling preserves the accepted div contract.",
+    "suggestedSolution": "Preserve ordinary native hidden semantics in RadioGroup default CSS while retaining explicit consumer style control and distinguishing hidden=until-found where supported.",
+    "acceptanceCriteria": [
+      "hidden=true produces no rendered group or sequentially reachable radio in all 3 engines.",
+      "hidden=false restores row/column layout, names and interaction.",
+      "A bare native div control is retained in regression evidence; explicit consumer display overrides are not misclassified."
+    ],
+    "regressionRecommendations": [
+      "Test accepted native visibility props behaviorally with a bare intrinsic control, screenshots and real focus navigation.",
+      "Consolidate with other verified default-CSS hidden failures, listing this group root separately from Radio leaf evidence."
+    ],
+    "affectedComponents": [
+      "RadioGroup"
+    ],
+    "dedupeGroup": "native-hidden-default-display"
+  },
+  {
+    "id": "RG-F005",
+    "component": "RadioGroup",
+    "title": "RadioGroup selection dots keep a finite fade under reduced motion",
+    "category": "specification deviation",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "The shared Radio selection dot still performs its150 ms opacity transition under prefers-reduced-motion:reduce in both motion schemes. The library explicitly promises finite transitions are disabled. This is a documented-contract deviation, not a claim that every opacity fade violates WCAG.",
+    "steps": [
+      "Use harness.html?case=controlled&motion=expressive in a browser context with reducedMotion=reduce.",
+      "Arm rAF sampling and native video before choosing Option B.",
+      "Inspect actual intermediate ::after opacity and the preference-aware CSS control.",
+      "Repeat standard motion and all 3 engines."
+    ],
+    "expected": "Under the library reduce contract, the finite selection effect commits without an opacity interpolation; input state and geometry still work.",
+    "actual": "After the formal RG-14 amendment, all 6 reruns have matchMedia=true and8(Chromium)/17(Firefox)/9(WebKit) actual intermediate opacity samples, while an equivalent preference-aware CSS control has zero. Native video frames show the fade. Group/target rectangles remain stable in adequately sampled runs.",
+    "environment": "macOS arm64; Node 26.13.1; Playwright 1.64.1; built package at HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2. Desktop1000×900 unless stated. Firefox uses isolated CFFIXED_USER_HOME app-data workaround from agent brief. Both expressive and standard; prefers-reduced-motion:reduce.",
+    "invariantIds": [
+      "RG-14",
+      "RG-09"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/motion.md",
+        "note": "Explicit library adaptation: prefers-reduced-motion reduce disables finite transitions. This is not an assertion of a universal WCAG ban on opacity fades."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/radio-group/native-reduced-contact.png",
+      "test-results/ui-review/2026-11-28/radio-group/reduced-rerun.json",
+      "test-results/ui-review/2026-11-28/radio-group/amendments.json",
+      "test-results/ui-review/2026-11-28/radio-group/chromium-expressive-reduce-effects.json",
+      "test-results/ui-review/2026-11-28/radio-group/videos/chromium-expressive-reduce.webm"
+    ],
+    "rootCause": "Shared SelectionIndicator finite pseudo-element transition remains active in the reduced-media state; source specificity is a plausible mechanism, exact fix not verified.",
+    "suggestedSolution": "Make the shared finite selection effect honor the explicit reduced-motion contract with adequate selector specificity; retain static focus/selection feedback.",
+    "acceptanceCriteria": [
+      "All 3 engines and both motion schemes show zero finite dot-opacity interpolation under reduce with actual frame evidence.",
+      "Normal mode retains actual intermediate opacity, working selection and the retained spatial envelope.",
+      "Shared consumers are independently checked after the private presentation fix."
+    ],
+    "regressionRecommendations": [
+      "Measure actual pseudo-element opacity over real frames with a normal control and preference-aware reduced CSS discriminator.",
+      "Do not treat computed transition declarations or a static screenshot as proof; rerun shared Radio/List owners as relevant."
+    ],
+    "affectedComponents": [
+      "RadioGroup",
+      "Radio"
+    ],
+    "dedupeGroup": "shared-selection-indicator-reduced-motion"
+  }
+]

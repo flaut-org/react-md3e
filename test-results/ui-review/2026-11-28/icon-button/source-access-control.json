@@ -1,0 +1,117 @@
+{
+  "component": "IconButton",
+  "completedAt": "2026-11-28T22:17:14.777Z",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "outcome": "PASS — exact official source access; component verdict remains separate",
+  "controls": [
+    {
+      "requestedURL": "https://m3.material.io/components/icon-buttons/specs",
+      "status": 200,
+      "finalURL": "https://m3.material.io/components/icon-buttons/specs",
+      "accessedAt": "2026-11-28T19:56:01.052Z",
+      "access": "Original adequate real Chromium article rendering/reading reused. Exact Specs page loaded again only to discover actual linked tabs.",
+      "briefFacts": [
+        "Four color variants, five sizes, two shapes, three widths.",
+        "Round/square selected and pressed corner relationships and default/toggle color roles agree with the retained inventory.",
+        "XS/small targets are at least48dp; public web adaptation uses48CSSpx."
+      ],
+      "outcome": "Original geometry/role/motion constraints confirmed; successful component matrices not repeated."
+    },
+    {
+      "requestedURL": "https://m3.material.io/components/icon-buttons/guidelines",
+      "status": 200,
+      "finalURL": "https://m3.material.io/components/icon-buttons/guidelines",
+      "accessedAt": "2026-11-28T22:13:45.916Z",
+      "discoveredVia": "https://m3.material.io/components/icon-buttons/specs",
+      "linkText": "design_servicesGuidelines",
+      "access": "Actual article content rendered in Chromium after article-ready wait; body text independently read and source image viewed.",
+      "articleRendered": true,
+      "failedRequests": [],
+      "briefFacts": [
+        "Default icons use filled artwork; toggles use outlined/unselected and filled/selected artwork, or increased selected icon weight.",
+        "Icon meaning should communicate the action; consumer icon content remains application-owned.",
+        "Four style emphases and five size values agree with the prior measured matrix."
+      ],
+      "outcome": "Source read adequate; no unavailable-source claim retained for these exact pages."
+    },
+    {
+      "requestedURL": "https://m3.material.io/components/icon-buttons/accessibility",
+      "status": 200,
+      "finalURL": "https://m3.material.io/components/icon-buttons/accessibility",
+      "accessedAt": "2026-11-28T22:13:48.566Z",
+      "discoveredVia": "https://m3.material.io/components/icon-buttons/specs",
+      "linkText": "accessibility_newAccessibility",
+      "access": "Actual article content rendered in Chromium after article-ready wait; body text independently read and source image viewed.",
+      "articleRendered": true,
+      "failedRequests": [],
+      "briefFacts": [
+        "Meaningful icon/background contrast is at least3:1.",
+        "Tab focuses non-disabled actions; Enter and Space activate them.",
+        "Targets remain at least48px including nested composition; web action tooltips describe the action."
+      ],
+      "outcome": "Source read adequate; no unavailable-source claim retained for these exact pages."
+    },
+    {
+      "requestedURL": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+      "status": "ACCESSED",
+      "finalURL": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+      "accessedAt": "2026-11-28T22:11:02.669Z",
+      "revision": "Living Standard updated2026-11-27",
+      "briefFacts": [
+        "Ordinary Hidden state is unrendered.",
+        "CSS can override hiding; authors must preserve expected hidden styling."
+      ],
+      "outcome": "IB-15 explicitly excludes deliberate caller display overrides and until-found."
+    }
+  ],
+  "reconciliation": [
+    {
+      "invariantIds": [
+        "IB-01",
+        "IB-02",
+        "IB-03",
+        "IB-06",
+        "IB-07"
+      ],
+      "outcome": "Existing adequate measured size/target/state/color/corner/keyboard results agree with official Specs/Guidelines/Accessibility; no threshold or permitted expressive corner overshoot changed."
+    },
+    {
+      "invariantIds": [
+        "IB-14"
+      ],
+      "outcome": "Direct MD3 guideline strengthens existing consumer icon-artwork documentation proposal. General toggle artwork guidance applies across variants; standard variant exposes the consequence most clearly because its resting container is transparent."
+    },
+    {
+      "invariantIds": [
+        "IB-17"
+      ],
+      "outcome": "New low documentation proposal explains supported Tooltip composition for official web guidance. No automatic-tooltip API or runtime defect invented."
+    },
+    {
+      "invariantIds": [
+        "IB-15",
+        "IB-16"
+      ],
+      "outcome": "Ordinary hidden and native DOM forwarding applicability derived from public IconButton contract. No root-polymorphic div API is accepted."
+    }
+  ],
+  "delta": [
+    "Official linked Guidelines/Accessibility are accessible and independently read.",
+    "One newly confirmed native hidden defect; one additional Tooltip-composition documentation proposal; existing toggle-artwork proposal gains direct MD3 support."
+  ],
+  "inadequateAttempts": [
+    {
+      "artifacts": [
+        "official-guidelines-closure.txt",
+        "official-accessibility-closure.txt"
+      ],
+      "observation": "HTTP200 but181-character application shell sampled after1.8s.",
+      "disposition": "Loading/recorder timing limitation resolved by explicit article-ready wait; not source unavailability."
+    }
+  ],
+  "limits": [
+    "No Figma parity or complete official animation-frame parity claimed.",
+    "Original source-reference images/bodies stay local and are excluded from direct finding evidence.",
+    "Existing hardware/AT/zoom and unrelated Tooltip-lifecycle limits remain in summary."
+  ]
+}

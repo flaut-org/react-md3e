@@ -1,0 +1,231 @@
+{
+  "component": "List",
+  "slug": "list",
+  "reviewer": "/root/qa_list",
+  "overall": "FAIL",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "discoverySavedAt": "2026-11-28T21:59:42.935Z",
+  "firstUiCheckAt": "2026-11-28T22:03:17.806Z",
+  "completedAt": "2026-11-28T22:20:43.403936+00:00",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "os": "macOS arm64",
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/list/raw/behavior-results.json",
+        "test-results/ui-review/2026-11-28/list/raw/followup-results.json"
+      ],
+      "limits": "LST-11 / LIST-001 native hidden; selection/value/event scenarios pass"
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/list/raw/final-probes.json"
+      ],
+      "limits": "LST-04 / LIST-002 mouse-first stale entry; dynamic/filter/restriction controls pass"
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/list/images/chromium-hidden-isolated.png",
+        "test-results/ui-review/2026-11-28/list/raw/images-viewed.json"
+      ],
+      "limits": "Hidden content visibly renders; endpoints/grouping/focus/wrapping viewed; Figma/baselines unverified"
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/list/raw/motion-summary.json",
+        "test-results/ui-review/2026-11-28/list/raw/last-controls.json",
+        "test-results/ui-review/2026-11-28/list/images/native-motion-normal-contact.png",
+        "test-results/ui-review/2026-11-28/list/images/native-motion-reduced-contact.png"
+      ],
+      "limits": "LIST-003 radio dot fade under reduce; Chromium paired spatial geometry and normal native interpolation pass; other-engine intermediate motion unverified"
+    },
+    {
+      "category": "Layout stability",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/list/raw/motion-summary.json",
+        "test-results/ui-review/2026-11-28/list/raw/behavior-results.json"
+      ],
+      "limits": "Scoped row/root fixed geometry, paired2px gaps, wrapping/resize/scroll; no subframe claim"
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/list/raw/chromium-axe.json",
+        "test-results/ui-review/2026-11-28/list/raw/firefox-axe.json",
+        "test-results/ui-review/2026-11-28/list/raw/webkit-axe.json",
+        "test-results/ui-review/2026-11-28/list/raw/final-probes.json"
+      ],
+      "limits": "LIST-001 hidden exposure + LIST-002 tab order; three scoped host axe scans zero; AT unverified"
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/list/raw/final-probes.json",
+        "test-results/ui-review/2026-11-28/list/raw/webkit-reverse-native-control.json"
+      ],
+      "limits": "Forward mouse-first defect all3; reverse defect Chromium/Firefox; native WebKit reverse mouse control isolated"
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/list/raw/motion-summary.json",
+        "test-results/ui-review/2026-11-28/list/raw/last-controls.json"
+      ],
+      "limits": "Chromium emulated390px single/multiple/readOnly/disabled; physical devices/mobile engines unverified"
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/list/raw/behavior-results.json"
+      ],
+      "limits": "240px parent/390→320viewport/200%root type/scroll/reflow within scoped ordinary prose"
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/list/raw/behavior-results.json",
+        "test-results/ui-review/2026-11-28/list/raw/followup-results.json"
+      ],
+      "limits": "Native hidden fails; nested List/Dialog/Popover/ref/native events/form boundary controls pass; overlay matrix Chromium only"
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/list/raw/theme-probe.json",
+        "test-results/ui-review/2026-11-28/list/raw/theme-contrast.json",
+        "test-results/ui-review/2026-11-28/list/images/native-theme-unsnapped-contact.png"
+      ],
+      "limits": "Light/dark/system/forest endpoints pass; LST-13 transient contrast policy remains open, no persistent dark defect"
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/list/raw/rtl-boundary.json",
+        "test-results/ui-review/2026-11-28/list/raw/behavior-results.json",
+        "test-results/ui-review/2026-11-28/list/images/chromium-rtl-localized-keyboard.png"
+      ],
+      "limits": "Arabic selected entry/Down/End/Space and logical start slot/filtered boundaries Chromium; all3 darkRTL constraints; other-engine Arabic keyboard unverified"
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/list/raw/server-probes.json",
+        "test-results/ui-review/2026-11-28/list/raw/followup-results.json",
+        "test-results/ui-review/2026-11-28/list/images/production-nojs.png"
+      ],
+      "limits": "Scoped production pre-JS styling/hydrated selection, normal streamed reveal; public native server render; no CI claim"
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/list/raw/server-probes.json",
+        "test-results/ui-review/2026-11-28/list/raw/followup-results.json"
+      ],
+      "limits": "Passive emitted boundary/server-page public import/production streaming; no full package graph or raw react-server client-reference interpretation claim"
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/list/raw/behavior-results.json",
+        "test-results/ui-review/2026-11-28/list/raw/final-probes.json"
+      ],
+      "limits": "Native hidden and mouse-first forward focus defects in actual3engines; positive finite core matrix; not full Cartesian coverage"
+    }
+  ],
+  "findingsCount": 3,
+  "findingCountsByConfidence": {
+    "confirmed": 3,
+    "investigation": 0,
+    "proposal": 0
+  },
+  "findingCountsBySeverity": {
+    "medium": 2,
+    "low": 1
+  },
+  "methodologyGaps": [
+    "Initial diagnostic counted disabled tabindex attributes instead of actual sequential focus; native controls corrected the oracle.",
+    "macOS WebKit native Tab and reverse-mouse-focus behavior require equivalent bare controls.",
+    "Explicit disablePadding and React streamed hidden-segment reveal must inform SSR expectations.",
+    "Changing an uncontrolled diagnostic defaultValue produced fixture warnings; immutable v2 pins initial default.",
+    "Element screenshots can temporarily change native video capture; no-screenshot native control required.",
+    "Bundled Playwright FFmpeg lacks fps/tile; native browser canvas decoder used for inspected contact sheets.",
+    "Existing List tests lack pointer-first entry, accepted hidden attribute, radio pseudo reduced-motion and paired spatial requirements; no List registry IDs found."
+  ],
+  "unverified": [
+    "LST-13 theme-transition foreground/background contrast acceptance policy remains open; reproduced timing is not a persistent dark theme defect.",
+    "Intermediate normal/reduced spatial motion in Firefox/WebKit not executed.",
+    "Actual physical touch/mobile browsers, assistive technology and Safari/iOS not tested.",
+    "Full Figma parity, historical/canonical Linux baseline comparisons and human baseline signoff not performed.",
+    "Full CI/package graph validation and production performance benchmark not run by this component auditor.",
+    "Full ListItem action/expansion/slot audit belongs to separate owner; List exercised only parent integration.",
+    "Fixes and independent post-fix re-verification pending; no source fixes permitted."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/list/images/storybook-single.png",
+    "test-results/ui-review/2026-11-28/list/images/chromium-hidden-comparison.png",
+    "test-results/ui-review/2026-11-28/list/images/chromium-theme-avatar-dark.png",
+    "test-results/ui-review/2026-11-28/list/images/theme-original-avatar-static-no-preference-immediate.png",
+    "test-results/ui-review/2026-11-28/list/images/theme-original-avatar-static-no-preference-settled.png",
+    "test-results/ui-review/2026-11-28/list/images/chromium-focus.png",
+    "test-results/ui-review/2026-11-28/list/images/webkit-focus.png",
+    "test-results/ui-review/2026-11-28/list/images/chromium-dark-rtl-narrow.png",
+    "test-results/ui-review/2026-11-28/list/images/chromium-large-narrow.png",
+    "test-results/ui-review/2026-11-28/list/images/firefox-dark-rtl-narrow.png",
+    "test-results/ui-review/2026-11-28/list/images/webkit-dark-rtl-narrow.png",
+    "test-results/ui-review/2026-11-28/list/images/chromium-nested-overlay.png",
+    "test-results/ui-review/2026-11-28/list/images/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/list/images/native-motion-normal-contact.png",
+    "test-results/ui-review/2026-11-28/list/images/native-motion-reduced-contact.png",
+    "test-results/ui-review/2026-11-28/list/images/native-theme-original-contact.png",
+    "test-results/ui-review/2026-11-28/list/images/native-theme-060-control.png",
+    "test-results/ui-review/2026-11-28/list/images/focus-defect-chromium-delta-mouse-first.png",
+    "test-results/ui-review/2026-11-28/list/images/chromium-keyboard-focus-settled.png",
+    "test-results/ui-review/2026-11-28/list/images/storybook-forest-dark.png",
+    "test-results/ui-review/2026-11-28/list/images/native-theme-unsnapped-contact.png",
+    "test-results/ui-review/2026-11-28/list/images/chromium-hidden-isolated.png",
+    "test-results/ui-review/2026-11-28/list/images/firefox-hidden-isolated.png",
+    "test-results/ui-review/2026-11-28/list/images/webkit-hidden-isolated.png",
+    "test-results/ui-review/2026-11-28/list/images/focus-defect-webkit-alpha-mouse-first.png",
+    "test-results/ui-review/2026-11-28/list/images/firefox-keyboard-focus-settled.png",
+    "test-results/ui-review/2026-11-28/list/images/webkit-keyboard-focus-settled.png",
+    "test-results/ui-review/2026-11-28/list/images/chromium-touch.png",
+    "test-results/ui-review/2026-11-28/list/images/production-nojs.png",
+    "test-results/ui-review/2026-11-28/list/images/chromium-rtl-localized-keyboard.png"
+  ],
+  "artifacts": {
+    "initialInventory": "test-results/ui-review/2026-11-28/list/initial-inventory.md",
+    "report": "test-results/ui-review/2026-11-28/list/report.md",
+    "findings": "test-results/ui-review/2026-11-28/list/findings.json",
+    "primaryVisualEvidence": [
+      "test-results/ui-review/2026-11-28/list/images/chromium-hidden-isolated.png",
+      "test-results/ui-review/2026-11-28/list/images/focus-defect-webkit-alpha-mouse-first.png",
+      "test-results/ui-review/2026-11-28/list/images/focus-defect-chromium-delta-mouse-first.png",
+      "test-results/ui-review/2026-11-28/list/images/native-motion-reduced-contact.png"
+    ]
+  },
+  "baselineApproval": "UNVERIFIED — none generated or approved",
+  "notes": "Three confirmed findings; theme transition observation retained in report as open policy anomaly for separate ListItem owner, not fabricated issue."
+}

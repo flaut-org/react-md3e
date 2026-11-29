@@ -1,0 +1,1341 @@
+{
+  "at": "2026-11-28T20:32:01.042Z",
+  "cases": [
+    {
+      "browser": "chromium",
+      "case": "outside-only-veto",
+      "prevent": false,
+      "initial": {
+        "active": "alpha",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 165.30000001192093,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 165.5,
+            "focus": "trigger"
+          }
+        ]
+      },
+      "outside": {
+        "active": "BODY",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 165.30000001192093,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 165.5,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "pointerdown",
+            "prevented": false,
+            "time": 742.3000000119209,
+            "focus": "alpha"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "mousedown",
+            "prevented": false,
+            "time": 742.3000000119209,
+            "focus": "alpha"
+          }
+        ]
+      },
+      "arrow": {
+        "active": "BODY",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 165.30000001192093,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 165.5,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "pointerdown",
+            "prevented": false,
+            "time": 742.3000000119209,
+            "focus": "alpha"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "mousedown",
+            "prevented": false,
+            "time": 742.3000000119209,
+            "focus": "alpha"
+          }
+        ]
+      },
+      "escape": {
+        "active": "trigger",
+        "expanded": "false",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 165.30000001192093,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 165.5,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "pointerdown",
+            "prevented": false,
+            "time": 742.3000000119209,
+            "focus": "alpha"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "mousedown",
+            "prevented": false,
+            "time": 742.3000000119209,
+            "focus": "alpha"
+          },
+          {
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "prevented": false,
+            "time": 937.3000000119209,
+            "focus": "Menu root auditBefore controlMenu actionsAfter con"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "keydown",
+            "prevented": false,
+            "time": 937.3000000119209,
+            "focus": "Menu root auditBefore controlMenu actionsAfter con"
+          }
+        ]
+      },
+      "image": "chromium-outside-veto-false.png"
+    },
+    {
+      "browser": "chromium",
+      "case": "outside-only-veto",
+      "prevent": true,
+      "initial": {
+        "active": "alpha",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 99.5,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 99.5,
+            "focus": "trigger"
+          }
+        ]
+      },
+      "outside": {
+        "active": "alpha",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 99.5,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 99.5,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "pointerdown",
+            "prevented": false,
+            "time": 666.6000000238419,
+            "focus": "alpha"
+          }
+        ]
+      },
+      "arrow": {
+        "active": "disabled-item",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 99.5,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 99.5,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "pointerdown",
+            "prevented": false,
+            "time": 666.6000000238419,
+            "focus": "alpha"
+          }
+        ]
+      },
+      "escape": {
+        "active": "trigger",
+        "expanded": "false",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 99.5,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 99.5,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "pointerdown",
+            "prevented": false,
+            "time": 666.6000000238419,
+            "focus": "alpha"
+          },
+          {
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "prevented": true,
+            "time": 825.3000000119209,
+            "focus": "disabled-item"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "keydown",
+            "prevented": true,
+            "time": 825.3000000119209,
+            "focus": "disabled-item"
+          }
+        ]
+      },
+      "image": "chromium-outside-veto-prevent.png"
+    },
+    {
+      "browser": "chromium",
+      "case": "actual-outside-action",
+      "modal": "true",
+      "active": "trigger",
+      "expanded": "false",
+      "events": [
+        {
+          "kind": "triggerClick",
+          "time": 109.30000001192093,
+          "active": "trigger"
+        },
+        {
+          "kind": "openChange",
+          "next": true,
+          "type": "mousedown",
+          "prevented": false,
+          "time": 122,
+          "active": "trigger"
+        },
+        {
+          "kind": "close",
+          "reason": "clickAway",
+          "type": "pointerdown",
+          "prevented": false,
+          "time": 679.6000000238419,
+          "active": "menu"
+        },
+        {
+          "kind": "openChange",
+          "next": false,
+          "type": "pointerdown",
+          "prevented": false,
+          "time": 679.6999999880791,
+          "active": "menu"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "case": "actual-outside-action",
+      "modal": "false",
+      "active": "after",
+      "expanded": "false",
+      "events": [
+        {
+          "kind": "triggerClick",
+          "time": 109.69999998807907,
+          "active": "trigger"
+        },
+        {
+          "kind": "openChange",
+          "next": true,
+          "type": "mousedown",
+          "prevented": false,
+          "time": 123.30000001192093,
+          "active": "trigger"
+        },
+        {
+          "kind": "close",
+          "reason": "clickAway",
+          "type": "pointerdown",
+          "prevented": false,
+          "time": 675.8000000119209,
+          "active": "menu"
+        },
+        {
+          "kind": "openChange",
+          "next": false,
+          "type": "pointerdown",
+          "prevented": false,
+          "time": 675.8000000119209,
+          "active": "menu"
+        },
+        {
+          "kind": "outsideAction",
+          "time": 679.4000000357628,
+          "active": "after"
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "case": "tab-reason-veto",
+      "active": "after",
+      "expanded": "false",
+      "events": [
+        {
+          "kind": "triggerClick",
+          "time": 92.60000002384186,
+          "focus": "trigger"
+        },
+        {
+          "kind": "openChange",
+          "next": true,
+          "type": "click",
+          "prevented": false,
+          "time": 92.60000002384186,
+          "focus": "trigger"
+        },
+        {
+          "kind": "close",
+          "reason": "focusOut",
+          "type": "focusin",
+          "prevented": false,
+          "time": 658.1000000238419,
+          "focus": ""
+        },
+        {
+          "kind": "openChange",
+          "next": false,
+          "type": "focusin",
+          "prevented": false,
+          "time": 658.1000000238419,
+          "focus": ""
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "case": "documented-context-gap",
+      "right": {
+        "active": "trigger",
+        "expanded": "false",
+        "events": []
+      },
+      "keyboard": {
+        "active": "trigger",
+        "expanded": "false",
+        "events": []
+      }
+    },
+    {
+      "browser": "chromium",
+      "case": "rtl-submenu-keyboard",
+      "parentFocus": {
+        "active": "DIV",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 97,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 97,
+            "focus": "trigger"
+          }
+        ]
+      },
+      "childVisible": true,
+      "afterEscape": {
+        "active": "DIV",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 97,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 97,
+            "focus": "trigger"
+          }
+        ]
+      }
+    },
+    {
+      "browser": "chromium",
+      "case": "rsc-streamed-menu-operation",
+      "menu": "- menu \"Streamed menu\":\n  - menuitem \"Streamed command\"",
+      "closed": true,
+      "errors": []
+    },
+    {
+      "browser": "firefox",
+      "case": "outside-only-veto",
+      "prevent": false,
+      "initial": {
+        "active": "alpha",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 435,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 435,
+            "focus": "trigger"
+          }
+        ]
+      },
+      "outside": {
+        "active": "BODY",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 435,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 435,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "pointerdown",
+            "prevented": false,
+            "time": 1038,
+            "focus": "alpha"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "mousedown",
+            "prevented": false,
+            "time": 1038,
+            "focus": "alpha"
+          }
+        ]
+      },
+      "arrow": {
+        "active": "BODY",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 435,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 435,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "pointerdown",
+            "prevented": false,
+            "time": 1038,
+            "focus": "alpha"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "mousedown",
+            "prevented": false,
+            "time": 1038,
+            "focus": "alpha"
+          }
+        ]
+      },
+      "escape": {
+        "active": "trigger",
+        "expanded": "false",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 435,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 435,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "pointerdown",
+            "prevented": false,
+            "time": 1038,
+            "focus": "alpha"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "mousedown",
+            "prevented": false,
+            "time": 1038,
+            "focus": "alpha"
+          },
+          {
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "prevented": false,
+            "time": 1211,
+            "focus": "Menu root auditBefore controlMenu actionsAfter con"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "keydown",
+            "prevented": false,
+            "time": 1211,
+            "focus": "Menu root auditBefore controlMenu actionsAfter con"
+          }
+        ]
+      },
+      "image": "firefox-outside-veto-false.png"
+    },
+    {
+      "browser": "firefox",
+      "case": "outside-only-veto",
+      "prevent": true,
+      "initial": {
+        "active": "alpha",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 241,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 242,
+            "focus": "trigger"
+          }
+        ]
+      },
+      "outside": {
+        "active": "alpha",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 241,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 242,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "pointerdown",
+            "prevented": false,
+            "time": 825,
+            "focus": "alpha"
+          }
+        ]
+      },
+      "arrow": {
+        "active": "disabled-item",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 241,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 242,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "pointerdown",
+            "prevented": false,
+            "time": 825,
+            "focus": "alpha"
+          }
+        ]
+      },
+      "escape": {
+        "active": "trigger",
+        "expanded": "false",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 241,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 242,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "pointerdown",
+            "prevented": false,
+            "time": 825,
+            "focus": "alpha"
+          },
+          {
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "prevented": true,
+            "time": 989,
+            "focus": "disabled-item"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "keydown",
+            "prevented": true,
+            "time": 989,
+            "focus": "disabled-item"
+          }
+        ]
+      },
+      "image": "firefox-outside-veto-prevent.png"
+    },
+    {
+      "browser": "firefox",
+      "case": "actual-outside-action",
+      "modal": "true",
+      "active": "trigger",
+      "expanded": "false",
+      "events": [
+        {
+          "kind": "triggerClick",
+          "time": 261,
+          "active": "trigger"
+        },
+        {
+          "kind": "openChange",
+          "next": true,
+          "type": "mousedown",
+          "prevented": false,
+          "time": 265,
+          "active": "trigger"
+        },
+        {
+          "kind": "close",
+          "reason": "clickAway",
+          "type": "pointerdown",
+          "prevented": false,
+          "time": 847,
+          "active": "menu"
+        },
+        {
+          "kind": "openChange",
+          "next": false,
+          "type": "pointerdown",
+          "prevented": false,
+          "time": 847,
+          "active": "menu"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "case": "actual-outside-action",
+      "modal": "false",
+      "active": "after",
+      "expanded": "false",
+      "events": [
+        {
+          "kind": "triggerClick",
+          "time": 278,
+          "active": "trigger"
+        },
+        {
+          "kind": "openChange",
+          "next": true,
+          "type": "mousedown",
+          "prevented": false,
+          "time": 283,
+          "active": "trigger"
+        },
+        {
+          "kind": "close",
+          "reason": "clickAway",
+          "type": "pointerdown",
+          "prevented": false,
+          "time": 862,
+          "active": "menu"
+        },
+        {
+          "kind": "openChange",
+          "next": false,
+          "type": "pointerdown",
+          "prevented": false,
+          "time": 862,
+          "active": "menu"
+        },
+        {
+          "kind": "outsideAction",
+          "time": 874,
+          "active": "after"
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "case": "tab-reason-veto",
+      "active": "after",
+      "expanded": "false",
+      "events": [
+        {
+          "kind": "triggerClick",
+          "time": 261,
+          "focus": "trigger"
+        },
+        {
+          "kind": "openChange",
+          "next": true,
+          "type": "click",
+          "prevented": false,
+          "time": 261,
+          "focus": "trigger"
+        },
+        {
+          "kind": "close",
+          "reason": "focusOut",
+          "type": "focusin",
+          "prevented": false,
+          "time": 838,
+          "focus": ""
+        },
+        {
+          "kind": "openChange",
+          "next": false,
+          "type": "focusin",
+          "prevented": false,
+          "time": 838,
+          "focus": ""
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "case": "documented-context-gap",
+      "right": {
+        "active": "trigger",
+        "expanded": "false",
+        "events": []
+      },
+      "keyboard": {
+        "active": "trigger",
+        "expanded": "false",
+        "events": []
+      }
+    },
+    {
+      "browser": "firefox",
+      "case": "rtl-submenu-keyboard",
+      "parentFocus": {
+        "active": "DIV",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 260,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 260,
+            "focus": "trigger"
+          }
+        ]
+      },
+      "childVisible": true,
+      "afterEscape": {
+        "active": "DIV",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 260,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 260,
+            "focus": "trigger"
+          }
+        ]
+      }
+    },
+    {
+      "browser": "webkit",
+      "case": "outside-only-veto",
+      "prevent": false,
+      "initial": {
+        "active": "alpha",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 379,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 379,
+            "focus": "trigger"
+          }
+        ]
+      },
+      "outside": {
+        "active": "BODY",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 379,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 379,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "pointerdown",
+            "prevented": false,
+            "time": 979,
+            "focus": "alpha"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "mousedown",
+            "prevented": false,
+            "time": 979,
+            "focus": "alpha"
+          }
+        ]
+      },
+      "arrow": {
+        "active": "BODY",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 379,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 379,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "pointerdown",
+            "prevented": false,
+            "time": 979,
+            "focus": "alpha"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "mousedown",
+            "prevented": false,
+            "time": 979,
+            "focus": "alpha"
+          }
+        ]
+      },
+      "escape": {
+        "active": "trigger",
+        "expanded": "false",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 379,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 379,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "pointerdown",
+            "prevented": false,
+            "time": 979,
+            "focus": "alpha"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "mousedown",
+            "prevented": false,
+            "time": 979,
+            "focus": "alpha"
+          },
+          {
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "prevented": false,
+            "time": 1144,
+            "focus": "Menu root auditBefore controlMenu actionsAfter con"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "keydown",
+            "prevented": false,
+            "time": 1144,
+            "focus": "Menu root auditBefore controlMenu actionsAfter con"
+          }
+        ]
+      },
+      "image": "webkit-outside-veto-false.png"
+    },
+    {
+      "browser": "webkit",
+      "case": "outside-only-veto",
+      "prevent": true,
+      "initial": {
+        "active": "alpha",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 206,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 207,
+            "focus": "trigger"
+          }
+        ]
+      },
+      "outside": {
+        "active": "alpha",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 206,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 207,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "pointerdown",
+            "prevented": false,
+            "time": 777,
+            "focus": "alpha"
+          }
+        ]
+      },
+      "arrow": {
+        "active": "disabled-item",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 206,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 207,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "pointerdown",
+            "prevented": false,
+            "time": 777,
+            "focus": "alpha"
+          }
+        ]
+      },
+      "escape": {
+        "active": "trigger",
+        "expanded": "false",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 206,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 207,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "clickAway",
+            "type": "pointerdown",
+            "prevented": false,
+            "time": 777,
+            "focus": "alpha"
+          },
+          {
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "prevented": true,
+            "time": 948,
+            "focus": "disabled-item"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "keydown",
+            "prevented": true,
+            "time": 948,
+            "focus": "disabled-item"
+          }
+        ]
+      },
+      "image": "webkit-outside-veto-prevent.png"
+    },
+    {
+      "browser": "webkit",
+      "case": "actual-outside-action",
+      "modal": "true",
+      "active": "trigger",
+      "expanded": "false",
+      "events": [
+        {
+          "kind": "triggerClick",
+          "time": 243,
+          "active": "trigger"
+        },
+        {
+          "kind": "openChange",
+          "next": true,
+          "type": "mousedown",
+          "prevented": false,
+          "time": 253,
+          "active": "trigger"
+        },
+        {
+          "kind": "close",
+          "reason": "clickAway",
+          "type": "pointerdown",
+          "prevented": false,
+          "time": 822,
+          "active": "menu"
+        },
+        {
+          "kind": "openChange",
+          "next": false,
+          "type": "pointerdown",
+          "prevented": false,
+          "time": 822,
+          "active": "menu"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "case": "actual-outside-action",
+      "modal": "false",
+      "active": "trigger",
+      "expanded": "false",
+      "events": [
+        {
+          "kind": "triggerClick",
+          "time": 239,
+          "active": "trigger"
+        },
+        {
+          "kind": "openChange",
+          "next": true,
+          "type": "mousedown",
+          "prevented": false,
+          "time": 249,
+          "active": "trigger"
+        },
+        {
+          "kind": "close",
+          "reason": "clickAway",
+          "type": "pointerdown",
+          "prevented": false,
+          "time": 811,
+          "active": "menu"
+        },
+        {
+          "kind": "openChange",
+          "next": false,
+          "type": "pointerdown",
+          "prevented": false,
+          "time": 811,
+          "active": "menu"
+        },
+        {
+          "kind": "outsideAction",
+          "time": 814,
+          "active": "BODY"
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "case": "tab-reason-veto",
+      "active": "after",
+      "expanded": "false",
+      "events": [
+        {
+          "kind": "triggerClick",
+          "time": 215,
+          "focus": "trigger"
+        },
+        {
+          "kind": "openChange",
+          "next": true,
+          "type": "click",
+          "prevented": false,
+          "time": 215,
+          "focus": "trigger"
+        },
+        {
+          "kind": "close",
+          "reason": "focusOut",
+          "type": "focusin",
+          "prevented": false,
+          "time": 783,
+          "focus": ""
+        },
+        {
+          "kind": "openChange",
+          "next": false,
+          "type": "focusin",
+          "prevented": false,
+          "time": 783,
+          "focus": ""
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "case": "documented-context-gap",
+      "right": {
+        "active": "trigger",
+        "expanded": "false",
+        "events": []
+      },
+      "keyboard": {
+        "active": "trigger",
+        "expanded": "false",
+        "events": []
+      }
+    },
+    {
+      "browser": "webkit",
+      "case": "rtl-submenu-keyboard",
+      "parentFocus": {
+        "active": "DIV",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 218,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 218,
+            "focus": "trigger"
+          }
+        ]
+      },
+      "childVisible": true,
+      "afterEscape": {
+        "active": "DIV",
+        "expanded": "true",
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 218,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 218,
+            "focus": "trigger"
+          }
+        ]
+      }
+    }
+  ]
+}

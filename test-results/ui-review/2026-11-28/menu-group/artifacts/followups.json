@@ -1,0 +1,811 @@
+{
+  "at": "2026-11-29T18:28:44.572Z",
+  "fixtureVersion": "menu-group-v2",
+  "rows": [
+    {
+      "engine": "chromium",
+      "scenario": "fresh-keyboard",
+      "query": "",
+      "errors": [],
+      "tabEntry": [
+        "before",
+        "toggle-hidden",
+        "update",
+        "opener"
+      ],
+      "aria": "- menu \"Open grouped actions\":\n  - group \"Document actions\":\n    - menuitem \"Alpha command\"\n    - menuitem \"Bravo command\"\n  - group \"More actions\":\n    - menuitem \"Zulu final command\"",
+      "geometry": {
+        "menu": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "flex",
+          "x": 24,
+          "y": 190,
+          "width": 240,
+          "height": 232,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "color": "rgb(52, 49, 58)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "group": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "flex",
+          "x": 24,
+          "y": 190,
+          "width": 240,
+          "height": 140,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "color": "rgb(52, 49, 58)",
+          "bg": "rgb(248, 241, 250)"
+        },
+        "bare": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "block",
+          "x": 24,
+          "y": 218.875,
+          "width": 752,
+          "height": 21,
+          "scrollWidth": 752,
+          "clientWidth": 752,
+          "color": "rgb(32, 27, 37)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "caption": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "block",
+          "x": 28,
+          "y": 194,
+          "width": 232,
+          "height": 32,
+          "scrollWidth": 232,
+          "clientWidth": 232,
+          "color": "rgb(97, 93, 104)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "body": {
+          "tag": "SPAN",
+          "hidden": false,
+          "display": "flex",
+          "x": 44,
+          "y": 202,
+          "width": 200,
+          "height": 16,
+          "scrollWidth": 200,
+          "clientWidth": 200,
+          "color": "rgb(97, 93, 104)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "events": [
+          {
+            "type": "open-change",
+            "time": 676,
+            "open": true
+          }
+        ],
+        "dialogs": []
+      },
+      "first": "item-1",
+      "boundary": "item-final",
+      "tabExit": {
+        "open": false,
+        "focus": "after"
+      },
+      "shiftTabExit": {
+        "open": false,
+        "focus": "opener"
+      },
+      "screenshot": "artifacts/chromium-followup-fresh-keyboard.png"
+    },
+    {
+      "engine": "chromium",
+      "scenario": "hidden-standard",
+      "query": "?hidden=1&layout=standard",
+      "errors": [],
+      "aria": "- menu \"Open grouped actions\":\n  - group \"Document actions\":\n    - menuitem \"Alpha command\"\n    - menuitem \"Bravo command\"\n  - group \"More actions\":\n    - menuitem \"Zulu final command\"",
+      "geometry": {
+        "menu": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "flex",
+          "x": 24,
+          "y": 190,
+          "width": 240,
+          "height": 224,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "color": "rgb(52, 49, 58)",
+          "bg": "rgb(248, 241, 250)"
+        },
+        "group": {
+          "tag": "DIV",
+          "hidden": true,
+          "display": "flex",
+          "x": 28,
+          "y": 194,
+          "width": 232,
+          "height": 132,
+          "scrollWidth": 232,
+          "clientWidth": 232,
+          "color": "rgb(52, 49, 58)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "bare": {
+          "tag": "DIV",
+          "hidden": true,
+          "display": "none",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "color": "rgb(32, 27, 37)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "caption": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "block",
+          "x": 28,
+          "y": 194,
+          "width": 232,
+          "height": 32,
+          "scrollWidth": 232,
+          "clientWidth": 232,
+          "color": "rgb(97, 93, 104)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "body": {
+          "tag": "SPAN",
+          "hidden": false,
+          "display": "flex",
+          "x": 44,
+          "y": 202,
+          "width": 200,
+          "height": 16,
+          "scrollWidth": 200,
+          "clientWidth": 200,
+          "color": "rgb(97, 93, 104)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "events": [
+          {
+            "type": "open-change",
+            "time": 736.3000000119209,
+            "open": true
+          }
+        ],
+        "dialogs": []
+      },
+      "hiddenAction": [
+        {
+          "type": "open-change",
+          "time": 736.3000000119209,
+          "open": true
+        },
+        {
+          "type": "action",
+          "time": 1396,
+          "item": "Alpha command"
+        },
+        {
+          "type": "open-change",
+          "time": 1396,
+          "open": false
+        },
+        {
+          "type": "group-click",
+          "time": 1396.2000000476837,
+          "target": "Alpha command"
+        }
+      ],
+      "screenshot": "artifacts/chromium-followup-hidden-standard.png"
+    },
+    {
+      "engine": "chromium",
+      "scenario": "nested",
+      "query": "?nested=1&constrained=1",
+      "errors": [],
+      "aria": "- menu \"Open grouped actions\":\n  - group \"Document actions\":\n    - menuitem \"Alpha command\"\n    - menuitem \"Bravo command\"\n  - group \"More actions\":\n    - menuitem \"Zulu final command\"",
+      "geometry": {
+        "menu": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "flex",
+          "x": 279,
+          "y": 355,
+          "width": 240,
+          "height": 232,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "color": "rgb(52, 49, 58)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "group": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "flex",
+          "x": 279,
+          "y": 355,
+          "width": 240,
+          "height": 140,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "color": "rgb(52, 49, 58)",
+          "bg": "rgb(248, 241, 250)"
+        },
+        "bare": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "block",
+          "x": 24,
+          "y": 218.875,
+          "width": 752,
+          "height": 21,
+          "scrollWidth": 752,
+          "clientWidth": 752,
+          "color": "rgb(32, 27, 37)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "caption": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "block",
+          "x": 283,
+          "y": 359,
+          "width": 232,
+          "height": 32,
+          "scrollWidth": 232,
+          "clientWidth": 232,
+          "color": "rgb(97, 93, 104)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "body": {
+          "tag": "SPAN",
+          "hidden": false,
+          "display": "flex",
+          "x": 299,
+          "y": 367,
+          "width": 200,
+          "height": 16,
+          "scrollWidth": 200,
+          "clientWidth": 200,
+          "color": "rgb(97, 93, 104)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "events": [
+          {
+            "type": "open-change",
+            "time": 774.8999999761581,
+            "open": true
+          }
+        ],
+        "dialogs": [
+          {
+            "role": "alertdialog",
+            "hidden": null,
+            "inert": false,
+            "testId": "qa-dialog"
+          }
+        ]
+      },
+      "dialog": "alertdialog",
+      "afterCommand": {
+        "menuOpen": false,
+        "dialogVisible": true,
+        "events": [
+          {
+            "type": "open-change",
+            "time": 774.8999999761581,
+            "open": true
+          },
+          {
+            "type": "action",
+            "time": 1446.5,
+            "item": "final"
+          },
+          {
+            "type": "open-change",
+            "time": 1446.5,
+            "open": false
+          }
+        ]
+      },
+      "screenshot": "artifacts/chromium-followup-nested.png"
+    },
+    {
+      "engine": "chromium",
+      "scenario": "unbroken",
+      "query": "?unbroken=1",
+      "errors": [],
+      "aria": "- menu \"Open grouped actions\":\n  - group \"ExtraordinarilyLongUnbrokenOrganizationSpecificDocumentActionsCategory\":\n    - menuitem \"Alpha command\"\n    - menuitem \"Bravo command\"\n  - group \"More actions\":\n    - menuitem \"Zulu final command\"",
+      "geometry": {
+        "menu": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "flex",
+          "x": 24,
+          "y": 219,
+          "width": 240,
+          "height": 232,
+          "scrollWidth": 467,
+          "clientWidth": 240,
+          "color": "rgb(52, 49, 58)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "group": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "flex",
+          "x": 24,
+          "y": 219,
+          "width": 240,
+          "height": 140,
+          "scrollWidth": 467,
+          "clientWidth": 240,
+          "color": "rgb(52, 49, 58)",
+          "bg": "rgb(248, 241, 250)"
+        },
+        "bare": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "block",
+          "x": 24,
+          "y": 247.875,
+          "width": 272,
+          "height": 21,
+          "scrollWidth": 272,
+          "clientWidth": 272,
+          "color": "rgb(32, 27, 37)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "caption": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "block",
+          "x": 28,
+          "y": 223,
+          "width": 232,
+          "height": 32,
+          "scrollWidth": 463,
+          "clientWidth": 232,
+          "color": "rgb(97, 93, 104)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "body": {
+          "tag": "SPAN",
+          "hidden": false,
+          "display": "flex",
+          "x": 44,
+          "y": 231,
+          "width": 200,
+          "height": 16,
+          "scrollWidth": 447,
+          "clientWidth": 200,
+          "color": "rgb(97, 93, 104)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "events": [
+          {
+            "type": "open-change",
+            "time": 737.2000000476837,
+            "open": true
+          }
+        ],
+        "dialogs": []
+      },
+      "screenshot": "artifacts/chromium-followup-unbroken.png"
+    },
+    {
+      "engine": "firefox",
+      "scenario": "fresh-keyboard",
+      "query": "",
+      "errors": [],
+      "tabEntry": [
+        "before",
+        "toggle-hidden",
+        "update",
+        "opener"
+      ],
+      "aria": "- menu \"Open grouped actions\":\n  - group \"Document actions\":\n    - menuitem \"Alpha command\"\n    - menuitem \"Bravo command\"\n  - group \"More actions\":\n    - menuitem \"Zulu final command\"",
+      "geometry": {
+        "menu": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "flex",
+          "x": 24,
+          "y": 191,
+          "width": 240,
+          "height": 232,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "color": "rgb(52, 49, 58)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "group": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "flex",
+          "x": 24,
+          "y": 191,
+          "width": 240,
+          "height": 140,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "color": "rgb(52, 49, 58)",
+          "bg": "rgb(248, 241, 250)"
+        },
+        "bare": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "block",
+          "x": 24,
+          "y": 220.86666870117188,
+          "width": 752,
+          "height": 22,
+          "scrollWidth": 752,
+          "clientWidth": 752,
+          "color": "rgb(32, 27, 37)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "caption": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "block",
+          "x": 28,
+          "y": 195,
+          "width": 232,
+          "height": 32,
+          "scrollWidth": 232,
+          "clientWidth": 232,
+          "color": "rgb(97, 93, 104)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "body": {
+          "tag": "SPAN",
+          "hidden": false,
+          "display": "flex",
+          "x": 44,
+          "y": 203,
+          "width": 200,
+          "height": 16,
+          "scrollWidth": 200,
+          "clientWidth": 200,
+          "color": "rgb(97, 93, 104)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "events": [
+          {
+            "type": "open-change",
+            "time": 886,
+            "open": true
+          }
+        ],
+        "dialogs": []
+      },
+      "first": "item-1",
+      "boundary": "item-final",
+      "tabExit": {
+        "open": false,
+        "focus": "after"
+      },
+      "shiftTabExit": {
+        "open": false,
+        "focus": "opener"
+      },
+      "screenshot": "artifacts/firefox-followup-fresh-keyboard.png"
+    },
+    {
+      "engine": "firefox",
+      "scenario": "hidden-standard",
+      "query": "?hidden=1&layout=standard",
+      "errors": [],
+      "aria": "- menu \"Open grouped actions\":\n  - group \"Document actions\":\n    - menuitem \"Alpha command\"\n    - menuitem \"Bravo command\"\n  - group \"More actions\":\n    - menuitem \"Zulu final command\"",
+      "geometry": {
+        "menu": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "flex",
+          "x": 24,
+          "y": 191,
+          "width": 240,
+          "height": 224,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "color": "rgb(52, 49, 58)",
+          "bg": "rgb(248, 241, 250)"
+        },
+        "group": {
+          "tag": "DIV",
+          "hidden": true,
+          "display": "flex",
+          "x": 28,
+          "y": 195,
+          "width": 232,
+          "height": 132,
+          "scrollWidth": 232,
+          "clientWidth": 232,
+          "color": "rgb(52, 49, 58)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "bare": {
+          "tag": "DIV",
+          "hidden": true,
+          "display": "none",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "color": "rgb(32, 27, 37)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "caption": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "block",
+          "x": 28,
+          "y": 195,
+          "width": 232,
+          "height": 32,
+          "scrollWidth": 232,
+          "clientWidth": 232,
+          "color": "rgb(97, 93, 104)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "body": {
+          "tag": "SPAN",
+          "hidden": false,
+          "display": "flex",
+          "x": 44,
+          "y": 203,
+          "width": 200,
+          "height": 16,
+          "scrollWidth": 200,
+          "clientWidth": 200,
+          "color": "rgb(97, 93, 104)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "events": [
+          {
+            "type": "open-change",
+            "time": 806,
+            "open": true
+          }
+        ],
+        "dialogs": []
+      },
+      "hiddenAction": [
+        {
+          "type": "open-change",
+          "time": 806,
+          "open": true
+        },
+        {
+          "type": "action",
+          "time": 1515,
+          "item": "Alpha command"
+        },
+        {
+          "type": "open-change",
+          "time": 1515,
+          "open": false
+        },
+        {
+          "type": "group-click",
+          "time": 1515,
+          "target": "Alpha command"
+        }
+      ],
+      "screenshot": "artifacts/firefox-followup-hidden-standard.png"
+    },
+    {
+      "engine": "webkit",
+      "scenario": "fresh-keyboard",
+      "query": "",
+      "errors": [],
+      "tabEntry": [
+        "before",
+        "opener"
+      ],
+      "aria": "- menu \"Open grouped actions\":\n  - group \"Document actions\":\n    - menuitem \"Alpha command\"\n    - menuitem \"Bravo command\"\n  - group \"More actions\":\n    - menuitem \"Zulu final command\"",
+      "geometry": {
+        "menu": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "flex",
+          "x": 24,
+          "y": 190,
+          "width": 240,
+          "height": 232,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "color": "rgb(52, 49, 58)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "group": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "flex",
+          "x": 24,
+          "y": 190,
+          "width": 240,
+          "height": 140,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "color": "rgb(52, 49, 58)",
+          "bg": "rgb(248, 241, 250)"
+        },
+        "bare": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "block",
+          "x": 24,
+          "y": 219.1875,
+          "width": 752,
+          "height": 20.3125,
+          "scrollWidth": 752,
+          "clientWidth": 752,
+          "color": "rgb(32, 27, 37)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "caption": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "block",
+          "x": 28,
+          "y": 194,
+          "width": 232,
+          "height": 32,
+          "scrollWidth": 232,
+          "clientWidth": 232,
+          "color": "rgb(97, 93, 104)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "body": {
+          "tag": "SPAN",
+          "hidden": false,
+          "display": "flex",
+          "x": 44,
+          "y": 202,
+          "width": 200,
+          "height": 16,
+          "scrollWidth": 200,
+          "clientWidth": 200,
+          "color": "rgb(97, 93, 104)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "events": [
+          {
+            "type": "open-change",
+            "time": 940,
+            "open": true
+          }
+        ],
+        "dialogs": []
+      },
+      "first": "item-1",
+      "boundary": "item-final",
+      "tabExit": {
+        "open": false,
+        "focus": "after"
+      },
+      "shiftTabExit": {
+        "open": false,
+        "focus": "opener"
+      },
+      "screenshot": "artifacts/webkit-followup-fresh-keyboard.png"
+    },
+    {
+      "engine": "webkit",
+      "scenario": "hidden-standard",
+      "query": "?hidden=1&layout=standard",
+      "errors": [],
+      "aria": "- menu \"Open grouped actions\":\n  - group \"Document actions\":\n    - menuitem \"Alpha command\"\n    - menuitem \"Bravo command\"\n  - group \"More actions\":\n    - menuitem \"Zulu final command\"",
+      "geometry": {
+        "menu": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "flex",
+          "x": 24,
+          "y": 190,
+          "width": 240,
+          "height": 224,
+          "scrollWidth": 240,
+          "clientWidth": 240,
+          "color": "rgb(52, 49, 58)",
+          "bg": "rgb(248, 241, 250)"
+        },
+        "group": {
+          "tag": "DIV",
+          "hidden": true,
+          "display": "flex",
+          "x": 28,
+          "y": 194,
+          "width": 232,
+          "height": 132,
+          "scrollWidth": 232,
+          "clientWidth": 232,
+          "color": "rgb(52, 49, 58)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "bare": {
+          "tag": "DIV",
+          "hidden": true,
+          "display": "none",
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "scrollWidth": 0,
+          "clientWidth": 0,
+          "color": "rgb(32, 27, 37)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "caption": {
+          "tag": "DIV",
+          "hidden": false,
+          "display": "block",
+          "x": 28,
+          "y": 194,
+          "width": 232,
+          "height": 32,
+          "scrollWidth": 232,
+          "clientWidth": 232,
+          "color": "rgb(97, 93, 104)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "body": {
+          "tag": "SPAN",
+          "hidden": false,
+          "display": "flex",
+          "x": 44,
+          "y": 202,
+          "width": 200,
+          "height": 16,
+          "scrollWidth": 200,
+          "clientWidth": 200,
+          "color": "rgb(97, 93, 104)",
+          "bg": "rgba(0, 0, 0, 0)"
+        },
+        "events": [
+          {
+            "type": "open-change",
+            "time": 833,
+            "open": true
+          }
+        ],
+        "dialogs": []
+      },
+      "hiddenAction": [
+        {
+          "type": "open-change",
+          "time": 833,
+          "open": true
+        },
+        {
+          "type": "action",
+          "time": 1505,
+          "item": "Alpha command"
+        },
+        {
+          "type": "open-change",
+          "time": 1505,
+          "open": false
+        },
+        {
+          "type": "group-click",
+          "time": 1505,
+          "target": "Alpha command"
+        }
+      ],
+      "screenshot": "artifacts/webkit-followup-hidden-standard.png"
+    }
+  ]
+}

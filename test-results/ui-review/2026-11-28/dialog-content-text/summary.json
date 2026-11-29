@@ -1,0 +1,217 @@
+{
+  "component": "DialogContentText",
+  "slug": "dialog-content-text",
+  "reviewer": "/root/qa_dialog_content_text",
+  "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "discoverySavedAt": "2026-11-28T23:04:56.616Z",
+  "firstUiCheckAt": "2026-11-28T23:08:23.758Z",
+  "reportSavedAt": "2026-11-28T23:19:13.408Z",
+  "initialInventorySha256": "21ad1339f07a3fe0ecb349b584c283782c68a2a30b7f1dd3aa1c0d0635ba3c57",
+  "overallResult": "FAIL",
+  "componentOwnedResult": "UNVERIFIED",
+  "overallReason": "No unique confirmed DialogContentText defect. Accepted composition retains confirmed cross-owner DialogContent keyboard-scroll defect DC-F01; optional Dialog ARIA semantics and server-streamed boundary remain unverified.",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "checklist": {
+    "Functional correctness": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "DCT-01/02/09: all3 native p/ref/props, description update/remount/reopen/keepMounted pass"
+      ],
+      "limits": "DCT-A01: explicitly supplied undefined aria-describedby suppresses auto-description; intended override semantics unresolved, owned by Dialog."
+    },
+    "Behavioral correctness": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "raw/run-v2.json",
+        "raw/controls.json",
+        "raw/supplement-v2.json"
+      ],
+      "limits": "Own finite content/ref/focus/repetition cases pass. Optional-ARIA integration policy remains open."
+    },
+    "Visual correctness": {
+      "status": "PASS",
+      "evidence": [
+        "DCT-04/05/06: 22 images actually viewed; BodyMedium 14/20px, regular, .2px and margin0; readable wrapping; native frames reviewed"
+      ],
+      "limits": "Accessible MD3/AndroidX token comparison; no Figma/pixel parity or platform baseline approval."
+    },
+    "Motion correctness": {
+      "status": "PASS",
+      "evidence": [
+        "DCT-08: raw/motion-analysis.json, normal/reduced native contact sheets and full native frames"
+      ],
+      "limits": "Chromium expressive parent enter/exit coupling only; intrinsic paragraph animation NOT APPLICABLE. Parent trajectory/standard scheme audit belongs to Dialog."
+    },
+    "Layout stability": {
+      "status": "PASS",
+      "evidence": [
+        "DCT-04/08: 320/390/1000CSSpx wrapping, 200% text, short paired containment with no violations"
+      ],
+      "limits": "Vertical parent scrolling intentionally permitted; no claim on every parent variant/trajectory."
+    },
+    "Accessibility": {
+      "status": "FAIL",
+      "evidence": [
+        "DCT-02/06 pass narrow short semantics, native props, contrast5.23–7.15 and short axe controls; DCT-A02 / cross-owner DC-F01 remains a confirmed integration defect",
+        "raw/v2-chromium-axe.json",
+        "raw/v2-firefox-axe.json",
+        "raw/v2-webkit-axe.json"
+      ],
+      "limits": "DC-F01 owned by separate DialogContent auditor; own scans show scrollable-region-focusable on Content, not paragraph. No screen-reader speech certification. DCT-A01 policy unresolved."
+    },
+    "Keyboard interaction": {
+      "status": "FAIL",
+      "evidence": [
+        "DCT-03 link/ref/Tab/Shift+Tab/Enter/Escape pass; WebKit Option+Tab matches bare-native control",
+        "DCT-A02 / DC-F01: overflowing plain text lacks default keyboard scrolling route (separate Content audit)"
+      ],
+      "limits": "Native platform preference is not a DCT defect; parent-owned scrolling defect is not duplicated."
+    },
+    "Touch interaction": {
+      "status": "PASS",
+      "evidence": [
+        "DCT-03: Chromium emulated 390x700CSSpx actual viewport validated, opener/link/close taps and exact callback"
+      ],
+      "limits": "Emulation only; physical devices/long-text swipe gestures unverified."
+    },
+    "Responsive behavior": {
+      "status": "PASS",
+      "evidence": [
+        "DCT-04: compact320/390/large1000 with resize while open, short480 and700px heights, 200% LTR/RTL font, final text reachable by mouse wheel all3"
+      ],
+      "limits": "Parent variants beyond finite matrix not re-audited."
+    },
+    "Integration": {
+      "status": "FAIL",
+      "evidence": [
+        "DCT-07 passes nested description isolation, theme, accepted root/subpath composition, constrained220x90 overflow-hidden ancestor; DCT-A02 / DC-F01 confirmed parent-owned scrolling issue"
+      ],
+      "limits": "DCT-A01 optional aria undefined semantics UNVERIFIED. Nested Popover is not duplicated; nested Dialog covered."
+    },
+    "Theme compatibility": {
+      "status": "PASS",
+      "evidence": [
+        "DCT-05/06: Material/forest light/dark actual colors and custom font scope; Chromium forced-colors capture viewed; all3 forced-colors API visible-p checks"
+      ],
+      "limits": "Other brand palettes and OS high-contrast implementations not independently certified."
+    },
+    "RTL": {
+      "status": "PASS",
+      "evidence": [
+        "DCT-04/07: Arabic explicit native dir/lang at200% font across all3 with images viewed and no horizontal overflow"
+      ],
+      "limits": "Parent dynamic inherited-dir changes not an owned or verified DCT behavior."
+    },
+    "SSR and hydration": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "DCT-10: production Next /dialog HTTP200; server-authored DCT text serialized in payload, closed portal absent from HTML as promised; opened scoped client description works without console errors"
+      ],
+      "limits": "Initially-open server-authored or streamed DCT hydration not exercised."
+    },
+    "RSC compatibility": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "DCT-10: browser/native-Node distributed modules preserve use client; production server route imports/composes closed DCT successfully"
+      ],
+      "limits": "Full export/import graph/package-validation and streamed DCT not executed; not a server presentation component."
+    },
+    "Browser compatibility": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "limits": "Core native/layout/registration cases pass Chromium156.0.8078.4,Firefox157.0,WebKit27.2 macOS arm64. Optional-ARIA policy remains open and Content integration defect applies. No physical iOS/Linux baseline claim."
+    }
+  },
+  "findingsCount": 0,
+  "crossOwnerObservations": [
+    {
+      "id": "DCT-A01",
+      "owner": "Dialog",
+      "disposition": "unconfirmed anomaly",
+      "status": "UNVERIFIED",
+      "description": "Omitted aria-describedby auto-registers; explicit undefined suppresses; explicit string wins. No source resolves intended override semantics; route to Dialog lead, no DCT defect attribution.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/dialog-content-text/raw/run.json",
+        "test-results/ui-review/2026-11-28/dialog-content-text/raw/controls.json"
+      ]
+    },
+    {
+      "id": "DCT-A02",
+      "owner": "DialogContent",
+      "ownerFindingId": "DC-F01",
+      "disposition": "confirmed defect in separate owner audit",
+      "status": "FAIL",
+      "description": "Overflowing static prose container lacks default keyboard route. Own axe scans flag Content; owner independently confirms all3 and tabindex0 control. Preserve owner finding, do not create duplicate DCT issue.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/dialog-content-text/raw/v2-chromium-axe.json",
+        "test-results/ui-review/2026-11-28/dialog-content-text/raw/v2-firefox-axe.json",
+        "test-results/ui-review/2026-11-28/dialog-content-text/raw/v2-webkit-axe.json",
+        "test-results/ui-review/2026-11-28/dialog-content-text/images/v2/chromium-rtl-dark-enlarged.png"
+      ]
+    }
+  ],
+  "methodologyGaps": [
+    "Diagnostic optional ARIA keys must distinguish omission from explicit undefined, rather than treating them as equivalent preconditions.",
+    "Use fresh bare-native controls before treating macOS WebKit plain-Tab behavior as a component defect; Option+Tab reflects platform preference.",
+    "One giant wheel event is not a portable promise to scroll to the end; record actual progress and compare native controls. Original failure retained.",
+    "Existing Dialog tests cover basic description once, but not DCT native hidden/ref effects, update/remount/nested registration, enlarged/localized/token content or paired paragraph spatial motion. No DCT-specific registry requirements yet.",
+    "Whole-popup axe findings need ownership attribution; an owner-level Content issue must not be reported as a duplicate text-part defect."
+  ],
+  "unverified": [
+    "DCT-A01 intended explicit-undefined aria-describedby policy (Dialog owner).",
+    "Initially-open or streamed server-authored DCT hydration and full package module graph.",
+    "Physical assistive technology speech, real touch hardware, all themes/OS high-contrast modes and non-macOS browser platforms.",
+    "Parent Dialog standard scheme, all variants, nested Popover and rapid animation reversal delegated to parent owners; DCT itself is static.",
+    "Figma parity and human visual baseline signoff; no candidates generated or approved."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/dialog-content-text/images/storybook-default.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/images/chromium-long-320-end.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/images/chromium-unbroken-token.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/images/v2/chromium-default.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/images/v2/firefox-default.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/images/v2/webkit-default.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/images/v2/chromium-rtl-dark-enlarged.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/images/v2/firefox-rtl-dark-enlarged.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/images/v2/webkit-rtl-dark-enlarged.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/images/v2/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/images/v2/chromium-touch.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/images/v2/production-next-dark.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/images/v2/firefox-long-320-end.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/images/v2/webkit-long-320-end.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/images/normal-native-contact.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/images/reduced-native-contact.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/native-frames/normal/007.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/native-frames/normal/009.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/native-frames/normal/032.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/native-frames/normal/034.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/native-frames/reduced/006.png",
+    "test-results/ui-review/2026-11-28/dialog-content-text/images/200-percent-long-end.png"
+  ]
+}

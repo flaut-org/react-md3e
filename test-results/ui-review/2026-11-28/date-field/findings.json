@@ -1,0 +1,105 @@
+[
+  {
+    "id": "DateField-F01",
+    "component": "DateField",
+    "title": "Preventing a native form reset still discards the edited DateField value",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "An uncontrolled DateField resets its raw display and canonical ISO value even when the trusted native reset event is canceled. A bare text input in the same form retains its edit. Capture-phase cancellation, native form cancellation, and React onReset cancellation reproduce; the clean capture/React control reproduces in Chromium, Firefox and WebKit. Ordinary uncanceled reset passes. No onChange is emitted by the unwanted reset.",
+    "steps": [
+      "Render an uncontrolled DateField named date with defaultValue=\"2024-02-29\" inside a form, alongside a native text input with defaultValue=\"02/29/2024\" and a native reset button.",
+      "Prevent the form reset using React onReset={event => event.preventDefault()} or a document capture reset listener.",
+      "Edit both controls to March 10, 2024 through real input.",
+      "Click the native reset button; inspect the visible values, final defaultPrevented and FormData."
+    ],
+    "expected": "A canceled reset preserves the edited DateField raw/canonical date and ISO FormData2024-03-10, matching the native control. An uncanceled reset restores defaults without synthetic change callbacks; controlled state remains consumer-owned.",
+    "actual": "The trusted canceled reset finishes with defaultPrevented:true. The bare input stays03/10/2024, but DateField becomes02/29/2024 and its hidden submitted ISO value becomes2024-02-29. No DateField onChange explains this data loss.",
+    "environment": "macOS arm64; Node26.13.1; built public package at7d51532e4ab8785c9ccca063079a47de7272f435; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; fresh immutable Vite harness-v2.",
+    "invariantIds": [
+      "DF-05"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#resetting-a-form",
+        "note": "HTML reset is cancelable; local docs/components/date-pickers.md at audited HEAD explicitly promise uncontrolled native reset and no synthetic change/accept callback."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-field/reset-discrimination-before.png",
+      "test-results/ui-review/2026-11-28/date-field/reset-discrimination-after.png",
+      "test-results/ui-review/2026-11-28/date-field/reset-discrimination-chromium-capture.json",
+      "test-results/ui-review/2026-11-28/date-field/reset-discrimination-chromium-react.json",
+      "test-results/ui-review/2026-11-28/date-field/reset-discrimination-firefox-capture.json",
+      "test-results/ui-review/2026-11-28/date-field/reset-discrimination-firefox-react.json",
+      "test-results/ui-review/2026-11-28/date-field/reset-discrimination-webkit-capture.json",
+      "test-results/ui-review/2026-11-28/date-field/reset-discrimination-webkit-react.json",
+      "test-results/ui-review/2026-11-28/date-field/reset-native.json",
+      "test-results/ui-review/2026-11-28/date-field/followup.json"
+    ],
+    "rootCause": "Source-established shared DateEntry mechanism: date-entry.component.tsx105–110 registers a reset listener taking no event and synchronously calls setEditing and onReset without checking cancellation. DateField onReset75–79 unconditionally restores its uncontrolled default when called. This audit proves DateField only; parent separately reviews related owners.",
+    "suggestedSolution": "Commit reset only after reset-event propagation has completed and only when the event remains uncanceled; preserve raw/canonical validation state and existing controlled ownership/callback behavior.",
+    "acceptanceCriteria": [
+      "Capture/native/React canceled trusted resets preserve DateField visible value, validation state and ISO FormData exactly.",
+      "Normal reset restores defaultValue and clears draft/parser errors without onChange.",
+      "Controlled values remain controlled by their owner."
+    ],
+    "regressionRecommendations": [
+      "Add real-browser native-reset-button tests with equivalent bare inputs, trusted/cancelable/final-defaultPrevented logs and visible/ISO/callback assertions.",
+      "Retain normal reset plus capture and later React/native cancellation cases; do not substitute app remount/reset."
+    ],
+    "affectedComponents": [
+      "DateField"
+    ]
+  },
+  {
+    "id": "DateField-P01",
+    "component": "DateField",
+    "title": "Offer an accessible unmasked and delimiter-tolerant date-entry option",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "The documented native section mask is intentional, but accessible official MD3 guidance explicitly recommends formatting only on Enter/blur rather than inserting punctuation during typing, and accepting varied punctuation. The current API offers only section masking and strict locale/format separators. An optional free-text entry path would let applications meet that guidance without removing the existing section workflow. Screen-reader harm was not measured in this audit.",
+    "steps": [
+      "Focus an empty en-US DateField: it immediately displaysmm/dd/yyyy and selects the month section.",
+      "Type digits and observe automatic section padding/separator insertion.",
+      "Paste02-29-2024,02.29.2024 or02 29 2024 into the default en-US field."
+    ],
+    "expected": "Proposed capability: applications can choose text entry that leaves typing intact until completion and tolerantly normalizes unambiguous locale-order delimiters, with clear accessible format/error feedback.",
+    "actual": "Focusing and typing applies the documented immediate mask. Slash-formatted and uninterrupted digits work; otherwise equivalent dash/dot/space input is retained as invalid and serializes no date. There is no public unmasked entry-mode option. This is a documented adaptation/source conflict, not a surprise regression.",
+    "environment": "Chromium156.0.8078.4/macOS; en-US DateField public contract, actual native clipboard pastes; exact official MD3 accessibility page read in real Chromium HTTPS200 on2026-11-29.",
+    "invariantIds": [
+      "DF-12",
+      "DF-01"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/date-pickers/accessibility",
+        "note": "Accessible date input section advises post-entry formatting/no masks and accepting dashes, spaces, slashes and dots. Local date-pickers.md intentionally specifies immediate section masking; preserve that distinction."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-field/storybook-entry.png",
+      "test-results/ui-review/2026-11-28/date-field/paste.json",
+      "test-results/ui-review/2026-11-28/date-field/execution.json",
+      "test-results/ui-review/2026-11-28/date-field/source-access-control.json",
+      "test-results/ui-review/2026-11-28/date-field/initial-inventory.md"
+    ],
+    "rootCause": "Intentional bounded public API: DateField exposes format/localization/validation but no alternative input-mode contract; parser follows configured locale punctuation.",
+    "suggestedSolution": "Design an opt-in free-text entry mode with post-entry normalization and broader unambiguous delimiter acceptance, then test it with screen-reader users before making accessibility claims.",
+    "acceptanceCriteria": [
+      "Document mask adaptation versus official guidance and the chosen optional entry behavior.",
+      "Preserve existing section mode, Temporal/ISO callbacks, invalid raw text, native forms and reset semantics.",
+      "Test typing, paste, Enter/blur, incomplete correction, keyboard/assistive technology and locale ambiguity explicitly."
+    ],
+    "regressionRecommendations": [
+      "Add browser tests for mode-specific normalization timing and varied unambiguous delimiters.",
+      "Include manual screen-reader evaluation; an axe pass cannot prove the typing experience."
+    ],
+    "affectedComponents": [
+      "DateField"
+    ]
+  }
+]

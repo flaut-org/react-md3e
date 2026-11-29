@@ -1,0 +1,35 @@
+{
+  "firstUiCheckAt": "2026-11-28T19:29:25.760Z",
+  "environments": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "reducedMotion": "no-preference",
+      "motion": null
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "reducedMotion": "no-preference",
+      "motion": null
+    }
+  ],
+  "failures": [
+    {
+      "name": "chromium",
+      "stage": "execution",
+      "message": "page.evaluateHandle: SyntaxError: Failed to execute 'querySelector' on 'Document': '#filled >> xpath=..' is not a valid selector.\n    at sample (eval at evaluate (:370:30), <anonymous>:112:33)\n    at eval (eval at evaluate (:370:30), <anonymous>:136:7)\n    at UtilityScript.evaluate (<anonymous>:372:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at recordMotion (/Users/abriginets/react-md3e/packages/react-md3e/tests/browser/ui-quality/motion.ts:6:31)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/text-field/run-audit.ts:57:28"
+    },
+    {
+      "name": "firefox",
+      "stage": "execution",
+      "message": "browserType.launch: Failed to launch the browser process.\nBrowser logs:\n\n<launching> /Users/abriginets/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/13/kzj_y0dj3zj4y7vy7nf9tpc40000gn/T/playwright_firefoxdev_profile-G9k6qg -juggler-pipe -silent\n<launched> pid=63700\n[pid=63700][err] *** You are running in headless mode.\n[pid=63700][err] Could not find profile folder.\n[pid=63700] <process did exit: exitCode=1, signal=null>\n[pid=63700] starting temporary directories cleanup\nCall log:\n\u001b[2m  - <launching> /Users/abriginets/Library/Caches/ms-playwright/firefox-1555/firefox/Nightly.app/Contents/MacOS/firefox -no-remote -headless -profile /var/folders/13/kzj_y0dj3zj4y7vy7nf9tpc40000gn/T/playwright_firefoxdev_profile-G9k6qg -juggler-pipe -silent\u001b[22m\n\u001b[2m  - <launched> pid=63700\u001b[22m\n\u001b[2m  - [pid=63700][err] *** You are running in headless mode.\u001b[22m\n\u001b[2m  - [pid=63700][err] Could not find profile folder.\u001b[22m\n\u001b[2m  - [pid=63700] <process did exit: exitCode=1, signal=null>\u001b[22m\n\u001b[2m  - [pid=63700] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=63700] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=63700] <kill>\u001b[22m\n\u001b[2m  - [pid=63700] <skipped force kill spawnedProcess.killed=false processClosed=true>\u001b[22m\n\u001b[2m  - [pid=63700] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=63700] <gracefully close end>\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/text-field/run-audit.ts:30:26"
+    },
+    {
+      "name": "webkit",
+      "stage": "execution",
+      "message": "page.evaluateHandle: SyntaxError: '#filled >> xpath=..' is not a valid selector.\n    at recordMotion (/Users/abriginets/react-md3e/packages/react-md3e/tests/browser/ui-quality/motion.ts:6:31)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/text-field/run-audit.ts:57:28"
+    }
+  ],
+  "screenshots": []
+}

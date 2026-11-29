@@ -1,0 +1,4182 @@
+[
+  {
+    "name": "chromium",
+    "version": "156.0.8078.4",
+    "checks": [
+      {
+        "name": "chromium keyboard-first entry",
+        "expected": "basic-one",
+        "actual": "basic-one",
+        "pass": true
+      }
+    ],
+    "keyboard": {
+      "arrow": {
+        "active": "basic-two",
+        "selection": [
+          "basic-one"
+        ],
+        "events": []
+      },
+      "enter": {
+        "active": "basic-two",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "keyboardExit": {
+        "active": "base-ui-_r_5_",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "keyboardReentry": {
+        "active": "basic-two",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "disabledKey": {
+        "active": "basic-three",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "endSpace": {
+        "active": "basic-four",
+        "selection": [
+          "basic-four"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          },
+          {
+            "type": "onClick",
+            "id": "basic-four"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "four"
+          }
+        ]
+      },
+      "endExit": {
+        "active": "base-ui-_r_7_",
+        "selection": [
+          "basic-four"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          },
+          {
+            "type": "onClick",
+            "id": "basic-four"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "four"
+          }
+        ]
+      },
+      "pointerFirst": {
+        "active": "basic-two",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "pointerExit": {
+        "active": "base-ui-_r_5_",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "pointerReentry": {
+        "active": "basic-two",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "disabledPointer": {
+        "active": "basic-two",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "controlledHeld": {
+        "active": "held-two",
+        "selection": [
+          "held-one",
+          "click-prevent-one",
+          "focus-prevent-one"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "held-two"
+          },
+          {
+            "type": "onChange",
+            "id": "held",
+            "value": "two"
+          }
+        ]
+      },
+      "clickPrevent": {
+        "active": "click-prevent-two",
+        "selection": [
+          "held-one",
+          "click-prevent-one",
+          "focus-prevent-one"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "held-two"
+          },
+          {
+            "type": "onChange",
+            "id": "held",
+            "value": "two"
+          },
+          {
+            "type": "prevent-click"
+          }
+        ]
+      },
+      "clickAfterPrevent": {
+        "active": "click-prevent-three",
+        "selection": [
+          "held-one",
+          "click-prevent-three",
+          "focus-prevent-one"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "held-two"
+          },
+          {
+            "type": "onChange",
+            "id": "held",
+            "value": "two"
+          },
+          {
+            "type": "prevent-click"
+          },
+          {
+            "type": "onChange",
+            "id": "click-prevent",
+            "value": "three"
+          }
+        ]
+      },
+      "focusPrevent": {
+        "active": "focus-prevent-two",
+        "selection": [
+          "held-one",
+          "click-prevent-three",
+          "focus-prevent-one"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "held-two"
+          },
+          {
+            "type": "onChange",
+            "id": "held",
+            "value": "two"
+          },
+          {
+            "type": "prevent-click"
+          },
+          {
+            "type": "onChange",
+            "id": "click-prevent",
+            "value": "three"
+          },
+          {
+            "type": "prevent-focus"
+          }
+        ]
+      },
+      "focusAfterPrevent": {
+        "active": "focus-prevent-three",
+        "selection": [
+          "held-one",
+          "click-prevent-three",
+          "focus-prevent-three"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "held-two"
+          },
+          {
+            "type": "onChange",
+            "id": "held",
+            "value": "two"
+          },
+          {
+            "type": "prevent-click"
+          },
+          {
+            "type": "onChange",
+            "id": "click-prevent",
+            "value": "three"
+          },
+          {
+            "type": "prevent-focus"
+          },
+          {
+            "type": "onChange",
+            "id": "focus-prevent",
+            "value": "three"
+          }
+        ]
+      }
+    },
+    "hiddenTab": {
+      "id": "hidden-tab",
+      "tag": "BUTTON",
+      "type": "button",
+      "text": "Hidden Tab",
+      "selected": "false",
+      "disabled": "false",
+      "nativeDisabled": false,
+      "hidden": true,
+      "tabIndex": -1,
+      "controls": null,
+      "controlsResolves": false,
+      "rect": {
+        "x": 16,
+        "y": 354.6875,
+        "width": 340,
+        "height": 48,
+        "top": 354.6875,
+        "right": 356,
+        "bottom": 402.6875,
+        "left": 16
+      },
+      "style": {
+        "display": "flex",
+        "color": "rgb(97, 93, 104)",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "direction": "ltr",
+        "transition": "color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      "label": {
+        "rect": {
+          "x": 150.109375,
+          "y": 368.6875,
+          "width": 71.765625,
+          "height": 20,
+          "top": 368.6875,
+          "right": 221.875,
+          "bottom": 388.6875,
+          "left": 150.109375
+        },
+        "text": "Hidden Tab",
+        "scrollWidth": 72,
+        "clientWidth": 72
+      },
+      "content": {
+        "x": 150.109375,
+        "y": 368.6875,
+        "width": 71.765625,
+        "height": 20,
+        "top": 368.6875,
+        "right": 221.875,
+        "bottom": 388.6875,
+        "left": 150.109375
+      },
+      "hit": true
+    },
+    "hiddenNative": {
+      "hidden": true,
+      "display": "none",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "clientRects": 0
+    },
+    "hiddenAfterClick": {
+      "active": "hidden-tab",
+      "selection": [
+        "form-one",
+        "hidden-tab",
+        "legend-tab-a",
+        "fieldset-tab-a"
+      ],
+      "events": [
+        {
+          "type": "onClick",
+          "id": "hidden-tab"
+        }
+      ]
+    },
+    "fieldset": {
+      "active": "BODY",
+      "selection": [
+        "form-one",
+        "hidden-tab",
+        "legend-tab-a",
+        "fieldset-tab-a"
+      ],
+      "events": [
+        {
+          "type": "onClick",
+          "id": "hidden-tab"
+        }
+      ]
+    },
+    "legend": {
+      "active": "legend-tab-b",
+      "selection": [
+        "form-one",
+        "hidden-tab",
+        "legend-tab-b",
+        "fieldset-tab-a"
+      ],
+      "events": [
+        {
+          "type": "onClick",
+          "id": "hidden-tab"
+        },
+        {
+          "type": "onClick",
+          "id": "legend-native"
+        },
+        {
+          "type": "onClick",
+          "id": "legend-tab-b"
+        }
+      ]
+    },
+    "form": {
+      "active": "native-submit",
+      "selection": [
+        "form-two",
+        "hidden-tab",
+        "legend-tab-b",
+        "fieldset-tab-a"
+      ],
+      "events": [
+        {
+          "type": "onClick",
+          "id": "hidden-tab"
+        },
+        {
+          "type": "onClick",
+          "id": "legend-native"
+        },
+        {
+          "type": "onClick",
+          "id": "legend-tab-b"
+        },
+        {
+          "type": "onClick",
+          "id": "form-two"
+        },
+        {
+          "type": "onChange",
+          "id": "form",
+          "value": "two"
+        },
+        {
+          "type": "submit"
+        }
+      ]
+    },
+    "axe": {
+      "basicAxe": [],
+      "presentationAxe": [],
+      "darkAxe": []
+    },
+    "relations": {
+      "generated": {
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "controls": "base-ui-_r_2_",
+            "resolves": true
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "controls": "base-ui-_r_3_",
+            "resolves": true
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "hidden": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelledbyResolves": true,
+            "text": "Content A"
+          },
+          {
+            "id": "base-ui-_r_3_",
+            "hidden": true,
+            "labelledby": "base-ui-_r_1_",
+            "labelledbyResolves": true,
+            "text": "Content B"
+          }
+        ],
+        "violations": []
+      },
+      "tab": {
+        "tabs": [
+          {
+            "id": "consumer-tab-a",
+            "controls": "base-ui-_r_2_",
+            "resolves": true
+          },
+          {
+            "id": "consumer-tab-b",
+            "controls": "base-ui-_r_3_",
+            "resolves": true
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "hidden": false,
+            "labelledby": "consumer-tab-a",
+            "labelledbyResolves": true,
+            "text": "Content A"
+          },
+          {
+            "id": "base-ui-_r_3_",
+            "hidden": true,
+            "labelledby": "consumer-tab-b",
+            "labelledbyResolves": true,
+            "text": "Content B"
+          }
+        ],
+        "violations": []
+      },
+      "panel": {
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "controls": "base-ui-_r_2_",
+            "resolves": false
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "controls": "base-ui-_r_3_",
+            "resolves": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "consumer-panel-a",
+            "hidden": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelledbyResolves": true,
+            "text": "Content A"
+          },
+          {
+            "id": "consumer-panel-b",
+            "hidden": true,
+            "labelledby": "base-ui-_r_1_",
+            "labelledbyResolves": true,
+            "text": "Content B"
+          }
+        ],
+        "violations": [
+          {
+            "id": "aria-valid-attr-value",
+            "impact": "critical",
+            "nodes": [
+              [
+                "#base-ui-_r_0_"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "tabs": [
+          {
+            "id": "consumer-tab-a",
+            "controls": "base-ui-_r_2_",
+            "resolves": false
+          },
+          {
+            "id": "consumer-tab-b",
+            "controls": "base-ui-_r_3_",
+            "resolves": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "consumer-panel-a",
+            "hidden": false,
+            "labelledby": "consumer-tab-a",
+            "labelledbyResolves": true,
+            "text": "Content A"
+          },
+          {
+            "id": "consumer-panel-b",
+            "hidden": true,
+            "labelledby": "consumer-tab-b",
+            "labelledbyResolves": true,
+            "text": "Content B"
+          }
+        ],
+        "violations": [
+          {
+            "id": "aria-valid-attr-value",
+            "impact": "critical",
+            "nodes": [
+              [
+                "#consumer-tab-a"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "scroll": {
+      "ltr": {
+        "scrollLeft": 977,
+        "scrollWidth": 1297,
+        "clientWidth": 320,
+        "outerScrollTop": 40,
+        "windowScrollY": 0,
+        "active": "scroll-5",
+        "list": {
+          "x": 17,
+          "y": 203.78125,
+          "width": 320,
+          "height": 48,
+          "top": 203.78125,
+          "right": 337,
+          "bottom": 251.78125,
+          "left": 17
+        },
+        "target": {
+          "x": 153.65625,
+          "y": 203.78125,
+          "width": 183.625,
+          "height": 48,
+          "top": 203.78125,
+          "right": 337.28125,
+          "bottom": 251.78125,
+          "left": 153.65625
+        }
+      },
+      "rtl": {
+        "scrollLeft": -568,
+        "scrollWidth": 889,
+        "clientWidth": 320,
+        "outerScrollTop": 40,
+        "windowScrollY": 0,
+        "active": "scroll-5",
+        "list": {
+          "x": 943,
+          "y": 203.78125,
+          "width": 320,
+          "height": 48,
+          "top": 203.78125,
+          "right": 1263,
+          "bottom": 251.78125,
+          "left": 943
+        },
+        "target": {
+          "x": 942.46875,
+          "y": 203.78125,
+          "width": 148.03125,
+          "height": 48,
+          "top": 203.78125,
+          "right": 1090.5,
+          "bottom": 251.78125,
+          "left": 942.46875
+        }
+      }
+    },
+    "forced": {
+      "color": "rgb(0, 0, 0)",
+      "background": "rgb(255, 255, 255)",
+      "supports": true,
+      "media": true
+    },
+    "motion": {
+      "chromium-normal": {
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "TAB-08-label-contained",
+              "samples": 98
+            },
+            {
+              "rule": "TAB-08-focus-contained",
+              "samples": 41
+            },
+            {
+              "rule": "TAB-09-indicator-contained",
+              "samples": 98
+            },
+            {
+              "rule": "TAB-09-indicator-bottom",
+              "samples": 98
+            },
+            {
+              "rule": "TAB-09-indicator-height",
+              "samples": 98
+            },
+            {
+              "rule": "TAB-08-tab-x",
+              "samples": 98
+            },
+            {
+              "rule": "TAB-08-label-x",
+              "samples": 98
+            },
+            {
+              "rule": "TAB-08-tab-y",
+              "samples": 98
+            },
+            {
+              "rule": "TAB-08-label-y",
+              "samples": 98
+            },
+            {
+              "rule": "TAB-08-tab-width",
+              "samples": 98
+            },
+            {
+              "rule": "TAB-08-label-width",
+              "samples": 98
+            },
+            {
+              "rule": "TAB-08-tab-height",
+              "samples": 98
+            },
+            {
+              "rule": "TAB-08-label-height",
+              "samples": 98
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 45.89999997615814,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "frameCount": 98,
+        "distinctIndicatorX": 39,
+        "poses": [
+          "116.55",
+          "116.53",
+          "116.51",
+          "116.50",
+          "116.49",
+          "135.23",
+          "176.55",
+          "223.29",
+          "266.23",
+          "299.47",
+          "321.61",
+          "347.86",
+          "405.03",
+          "470.45",
+          "530.13",
+          "576.31",
+          "606.89",
+          "580.26",
+          "522.11",
+          "455.52",
+          "394.77",
+          "347.99",
+          "316.60",
+          "299.02",
+          "292.78",
+          "293.55",
+          "298.53",
+          "304.55",
+          "310.61",
+          "315.23",
+          "318.62",
+          "320.97",
+          "321.65",
+          "321.92",
+          "321.44",
+          "320.96",
+          "320.48",
+          "319.53",
+          "319.50"
+        ],
+        "snapshot": {
+          "viewport": {
+            "innerWidth": 900,
+            "clientWidth": 900,
+            "scrollX": 0,
+            "scrollY": 0
+          },
+          "version": "tab-v2",
+          "active": "motion-b",
+          "events": [
+            {
+              "time": 1045.199999988079,
+              "type": "onChange",
+              "id": "motion",
+              "value": "b",
+              "event": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 1177.6000000238419,
+              "type": "onChange",
+              "id": "motion",
+              "value": "c",
+              "event": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 1311,
+              "type": "onChange",
+              "id": "motion",
+              "value": "b",
+              "event": "click",
+              "defaultPrevented": false
+            }
+          ],
+          "refs": {},
+          "tabs": [
+            {
+              "id": "motion-a",
+              "tag": "BUTTON",
+              "type": "button",
+              "text": "Flights",
+              "selected": "false",
+              "disabled": "false",
+              "nativeDisabled": false,
+              "hidden": false,
+              "tabIndex": -1,
+              "controls": null,
+              "controlsResolves": false,
+              "rect": {
+                "x": 16,
+                "y": 117.875,
+                "width": 240,
+                "height": 48,
+                "top": 117.875,
+                "right": 256,
+                "bottom": 165.875,
+                "left": 16
+              },
+              "style": {
+                "display": "flex",
+                "color": "rgb(97, 93, 104)",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "lineHeight": "20px",
+                "direction": "ltr",
+                "transition": "color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+              },
+              "label": {
+                "rect": {
+                  "x": 114.421875,
+                  "y": 131.875,
+                  "width": 43.140625,
+                  "height": 20,
+                  "top": 131.875,
+                  "right": 157.5625,
+                  "bottom": 151.875,
+                  "left": 114.421875
+                },
+                "text": "Flights",
+                "scrollWidth": 43,
+                "clientWidth": 43
+              },
+              "content": {
+                "x": 114.421875,
+                "y": 131.875,
+                "width": 43.140625,
+                "height": 20,
+                "top": 131.875,
+                "right": 157.5625,
+                "bottom": 151.875,
+                "left": 114.421875
+              },
+              "hit": true
+            },
+            {
+              "id": "motion-b",
+              "tag": "BUTTON",
+              "type": "button",
+              "text": "Longer hotel stays",
+              "selected": "true",
+              "disabled": "false",
+              "nativeDisabled": false,
+              "hidden": false,
+              "tabIndex": 0,
+              "controls": "base-ui-_r_4_",
+              "controlsResolves": true,
+              "rect": {
+                "x": 256,
+                "y": 117.875,
+                "width": 240,
+                "height": 48,
+                "top": 117.875,
+                "right": 496,
+                "bottom": 165.875,
+                "left": 256
+              },
+              "style": {
+                "display": "flex",
+                "color": "rgb(101, 87, 137)",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "lineHeight": "20px",
+                "direction": "ltr",
+                "transition": "color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+              },
+              "label": {
+                "rect": {
+                  "x": 317.359375,
+                  "y": 131.875,
+                  "width": 117.28125,
+                  "height": 20,
+                  "top": 131.875,
+                  "right": 434.640625,
+                  "bottom": 151.875,
+                  "left": 317.359375
+                },
+                "text": "Longer hotel stays",
+                "scrollWidth": 117,
+                "clientWidth": 117
+              },
+              "content": {
+                "x": 317.359375,
+                "y": 131.875,
+                "width": 117.28125,
+                "height": 20,
+                "top": 131.875,
+                "right": 434.640625,
+                "bottom": 151.875,
+                "left": 317.359375
+              },
+              "hit": true
+            },
+            {
+              "id": "motion-c",
+              "tag": "BUTTON",
+              "type": "button",
+              "text": "Rail",
+              "selected": "false",
+              "disabled": "false",
+              "nativeDisabled": false,
+              "hidden": false,
+              "tabIndex": -1,
+              "controls": null,
+              "controlsResolves": false,
+              "rect": {
+                "x": 496,
+                "y": 117.875,
+                "width": 240,
+                "height": 48,
+                "top": 117.875,
+                "right": 736,
+                "bottom": 165.875,
+                "left": 496
+              },
+              "style": {
+                "display": "flex",
+                "color": "rgb(97, 93, 104)",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "lineHeight": "20px",
+                "direction": "ltr",
+                "transition": "color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+              },
+              "label": {
+                "rect": {
+                  "x": 604.046875,
+                  "y": 131.875,
+                  "width": 23.90625,
+                  "height": 20,
+                  "top": 131.875,
+                  "right": 627.953125,
+                  "bottom": 151.875,
+                  "left": 604.046875
+                },
+                "text": "Rail",
+                "scrollWidth": 24,
+                "clientWidth": 24
+              },
+              "content": {
+                "x": 604.046875,
+                "y": 131.875,
+                "width": 23.90625,
+                "height": 20,
+                "top": 131.875,
+                "right": 627.953125,
+                "bottom": 151.875,
+                "left": 604.046875
+              },
+              "hit": true
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_4_",
+              "hidden": false,
+              "labelledby": "motion-b",
+              "labelledbyResolves": true,
+              "text": " Content b"
+            }
+          ],
+          "forcedColors": {
+            "media": false,
+            "adjustment": true
+          }
+        },
+        "focusStyles": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "border": "3px",
+          "animation": "0.5s md3e-tab-focus-pulse-tool3oc"
+        },
+        "video": "test-results/ui-review/2026-11-28/tab/videos/page@7b213988a8e8ad7092f9147f6356c51b.webm"
+      },
+      "chromium-reduced": {
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "TAB-08-label-contained",
+              "samples": 97
+            },
+            {
+              "rule": "TAB-08-focus-contained",
+              "samples": 42
+            },
+            {
+              "rule": "TAB-09-indicator-contained",
+              "samples": 97
+            },
+            {
+              "rule": "TAB-09-indicator-bottom",
+              "samples": 97
+            },
+            {
+              "rule": "TAB-09-indicator-height",
+              "samples": 97
+            },
+            {
+              "rule": "TAB-08-tab-x",
+              "samples": 97
+            },
+            {
+              "rule": "TAB-08-label-x",
+              "samples": 97
+            },
+            {
+              "rule": "TAB-08-tab-y",
+              "samples": 97
+            },
+            {
+              "rule": "TAB-08-label-y",
+              "samples": 97
+            },
+            {
+              "rule": "TAB-08-tab-width",
+              "samples": 97
+            },
+            {
+              "rule": "TAB-08-label-width",
+              "samples": 97
+            },
+            {
+              "rule": "TAB-08-tab-height",
+              "samples": 97
+            },
+            {
+              "rule": "TAB-08-label-height",
+              "samples": 97
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 51.5,
+          "truncated": false,
+          "samplingAdequate": false
+        },
+        "frameCount": 97,
+        "distinctIndicatorX": 3,
+        "poses": [
+          "116.50",
+          "319.50",
+          "604.00"
+        ],
+        "snapshot": {
+          "viewport": {
+            "innerWidth": 900,
+            "clientWidth": 900,
+            "scrollX": 0,
+            "scrollY": 0
+          },
+          "version": "tab-v2",
+          "active": "motion-b",
+          "events": [
+            {
+              "time": 1048.7999999523163,
+              "type": "onChange",
+              "id": "motion",
+              "value": "b",
+              "event": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 1175.199999988079,
+              "type": "onChange",
+              "id": "motion",
+              "value": "c",
+              "event": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 1291.5999999642372,
+              "type": "onChange",
+              "id": "motion",
+              "value": "b",
+              "event": "click",
+              "defaultPrevented": false
+            }
+          ],
+          "refs": {},
+          "tabs": [
+            {
+              "id": "motion-a",
+              "tag": "BUTTON",
+              "type": "button",
+              "text": "Flights",
+              "selected": "false",
+              "disabled": "false",
+              "nativeDisabled": false,
+              "hidden": false,
+              "tabIndex": -1,
+              "controls": null,
+              "controlsResolves": false,
+              "rect": {
+                "x": 16,
+                "y": 117.875,
+                "width": 240,
+                "height": 48,
+                "top": 117.875,
+                "right": 256,
+                "bottom": 165.875,
+                "left": 16
+              },
+              "style": {
+                "display": "flex",
+                "color": "rgb(97, 93, 104)",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "lineHeight": "20px",
+                "direction": "ltr",
+                "transition": "none"
+              },
+              "label": {
+                "rect": {
+                  "x": 114.421875,
+                  "y": 131.875,
+                  "width": 43.140625,
+                  "height": 20,
+                  "top": 131.875,
+                  "right": 157.5625,
+                  "bottom": 151.875,
+                  "left": 114.421875
+                },
+                "text": "Flights",
+                "scrollWidth": 43,
+                "clientWidth": 43
+              },
+              "content": {
+                "x": 114.421875,
+                "y": 131.875,
+                "width": 43.140625,
+                "height": 20,
+                "top": 131.875,
+                "right": 157.5625,
+                "bottom": 151.875,
+                "left": 114.421875
+              },
+              "hit": true
+            },
+            {
+              "id": "motion-b",
+              "tag": "BUTTON",
+              "type": "button",
+              "text": "Longer hotel stays",
+              "selected": "true",
+              "disabled": "false",
+              "nativeDisabled": false,
+              "hidden": false,
+              "tabIndex": 0,
+              "controls": "base-ui-_r_4_",
+              "controlsResolves": true,
+              "rect": {
+                "x": 256,
+                "y": 117.875,
+                "width": 240,
+                "height": 48,
+                "top": 117.875,
+                "right": 496,
+                "bottom": 165.875,
+                "left": 256
+              },
+              "style": {
+                "display": "flex",
+                "color": "rgb(101, 87, 137)",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "lineHeight": "20px",
+                "direction": "ltr",
+                "transition": "none"
+              },
+              "label": {
+                "rect": {
+                  "x": 317.359375,
+                  "y": 131.875,
+                  "width": 117.28125,
+                  "height": 20,
+                  "top": 131.875,
+                  "right": 434.640625,
+                  "bottom": 151.875,
+                  "left": 317.359375
+                },
+                "text": "Longer hotel stays",
+                "scrollWidth": 117,
+                "clientWidth": 117
+              },
+              "content": {
+                "x": 317.359375,
+                "y": 131.875,
+                "width": 117.28125,
+                "height": 20,
+                "top": 131.875,
+                "right": 434.640625,
+                "bottom": 151.875,
+                "left": 317.359375
+              },
+              "hit": true
+            },
+            {
+              "id": "motion-c",
+              "tag": "BUTTON",
+              "type": "button",
+              "text": "Rail",
+              "selected": "false",
+              "disabled": "false",
+              "nativeDisabled": false,
+              "hidden": false,
+              "tabIndex": -1,
+              "controls": null,
+              "controlsResolves": false,
+              "rect": {
+                "x": 496,
+                "y": 117.875,
+                "width": 240,
+                "height": 48,
+                "top": 117.875,
+                "right": 736,
+                "bottom": 165.875,
+                "left": 496
+              },
+              "style": {
+                "display": "flex",
+                "color": "rgb(97, 93, 104)",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "lineHeight": "20px",
+                "direction": "ltr",
+                "transition": "none"
+              },
+              "label": {
+                "rect": {
+                  "x": 604.046875,
+                  "y": 131.875,
+                  "width": 23.90625,
+                  "height": 20,
+                  "top": 131.875,
+                  "right": 627.953125,
+                  "bottom": 151.875,
+                  "left": 604.046875
+                },
+                "text": "Rail",
+                "scrollWidth": 24,
+                "clientWidth": 24
+              },
+              "content": {
+                "x": 604.046875,
+                "y": 131.875,
+                "width": 23.90625,
+                "height": 20,
+                "top": 131.875,
+                "right": 627.953125,
+                "bottom": 151.875,
+                "left": 604.046875
+              },
+              "hit": true
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_4_",
+              "hidden": false,
+              "labelledby": "motion-b",
+              "labelledbyResolves": true,
+              "text": " Content b"
+            }
+          ],
+          "forcedColors": {
+            "media": false,
+            "adjustment": true
+          }
+        },
+        "focusStyles": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "border": "3px",
+          "animation": "none"
+        },
+        "video": "test-results/ui-review/2026-11-28/tab/videos/page@90c52692e7fd308ef8ff05f02aef15a9.webm"
+      }
+    },
+    "consoleTypes": []
+  },
+  {
+    "name": "firefox",
+    "version": "157.0",
+    "checks": [
+      {
+        "name": "firefox keyboard-first entry",
+        "expected": "basic-one",
+        "actual": "basic-one",
+        "pass": true
+      }
+    ],
+    "keyboard": {
+      "arrow": {
+        "active": "basic-two",
+        "selection": [
+          "basic-one"
+        ],
+        "events": []
+      },
+      "enter": {
+        "active": "basic-two",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "keyboardExit": {
+        "active": "base-ui-_r_5_",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "keyboardReentry": {
+        "active": "basic-two",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "disabledKey": {
+        "active": "basic-three",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "endSpace": {
+        "active": "basic-four",
+        "selection": [
+          "basic-four"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          },
+          {
+            "type": "onClick",
+            "id": "basic-four"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "four"
+          }
+        ]
+      },
+      "endExit": {
+        "active": "base-ui-_r_7_",
+        "selection": [
+          "basic-four"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          },
+          {
+            "type": "onClick",
+            "id": "basic-four"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "four"
+          }
+        ]
+      },
+      "pointerFirst": {
+        "active": "basic-two",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "pointerExit": {
+        "active": "base-ui-_r_5_",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "pointerReentry": {
+        "active": "basic-two",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "disabledPointer": {
+        "active": "basic-two",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "controlledHeld": {
+        "active": "held-two",
+        "selection": [
+          "held-one",
+          "click-prevent-one",
+          "focus-prevent-one"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "held-two"
+          },
+          {
+            "type": "onChange",
+            "id": "held",
+            "value": "two"
+          }
+        ]
+      },
+      "clickPrevent": {
+        "active": "click-prevent-two",
+        "selection": [
+          "held-one",
+          "click-prevent-one",
+          "focus-prevent-one"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "held-two"
+          },
+          {
+            "type": "onChange",
+            "id": "held",
+            "value": "two"
+          },
+          {
+            "type": "prevent-click"
+          }
+        ]
+      },
+      "clickAfterPrevent": {
+        "active": "click-prevent-three",
+        "selection": [
+          "held-one",
+          "click-prevent-three",
+          "focus-prevent-one"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "held-two"
+          },
+          {
+            "type": "onChange",
+            "id": "held",
+            "value": "two"
+          },
+          {
+            "type": "prevent-click"
+          },
+          {
+            "type": "onChange",
+            "id": "click-prevent",
+            "value": "three"
+          }
+        ]
+      },
+      "focusPrevent": {
+        "active": "focus-prevent-two",
+        "selection": [
+          "held-one",
+          "click-prevent-three",
+          "focus-prevent-one"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "held-two"
+          },
+          {
+            "type": "onChange",
+            "id": "held",
+            "value": "two"
+          },
+          {
+            "type": "prevent-click"
+          },
+          {
+            "type": "onChange",
+            "id": "click-prevent",
+            "value": "three"
+          },
+          {
+            "type": "prevent-focus"
+          }
+        ]
+      },
+      "focusAfterPrevent": {
+        "active": "focus-prevent-three",
+        "selection": [
+          "held-one",
+          "click-prevent-three",
+          "focus-prevent-three"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "held-two"
+          },
+          {
+            "type": "onChange",
+            "id": "held",
+            "value": "two"
+          },
+          {
+            "type": "prevent-click"
+          },
+          {
+            "type": "onChange",
+            "id": "click-prevent",
+            "value": "three"
+          },
+          {
+            "type": "prevent-focus"
+          },
+          {
+            "type": "onChange",
+            "id": "focus-prevent",
+            "value": "three"
+          }
+        ]
+      }
+    },
+    "hiddenTab": {
+      "id": "hidden-tab",
+      "tag": "BUTTON",
+      "type": "button",
+      "text": "Hidden Tab",
+      "selected": "false",
+      "disabled": "false",
+      "nativeDisabled": false,
+      "hidden": true,
+      "tabIndex": -1,
+      "controls": null,
+      "controlsResolves": false,
+      "rect": {
+        "x": 16,
+        "y": 359.70001220703125,
+        "width": 340,
+        "height": 48,
+        "top": 359.70001220703125,
+        "right": 356,
+        "bottom": 407.70001220703125,
+        "left": 16
+      },
+      "style": {
+        "display": "flex",
+        "color": "rgb(97, 93, 104)",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "direction": "ltr",
+        "transition": "color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      "label": {
+        "rect": {
+          "x": 149.9499969482422,
+          "y": 373.70001220703125,
+          "width": 72.08334350585938,
+          "height": 20,
+          "top": 373.70001220703125,
+          "right": 222.03334045410156,
+          "bottom": 393.70001220703125,
+          "left": 149.9499969482422
+        },
+        "text": "Hidden Tab",
+        "scrollWidth": 72,
+        "clientWidth": 72
+      },
+      "content": {
+        "x": 149.9499969482422,
+        "y": 373.70001220703125,
+        "width": 72.08334350585938,
+        "height": 20,
+        "top": 373.70001220703125,
+        "right": 222.03334045410156,
+        "bottom": 393.70001220703125,
+        "left": 149.9499969482422
+      },
+      "hit": true
+    },
+    "hiddenNative": {
+      "hidden": true,
+      "display": "none",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "clientRects": 0
+    },
+    "hiddenAfterClick": {
+      "active": "hidden-tab",
+      "selection": [
+        "form-one",
+        "hidden-tab",
+        "legend-tab-a",
+        "fieldset-tab-a"
+      ],
+      "events": [
+        {
+          "type": "onClick",
+          "id": "hidden-tab"
+        }
+      ]
+    },
+    "fieldset": {
+      "active": "BODY",
+      "selection": [
+        "form-one",
+        "hidden-tab",
+        "legend-tab-a",
+        "fieldset-tab-a"
+      ],
+      "events": [
+        {
+          "type": "onClick",
+          "id": "hidden-tab"
+        }
+      ]
+    },
+    "legend": {
+      "active": "legend-tab-b",
+      "selection": [
+        "form-one",
+        "hidden-tab",
+        "legend-tab-b",
+        "fieldset-tab-a"
+      ],
+      "events": [
+        {
+          "type": "onClick",
+          "id": "hidden-tab"
+        },
+        {
+          "type": "onClick",
+          "id": "legend-native"
+        },
+        {
+          "type": "onClick",
+          "id": "legend-tab-b"
+        }
+      ]
+    },
+    "form": {
+      "active": "native-submit",
+      "selection": [
+        "form-two",
+        "hidden-tab",
+        "legend-tab-b",
+        "fieldset-tab-a"
+      ],
+      "events": [
+        {
+          "type": "onClick",
+          "id": "hidden-tab"
+        },
+        {
+          "type": "onClick",
+          "id": "legend-native"
+        },
+        {
+          "type": "onClick",
+          "id": "legend-tab-b"
+        },
+        {
+          "type": "onClick",
+          "id": "form-two"
+        },
+        {
+          "type": "onChange",
+          "id": "form",
+          "value": "two"
+        },
+        {
+          "type": "submit"
+        }
+      ]
+    },
+    "axe": {
+      "basicAxe": [],
+      "presentationAxe": []
+    },
+    "relations": {
+      "generated": {
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "controls": "base-ui-_r_2_",
+            "resolves": true
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "controls": "base-ui-_r_3_",
+            "resolves": true
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "hidden": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelledbyResolves": true,
+            "text": "Content A"
+          },
+          {
+            "id": "base-ui-_r_3_",
+            "hidden": true,
+            "labelledby": "base-ui-_r_1_",
+            "labelledbyResolves": true,
+            "text": "Content B"
+          }
+        ],
+        "violations": []
+      },
+      "tab": {
+        "tabs": [
+          {
+            "id": "consumer-tab-a",
+            "controls": "base-ui-_r_2_",
+            "resolves": true
+          },
+          {
+            "id": "consumer-tab-b",
+            "controls": "base-ui-_r_3_",
+            "resolves": true
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "hidden": false,
+            "labelledby": "consumer-tab-a",
+            "labelledbyResolves": true,
+            "text": "Content A"
+          },
+          {
+            "id": "base-ui-_r_3_",
+            "hidden": true,
+            "labelledby": "consumer-tab-b",
+            "labelledbyResolves": true,
+            "text": "Content B"
+          }
+        ],
+        "violations": []
+      },
+      "panel": {
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "controls": "base-ui-_r_2_",
+            "resolves": false
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "controls": "base-ui-_r_3_",
+            "resolves": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "consumer-panel-a",
+            "hidden": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelledbyResolves": true,
+            "text": "Content A"
+          },
+          {
+            "id": "consumer-panel-b",
+            "hidden": true,
+            "labelledby": "base-ui-_r_1_",
+            "labelledbyResolves": true,
+            "text": "Content B"
+          }
+        ],
+        "violations": [
+          {
+            "id": "aria-valid-attr-value",
+            "impact": "critical",
+            "nodes": [
+              [
+                "#base-ui-_r_0_"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "tabs": [
+          {
+            "id": "consumer-tab-a",
+            "controls": "base-ui-_r_2_",
+            "resolves": false
+          },
+          {
+            "id": "consumer-tab-b",
+            "controls": "base-ui-_r_3_",
+            "resolves": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "consumer-panel-a",
+            "hidden": false,
+            "labelledby": "consumer-tab-a",
+            "labelledbyResolves": true,
+            "text": "Content A"
+          },
+          {
+            "id": "consumer-panel-b",
+            "hidden": true,
+            "labelledby": "consumer-tab-b",
+            "labelledbyResolves": true,
+            "text": "Content B"
+          }
+        ],
+        "violations": [
+          {
+            "id": "aria-valid-attr-value",
+            "impact": "critical",
+            "nodes": [
+              [
+                "#consumer-tab-a"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "scroll": {
+      "ltr": {
+        "scrollLeft": 977,
+        "scrollWidth": 1297,
+        "clientWidth": 320,
+        "outerScrollTop": 40,
+        "windowScrollY": 0,
+        "active": "scroll-5",
+        "list": {
+          "x": 17,
+          "y": 204.78334045410156,
+          "width": 320,
+          "height": 48,
+          "top": 204.78334045410156,
+          "right": 337,
+          "bottom": 252.78334045410156,
+          "left": 17
+        },
+        "target": {
+          "x": 153.8000030517578,
+          "y": 204.78334045410156,
+          "width": 183.63333129882812,
+          "height": 48,
+          "top": 204.78334045410156,
+          "right": 337.43333435058594,
+          "bottom": 252.78334045410156,
+          "left": 153.8000030517578
+        }
+      },
+      "rtl": {
+        "scrollLeft": -486,
+        "scrollWidth": 806,
+        "clientWidth": 320,
+        "outerScrollTop": 40,
+        "windowScrollY": 0,
+        "active": "scroll-5",
+        "list": {
+          "x": 943,
+          "y": 204.78334045410156,
+          "width": 320,
+          "height": 48,
+          "top": 204.78334045410156,
+          "right": 1263,
+          "bottom": 252.78334045410156,
+          "left": 943
+        },
+        "target": {
+          "x": 942.6500244140625,
+          "y": 204.78334045410156,
+          "width": 131.75,
+          "height": 48,
+          "top": 204.78334045410156,
+          "right": 1074.4000244140625,
+          "bottom": 252.78334045410156,
+          "left": 942.6500244140625
+        }
+      }
+    },
+    "forced": {
+      "color": "rgb(0, 0, 0)",
+      "background": "rgb(233, 233, 237)",
+      "supports": true,
+      "media": true
+    },
+    "motion": {
+      "firefox-normal": {
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "TAB-08-label-contained",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-08-focus-contained",
+              "samples": 82
+            },
+            {
+              "rule": "TAB-09-indicator-contained",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-09-indicator-bottom",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-09-indicator-height",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-08-tab-x",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-08-label-x",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-08-tab-y",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-08-label-y",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-08-tab-width",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-08-label-width",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-08-tab-height",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-08-label-height",
+              "samples": 194
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 12,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "frameCount": 194,
+        "distinctIndicatorX": 77,
+        "poses": [
+          "116.53",
+          "116.52",
+          "116.50",
+          "116.48",
+          "121.70",
+          "134.28",
+          "154.20",
+          "176.52",
+          "200.00",
+          "223.47",
+          "245.87",
+          "266.30",
+          "284.23",
+          "299.47",
+          "311.90",
+          "321.57",
+          "328.83",
+          "333.95",
+          "336.93",
+          "338.28",
+          "344.03",
+          "363.53",
+          "388.00",
+          "414.17",
+          "448.25",
+          "479.02",
+          "508.20",
+          "534.90",
+          "558.30",
+          "578.15",
+          "594.35",
+          "606.92",
+          "616.42",
+          "623.02",
+          "626.40",
+          "617.47",
+          "596.12",
+          "567.23",
+          "532.95",
+          "497.47",
+          "462.02",
+          "428.37",
+          "397.67",
+          "370.97",
+          "350.48",
+          "329.78",
+          "316.73",
+          "304.53",
+          "297.28",
+          "293.22",
+          "290.98",
+          "290.65",
+          "291.97",
+          "294.17",
+          "297.38",
+          "300.60",
+          "303.80",
+          "307.02",
+          "310.17",
+          "312.68",
+          "315.12",
+          "317.30",
+          "318.65",
+          "320.00",
+          "321.10",
+          "321.45",
+          "321.82",
+          "322.13",
+          "322.07",
+          "321.55",
+          "321.30",
+          "321.05",
+          "320.78",
+          "320.57",
+          "320.30",
+          "319.93",
+          "319.50"
+        ],
+        "snapshot": {
+          "viewport": {
+            "innerWidth": 900,
+            "clientWidth": 900,
+            "scrollX": 0,
+            "scrollY": 0
+          },
+          "version": "tab-v2",
+          "active": "motion-b",
+          "events": [
+            {
+              "time": 1147,
+              "type": "onChange",
+              "id": "motion",
+              "value": "b",
+              "event": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 1278,
+              "type": "onChange",
+              "id": "motion",
+              "value": "c",
+              "event": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 1403,
+              "type": "onChange",
+              "id": "motion",
+              "value": "b",
+              "event": "click",
+              "defaultPrevented": false
+            }
+          ],
+          "refs": {},
+          "tabs": [
+            {
+              "id": "motion-a",
+              "tag": "BUTTON",
+              "type": "button",
+              "text": "Flights",
+              "selected": "false",
+              "disabled": "false",
+              "nativeDisabled": false,
+              "hidden": false,
+              "tabIndex": -1,
+              "controls": null,
+              "controlsResolves": false,
+              "rect": {
+                "x": 16,
+                "y": 118.86666870117188,
+                "width": 240,
+                "height": 48,
+                "top": 118.86666870117188,
+                "right": 256,
+                "bottom": 166.86666870117188,
+                "left": 16
+              },
+              "style": {
+                "display": "flex",
+                "color": "rgb(97, 93, 104)",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "lineHeight": "20px",
+                "direction": "ltr",
+                "transition": "color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+              },
+              "label": {
+                "rect": {
+                  "x": 114.43333435058594,
+                  "y": 132.86666870117188,
+                  "width": 43.133331298828125,
+                  "height": 20,
+                  "top": 132.86666870117188,
+                  "right": 157.56666564941406,
+                  "bottom": 152.86666870117188,
+                  "left": 114.43333435058594
+                },
+                "text": "Flights",
+                "scrollWidth": 43,
+                "clientWidth": 43
+              },
+              "content": {
+                "x": 114.43333435058594,
+                "y": 132.86666870117188,
+                "width": 43.133331298828125,
+                "height": 20,
+                "top": 132.86666870117188,
+                "right": 157.56666564941406,
+                "bottom": 152.86666870117188,
+                "left": 114.43333435058594
+              },
+              "hit": true
+            },
+            {
+              "id": "motion-b",
+              "tag": "BUTTON",
+              "type": "button",
+              "text": "Longer hotel stays",
+              "selected": "true",
+              "disabled": "false",
+              "nativeDisabled": false,
+              "hidden": false,
+              "tabIndex": 0,
+              "controls": "base-ui-_r_4_",
+              "controlsResolves": true,
+              "rect": {
+                "x": 256,
+                "y": 118.86666870117188,
+                "width": 240,
+                "height": 48,
+                "top": 118.86666870117188,
+                "right": 496,
+                "bottom": 166.86666870117188,
+                "left": 256
+              },
+              "style": {
+                "display": "flex",
+                "color": "rgb(101, 87, 137)",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "lineHeight": "20px",
+                "direction": "ltr",
+                "transition": "color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+              },
+              "label": {
+                "rect": {
+                  "x": 317.3500061035156,
+                  "y": 132.86666870117188,
+                  "width": 117.29998779296875,
+                  "height": 20,
+                  "top": 132.86666870117188,
+                  "right": 434.6499938964844,
+                  "bottom": 152.86666870117188,
+                  "left": 317.3500061035156
+                },
+                "text": "Longer hotel stays",
+                "scrollWidth": 117,
+                "clientWidth": 117
+              },
+              "content": {
+                "x": 317.3500061035156,
+                "y": 132.86666870117188,
+                "width": 117.29998779296875,
+                "height": 20,
+                "top": 132.86666870117188,
+                "right": 434.6499938964844,
+                "bottom": 152.86666870117188,
+                "left": 317.3500061035156
+              },
+              "hit": true
+            },
+            {
+              "id": "motion-c",
+              "tag": "BUTTON",
+              "type": "button",
+              "text": "Rail",
+              "selected": "false",
+              "disabled": "false",
+              "nativeDisabled": false,
+              "hidden": false,
+              "tabIndex": -1,
+              "controls": null,
+              "controlsResolves": false,
+              "rect": {
+                "x": 496,
+                "y": 118.86666870117188,
+                "width": 240,
+                "height": 48,
+                "top": 118.86666870117188,
+                "right": 736,
+                "bottom": 166.86666870117188,
+                "left": 496
+              },
+              "style": {
+                "display": "flex",
+                "color": "rgb(97, 93, 104)",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "lineHeight": "20px",
+                "direction": "ltr",
+                "transition": "color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+              },
+              "label": {
+                "rect": {
+                  "x": 604.0499877929688,
+                  "y": 132.86666870117188,
+                  "width": 23.899993896484375,
+                  "height": 20,
+                  "top": 132.86666870117188,
+                  "right": 627.9499816894531,
+                  "bottom": 152.86666870117188,
+                  "left": 604.0499877929688
+                },
+                "text": "Rail",
+                "scrollWidth": 24,
+                "clientWidth": 24
+              },
+              "content": {
+                "x": 604.0499877929688,
+                "y": 132.86666870117188,
+                "width": 23.899993896484375,
+                "height": 20,
+                "top": 132.86666870117188,
+                "right": 627.9499816894531,
+                "bottom": 152.86666870117188,
+                "left": 604.0499877929688
+              },
+              "hit": true
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_4_",
+              "hidden": false,
+              "labelledby": "motion-b",
+              "labelledbyResolves": true,
+              "text": " Content b"
+            }
+          ],
+          "forcedColors": {
+            "media": false,
+            "adjustment": true
+          }
+        },
+        "focusStyles": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "border": "3px",
+          "animation": "0.5s md3e-tab-focus-pulse-tool3oc"
+        },
+        "video": "test-results/ui-review/2026-11-28/tab/videos/page@d0f2871e8b63dd680f2ef15b9c9cf96f.webm"
+      },
+      "firefox-reduced": {
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "TAB-08-label-contained",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-08-focus-contained",
+              "samples": 82
+            },
+            {
+              "rule": "TAB-09-indicator-contained",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-09-indicator-bottom",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-09-indicator-height",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-08-tab-x",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-08-label-x",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-08-tab-y",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-08-label-y",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-08-tab-width",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-08-label-width",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-08-tab-height",
+              "samples": 194
+            },
+            {
+              "rule": "TAB-08-label-height",
+              "samples": 194
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 14,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "frameCount": 194,
+        "distinctIndicatorX": 3,
+        "poses": [
+          "116.50",
+          "319.50",
+          "604.00"
+        ],
+        "snapshot": {
+          "viewport": {
+            "innerWidth": 900,
+            "clientWidth": 900,
+            "scrollX": 0,
+            "scrollY": 0
+          },
+          "version": "tab-v2",
+          "active": "motion-b",
+          "events": [
+            {
+              "time": 1162,
+              "type": "onChange",
+              "id": "motion",
+              "value": "b",
+              "event": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 1291,
+              "type": "onChange",
+              "id": "motion",
+              "value": "c",
+              "event": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 1416,
+              "type": "onChange",
+              "id": "motion",
+              "value": "b",
+              "event": "click",
+              "defaultPrevented": false
+            }
+          ],
+          "refs": {},
+          "tabs": [
+            {
+              "id": "motion-a",
+              "tag": "BUTTON",
+              "type": "button",
+              "text": "Flights",
+              "selected": "false",
+              "disabled": "false",
+              "nativeDisabled": false,
+              "hidden": false,
+              "tabIndex": -1,
+              "controls": null,
+              "controlsResolves": false,
+              "rect": {
+                "x": 16,
+                "y": 118.86666870117188,
+                "width": 240,
+                "height": 48,
+                "top": 118.86666870117188,
+                "right": 256,
+                "bottom": 166.86666870117188,
+                "left": 16
+              },
+              "style": {
+                "display": "flex",
+                "color": "rgb(97, 93, 104)",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "lineHeight": "20px",
+                "direction": "ltr",
+                "transition": "none"
+              },
+              "label": {
+                "rect": {
+                  "x": 114.43333435058594,
+                  "y": 132.86666870117188,
+                  "width": 43.133331298828125,
+                  "height": 20,
+                  "top": 132.86666870117188,
+                  "right": 157.56666564941406,
+                  "bottom": 152.86666870117188,
+                  "left": 114.43333435058594
+                },
+                "text": "Flights",
+                "scrollWidth": 43,
+                "clientWidth": 43
+              },
+              "content": {
+                "x": 114.43333435058594,
+                "y": 132.86666870117188,
+                "width": 43.133331298828125,
+                "height": 20,
+                "top": 132.86666870117188,
+                "right": 157.56666564941406,
+                "bottom": 152.86666870117188,
+                "left": 114.43333435058594
+              },
+              "hit": true
+            },
+            {
+              "id": "motion-b",
+              "tag": "BUTTON",
+              "type": "button",
+              "text": "Longer hotel stays",
+              "selected": "true",
+              "disabled": "false",
+              "nativeDisabled": false,
+              "hidden": false,
+              "tabIndex": 0,
+              "controls": "base-ui-_r_4_",
+              "controlsResolves": true,
+              "rect": {
+                "x": 256,
+                "y": 118.86666870117188,
+                "width": 240,
+                "height": 48,
+                "top": 118.86666870117188,
+                "right": 496,
+                "bottom": 166.86666870117188,
+                "left": 256
+              },
+              "style": {
+                "display": "flex",
+                "color": "rgb(101, 87, 137)",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "lineHeight": "20px",
+                "direction": "ltr",
+                "transition": "none"
+              },
+              "label": {
+                "rect": {
+                  "x": 317.3500061035156,
+                  "y": 132.86666870117188,
+                  "width": 117.29998779296875,
+                  "height": 20,
+                  "top": 132.86666870117188,
+                  "right": 434.6499938964844,
+                  "bottom": 152.86666870117188,
+                  "left": 317.3500061035156
+                },
+                "text": "Longer hotel stays",
+                "scrollWidth": 117,
+                "clientWidth": 117
+              },
+              "content": {
+                "x": 317.3500061035156,
+                "y": 132.86666870117188,
+                "width": 117.29998779296875,
+                "height": 20,
+                "top": 132.86666870117188,
+                "right": 434.6499938964844,
+                "bottom": 152.86666870117188,
+                "left": 317.3500061035156
+              },
+              "hit": true
+            },
+            {
+              "id": "motion-c",
+              "tag": "BUTTON",
+              "type": "button",
+              "text": "Rail",
+              "selected": "false",
+              "disabled": "false",
+              "nativeDisabled": false,
+              "hidden": false,
+              "tabIndex": -1,
+              "controls": null,
+              "controlsResolves": false,
+              "rect": {
+                "x": 496,
+                "y": 118.86666870117188,
+                "width": 240,
+                "height": 48,
+                "top": 118.86666870117188,
+                "right": 736,
+                "bottom": 166.86666870117188,
+                "left": 496
+              },
+              "style": {
+                "display": "flex",
+                "color": "rgb(97, 93, 104)",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "lineHeight": "20px",
+                "direction": "ltr",
+                "transition": "none"
+              },
+              "label": {
+                "rect": {
+                  "x": 604.0499877929688,
+                  "y": 132.86666870117188,
+                  "width": 23.899993896484375,
+                  "height": 20,
+                  "top": 132.86666870117188,
+                  "right": 627.9499816894531,
+                  "bottom": 152.86666870117188,
+                  "left": 604.0499877929688
+                },
+                "text": "Rail",
+                "scrollWidth": 24,
+                "clientWidth": 24
+              },
+              "content": {
+                "x": 604.0499877929688,
+                "y": 132.86666870117188,
+                "width": 23.899993896484375,
+                "height": 20,
+                "top": 132.86666870117188,
+                "right": 627.9499816894531,
+                "bottom": 152.86666870117188,
+                "left": 604.0499877929688
+              },
+              "hit": true
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_4_",
+              "hidden": false,
+              "labelledby": "motion-b",
+              "labelledbyResolves": true,
+              "text": " Content b"
+            }
+          ],
+          "forcedColors": {
+            "media": false,
+            "adjustment": true
+          }
+        },
+        "focusStyles": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "border": "3px",
+          "animation": "none"
+        },
+        "video": "test-results/ui-review/2026-11-28/tab/videos/page@4ec0429a586fabfe8d4bfd5573a02abe.webm"
+      }
+    },
+    "consoleTypes": [
+      "[JavaScript Warning: \"Empty string passed to getElementById().\" {file: \"debugger eval code line 370 > eval\" line: 9}]"
+    ]
+  },
+  {
+    "name": "webkit",
+    "version": "27.2",
+    "checks": [
+      {
+        "name": "webkit keyboard-first entry",
+        "expected": "basic-one",
+        "actual": "basic-one",
+        "pass": true
+      }
+    ],
+    "keyboard": {
+      "arrow": {
+        "active": "basic-two",
+        "selection": [
+          "basic-one"
+        ],
+        "events": []
+      },
+      "enter": {
+        "active": "basic-two",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "keyboardExit": {
+        "active": "base-ui-_r_5_",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "keyboardReentry": {
+        "active": "basic-two",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "disabledKey": {
+        "active": "basic-three",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "endSpace": {
+        "active": "basic-four",
+        "selection": [
+          "basic-four"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          },
+          {
+            "type": "onClick",
+            "id": "basic-four"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "four"
+          }
+        ]
+      },
+      "endExit": {
+        "active": "base-ui-_r_7_",
+        "selection": [
+          "basic-four"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          },
+          {
+            "type": "onClick",
+            "id": "basic-four"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "four"
+          }
+        ]
+      },
+      "pointerFirst": {
+        "active": "basic-two",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "pointerExit": {
+        "active": "base-ui-_r_5_",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "pointerReentry": {
+        "active": "basic-two",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "disabledPointer": {
+        "active": "basic-two",
+        "selection": [
+          "basic-two"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "basic-two"
+          },
+          {
+            "type": "onChange",
+            "id": "basic",
+            "value": "two"
+          }
+        ]
+      },
+      "controlledHeld": {
+        "active": "held-two",
+        "selection": [
+          "held-one",
+          "click-prevent-one",
+          "focus-prevent-one"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "held-two"
+          },
+          {
+            "type": "onChange",
+            "id": "held",
+            "value": "two"
+          }
+        ]
+      },
+      "clickPrevent": {
+        "active": "click-prevent-two",
+        "selection": [
+          "held-one",
+          "click-prevent-one",
+          "focus-prevent-one"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "held-two"
+          },
+          {
+            "type": "onChange",
+            "id": "held",
+            "value": "two"
+          },
+          {
+            "type": "prevent-click"
+          }
+        ]
+      },
+      "clickAfterPrevent": {
+        "active": "click-prevent-three",
+        "selection": [
+          "held-one",
+          "click-prevent-three",
+          "focus-prevent-one"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "held-two"
+          },
+          {
+            "type": "onChange",
+            "id": "held",
+            "value": "two"
+          },
+          {
+            "type": "prevent-click"
+          },
+          {
+            "type": "onChange",
+            "id": "click-prevent",
+            "value": "three"
+          }
+        ]
+      },
+      "focusPrevent": {
+        "active": "focus-prevent-two",
+        "selection": [
+          "held-one",
+          "click-prevent-three",
+          "focus-prevent-one"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "held-two"
+          },
+          {
+            "type": "onChange",
+            "id": "held",
+            "value": "two"
+          },
+          {
+            "type": "prevent-click"
+          },
+          {
+            "type": "onChange",
+            "id": "click-prevent",
+            "value": "three"
+          },
+          {
+            "type": "prevent-focus"
+          }
+        ]
+      },
+      "focusAfterPrevent": {
+        "active": "focus-prevent-three",
+        "selection": [
+          "held-one",
+          "click-prevent-three",
+          "focus-prevent-three"
+        ],
+        "events": [
+          {
+            "type": "onClick",
+            "id": "held-two"
+          },
+          {
+            "type": "onChange",
+            "id": "held",
+            "value": "two"
+          },
+          {
+            "type": "prevent-click"
+          },
+          {
+            "type": "onChange",
+            "id": "click-prevent",
+            "value": "three"
+          },
+          {
+            "type": "prevent-focus"
+          },
+          {
+            "type": "onChange",
+            "id": "focus-prevent",
+            "value": "three"
+          }
+        ]
+      }
+    },
+    "hiddenTab": {
+      "id": "hidden-tab",
+      "tag": "BUTTON",
+      "type": "button",
+      "text": "Hidden Tab",
+      "selected": "false",
+      "disabled": "false",
+      "nativeDisabled": false,
+      "hidden": true,
+      "tabIndex": -1,
+      "controls": null,
+      "controlsResolves": false,
+      "rect": {
+        "x": 16,
+        "y": 355.625,
+        "width": 340,
+        "height": 48,
+        "top": 355.625,
+        "right": 356,
+        "bottom": 403.625,
+        "left": 16
+      },
+      "style": {
+        "display": "flex",
+        "color": "rgb(97, 93, 104)",
+        "fontSize": "14px",
+        "fontWeight": "500",
+        "lineHeight": "20px",
+        "direction": "ltr",
+        "transition": "color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+      },
+      "label": {
+        "rect": {
+          "x": 149.953125,
+          "y": 369.625,
+          "width": 72.09375,
+          "height": 20,
+          "top": 369.625,
+          "right": 222.046875,
+          "bottom": 389.625,
+          "left": 149.953125
+        },
+        "text": "Hidden Tab",
+        "scrollWidth": 72,
+        "clientWidth": 72
+      },
+      "content": {
+        "x": 149.953125,
+        "y": 369.625,
+        "width": 72.09375,
+        "height": 20,
+        "top": 369.625,
+        "right": 222.046875,
+        "bottom": 389.625,
+        "left": 149.953125
+      },
+      "hit": true
+    },
+    "hiddenNative": {
+      "hidden": true,
+      "display": "none",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      },
+      "clientRects": 0
+    },
+    "hiddenAfterClick": {
+      "active": "hidden-tab",
+      "selection": [
+        "form-one",
+        "hidden-tab",
+        "legend-tab-a",
+        "fieldset-tab-a"
+      ],
+      "events": [
+        {
+          "type": "onClick",
+          "id": "hidden-tab"
+        }
+      ]
+    },
+    "fieldset": {
+      "active": "BODY",
+      "selection": [
+        "form-one",
+        "hidden-tab",
+        "legend-tab-a",
+        "fieldset-tab-a"
+      ],
+      "events": [
+        {
+          "type": "onClick",
+          "id": "hidden-tab"
+        }
+      ]
+    },
+    "legend": {
+      "active": "legend-tab-b",
+      "selection": [
+        "form-one",
+        "hidden-tab",
+        "legend-tab-b",
+        "fieldset-tab-a"
+      ],
+      "events": [
+        {
+          "type": "onClick",
+          "id": "hidden-tab"
+        },
+        {
+          "type": "onClick",
+          "id": "legend-native"
+        },
+        {
+          "type": "onClick",
+          "id": "legend-tab-b"
+        }
+      ]
+    },
+    "form": {
+      "active": "BODY",
+      "selection": [
+        "form-two",
+        "hidden-tab",
+        "legend-tab-b",
+        "fieldset-tab-a"
+      ],
+      "events": [
+        {
+          "type": "onClick",
+          "id": "hidden-tab"
+        },
+        {
+          "type": "onClick",
+          "id": "legend-native"
+        },
+        {
+          "type": "onClick",
+          "id": "legend-tab-b"
+        },
+        {
+          "type": "onClick",
+          "id": "form-two"
+        },
+        {
+          "type": "onChange",
+          "id": "form",
+          "value": "two"
+        },
+        {
+          "type": "submit"
+        }
+      ]
+    },
+    "axe": {
+      "basicAxe": [],
+      "presentationAxe": []
+    },
+    "relations": {
+      "generated": {
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "controls": "base-ui-_r_2_",
+            "resolves": true
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "controls": "base-ui-_r_3_",
+            "resolves": true
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "hidden": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelledbyResolves": true,
+            "text": "Content A"
+          },
+          {
+            "id": "base-ui-_r_3_",
+            "hidden": true,
+            "labelledby": "base-ui-_r_1_",
+            "labelledbyResolves": true,
+            "text": "Content B"
+          }
+        ],
+        "violations": []
+      },
+      "tab": {
+        "tabs": [
+          {
+            "id": "consumer-tab-a",
+            "controls": "base-ui-_r_2_",
+            "resolves": true
+          },
+          {
+            "id": "consumer-tab-b",
+            "controls": "base-ui-_r_3_",
+            "resolves": true
+          }
+        ],
+        "panels": [
+          {
+            "id": "base-ui-_r_2_",
+            "hidden": false,
+            "labelledby": "consumer-tab-a",
+            "labelledbyResolves": true,
+            "text": "Content A"
+          },
+          {
+            "id": "base-ui-_r_3_",
+            "hidden": true,
+            "labelledby": "consumer-tab-b",
+            "labelledbyResolves": true,
+            "text": "Content B"
+          }
+        ],
+        "violations": []
+      },
+      "panel": {
+        "tabs": [
+          {
+            "id": "base-ui-_r_0_",
+            "controls": "base-ui-_r_2_",
+            "resolves": false
+          },
+          {
+            "id": "base-ui-_r_1_",
+            "controls": "base-ui-_r_3_",
+            "resolves": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "consumer-panel-a",
+            "hidden": false,
+            "labelledby": "base-ui-_r_0_",
+            "labelledbyResolves": true,
+            "text": "Content A"
+          },
+          {
+            "id": "consumer-panel-b",
+            "hidden": true,
+            "labelledby": "base-ui-_r_1_",
+            "labelledbyResolves": true,
+            "text": "Content B"
+          }
+        ],
+        "violations": [
+          {
+            "id": "aria-valid-attr-value",
+            "impact": "critical",
+            "nodes": [
+              [
+                "#base-ui-_r_0_"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "tabs": [
+          {
+            "id": "consumer-tab-a",
+            "controls": "base-ui-_r_2_",
+            "resolves": false
+          },
+          {
+            "id": "consumer-tab-b",
+            "controls": "base-ui-_r_3_",
+            "resolves": false
+          }
+        ],
+        "panels": [
+          {
+            "id": "consumer-panel-a",
+            "hidden": false,
+            "labelledby": "consumer-tab-a",
+            "labelledbyResolves": true,
+            "text": "Content A"
+          },
+          {
+            "id": "consumer-panel-b",
+            "hidden": true,
+            "labelledby": "consumer-tab-b",
+            "labelledbyResolves": true,
+            "text": "Content B"
+          }
+        ],
+        "violations": [
+          {
+            "id": "aria-valid-attr-value",
+            "impact": "critical",
+            "nodes": [
+              [
+                "#consumer-tab-a"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    "scroll": {
+      "ltr": {
+        "scrollLeft": 977,
+        "scrollWidth": 1297,
+        "clientWidth": 320,
+        "outerScrollTop": 40,
+        "windowScrollY": 0,
+        "active": "scroll-5",
+        "list": {
+          "x": 17,
+          "y": 203.78125,
+          "width": 320,
+          "height": 48,
+          "top": 203.78125,
+          "right": 337,
+          "bottom": 251.78125,
+          "left": 17
+        },
+        "target": {
+          "x": 153.65625,
+          "y": 203.78125,
+          "width": 183.625,
+          "height": 48,
+          "top": 203.78125,
+          "right": 337.28125,
+          "bottom": 251.78125,
+          "left": 153.65625
+        }
+      },
+      "rtl": {
+        "scrollLeft": -575,
+        "scrollWidth": 895,
+        "clientWidth": 320,
+        "outerScrollTop": 40,
+        "windowScrollY": 0,
+        "active": "scroll-5",
+        "list": {
+          "x": 943,
+          "y": 203.78125,
+          "width": 320,
+          "height": 48,
+          "top": 203.78125,
+          "right": 1263,
+          "bottom": 251.78125,
+          "left": 943
+        },
+        "target": {
+          "x": 942.625,
+          "y": 203.78125,
+          "width": 145.6875,
+          "height": 48,
+          "top": 203.78125,
+          "right": 1088.3125,
+          "bottom": 251.78125,
+          "left": 942.625
+        }
+      }
+    },
+    "forced": {
+      "color": "rgb(230, 10, 10)",
+      "background": "rgb(10, 230, 10)",
+      "supports": false,
+      "media": true
+    },
+    "motion": {
+      "webkit-normal": {
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "TAB-08-label-contained",
+              "samples": 104
+            },
+            {
+              "rule": "TAB-08-focus-contained",
+              "samples": 43
+            },
+            {
+              "rule": "TAB-09-indicator-contained",
+              "samples": 104
+            },
+            {
+              "rule": "TAB-09-indicator-bottom",
+              "samples": 104
+            },
+            {
+              "rule": "TAB-09-indicator-height",
+              "samples": 104
+            },
+            {
+              "rule": "TAB-08-tab-x",
+              "samples": 104
+            },
+            {
+              "rule": "TAB-08-label-x",
+              "samples": 104
+            },
+            {
+              "rule": "TAB-08-tab-y",
+              "samples": 104
+            },
+            {
+              "rule": "TAB-08-label-y",
+              "samples": 104
+            },
+            {
+              "rule": "TAB-08-tab-width",
+              "samples": 104
+            },
+            {
+              "rule": "TAB-08-label-width",
+              "samples": 104
+            },
+            {
+              "rule": "TAB-08-tab-height",
+              "samples": 104
+            },
+            {
+              "rule": "TAB-08-label-height",
+              "samples": 104
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 23,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "frameCount": 104,
+        "distinctIndicatorX": 44,
+        "poses": [
+          "116.54",
+          "116.53",
+          "116.51",
+          "116.50",
+          "116.49",
+          "135.95",
+          "186.87",
+          "226.29",
+          "267.09",
+          "303.75",
+          "321.57",
+          "334.09",
+          "334.47",
+          "362.93",
+          "416.68",
+          "480.25",
+          "537.52",
+          "583.09",
+          "608.09",
+          "624.39",
+          "624.90",
+          "625.42",
+          "611.46",
+          "556.70",
+          "459.72",
+          "420.04",
+          "363.79",
+          "316.38",
+          "301.77",
+          "292.29",
+          "291.33",
+          "295.46",
+          "301.59",
+          "307.72",
+          "313.60",
+          "317.70",
+          "320.27",
+          "321.58",
+          "322.23",
+          "321.72",
+          "321.20",
+          "320.56",
+          "320.19",
+          "319.50"
+        ],
+        "snapshot": {
+          "viewport": {
+            "innerWidth": 900,
+            "clientWidth": 900,
+            "scrollX": 0,
+            "scrollY": 0
+          },
+          "version": "tab-v2",
+          "active": "motion-b",
+          "events": [
+            {
+              "time": 1217,
+              "type": "onChange",
+              "id": "motion",
+              "value": "b",
+              "event": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 1347,
+              "type": "onChange",
+              "id": "motion",
+              "value": "c",
+              "event": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 1483,
+              "type": "onChange",
+              "id": "motion",
+              "value": "b",
+              "event": "click",
+              "defaultPrevented": false
+            }
+          ],
+          "refs": {},
+          "tabs": [
+            {
+              "id": "motion-a",
+              "tag": "BUTTON",
+              "type": "button",
+              "text": "Flights",
+              "selected": "false",
+              "disabled": "false",
+              "nativeDisabled": false,
+              "hidden": false,
+              "tabIndex": -1,
+              "controls": null,
+              "controlsResolves": false,
+              "rect": {
+                "x": 16,
+                "y": 118.1875,
+                "width": 240,
+                "height": 48,
+                "top": 118.1875,
+                "right": 256,
+                "bottom": 166.1875,
+                "left": 16
+              },
+              "style": {
+                "display": "flex",
+                "color": "rgb(97, 93, 104)",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "lineHeight": "20px",
+                "direction": "ltr",
+                "transition": "color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+              },
+              "label": {
+                "rect": {
+                  "x": 114.421875,
+                  "y": 132.1875,
+                  "width": 43.140625,
+                  "height": 20,
+                  "top": 132.1875,
+                  "right": 157.5625,
+                  "bottom": 152.1875,
+                  "left": 114.421875
+                },
+                "text": "Flights",
+                "scrollWidth": 43,
+                "clientWidth": 43
+              },
+              "content": {
+                "x": 114.421875,
+                "y": 132.1875,
+                "width": 43.140625,
+                "height": 20,
+                "top": 132.1875,
+                "right": 157.5625,
+                "bottom": 152.1875,
+                "left": 114.421875
+              },
+              "hit": true
+            },
+            {
+              "id": "motion-b",
+              "tag": "BUTTON",
+              "type": "button",
+              "text": "Longer hotel stays",
+              "selected": "true",
+              "disabled": "false",
+              "nativeDisabled": false,
+              "hidden": false,
+              "tabIndex": 0,
+              "controls": "base-ui-_r_4_",
+              "controlsResolves": true,
+              "rect": {
+                "x": 256,
+                "y": 118.1875,
+                "width": 240,
+                "height": 48,
+                "top": 118.1875,
+                "right": 496,
+                "bottom": 166.1875,
+                "left": 256
+              },
+              "style": {
+                "display": "flex",
+                "color": "rgb(101, 87, 137)",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "lineHeight": "20px",
+                "direction": "ltr",
+                "transition": "color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+              },
+              "label": {
+                "rect": {
+                  "x": 317.359375,
+                  "y": 132.1875,
+                  "width": 117.28125,
+                  "height": 20,
+                  "top": 132.1875,
+                  "right": 434.640625,
+                  "bottom": 152.1875,
+                  "left": 317.359375
+                },
+                "text": "Longer hotel stays",
+                "scrollWidth": 117,
+                "clientWidth": 117
+              },
+              "content": {
+                "x": 317.359375,
+                "y": 132.1875,
+                "width": 117.28125,
+                "height": 20,
+                "top": 132.1875,
+                "right": 434.640625,
+                "bottom": 152.1875,
+                "left": 317.359375
+              },
+              "hit": true
+            },
+            {
+              "id": "motion-c",
+              "tag": "BUTTON",
+              "type": "button",
+              "text": "Rail",
+              "selected": "false",
+              "disabled": "false",
+              "nativeDisabled": false,
+              "hidden": false,
+              "tabIndex": -1,
+              "controls": null,
+              "controlsResolves": false,
+              "rect": {
+                "x": 496,
+                "y": 118.1875,
+                "width": 240,
+                "height": 48,
+                "top": 118.1875,
+                "right": 736,
+                "bottom": 166.1875,
+                "left": 496
+              },
+              "style": {
+                "display": "flex",
+                "color": "rgb(97, 93, 104)",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "lineHeight": "20px",
+                "direction": "ltr",
+                "transition": "color 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+              },
+              "label": {
+                "rect": {
+                  "x": 604.046875,
+                  "y": 132.1875,
+                  "width": 23.90625,
+                  "height": 20,
+                  "top": 132.1875,
+                  "right": 627.953125,
+                  "bottom": 152.1875,
+                  "left": 604.046875
+                },
+                "text": "Rail",
+                "scrollWidth": 24,
+                "clientWidth": 24
+              },
+              "content": {
+                "x": 604.046875,
+                "y": 132.1875,
+                "width": 23.90625,
+                "height": 20,
+                "top": 132.1875,
+                "right": 627.953125,
+                "bottom": 152.1875,
+                "left": 604.046875
+              },
+              "hit": true
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_4_",
+              "hidden": false,
+              "labelledby": "motion-b",
+              "labelledbyResolves": true,
+              "text": " Content b"
+            }
+          ],
+          "forcedColors": {
+            "media": false,
+            "adjustment": false
+          }
+        },
+        "focusStyles": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "border": "3px",
+          "animation": "0.5s md3e-tab-focus-pulse-tool3oc"
+        },
+        "video": "test-results/ui-review/2026-11-28/tab/videos/page@045414d8e92374d0afbf69915339759a.webm"
+      },
+      "webkit-reduced": {
+        "analysis": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "TAB-08-label-contained",
+              "samples": 102
+            },
+            {
+              "rule": "TAB-08-focus-contained",
+              "samples": 43
+            },
+            {
+              "rule": "TAB-09-indicator-contained",
+              "samples": 102
+            },
+            {
+              "rule": "TAB-09-indicator-bottom",
+              "samples": 102
+            },
+            {
+              "rule": "TAB-09-indicator-height",
+              "samples": 102
+            },
+            {
+              "rule": "TAB-08-tab-x",
+              "samples": 102
+            },
+            {
+              "rule": "TAB-08-label-x",
+              "samples": 102
+            },
+            {
+              "rule": "TAB-08-tab-y",
+              "samples": 102
+            },
+            {
+              "rule": "TAB-08-label-y",
+              "samples": 102
+            },
+            {
+              "rule": "TAB-08-tab-width",
+              "samples": 102
+            },
+            {
+              "rule": "TAB-08-label-width",
+              "samples": 102
+            },
+            {
+              "rule": "TAB-08-tab-height",
+              "samples": 102
+            },
+            {
+              "rule": "TAB-08-label-height",
+              "samples": 102
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 25,
+          "truncated": false,
+          "samplingAdequate": true
+        },
+        "frameCount": 102,
+        "distinctIndicatorX": 3,
+        "poses": [
+          "116.50",
+          "319.50",
+          "604.00"
+        ],
+        "snapshot": {
+          "viewport": {
+            "innerWidth": 900,
+            "clientWidth": 900,
+            "scrollX": 0,
+            "scrollY": 0
+          },
+          "version": "tab-v2",
+          "active": "motion-b",
+          "events": [
+            {
+              "time": 1203,
+              "type": "onChange",
+              "id": "motion",
+              "value": "b",
+              "event": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 1334,
+              "type": "onChange",
+              "id": "motion",
+              "value": "c",
+              "event": "click",
+              "defaultPrevented": false
+            },
+            {
+              "time": 1466,
+              "type": "onChange",
+              "id": "motion",
+              "value": "b",
+              "event": "click",
+              "defaultPrevented": false
+            }
+          ],
+          "refs": {},
+          "tabs": [
+            {
+              "id": "motion-a",
+              "tag": "BUTTON",
+              "type": "button",
+              "text": "Flights",
+              "selected": "false",
+              "disabled": "false",
+              "nativeDisabled": false,
+              "hidden": false,
+              "tabIndex": -1,
+              "controls": null,
+              "controlsResolves": false,
+              "rect": {
+                "x": 16,
+                "y": 118.1875,
+                "width": 240,
+                "height": 48,
+                "top": 118.1875,
+                "right": 256,
+                "bottom": 166.1875,
+                "left": 16
+              },
+              "style": {
+                "display": "flex",
+                "color": "rgb(97, 93, 104)",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "lineHeight": "20px",
+                "direction": "ltr",
+                "transition": "none"
+              },
+              "label": {
+                "rect": {
+                  "x": 114.421875,
+                  "y": 132.1875,
+                  "width": 43.140625,
+                  "height": 20,
+                  "top": 132.1875,
+                  "right": 157.5625,
+                  "bottom": 152.1875,
+                  "left": 114.421875
+                },
+                "text": "Flights",
+                "scrollWidth": 43,
+                "clientWidth": 43
+              },
+              "content": {
+                "x": 114.421875,
+                "y": 132.1875,
+                "width": 43.140625,
+                "height": 20,
+                "top": 132.1875,
+                "right": 157.5625,
+                "bottom": 152.1875,
+                "left": 114.421875
+              },
+              "hit": true
+            },
+            {
+              "id": "motion-b",
+              "tag": "BUTTON",
+              "type": "button",
+              "text": "Longer hotel stays",
+              "selected": "true",
+              "disabled": "false",
+              "nativeDisabled": false,
+              "hidden": false,
+              "tabIndex": 0,
+              "controls": "base-ui-_r_4_",
+              "controlsResolves": true,
+              "rect": {
+                "x": 256,
+                "y": 118.1875,
+                "width": 240,
+                "height": 48,
+                "top": 118.1875,
+                "right": 496,
+                "bottom": 166.1875,
+                "left": 256
+              },
+              "style": {
+                "display": "flex",
+                "color": "rgb(101, 87, 137)",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "lineHeight": "20px",
+                "direction": "ltr",
+                "transition": "none"
+              },
+              "label": {
+                "rect": {
+                  "x": 317.359375,
+                  "y": 132.1875,
+                  "width": 117.28125,
+                  "height": 20,
+                  "top": 132.1875,
+                  "right": 434.640625,
+                  "bottom": 152.1875,
+                  "left": 317.359375
+                },
+                "text": "Longer hotel stays",
+                "scrollWidth": 117,
+                "clientWidth": 117
+              },
+              "content": {
+                "x": 317.359375,
+                "y": 132.1875,
+                "width": 117.28125,
+                "height": 20,
+                "top": 132.1875,
+                "right": 434.640625,
+                "bottom": 152.1875,
+                "left": 317.359375
+              },
+              "hit": true
+            },
+            {
+              "id": "motion-c",
+              "tag": "BUTTON",
+              "type": "button",
+              "text": "Rail",
+              "selected": "false",
+              "disabled": "false",
+              "nativeDisabled": false,
+              "hidden": false,
+              "tabIndex": -1,
+              "controls": null,
+              "controlsResolves": false,
+              "rect": {
+                "x": 496,
+                "y": 118.1875,
+                "width": 240,
+                "height": 48,
+                "top": 118.1875,
+                "right": 736,
+                "bottom": 166.1875,
+                "left": 496
+              },
+              "style": {
+                "display": "flex",
+                "color": "rgb(97, 93, 104)",
+                "fontSize": "14px",
+                "fontWeight": "500",
+                "lineHeight": "20px",
+                "direction": "ltr",
+                "transition": "none"
+              },
+              "label": {
+                "rect": {
+                  "x": 604.046875,
+                  "y": 132.1875,
+                  "width": 23.90625,
+                  "height": 20,
+                  "top": 132.1875,
+                  "right": 627.953125,
+                  "bottom": 152.1875,
+                  "left": 604.046875
+                },
+                "text": "Rail",
+                "scrollWidth": 24,
+                "clientWidth": 24
+              },
+              "content": {
+                "x": 604.046875,
+                "y": 132.1875,
+                "width": 23.90625,
+                "height": 20,
+                "top": 132.1875,
+                "right": 627.953125,
+                "bottom": 152.1875,
+                "left": 604.046875
+              },
+              "hit": true
+            }
+          ],
+          "panels": [
+            {
+              "id": "base-ui-_r_4_",
+              "hidden": false,
+              "labelledby": "motion-b",
+              "labelledbyResolves": true,
+              "text": " Content b"
+            }
+          ],
+          "forcedColors": {
+            "media": false,
+            "adjustment": false
+          }
+        },
+        "focusStyles": {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "border": "3px",
+          "animation": "none"
+        },
+        "video": "test-results/ui-review/2026-11-28/tab/videos/page@368b237964accafd73bca8645d176473.webm"
+      }
+    },
+    "consoleTypes": []
+  }
+]

@@ -1,0 +1,156 @@
+{
+  "startedAt": "2026-11-29T18:20:09.356Z",
+  "runs": [
+    {
+      "engine": "chromium",
+      "result": {
+        "version": "native-props-v1",
+        "refs": {
+          "panel": "native-panel",
+          "root": "native-root"
+        },
+        "events": [
+          {
+            "key": "panel-click",
+            "target": "Content native event"
+          },
+          {
+            "key": "root-click",
+            "target": "Content native event"
+          },
+          {
+            "key": "close-false",
+            "next": false,
+            "type": "click",
+            "prevented": false
+          },
+          {
+            "key": "close-prevent",
+            "next": false,
+            "type": "click",
+            "prevented": false
+          },
+          {
+            "key": "already-prevented",
+            "next": true,
+            "type": "click",
+            "prevented": true
+          }
+        ],
+        "root": {
+          "width": 333,
+          "color": "rgb(10, 20, 30)",
+          "className": "consumer-root"
+        },
+        "panel": {
+          "color": "rgb(210, 220, 230)",
+          "className": "c1uft1zz consumer-panel"
+        },
+        "closeVeto": "true",
+        "closePrevent": "true",
+        "preprevented": "true"
+      }
+    },
+    {
+      "engine": "firefox",
+      "result": {
+        "version": "native-props-v1",
+        "refs": {
+          "panel": "native-panel",
+          "root": "native-root"
+        },
+        "events": [
+          {
+            "key": "panel-click",
+            "target": "Content native event"
+          },
+          {
+            "key": "root-click",
+            "target": "Content native event"
+          },
+          {
+            "key": "close-false",
+            "next": false,
+            "type": "click",
+            "prevented": false
+          },
+          {
+            "key": "close-prevent",
+            "next": false,
+            "type": "click",
+            "prevented": false
+          },
+          {
+            "key": "already-prevented",
+            "next": true,
+            "type": "click",
+            "prevented": true
+          }
+        ],
+        "root": {
+          "width": 333,
+          "color": "rgb(10, 20, 30)",
+          "className": "consumer-root"
+        },
+        "panel": {
+          "color": "rgb(210, 220, 230)",
+          "className": "c1uft1zz consumer-panel"
+        },
+        "closeVeto": "true",
+        "closePrevent": "true",
+        "preprevented": "true"
+      }
+    },
+    {
+      "engine": "webkit",
+      "result": {
+        "version": "native-props-v1",
+        "refs": {
+          "panel": "native-panel",
+          "root": "native-root"
+        },
+        "events": [
+          {
+            "key": "panel-click",
+            "target": "Content native event"
+          },
+          {
+            "key": "root-click",
+            "target": "Content native event"
+          },
+          {
+            "key": "close-false",
+            "next": false,
+            "type": "click",
+            "prevented": false
+          },
+          {
+            "key": "close-prevent",
+            "next": false,
+            "type": "click",
+            "prevented": false
+          },
+          {
+            "key": "already-prevented",
+            "next": true,
+            "type": "click",
+            "prevented": true
+          }
+        ],
+        "root": {
+          "width": 333,
+          "color": "rgb(10, 20, 30)",
+          "className": "consumer-root"
+        },
+        "panel": {
+          "color": "rgb(210, 220, 230)",
+          "className": "c1uft1zz consumer-panel"
+        },
+        "closeVeto": "true",
+        "closePrevent": "true",
+        "preprevented": "true"
+      }
+    }
+  ],
+  "finishedAt": "2026-11-29T18:20:19.794Z"
+}

@@ -1,0 +1,2814 @@
+{
+  "versions": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0"
+  },
+  "results": [
+    {
+      "engine": "chromium",
+      "case": "keyboard-first",
+      "status": "FAIL",
+      "error": "Error: expect(received).toContain(expected) // indexOf\n\nExpected substring: \"Berlin\"\nReceived string:    \"Reserved city\"",
+      "snapshot": {
+        "query": [
+          {
+            "id": "_r_0_",
+            "value": "",
+            "expanded": "true",
+            "active": "base-ui-_r_1_-2",
+            "disabled": false,
+            "effectiveDisabled": false,
+            "readOnly": false,
+            "ariaReadOnly": null
+          }
+        ],
+        "options": [
+          {
+            "text": "Paris",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "Rome",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "Reserved city",
+            "selected": "false",
+            "disabled": "true",
+            "highlighted": true
+          },
+          {
+            "text": "Berlin",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "San José",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "San José",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "東京",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "القاهرة",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          }
+        ],
+        "focus": "<input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"true\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" id=\"_r_0_\" placeholder=\" \" aria-describedby=\"_r_0_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"\" data-input-ref-target=\"INPUT\" data-popup-open=\"\" data-pressed=\"\" data-popup-side=\"bottom\" aria-controls=\"_r_2_\" aria-activedescendant=\"base-ui-_r_1_-2\">",
+        "forms": [],
+        "events": [
+          {
+            "type": "open",
+            "at": 187.39999997615814,
+            "eventType": "keydown"
+          }
+        ],
+        "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+        "viewport": {
+          "innerWidth": 1280,
+          "clientWidth": 1280,
+          "innerHeight": 900
+        },
+        "overflow": false
+      },
+      "elapsedMs": 807.163583,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "case": "pointer-first-select-clear",
+      "status": "PASS",
+      "details": {
+        "query": [
+          {
+            "id": "_r_0_",
+            "value": "",
+            "expanded": "false",
+            "active": null,
+            "disabled": false,
+            "effectiveDisabled": false,
+            "readOnly": false,
+            "ariaReadOnly": null
+          }
+        ],
+        "options": [],
+        "focus": "<input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" id=\"_r_0_\" placeholder=\" \" aria-describedby=\"_r_0_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"\" data-input-ref-target=\"INPUT\">",
+        "forms": [],
+        "events": [
+          {
+            "type": "open",
+            "at": 126.09999996423721,
+            "eventType": "mousedown"
+          },
+          {
+            "type": "change",
+            "at": 535.3000000119209,
+            "value": "ROM",
+            "reason": "selectOption",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "input",
+            "at": 535.5,
+            "value": "Rome",
+            "reason": "selectOption",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "close",
+            "at": 535.5,
+            "reason": "selectOption",
+            "eventType": "click"
+          },
+          {
+            "type": "input",
+            "at": 1078.300000011921,
+            "value": "",
+            "reason": "clear",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "change",
+            "at": 1078.3999999761581,
+            "value": null,
+            "reason": "clear",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "input",
+            "at": 1078.3999999761581,
+            "value": "",
+            "reason": "clear",
+            "eventType": "click",
+            "native": true
+          }
+        ],
+        "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+        "viewport": {
+          "innerWidth": 1280,
+          "clientWidth": 1280,
+          "innerHeight": 900
+        },
+        "overflow": false
+      },
+      "elapsedMs": 1088.2733340000002,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "case": "query-cancel-and-disabled-option",
+      "status": "FAIL",
+      "error": "Error: expect(locator).toHaveValue(expected) failed\n\nLocator:  getByRole('combobox')\nExpected: \"Paris\"\nReceived: \"القاهرة\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveValue\" getByRole('combobox') with timeout 5000ms\n  - waiting for getByRole('combobox')\n    14 × locator resolved to <input id=\"_r_0_\" type=\"text\" role=\"combobox\" placeholder=\" \" class=\"tbw7tm7\" value=\"القاهرة\" autocorrect=\"off\" autocomplete=\"off\" spellcheck=\"false\" autocapitalize=\"none\" aria-expanded=\"false\" aria-haspopup=\"listbox\" data-md3-field-input=\"\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" data-input-ref-target=\"INPUT\" aria-describedby=\"_r_0_-helper\"/>\n       - unexpected value \"القاهرة\"\n",
+      "snapshot": {
+        "query": [
+          {
+            "id": "_r_0_",
+            "value": "القاهرة",
+            "expanded": "false",
+            "active": null,
+            "disabled": false,
+            "effectiveDisabled": false,
+            "readOnly": false,
+            "ariaReadOnly": null
+          }
+        ],
+        "options": [],
+        "focus": "<input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" id=\"_r_0_\" placeholder=\" \" aria-describedby=\"_r_0_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"القاهرة\" data-input-ref-target=\"INPUT\">",
+        "forms": [],
+        "events": [
+          {
+            "type": "input",
+            "at": 102.5,
+            "value": "Ber",
+            "reason": "input",
+            "eventType": "input",
+            "native": true
+          },
+          {
+            "type": "open",
+            "at": 102.59999996423721,
+            "eventType": "input"
+          },
+          {
+            "type": "close",
+            "at": 114.59999996423721,
+            "reason": "escape",
+            "eventType": "keydown"
+          },
+          {
+            "type": "input",
+            "at": 127.39999997615814,
+            "value": "Paris",
+            "reason": "reset",
+            "eventType": "base-ui",
+            "native": true
+          },
+          {
+            "type": "open",
+            "at": 669.6999999880791,
+            "eventType": "mousedown"
+          },
+          {
+            "type": "change",
+            "at": 708.8000000119209,
+            "value": "CAI",
+            "reason": "selectOption",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "input",
+            "at": 708.8000000119209,
+            "value": "القاهرة",
+            "reason": "selectOption",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "close",
+            "at": 708.8000000119209,
+            "reason": "selectOption",
+            "eventType": "click"
+          }
+        ],
+        "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+        "viewport": {
+          "innerWidth": 1280,
+          "clientWidth": 1280,
+          "innerHeight": 900
+        },
+        "overflow": false
+      },
+      "elapsedMs": 5756.681791999999,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "case": "controlled-accept-and-close-query",
+      "status": "FAIL",
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Replace query and close' })\u001b[22m\n",
+      "snapshot": {
+        "query": [
+          {
+            "id": "_r_0_",
+            "value": "Rome",
+            "expanded": "true",
+            "active": "base-ui-_r_1_-0",
+            "disabled": false,
+            "effectiveDisabled": false,
+            "readOnly": false,
+            "ariaReadOnly": null
+          }
+        ],
+        "options": [
+          {
+            "text": "Paris",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": true
+          },
+          {
+            "text": "Rome",
+            "selected": "true",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "Reserved city",
+            "selected": "false",
+            "disabled": "true",
+            "highlighted": false
+          },
+          {
+            "text": "Berlin",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "San José",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "San José",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "東京",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "القاهرة",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          }
+        ],
+        "focus": "<input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"true\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" id=\"_r_0_\" placeholder=\" \" aria-describedby=\"_r_0_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"Rome\" data-input-ref-target=\"INPUT\" data-popup-side=\"bottom\" data-popup-open=\"\" data-pressed=\"\" aria-controls=\"_r_2_\" aria-activedescendant=\"base-ui-_r_1_-0\">",
+        "forms": [],
+        "events": [
+          {
+            "type": "open",
+            "at": 108.90000003576279,
+            "eventType": "mousedown"
+          },
+          {
+            "type": "input",
+            "at": 126.40000003576279,
+            "value": "Rom",
+            "reason": "input",
+            "eventType": "input",
+            "native": true
+          },
+          {
+            "type": "change",
+            "at": 513.6999999880791,
+            "value": "ROM",
+            "reason": "selectOption",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "input",
+            "at": 513.8000000119209,
+            "value": "Rome",
+            "reason": "selectOption",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "close",
+            "at": 513.9000000357628,
+            "reason": "selectOption",
+            "eventType": "click"
+          },
+          {
+            "type": "open",
+            "at": 591.8000000119209,
+            "eventType": "mousedown"
+          }
+        ],
+        "controlled": "{\"value\":\"ROM\",\"query\":\"Rome\",\"open\":true,\"count\":1}",
+        "viewport": {
+          "innerWidth": 1280,
+          "clientWidth": 1280,
+          "innerHeight": 900
+        },
+        "overflow": false
+      },
+      "elapsedMs": 30640.217417,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "case": "controlled-decline",
+      "status": "PASS",
+      "details": {
+        "query": [
+          {
+            "id": "_r_0_",
+            "value": "Paris",
+            "expanded": "false",
+            "active": null,
+            "disabled": false,
+            "effectiveDisabled": false,
+            "readOnly": false,
+            "ariaReadOnly": null
+          }
+        ],
+        "options": [],
+        "focus": "<input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" id=\"_r_0_\" placeholder=\" \" aria-describedby=\"_r_0_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"Paris\" data-input-ref-target=\"INPUT\">",
+        "forms": [],
+        "events": [
+          {
+            "type": "open",
+            "at": 126.60000002384186,
+            "eventType": "mousedown"
+          },
+          {
+            "type": "input",
+            "at": 129.69999998807907,
+            "value": "Rome",
+            "reason": "input",
+            "eventType": "input",
+            "native": true
+          },
+          {
+            "type": "open",
+            "at": 129.69999998807907,
+            "eventType": "input"
+          }
+        ],
+        "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+        "viewport": {
+          "innerWidth": 1280,
+          "clientWidth": 1280,
+          "innerHeight": 900
+        },
+        "overflow": false
+      },
+      "elapsedMs": 289.1796250000043,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "case": "async-owned-results",
+      "status": "FAIL",
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Resolve results' })\u001b[22m\n",
+      "snapshot": {
+        "query": [
+          {
+            "id": "_r_0_",
+            "value": "",
+            "expanded": "true",
+            "active": null,
+            "disabled": false,
+            "effectiveDisabled": false,
+            "readOnly": false,
+            "ariaReadOnly": null
+          }
+        ],
+        "options": [],
+        "focus": "<input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"true\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" id=\"_r_0_\" placeholder=\" \" aria-describedby=\"_r_0_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"\" data-input-ref-target=\"INPUT\" data-list-empty=\"\" data-popup-open=\"\" data-pressed=\"\" data-popup-side=\"bottom\" aria-controls=\"_r_2_\">",
+        "forms": [],
+        "events": [
+          {
+            "type": "open",
+            "at": 162.20000004768372,
+            "eventType": "mousedown"
+          }
+        ],
+        "controlled": "{\"value\":\"PAR\",\"query\":\"\",\"open\":false,\"count\":0}",
+        "viewport": {
+          "innerWidth": 1280,
+          "clientWidth": 1280,
+          "innerHeight": 900
+        },
+        "overflow": false
+      },
+      "elapsedMs": 30491.269167000006,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "case": "disabled-and-readonly",
+      "status": "PASS",
+      "details": [
+        {
+          "flag": "disabled",
+          "query": [
+            {
+              "id": "_r_0_",
+              "value": "Paris",
+              "expanded": "false",
+              "active": null,
+              "disabled": true,
+              "effectiveDisabled": true,
+              "readOnly": false,
+              "ariaReadOnly": null
+            }
+          ],
+          "options": [],
+          "focus": "<body style=\"margin:0\"><div id=\"root\"><div data-harness-version=\"autocomplete-v1\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" style=\"min-height: 100vh; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); font-family: Roboto, sans-serif;\"><main dir=\"ltr\" style=\"padding: 24px;\"><h1 style=\"font-size: 20px;\">Autocomplete QA: single</h1><input aria-label=\"Before control\" data-testid=\"before\"><br><div data-testid=\"boundary\" style=\"width: min(360px, 100%);\"><div data-testid=\"ac-root\" dir=\"ltr\" class=\"an8obui\" data-md3-autocomplete=\"\" data-multiple=\"false\" data-full-width=\"true\" data-ref-target=\"DIV\"><span hidden=\"\"></span><div class=\"tf12urz\" data-md3-text-field=\"\" data-variant=\"outlined\" data-error=\"false\" data-disabled=\"true\" data-full-width=\"true\" data-has-label=\"true\" data-has-start=\"false\" data-has-end=\"true\" data-multiline=\"false\"><div data-disabled=\"\" role=\"group\" data-md3-field-container=\"\" class=\"t1tx02kz\"><input data-disabled=\"\" autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" disabled=\"\" id=\"_r_0_\" placeholder=\" \" aria-describedby=\"_r_0_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"Paris\" data-input-ref-target=\"INPUT\"><label id=\"_r_0_-label\" class=\"t1v6pu79\" for=\"_r_0_\" data-md3-field-label=\"\">Destination</label><span class=\"t1ssbzso\" data-md3-field-trailing=\"\"><button type=\"button\" data-disabled=\"\" data-visible=\"\" tabindex=\"-1\" disabled=\"\" aria-label=\"Clear\" class=\"asulvj8\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m6 6 12 12M6 18 18 6\"></path></svg></button><button data-disabled=\"\" type=\"button\" tabindex=\"-1\" disabled=\"\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-label=\"Open\" class=\"asulvj8\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m6 9 6 6 6-6\"></path></svg></button></span><fieldset class=\"t1rsz8vf\" aria-hidden=\"true\"><legend><span>Destination</span></legend></fieldset></div><p id=\"_r_0_-helper\" class=\"t5oe5hr\">Select a predefined city</p></div><input disabled=\"\" tabindex=\"-1\" aria-hidden=\"true\" value=\"PAR\" name=\"destination\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: -1px; position: absolute;\"></div></div><div data-testid=\"sentinel\" style=\"margin-top: 20px;\"><input aria-label=\"After control\" data-testid=\"after\"></div><output data-testid=\"controlled-state\">{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}</output><div id=\"custom-container\" data-testid=\"custom-container\"></div></main></div></div><script type=\"module\" src=\"./harness-v1.tsx\"></script>\n</body>",
+          "forms": [],
+          "events": [],
+          "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+          "viewport": {
+            "innerWidth": 1280,
+            "clientWidth": 1280,
+            "innerHeight": 900
+          },
+          "overflow": false
+        },
+        {
+          "flag": "readonly",
+          "query": [
+            {
+              "id": "_r_0_",
+              "value": "Paris",
+              "expanded": "false",
+              "active": null,
+              "disabled": false,
+              "effectiveDisabled": false,
+              "readOnly": true,
+              "ariaReadOnly": "true"
+            }
+          ],
+          "options": [],
+          "focus": "<input data-readonly=\"\" autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"none\" aria-readonly=\"true\" aria-labelledby=\"_r_0_-label\" readonly=\"\" id=\"_r_0_\" placeholder=\" \" aria-describedby=\"_r_0_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"Paris\" data-input-ref-target=\"INPUT\">",
+          "forms": [],
+          "events": [
+            {
+              "type": "open",
+              "at": 96.19999998807907,
+              "eventType": "mousedown"
+            },
+            {
+              "type": "open",
+              "at": 99.89999997615814,
+              "eventType": "keydown"
+            }
+          ],
+          "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+          "viewport": {
+            "innerWidth": 1280,
+            "clientWidth": 1280,
+            "innerHeight": 900
+          },
+          "overflow": false
+        }
+      ],
+      "elapsedMs": 423.92266599999857,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "case": "native-reset",
+      "status": "FAIL",
+      "error": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('Native single', { exact: true })\u001b[22m\n",
+      "snapshot": {
+        "query": [
+          {
+            "id": "_r_0_",
+            "value": "Rome",
+            "expanded": "false",
+            "active": null,
+            "disabled": false,
+            "effectiveDisabled": false,
+            "readOnly": false,
+            "ariaReadOnly": null
+          },
+          {
+            "id": "_r_6_",
+            "value": "",
+            "expanded": "false",
+            "active": null,
+            "disabled": false,
+            "effectiveDisabled": false,
+            "readOnly": false,
+            "ariaReadOnly": null
+          },
+          {
+            "id": "_r_c_",
+            "value": "",
+            "expanded": "false",
+            "active": null,
+            "disabled": false,
+            "effectiveDisabled": false,
+            "readOnly": false,
+            "ariaReadOnly": null
+          }
+        ],
+        "options": [],
+        "focus": "<input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_6_-label\" id=\"_r_6_\" placeholder=\" \" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"\">",
+        "forms": [
+          {
+            "id": "qa-form",
+            "entries": [
+              [
+                "single",
+                "ROM"
+              ],
+              [
+                "multi",
+                "PAR"
+              ],
+              [
+                "multi",
+                "ROM"
+              ],
+              [
+                "multi",
+                "BER"
+              ],
+              [
+                "required",
+                ""
+              ],
+              [
+                "native-single",
+                "PAR"
+              ],
+              [
+                "native-multi",
+                "PAR"
+              ],
+              [
+                "native-multi",
+                "ROM"
+              ],
+              [
+                "native-text",
+                "Paris"
+              ]
+            ],
+            "valid": false,
+            "inputs": [
+              {
+                "type": "text",
+                "name": "",
+                "value": "Rome",
+                "defaultValue": "Rome",
+                "disabled": false,
+                "effectiveDisabled": false
+              },
+              {
+                "type": "text",
+                "name": "single",
+                "value": "ROM",
+                "defaultValue": "ROM",
+                "disabled": false,
+                "effectiveDisabled": false
+              },
+              {
+                "type": "text",
+                "name": "",
+                "value": "",
+                "defaultValue": "",
+                "disabled": false,
+                "effectiveDisabled": false
+              },
+              {
+                "type": "text",
+                "name": "",
+                "value": "",
+                "defaultValue": "",
+                "disabled": false,
+                "effectiveDisabled": false
+              },
+              {
+                "type": "hidden",
+                "name": "multi",
+                "value": "PAR",
+                "defaultValue": "PAR",
+                "disabled": false,
+                "effectiveDisabled": false
+              },
+              {
+                "type": "hidden",
+                "name": "multi",
+                "value": "ROM",
+                "defaultValue": "ROM",
+                "disabled": false,
+                "effectiveDisabled": false
+              },
+              {
+                "type": "hidden",
+                "name": "multi",
+                "value": "BER",
+                "defaultValue": "BER",
+                "disabled": false,
+                "effectiveDisabled": false
+              },
+              {
+                "type": "text",
+                "name": "",
+                "value": "",
+                "defaultValue": "",
+                "disabled": false,
+                "effectiveDisabled": false
+              },
+              {
+                "type": "text",
+                "name": "required",
+                "value": "",
+                "defaultValue": "",
+                "disabled": false,
+                "effectiveDisabled": false
+              },
+              {
+                "type": "text",
+                "name": "native-text",
+                "value": "Paris",
+                "defaultValue": "Paris",
+                "disabled": false,
+                "effectiveDisabled": false
+              }
+            ]
+          }
+        ],
+        "events": [
+          {
+            "type": "single-form",
+            "at": 532.6000000238419,
+            "value": "ROM",
+            "reason": "selectOption",
+            "eventType": "click"
+          },
+          {
+            "type": "single-form-input",
+            "at": 532.6000000238419,
+            "value": "Rome",
+            "reason": "selectOption",
+            "eventType": "click"
+          },
+          {
+            "type": "multi-form",
+            "at": 978.3000000119209,
+            "value": [
+              "PAR",
+              "ROM",
+              "BER"
+            ],
+            "reason": "selectOption",
+            "eventType": "click"
+          }
+        ],
+        "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+        "viewport": {
+          "innerWidth": 1280,
+          "clientWidth": 1280,
+          "innerHeight": 900
+        },
+        "overflow": false
+      },
+      "elapsedMs": 31017.886541999993,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "case": "required-selection",
+      "status": "PASS",
+      "details": {
+        "uncommitted": {
+          "query": [
+            {
+              "id": "_r_0_",
+              "value": "Paris",
+              "expanded": "false",
+              "active": null,
+              "disabled": false,
+              "effectiveDisabled": false,
+              "readOnly": false,
+              "ariaReadOnly": null
+            },
+            {
+              "id": "_r_6_",
+              "value": "",
+              "expanded": "false",
+              "active": null,
+              "disabled": false,
+              "effectiveDisabled": false,
+              "readOnly": false,
+              "ariaReadOnly": null
+            },
+            {
+              "id": "_r_c_",
+              "value": "",
+              "expanded": "false",
+              "active": null,
+              "disabled": false,
+              "effectiveDisabled": false,
+              "readOnly": false,
+              "ariaReadOnly": null
+            }
+          ],
+          "options": [],
+          "focus": "<select name=\"native-single\"><option value=\"PAR\" selected=\"\">Paris</option><option value=\"ROM\">Rome</option><option value=\"BER\">Berlin</option></select>",
+          "forms": [
+            {
+              "id": "qa-form",
+              "entries": [
+                [
+                  "single",
+                  "PAR"
+                ],
+                [
+                  "multi",
+                  "PAR"
+                ],
+                [
+                  "multi",
+                  "ROM"
+                ],
+                [
+                  "required",
+                  ""
+                ],
+                [
+                  "native-single",
+                  "PAR"
+                ],
+                [
+                  "native-multi",
+                  "PAR"
+                ],
+                [
+                  "native-multi",
+                  "ROM"
+                ],
+                [
+                  "native-text",
+                  "Paris"
+                ]
+              ],
+              "valid": false,
+              "inputs": [
+                {
+                  "type": "text",
+                  "name": "",
+                  "value": "Paris",
+                  "defaultValue": "Paris",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "single",
+                  "value": "PAR",
+                  "defaultValue": "PAR",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "",
+                  "value": "",
+                  "defaultValue": "",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "",
+                  "value": "",
+                  "defaultValue": "",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "hidden",
+                  "name": "multi",
+                  "value": "PAR",
+                  "defaultValue": "PAR",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "hidden",
+                  "name": "multi",
+                  "value": "ROM",
+                  "defaultValue": "ROM",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "",
+                  "value": "",
+                  "defaultValue": "",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "required",
+                  "value": "",
+                  "defaultValue": "",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "native-text",
+                  "value": "Paris",
+                  "defaultValue": "Paris",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": "required-form-input",
+              "at": 95.5,
+              "value": "Paris",
+              "reason": "input",
+              "eventType": "input"
+            },
+            {
+              "type": "required-form-input",
+              "at": 108.5,
+              "value": "",
+              "reason": "reset",
+              "eventType": "base-ui"
+            }
+          ],
+          "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+          "viewport": {
+            "innerWidth": 1280,
+            "clientWidth": 1280,
+            "innerHeight": 900
+          },
+          "overflow": false
+        },
+        "selected": {
+          "query": [
+            {
+              "id": "_r_0_",
+              "value": "Paris",
+              "expanded": "false",
+              "active": null,
+              "disabled": false,
+              "effectiveDisabled": false,
+              "readOnly": false,
+              "ariaReadOnly": null
+            },
+            {
+              "id": "_r_6_",
+              "value": "",
+              "expanded": "false",
+              "active": null,
+              "disabled": false,
+              "effectiveDisabled": false,
+              "readOnly": false,
+              "ariaReadOnly": null
+            },
+            {
+              "id": "_r_c_",
+              "value": "Paris",
+              "expanded": "false",
+              "active": null,
+              "disabled": false,
+              "effectiveDisabled": false,
+              "readOnly": false,
+              "ariaReadOnly": null
+            }
+          ],
+          "options": [
+            {
+              "text": "Paris",
+              "selected": "true",
+              "disabled": null,
+              "highlighted": true
+            },
+            {
+              "text": "Rome",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "Reserved city",
+              "selected": "false",
+              "disabled": "true",
+              "highlighted": false
+            },
+            {
+              "text": "Berlin",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "San José",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "San José",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "東京",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "القاهرة",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            }
+          ],
+          "focus": "<input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-required=\"true\" aria-labelledby=\"_r_c_-label\" id=\"_r_c_\" placeholder=\" \" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"Paris\" data-popup-side=\"bottom\">",
+          "forms": [
+            {
+              "id": "qa-form",
+              "entries": [
+                [
+                  "single",
+                  "PAR"
+                ],
+                [
+                  "multi",
+                  "PAR"
+                ],
+                [
+                  "multi",
+                  "ROM"
+                ],
+                [
+                  "required",
+                  "PAR"
+                ],
+                [
+                  "native-single",
+                  "PAR"
+                ],
+                [
+                  "native-multi",
+                  "PAR"
+                ],
+                [
+                  "native-multi",
+                  "ROM"
+                ],
+                [
+                  "native-text",
+                  "Paris"
+                ]
+              ],
+              "valid": true,
+              "inputs": [
+                {
+                  "type": "text",
+                  "name": "",
+                  "value": "Paris",
+                  "defaultValue": "Paris",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "single",
+                  "value": "PAR",
+                  "defaultValue": "PAR",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "",
+                  "value": "",
+                  "defaultValue": "",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "",
+                  "value": "",
+                  "defaultValue": "",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "hidden",
+                  "name": "multi",
+                  "value": "PAR",
+                  "defaultValue": "PAR",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "hidden",
+                  "name": "multi",
+                  "value": "ROM",
+                  "defaultValue": "ROM",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "",
+                  "value": "Paris",
+                  "defaultValue": "Paris",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "required",
+                  "value": "PAR",
+                  "defaultValue": "PAR",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "native-text",
+                  "value": "Paris",
+                  "defaultValue": "Paris",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": "required-form-input",
+              "at": 95.5,
+              "value": "Paris",
+              "reason": "input",
+              "eventType": "input"
+            },
+            {
+              "type": "required-form-input",
+              "at": 108.5,
+              "value": "",
+              "reason": "reset",
+              "eventType": "base-ui"
+            },
+            {
+              "type": "required-form",
+              "at": 1527,
+              "value": "PAR",
+              "reason": "selectOption",
+              "eventType": "click"
+            },
+            {
+              "type": "required-form-input",
+              "at": 1527,
+              "value": "Paris",
+              "reason": "selectOption",
+              "eventType": "click"
+            }
+          ],
+          "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+          "viewport": {
+            "innerWidth": 1280,
+            "clientWidth": 1280,
+            "innerHeight": 900
+          },
+          "overflow": false
+        }
+      },
+      "elapsedMs": 1536.3483340000093,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "case": "fieldset-and-first-legend",
+      "status": "PASS",
+      "details": {
+        "before": {
+          "query": [
+            {
+              "id": "_r_0_",
+              "value": "Paris",
+              "expanded": "false",
+              "active": null,
+              "disabled": false,
+              "effectiveDisabled": false,
+              "readOnly": false,
+              "ariaReadOnly": null
+            },
+            {
+              "id": "_r_6_",
+              "value": "Paris",
+              "expanded": "false",
+              "active": null,
+              "disabled": false,
+              "effectiveDisabled": true,
+              "readOnly": false,
+              "ariaReadOnly": null
+            }
+          ],
+          "options": [],
+          "focus": "<body style=\"margin:0\"><div id=\"root\"><div data-harness-version=\"autocomplete-v1\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" style=\"min-height: 100vh; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); font-family: Roboto, sans-serif;\"><main dir=\"ltr\" style=\"padding: 24px;\"><h1 style=\"font-size: 20px;\">Autocomplete QA: fieldset</h1><input aria-label=\"Before control\" data-testid=\"before\"><br><form id=\"qa-form\"><fieldset disabled=\"\"><legend>Disabled group first legend <div data-testid=\"legend-ac\" class=\"an8obui\" data-md3-autocomplete=\"\" data-multiple=\"false\" data-full-width=\"false\"><span hidden=\"\"></span><div class=\"tf12urz\" data-md3-text-field=\"\" data-variant=\"outlined\" data-error=\"false\" data-disabled=\"false\" data-full-width=\"true\" data-has-label=\"true\" data-has-start=\"false\" data-has-end=\"true\" data-multiline=\"false\"><div role=\"group\" data-md3-field-container=\"\" class=\"t1tx02kz\"><input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" id=\"_r_0_\" placeholder=\" \" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"Paris\"><label id=\"_r_0_-label\" class=\"t1v6pu79\" for=\"_r_0_\" data-md3-field-label=\"\">legend-ac</label><span class=\"t1ssbzso\" data-md3-field-trailing=\"\"><button type=\"button\" data-visible=\"\" tabindex=\"-1\" aria-label=\"Clear\" class=\"asulvj8\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m6 6 12 12M6 18 18 6\"></path></svg></button><button type=\"button\" tabindex=\"-1\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-label=\"Open\" class=\"asulvj8\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m6 9 6 6 6-6\"></path></svg></button></span><fieldset class=\"t1rsz8vf\" aria-hidden=\"true\"><legend><span>legend-ac</span></legend></fieldset></div></div><input tabindex=\"-1\" aria-hidden=\"true\" value=\"PAR\" name=\"legend-ac\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: -1px; position: absolute;\"></div><label>Legend native<input value=\"Paris\" name=\"legend-native\"></label></legend><div data-testid=\"fieldset-ac\" class=\"an8obui\" data-md3-autocomplete=\"\" data-multiple=\"false\" data-full-width=\"false\"><span hidden=\"\"></span><div class=\"tf12urz\" data-md3-text-field=\"\" data-variant=\"outlined\" data-error=\"false\" data-disabled=\"false\" data-full-width=\"true\" data-has-label=\"true\" data-has-start=\"false\" data-has-end=\"true\" data-multiline=\"false\"><div role=\"group\" data-md3-field-container=\"\" class=\"t1tx02kz\"><input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_6_-label\" id=\"_r_6_\" placeholder=\" \" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"Paris\"><label id=\"_r_6_-label\" class=\"t1v6pu79\" for=\"_r_6_\" data-md3-field-label=\"\">fieldset-ac</label><span class=\"t1ssbzso\" data-md3-field-trailing=\"\"><button type=\"button\" data-visible=\"\" tabindex=\"-1\" aria-label=\"Clear\" class=\"asulvj8\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m6 6 12 12M6 18 18 6\"></path></svg></button><button type=\"button\" tabindex=\"-1\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-label=\"Open\" class=\"asulvj8\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m6 9 6 6 6-6\"></path></svg></button></span><fieldset class=\"t1rsz8vf\" aria-hidden=\"true\"><legend><span>fieldset-ac</span></legend></fieldset></div></div><input tabindex=\"-1\" aria-hidden=\"true\" value=\"PAR\" name=\"fieldset-ac\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: -1px; position: absolute;\"></div><label>Disabled native input<input value=\"Paris\" name=\"fieldset-native\"></label><label>Disabled native select<select name=\"fieldset-select\"><option value=\"PAR\" selected=\"\">Paris</option><option value=\"ROM\">Rome</option></select></label></fieldset></form><div data-testid=\"sentinel\" style=\"margin-top: 20px;\"><input aria-label=\"After control\" data-testid=\"after\"></div><output data-testid=\"controlled-state\">{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}</output><div id=\"custom-container\" data-testid=\"custom-container\"></div></main></div></div><script type=\"module\" src=\"./harness-v1.tsx\"></script>\n</body>",
+          "forms": [
+            {
+              "id": "qa-form",
+              "entries": [
+                [
+                  "legend-ac",
+                  "PAR"
+                ],
+                [
+                  "legend-native",
+                  "Paris"
+                ]
+              ],
+              "valid": true,
+              "inputs": [
+                {
+                  "type": "text",
+                  "name": "",
+                  "value": "Paris",
+                  "defaultValue": "Paris",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "legend-ac",
+                  "value": "PAR",
+                  "defaultValue": "PAR",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "legend-native",
+                  "value": "Paris",
+                  "defaultValue": "Paris",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "",
+                  "value": "Paris",
+                  "defaultValue": "Paris",
+                  "disabled": false,
+                  "effectiveDisabled": true
+                },
+                {
+                  "type": "text",
+                  "name": "fieldset-ac",
+                  "value": "PAR",
+                  "defaultValue": "PAR",
+                  "disabled": false,
+                  "effectiveDisabled": true
+                },
+                {
+                  "type": "text",
+                  "name": "fieldset-native",
+                  "value": "Paris",
+                  "defaultValue": "Paris",
+                  "disabled": false,
+                  "effectiveDisabled": true
+                }
+              ]
+            }
+          ],
+          "events": [],
+          "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+          "viewport": {
+            "innerWidth": 1280,
+            "clientWidth": 1280,
+            "innerHeight": 900
+          },
+          "overflow": false
+        },
+        "after": {
+          "query": [
+            {
+              "id": "_r_0_",
+              "value": "Paris",
+              "expanded": "false",
+              "active": null,
+              "disabled": false,
+              "effectiveDisabled": false,
+              "readOnly": false,
+              "ariaReadOnly": null
+            },
+            {
+              "id": "_r_6_",
+              "value": "Paris",
+              "expanded": "false",
+              "active": null,
+              "disabled": false,
+              "effectiveDisabled": true,
+              "readOnly": false,
+              "ariaReadOnly": null
+            }
+          ],
+          "options": [],
+          "focus": "<body style=\"margin:0\"><div id=\"root\"><div data-harness-version=\"autocomplete-v1\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" style=\"min-height: 100vh; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); font-family: Roboto, sans-serif;\"><main dir=\"ltr\" style=\"padding: 24px;\"><h1 style=\"font-size: 20px;\">Autocomplete QA: fieldset</h1><input aria-label=\"Before control\" data-testid=\"before\"><br><form id=\"qa-form\"><fieldset disabled=\"\"><legend>Disabled group first legend <div data-testid=\"legend-ac\" class=\"an8obui\" data-md3-autocomplete=\"\" data-multiple=\"false\" data-full-width=\"false\"><span hidden=\"\"></span><div class=\"tf12urz\" data-md3-text-field=\"\" data-variant=\"outlined\" data-error=\"false\" data-disabled=\"false\" data-full-width=\"true\" data-has-label=\"true\" data-has-start=\"false\" data-has-end=\"true\" data-multiline=\"false\"><div role=\"group\" data-md3-field-container=\"\" class=\"t1tx02kz\"><input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" id=\"_r_0_\" placeholder=\" \" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"Paris\"><label id=\"_r_0_-label\" class=\"t1v6pu79\" for=\"_r_0_\" data-md3-field-label=\"\">legend-ac</label><span class=\"t1ssbzso\" data-md3-field-trailing=\"\"><button type=\"button\" data-visible=\"\" tabindex=\"-1\" aria-label=\"Clear\" class=\"asulvj8\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m6 6 12 12M6 18 18 6\"></path></svg></button><button type=\"button\" tabindex=\"-1\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-label=\"Open\" class=\"asulvj8\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m6 9 6 6 6-6\"></path></svg></button></span><fieldset class=\"t1rsz8vf\" aria-hidden=\"true\"><legend><span>legend-ac</span></legend></fieldset></div></div><input tabindex=\"-1\" aria-hidden=\"true\" value=\"PAR\" name=\"legend-ac\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: -1px; position: absolute;\"></div><label>Legend native<input value=\"Paris\" name=\"legend-native\"></label></legend><div data-testid=\"fieldset-ac\" class=\"an8obui\" data-md3-autocomplete=\"\" data-multiple=\"false\" data-full-width=\"false\"><span hidden=\"\"></span><div class=\"tf12urz\" data-md3-text-field=\"\" data-variant=\"outlined\" data-error=\"false\" data-disabled=\"false\" data-full-width=\"true\" data-has-label=\"true\" data-has-start=\"false\" data-has-end=\"true\" data-multiline=\"false\"><div role=\"group\" data-md3-field-container=\"\" class=\"t1tx02kz\"><input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_6_-label\" id=\"_r_6_\" placeholder=\" \" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"Paris\"><label id=\"_r_6_-label\" class=\"t1v6pu79\" for=\"_r_6_\" data-md3-field-label=\"\">fieldset-ac</label><span class=\"t1ssbzso\" data-md3-field-trailing=\"\"><button type=\"button\" data-visible=\"\" tabindex=\"-1\" aria-label=\"Clear\" class=\"asulvj8\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m6 6 12 12M6 18 18 6\"></path></svg></button><button type=\"button\" tabindex=\"-1\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-label=\"Open\" class=\"asulvj8\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m6 9 6 6 6-6\"></path></svg></button></span><fieldset class=\"t1rsz8vf\" aria-hidden=\"true\"><legend><span>fieldset-ac</span></legend></fieldset></div></div><input tabindex=\"-1\" aria-hidden=\"true\" value=\"PAR\" name=\"fieldset-ac\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: -1px; position: absolute;\"></div><label>Disabled native input<input value=\"Paris\" name=\"fieldset-native\"></label><label>Disabled native select<select name=\"fieldset-select\"><option value=\"PAR\" selected=\"\">Paris</option><option value=\"ROM\">Rome</option></select></label></fieldset></form><div data-testid=\"sentinel\" style=\"margin-top: 20px;\"><input aria-label=\"After control\" data-testid=\"after\"></div><output data-testid=\"controlled-state\">{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}</output><div id=\"custom-container\" data-testid=\"custom-container\"></div></main></div></div><script type=\"module\" src=\"./harness-v1.tsx\"></script>\n</body>",
+          "forms": [
+            {
+              "id": "qa-form",
+              "entries": [
+                [
+                  "legend-ac",
+                  "PAR"
+                ],
+                [
+                  "legend-native",
+                  "Paris"
+                ]
+              ],
+              "valid": true,
+              "inputs": [
+                {
+                  "type": "text",
+                  "name": "",
+                  "value": "Paris",
+                  "defaultValue": "Paris",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "legend-ac",
+                  "value": "PAR",
+                  "defaultValue": "PAR",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "legend-native",
+                  "value": "Paris",
+                  "defaultValue": "Paris",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "",
+                  "value": "Paris",
+                  "defaultValue": "Paris",
+                  "disabled": false,
+                  "effectiveDisabled": true
+                },
+                {
+                  "type": "text",
+                  "name": "fieldset-ac",
+                  "value": "PAR",
+                  "defaultValue": "PAR",
+                  "disabled": false,
+                  "effectiveDisabled": true
+                },
+                {
+                  "type": "text",
+                  "name": "fieldset-native",
+                  "value": "Paris",
+                  "defaultValue": "Paris",
+                  "disabled": false,
+                  "effectiveDisabled": true
+                }
+              ]
+            }
+          ],
+          "events": [],
+          "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+          "viewport": {
+            "innerWidth": 1280,
+            "clientWidth": 1280,
+            "innerHeight": 900
+          },
+          "overflow": false
+        },
+        "legend": {
+          "query": [
+            {
+              "id": "_r_0_",
+              "value": "Rome",
+              "expanded": "false",
+              "active": null,
+              "disabled": false,
+              "effectiveDisabled": false,
+              "readOnly": false,
+              "ariaReadOnly": null
+            },
+            {
+              "id": "_r_6_",
+              "value": "Paris",
+              "expanded": "false",
+              "active": null,
+              "disabled": false,
+              "effectiveDisabled": true,
+              "readOnly": false,
+              "ariaReadOnly": null
+            }
+          ],
+          "options": [
+            {
+              "text": "Paris",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "Rome",
+              "selected": "true",
+              "disabled": null,
+              "highlighted": true
+            },
+            {
+              "text": "Reserved city",
+              "selected": "false",
+              "disabled": "true",
+              "highlighted": false
+            },
+            {
+              "text": "Berlin",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "San José",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "San José",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "東京",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "القاهرة",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            }
+          ],
+          "focus": "<input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" id=\"_r_0_\" placeholder=\" \" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"Rome\" style=\"\" data-popup-side=\"bottom\">",
+          "forms": [
+            {
+              "id": "qa-form",
+              "entries": [
+                [
+                  "legend-ac",
+                  "ROM"
+                ],
+                [
+                  "legend-native",
+                  "Paris"
+                ]
+              ],
+              "valid": true,
+              "inputs": [
+                {
+                  "type": "text",
+                  "name": "",
+                  "value": "Rome",
+                  "defaultValue": "Rome",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "legend-ac",
+                  "value": "ROM",
+                  "defaultValue": "ROM",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "legend-native",
+                  "value": "Paris",
+                  "defaultValue": "Paris",
+                  "disabled": false,
+                  "effectiveDisabled": false
+                },
+                {
+                  "type": "text",
+                  "name": "",
+                  "value": "Paris",
+                  "defaultValue": "Paris",
+                  "disabled": false,
+                  "effectiveDisabled": true
+                },
+                {
+                  "type": "text",
+                  "name": "fieldset-ac",
+                  "value": "PAR",
+                  "defaultValue": "PAR",
+                  "disabled": false,
+                  "effectiveDisabled": true
+                },
+                {
+                  "type": "text",
+                  "name": "fieldset-native",
+                  "value": "Paris",
+                  "defaultValue": "Paris",
+                  "disabled": false,
+                  "effectiveDisabled": true
+                }
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": "legend-ac",
+              "at": 1081.199999988079,
+              "value": "ROM",
+              "reason": "selectOption",
+              "eventType": "click"
+            },
+            {
+              "type": "legend-ac-input",
+              "at": 1081.199999988079,
+              "value": "Rome",
+              "reason": "selectOption",
+              "eventType": "click"
+            }
+          ],
+          "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+          "viewport": {
+            "innerWidth": 1280,
+            "clientWidth": 1280,
+            "innerHeight": 900
+          },
+          "overflow": false
+        }
+      },
+      "elapsedMs": 1091.5548750000016,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "case": "hidden-root-and-composition",
+      "status": "FAIL",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 1",
+      "snapshot": {
+        "query": [
+          {
+            "id": "_r_0_",
+            "value": "",
+            "expanded": "false",
+            "active": null,
+            "disabled": false,
+            "effectiveDisabled": false,
+            "readOnly": false,
+            "ariaReadOnly": null
+          }
+        ],
+        "options": [],
+        "focus": "<body style=\"margin:0\"><div id=\"root\"><div data-harness-version=\"autocomplete-v1\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"light\" style=\"min-height: 100vh; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); font-family: Roboto, sans-serif;\"><main dir=\"ltr\" style=\"padding: 24px;\"><h1 style=\"font-size: 20px;\">Autocomplete QA: single</h1><input aria-label=\"Before control\" data-testid=\"before\"><br><div data-testid=\"boundary\" style=\"width: min(360px, 100%);\"><div data-testid=\"ac-root\" hidden=\"\" dir=\"ltr\" class=\"an8obui\" data-md3-autocomplete=\"\" data-multiple=\"false\" data-full-width=\"true\" data-ref-target=\"DIV\"><span hidden=\"\"></span><div class=\"tf12urz\" data-md3-text-field=\"\" data-variant=\"outlined\" data-error=\"false\" data-disabled=\"false\" data-full-width=\"true\" data-has-label=\"true\" data-has-start=\"false\" data-has-end=\"true\" data-multiline=\"false\"><div data-placeholder=\"\" role=\"group\" data-md3-field-container=\"\" class=\"t1tx02kz\"><input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" id=\"_r_0_\" placeholder=\" \" aria-describedby=\"_r_0_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"\" data-input-ref-target=\"INPUT\"><label id=\"_r_0_-label\" class=\"t1v6pu79\" for=\"_r_0_\" data-md3-field-label=\"\">Destination</label><span class=\"t1ssbzso\" data-md3-field-trailing=\"\"><button data-placeholder=\"\" type=\"button\" tabindex=\"-1\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-label=\"Open\" class=\"asulvj8\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m6 9 6 6 6-6\"></path></svg></button></span><fieldset class=\"t1rsz8vf\" aria-hidden=\"true\"><legend><span>Destination</span></legend></fieldset></div><p id=\"_r_0_-helper\" class=\"t5oe5hr\">Select a predefined city</p></div><input tabindex=\"-1\" aria-hidden=\"true\" value=\"\" name=\"destination\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: -1px; position: absolute;\"></div></div><div data-testid=\"sentinel\" style=\"margin-top: 20px;\"><input aria-label=\"After control\" data-testid=\"after\"></div><output data-testid=\"controlled-state\">{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}</output><div id=\"custom-container\" data-testid=\"custom-container\"></div></main></div></div><script type=\"module\" src=\"./harness-v1.tsx\"></script>\n</body>",
+        "forms": [],
+        "events": [],
+        "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+        "viewport": {
+          "innerWidth": 1280,
+          "clientWidth": 1280,
+          "innerHeight": 900
+        },
+        "overflow": false
+      },
+      "elapsedMs": 117.97233299999789,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "case": "multiple-long-rtl-boundary",
+      "status": "PASS",
+      "details": {
+        "rects": {
+          "root": {
+            "x": 92,
+            "y": 79.78125,
+            "width": 220,
+            "height": 400,
+            "right": 312,
+            "bottom": 479.78125,
+            "scrollWidth": 220,
+            "clientWidth": 220,
+            "scrollHeight": 400,
+            "clientHeight": 400
+          },
+          "input": {
+            "x": 184,
+            "y": 367.78125,
+            "width": 112,
+            "height": 52,
+            "right": 296,
+            "bottom": 419.78125,
+            "scrollWidth": 112,
+            "clientWidth": 112,
+            "scrollHeight": 52,
+            "clientHeight": 52
+          },
+          "popup": {
+            "x": 92,
+            "y": 432,
+            "width": 220,
+            "height": 203.21875,
+            "right": 312,
+            "bottom": 635.21875,
+            "scrollWidth": 220,
+            "clientWidth": 220,
+            "scrollHeight": 2880,
+            "clientHeight": 203
+          },
+          "label": [
+            {
+              "text": "Departure destinations with exceptionally long localized label",
+              "x": 108,
+              "y": 67.78125,
+              "width": 188,
+              "height": 24,
+              "right": 296,
+              "bottom": 91.78125,
+              "scrollWidth": 512,
+              "clientWidth": 188,
+              "scrollHeight": 24,
+              "clientHeight": 24
+            }
+          ],
+          "buttons": [
+            {
+              "label": "Clear 1. Very long destination name with international airport terminal 1",
+              "x": 109,
+              "y": 88.78125,
+              "width": 33,
+              "height": 30,
+              "right": 142,
+              "bottom": 118.78125,
+              "scrollWidth": 33,
+              "clientWidth": 33,
+              "scrollHeight": 39,
+              "clientHeight": 30
+            },
+            {
+              "label": "Clear 2. Very long destination name with international airport terminal 2",
+              "x": 109,
+              "y": 128.78125,
+              "width": 33,
+              "height": 30,
+              "right": 142,
+              "bottom": 158.78125,
+              "scrollWidth": 33,
+              "clientWidth": 33,
+              "scrollHeight": 39,
+              "clientHeight": 30
+            },
+            {
+              "label": "Clear 3. Very long destination name with international airport terminal 3",
+              "x": 109,
+              "y": 168.78125,
+              "width": 33,
+              "height": 30,
+              "right": 142,
+              "bottom": 198.78125,
+              "scrollWidth": 33,
+              "clientWidth": 33,
+              "scrollHeight": 39,
+              "clientHeight": 30
+            },
+            {
+              "label": "Clear 4. Very long destination name with international airport terminal 4",
+              "x": 109,
+              "y": 208.78125,
+              "width": 33,
+              "height": 30,
+              "right": 142,
+              "bottom": 238.78125,
+              "scrollWidth": 33,
+              "clientWidth": 33,
+              "scrollHeight": 39,
+              "clientHeight": 30
+            },
+            {
+              "label": "Clear 5. Very long destination name with international airport terminal 5",
+              "x": 109,
+              "y": 248.78125,
+              "width": 33,
+              "height": 30,
+              "right": 142,
+              "bottom": 278.78125,
+              "scrollWidth": 33,
+              "clientWidth": 33,
+              "scrollHeight": 39,
+              "clientHeight": 30
+            },
+            {
+              "label": "Clear 6. Very long destination name with international airport terminal 6",
+              "x": 109,
+              "y": 288.78125,
+              "width": 33,
+              "height": 30,
+              "right": 142,
+              "bottom": 318.78125,
+              "scrollWidth": 33,
+              "clientWidth": 33,
+              "scrollHeight": 39,
+              "clientHeight": 30
+            },
+            {
+              "label": "Clear 7. Very long destination name with international airport terminal 7",
+              "x": 109,
+              "y": 328.78125,
+              "width": 33,
+              "height": 30,
+              "right": 142,
+              "bottom": 358.78125,
+              "scrollWidth": 33,
+              "clientWidth": 33,
+              "scrollHeight": 39,
+              "clientHeight": 30
+            },
+            {
+              "label": "Clear",
+              "x": 136,
+              "y": 369.78125,
+              "width": 48,
+              "height": 48,
+              "right": 184,
+              "bottom": 417.78125,
+              "scrollWidth": 48,
+              "clientWidth": 48,
+              "scrollHeight": 48,
+              "clientHeight": 48
+            },
+            {
+              "label": "Close",
+              "x": 100,
+              "y": 369.78125,
+              "width": 48,
+              "height": 48,
+              "right": 148,
+              "bottom": 417.78125,
+              "scrollWidth": 48,
+              "clientWidth": 48,
+              "scrollHeight": 48,
+              "clientHeight": 48
+            }
+          ],
+          "viewport": {
+            "innerWidth": 320,
+            "clientWidth": 320
+          }
+        },
+        "snapshot": {
+          "query": [
+            {
+              "id": "_r_0_",
+              "value": "",
+              "expanded": "false",
+              "active": null,
+              "disabled": false,
+              "effectiveDisabled": false,
+              "readOnly": false,
+              "ariaReadOnly": null
+            }
+          ],
+          "options": [
+            {
+              "text": "1. Very long destination name with international airport terminal 1",
+              "selected": "true",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "2. Very long destination name with international airport terminal 2",
+              "selected": "true",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "3. Very long destination name with international airport terminal 3",
+              "selected": "true",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "4. Very long destination name with international airport terminal 4",
+              "selected": "true",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "5. Very long destination name with international airport terminal 5",
+              "selected": "true",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "6. Very long destination name with international airport terminal 6",
+              "selected": "true",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "7. Very long destination name with international airport terminal 7",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "8. Very long destination name with international airport terminal 8",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "9. Destination 9",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "10. Destination 10",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "11. Destination 11",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "12. Destination 12",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "13. Destination 13",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "14. Destination 14",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "15. Destination 15",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "16. Destination 16",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "17. Destination 17",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "18. Destination 18",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "19. Destination 19",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "20. Destination 20",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "21. Destination 21",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "22. Destination 22",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "23. Destination 23",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "24. Destination 24",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "25. Destination 25",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "26. Destination 26",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "27. Destination 27",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "28. Destination 28",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "29. Destination 29",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "30. Destination 30",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "31. Destination 31",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "32. Destination 32",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "33. Destination 33",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "34. Destination 34",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "35. Destination 35",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            }
+          ],
+          "focus": "<input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" id=\"_r_0_\" placeholder=\" \" aria-describedby=\"_r_0_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"\" data-input-ref-target=\"INPUT\" style=\"\" data-popup-side=\"bottom\">",
+          "forms": [],
+          "events": [
+            {
+              "type": "open",
+              "at": 125.30000001192093,
+              "eventType": "mousedown"
+            },
+            {
+              "type": "close",
+              "at": 678.9000000357628,
+              "reason": "escape",
+              "eventType": "keydown"
+            },
+            {
+              "type": "change",
+              "at": 694.7000000476837,
+              "value": [
+                "L0",
+                "L1",
+                "L2",
+                "L3",
+                "L4",
+                "L5"
+              ],
+              "reason": "removeOption",
+              "eventType": "keydown",
+              "native": true
+            }
+          ],
+          "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+          "viewport": {
+            "innerWidth": 320,
+            "clientWidth": 320,
+            "innerHeight": 640
+          },
+          "overflow": false
+        }
+      },
+      "elapsedMs": 713.072125000006,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "case": "nested-dark-dialog",
+      "status": "PASS",
+      "details": {
+        "scope": {
+          "color": "rgb(234, 227, 239)",
+          "background": "rgb(20, 18, 24)",
+          "colorScheme": "dark",
+          "ancestor": "<div id=\"_r_9_\" data-base-ui-portal=\"\" dir=\"ltr\"><div data-open=\"\" data-side=\"top\" data-align=\"start\" role=\"presentation\" class=\"a18bkfed\" style=\"position: absolute; top: 0px; left: 0px; --available-width: 305px; --available-height: 96px; --anchor-width: 267px; --anchor-height: 56px; --transform-origin: 0% calc(100% + 4px); transform: translate(36px, 5px);\"><div data-open=\"\" data-side=\"top\" data-align=\"start\" tabindex=\"-1\" data-base-ui-focusable=\"\" role=\"presentation\" data-md3-autocomplete-popup=\"\" class=\"m1ry8u9i a1ukr8sp\" data-md3-menu-surface=\"\" data-variant=\"standard\" data-density=\"0\" data"
+        },
+        "snapshot": {
+          "query": [],
+          "options": [],
+          "focus": "<button data-testid=\"dialog-open\">Open dialog</button>",
+          "forms": [],
+          "events": [
+            {
+              "type": "open",
+              "at": 140.89999997615814,
+              "eventType": "mousedown"
+            },
+            {
+              "type": "close",
+              "at": 691.7999999523163,
+              "reason": "escape",
+              "eventType": "keydown"
+            },
+            {
+              "type": "dialog-close",
+              "at": 1260.699999988079,
+              "reason": "escapeKeyDown"
+            }
+          ],
+          "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+          "viewport": {
+            "innerWidth": 1280,
+            "clientWidth": 1280,
+            "innerHeight": 900
+          },
+          "overflow": false
+        }
+      },
+      "elapsedMs": 1830.1462080000056,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "case": "axe-closed-and-open",
+      "status": "PASS",
+      "details": {
+        "closed": [],
+        "openFull": [
+          {
+            "id": "aria-hidden-focus",
+            "impact": "serious",
+            "tags": [
+              "cat.name-role-value",
+              "wcag2a",
+              "wcag412",
+              "TTv5",
+              "TT6.a",
+              "EN-301-549",
+              "EN-9.4.1.2",
+              "RGAAv4",
+              "RGAA-10.8.1"
+            ],
+            "description": "Ensure aria-hidden elements are not focusable nor contain focusable elements",
+            "help": "ARIA hidden element must not be focusable or contain focusable elements",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-hidden-focus?application=playwright",
+            "nodes": [
+              {
+                "any": [],
+                "all": [
+                  {
+                    "id": "focusable-disabled",
+                    "data": null,
+                    "relatedNodes": [
+                      {
+                        "html": "<input aria-label=\"Before control\" data-testid=\"before\" aria-hidden=\"true\">",
+                        "target": [
+                          "input[aria-label=\"Before control\"]"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden"
+                  }
+                ],
+                "none": [],
+                "impact": "serious",
+                "html": "<input aria-label=\"Before control\" data-testid=\"before\" aria-hidden=\"true\">",
+                "target": [
+                  "input[aria-label=\"Before control\"]"
+                ],
+                "failureSummary": "Fix all of the following:\n  Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden"
+              },
+              {
+                "any": [],
+                "all": [
+                  {
+                    "id": "focusable-disabled",
+                    "data": null,
+                    "relatedNodes": [
+                      {
+                        "html": "<input aria-label=\"After control\" data-testid=\"after\">",
+                        "target": [
+                          "input[aria-label=\"After control\"]"
+                        ]
+                      }
+                    ],
+                    "impact": "serious",
+                    "message": "Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden"
+                  }
+                ],
+                "none": [],
+                "impact": "serious",
+                "html": "<div data-testid=\"sentinel\" style=\"margin-top: 20px;\" aria-hidden=\"true\"><input aria-label=\"After control\" data-testid=\"after\"></div>",
+                "target": [
+                  "div[data-testid=\"sentinel\"]"
+                ],
+                "failureSummary": "Fix all of the following:\n  Focusable content should be disabled, be removed from the DOM, or not be hidden with aria-hidden"
+              }
+            ]
+          },
+          {
+            "id": "page-has-heading-one",
+            "impact": "moderate",
+            "tags": [
+              "cat.semantics",
+              "best-practice"
+            ],
+            "description": "Ensure that the page, or at least one of its frames contains a level-one heading",
+            "help": "Page should contain a level-one heading",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=playwright",
+            "nodes": [
+              {
+                "any": [],
+                "all": [
+                  {
+                    "id": "page-has-heading-one",
+                    "data": null,
+                    "relatedNodes": [],
+                    "impact": "moderate",
+                    "message": "Page must have a level-one heading"
+                  }
+                ],
+                "none": [],
+                "impact": "moderate",
+                "html": "<html lang=\"en\">",
+                "target": [
+                  "html"
+                ],
+                "failureSummary": "Fix all of the following:\n  Page must have a level-one heading"
+              }
+            ]
+          },
+          {
+            "id": "region",
+            "impact": "moderate",
+            "tags": [
+              "cat.keyboard",
+              "best-practice",
+              "RGAAv4",
+              "RGAA-9.2.1"
+            ],
+            "description": "Ensure all page content is contained by landmarks",
+            "help": "All page content should be contained by landmarks",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
+            "nodes": [
+              {
+                "any": [
+                  {
+                    "id": "region",
+                    "data": {
+                      "isIframe": false
+                    },
+                    "relatedNodes": [],
+                    "impact": "moderate",
+                    "message": "Some page content is not contained by landmarks"
+                  }
+                ],
+                "all": [],
+                "none": [],
+                "impact": "moderate",
+                "html": "<div role=\"listbox\" tabindex=\"-1\" id=\"_r_2_\" aria-label=\"Destination\" aria-busy=\"false\" class=\"a1ih9gz5\">",
+                "target": [
+                  "#_r_2_"
+                ],
+                "failureSummary": "Fix any of the following:\n  Some page content is not contained by landmarks"
+              }
+            ]
+          }
+        ],
+        "openPopup": [],
+        "snapshot": {
+          "query": [
+            {
+              "id": "_r_0_",
+              "value": "Paris",
+              "expanded": "true",
+              "active": "base-ui-_r_1_-0",
+              "disabled": false,
+              "effectiveDisabled": false,
+              "readOnly": false,
+              "ariaReadOnly": null
+            }
+          ],
+          "options": [
+            {
+              "text": "Paris",
+              "selected": "true",
+              "disabled": null,
+              "highlighted": true
+            },
+            {
+              "text": "Rome",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "Reserved city",
+              "selected": "false",
+              "disabled": "true",
+              "highlighted": false
+            },
+            {
+              "text": "Berlin",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "San José",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "San José",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "東京",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            },
+            {
+              "text": "القاهرة",
+              "selected": "false",
+              "disabled": null,
+              "highlighted": false
+            }
+          ],
+          "focus": "<input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"true\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" id=\"_r_0_\" placeholder=\" \" aria-describedby=\"_r_0_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"Paris\" data-input-ref-target=\"INPUT\" data-popup-open=\"\" data-pressed=\"\" data-popup-side=\"bottom\" aria-controls=\"_r_2_\" aria-activedescendant=\"base-ui-_r_1_-0\">",
+          "forms": [],
+          "events": [
+            {
+              "type": "open",
+              "at": 327.5,
+              "eventType": "mousedown"
+            }
+          ],
+          "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+          "viewport": {
+            "innerWidth": 1280,
+            "clientWidth": 1280,
+            "innerHeight": 900
+          },
+          "overflow": false
+        }
+      },
+      "elapsedMs": 1346.0770409999968,
+      "errors": []
+    },
+    {
+      "engine": "firefox",
+      "case": "keyboard-first",
+      "status": "FAIL",
+      "error": "Error: expect(received).toContain(expected) // indexOf\n\nExpected substring: \"Berlin\"\nReceived string:    \"Reserved city\"",
+      "snapshot": {
+        "query": [
+          {
+            "id": "_r_0_",
+            "value": "",
+            "expanded": "true",
+            "active": "base-ui-_r_1_-2",
+            "disabled": false,
+            "effectiveDisabled": false,
+            "readOnly": false,
+            "ariaReadOnly": null
+          }
+        ],
+        "options": [
+          {
+            "text": "Paris",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "Rome",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "Reserved city",
+            "selected": "false",
+            "disabled": "true",
+            "highlighted": true
+          },
+          {
+            "text": "Berlin",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "San José",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "San José",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "東京",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "القاهرة",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          }
+        ],
+        "focus": "<input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"true\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" id=\"_r_0_\" placeholder=\" \" aria-describedby=\"_r_0_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"\" data-input-ref-target=\"INPUT\" data-popup-open=\"\" data-pressed=\"\" data-popup-side=\"bottom\" aria-controls=\"_r_2_\" aria-activedescendant=\"base-ui-_r_1_-2\">",
+        "forms": [],
+        "events": [
+          {
+            "type": "open",
+            "at": 416,
+            "eventType": "keydown"
+          }
+        ],
+        "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+        "viewport": {
+          "innerWidth": 1280,
+          "clientWidth": 1280,
+          "innerHeight": 900
+        },
+        "overflow": false
+      },
+      "elapsedMs": 1019.3827500000043,
+      "errors": []
+    },
+    {
+      "engine": "firefox",
+      "case": "pointer-first-select-clear",
+      "status": "PASS",
+      "details": {
+        "query": [
+          {
+            "id": "_r_0_",
+            "value": "",
+            "expanded": "false",
+            "active": null,
+            "disabled": false,
+            "effectiveDisabled": false,
+            "readOnly": false,
+            "ariaReadOnly": null
+          }
+        ],
+        "options": [],
+        "focus": "<input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" id=\"_r_0_\" placeholder=\" \" aria-describedby=\"_r_0_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"\" data-input-ref-target=\"INPUT\">",
+        "forms": [],
+        "events": [
+          {
+            "type": "open",
+            "at": 256,
+            "eventType": "mousedown"
+          },
+          {
+            "type": "change",
+            "at": 1125,
+            "value": "ROM",
+            "reason": "selectOption",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "input",
+            "at": 1125,
+            "value": "Rome",
+            "reason": "selectOption",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "close",
+            "at": 1125,
+            "reason": "selectOption",
+            "eventType": "click"
+          },
+          {
+            "type": "input",
+            "at": 1691,
+            "value": "",
+            "reason": "clear",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "change",
+            "at": 1691,
+            "value": null,
+            "reason": "clear",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "input",
+            "at": 1691,
+            "value": "",
+            "reason": "clear",
+            "eventType": "click",
+            "native": true
+          }
+        ],
+        "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+        "viewport": {
+          "innerWidth": 1280,
+          "clientWidth": 1280,
+          "innerHeight": 900
+        },
+        "overflow": false
+      },
+      "elapsedMs": 1705.4261249999981,
+      "errors": []
+    },
+    {
+      "engine": "firefox",
+      "case": "query-cancel-and-disabled-option",
+      "status": "PASS",
+      "details": {
+        "query": [
+          {
+            "id": "_r_0_",
+            "value": "Paris",
+            "expanded": "false",
+            "active": null,
+            "disabled": false,
+            "effectiveDisabled": false,
+            "readOnly": false,
+            "ariaReadOnly": null
+          }
+        ],
+        "options": [
+          {
+            "text": "Paris",
+            "selected": "true",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "Rome",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "Reserved city",
+            "selected": "false",
+            "disabled": "true",
+            "highlighted": false
+          },
+          {
+            "text": "Berlin",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "San José",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "San José",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "東京",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "القاهرة",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          }
+        ],
+        "focus": "<input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" id=\"_r_0_\" placeholder=\" \" aria-describedby=\"_r_0_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"Paris\" data-input-ref-target=\"INPUT\" data-popup-side=\"bottom\">",
+        "forms": [],
+        "events": [
+          {
+            "type": "input",
+            "at": 241,
+            "value": "Ber",
+            "reason": "input",
+            "eventType": "compositionend",
+            "native": true
+          },
+          {
+            "type": "input",
+            "at": 241,
+            "value": "Ber",
+            "reason": "input",
+            "eventType": "input",
+            "native": true
+          },
+          {
+            "type": "open",
+            "at": 241,
+            "eventType": "input"
+          },
+          {
+            "type": "close",
+            "at": 261,
+            "reason": "escape",
+            "eventType": "keydown"
+          },
+          {
+            "type": "input",
+            "at": 281,
+            "value": "Paris",
+            "reason": "reset",
+            "eventType": "base-ui",
+            "native": true
+          },
+          {
+            "type": "open",
+            "at": 800,
+            "eventType": "mousedown"
+          },
+          {
+            "type": "change",
+            "at": 864,
+            "value": "PAR",
+            "reason": "selectOption",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "input",
+            "at": 864,
+            "value": "Paris",
+            "reason": "selectOption",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "close",
+            "at": 864,
+            "reason": "selectOption",
+            "eventType": "click"
+          }
+        ],
+        "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+        "viewport": {
+          "innerWidth": 1280,
+          "clientWidth": 1280,
+          "innerHeight": 900
+        },
+        "overflow": false
+      },
+      "elapsedMs": 877.6144160000113,
+      "errors": []
+    },
+    {
+      "engine": "firefox",
+      "case": "controlled-accept-and-close-query",
+      "status": "FAIL",
+      "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Replace query and close' })\u001b[22m\n",
+      "snapshot": {
+        "query": [
+          {
+            "id": "_r_0_",
+            "value": "Rome",
+            "expanded": "true",
+            "active": "base-ui-_r_1_-0",
+            "disabled": false,
+            "effectiveDisabled": false,
+            "readOnly": false,
+            "ariaReadOnly": null
+          }
+        ],
+        "options": [
+          {
+            "text": "Paris",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": true
+          },
+          {
+            "text": "Rome",
+            "selected": "true",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "Reserved city",
+            "selected": "false",
+            "disabled": "true",
+            "highlighted": false
+          },
+          {
+            "text": "Berlin",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "San José",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "San José",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "東京",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          },
+          {
+            "text": "القاهرة",
+            "selected": "false",
+            "disabled": null,
+            "highlighted": false
+          }
+        ],
+        "focus": "<input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"true\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" id=\"_r_0_\" placeholder=\" \" aria-describedby=\"_r_0_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"Rome\" data-input-ref-target=\"INPUT\" data-popup-side=\"bottom\" data-popup-open=\"\" data-pressed=\"\" aria-controls=\"_r_2_\" aria-activedescendant=\"base-ui-_r_1_-0\">",
+        "forms": [],
+        "events": [
+          {
+            "type": "open",
+            "at": 263,
+            "eventType": "mousedown"
+          },
+          {
+            "type": "input",
+            "at": 292,
+            "value": "Rom",
+            "reason": "input",
+            "eventType": "compositionend",
+            "native": true
+          },
+          {
+            "type": "input",
+            "at": 292,
+            "value": "Rom",
+            "reason": "input",
+            "eventType": "input",
+            "native": true
+          },
+          {
+            "type": "change",
+            "at": 1130,
+            "value": "ROM",
+            "reason": "selectOption",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "input",
+            "at": 1130,
+            "value": "Rome",
+            "reason": "selectOption",
+            "eventType": "click",
+            "native": true
+          },
+          {
+            "type": "close",
+            "at": 1130,
+            "reason": "selectOption",
+            "eventType": "click"
+          },
+          {
+            "type": "open",
+            "at": 1204,
+            "eventType": "mousedown"
+          }
+        ],
+        "controlled": "{\"value\":\"ROM\",\"query\":\"Rome\",\"open\":true,\"count\":1}",
+        "viewport": {
+          "innerWidth": 1280,
+          "clientWidth": 1280,
+          "innerHeight": 900
+        },
+        "overflow": false
+      },
+      "elapsedMs": 31272.908375000014,
+      "errors": []
+    },
+    {
+      "engine": "firefox",
+      "case": "controlled-decline",
+      "status": "PASS",
+      "details": {
+        "query": [
+          {
+            "id": "_r_0_",
+            "value": "Paris",
+            "expanded": "false",
+            "active": null,
+            "disabled": false,
+            "effectiveDisabled": false,
+            "readOnly": false,
+            "ariaReadOnly": null
+          }
+        ],
+        "options": [],
+        "focus": "<input autocomplete=\"off\" spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"none\" role=\"combobox\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-autocomplete=\"list\" aria-labelledby=\"_r_0_-label\" id=\"_r_0_\" placeholder=\" \" aria-describedby=\"_r_0_-helper\" data-md3-field-input=\"\" class=\"tbw7tm7\" type=\"text\" value=\"Paris\" data-input-ref-target=\"INPUT\">",
+        "forms": [],
+        "events": [
+          {
+            "type": "open",
+            "at": 264,
+            "eventType": "mousedown"
+          },
+          {
+            "type": "input",
+            "at": 269,
+            "value": "Rome",
+            "reason": "input",
+            "eventType": "compositionend",
+            "native": true
+          },
+          {
+            "type": "input",
+            "at": 269,
+            "value": "Rome",
+            "reason": "input",
+            "eventType": "input",
+            "native": true
+          },
+          {
+            "type": "open",
+            "at": 269,
+            "eventType": "input"
+          }
+        ],
+        "controlled": "{\"value\":\"PAR\",\"query\":\"Paris\",\"open\":false,\"count\":0}",
+        "viewport": {
+          "innerWidth": 1280,
+          "clientWidth": 1280,
+          "innerHeight": 900
+        },
+        "overflow": false
+      },
+      "elapsedMs": 433.2182090000133,
+      "errors": []
+    }
+  ]
+}

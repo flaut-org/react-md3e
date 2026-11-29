@@ -1,0 +1,2724 @@
+{
+  "startedAt": "2026-11-28T20:29:05.931Z",
+  "amendment": "A1",
+  "cases": [
+    {
+      "browser": "chromium",
+      "start": 483.2000000476837,
+      "final": {
+        "x": 64,
+        "y": 183,
+        "width": 192.015625,
+        "height": 463
+      },
+      "label": {
+        "x": 116,
+        "y": 203,
+        "width": 79.546875,
+        "height": 16
+      },
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MNU-08-A1-gap",
+            "samples": 62
+          },
+          {
+            "rule": "MNU-08-x",
+            "samples": 62
+          },
+          {
+            "rule": "MNU-08-width",
+            "samples": 62
+          },
+          {
+            "rule": "MNU-08-height",
+            "samples": 62
+          },
+          {
+            "rule": "MNU-08-viewport",
+            "samples": 62
+          },
+          {
+            "rule": "MNU-07-neighbor",
+            "samples": 80
+          },
+          {
+            "rule": "MNU-08-label-height",
+            "samples": 62
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 36.09999996423721,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "poses": [
+        {
+          "time": 573.3000000119209,
+          "height": 137.2720947265625,
+          "labelHeight": 16
+        },
+        {
+          "time": 591.4000000357628,
+          "height": 243.8972930908203,
+          "labelHeight": 16
+        },
+        {
+          "time": 606.7000000476837,
+          "height": 341.2263488769531,
+          "labelHeight": 16
+        },
+        {
+          "time": 624.7000000476837,
+          "height": 417.12738037109375,
+          "labelHeight": 16
+        },
+        {
+          "time": 1173.2000000476837,
+          "height": 420.25311279296875,
+          "labelHeight": 16
+        },
+        {
+          "time": 1189.6000000238419,
+          "height": 326.6400146484375,
+          "labelHeight": 16
+        },
+        {
+          "time": 1206.4000000357628,
+          "height": 218.73001098632812,
+          "labelHeight": 16
+        },
+        {
+          "time": 1222.9000000357628,
+          "height": 120.92218017578125,
+          "labelHeight": 16
+        }
+      ],
+      "videoPath": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu/native-chromium/page@7bab8e6c63b176c84c25310e0fe085e5.webm",
+      "rules": [
+        {
+          "id": "MNU-08-A1-gap",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "surface",
+          "axis": "y",
+          "min": 0,
+          "max": 4.2
+        },
+        {
+          "id": "MNU-08-x",
+          "kind": "range",
+          "target": "surface",
+          "metric": "x",
+          "min": 64,
+          "max": 64
+        },
+        {
+          "id": "MNU-08-width",
+          "kind": "range",
+          "target": "surface",
+          "metric": "width",
+          "min": 192.015625,
+          "max": 192.015625
+        },
+        {
+          "id": "MNU-08-height",
+          "kind": "range",
+          "target": "surface",
+          "metric": "height",
+          "min": 0,
+          "max": 486.15000000000003
+        },
+        {
+          "id": "MNU-08-viewport",
+          "kind": "containment",
+          "target": "surface",
+          "boundary": "viewport"
+        },
+        {
+          "id": "MNU-07-neighbor",
+          "kind": "range",
+          "target": "neighbor",
+          "metric": "x",
+          "min": 64,
+          "max": 64
+        },
+        {
+          "id": "MNU-08-label-height",
+          "kind": "range",
+          "target": "label",
+          "metric": "height",
+          "min": 15,
+          "max": 17
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "start": 720,
+      "final": {
+        "x": 64,
+        "y": 186,
+        "width": 192.0333251953125,
+        "height": 463
+      },
+      "label": {
+        "x": 116,
+        "y": 205.5,
+        "width": 79.56666564941406,
+        "height": 17
+      },
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MNU-08-A1-gap",
+            "samples": 119
+          },
+          {
+            "rule": "MNU-08-x",
+            "samples": 119
+          },
+          {
+            "rule": "MNU-08-width",
+            "samples": 119
+          },
+          {
+            "rule": "MNU-08-height",
+            "samples": 119
+          },
+          {
+            "rule": "MNU-08-viewport",
+            "samples": 119
+          },
+          {
+            "rule": "MNU-07-neighbor",
+            "samples": 155
+          },
+          {
+            "rule": "MNU-08-label-height",
+            "samples": 119
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 36,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "poses": [
+        {
+          "time": 782,
+          "height": 74.55000305175781,
+          "labelHeight": 17
+        },
+        {
+          "time": 793,
+          "height": 134.88333129882812,
+          "labelHeight": 17
+        },
+        {
+          "time": 800,
+          "height": 188.3333282470703,
+          "labelHeight": 17
+        },
+        {
+          "time": 809,
+          "height": 241.81666564941406,
+          "labelHeight": 17
+        },
+        {
+          "time": 817,
+          "height": 293.1666564941406,
+          "labelHeight": 17
+        },
+        {
+          "time": 826,
+          "height": 339.83331298828125,
+          "labelHeight": 17
+        },
+        {
+          "time": 833,
+          "height": 375.9666748046875,
+          "labelHeight": 17
+        },
+        {
+          "time": 840,
+          "height": 409.5,
+          "labelHeight": 17
+        },
+        {
+          "time": 1409,
+          "height": 420.1500244140625,
+          "labelHeight": 17
+        },
+        {
+          "time": 1417,
+          "height": 377.29998779296875,
+          "labelHeight": 17
+        },
+        {
+          "time": 1426,
+          "height": 326.066650390625,
+          "labelHeight": 17
+        },
+        {
+          "time": 1434,
+          "height": 272.54998779296875,
+          "labelHeight": 17
+        },
+        {
+          "time": 1442,
+          "height": 218.9666748046875,
+          "labelHeight": 17
+        },
+        {
+          "time": 1450,
+          "height": 167.90000915527344,
+          "labelHeight": 17
+        },
+        {
+          "time": 1459,
+          "height": 121.36666870117188,
+          "labelHeight": 17
+        },
+        {
+          "time": 1467,
+          "height": 80.4666748046875,
+          "labelHeight": 17
+        }
+      ],
+      "videoPath": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu/native-firefox/page@3fa35e35e536d04606347a601e36f332.webm",
+      "rules": [
+        {
+          "id": "MNU-08-A1-gap",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "surface",
+          "axis": "y",
+          "min": 0,
+          "max": 4.2
+        },
+        {
+          "id": "MNU-08-x",
+          "kind": "range",
+          "target": "surface",
+          "metric": "x",
+          "min": 64,
+          "max": 64
+        },
+        {
+          "id": "MNU-08-width",
+          "kind": "range",
+          "target": "surface",
+          "metric": "width",
+          "min": 192.0333251953125,
+          "max": 192.0333251953125
+        },
+        {
+          "id": "MNU-08-height",
+          "kind": "range",
+          "target": "surface",
+          "metric": "height",
+          "min": 0,
+          "max": 486.15000000000003
+        },
+        {
+          "id": "MNU-08-viewport",
+          "kind": "containment",
+          "target": "surface",
+          "boundary": "viewport"
+        },
+        {
+          "id": "MNU-07-neighbor",
+          "kind": "range",
+          "target": "neighbor",
+          "metric": "x",
+          "min": 64,
+          "max": 64
+        },
+        {
+          "id": "MNU-08-label-height",
+          "kind": "range",
+          "target": "label",
+          "metric": "height",
+          "min": 16,
+          "max": 18
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "start": 647,
+      "final": {
+        "x": 64,
+        "y": 183,
+        "width": 192.015625,
+        "height": 463
+      },
+      "label": {
+        "x": 116,
+        "y": 202.796875,
+        "width": 79.54666137695312,
+        "height": 16.40625
+      },
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "MNU-08-A1-gap",
+            "samples": 61
+          },
+          {
+            "rule": "MNU-08-x",
+            "samples": 61
+          },
+          {
+            "rule": "MNU-08-width",
+            "samples": 61
+          },
+          {
+            "rule": "MNU-08-height",
+            "samples": 61
+          },
+          {
+            "rule": "MNU-08-viewport",
+            "samples": 61
+          },
+          {
+            "rule": "MNU-07-neighbor",
+            "samples": 79
+          },
+          {
+            "rule": "MNU-08-label-height",
+            "samples": 61
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 45,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "poses": [
+        {
+          "time": 741,
+          "height": 97.494384765625,
+          "labelHeight": 16.40625
+        },
+        {
+          "time": 756,
+          "height": 186.18479919433594,
+          "labelHeight": 16.40625
+        },
+        {
+          "time": 780,
+          "height": 338.0728759765625,
+          "labelHeight": 16.40625
+        },
+        {
+          "time": 787,
+          "height": 373.446044921875,
+          "labelHeight": 16.40625
+        },
+        {
+          "time": 1340,
+          "height": 359.5968017578125,
+          "labelHeight": 16.40625
+        },
+        {
+          "time": 1354,
+          "height": 270.3919982910156,
+          "labelHeight": 16.40625
+        },
+        {
+          "time": 1371,
+          "height": 169.8251495361328,
+          "labelHeight": 16.40625
+        },
+        {
+          "time": 1388,
+          "height": 80.4429931640625,
+          "labelHeight": 16.40625
+        }
+      ],
+      "videoPath": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/menu/native-webkit/page@4878e68f1e49d5dd7d43826a3983bedc.webm",
+      "rules": [
+        {
+          "id": "MNU-08-A1-gap",
+          "kind": "gap",
+          "target": "trigger",
+          "other": "surface",
+          "axis": "y",
+          "min": 0,
+          "max": 4.2
+        },
+        {
+          "id": "MNU-08-x",
+          "kind": "range",
+          "target": "surface",
+          "metric": "x",
+          "min": 64,
+          "max": 64
+        },
+        {
+          "id": "MNU-08-width",
+          "kind": "range",
+          "target": "surface",
+          "metric": "width",
+          "min": 192.015625,
+          "max": 192.015625
+        },
+        {
+          "id": "MNU-08-height",
+          "kind": "range",
+          "target": "surface",
+          "metric": "height",
+          "min": 0,
+          "max": 486.15000000000003
+        },
+        {
+          "id": "MNU-08-viewport",
+          "kind": "containment",
+          "target": "surface",
+          "boundary": "viewport"
+        },
+        {
+          "id": "MNU-07-neighbor",
+          "kind": "range",
+          "target": "neighbor",
+          "metric": "x",
+          "min": 64,
+          "max": 64
+        },
+        {
+          "id": "MNU-08-label-height",
+          "kind": "range",
+          "target": "label",
+          "metric": "height",
+          "min": 15.40625,
+          "max": 17.40625
+        }
+      ]
+    }
+  ],
+  "rapid": [
+    {
+      "browser": "chromium",
+      "composition": "full",
+      "delay": 0,
+      "opened": {
+        "active": "alpha",
+        "time": 780.6000000238419
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 785.8000000119209
+        },
+        {
+          "key": "ArrowDown",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 789.5
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 791.6999999880791
+        },
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 794.5
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 796.8000000119209
+        }
+      ],
+      "after": {
+        "active": "alpha",
+        "time": 1000.5
+      }
+    },
+    {
+      "browser": "chromium",
+      "composition": "full",
+      "delay": 30,
+      "opened": {
+        "active": "alpha",
+        "time": 724.8999999761581
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 762
+        },
+        {
+          "key": "ArrowDown",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 798.8999999761581
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 833.5
+        },
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 870.2999999523163
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 906.7999999523163
+        }
+      ],
+      "after": {
+        "active": "alpha",
+        "time": 1110.5
+      }
+    },
+    {
+      "browser": "chromium",
+      "composition": "full",
+      "delay": 60,
+      "opened": {
+        "active": "alpha",
+        "time": 724.7999999523163
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 798.6999999880791
+        },
+        {
+          "key": "ArrowDown",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 865.6999999880791
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 931.1999999880791
+        },
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 997.6999999880791
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 1065
+        }
+      ],
+      "after": {
+        "active": "alpha",
+        "time": 1268.5999999642372
+      }
+    },
+    {
+      "browser": "chromium",
+      "composition": "full",
+      "delay": 150,
+      "opened": {
+        "active": "alpha",
+        "time": 712.8000000119209
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 868.8999999761581
+        },
+        {
+          "key": "ArrowDown",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 1027.8999999761581
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 1186.800000011921
+        },
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 1345.300000011921
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 1504
+        }
+      ],
+      "after": {
+        "active": "alpha",
+        "time": 1708.300000011921
+      }
+    },
+    {
+      "browser": "chromium",
+      "composition": "direct",
+      "delay": 0,
+      "opened": {
+        "active": "a",
+        "time": 709
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 715
+        },
+        {
+          "key": "ArrowDown",
+          "active": "c",
+          "text": "Charlie",
+          "time": 717.7000000476837
+        },
+        {
+          "key": "Home",
+          "active": "c",
+          "text": "Charlie",
+          "time": 718.9000000357628
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 720.8000000119209
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 723.2000000476837
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 926.5
+      }
+    },
+    {
+      "browser": "chromium",
+      "composition": "direct",
+      "delay": 30,
+      "opened": {
+        "active": "a",
+        "time": 703.1000000238419
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 741.5
+        },
+        {
+          "key": "ArrowDown",
+          "active": "a",
+          "text": "Alpha",
+          "time": 776.3000000119209
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 809.6000000238419
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 844.1000000238419
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 877.6000000238419
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1083.1000000238419
+      }
+    },
+    {
+      "browser": "chromium",
+      "composition": "direct",
+      "delay": 60,
+      "opened": {
+        "active": "a",
+        "time": 710.4000000357628
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 786.4000000357628
+        },
+        {
+          "key": "ArrowDown",
+          "active": "a",
+          "text": "Alpha",
+          "time": 855.4000000357628
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 922.8000000119209
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 989.2000000476837
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1053.9000000357628
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1258.300000011921
+      }
+    },
+    {
+      "browser": "chromium",
+      "composition": "direct",
+      "delay": 150,
+      "opened": {
+        "active": "a",
+        "time": 715.0999999642372
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 876.1999999880791
+        },
+        {
+          "key": "ArrowDown",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1039.3999999761581
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1195.5999999642372
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 1355.7999999523163
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1517.2999999523163
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1721.699999988079
+      }
+    },
+    {
+      "browser": "chromium",
+      "composition": "primitive",
+      "delay": 0,
+      "opened": {
+        "active": "a",
+        "time": 703.3000000119209
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 712.3000000119209
+        },
+        {
+          "key": "ArrowDown",
+          "active": "c",
+          "text": "Charlie",
+          "time": 716.8999999761581
+        },
+        {
+          "key": "Home",
+          "active": "c",
+          "text": "Charlie",
+          "time": 718
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 719.3000000119209
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 720.6999999880791
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 924
+      }
+    },
+    {
+      "browser": "chromium",
+      "composition": "primitive",
+      "delay": 30,
+      "opened": {
+        "active": "a",
+        "time": 705.9000000357628
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 750.5
+        },
+        {
+          "key": "ArrowDown",
+          "active": "a",
+          "text": "Alpha",
+          "time": 785.9000000357628
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 820.1999999880791
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 855.6999999880791
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 891.1000000238419
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1095.6000000238419
+      }
+    },
+    {
+      "browser": "chromium",
+      "composition": "primitive",
+      "delay": 60,
+      "opened": {
+        "active": "a",
+        "time": 717.8999999761581
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 783.8000000119209
+        },
+        {
+          "key": "ArrowDown",
+          "active": "a",
+          "text": "Alpha",
+          "time": 847
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 908.6999999880791
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 973.3999999761581
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1037.800000011921
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1242.699999988079
+      }
+    },
+    {
+      "browser": "chromium",
+      "composition": "primitive",
+      "delay": 150,
+      "opened": {
+        "active": "a",
+        "time": 743.5999999642372
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 902.6999999880791
+        },
+        {
+          "key": "ArrowDown",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1056.0999999642372
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1207.8999999761581
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 1363.2999999523163
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1520.2999999523163
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1723.5999999642372
+      }
+    },
+    {
+      "browser": "firefox",
+      "composition": "full",
+      "delay": 0,
+      "opened": {
+        "active": "alpha",
+        "time": 900
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 904
+        },
+        {
+          "key": "ArrowDown",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 907
+        },
+        {
+          "key": "Home",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 908
+        },
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 910
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 915
+        }
+      ],
+      "after": {
+        "active": "alpha",
+        "time": 1118
+      }
+    },
+    {
+      "browser": "firefox",
+      "composition": "full",
+      "delay": 30,
+      "opened": {
+        "active": "alpha",
+        "time": 918
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 956
+        },
+        {
+          "key": "ArrowDown",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 992
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 1026
+        },
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 1066
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 1106
+        }
+      ],
+      "after": {
+        "active": "alpha",
+        "time": 1310
+      }
+    },
+    {
+      "browser": "firefox",
+      "composition": "full",
+      "delay": 60,
+      "opened": {
+        "active": "alpha",
+        "time": 899
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 966
+        },
+        {
+          "key": "ArrowDown",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 1031
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 1096
+        },
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 1162
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 1226
+        }
+      ],
+      "after": {
+        "active": "alpha",
+        "time": 1429
+      }
+    },
+    {
+      "browser": "firefox",
+      "composition": "full",
+      "delay": 150,
+      "opened": {
+        "active": "alpha",
+        "time": 885
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 1042
+        },
+        {
+          "key": "ArrowDown",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 1202
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 1356
+        },
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 1513
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 1673
+        }
+      ],
+      "after": {
+        "active": "alpha",
+        "time": 1897
+      }
+    },
+    {
+      "browser": "firefox",
+      "composition": "direct",
+      "delay": 0,
+      "opened": {
+        "active": "a",
+        "time": 873
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 879
+        },
+        {
+          "key": "ArrowDown",
+          "active": "c",
+          "text": "Charlie",
+          "time": 883
+        },
+        {
+          "key": "Home",
+          "active": "c",
+          "text": "Charlie",
+          "time": 885
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 889
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 892
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1097
+      }
+    },
+    {
+      "browser": "firefox",
+      "composition": "direct",
+      "delay": 30,
+      "opened": {
+        "active": "a",
+        "time": 885
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 924
+        },
+        {
+          "key": "ArrowDown",
+          "active": "a",
+          "text": "Alpha",
+          "time": 960
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 992
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 1031
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1069
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1273
+      }
+    },
+    {
+      "browser": "firefox",
+      "composition": "direct",
+      "delay": 60,
+      "opened": {
+        "active": "a",
+        "time": 863
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 932
+        },
+        {
+          "key": "ArrowDown",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1001
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1066
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 1135
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1203
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1409
+      }
+    },
+    {
+      "browser": "firefox",
+      "composition": "direct",
+      "delay": 150,
+      "opened": {
+        "active": "a",
+        "time": 866
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 1033
+        },
+        {
+          "key": "ArrowDown",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1190
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1346
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 1502
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1659
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1863
+      }
+    },
+    {
+      "browser": "firefox",
+      "composition": "primitive",
+      "delay": 0,
+      "opened": {
+        "active": "a",
+        "time": 890
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 896
+        },
+        {
+          "key": "ArrowDown",
+          "active": "c",
+          "text": "Charlie",
+          "time": 900
+        },
+        {
+          "key": "Home",
+          "active": "c",
+          "text": "Charlie",
+          "time": 901
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 902
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 905
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1109
+      }
+    },
+    {
+      "browser": "firefox",
+      "composition": "primitive",
+      "delay": 30,
+      "opened": {
+        "active": "a",
+        "time": 857
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 902
+        },
+        {
+          "key": "ArrowDown",
+          "active": "a",
+          "text": "Alpha",
+          "time": 942
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 978
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 1017
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1058
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1262
+      }
+    },
+    {
+      "browser": "firefox",
+      "composition": "primitive",
+      "delay": 60,
+      "opened": {
+        "active": "a",
+        "time": 875
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 946
+        },
+        {
+          "key": "ArrowDown",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1067
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1185
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 1251
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1318
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1524
+      }
+    },
+    {
+      "browser": "firefox",
+      "composition": "primitive",
+      "delay": 150,
+      "opened": {
+        "active": "a",
+        "time": 874
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 1033
+        },
+        {
+          "key": "ArrowDown",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1191
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1345
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 1508
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1670
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1875
+      }
+    },
+    {
+      "browser": "webkit",
+      "composition": "full",
+      "delay": 0,
+      "opened": {
+        "active": "alpha",
+        "time": 950
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 959
+        },
+        {
+          "key": "ArrowDown",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 963
+        },
+        {
+          "key": "Home",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 965
+        },
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 968
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 971
+        }
+      ],
+      "after": {
+        "active": "alpha",
+        "time": 1175
+      }
+    },
+    {
+      "browser": "webkit",
+      "composition": "full",
+      "delay": 30,
+      "opened": {
+        "active": "alpha",
+        "time": 844
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 887
+        },
+        {
+          "key": "ArrowDown",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 921
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 955
+        },
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 993
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 1033
+        }
+      ],
+      "after": {
+        "active": "alpha",
+        "time": 1238
+      }
+    },
+    {
+      "browser": "webkit",
+      "composition": "full",
+      "delay": 60,
+      "opened": {
+        "active": "alpha",
+        "time": 842
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 914
+        },
+        {
+          "key": "ArrowDown",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 982
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 1048
+        },
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 1116
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 1186
+        }
+      ],
+      "after": {
+        "active": "alpha",
+        "time": 1391
+      }
+    },
+    {
+      "browser": "webkit",
+      "composition": "full",
+      "delay": 150,
+      "opened": {
+        "active": "alpha",
+        "time": 828
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 993
+        },
+        {
+          "key": "ArrowDown",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 1151
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 1311
+        },
+        {
+          "key": "End",
+          "active": "omega",
+          "text": "Omega action",
+          "time": 1476
+        },
+        {
+          "key": "Home",
+          "active": "alpha",
+          "text": "☆Alpha action",
+          "time": 1633
+        }
+      ],
+      "after": {
+        "active": "alpha",
+        "time": 1839
+      }
+    },
+    {
+      "browser": "webkit",
+      "composition": "direct",
+      "delay": 0,
+      "opened": {
+        "active": "a",
+        "time": 840
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 850
+        },
+        {
+          "key": "ArrowDown",
+          "active": "c",
+          "text": "Charlie",
+          "time": 853
+        },
+        {
+          "key": "Home",
+          "active": "c",
+          "text": "Charlie",
+          "time": 855
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 858
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 860
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1064
+      }
+    },
+    {
+      "browser": "webkit",
+      "composition": "direct",
+      "delay": 30,
+      "opened": {
+        "active": "a",
+        "time": 828
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 872
+        },
+        {
+          "key": "ArrowDown",
+          "active": "a",
+          "text": "Alpha",
+          "time": 910
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 949
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 990
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1030
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1236
+      }
+    },
+    {
+      "browser": "webkit",
+      "composition": "direct",
+      "delay": 60,
+      "opened": {
+        "active": "a",
+        "time": 817
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 886
+        },
+        {
+          "key": "ArrowDown",
+          "active": "a",
+          "text": "Alpha",
+          "time": 957
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1025
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 1092
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1159
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1366
+      }
+    },
+    {
+      "browser": "webkit",
+      "composition": "direct",
+      "delay": 150,
+      "opened": {
+        "active": "a",
+        "time": 836
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 994
+        },
+        {
+          "key": "ArrowDown",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1149
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1304
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 1460
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1614
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1818
+      }
+    },
+    {
+      "browser": "webkit",
+      "composition": "primitive",
+      "delay": 0,
+      "opened": {
+        "active": "a",
+        "time": 815
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 818
+        },
+        {
+          "key": "ArrowDown",
+          "active": "c",
+          "text": "Charlie",
+          "time": 819
+        },
+        {
+          "key": "Home",
+          "active": "c",
+          "text": "Charlie",
+          "time": 820
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 821
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 823
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1026
+      }
+    },
+    {
+      "browser": "webkit",
+      "composition": "primitive",
+      "delay": 30,
+      "opened": {
+        "active": "a",
+        "time": 831
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 868
+        },
+        {
+          "key": "ArrowDown",
+          "active": "a",
+          "text": "Alpha",
+          "time": 905
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 942
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 981
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1015
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1219
+      }
+    },
+    {
+      "browser": "webkit",
+      "composition": "primitive",
+      "delay": 60,
+      "opened": {
+        "active": "a",
+        "time": 822
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 893
+        },
+        {
+          "key": "ArrowDown",
+          "active": "a",
+          "text": "Alpha",
+          "time": 966
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1036
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 1107
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1177
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1380
+      }
+    },
+    {
+      "browser": "webkit",
+      "composition": "primitive",
+      "delay": 150,
+      "opened": {
+        "active": "a",
+        "time": 846
+      },
+      "trace": [
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 1004
+        },
+        {
+          "key": "ArrowDown",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1167
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1328
+        },
+        {
+          "key": "End",
+          "active": "c",
+          "text": "Charlie",
+          "time": 1488
+        },
+        {
+          "key": "Home",
+          "active": "a",
+          "text": "Alpha",
+          "time": 1650
+        }
+      ],
+      "after": {
+        "active": "a",
+        "time": 1854
+      }
+    }
+  ],
+  "nested": [
+    {
+      "browser": "chromium",
+      "parent": "dialog",
+      "first": {
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 680,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 680.0999999642372,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "prevented": false,
+            "time": 1248.8999999761581,
+            "focus": "alpha"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "keydown",
+            "prevented": false,
+            "time": 1249,
+            "focus": "alpha"
+          }
+        ],
+        "active": "trigger",
+        "parentVisible": true,
+        "menuVisible": false
+      },
+      "second": {
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 680,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 680.0999999642372,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "prevented": false,
+            "time": 1248.8999999761581,
+            "focus": "alpha"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "keydown",
+            "prevented": false,
+            "time": 1249,
+            "focus": "alpha"
+          },
+          {
+            "kind": "dialogClose",
+            "reason": "escapeKeyDown",
+            "time": 1812.2999999523163,
+            "focus": "trigger"
+          }
+        ],
+        "active": "parent-trigger"
+      }
+    },
+    {
+      "browser": "chromium",
+      "parent": "popover",
+      "first": {
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 710.6999999880791,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 710.6999999880791,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "prevented": false,
+            "time": 1288.9000000357628,
+            "focus": "alpha"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "keydown",
+            "prevented": false,
+            "time": 1288.9000000357628,
+            "focus": "alpha"
+          }
+        ],
+        "active": "trigger",
+        "parentVisible": true,
+        "menuVisible": false
+      },
+      "second": {
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 710.6999999880791,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 710.6999999880791,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "prevented": false,
+            "time": 1288.9000000357628,
+            "focus": "alpha"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "keydown",
+            "prevented": false,
+            "time": 1288.9000000357628,
+            "focus": "alpha"
+          }
+        ],
+        "active": "parent-trigger"
+      }
+    },
+    {
+      "browser": "chromium",
+      "childOpen": true,
+      "after": {
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 99.89999997615814,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 100,
+            "focus": "trigger"
+          },
+          {
+            "kind": "action",
+            "label": "Child",
+            "time": 1468.800000011921,
+            "focus": "child"
+          },
+          {
+            "kind": "close",
+            "reason": "itemClick",
+            "type": "click",
+            "prevented": false,
+            "time": 1468.800000011921,
+            "focus": "child"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "click",
+            "prevented": false,
+            "time": 1468.800000011921,
+            "focus": "child"
+          }
+        ],
+        "expanded": "false"
+      }
+    },
+    {
+      "browser": "firefox",
+      "parent": "dialog",
+      "first": {
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 859,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 859,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "prevented": false,
+            "time": 1451,
+            "focus": "alpha"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "keydown",
+            "prevented": false,
+            "time": 1451,
+            "focus": "alpha"
+          }
+        ],
+        "active": "trigger",
+        "parentVisible": true,
+        "menuVisible": false
+      },
+      "second": {
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 859,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 859,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "prevented": false,
+            "time": 1451,
+            "focus": "alpha"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "keydown",
+            "prevented": false,
+            "time": 1451,
+            "focus": "alpha"
+          },
+          {
+            "kind": "dialogClose",
+            "reason": "escapeKeyDown",
+            "time": 2039,
+            "focus": "trigger"
+          }
+        ],
+        "active": "parent-trigger"
+      }
+    },
+    {
+      "browser": "firefox",
+      "parent": "popover",
+      "first": {
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 883,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 883,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "prevented": false,
+            "time": 1471,
+            "focus": "alpha"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "keydown",
+            "prevented": false,
+            "time": 1471,
+            "focus": "alpha"
+          }
+        ],
+        "active": "trigger",
+        "parentVisible": true,
+        "menuVisible": false
+      },
+      "second": {
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 883,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 883,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "prevented": false,
+            "time": 1471,
+            "focus": "alpha"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "keydown",
+            "prevented": false,
+            "time": 1471,
+            "focus": "alpha"
+          }
+        ],
+        "active": "parent-trigger"
+      }
+    },
+    {
+      "browser": "firefox",
+      "childOpen": true,
+      "after": {
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 260,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 260,
+            "focus": "trigger"
+          },
+          {
+            "kind": "action",
+            "label": "Child",
+            "time": 1696,
+            "focus": "child"
+          },
+          {
+            "kind": "close",
+            "reason": "itemClick",
+            "type": "click",
+            "prevented": false,
+            "time": 1696,
+            "focus": "child"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "click",
+            "prevented": false,
+            "time": 1696,
+            "focus": "child"
+          }
+        ],
+        "expanded": "false"
+      }
+    },
+    {
+      "browser": "webkit",
+      "parent": "dialog",
+      "first": {
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 810,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 810,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "prevented": false,
+            "time": 1385,
+            "focus": "alpha"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "keydown",
+            "prevented": false,
+            "time": 1385,
+            "focus": "alpha"
+          }
+        ],
+        "active": "trigger",
+        "parentVisible": true,
+        "menuVisible": false
+      },
+      "second": {
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 810,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 810,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "prevented": false,
+            "time": 1385,
+            "focus": "alpha"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "keydown",
+            "prevented": false,
+            "time": 1385,
+            "focus": "alpha"
+          },
+          {
+            "kind": "dialogClose",
+            "reason": "escapeKeyDown",
+            "time": 1954,
+            "focus": "trigger"
+          }
+        ],
+        "active": "parent-trigger"
+      }
+    },
+    {
+      "browser": "webkit",
+      "parent": "popover",
+      "first": {
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 809,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 809,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "prevented": false,
+            "time": 1376,
+            "focus": "alpha"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "keydown",
+            "prevented": false,
+            "time": 1376,
+            "focus": "alpha"
+          }
+        ],
+        "active": "trigger",
+        "parentVisible": true,
+        "menuVisible": false
+      },
+      "second": {
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 809,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 809,
+            "focus": "trigger"
+          },
+          {
+            "kind": "close",
+            "reason": "escapeKeyDown",
+            "type": "keydown",
+            "prevented": false,
+            "time": 1376,
+            "focus": "alpha"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "keydown",
+            "prevented": false,
+            "time": 1376,
+            "focus": "alpha"
+          }
+        ],
+        "active": "parent-trigger"
+      }
+    },
+    {
+      "browser": "webkit",
+      "childOpen": true,
+      "after": {
+        "events": [
+          {
+            "kind": "triggerClick",
+            "time": 213,
+            "focus": "trigger"
+          },
+          {
+            "kind": "openChange",
+            "next": true,
+            "type": "click",
+            "prevented": false,
+            "time": 213,
+            "focus": "trigger"
+          },
+          {
+            "kind": "action",
+            "label": "Child",
+            "time": 1603,
+            "focus": "child"
+          },
+          {
+            "kind": "close",
+            "reason": "itemClick",
+            "type": "click",
+            "prevented": false,
+            "time": 1603,
+            "focus": "child"
+          },
+          {
+            "kind": "openChange",
+            "next": false,
+            "type": "click",
+            "prevented": false,
+            "time": 1603,
+            "focus": "child"
+          }
+        ],
+        "expanded": "false"
+      }
+    }
+  ],
+  "finishedAt": "2026-11-28T20:30:24.715Z"
+}

@@ -1,0 +1,1198 @@
+{
+  "startedAt": "2026-11-28T21:53:16.725Z",
+  "inventorySavedAt": "2026-11-28T21:53:13.443Z",
+  "runs": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "firstComponentNavigationAt": "2026-11-28T21:53:16.888Z",
+      "console": [],
+      "hiddenTrue": [
+        {
+          "id": "bare-visible-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-block",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 56,
+            "y": 234.703125,
+            "width": 125.671875,
+            "height": 21,
+            "top": 234.703125,
+            "right": 181.671875,
+            "bottom": 255.703125,
+            "left": 56
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-visible-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 185.640625,
+            "y": 217.46875,
+            "width": 131.515625,
+            "height": 56,
+            "top": 217.46875,
+            "right": 317.15625,
+            "bottom": 273.46875,
+            "left": 185.640625
+          },
+          "name": "Visible action",
+          "tabIndex": 0
+        },
+        {
+          "id": "bare-hidden-button",
+          "tag": "BUTTON",
+          "hidden": true,
+          "attribute": "",
+          "display": "none",
+          "visibility": "visible",
+          "clientRects": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-hidden-button",
+          "tag": "BUTTON",
+          "hidden": true,
+          "attribute": "",
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 321.125,
+            "y": 217.46875,
+            "width": 133.890625,
+            "height": 56,
+            "top": 217.46875,
+            "right": 455.015625,
+            "bottom": 273.46875,
+            "left": 321.125
+          },
+          "name": "Hidden action",
+          "tabIndex": 0
+        },
+        {
+          "id": "bare-visible-link",
+          "tag": "A",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 56,
+            "y": 327.296875,
+            "width": 110.25,
+            "height": 19,
+            "top": 327.296875,
+            "right": 166.25,
+            "bottom": 346.296875,
+            "left": 56
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-visible-link",
+          "tag": "A",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 170.21875,
+            "y": 310.0625,
+            "width": 168.296875,
+            "height": 56,
+            "top": 310.0625,
+            "right": 338.515625,
+            "bottom": 366.0625,
+            "left": 170.21875
+          },
+          "name": "Visible destination",
+          "tabIndex": 0
+        },
+        {
+          "id": "bare-hidden-link",
+          "tag": "A",
+          "hidden": true,
+          "attribute": "",
+          "display": "none",
+          "visibility": "visible",
+          "clientRects": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-hidden-link",
+          "tag": "A",
+          "hidden": true,
+          "attribute": "",
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 342.484375,
+            "y": 310.0625,
+            "width": 170.671875,
+            "height": 56,
+            "top": 310.0625,
+            "right": 513.15625,
+            "bottom": 366.0625,
+            "left": 342.484375
+          },
+          "name": "Hidden destination",
+          "tabIndex": 0
+        }
+      ],
+      "ariaSnapshot": "- main:\n  - heading \"ExtendedFab ordinary native hidden comparison\" [level=1]\n  - button \"Start sequential focus\"\n  - button \"Toggle ordinary hidden\"\n  - paragraph: Default component styles only; no CSS display/visibility overrides.\n  - group \"Native button controls\":\n    - text: Native button controls\n    - button \"Bare visible button\"\n    - button \"Visible action\"\n    - button \"Hidden action\"\n  - group \"Native anchor controls\":\n    - text: Native anchor controls\n    - link \"Bare visible link\":\n      - /url: \"#destination\"\n    - link \"Visible destination\":\n      - /url: \"#destination\"\n    - link \"Hidden destination\":\n      - /url: \"#destination\"\n  - button \"After controls\"\n  - paragraph: Destination marker",
+      "tabOrder": [
+        "toggle-hidden",
+        "bare-visible-button",
+        "library-visible-button",
+        "library-hidden-button",
+        "bare-visible-link",
+        "library-visible-link",
+        "library-hidden-link",
+        "after",
+        "",
+        "start"
+      ],
+      "pointerAttempts": [
+        {
+          "id": "bare-hidden-button",
+          "box": null,
+          "realClick": false,
+          "reason": "No rendered pointer target"
+        },
+        {
+          "id": "bare-hidden-link",
+          "box": null,
+          "realClick": false,
+          "reason": "No rendered pointer target"
+        },
+        {
+          "id": "library-hidden-button",
+          "box": {
+            "x": 321.125,
+            "y": 217.46875,
+            "width": 133.890625,
+            "height": 56
+          },
+          "hit": "library-hidden-button",
+          "realClick": true
+        },
+        {
+          "id": "library-hidden-link",
+          "box": {
+            "x": 342.484375,
+            "y": 310.0625,
+            "width": 170.671875,
+            "height": 56
+          },
+          "hit": "library-hidden-link",
+          "realClick": true
+        }
+      ],
+      "hiddenTrueEvents": "library-hidden-button\nlibrary-hidden-link\nlibrary-hidden-button\nlibrary-hidden-link",
+      "hiddenFalse": [
+        {
+          "id": "bare-visible-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-block",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 56,
+            "y": 234.703125,
+            "width": 125.671875,
+            "height": 21,
+            "top": 234.703125,
+            "right": 181.671875,
+            "bottom": 255.703125,
+            "left": 56
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-visible-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 185.640625,
+            "y": 217.46875,
+            "width": 131.515625,
+            "height": 56,
+            "top": 217.46875,
+            "right": 317.15625,
+            "bottom": 273.46875,
+            "left": 185.640625
+          },
+          "name": "Visible action",
+          "tabIndex": 0
+        },
+        {
+          "id": "bare-hidden-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-block",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 321.125,
+            "y": 234.703125,
+            "width": 128.65625,
+            "height": 21,
+            "top": 234.703125,
+            "right": 449.78125,
+            "bottom": 255.703125,
+            "left": 321.125
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-hidden-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 453.75,
+            "y": 217.46875,
+            "width": 133.890625,
+            "height": 56,
+            "top": 217.46875,
+            "right": 587.640625,
+            "bottom": 273.46875,
+            "left": 453.75
+          },
+          "name": "Hidden action",
+          "tabIndex": 0
+        },
+        {
+          "id": "bare-visible-link",
+          "tag": "A",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 56,
+            "y": 327.296875,
+            "width": 110.25,
+            "height": 19,
+            "top": 327.296875,
+            "right": 166.25,
+            "bottom": 346.296875,
+            "left": 56
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-visible-link",
+          "tag": "A",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 170.21875,
+            "y": 310.0625,
+            "width": 168.296875,
+            "height": 56,
+            "top": 310.0625,
+            "right": 338.515625,
+            "bottom": 366.0625,
+            "left": 170.21875
+          },
+          "name": "Visible destination",
+          "tabIndex": 0
+        },
+        {
+          "id": "bare-hidden-link",
+          "tag": "A",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 342.484375,
+            "y": 327.296875,
+            "width": 113.171875,
+            "height": 19,
+            "top": 327.296875,
+            "right": 455.65625,
+            "bottom": 346.296875,
+            "left": 342.484375
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-hidden-link",
+          "tag": "A",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 459.625,
+            "y": 310.0625,
+            "width": 170.671875,
+            "height": 56,
+            "top": 310.0625,
+            "right": 630.296875,
+            "bottom": 366.0625,
+            "left": 459.625
+          },
+          "name": "Hidden destination",
+          "tabIndex": 0
+        }
+      ],
+      "hiddenFalseEvents": "library-hidden-button\nlibrary-hidden-link\nlibrary-hidden-button\nlibrary-hidden-link\nbare-hidden-button\nlibrary-hidden-button\nbare-hidden-link\nlibrary-hidden-link"
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0",
+      "firstComponentNavigationAt": "2026-11-28T21:53:19.580Z",
+      "console": [],
+      "hiddenTrue": [
+        {
+          "id": "bare-visible-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-block",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 56,
+            "y": 234.68333435058594,
+            "width": 127.63333129882812,
+            "height": 22,
+            "top": 234.68333435058594,
+            "right": 183.63333129882812,
+            "bottom": 256.68333435058594,
+            "left": 56
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-visible-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 187.60000610351562,
+            "y": 218.46665954589844,
+            "width": 131.54998779296875,
+            "height": 56,
+            "top": 218.46665954589844,
+            "right": 319.1499938964844,
+            "bottom": 274.46665954589844,
+            "left": 187.60000610351562
+          },
+          "name": "Visible action",
+          "tabIndex": 0
+        },
+        {
+          "id": "bare-hidden-button",
+          "tag": "BUTTON",
+          "hidden": true,
+          "attribute": "",
+          "display": "none",
+          "visibility": "visible",
+          "clientRects": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-hidden-button",
+          "tag": "BUTTON",
+          "hidden": true,
+          "attribute": "",
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 323.1166687011719,
+            "y": 218.46665954589844,
+            "width": 133.89999389648438,
+            "height": 56,
+            "top": 218.46665954589844,
+            "right": 457.01666259765625,
+            "bottom": 274.46665954589844,
+            "left": 323.1166687011719
+          },
+          "name": "Hidden action",
+          "tabIndex": 0
+        },
+        {
+          "id": "bare-visible-link",
+          "tag": "A",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 56,
+            "y": 328.2833251953125,
+            "width": 110.18333435058594,
+            "height": 19,
+            "top": 328.2833251953125,
+            "right": 166.18333435058594,
+            "bottom": 347.2833251953125,
+            "left": 56
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-visible-link",
+          "tag": "A",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 170.14999389648438,
+            "y": 311.066650390625,
+            "width": 168.33334350585938,
+            "height": 56,
+            "top": 311.066650390625,
+            "right": 338.48333740234375,
+            "bottom": 367.066650390625,
+            "left": 170.14999389648438
+          },
+          "name": "Visible destination",
+          "tabIndex": 0
+        },
+        {
+          "id": "bare-hidden-link",
+          "tag": "A",
+          "hidden": true,
+          "attribute": "",
+          "display": "none",
+          "visibility": "visible",
+          "clientRects": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-hidden-link",
+          "tag": "A",
+          "hidden": true,
+          "attribute": "",
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 342.45001220703125,
+            "y": 311.066650390625,
+            "width": 170.68333435058594,
+            "height": 56,
+            "top": 311.066650390625,
+            "right": 513.1333465576172,
+            "bottom": 367.066650390625,
+            "left": 342.45001220703125
+          },
+          "name": "Hidden destination",
+          "tabIndex": 0
+        }
+      ],
+      "ariaSnapshot": "- main:\n  - heading \"ExtendedFab ordinary native hidden comparison\" [level=1]\n  - button \"Start sequential focus\"\n  - button \"Toggle ordinary hidden\"\n  - paragraph: Default component styles only; no CSS display/visibility overrides.\n  - group \"Native button controls\":\n    - text: Native button controls\n    - button \"Bare visible button\"\n    - button \"Visible action\"\n    - button \"Hidden action\"\n  - group \"Native anchor controls\":\n    - text: Native anchor controls\n    - link \"Bare visible link\":\n      - /url: \"#destination\"\n    - link \"Visible destination\":\n      - /url: \"#destination\"\n    - link \"Hidden destination\":\n      - /url: \"#destination\"\n  - button \"After controls\"\n  - paragraph: Destination marker",
+      "tabOrder": [
+        "toggle-hidden",
+        "bare-visible-button",
+        "library-visible-button",
+        "library-hidden-button",
+        "bare-visible-link",
+        "library-visible-link",
+        "library-hidden-link",
+        "after",
+        "after",
+        "after"
+      ],
+      "pointerAttempts": [
+        {
+          "id": "bare-hidden-button",
+          "box": null,
+          "realClick": false,
+          "reason": "No rendered pointer target"
+        },
+        {
+          "id": "bare-hidden-link",
+          "box": null,
+          "realClick": false,
+          "reason": "No rendered pointer target"
+        },
+        {
+          "id": "library-hidden-button",
+          "box": {
+            "x": 323.1166687011719,
+            "y": 218.46665954589844,
+            "width": 133.89999389648438,
+            "height": 56.00001525878906
+          },
+          "hit": "library-hidden-button",
+          "realClick": true
+        },
+        {
+          "id": "library-hidden-link",
+          "box": {
+            "x": 342.45001220703125,
+            "y": 311.0666809082031,
+            "width": 170.683349609375,
+            "height": 56
+          },
+          "hit": "library-hidden-link",
+          "realClick": true
+        }
+      ],
+      "hiddenTrueEvents": "library-hidden-button\nlibrary-hidden-link\nlibrary-hidden-button\nlibrary-hidden-link",
+      "hiddenFalse": [
+        {
+          "id": "bare-visible-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-block",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 56,
+            "y": 234.68333435058594,
+            "width": 127.63333129882812,
+            "height": 22,
+            "top": 234.68333435058594,
+            "right": 183.63333129882812,
+            "bottom": 256.68333435058594,
+            "left": 56
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-visible-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 187.60000610351562,
+            "y": 218.46665954589844,
+            "width": 131.54998779296875,
+            "height": 56,
+            "top": 218.46665954589844,
+            "right": 319.1499938964844,
+            "bottom": 274.46665954589844,
+            "left": 187.60000610351562
+          },
+          "name": "Visible action",
+          "tabIndex": 0
+        },
+        {
+          "id": "bare-hidden-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-block",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 323.1166687011719,
+            "y": 234.68333435058594,
+            "width": 130.6666717529297,
+            "height": 22,
+            "top": 234.68333435058594,
+            "right": 453.78334045410156,
+            "bottom": 256.68333435058594,
+            "left": 323.1166687011719
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-hidden-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 457.75,
+            "y": 218.46665954589844,
+            "width": 133.89999389648438,
+            "height": 56,
+            "top": 218.46665954589844,
+            "right": 591.6499938964844,
+            "bottom": 274.46665954589844,
+            "left": 457.75
+          },
+          "name": "Hidden action",
+          "tabIndex": 0
+        },
+        {
+          "id": "bare-visible-link",
+          "tag": "A",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 56,
+            "y": 328.2833251953125,
+            "width": 110.18333435058594,
+            "height": 19,
+            "top": 328.2833251953125,
+            "right": 166.18333435058594,
+            "bottom": 347.2833251953125,
+            "left": 56
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-visible-link",
+          "tag": "A",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 170.14999389648438,
+            "y": 311.066650390625,
+            "width": 168.33334350585938,
+            "height": 56,
+            "top": 311.066650390625,
+            "right": 338.48333740234375,
+            "bottom": 367.066650390625,
+            "left": 170.14999389648438
+          },
+          "name": "Visible destination",
+          "tabIndex": 0
+        },
+        {
+          "id": "bare-hidden-link",
+          "tag": "A",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 342.45001220703125,
+            "y": 328.2833251953125,
+            "width": 113.11666870117188,
+            "height": 19,
+            "top": 328.2833251953125,
+            "right": 455.5666809082031,
+            "bottom": 347.2833251953125,
+            "left": 342.45001220703125
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-hidden-link",
+          "tag": "A",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 459.5333251953125,
+            "y": 311.066650390625,
+            "width": 170.68331909179688,
+            "height": 56,
+            "top": 311.066650390625,
+            "right": 630.2166442871094,
+            "bottom": 367.066650390625,
+            "left": 459.5333251953125
+          },
+          "name": "Hidden destination",
+          "tabIndex": 0
+        }
+      ],
+      "hiddenFalseEvents": "library-hidden-button\nlibrary-hidden-link\nlibrary-hidden-button\nlibrary-hidden-link\nbare-hidden-button\nlibrary-hidden-button\nbare-hidden-link\nlibrary-hidden-link"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "firstComponentNavigationAt": "2026-11-28T21:53:22.238Z",
+      "console": [],
+      "hiddenTrue": [
+        {
+          "id": "bare-visible-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-block",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 56,
+            "y": 236.34375,
+            "width": 114.015625,
+            "height": 18,
+            "top": 236.34375,
+            "right": 170.015625,
+            "bottom": 254.34375,
+            "left": 56
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-visible-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 173.984375,
+            "y": 216.78125,
+            "width": 131.515625,
+            "height": 56,
+            "top": 216.78125,
+            "right": 305.5,
+            "bottom": 272.78125,
+            "left": 173.984375
+          },
+          "name": "Visible action",
+          "tabIndex": 0
+        },
+        {
+          "id": "bare-hidden-button",
+          "tag": "BUTTON",
+          "hidden": true,
+          "attribute": "",
+          "display": "none",
+          "visibility": "visible",
+          "clientRects": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-hidden-button",
+          "tag": "BUTTON",
+          "hidden": true,
+          "attribute": "",
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 309.46875,
+            "y": 216.78125,
+            "width": 133.890625,
+            "height": 56,
+            "top": 216.78125,
+            "right": 443.359375,
+            "bottom": 272.78125,
+            "left": 309.46875
+          },
+          "name": "Hidden action",
+          "tabIndex": 0
+        },
+        {
+          "id": "bare-visible-link",
+          "tag": "A",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 56,
+            "y": 326.7578125,
+            "width": 110.2421875,
+            "height": 18.75,
+            "top": 326.7578125,
+            "right": 166.2421875,
+            "bottom": 345.5078125,
+            "left": 56
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-visible-link",
+          "tag": "A",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 170.203125,
+            "y": 309.375,
+            "width": 168.296875,
+            "height": 56,
+            "top": 309.375,
+            "right": 338.5,
+            "bottom": 365.375,
+            "left": 170.203125
+          },
+          "name": "Visible destination",
+          "tabIndex": 0
+        },
+        {
+          "id": "bare-hidden-link",
+          "tag": "A",
+          "hidden": true,
+          "attribute": "",
+          "display": "none",
+          "visibility": "visible",
+          "clientRects": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-hidden-link",
+          "tag": "A",
+          "hidden": true,
+          "attribute": "",
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 342.46875,
+            "y": 309.375,
+            "width": 170.671875,
+            "height": 56,
+            "top": 309.375,
+            "right": 513.140625,
+            "bottom": 365.375,
+            "left": 342.46875
+          },
+          "name": "Hidden destination",
+          "tabIndex": 0
+        }
+      ],
+      "ariaSnapshot": "- main:\n  - heading \"ExtendedFab ordinary native hidden comparison\" [level=1]\n  - button \"Start sequential focus\"\n  - button \"Toggle ordinary hidden\"\n  - paragraph: Default component styles only; no CSS display/visibility overrides.\n  - group \"Native button controls\":\n    - text: Native button controls\n    - button \"Bare visible button\"\n    - button \"Visible action\"\n    - button \"Hidden action\"\n  - group \"Native anchor controls\":\n    - text: Native anchor controls\n    - link \"Bare visible link\":\n      - /url: \"#destination\"\n    - link \"Visible destination\":\n      - /url: \"#destination\"\n    - link \"Hidden destination\":\n      - /url: \"#destination\"\n  - button \"After controls\"\n  - paragraph: Destination marker",
+      "tabOrder": [
+        "library-visible-button",
+        "library-hidden-button",
+        "",
+        "library-visible-button",
+        "library-hidden-button",
+        "",
+        "library-visible-button",
+        "library-hidden-button",
+        "",
+        "library-visible-button"
+      ],
+      "pointerAttempts": [
+        {
+          "id": "bare-hidden-button",
+          "box": null,
+          "realClick": false,
+          "reason": "No rendered pointer target"
+        },
+        {
+          "id": "bare-hidden-link",
+          "box": null,
+          "realClick": false,
+          "reason": "No rendered pointer target"
+        },
+        {
+          "id": "library-hidden-button",
+          "box": {
+            "x": 309.46875,
+            "y": 216.78125,
+            "width": 133.890625,
+            "height": 56
+          },
+          "hit": "library-hidden-button",
+          "realClick": true
+        },
+        {
+          "id": "library-hidden-link",
+          "box": {
+            "x": 342.46875,
+            "y": 309.375,
+            "width": 170.671875,
+            "height": 56
+          },
+          "hit": "library-hidden-link",
+          "realClick": true
+        }
+      ],
+      "hiddenTrueEvents": "library-hidden-button\nlibrary-hidden-button\nlibrary-hidden-button\nlibrary-hidden-button\nlibrary-hidden-link",
+      "hiddenFalse": [
+        {
+          "id": "bare-visible-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-block",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 56,
+            "y": 236.34375,
+            "width": 114.015625,
+            "height": 18,
+            "top": 236.34375,
+            "right": 170.015625,
+            "bottom": 254.34375,
+            "left": 56
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-visible-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 173.984375,
+            "y": 216.78125,
+            "width": 131.515625,
+            "height": 56,
+            "top": 216.78125,
+            "right": 305.5,
+            "bottom": 272.78125,
+            "left": 173.984375
+          },
+          "name": "Visible action",
+          "tabIndex": 0
+        },
+        {
+          "id": "bare-hidden-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-block",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 309.46875,
+            "y": 236.34375,
+            "width": 116.375,
+            "height": 18,
+            "top": 236.34375,
+            "right": 425.84375,
+            "bottom": 254.34375,
+            "left": 309.46875
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-hidden-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 429.8125,
+            "y": 216.78125,
+            "width": 133.890625,
+            "height": 56,
+            "top": 216.78125,
+            "right": 563.703125,
+            "bottom": 272.78125,
+            "left": 429.8125
+          },
+          "name": "Hidden action",
+          "tabIndex": 0
+        },
+        {
+          "id": "bare-visible-link",
+          "tag": "A",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 56,
+            "y": 326.7578125,
+            "width": 110.2421875,
+            "height": 18.75,
+            "top": 326.7578125,
+            "right": 166.2421875,
+            "bottom": 345.5078125,
+            "left": 56
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-visible-link",
+          "tag": "A",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 170.203125,
+            "y": 309.375,
+            "width": 168.296875,
+            "height": 56,
+            "top": 309.375,
+            "right": 338.5,
+            "bottom": 365.375,
+            "left": 170.203125
+          },
+          "name": "Visible destination",
+          "tabIndex": 0
+        },
+        {
+          "id": "bare-hidden-link",
+          "tag": "A",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 342.4765625,
+            "y": 326.7578125,
+            "width": 113.1640625,
+            "height": 18.75,
+            "top": 326.7578125,
+            "right": 455.640625,
+            "bottom": 345.5078125,
+            "left": 342.4765625
+          },
+          "name": null,
+          "tabIndex": 0
+        },
+        {
+          "id": "library-hidden-link",
+          "tag": "A",
+          "hidden": false,
+          "attribute": null,
+          "display": "inline-flex",
+          "visibility": "visible",
+          "clientRects": 1,
+          "rect": {
+            "x": 459.609375,
+            "y": 309.375,
+            "width": 170.671875,
+            "height": 56,
+            "top": 309.375,
+            "right": 630.28125,
+            "bottom": 365.375,
+            "left": 459.609375
+          },
+          "name": "Hidden destination",
+          "tabIndex": 0
+        }
+      ],
+      "hiddenFalseEvents": "library-hidden-button\nlibrary-hidden-button\nlibrary-hidden-button\nlibrary-hidden-button\nlibrary-hidden-link\nbare-hidden-button\nlibrary-hidden-button\nbare-hidden-link\nlibrary-hidden-link"
+    }
+  ],
+  "finishedAt": "2026-11-28T21:53:24.325Z"
+}

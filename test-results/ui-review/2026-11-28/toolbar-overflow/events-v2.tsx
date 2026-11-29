@@ -1,0 +1,9 @@
+import React, { useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { createPortal } from 'react-dom';
+import { Toolbar, ToolbarOverflow, Button, Menu, MenuItem, ThemeProvider } from '@flaut-travel/react-md3e';
+const trace: any[] = [];
+const ids = new WeakMap<object,number>();
+function log(label: string,e: any) {if(!ids.has(e.nativeEvent))ids.set(e.nativeEvent,ids.size || trace.length+1);trace.push({label,nativeId:ids.get(e.nativeEvent),target:e.target.tagName,targetText:e.target.textContent,current:e.currentTarget.id,phase:e.eventPhase,trusted:e.nativeEvent.isTrusted,time:e.timeStamp});(window as any).trace=trace;document.querySelector('#trace')!.textContent=JSON.stringify(trace,null,2);}
+const actions=[{id:'a',overflow:'always' as const,control:<Button>Hidden control</Button>,menuItem:<MenuItem onClick={e=>log('overflow-item',e)}>Overflow item</MenuItem>}];
+function App(){const [plain,setPlain]=useState(false);return <ThemeProvider><main data-harness-version="events-v2"><h1>Native event controls</h1><div id="overflow-ancestor" onClick={e=>log('overflow-ancestor',e)}><Toolbar variant="floating" aria-label="Event toolbar"><ToolbarOverflow id="overflow-root" label="Overflow trigger" actions={actions} onClick={e=>log('overflow-root',e)}/></Toolbar></div><div id="menu-ancestor" onClick={e=>log('menu-ancestor',e)}><Menu modal={false} trigger={<button>Bare Menu trigger</button>}><MenuItem onClick={e=>log('bare-item',e)}>Bare Menu item</MenuItem></Menu></div><div id="plain-ancestor" onClick={e=>log('plain-ancestor',e)}><button onClick={()=>setPlain(!plain)}>Open plain portal</button>{plain&&createPortal(<button id="plain-item" onClick={e=>log('plain-item',e)}>Plain portal item</button>,document.querySelector("[data-md3-theme]")!)}</div><pre id="trace"/></main></ThemeProvider>};createRoot(document.getElementById('app')!).render(<App/>);

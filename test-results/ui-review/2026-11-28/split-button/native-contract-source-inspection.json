@@ -1,0 +1,78 @@
+{
+  "packages/react-md3e/src/components/button/button.styles.ts": [
+    {
+      "line": 25,
+      "text": "'display': 'inline-flex',"
+    },
+    {
+      "line": 55,
+      "text": "\"&[data-loading='true'] > [data-md3-icon], &[data-loading='true'] > span:not([data-md3-button-loading]):not([aria-hidden])\":"
+    },
+    {
+      "line": 228,
+      "text": "'display': 'inline-flex',"
+    }
+  ],
+  "packages/react-md3e/src/components/split-button/split-button.styles.ts": [
+    {
+      "line": 6,
+      "text": "// MD3/AndroidX SplitButton*Tokens v18_0_18. Numerical data; sources/adaptations in docs/components/split-button.md."
+    },
+    {
+      "line": 17,
+      "text": "'display': 'inline-flex',"
+    },
+    {
+      "line": 22,
+      "text": "'&[hidden]': { display: 'none' },"
+    },
+    {
+      "line": 24,
+      "text": "'&[data-full-width=\"true\"]': { display: 'flex', inlineSize: '100%' },"
+    },
+    {
+      "line": 122,
+      "text": "'display': 'block',"
+    }
+  ],
+  "packages/react-md3e/src/components/split-button/split-button.component.tsx": [
+    {
+      "line": 1,
+      "text": "import { Button } from '../button/button.component';"
+    },
+    {
+      "line": 2,
+      "text": "import { Menu } from '../menu/menu.component';"
+    },
+    {
+      "line": 49,
+      "text": "{...buttonProps}"
+    },
+    {
+      "line": 73,
+      "text": "{...menuButtonProps}"
+    },
+    {
+      "line": 83,
+      "text": "<svg className={splitButtonChevron} viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\">"
+    }
+  ],
+  "packages/react-md3e/src/components/split-button/split-button.types.ts": [
+    {
+      "line": 1,
+      "text": "import type { ComponentPropsWithRef, ReactNode } from 'react';"
+    },
+    {
+      "line": 9,
+      "text": "| 'component'"
+    },
+    {
+      "line": 23,
+      "text": "ComponentPropsWithRef<'button'>,"
+    },
+    {
+      "line": 31,
+      "text": "export interface SplitButtonProps extends Omit<ComponentPropsWithRef<'div'>, 'children' | 'onClick' | 'role'> {"
+    }
+  ]
+}

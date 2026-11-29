@@ -1,0 +1,255 @@
+{
+  "component": "SplitButton",
+  "slug": "split-button",
+  "overallResult": "FAIL",
+  "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "discoverySavedAt": "2026-11-28T19:59:59.326382Z",
+  "firstUiCheckAt": "2026-11-28T20:01:21.341934Z",
+  "timingNote": "firstUiCheckAt is the earliest retained Storybook screenshot timestamp; navigation preceded it by under about1s. The initial inventory file predates browser work by over1minute.",
+  "initialInventorySha256": "54423d71860d30f609619352c87618f9c4869df2ac1ac3a55ca953be556ff9ab",
+  "browsers": [
+    {
+      "name": "Chromium",
+      "version": "156.0.8078.4",
+      "os": "macOS",
+      "architecture": "arm64"
+    },
+    {
+      "name": "Firefox",
+      "version": "157.0",
+      "os": "macOS",
+      "architecture": "arm64",
+      "workaround": "CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-split-button on spawned browser only"
+    },
+    {
+      "name": "WebKit",
+      "version": "27.2",
+      "os": "macOS",
+      "architecture": "arm64"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/audit-results.json",
+        "test-results/ui-review/2026-11-28/split-button/investigation-results.json",
+        "test-results/ui-review/2026-11-28/split-button/residual-controls.json"
+      ],
+      "limits": "SB-S1/S2/S3,N1; independent actions, native forms/refs, both disable paths, controlled/cancellation reruns pass."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/audit-results.json",
+        "test-results/ui-review/2026-11-28/split-button/investigation-results.json",
+        "test-results/ui-review/2026-11-28/split-button/focus-modality.json"
+      ],
+      "limits": "Focus/dismissal, checkbox persistence, submenu levels and rapid interruption pass; mixed-input Firefox focus perception remains A8/SB-I02."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/comparison.json",
+        "test-results/ui-review/2026-11-28/split-button/chromium-comparison.png",
+        "test-results/ui-review/2026-11-28/split-button/matrix-light.png",
+        "test-results/ui-review/2026-11-28/split-button/native-filmstrip-0.png"
+      ],
+      "limits": "SB-F01 label overflow confirmed all engines. Reviewed sizes/colors, forced colors, nested overlays and normal/enlarged controls; A8 unresolved."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/motion-control-results.json",
+        "test-results/ui-review/2026-11-28/split-button/motion-centered-0.json",
+        "test-results/ui-review/2026-11-28/split-button/native-filmstrip-0.png",
+        "test-results/ui-review/2026-11-28/split-button/amendments.md"
+      ],
+      "limits": "Corrected spatial envelope passes real-clock opening/closing with intermediate poses/native frames; original literal4px-every-frame hypothesis is not source-established. Native-video recorder gaps retained, quiet controls adequate. Exact official trajectory parity is unverified."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/motion-control-results.json",
+        "test-results/ui-review/2026-11-28/split-button/comparison.json"
+      ],
+      "limits": "SB-L2 pair rectangles stable\u00b10.5px and2px gap throughout; SB-L1 enlarged content overflows the stable primary surface."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/axe-final.json",
+        "test-results/ui-review/2026-11-28/split-button/hit-regions.json",
+        "test-results/ui-review/2026-11-28/split-button/focus-modality.json",
+        "test-results/ui-review/2026-11-28/split-button/forced-colors-open.png"
+      ],
+      "limits": "SB-F01 enlarged-label readability failure; six valid-landmark axe scans have0 violations; names/roles/expanded/disabled,48px fringe targets and forced colors checked. A8 mixed-input indicator remains unverified; no formal WCAG conformance claim."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/audit-results.json",
+        "test-results/ui-review/2026-11-28/split-button/final-controls.json",
+        "test-results/ui-review/2026-11-28/split-button/focus-modality.json"
+      ],
+      "limits": "Two logical Tab stops, Enter/Space/Up/Down, checkbox/submenu/Escape/Tab focus pass all engines. Firefox mouse\u2192keyboard indicator adequacy remains A8."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/audit-results.json",
+        "test-results/ui-review/2026-11-28/split-button/hit-regions.json"
+      ],
+      "limits": "Chromium coarse emulated390\u00d7844 touch taps primary/trailing/item once; small/extraSmall expanded hit fringe real mouse probes. Physical devices not tested."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/final-controls.json",
+        "test-results/ui-review/2026-11-28/split-button/comparison.json",
+        "test-results/ui-review/2026-11-28/split-button/chromium-edge-last.png"
+      ],
+      "limits": "320\u00d7480 edge menu remains scrollable, last action focuses/hits/activates all engines; constrained/enlarged primary label fails SB-L1."
+    },
+    {
+      "category": "Integration",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/audit-results.json",
+        "test-results/ui-review/2026-11-28/split-button/final-controls.json",
+        "test-results/ui-review/2026-11-28/split-button/next-server-nojs.png"
+      ],
+      "limits": "Forms, hidden/transformed/scroll parents, nested Dialog Escape and production stream pass tested cases. A8 inherited Menu focus-modality adequacy unresolved; arbitrary custom containers not tested."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/matrix-light.png",
+        "test-results/ui-review/2026-11-28/split-button/matrix-dark-forest.png",
+        "test-results/ui-review/2026-11-28/split-button/chromium-comparison.png"
+      ],
+      "limits": "Light/default and dark/forest images inspected, forced colors usable; supported enlarged label typography reproduces SB-F01. All arbitrary theme roles are not exhaustively tested."
+    },
+    {
+      "category": "RTL",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/audit-results.json",
+        "test-results/ui-review/2026-11-28/split-button/boundary-3.png",
+        "test-results/ui-review/2026-11-28/split-button/motion-control-results.json"
+      ],
+      "limits": "Logical order/ArrowLeft submenu/chevron motion and stable pair geometry pass; RTL constrained content loses visible label content (SB-L1)."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/next-server-nojs.png",
+        "test-results/ui-review/2026-11-28/split-button/next-server-html.txt",
+        "test-results/ui-review/2026-11-28/split-button/audit-results.json"
+      ],
+      "limits": "Production Next /split-buttons renders styled named pair with JS disabled; hydrated primary activates once, no recorded hydration/page errors."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/distribution-inspection.json",
+        "test-results/ui-review/2026-11-28/split-button/audit-results.json"
+      ],
+      "limits": "Production server-authored SplitButton and /streaming action exercised; built wrapper has no client directive, Button/Menu retain directives, native Node graph CSS-free. Narrow verified route/graph scope."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/audit-results.json",
+        "test-results/ui-review/2026-11-28/split-button/comparison.json",
+        "test-results/ui-review/2026-11-28/split-button/final-controls.json",
+        "test-results/ui-review/2026-11-28/split-button/focus-modality.json"
+      ],
+      "limits": "Core interactions/forms/disabled/RTL/nested/edge cases run in actual Chromium156,Firefox157,WebKit27.2 macOSarm64. SB-F01 all engines; A8 Firefox limit. Other platforms/engines untested."
+    }
+  ],
+  "findingsCount": 2,
+  "confirmedFindingsCount": 1,
+  "investigationFindingsCount": 1,
+  "proposalFindingsCount": 0,
+  "consolidation": [
+    "SB-F01 shares demonstrated Button mechanism with parent-reported BTN-F02; preserve both controls/regressions in one issue.",
+    "SB-I02 is a Menu/browser-modality investigation, not a confirmed SplitButton-specific defect."
+  ],
+  "methodologyGaps": [
+    "Existing SplitButton tests use short labels and endpoint/transform checks, including manually extended/paused chevron transitions; they miss actual native spatial trajectories, constrained enlarged text and mixed pointer\u2192keyboard focus visibility.",
+    "Registry seed has no SplitButton requirement IDs; new regressions need requirement mapping.",
+    "Fixture readiness matters: a React DOM marker alone can precede effects, producing misleading immediate first-click failures.",
+    "Vite7 ignores test-results watcher changes; unique immutable module names and DOM-version markers were used for all fixture edits.",
+    "Full-page axe must use a valid landmark structure that includes portalled content; two invalid diagnostic arrangements produced retained fixture failures.",
+    "Nested selector span:last-child incorrectly selected a nested icon; direct-child label and Range controls corrected measurements.",
+    "Native-video recording can introduce rAF gaps; quiet real-clock controls were required, with original inadequate captures retained.",
+    "Focus assertions can pass without visible focus; browser input-modality paths need image/style review."
+  ],
+  "unverified": [
+    "Exact official/Figma/video pixel parity and full dynamic token-table numeric extraction; AndroidX pinned requests failed. Figma was not provided and is outside required full-parity scope.",
+    "Original strict4px gap throughout entry is an unsupported hypothesis; corrected anchor-edge0\u20134px envelope passes actual sampled frames.",
+    "SB-I02 mixed-input Firefox focus-indicator adequacy and native/Base UI/Menu attribution.",
+    "Physical touch devices, assistive-technology sessions, real iOS/Android, forced-color platforms beyond Chromium emulation, canonical Linux baselines, automated performance profiling and arbitrary custom containers/themes.",
+    "No code fixes or independent post-fix rerun. No baseline candidate generation or human baseline approval.",
+    "Home-key path, preventDefault cancellation variant and direct controlled-prop update event suppression were not separately executed; bounded callback/focus checks are documented precisely in report.md."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/split-button/storybook-default.png",
+    "test-results/ui-review/2026-11-28/split-button/storybook-open.png",
+    "test-results/ui-review/2026-11-28/split-button/harness-default.png",
+    "test-results/ui-review/2026-11-28/split-button/boundary-1.png",
+    "test-results/ui-review/2026-11-28/split-button/boundary-2.png",
+    "test-results/ui-review/2026-11-28/split-button/boundary-3.png",
+    "test-results/ui-review/2026-11-28/split-button/boundary-4.png",
+    "test-results/ui-review/2026-11-28/split-button/integration-0-compact.png",
+    "test-results/ui-review/2026-11-28/split-button/matrix-light.png",
+    "test-results/ui-review/2026-11-28/split-button/forced-colors-focus.png",
+    "test-results/ui-review/2026-11-28/split-button/official-guidelines.png",
+    "test-results/ui-review/2026-11-28/split-button/official-specs.png",
+    "test-results/ui-review/2026-11-28/split-button/official-accessibility.png",
+    "test-results/ui-review/2026-11-28/split-button/matrix-dark-forest.png",
+    "test-results/ui-review/2026-11-28/split-button/chromium-nested-open.png",
+    "test-results/ui-review/2026-11-28/split-button/firefox-nested-open.png",
+    "test-results/ui-review/2026-11-28/split-button/webkit-nested-open.png",
+    "test-results/ui-review/2026-11-28/split-button/forced-colors-open.png",
+    "test-results/ui-review/2026-11-28/split-button/chromium-brief-label-0.png",
+    "test-results/ui-review/2026-11-28/split-button/chromium-brief-label-1.png",
+    "test-results/ui-review/2026-11-28/split-button/chromium-brief-label-2.png",
+    "test-results/ui-review/2026-11-28/split-button/chromium-brief-label-4.png",
+    "test-results/ui-review/2026-11-28/split-button/firefox-brief-label-0.png",
+    "test-results/ui-review/2026-11-28/split-button/webkit-brief-label-0.png",
+    "test-results/ui-review/2026-11-28/split-button/native-filmstrip-0.png",
+    "test-results/ui-review/2026-11-28/split-button/native-filmstrip-1.png",
+    "test-results/ui-review/2026-11-28/split-button/native-filmstrip-2.png",
+    "test-results/ui-review/2026-11-28/split-button/chromium-comparison.png",
+    "test-results/ui-review/2026-11-28/split-button/firefox-comparison.png",
+    "test-results/ui-review/2026-11-28/split-button/webkit-comparison.png",
+    "test-results/ui-review/2026-11-28/split-button/firefox-real-tab-menu.png",
+    "test-results/ui-review/2026-11-28/split-button/next-server-nojs.png",
+    "test-results/ui-review/2026-11-28/split-button/open-then-disabled.png",
+    "test-results/ui-review/2026-11-28/split-button/open-then-loading.png",
+    "test-results/ui-review/2026-11-28/split-button/native-frames-0/frame-017.png",
+    "test-results/ui-review/2026-11-28/split-button/native-frames-0/frame-034.png",
+    "test-results/ui-review/2026-11-28/split-button/chromium-edge-last.png",
+    "test-results/ui-review/2026-11-28/split-button/firefox-edge-last.png",
+    "test-results/ui-review/2026-11-28/split-button/webkit-edge-last.png",
+    "test-results/ui-review/2026-11-28/split-button/firefox-pointer-arrow.png",
+    "test-results/ui-review/2026-11-28/split-button/firefox-keyboard-end.png",
+    "test-results/ui-review/2026-11-28/split-button/chromium-pointer-arrow.png"
+  ],
+  "completedAt": "2026-11-28T20:17:33.311646+00:00"
+}

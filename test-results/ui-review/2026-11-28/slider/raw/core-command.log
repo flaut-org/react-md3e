@@ -1,0 +1,420 @@
+{
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "platform": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "platform": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "platform": "darwin",
+      "arch": "arm64"
+    }
+  ],
+  "checks": [
+    {
+      "browser": "chromium",
+      "id": "defaults",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "keyboard-first-entry",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "scalar-key-sequence",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "tab-exit",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "range-separation",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "decimal-keys",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "controlled-update",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "controlled-prop-update",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "fixed-holds",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "veto-holds",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "prevent-holds",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "cancellation-no-commits",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "explicit-disabled",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "hidden-native-parity",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "rtl",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "vertical",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "refs-and-names",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "fresh-pointer-first",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "fieldset-disabled-pointer",
+      "pass": false
+    },
+    {
+      "browser": "chromium",
+      "id": "dynamic-fieldset",
+      "pass": false
+    },
+    {
+      "browser": "chromium",
+      "id": "fieldset-legend-exception",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "form-entries",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "size-table",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "custom-mark-dedup",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "custom-marks-do-not-resnap",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "axe-static-visuals",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "forced-colors-actual",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "defaults",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "keyboard-first-entry",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "scalar-key-sequence",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "tab-exit",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "range-separation",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "decimal-keys",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "controlled-update",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "controlled-prop-update",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "fixed-holds",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "veto-holds",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "prevent-holds",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "cancellation-no-commits",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "explicit-disabled",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "hidden-native-parity",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "rtl",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "vertical",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "refs-and-names",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "fresh-pointer-first",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "fieldset-disabled-pointer",
+      "pass": false
+    },
+    {
+      "browser": "firefox",
+      "id": "dynamic-fieldset",
+      "pass": false
+    },
+    {
+      "browser": "firefox",
+      "id": "fieldset-legend-exception",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "form-entries",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "size-table",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "custom-mark-dedup",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "custom-marks-do-not-resnap",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "axe-static-visuals",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "defaults",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "keyboard-first-entry",
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "id": "scalar-key-sequence",
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "id": "tab-exit",
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "id": "range-separation",
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "id": "decimal-keys",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "controlled-update",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "controlled-prop-update",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "fixed-holds",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "veto-holds",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "prevent-holds",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "cancellation-no-commits",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "explicit-disabled",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "hidden-native-parity",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "rtl",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "vertical",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "refs-and-names",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "fresh-pointer-first",
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "id": "fieldset-disabled-pointer",
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "id": "dynamic-fieldset",
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "id": "fieldset-legend-exception",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "form-entries",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "size-table",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "custom-mark-dedup",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "custom-marks-do-not-resnap",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "axe-static-visuals",
+      "pass": true
+    }
+  ],
+  "failures": []
+}

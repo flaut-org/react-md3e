@@ -1,0 +1,142 @@
+{
+  "component": "Dialog",
+  "slug": "dialog",
+  "discoverySavedAt": "2026-11-28T19:27:36.853Z",
+  "firstUiCheckAt": "2026-11-28T19:30:47.048Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "checklist": {
+    "Functional correctness": {
+      "status": "UNVERIFIED",
+      "evidence": "Controlled ownership/event counts, form submit, keepMounted, refs and width-cap controls in rerun/raw-results.json; disabled Escape final-probes.json. Scoped to exercised props. Existing value/form/controlled checks retain narrow PASS. Newly relayed optional aria-describedby undefined-vs-omission policy is unresolved; see source-access-control.json, no inferred defect."
+    },
+    "Behavioral correctness": {
+      "status": "FAIL",
+      "evidence": "DLG-F01 persistent focus outside modal after veto; nested/accepted dismissal controls pass."
+    },
+    "Visual correctness": {
+      "status": "FAIL",
+      "evidence": "DLG-F02 viewed enlarged-dialog-comparison.png; normal/dark RTL/full-screen/forced-colors images viewed. Exact MD3/Figma parity UNVERIFIED."
+    },
+    "Motion correctness": {
+      "status": "PASS",
+      "evidence": "DLG-06 entry/exit actual geometry, 12 nontruncated recordings, paired samples and max gap <=27ms in corrected run; normal entry has 31/50/32 poses in Chromium/Firefox/WebKit; reduced has no finite transition requirement. Viewed intermediate native screenshots and decoded Chromium video frames. Full-screen intermediate envelope, standard scheme and velocity preservation UNVERIFIED."
+    },
+    "Layout stability": {
+      "status": "FAIL",
+      "evidence": "DLG-F02 short enlarged chrome clips despite static endpoint; ordinary full-screen resize, paper/body and sampled basic motion bounds pass in covered scopes."
+    },
+    "Accessibility": {
+      "status": "FAIL",
+      "evidence": "DLG-F01 modal focus contract violation; DLG-F03 WebKit anonymous guard investigation remains UNVERIFIED. Chromium/Firefox unfiltered axe clean; manual modal/name/inert checks exercised."
+    },
+    "Keyboard interaction": {
+      "status": "FAIL",
+      "evidence": "Veto loses editing focus/typing; ordinary 14-step Tab/Shift+Tab and 24 close-restoration combinations pass after native settlement."
+    },
+    "Touch interaction": {
+      "status": "PASS",
+      "evidence": "Chromium emulated touch 390x700 open/cancel actual taps; physical touch/iOS, virtual keyboard and OS back gesture UNVERIFIED."
+    },
+    "Responsive behavior": {
+      "status": "FAIL",
+      "evidence": "DLG-F02 at 320x220 with 200% theme; compact 320x480 and full-screen landscape resize controls pass."
+    },
+    "Integration": {
+      "status": "FAIL",
+      "evidence": "Enlarged-theme integration DLG-F02; ordinary constrained ancestor, nested Dialog and native form pass. Explicit custom-container/Popover/transformed-host combinations UNVERIFIED. Optional undefined-ARIA precedence policy remains UNVERIFIED after source review."
+    },
+    "Theme compatibility": {
+      "status": "FAIL",
+      "evidence": "200% theme DLG-F02; light/dark token inheritance and forced colors inspected. Other brands/custom motion standard scheme UNVERIFIED."
+    },
+    "RTL": {
+      "status": "PASS",
+      "evidence": "All 3 engines x normal/reduced at 320x480 dark RTL constrained parent; inherited dir and real Cancel work. Extended localization matrix UNVERIFIED."
+    },
+    "SSR and hydration": {
+      "status": "PASS",
+      "evidence": "Production /dialog server HTML anchors/no popup plus actual RSC-authored content after hydration and close restoration all 3 engines, no observed pageerrors; extra-v2/extra-results.json. Broader streaming variants UNVERIFIED."
+    },
+    "RSC compatibility": {
+      "status": "UNVERIFIED",
+      "evidence": "Parent orchestration/package-check-recheck.log passes packed ESM/theme imports/client boundaries; http-tests.log 14/14. Production Dialog composition exercised. Did not independently exercise every streaming/dynamic direct-import boundary."
+    },
+    "Browser compatibility": {
+      "status": "FAIL",
+      "evidence": "Actual Chromium 156.0.8078.4/Firefox157/WebKit27.2; DLG-F01/02 reproduced all, WebKit guard investigation. Actual branded Safari/physical iOS/Windows/Linux UNVERIFIED."
+    }
+  },
+  "findingsCount": 4,
+  "confirmedDefects": 2,
+  "confirmedDocumentationInconsistencies": 1,
+  "investigations": 1,
+  "overall": "FAIL",
+  "methodologyGaps": [
+    "QA readiness must prove entry has started/settled; no-running-animation alone can pass before animation registration and produce transparent endpoint evidence. Existing waitForOverlayEntry correctly addresses this.",
+    "Shared Vite serves stale transforms for modified diagnostic modules under ignored test-results; fresh module filenames and computed prop/style verification were required.",
+    "Immediate activeElement assertions misclassify rAF focus-guard handoff; retain event/frame timing and verify actual background escape rather than blanket popup.contains at every transient.",
+    "Large-text fixtures must assert actual computed enlargement; non-existent token names and stale transforms otherwise produce false PASS.",
+    "locator.scrollIntoViewIfNeeded can programmatically scroll overflow:hidden and conceal pointer reachability failures; test actual wheel/hit geometry.",
+    "The seed requirement inventory has Dialog integration references, not comprehensive Dialog-specific invariants; existing Dialog.browser tests do not cover genuine enlarged short chrome, persistent veto focus, or WebKit guard AT semantics.",
+    "Native video may contain blank short auxiliary pages created by axe; selecting earliest artifact by mtime did not select the main-page recording. Video-to-page/scenario mapping should be explicit.",
+    "Unfiltered WebKit axe findings may intersect deliberate upstream AT workarounds; real assistive technology verification is necessary to resolve the competing rationale without suppressing rules.",
+    "A text-reader JavaScript shell/raw cache miss is not proof that official source is inaccessible; exact actual-browser article readiness and direct pinned HTTPS retrieval closed that access gap."
+  ],
+  "unverified": [
+    "Full Figma/exact pixel conformance remains UNVERIFIED; exact MD3 articles and documented pinned AndroidX references are now directly verified accessible and consulted (source-access-control.json).",
+    "Actual VoiceOver/NVDA/JAWS, physical touch/virtual keyboard and real iOS/Safari.",
+    "Canonical Linux visual baseline comparison/human baseline approval, Windows browsers.",
+    "Every custom-container/Popover/transformed portal stress combination, every standard-motion/full-screen intermediate envelope, all brand/localization combinations.",
+    "Full performance benchmarks, velocity-preserving retargeting, exhaustive streaming/RSC boundary matrix.",
+    "Optional native aria-describedby undefined-vs-omission policy is unspecified; independent DCT controls retained, no confirmed defect inferred."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/dialog/chromium-no-preference-basic.png",
+    "test-results/ui-review/2026-11-28/dialog/chromium-no-preference-dark-rtl-320.png",
+    "test-results/ui-review/2026-11-28/dialog/chromium-long-paper-220-before.png",
+    "test-results/ui-review/2026-11-28/dialog/chromium-large-short-paper.png",
+    "test-results/ui-review/2026-11-28/dialog/chromium-full-screen-320.png",
+    "test-results/ui-review/2026-11-28/dialog/rerun/chromium-no-preference-entry-0.png",
+    "test-results/ui-review/2026-11-28/dialog/rerun/chromium-no-preference-entry-2.png",
+    "test-results/ui-review/2026-11-28/dialog/rerun/firefox-no-preference-entry-1.png",
+    "test-results/ui-review/2026-11-28/dialog/rerun/webkit-no-preference-entry-1.png",
+    "test-results/ui-review/2026-11-28/dialog/rerun/chromium-no-preference-dark-rtl-320.png",
+    "test-results/ui-review/2026-11-28/dialog/rerun/chromium-long-paper-220-before.png",
+    "test-results/ui-review/2026-11-28/dialog/extra-v2/chromium-enlarged-220-paper.png",
+    "test-results/ui-review/2026-11-28/dialog/extra-v2/firefox-enlarged-220-paper.png",
+    "test-results/ui-review/2026-11-28/dialog/extra-v2/webkit-enlarged-220-paper.png",
+    "test-results/ui-review/2026-11-28/dialog/webkit-no-preference-focus-investigation.png",
+    "test-results/ui-review/2026-11-28/dialog/rerun/chromium-full-screen-landscape.png",
+    "test-results/ui-review/2026-11-28/dialog/native-frames/frame-06.png",
+    "test-results/ui-review/2026-11-28/dialog/native-frames/frame-12.png",
+    "test-results/ui-review/2026-11-28/dialog/native-frames/chromium-entry-01.png",
+    "test-results/ui-review/2026-11-28/dialog/native-frames/chromium-entry-10.png",
+    "test-results/ui-review/2026-11-28/dialog/native-frames/chromium-entry-20.png",
+    "test-results/ui-review/2026-11-28/dialog/veto-before-outside-click.png",
+    "test-results/ui-review/2026-11-28/dialog/veto-after-outside-click.png",
+    "test-results/ui-review/2026-11-28/dialog/enlarged-dialog-comparison.png",
+    "test-results/ui-review/2026-11-28/dialog/enlarged-short-after-real-wheel.png",
+    "test-results/ui-review/2026-11-28/dialog/chromium-forced-colors.png"
+  ],
+  "sourceClosure": {
+    "reviewedAt": "2026-11-28T23:28:08.792Z",
+    "evidence": "test-results/ui-review/2026-11-28/dialog/source-access-control.json",
+    "sourceStatus": "Exact MD3 articles and all3 pinned AndroidX files directly accessible; earlier shell/cache-miss access limitation corrected.",
+    "newFindings": 0,
+    "requiredUiReruns": 0,
+    "optionalAriaPolicy": "UNVERIFIED; explicit overrides legitimate, undefined-vs-omission unspecified."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "startedAt": "2026-11-29T18:38:07.035Z",
+  "errors": [],
+  "checks": [
+    {
+      "name": "SSR native styled ButtonGroupButton in HTML",
+      "status": 200,
+      "hasAppearance": true,
+      "hasLight": true,
+      "hasButtonMarker": true,
+      "hasCss": true
+    },
+    {
+      "name": "production hydrated ordinary actions",
+      "count": "2",
+      "css": {
+        "display": "flex",
+        "height": "40px",
+        "background": "rgb(216, 231, 203)"
+      }
+    },
+    {
+      "name": "actual Next server-authored RSC stream",
+      "status": 200,
+      "contentType": "text/x-component",
+      "hasChoice": true,
+      "hasClientReference": true,
+      "referenceExcerpt": [
+        "88:\"ButtonGroupButton\"",
+        "6f:[\"$\",\"$L87\",null,{\"aria-label\":\"Streamed choices\",\"children\":[\"$\",\"$L89\",null,{\"value\":\"one\",\"children\":\"Choice one\"}]}]"
+      ]
+    },
+    {
+      "name": "streamed ButtonGroupButton hydrates and selects",
+      "selected": "true",
+      "box": {
+        "x": 216,
+        "y": 454.65625,
+        "width": 108.984375,
+        "height": 40
+      }
+    },
+    {
+      "name": "emitted client boundary",
+      "directive": true,
+      "usesContext": true
+    }
+  ],
+  "finishedAt": "2026-11-29T18:38:10.232Z"
+}

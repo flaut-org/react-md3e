@@ -1,0 +1,66 @@
+{
+  "before": {
+    "inputs": {
+      "reset": {
+        "value": "03/10/2024/29/2024",
+        "defaultValue": "03/10/2024/29/2024"
+      },
+      "bare": {
+        "value": "03/10/2024",
+        "defaultValue": "02/29/2024"
+      }
+    },
+    "form": {
+      "reset": "",
+      "bare": "03/10/2024"
+    },
+    "events": []
+  },
+  "after": {
+    "inputs": {
+      "reset": {
+        "value": "02/29/2024",
+        "defaultValue": "02/29/2024"
+      },
+      "bare": {
+        "value": "03/10/2024",
+        "defaultValue": "02/29/2024"
+      }
+    },
+    "form": {
+      "reset": "2024-02-29",
+      "bare": "03/10/2024"
+    },
+    "events": [
+      {
+        "type": "captureReset",
+        "defaultPrevented": false,
+        "trusted": true
+      },
+      {
+        "type": "nativeReset",
+        "defaultPrevented": false,
+        "trusted": true
+      },
+      {
+        "id": "reset",
+        "type": "error",
+        "value": "2024-02-29",
+        "context": {
+          "error": null
+        },
+        "at": 778
+      },
+      {
+        "type": "reactReset",
+        "defaultPrevented": true,
+        "trusted": true
+      },
+      {
+        "type": "finalReset",
+        "defaultPrevented": true,
+        "trusted": true
+      }
+    ]
+  }
+}

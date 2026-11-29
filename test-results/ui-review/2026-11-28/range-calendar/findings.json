@@ -1,0 +1,296 @@
+[
+  {
+    "id": "RC-F01",
+    "component": "RangeCalendar",
+    "title": "RangeCalendar replays a completed month slide when reduced motion is disabled",
+    "category": "bug",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "A month change performed with reduced motion has already settled, but enabling normal motion later replays the completed page slide and exposes the stale outgoing dates. This is unrequested movement of an already-settled interactive calendar. Direct RangeCalendar evidence covers both prefers-reduced-motion and reduceAnimations. The shared CalendarTransition source mechanism is provided for consolidation; this session does not infer untested behavior of other components.",
+    "steps": [
+      "Render RangeCalendar with fixed today=2024-02-29/referenceDate=2024-02-01 and prefers-reduced-motion: reduce (or reduceAnimations=true).",
+      "Activate Next month and wait at least 700ms, beyond the documented 375ms paging duration.",
+      "Change the preference to no-preference, or change reduceAnimations to false, without navigating or changing the value.",
+      "Observe the settled March/April date grids slide again from their incoming positions while the old February/March frames become visible."
+    ],
+    "expected": "After suppressed navigation settles, the date grids remain at their current bounds until a new navigation action. Preference or opt-out changes govern subsequent transitions and do not replay completed work.",
+    "actual": "Both reduced-first media controls and the prop control moved the current first-panel grid by a full 336px, with 21 violating intermediate x samples and stale outgoing frames. Normal-first settled control had 0px excursion and no outgoing frame. No new month/selection event accompanied the replay.",
+    "environment": "macOS arm64; Node26.13.1; Chromium156.0.8078.4; 1280x950; light, LTR; native real clocks; built public package diagnostic Vite6206, HEAD7d51532e4ab8785c9ccca063079a47de7272f435. Marker range-v1 for media, immutable range-v2 for prop control.",
+    "invariantIds": [
+      "RC-M03",
+      "RC-M02"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/calendar.md",
+        "note": "Public motion contract: reduced media/prop hide outgoing and remove transition; normal paging completes in 375ms. The no-replay invariant is separately derived from settled-content stability and user intent."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/calendar/calendar-transition/calendar-transition.component.tsx",
+        "note": "Source inspected only after initial discovery; cleanup depends on animationend, explaining retained active/previous state when animation is suppressed."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/range-calendar/reduced-first-control1-65ms.png",
+      "test-results/ui-review/2026-11-28/range-calendar/normal-first-control-65ms.png",
+      "test-results/ui-review/2026-11-28/range-calendar/reduced-first-control2-65ms.png",
+      "test-results/ui-review/2026-11-28/range-calendar/prop-toggle-65ms.png",
+      "test-results/ui-review/2026-11-28/range-calendar/targeted-results.json",
+      "test-results/ui-review/2026-11-28/range-calendar/reduced-first-control1.json",
+      "test-results/ui-review/2026-11-28/range-calendar/normal-first-control.json",
+      "test-results/ui-review/2026-11-28/range-calendar/prop-toggle-results.json",
+      "test-results/ui-review/2026-11-28/range-calendar/prop-toggle.json"
+    ],
+    "rootCause": "CalendarTransition retains frame.active and frame.previous when CSS animation is suppressed. Its cleanup only runs for the incoming animationend. Removing the media/prop suppression starts the retained enter/exit animations.",
+    "suggestedSolution": "Complete or discard suppressed transition state without requiring animationend; re-enabling animation should apply only to later navigation. Preserve normal paging and reduced-motion semantics.",
+    "acceptanceCriteria": [
+      "Reduced-first navigation followed by media preference or reduceAnimations reenable leaves incoming grid x/y/size within 0.5px of its settled bounds and does not render stale outgoing dates.",
+      "Normal-first settled control remains unchanged; next genuine navigation still animates normally.",
+      "Verify both month directions, RTL, representative 1–3 panel layouts and retained focus/value/events.",
+      "Measure actual paired intermediate rectangles with predeclared cadence/completeness criteria and view native frames."
+    ],
+    "regressionRecommendations": [
+      "Add a requirement for settled reduced-motion-to-normal toggles to the UI requirement registry.",
+      "Test media and prop paths after waiting beyond the transition duration, with normal-completed control.",
+      "Reuse the original RC-M03 contract for independent post-fix re-verification; no baseline approval by agents."
+    ],
+    "affectedComponents": [
+      "RangeCalendar"
+    ]
+  },
+  {
+    "id": "RC-F02",
+    "component": "RangeCalendar",
+    "title": "Selected range endpoint text briefly loses legibility while its circle fills",
+    "category": "visual defect",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "In ordinary light-theme range selection, a newly selected endpoint's number changes immediately to pale onPrimary text while its circular background is still transparent or pale. The already-visible enabled date briefly nearly disappears, then its circle fills. This is a direct RangeCalendar endpoint integration finding; CalendarDay owns the shared dayStyles mechanism and the parent should consolidate with that independent owner's evidence. This does not impose a universal contrast oracle on every expressive fade.",
+    "steps": [
+      "Render a one-panel RangeCalendar with ordinary light theme, normal motion, today=2024-02-29/referenceDate=2024-02-01, and empty default value.",
+      "Select February10 and let the start state settle.",
+      "Select February20 to complete the range.",
+      "Inspect native intermediate video frames before the new endpoint circle reaches its final fill."
+    ],
+    "expected": "The enabled endpoint's date stays legible while selection is confirmed. Foreground/background changes should be coordinated so an already-visible number does not flash pale against its pale range band. Intentional whole-control entrances or inactive text are different scenarios.",
+    "actual": "Native frames16/17 show pale20 with almost no circle; frame18 shows the circle filling. Repeated computed-color samples show foreground rgb(253,247,255) while the circle is transparent over rgb(232,222,248), approximately1.23:1 versus6.08:1 when settled. The date remains enabled, selected,16px and geometrically stable. Recorder gaps55–60ms limit exact duration; native video was decoded and actually viewed.",
+    "environment": "macOS arm64; Chromium156.0.8078.4; light LTR; 900x650 native-video control, explicit fixed dates; built public RangeCalendar at HEAD7d51532e4ab8785c9ccca063079a47de7272f435. Earlier integration screenshots also exposed pale endpoints in emulated touch and Firefox/WebKit core journeys, without a separate complete cross-engine timing claim.",
+    "invariantIds": [
+      "RC-V01"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/calendar.md",
+        "note": "Selected endpoints use primary/onPrimary and meaningful selected states should remain understandable. Derived legibility rationale is specific to the stable enabled date during confirmation."
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "note": "Accessible source consulted for contrast/readability rationale and foreground/background calculation; numeric contrast corroborates the visible flash. This report does not make a whole-library WCAG conformance verdict or ban all transient fades."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/calendar/calendar.styles.ts",
+        "note": "Post-discovery source explanation: day foreground switches immediately on data-selected while ::before transitions background-color."
+      },
+      {
+        "url": "https://m3.material.io/components/date-pickers/accessibility",
+        "note": "Actual article read during focused closure: date foreground/background guidance is 4.5:1. Corroborates legibility rationale without a universal transient-animation verdict."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/range-calendar/color-native-16.png",
+      "test-results/ui-review/2026-11-28/range-calendar/color-native-17.png",
+      "test-results/ui-review/2026-11-28/range-calendar/color-native-18.png",
+      "test-results/ui-review/2026-11-28/range-calendar/color-native-contact.png",
+      "test-results/ui-review/2026-11-28/range-calendar/videos/page@2c46777fb1a086d0f69dbc76c544985a.webm",
+      "test-results/ui-review/2026-11-28/range-calendar/endpoint-color-video-results.json",
+      "test-results/ui-review/2026-11-28/range-calendar/endpoint-color-no-capture-results.json",
+      "test-results/ui-review/2026-11-28/range-calendar/endpoint-color-efficient-results.json",
+      "test-results/ui-review/2026-11-28/range-calendar/endpoint-color-settled.png"
+    ],
+    "rootCause": "Shared Calendar dayStyles changes the selected foreground immediately but animates only the ::before circle background. The foreground reaches its pale selected value before a sufficiently dark supporting fill appears.",
+    "suggestedSolution": "Coordinate selected text and background color timing, or make the endpoint fill immediate, so the stable enabled date remains legible. Preserve intended selection feedback and reduced-motion behavior.",
+    "acceptanceCriteria": [
+      "Completing a range and replacing either endpoint does not produce a pale unreadable date against an incompletely filled circle in default light theme.",
+      "View native early/mid/settled frames and relate actual foreground/background state to readable date confirmation; do not use static axe alone.",
+      "Verify light/dark, normal/reduced motion and mouse/touch/keyboard selection without changing event counts or geometry.",
+      "Keep cadence/native-video limits explicit and preserve legitimate entrance/exit fades as separately justified contracts."
+    ],
+    "regressionRecommendations": [
+      "Add an intermediate selected-endpoint legibility requirement and retain native visual evidence.",
+      "Include a stable endpoint control and independent CalendarDay/Calendar integration re-verification after the shared style fix.",
+      "Do not treat the final selected screenshot or a green static contrast scan as coverage of the initial color transition."
+    ],
+    "affectedComponents": [
+      "RangeCalendar"
+    ]
+  },
+  {
+    "id": "RC-F03",
+    "component": "RangeCalendar",
+    "title": "Enabling week numbers shrinks RangeCalendar date targets to 42px",
+    "category": "accessibility",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Supported displayWeekNumber adds an eighth equal grid column inside an otherwise unchanged nominal 360px panel. Effective enabled date targets become42x48px although the public contract and official Material Accessibility specify48x48 targets. This is a direct RangeCalendar control, not an inference from Calendar CAL-F05 or an arbitrary narrow parent. Pointer ownership/activation demonstrates there is no invisible expansion recovering the promised target.",
+    "steps": [
+      "Render RangeCalendar calendars=1,today=2024-02-29,referenceDate=2024-02-14,valueFormat=iso with no style/width overrides.",
+      "With displayWeekNumber=false, click February14 at its actual center x±23px and mid-height on fresh empty controls.",
+      "Enable displayWeekNumber, retaining the nominal360px panel and default typography.",
+      "Repeat the same center-relative±23px clicks; inspect effective targets and onChange."
+    ],
+    "expected": "Date targets retain the library/Material 48x48 minimum in the supported nominal layout. A point23px to either side of the intended date center remains inside its48px target and activates that date.",
+    "actual": "All three engines measure panel360px/date48px with week numbers off, then date42px with them on. Circle/pseudo width is40px, not an expanded target. Center click still selects14; offset-23/+23 selects13/15. The off control selects14 at both offsets.",
+    "environment": "HEAD7d51532e4ab8785c9ccca063079a47de7272f435; macOS arm64; Chromium156.0.8078.4, Firefox157.0, WebKit27.2;1280x1000 CSS viewport,en-US/UTC,light/LTR; built public package,Vite6206; immutable closure-consumer-v1, marker range-native-closure-v1.",
+    "invariantIds": [
+      "RC-G03",
+      "RC-G01"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/date-pickers/accessibility",
+        "note": "Actual JavaScript-browser article read via component link; states48x48dp interactive minimum and warns against target density."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/calendar.md",
+        "note": "Public RangeCalendar inherits displayWeekNumber and documents360px calendar/48px day targets."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/calendar/calendar.styles.ts",
+        "note": "Post-discovery mechanism: seven/eight equal minmax grid columns in the same336px content width."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/range-calendar/chromium-weeks-false-plus23.png",
+      "test-results/ui-review/2026-11-28/range-calendar/chromium-weeks-true-plus23.png",
+      "test-results/ui-review/2026-11-28/range-calendar/firefox-weeks-true-plus23.png",
+      "test-results/ui-review/2026-11-28/range-calendar/webkit-weeks-true-plus23.png",
+      "test-results/ui-review/2026-11-28/range-calendar/native-contract-control.json",
+      "test-results/ui-review/2026-11-28/range-calendar/source-access-control.json",
+      "test-results/ui-review/2026-11-28/range-calendar/source-native-exposure.md"
+    ],
+    "rootCause": "Calendar weekdays/table change from7 to8 equal columns while nominal content width remains336px; day button inlineSize100% follows42px tracks.40px circle pseudos do not extend to48px.",
+    "suggestedSolution": "Allocate week-number metadata without compressing the48px date targets. Avoid overlapping invisible hit expansions as a substitute for adequate layout; keep the supported nominal layout and responsive behavior explicit.",
+    "acceptanceCriteria": [
+      "At nominal/default dimensions, week-number mode retains effective48x48 date targets without ambiguous overlap.",
+      "Direct center±23px hits activate the same intended enabled date in all3 engines, with week-number-off control retained.",
+      "Week numbers, locale columns, headers, bands and constrained-layout behavior remain readable and operable."
+    ],
+    "regressionRecommendations": [
+      "Add an actual effective-target/hit/activation regression, not width of the40px visual circle alone.",
+      "Map a requirement for displayWeekNumber target preservation; independently rerun the original RangeCalendar control after the shared Calendar fix."
+    ],
+    "affectedComponents": [
+      "RangeCalendar"
+    ]
+  },
+  {
+    "id": "RC-F04",
+    "component": "RangeCalendar",
+    "title": "RangeCalendar hidden root remains visible and interactive under default styles",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "RangeCalendar accepts ordinary native div props, but hidden=true is overridden by its default display:flex styling. The whole range stays visible, takes space, accepts clicks and appears in fresh keyboard traversal, unlike an equivalent bare hidden div. No caller display override or keepMounted contract is involved.",
+    "steps": [
+      "Render default one-panel RangeCalendar with hidden=true and fixed February2024 inputs.",
+      "Place an equivalent bare hidden div/button control under the same theme, without custom display styles.",
+      "Inspect layout, hit-test/click a date and perform fresh Tab entry."
+    ],
+    "expected": "Ordinary hidden range root has no rendered layout/hit/focus subtree until it is shown, like the bare native div.",
+    "actual": "All three engines retain hidden=true on a visible display:flex360x416 root. Real date click emits onChange and fresh Tab reaches its day. Bare hidden root is display:none/0rects and its Tab sequence skips its child.",
+    "environment": "HEAD7d51532e4ab8785c9ccca063079a47de7272f435; macOS arm64; Chromium156.0.8078.4, Firefox157.0, WebKit27.2;1280x1000 CSS viewport,en-US/UTC,light/LTR; built public package,Vite6206; immutable closure-consumer-v1, marker range-native-closure-v1.",
+    "invariantIds": [
+      "RC-NATIVE01"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/range-calendar/range-calendar.types.ts",
+        "note": "Public native div root props and inherited Calendar slotProps; no action-root polymorphism."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Ordinary hidden rendering semantics and author-stylesheet override warning; post-control corroboration, unchanged predeclared criterion."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/range-calendar/chromium-hidden-root-closure.png",
+      "test-results/ui-review/2026-11-28/range-calendar/firefox-hidden-root-closure.png",
+      "test-results/ui-review/2026-11-28/range-calendar/webkit-hidden-root-closure.png",
+      "test-results/ui-review/2026-11-28/range-calendar/native-contract-control.json",
+      "test-results/ui-review/2026-11-28/range-calendar/source-native-exposure.md"
+    ],
+    "rootCause": "rangeCalendarRoot declares display:flex without preserving ordinary hidden presentation, overriding the user-agent hidden rule.",
+    "suggestedSolution": "Preserve ordinary native hidden semantics under default extracted styles while retaining supported visible layout. Keep intentional consumer overrides and hidden-until-found as separately specified cases.",
+    "acceptanceCriteria": [
+      "RangeCalendar hidden=true yields no layout/hit/focus subtree or UI-triggered onChange under defaults.",
+      "Equivalent bare visible/hidden controls demonstrate ordinary native behavior; normal visible RangeCalendar/day behavior still works.",
+      "Verify pointer-first and fresh keyboard-first controls across all3 engines without unsupported casts or caller display overrides."
+    ],
+    "regressionRecommendations": [
+      "Add real native hidden semantic controls rather than checking attribute presence alone.",
+      "Retain separate root/day-slot assertions so a shared style fix does not leave one context unverified.",
+      "Independently reverify after fixes; consolidate common mechanism with other component owners rather than create duplicate catalog Issues."
+    ],
+    "affectedComponents": [
+      "RangeCalendar"
+    ]
+  },
+  {
+    "id": "RC-F05",
+    "component": "RangeCalendar",
+    "title": "RangeCalendar day-slot hidden prop leaves the day visible and selectable",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The supported slotProps.day native hidden prop reaches the day button but default CalendarDay display styling leaves it visible, focusable and activatable in RangeCalendar. Root and day-slot outcomes are recorded separately; this is direct integration evidence for consolidation with the day owner.",
+    "steps": [
+      "Render default one-panel RangeCalendar at February2024.",
+      "Return hidden:true for February14 from public slotProps.day; do not override CSS display.",
+      "Compare an equivalent bare hidden button under the same theme.",
+      "Click its date-center coordinates and perform a fresh Tab entry from the preceding external button."
+    ],
+    "expected": "Ordinary hidden day is unrendered and cannot be reached/activated by native pointer or keyboard, like the equivalent bare hidden button. Neighboring normal dates remain available.",
+    "actual": "All three engines retain hidden=true on an inline-flex48x48 day. Center hit and real click select February14 with one onChange; fresh Tab reaches it. Bare hidden button is display:none with0rects.",
+    "environment": "HEAD7d51532e4ab8785c9ccca063079a47de7272f435; macOS arm64; Chromium156.0.8078.4, Firefox157.0, WebKit27.2;1280x1000 CSS viewport,en-US/UTC,light/LTR; built public package,Vite6206; immutable closure-consumer-v1, marker range-native-closure-v1.",
+    "invariantIds": [
+      "RC-NATIVE03"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/range-calendar/range-calendar.types.ts",
+        "note": "Public native div root props and inherited Calendar slotProps; no action-root polymorphism."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Ordinary hidden rendering semantics and author-stylesheet override warning; post-control corroboration, unchanged predeclared criterion."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/range-calendar/chromium-hidden-day-slot-closure.png",
+      "test-results/ui-review/2026-11-28/range-calendar/firefox-hidden-day-slot-closure.png",
+      "test-results/ui-review/2026-11-28/range-calendar/webkit-hidden-day-slot-closure.png",
+      "test-results/ui-review/2026-11-28/range-calendar/native-contract-control.json",
+      "test-results/ui-review/2026-11-28/range-calendar/source-native-exposure.md"
+    ],
+    "rootCause": "Shared dayStyles declares display:inline-flex without preserving the ordinary native hidden state; Calendar passes supported native hidden through to the actual button.",
+    "suggestedSolution": "Preserve ordinary native hidden semantics under default extracted styles while retaining supported visible layout. Keep intentional consumer overrides and hidden-until-found as separately specified cases.",
+    "acceptanceCriteria": [
+      "A properly forwarded public day-slot hidden=true yields no visible/hit/focus target and no UI-triggered selection.",
+      "Equivalent bare visible/hidden controls demonstrate ordinary native behavior; normal visible RangeCalendar/day behavior still works.",
+      "Verify pointer-first and fresh keyboard-first controls across all3 engines without unsupported casts or caller display overrides."
+    ],
+    "regressionRecommendations": [
+      "Add real native hidden semantic controls rather than checking attribute presence alone.",
+      "Retain separate root/day-slot assertions so a shared style fix does not leave one context unverified.",
+      "Independently reverify after fixes; consolidate common mechanism with other component owners rather than create duplicate catalog Issues."
+    ],
+    "affectedComponents": [
+      "RangeCalendar"
+    ]
+  }
+]

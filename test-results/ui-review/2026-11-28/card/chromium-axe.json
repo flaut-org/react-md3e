@@ -1,0 +1,57 @@
+[
+  {
+    "id": "color-contrast",
+    "impact": "serious",
+    "tags": [
+      "cat.color",
+      "wcag2aa",
+      "wcag143",
+      "TTv5",
+      "TT13.c",
+      "EN-301-549",
+      "EN-9.1.4.3",
+      "ACT",
+      "RGAAv4",
+      "RGAA-3.2.1"
+    ],
+    "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    "help": "Elements must meet minimum color contrast ratio thresholds",
+    "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+    "nodes": [
+      {
+        "any": [
+          {
+            "id": "color-contrast",
+            "data": {
+              "fgColor": "#00ff00",
+              "bgColor": "#ff0000",
+              "contrastRatio": 2.91,
+              "fontSize": "12.0pt (16px)",
+              "fontWeight": "normal",
+              "messageKey": null,
+              "expectedContrastRatio": "4.5:1"
+            },
+            "relatedNodes": [
+              {
+                "html": "<div id=\"native-color-control\" style=\"background-color: rgb(255, 0, 0); color: rgb(0, 255, 0); border: 1px solid blue;\">Native forced-color control</div>",
+                "target": [
+                  "#native-color-control"
+                ]
+              }
+            ],
+            "impact": "serious",
+            "message": "Element has insufficient color contrast of 2.91 (foreground color: #00ff00, background color: #ff0000, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ],
+        "all": [],
+        "none": [],
+        "impact": "serious",
+        "html": "<div id=\"native-color-control\" style=\"background-color: rgb(255, 0, 0); color: rgb(0, 255, 0); border: 1px solid blue;\">Native forced-color control</div>",
+        "target": [
+          "#native-color-control"
+        ],
+        "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.91 (foreground color: #00ff00, background color: #ff0000, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      }
+    ]
+  }
+]

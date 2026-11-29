@@ -1,0 +1,559 @@
+PASS chromium action ownership keyboard focus
+PASS chromium native form refs
+FAIL chromium controlled and cancelable menu expect(received).toHaveLength(expected)
+
+Expected length: 1
+Received length: 0
+Received array:  []
+PASS chromium unavailable and independent halves
+PASS chromium RTL keyboard order and submenu
+PASS chromium nested Dialog menu focus
+PASS Chromium size color geometry matrix
+PASS Chromium constrained content exploratory
+PASS Chromium viewport edge hidden transform scroll resize
+FAIL Chromium accessibility light dark open forced colors expect(received).toEqual(expected) // deep equality
+
+- Expected  -   1
++ Received  + 113
+
+- Array []
++ Array [
++   Object {
++     "description": "Ensure all page content is contained by landmarks",
++     "help": "All page content should be contained by landmarks",
++     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
++     "id": "region",
++     "impact": "moderate",
++     "nodes": Array [
++       Object {
++         "all": Array [],
++         "any": Array [
++           Object {
++             "data": Object {
++               "isIframe": false,
++             },
++             "id": "region",
++             "impact": "moderate",
++             "message": "Some page content is not contained by landmarks",
++             "relatedNodes": Array [],
++           },
++         ],
++         "failureSummary": "Fix any of the following:
++   Some page content is not contained by landmarks",
++         "html": "<div data-side=\"bottom\" data-align=\"start\" tabindex=\"-1\" data-base-ui-focusab...=\"\" id=\"base-ui-_r_2_\" role=\"menu\" data-testid=\"target-menu\" aria-label=\"Send actions\" dir=\"ltr\" data-md3-menu=\"\" data-nested=\"false\" data-rootownerid=\"base-ui-_r_1_\" class=\"m1ry8u9i m38ehex\" data-variant=\"standard\" ...>",
++         "impact": "moderate",
++         "none": Array [],
++         "target": Array [
++           "#base-ui-_r_2_",
++         ],
++       },
++     ],
++     "tags": Array [
++       "cat.keyboard",
++       "best-practice",
++       "RGAAv4",
++       "RGAA-9.2.1",
++     ],
++   },
++   Object {
++     "description": "Ensure all page content is contained by landmarks",
++     "help": "All page content should be contained by landmarks",
++     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
++     "id": "region",
++     "impact": "moderate",
++     "nodes": Array [
++       Object {
++         "all": Array [],
++         "any": Array [
++           Object {
++             "data": Object {
++               "isIframe": false,
++             },
++             "id": "region",
++             "impact": "moderate",
++             "message": "Some page content is not contained by landmarks",
++             "relatedNodes": Array [],
++           },
++         ],
++         "failureSummary": "Fix any of the following:
++   Some page content is not contained by landmarks",
++         "html": "<div data-side=\"bottom\" data-align=\"start\" tabindex=\"-1\" data-base-ui-focusab...=\"\" id=\"base-ui-_r_2_\" role=\"menu\" data-testid=\"target-menu\" aria-label=\"Send actions\" dir=\"ltr\" data-md3-menu=\"\" data-nested=\"false\" data-rootownerid=\"base-ui-_r_1_\" class=\"m1ry8u9i m38ehex\" data-variant=\"standard\" ...>",
++         "impact": "moderate",
++         "none": Array [],
++         "target": Array [
++           "#base-ui-_r_2_",
++         ],
++       },
++     ],
++     "tags": Array [
++       "cat.keyboard",
++       "best-practice",
++       "RGAAv4",
++       "RGAA-9.2.1",
++     ],
++   },
++   Object {
++     "description": "Ensure all page content is contained by landmarks",
++     "help": "All page content should be contained by landmarks",
++     "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright",
++     "id": "region",
++     "impact": "moderate",
++     "nodes": Array [
++       Object {
++         "all": Array [],
++         "any": Array [
++           Object {
++             "data": Object {
++               "isIframe": false,
++             },
++             "id": "region",
++             "impact": "moderate",
++             "message": "Some page content is not contained by landmarks",
++             "relatedNodes": Array [],
++           },
++         ],
++         "failureSummary": "Fix any of the following:
++   Some page content is not contained by landmarks",
++         "html": "<div data-side=\"bottom\" data-align=\"start\" tabindex=\"-1\" data-base-ui-focusab...=\"\" id=\"base-ui-_r_2_\" role=\"menu\" data-testid=\"target-menu\" aria-label=\"Send actions\" dir=\"ltr\" data-md3-menu=\"\" data-nested=\"false\" data-rootownerid=\"base-ui-_r_1_\" class=\"m1ry8u9i m38ehex\" data-variant=\"standard\" ...>",
++         "impact": "moderate",
++         "none": Array [],
++         "target": Array [
++           "#base-ui-_r_2_",
++         ],
++       },
++     ],
++     "tags": Array [
++       "cat.keyboard",
++       "best-practice",
++       "RGAAv4",
++       "RGAA-9.2.1",
++     ],
++   },
++ ]
+FAIL Chromium normal motion spatial actual rectangles expect(received).toEqual(expected) // deep equality
+
+- Expected  -   1
++ Received  + 284
+
+- Array []
++ Array [
++   Object {
++     "excess": 4.464752197265625,
++     "rule": "menu-top-gap",
++     "time": 156.89999997615814,
++     "value": -0.464752197265625,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 156.89999997615814,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 4.464752197265625,
++     "rule": "menu-top-gap",
++     "time": 173.60000002384186,
++     "value": -0.464752197265625,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 173.60000002384186,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 4.09796142578125,
++     "rule": "menu-top-gap",
++     "time": 190.5,
++     "value": -0.09796142578125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 190.5,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 3.2885894775390625,
++     "rule": "menu-top-gap",
++     "time": 207.10000002384186,
++     "value": 0.7114105224609375,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 207.10000002384186,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 2.3563232421875,
++     "rule": "menu-top-gap",
++     "time": 223.30000001192093,
++     "value": 1.6436767578125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 223.30000001192093,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 1.5209808349609375,
++     "rule": "menu-top-gap",
++     "time": 240.69999998807907,
++     "value": 2.4790191650390625,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 240.69999998807907,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 0.8651885986328125,
++     "rule": "menu-top-gap",
++     "time": 256.69999998807907,
++     "value": 3.1348114013671875,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 256.69999998807907,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 273.69999998807907,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 290.39999997615814,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 307.19999998807907,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 323.30000001192093,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 340.5,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 357.10000002384186,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 373.69999998807907,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 390,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 407.10000002384186,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 423.89999997615814,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 440.5,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 0.5024261474609375,
++     "rule": "menu-top-gap",
++     "time": 456.60000002384186,
++     "value": 3.4975738525390625,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 456.60000002384186,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 473.80000001192093,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 490.80000001192093,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 507.10000002384186,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 524.1999999880791,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 540.6999999880791,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 556.1999999880791,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 573.3000000119209,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 589.3999999761581,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 606.6999999880791,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 623.3000000119209,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 640,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 656.1000000238419,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 673.3000000119209,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 689.3999999761581,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 706.6000000238419,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 722.6999999880791,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 740,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 756.6000000238419,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 773.3999999761581,
++     "value": 123.53125,
++   },
++   Object {
++     "excess": 123.53125,
++     "rule": "menu-anchor-end",
++     "time": 780.1000000238419,
++     "value": 123.53125,
++   },
++ ]
+FAIL Chromium reduced motion and rapid interruption expect(received).toBe(expected) // Object.is equality
+
+Expected: "true"
+Received: "false"
+PASS Chromium 48px actual fringe hit area
+PASS Chromium production SSR hydration and streaming
+PASS firefox action ownership keyboard focus
+PASS firefox native form refs
+FAIL firefox controlled and cancelable menu expect(received).toHaveLength(expected)
+
+Expected length: 1
+Received length: 0
+Received array:  []
+PASS firefox unavailable and independent halves
+PASS firefox RTL keyboard order and submenu
+PASS firefox nested Dialog menu focus
+PASS webkit action ownership keyboard focus
+PASS webkit native form refs
+FAIL webkit controlled and cancelable menu expect(received).toHaveLength(expected)
+
+Expected length: 1
+Received length: 0
+Received array:  []
+PASS webkit unavailable and independent halves
+PASS webkit RTL keyboard order and submenu
+PASS webkit nested Dialog menu focus
+PASS Chromium emulated touch small pair
+[
+  {
+    "name": "chromium action ownership keyboard focus",
+    "status": "PASS"
+  },
+  {
+    "name": "chromium native form refs",
+    "status": "PASS"
+  },
+  {
+    "name": "chromium controlled and cancelable menu",
+    "status": "FAIL"
+  },
+  {
+    "name": "chromium unavailable and independent halves",
+    "status": "PASS"
+  },
+  {
+    "name": "chromium RTL keyboard order and submenu",
+    "status": "PASS"
+  },
+  {
+    "name": "chromium nested Dialog menu focus",
+    "status": "PASS"
+  },
+  {
+    "name": "Chromium size color geometry matrix",
+    "status": "PASS"
+  },
+  {
+    "name": "Chromium constrained content exploratory",
+    "status": "PASS"
+  },
+  {
+    "name": "Chromium viewport edge hidden transform scroll resize",
+    "status": "PASS"
+  },
+  {
+    "name": "Chromium accessibility light dark open forced colors",
+    "status": "FAIL"
+  },
+  {
+    "name": "Chromium normal motion spatial actual rectangles",
+    "status": "FAIL"
+  },
+  {
+    "name": "Chromium reduced motion and rapid interruption",
+    "status": "FAIL"
+  },
+  {
+    "name": "Chromium 48px actual fringe hit area",
+    "status": "PASS"
+  },
+  {
+    "name": "Chromium production SSR hydration and streaming",
+    "status": "PASS"
+  },
+  {
+    "name": "firefox action ownership keyboard focus",
+    "status": "PASS"
+  },
+  {
+    "name": "firefox native form refs",
+    "status": "PASS"
+  },
+  {
+    "name": "firefox controlled and cancelable menu",
+    "status": "FAIL"
+  },
+  {
+    "name": "firefox unavailable and independent halves",
+    "status": "PASS"
+  },
+  {
+    "name": "firefox RTL keyboard order and submenu",
+    "status": "PASS"
+  },
+  {
+    "name": "firefox nested Dialog menu focus",
+    "status": "PASS"
+  },
+  {
+    "name": "webkit action ownership keyboard focus",
+    "status": "PASS"
+  },
+  {
+    "name": "webkit native form refs",
+    "status": "PASS"
+  },
+  {
+    "name": "webkit controlled and cancelable menu",
+    "status": "FAIL"
+  },
+  {
+    "name": "webkit unavailable and independent halves",
+    "status": "PASS"
+  },
+  {
+    "name": "webkit RTL keyboard order and submenu",
+    "status": "PASS"
+  },
+  {
+    "name": "webkit nested Dialog menu focus",
+    "status": "PASS"
+  },
+  {
+    "name": "Chromium emulated touch small pair",
+    "status": "PASS"
+  }
+]

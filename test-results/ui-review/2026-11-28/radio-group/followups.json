@@ -1,0 +1,1147 @@
+{
+  "startedAt": "2026-11-28T23:54:56.065Z",
+  "results": [
+    {
+      "engine": "chromium",
+      "case": "keyboard-cancel",
+      "actual": {
+        "active": "main-b",
+        "checked": [
+          "main-a"
+        ],
+        "events": [
+          {
+            "time": 739.2000000476837,
+            "kind": "root-focus",
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "time": 744.8000000119209,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 744.8000000119209,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          }
+        ],
+        "data": [
+          [
+            "choice",
+            "a"
+          ],
+          [
+            "native",
+            "a"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "case": "label-click",
+      "actual": {
+        "active": "main-b",
+        "checked": [
+          "main-b"
+        ],
+        "events": [
+          {
+            "time": 629.3999999761581,
+            "kind": "root-click",
+            "target": ""
+          },
+          {
+            "time": 629.7999999523163,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 629.8999999761581,
+            "kind": "root-focus",
+            "target": "main-b"
+          },
+          {
+            "time": 631.3999999761581,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          }
+        ],
+        "data": [
+          [
+            "choice",
+            "b"
+          ],
+          [
+            "native",
+            "a"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "case": "rapid-keyboard",
+      "actual": {
+        "active": "main-b",
+        "checked": [
+          "main-b"
+        ],
+        "events": [
+          {
+            "time": 629.3999999761581,
+            "kind": "root-click",
+            "target": ""
+          },
+          {
+            "time": 629.7999999523163,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 629.8999999761581,
+            "kind": "root-focus",
+            "target": "main-b"
+          },
+          {
+            "time": 631.3999999761581,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 894.5999999642372,
+            "kind": "change",
+            "next": "c",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 894.5999999642372,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          },
+          {
+            "time": 900.5,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 900.5,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 906,
+            "kind": "change",
+            "next": "c",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 906.0999999642372,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          },
+          {
+            "time": 910.8999999761581,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 910.8999999761581,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 914.3999999761581,
+            "kind": "change",
+            "next": "c",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 914.3999999761581,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          },
+          {
+            "time": 917.5,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 917.5,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 920.1999999880791,
+            "kind": "change",
+            "next": "c",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 920.1999999880791,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          },
+          {
+            "time": 923.5999999642372,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 923.5999999642372,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 927.5999999642372,
+            "kind": "change",
+            "next": "c",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 927.5999999642372,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          },
+          {
+            "time": 930.3999999761581,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 930.3999999761581,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          }
+        ],
+        "data": [
+          [
+            "choice",
+            "b"
+          ],
+          [
+            "native",
+            "a"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "case": "scroll-parent",
+      "actual": {
+        "scrollTop": 58,
+        "parent": {
+          "x": 34,
+          "y": 211.265625,
+          "width": 260,
+          "height": 120
+        },
+        "control": {
+          "x": 35,
+          "y": 274.265625,
+          "width": 48,
+          "height": 48
+        },
+        "selected": "true",
+        "hit": "main-c"
+      },
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "case": "fieldset-native-discriminator",
+      "native": {
+        "checked": false,
+        "events": [],
+        "disabled": true
+      },
+      "group": {
+        "checked": "true",
+        "events": [
+          {
+            "time": 607.5,
+            "kind": "fieldset-change",
+            "next": "b",
+            "type": "click"
+          }
+        ],
+        "data": [
+          [
+            "legend",
+            "a"
+          ],
+          [
+            "native-legend",
+            "a"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "engine": "chromium",
+      "case": "reentry-settled",
+      "actual": {
+        "active": "main-ro",
+        "checked": [
+          "main-b"
+        ],
+        "events": [
+          {
+            "time": 661.8999999761581,
+            "kind": "root-focus",
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "time": 665.2999999523163,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 665.2999999523163,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 668.7999999523163,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          },
+          {
+            "time": 672.5,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          }
+        ],
+        "data": [
+          [
+            "choice",
+            "b"
+          ],
+          [
+            "native",
+            "a"
+          ]
+        ]
+      }
+    },
+    {
+      "engine": "firefox",
+      "case": "keyboard-cancel",
+      "actual": {
+        "active": "main-b",
+        "checked": [
+          "main-a"
+        ],
+        "events": [
+          {
+            "time": 872,
+            "kind": "root-focus",
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "time": 877,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 877,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          }
+        ],
+        "data": [
+          [
+            "choice",
+            "a"
+          ],
+          [
+            "native",
+            "a"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "engine": "firefox",
+      "case": "label-click",
+      "actual": {
+        "active": "main-b",
+        "checked": [
+          "main-b"
+        ],
+        "events": [
+          {
+            "time": 729,
+            "kind": "root-click",
+            "target": ""
+          },
+          {
+            "time": 731,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 732,
+            "kind": "root-focus",
+            "target": "main-b"
+          },
+          {
+            "time": 736,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          }
+        ],
+        "data": [
+          [
+            "choice",
+            "b"
+          ],
+          [
+            "native",
+            "a"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "engine": "firefox",
+      "case": "rapid-keyboard",
+      "actual": {
+        "active": "main-b",
+        "checked": [
+          "main-b"
+        ],
+        "events": [
+          {
+            "time": 729,
+            "kind": "root-click",
+            "target": ""
+          },
+          {
+            "time": 731,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 732,
+            "kind": "root-focus",
+            "target": "main-b"
+          },
+          {
+            "time": 736,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 1008,
+            "kind": "change",
+            "next": "c",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 1008,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          },
+          {
+            "time": 1015,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 1015,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 1020,
+            "kind": "change",
+            "next": "c",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 1020,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          },
+          {
+            "time": 1026,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 1026,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 1030,
+            "kind": "change",
+            "next": "c",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 1030,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          },
+          {
+            "time": 1036,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 1036,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 1040,
+            "kind": "change",
+            "next": "c",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 1040,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          },
+          {
+            "time": 1045,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 1045,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 1047,
+            "kind": "change",
+            "next": "c",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 1048,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          },
+          {
+            "time": 1050,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 1051,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          }
+        ],
+        "data": [
+          [
+            "choice",
+            "b"
+          ],
+          [
+            "native",
+            "a"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "engine": "firefox",
+      "case": "scroll-parent",
+      "actual": {
+        "scrollTop": 58,
+        "parent": {
+          "x": 34,
+          "y": 213.28334045410156,
+          "width": 260,
+          "height": 120
+        },
+        "control": {
+          "x": 35,
+          "y": 276.2833251953125,
+          "width": 48,
+          "height": 48
+        },
+        "selected": "true",
+        "hit": "main-c"
+      },
+      "pass": true
+    },
+    {
+      "engine": "firefox",
+      "case": "fieldset-native-discriminator",
+      "native": {
+        "checked": false,
+        "events": [],
+        "disabled": true
+      },
+      "group": {
+        "checked": "true",
+        "events": [
+          {
+            "time": 747,
+            "kind": "fieldset-change",
+            "next": "b",
+            "type": "click"
+          }
+        ],
+        "data": [
+          [
+            "legend",
+            "a"
+          ],
+          [
+            "native-legend",
+            "a"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "engine": "firefox",
+      "case": "reentry-settled",
+      "actual": {
+        "active": "main-ro",
+        "checked": [
+          "main-b"
+        ],
+        "events": [
+          {
+            "time": 809,
+            "kind": "root-focus",
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "time": 813,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 813,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 819,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          },
+          {
+            "time": 824,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          }
+        ],
+        "data": [
+          [
+            "choice",
+            "b"
+          ],
+          [
+            "native",
+            "a"
+          ]
+        ]
+      }
+    },
+    {
+      "engine": "webkit",
+      "case": "keyboard-cancel",
+      "actual": {
+        "active": "main-b",
+        "checked": [
+          "main-a"
+        ],
+        "events": [
+          {
+            "time": 862,
+            "kind": "root-focus",
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "time": 866,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 866,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          }
+        ],
+        "data": [
+          [
+            "choice",
+            "a"
+          ],
+          [
+            "native",
+            "a"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "case": "label-click",
+      "actual": {
+        "active": "main-b",
+        "checked": [
+          "main-b"
+        ],
+        "events": [
+          {
+            "time": 724,
+            "kind": "root-click",
+            "target": ""
+          },
+          {
+            "time": 724,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 727,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 728,
+            "kind": "root-focus",
+            "target": "main-b"
+          }
+        ],
+        "data": [
+          [
+            "choice",
+            "b"
+          ],
+          [
+            "native",
+            "a"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "case": "rapid-keyboard",
+      "actual": {
+        "active": "main-b",
+        "checked": [
+          "main-b"
+        ],
+        "events": [
+          {
+            "time": 724,
+            "kind": "root-click",
+            "target": ""
+          },
+          {
+            "time": 724,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 727,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 728,
+            "kind": "root-focus",
+            "target": "main-b"
+          },
+          {
+            "time": 985,
+            "kind": "change",
+            "next": "c",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 985,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          },
+          {
+            "time": 989,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 989,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 991,
+            "kind": "change",
+            "next": "c",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 991,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          },
+          {
+            "time": 994,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 994,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 996,
+            "kind": "change",
+            "next": "c",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 996,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          },
+          {
+            "time": 998,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 998,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 1000,
+            "kind": "change",
+            "next": "c",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 1000,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          },
+          {
+            "time": 1001,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 1002,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 1004,
+            "kind": "change",
+            "next": "c",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 1004,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          },
+          {
+            "time": 1006,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 1006,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          }
+        ],
+        "data": [
+          [
+            "choice",
+            "b"
+          ],
+          [
+            "native",
+            "a"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "case": "scroll-parent",
+      "actual": {
+        "scrollTop": 58,
+        "parent": {
+          "x": 34,
+          "y": 209.265625,
+          "width": 260,
+          "height": 120
+        },
+        "control": {
+          "x": 35,
+          "y": 272.265625,
+          "width": 48,
+          "height": 48
+        },
+        "selected": "true",
+        "hit": "main-c"
+      },
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "case": "fieldset-native-discriminator",
+      "native": {
+        "checked": false,
+        "events": [],
+        "disabled": true
+      },
+      "group": {
+        "checked": "true",
+        "events": [
+          {
+            "time": 762,
+            "kind": "fieldset-change",
+            "next": "b",
+            "type": "click"
+          }
+        ],
+        "data": [
+          [
+            "legend",
+            "a"
+          ],
+          [
+            "native-legend",
+            "a"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "engine": "webkit",
+      "case": "reentry-settled",
+      "actual": {
+        "active": "main-ro",
+        "checked": [
+          "main-b"
+        ],
+        "events": [
+          {
+            "time": 837,
+            "kind": "root-focus",
+            "target": "base-ui-_r_1_"
+          },
+          {
+            "time": 844,
+            "kind": "change",
+            "next": "b",
+            "type": "click",
+            "native": true,
+            "constructor": "PointerEvent",
+            "defaultPreventedBefore": false
+          },
+          {
+            "time": 844,
+            "kind": "root-focus",
+            "target": "base-ui-_r_4_"
+          },
+          {
+            "time": 850,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          },
+          {
+            "time": 854,
+            "kind": "root-focus",
+            "target": "base-ui-_r_7_"
+          }
+        ],
+        "data": [
+          [
+            "choice",
+            "b"
+          ],
+          [
+            "native",
+            "a"
+          ]
+        ]
+      }
+    }
+  ],
+  "console": [],
+  "finishedAt": "2026-11-28T23:55:14.901Z"
+}

@@ -1,0 +1,2570 @@
+{
+  "startedAt": "2026-11-28T23:14:54.225Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "platform": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "platform": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "platform": "darwin",
+      "arch": "arm64"
+    }
+  ],
+  "checks": [
+    {
+      "browser": "chromium",
+      "id": "defaults",
+      "actual": {
+        "standard": [
+          0
+        ],
+        "centered": [
+          0
+        ],
+        "range": [
+          0,
+          100
+        ]
+      },
+      "expected": {
+        "standard": [
+          0
+        ],
+        "centered": [
+          0
+        ],
+        "range": [
+          0,
+          100
+        ]
+      },
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "keyboard-first-entry",
+      "actual": "scalar",
+      "expected": "scalar",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "scalar-key-sequence",
+      "actual": [
+        {
+          "key": "ArrowRight",
+          "values": [
+            35
+          ]
+        },
+        {
+          "key": "Shift+ArrowRight",
+          "values": [
+            55
+          ]
+        },
+        {
+          "key": "PageUp",
+          "values": [
+            75
+          ]
+        },
+        {
+          "key": "Home",
+          "values": [
+            0
+          ]
+        },
+        {
+          "key": "End",
+          "values": [
+            100
+          ]
+        },
+        {
+          "key": "ArrowRight",
+          "values": [
+            100
+          ]
+        }
+      ],
+      "expected": [
+        35,
+        55,
+        75,
+        0,
+        100,
+        100
+      ],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "tab-exit",
+      "actual": {
+        "exit": "after-scalar",
+        "reverse": "before"
+      },
+      "expected": {
+        "exit": "after-scalar",
+        "reverse": "before"
+      },
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "range-separation",
+      "actual": {
+        "upperName": "Maximum budget",
+        "upperHome": [
+          20,
+          30
+        ],
+        "lowerEnd": [
+          90,
+          100
+        ]
+      },
+      "expected": {
+        "upperHome": [
+          20,
+          30
+        ],
+        "lowerEnd": [
+          90,
+          100
+        ]
+      },
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "decimal-keys",
+      "actual": [
+        0.1,
+        0.7,
+        -0.3,
+        -0.1
+      ],
+      "expected": [
+        0.1,
+        0.7,
+        -0.3,
+        -0.1
+      ],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "controlled-update",
+      "actual": [
+        31
+      ],
+      "expected": [
+        31
+      ],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "controlled-prop-update",
+      "actual": [
+        65
+      ],
+      "expected": [
+        65
+      ],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "fixed-holds",
+      "actual": [
+        30
+      ],
+      "expected": [
+        30
+      ],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "veto-holds",
+      "actual": [
+        30
+      ],
+      "expected": [
+        30
+      ],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "prevent-holds",
+      "actual": [
+        30
+      ],
+      "expected": [
+        30
+      ],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "cancellation-no-commits",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "explicit-disabled",
+      "actual": {
+        "values": [
+          60
+        ],
+        "logs": [],
+        "state": [
+          {
+            "value": "60",
+            "disabled": true,
+            "effectiveDisabled": true,
+            "name": "",
+            "ariaNow": "60",
+            "min": "0",
+            "max": "100",
+            "step": "1"
+          }
+        ]
+      },
+      "expected": "value60; no events; disabled",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "hidden-native-parity",
+      "actual": {
+        "display": "none",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "native": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "expected": "both width/height0",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "rtl",
+      "actual": {
+        "rtlKey": [
+          20
+        ],
+        "rtlClick": [
+          20
+        ]
+      },
+      "expected": {
+        "rtlKey": [
+          20
+        ],
+        "rtlClick": [
+          20
+        ]
+      },
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "vertical",
+      "actual": {
+        "verticalKey": [
+          35
+        ],
+        "click": [
+          80
+        ]
+      },
+      "expected": "35;80",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "refs-and-names",
+      "actual": {
+        "refs": {
+          "root": "DIV",
+          "input": "INPUT",
+          "type": "range",
+          "name": null
+        },
+        "snapshot": "- group \"Externally named slider\":\n  - slider \"Externally named slider\": \"10\""
+      },
+      "expected": "DIV + first INPUT range + external name",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "fresh-pointer-first",
+      "actual": {
+        "jump": [
+          75
+        ],
+        "drag": [
+          75,
+          65,
+          55,
+          45,
+          35,
+          25
+        ],
+        "pointerExit": "after-scalar",
+        "events": [
+          {
+            "id": "scalar",
+            "phase": "change",
+            "type": "pointerdown",
+            "value": 75,
+            "index": 0,
+            "time": 142.9000000357628,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "commit",
+            "type": "pointerup",
+            "value": 75,
+            "time": 144.69999998807907,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "change",
+            "type": "pointermove",
+            "value": 65,
+            "index": 0,
+            "time": 190.30000001192093,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "change",
+            "type": "pointermove",
+            "value": 55,
+            "index": 0,
+            "time": 205.30000001192093,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "change",
+            "type": "pointermove",
+            "value": 45,
+            "index": 0,
+            "time": 223.9000000357628,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "change",
+            "type": "pointermove",
+            "value": 35,
+            "index": 0,
+            "time": 240.30000001192093,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "change",
+            "type": "pointermove",
+            "value": 25,
+            "index": 0,
+            "time": 255.80000001192093,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "commit",
+            "type": "pointerup",
+            "value": 25,
+            "time": 259.60000002384186,
+            "prevented": false
+          }
+        ]
+      },
+      "expected": "jump75, direct drag down to25, Tab exit",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "fieldset-disabled-pointer",
+      "actual": {
+        "before": [
+          {
+            "value": "30",
+            "disabled": false,
+            "effectiveDisabled": true,
+            "name": "fieldset-slider",
+            "form": "main-form",
+            "ariaNow": "30",
+            "min": "0",
+            "max": "100",
+            "step": "1"
+          }
+        ],
+        "after": [
+          {
+            "value": "80",
+            "disabled": false,
+            "effectiveDisabled": true,
+            "name": "fieldset-slider",
+            "form": "main-form",
+            "ariaNow": "80",
+            "min": "0",
+            "max": "100",
+            "step": "1"
+          }
+        ],
+        "nativeAfter": "30",
+        "events": [
+          {
+            "id": "fieldset-slider",
+            "phase": "change",
+            "type": "pointerdown",
+            "value": 80,
+            "index": 0,
+            "time": 127.10000002384186,
+            "prevented": false
+          },
+          {
+            "id": "fieldset-slider",
+            "phase": "commit",
+            "type": "pointerup",
+            "value": 80,
+            "time": 128.60000002384186,
+            "prevented": false
+          }
+        ],
+        "form": [
+          [
+            "legend-slider",
+            "30"
+          ],
+          [
+            "legend-native",
+            "30"
+          ],
+          [
+            "scalar",
+            "40"
+          ],
+          [
+            "interval",
+            "20"
+          ],
+          [
+            "interval",
+            "80"
+          ],
+          [
+            "controlled",
+            "30"
+          ],
+          [
+            "external",
+            "55"
+          ]
+        ]
+      },
+      "expected": "wrapped and bare value30/no events/omitted form",
+      "pass": false
+    },
+    {
+      "browser": "chromium",
+      "id": "dynamic-fieldset",
+      "actual": {
+        "enabled": [
+          60
+        ],
+        "disabledAgain": [
+          20
+        ]
+      },
+      "expected": "enabled60 then remains60",
+      "pass": false
+    },
+    {
+      "browser": "chromium",
+      "id": "fieldset-legend-exception",
+      "actual": {
+        "slider": [
+          80
+        ],
+        "native": "84"
+      },
+      "expected": "both change from30",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "form-entries",
+      "actual": [
+        [
+          "legend-slider",
+          "80"
+        ],
+        [
+          "legend-native",
+          "84"
+        ],
+        [
+          "scalar",
+          "40"
+        ],
+        [
+          "interval",
+          "20"
+        ],
+        [
+          "interval",
+          "80"
+        ],
+        [
+          "controlled",
+          "30"
+        ],
+        [
+          "external",
+          "55"
+        ]
+      ],
+      "expected": "scalar40,interval20+80,controlled30,external55,no disabled",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "size-table",
+      "actual": [
+        {
+          "id": "size-extraSmall",
+          "root": {
+            "x": 44,
+            "y": 171,
+            "width": 285.328125,
+            "height": 76,
+            "top": 171,
+            "right": 329.328125,
+            "bottom": 247,
+            "left": 44
+          },
+          "track": {
+            "x": 68,
+            "y": 215,
+            "width": 237.328125,
+            "height": 16,
+            "top": 215,
+            "right": 305.328125,
+            "bottom": 231,
+            "left": 68
+          },
+          "handle": {
+            "x": 184.65625,
+            "y": 201,
+            "width": 4,
+            "height": 44,
+            "top": 201,
+            "right": 188.65625,
+            "bottom": 245,
+            "left": 184.65625
+          },
+          "target": {
+            "x": 162.65625,
+            "y": 199,
+            "width": 48,
+            "height": 48,
+            "top": 199,
+            "right": 210.65625,
+            "bottom": 247,
+            "left": 162.65625
+          },
+          "label": {
+            "x": 162.65625,
+            "y": 145,
+            "width": 48,
+            "height": 44,
+            "top": 145,
+            "right": 210.65625,
+            "bottom": 189,
+            "left": 162.65625
+          }
+        },
+        {
+          "id": "size-small",
+          "root": {
+            "x": 357.328125,
+            "y": 171,
+            "width": 285.328125,
+            "height": 76,
+            "top": 171,
+            "right": 642.65625,
+            "bottom": 247,
+            "left": 357.328125
+          },
+          "track": {
+            "x": 381.328125,
+            "y": 211,
+            "width": 237.328125,
+            "height": 24,
+            "top": 211,
+            "right": 618.65625,
+            "bottom": 235,
+            "left": 381.328125
+          },
+          "handle": {
+            "x": 497.984375,
+            "y": 201,
+            "width": 4,
+            "height": 44,
+            "top": 201,
+            "right": 501.984375,
+            "bottom": 245,
+            "left": 497.984375
+          },
+          "target": {
+            "x": 475.984375,
+            "y": 199,
+            "width": 48,
+            "height": 48,
+            "top": 199,
+            "right": 523.984375,
+            "bottom": 247,
+            "left": 475.984375
+          },
+          "label": {
+            "x": 475.984375,
+            "y": 145,
+            "width": 48,
+            "height": 44,
+            "top": 145,
+            "right": 523.984375,
+            "bottom": 189,
+            "left": 475.984375
+          }
+        },
+        {
+          "id": "size-medium",
+          "root": {
+            "x": 670.65625,
+            "y": 171,
+            "width": 285.34375,
+            "height": 80,
+            "top": 171,
+            "right": 956,
+            "bottom": 251,
+            "left": 670.65625
+          },
+          "track": {
+            "x": 694.65625,
+            "y": 205,
+            "width": 237.34375,
+            "height": 40,
+            "top": 205,
+            "right": 932,
+            "bottom": 245,
+            "left": 694.65625
+          },
+          "handle": {
+            "x": 811.328125,
+            "y": 199,
+            "width": 4,
+            "height": 52,
+            "top": 199,
+            "right": 815.328125,
+            "bottom": 251,
+            "left": 811.328125
+          },
+          "target": {
+            "x": 789.328125,
+            "y": 199,
+            "width": 48,
+            "height": 52,
+            "top": 199,
+            "right": 837.328125,
+            "bottom": 251,
+            "left": 789.328125
+          },
+          "label": {
+            "x": 789.328125,
+            "y": 143,
+            "width": 48,
+            "height": 44,
+            "top": 143,
+            "right": 837.328125,
+            "bottom": 187,
+            "left": 789.328125
+          }
+        },
+        {
+          "id": "size-large",
+          "root": {
+            "x": 44,
+            "y": 346,
+            "width": 285.328125,
+            "height": 96,
+            "top": 346,
+            "right": 329.328125,
+            "bottom": 442,
+            "left": 44
+          },
+          "track": {
+            "x": 68,
+            "y": 380,
+            "width": 237.328125,
+            "height": 56,
+            "top": 380,
+            "right": 305.328125,
+            "bottom": 436,
+            "left": 68
+          },
+          "handle": {
+            "x": 184.65625,
+            "y": 374,
+            "width": 4,
+            "height": 68,
+            "top": 374,
+            "right": 188.65625,
+            "bottom": 442,
+            "left": 184.65625
+          },
+          "target": {
+            "x": 162.65625,
+            "y": 374,
+            "width": 48,
+            "height": 68,
+            "top": 374,
+            "right": 210.65625,
+            "bottom": 442,
+            "left": 162.65625
+          },
+          "label": {
+            "x": 162.65625,
+            "y": 318,
+            "width": 48,
+            "height": 44,
+            "top": 318,
+            "right": 210.65625,
+            "bottom": 362,
+            "left": 162.65625
+          }
+        },
+        {
+          "id": "size-extraLarge",
+          "root": {
+            "x": 357.328125,
+            "y": 346,
+            "width": 285.328125,
+            "height": 136,
+            "top": 346,
+            "right": 642.65625,
+            "bottom": 482,
+            "left": 357.328125
+          },
+          "track": {
+            "x": 381.328125,
+            "y": 380,
+            "width": 237.328125,
+            "height": 96,
+            "top": 380,
+            "right": 618.65625,
+            "bottom": 476,
+            "left": 381.328125
+          },
+          "handle": {
+            "x": 497.984375,
+            "y": 374,
+            "width": 4,
+            "height": 108,
+            "top": 374,
+            "right": 501.984375,
+            "bottom": 482,
+            "left": 497.984375
+          },
+          "target": {
+            "x": 475.984375,
+            "y": 374,
+            "width": 48,
+            "height": 108,
+            "top": 374,
+            "right": 523.984375,
+            "bottom": 482,
+            "left": 475.984375
+          },
+          "label": {
+            "x": 475.984375,
+            "y": 318,
+            "width": 48,
+            "height": 44,
+            "top": 318,
+            "right": 523.984375,
+            "bottom": 362,
+            "left": 475.984375
+          }
+        }
+      ],
+      "expected": "16/24/40/56/96 tracks;44/44/52/68/108 handles;4 width;targets>=48",
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "custom-mark-dedup",
+      "actual": 3,
+      "expected": 3,
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "custom-marks-do-not-resnap",
+      "actual": [
+        50
+      ],
+      "expected": [
+        50
+      ],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "axe-static-visuals",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "browser": "chromium",
+      "id": "forced-colors-actual",
+      "actual": {
+        "matches": true,
+        "handle": "rgba(84, 39, 134, 0.84)",
+        "track": "rgb(0, 0, 0) solid 1px",
+        "systemButton": "rgb(255, 255, 255)"
+      },
+      "expected": "system colors and outline; reviewed image",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "defaults",
+      "actual": {
+        "standard": [
+          0
+        ],
+        "centered": [
+          0
+        ],
+        "range": [
+          0,
+          100
+        ]
+      },
+      "expected": {
+        "standard": [
+          0
+        ],
+        "centered": [
+          0
+        ],
+        "range": [
+          0,
+          100
+        ]
+      },
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "keyboard-first-entry",
+      "actual": "scalar",
+      "expected": "scalar",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "scalar-key-sequence",
+      "actual": [
+        {
+          "key": "ArrowRight",
+          "values": [
+            35
+          ]
+        },
+        {
+          "key": "Shift+ArrowRight",
+          "values": [
+            55
+          ]
+        },
+        {
+          "key": "PageUp",
+          "values": [
+            75
+          ]
+        },
+        {
+          "key": "Home",
+          "values": [
+            0
+          ]
+        },
+        {
+          "key": "End",
+          "values": [
+            100
+          ]
+        },
+        {
+          "key": "ArrowRight",
+          "values": [
+            100
+          ]
+        }
+      ],
+      "expected": [
+        35,
+        55,
+        75,
+        0,
+        100,
+        100
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "tab-exit",
+      "actual": {
+        "exit": "after-scalar",
+        "reverse": "before"
+      },
+      "expected": {
+        "exit": "after-scalar",
+        "reverse": "before"
+      },
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "range-separation",
+      "actual": {
+        "upperName": "Maximum budget",
+        "upperHome": [
+          20,
+          30
+        ],
+        "lowerEnd": [
+          90,
+          100
+        ]
+      },
+      "expected": {
+        "upperHome": [
+          20,
+          30
+        ],
+        "lowerEnd": [
+          90,
+          100
+        ]
+      },
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "decimal-keys",
+      "actual": [
+        0.1,
+        0.7,
+        -0.3,
+        -0.1
+      ],
+      "expected": [
+        0.1,
+        0.7,
+        -0.3,
+        -0.1
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "controlled-update",
+      "actual": [
+        31
+      ],
+      "expected": [
+        31
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "controlled-prop-update",
+      "actual": [
+        65
+      ],
+      "expected": [
+        65
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "fixed-holds",
+      "actual": [
+        30
+      ],
+      "expected": [
+        30
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "veto-holds",
+      "actual": [
+        30
+      ],
+      "expected": [
+        30
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "prevent-holds",
+      "actual": [
+        30
+      ],
+      "expected": [
+        30
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "cancellation-no-commits",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "explicit-disabled",
+      "actual": {
+        "values": [
+          60
+        ],
+        "logs": [],
+        "state": [
+          {
+            "value": "60",
+            "disabled": true,
+            "effectiveDisabled": true,
+            "name": "",
+            "ariaNow": "60",
+            "min": "0",
+            "max": "100",
+            "step": "1"
+          }
+        ]
+      },
+      "expected": "value60; no events; disabled",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "hidden-native-parity",
+      "actual": {
+        "display": "none",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "native": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "expected": "both width/height0",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "rtl",
+      "actual": {
+        "rtlKey": [
+          20
+        ],
+        "rtlClick": [
+          20
+        ]
+      },
+      "expected": {
+        "rtlKey": [
+          20
+        ],
+        "rtlClick": [
+          20
+        ]
+      },
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "vertical",
+      "actual": {
+        "verticalKey": [
+          35
+        ],
+        "click": [
+          80
+        ]
+      },
+      "expected": "35;80",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "refs-and-names",
+      "actual": {
+        "refs": {
+          "root": "DIV",
+          "input": "INPUT",
+          "type": "range",
+          "name": null
+        },
+        "snapshot": "- group \"Externally named slider\":\n  - slider \"Externally named slider\": \"10\""
+      },
+      "expected": "DIV + first INPUT range + external name",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "fresh-pointer-first",
+      "actual": {
+        "jump": [
+          75
+        ],
+        "drag": [
+          75,
+          65,
+          55,
+          45,
+          35,
+          25
+        ],
+        "pointerExit": "after-scalar",
+        "events": [
+          {
+            "id": "scalar",
+            "phase": "change",
+            "type": "pointerdown",
+            "value": 75,
+            "index": 0,
+            "time": 279,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "commit",
+            "type": "pointerup",
+            "value": 75,
+            "time": 281,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "change",
+            "type": "pointermove",
+            "value": 65,
+            "index": 0,
+            "time": 312,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "change",
+            "type": "pointermove",
+            "value": 55,
+            "index": 0,
+            "time": 320,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "change",
+            "type": "pointermove",
+            "value": 45,
+            "index": 0,
+            "time": 329,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "change",
+            "type": "pointermove",
+            "value": 35,
+            "index": 0,
+            "time": 338,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "change",
+            "type": "pointermove",
+            "value": 25,
+            "index": 0,
+            "time": 346,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "commit",
+            "type": "pointerup",
+            "value": 25,
+            "time": 349,
+            "prevented": false
+          }
+        ]
+      },
+      "expected": "jump75, direct drag down to25, Tab exit",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "fieldset-disabled-pointer",
+      "actual": {
+        "before": [
+          {
+            "value": "30",
+            "disabled": false,
+            "effectiveDisabled": true,
+            "name": "fieldset-slider",
+            "form": "main-form",
+            "ariaNow": "30",
+            "min": "0",
+            "max": "100",
+            "step": "1"
+          }
+        ],
+        "after": [
+          {
+            "value": "80",
+            "disabled": false,
+            "effectiveDisabled": true,
+            "name": "fieldset-slider",
+            "form": "main-form",
+            "ariaNow": "80",
+            "min": "0",
+            "max": "100",
+            "step": "1"
+          }
+        ],
+        "nativeAfter": "30",
+        "events": [
+          {
+            "id": "fieldset-slider",
+            "phase": "change",
+            "type": "pointerdown",
+            "value": 80,
+            "index": 0,
+            "time": 259,
+            "prevented": false
+          },
+          {
+            "id": "fieldset-slider",
+            "phase": "commit",
+            "type": "pointerup",
+            "value": 80,
+            "time": 261,
+            "prevented": false
+          }
+        ],
+        "form": [
+          [
+            "legend-slider",
+            "30"
+          ],
+          [
+            "legend-native",
+            "30"
+          ],
+          [
+            "scalar",
+            "40"
+          ],
+          [
+            "interval",
+            "20"
+          ],
+          [
+            "interval",
+            "80"
+          ],
+          [
+            "controlled",
+            "30"
+          ],
+          [
+            "external",
+            "55"
+          ]
+        ]
+      },
+      "expected": "wrapped and bare value30/no events/omitted form",
+      "pass": false
+    },
+    {
+      "browser": "firefox",
+      "id": "dynamic-fieldset",
+      "actual": {
+        "enabled": [
+          60
+        ],
+        "disabledAgain": [
+          20
+        ]
+      },
+      "expected": "enabled60 then remains60",
+      "pass": false
+    },
+    {
+      "browser": "firefox",
+      "id": "fieldset-legend-exception",
+      "actual": {
+        "slider": [
+          80
+        ],
+        "native": "84"
+      },
+      "expected": "both change from30",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "form-entries",
+      "actual": [
+        [
+          "legend-slider",
+          "80"
+        ],
+        [
+          "legend-native",
+          "84"
+        ],
+        [
+          "scalar",
+          "40"
+        ],
+        [
+          "interval",
+          "20"
+        ],
+        [
+          "interval",
+          "80"
+        ],
+        [
+          "controlled",
+          "30"
+        ],
+        [
+          "external",
+          "55"
+        ]
+      ],
+      "expected": "scalar40,interval20+80,controlled30,external55,no disabled",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "size-table",
+      "actual": [
+        {
+          "id": "size-extraSmall",
+          "root": {
+            "x": 44,
+            "y": 172,
+            "width": 285.33331298828125,
+            "height": 76,
+            "top": 172,
+            "right": 329.33331298828125,
+            "bottom": 248,
+            "left": 44
+          },
+          "track": {
+            "x": 68,
+            "y": 216,
+            "width": 237.3333282470703,
+            "height": 16,
+            "top": 216,
+            "right": 305.3333282470703,
+            "bottom": 232,
+            "left": 68
+          },
+          "handle": {
+            "x": 184.6666717529297,
+            "y": 202,
+            "width": 4,
+            "height": 44,
+            "top": 202,
+            "right": 188.6666717529297,
+            "bottom": 246,
+            "left": 184.6666717529297
+          },
+          "target": {
+            "x": 162.6666717529297,
+            "y": 200,
+            "width": 48,
+            "height": 48,
+            "top": 200,
+            "right": 210.6666717529297,
+            "bottom": 248,
+            "left": 162.6666717529297
+          },
+          "label": {
+            "x": 162.6666717529297,
+            "y": 146,
+            "width": 48,
+            "height": 44,
+            "top": 146,
+            "right": 210.6666717529297,
+            "bottom": 190,
+            "left": 162.6666717529297
+          }
+        },
+        {
+          "id": "size-small",
+          "root": {
+            "x": 357.33331298828125,
+            "y": 172,
+            "width": 285.3333435058594,
+            "height": 76,
+            "top": 172,
+            "right": 642.6666564941406,
+            "bottom": 248,
+            "left": 357.33331298828125
+          },
+          "track": {
+            "x": 381.33331298828125,
+            "y": 212,
+            "width": 237.33334350585938,
+            "height": 24,
+            "top": 212,
+            "right": 618.6666564941406,
+            "bottom": 236,
+            "left": 381.33331298828125
+          },
+          "handle": {
+            "x": 498,
+            "y": 202,
+            "width": 4,
+            "height": 44,
+            "top": 202,
+            "right": 502,
+            "bottom": 246,
+            "left": 498
+          },
+          "target": {
+            "x": 476,
+            "y": 200,
+            "width": 48,
+            "height": 48,
+            "top": 200,
+            "right": 524,
+            "bottom": 248,
+            "left": 476
+          },
+          "label": {
+            "x": 476,
+            "y": 146,
+            "width": 48,
+            "height": 44,
+            "top": 146,
+            "right": 524,
+            "bottom": 190,
+            "left": 476
+          }
+        },
+        {
+          "id": "size-medium",
+          "root": {
+            "x": 670.6666870117188,
+            "y": 172,
+            "width": 285.33331298828125,
+            "height": 80,
+            "top": 172,
+            "right": 956,
+            "bottom": 252,
+            "left": 670.6666870117188
+          },
+          "track": {
+            "x": 694.6666870117188,
+            "y": 206,
+            "width": 237.3333282470703,
+            "height": 40,
+            "top": 206,
+            "right": 932.0000152587891,
+            "bottom": 246,
+            "left": 694.6666870117188
+          },
+          "handle": {
+            "x": 811.3333129882812,
+            "y": 200,
+            "width": 4,
+            "height": 52,
+            "top": 200,
+            "right": 815.3333129882812,
+            "bottom": 252,
+            "left": 811.3333129882812
+          },
+          "target": {
+            "x": 789.3333129882812,
+            "y": 200,
+            "width": 48,
+            "height": 52,
+            "top": 200,
+            "right": 837.3333129882812,
+            "bottom": 252,
+            "left": 789.3333129882812
+          },
+          "label": {
+            "x": 789.3333129882812,
+            "y": 144,
+            "width": 48,
+            "height": 44,
+            "top": 144,
+            "right": 837.3333129882812,
+            "bottom": 188,
+            "left": 789.3333129882812
+          }
+        },
+        {
+          "id": "size-large",
+          "root": {
+            "x": 44,
+            "y": 347,
+            "width": 285.33331298828125,
+            "height": 96,
+            "top": 347,
+            "right": 329.33331298828125,
+            "bottom": 443,
+            "left": 44
+          },
+          "track": {
+            "x": 68,
+            "y": 381,
+            "width": 237.3333282470703,
+            "height": 56,
+            "top": 381,
+            "right": 305.3333282470703,
+            "bottom": 437,
+            "left": 68
+          },
+          "handle": {
+            "x": 184.6666717529297,
+            "y": 375,
+            "width": 4,
+            "height": 68,
+            "top": 375,
+            "right": 188.6666717529297,
+            "bottom": 443,
+            "left": 184.6666717529297
+          },
+          "target": {
+            "x": 162.6666717529297,
+            "y": 375,
+            "width": 48,
+            "height": 68,
+            "top": 375,
+            "right": 210.6666717529297,
+            "bottom": 443,
+            "left": 162.6666717529297
+          },
+          "label": {
+            "x": 162.6666717529297,
+            "y": 319,
+            "width": 48,
+            "height": 44,
+            "top": 319,
+            "right": 210.6666717529297,
+            "bottom": 363,
+            "left": 162.6666717529297
+          }
+        },
+        {
+          "id": "size-extraLarge",
+          "root": {
+            "x": 357.33331298828125,
+            "y": 347,
+            "width": 285.3333435058594,
+            "height": 136,
+            "top": 347,
+            "right": 642.6666564941406,
+            "bottom": 483,
+            "left": 357.33331298828125
+          },
+          "track": {
+            "x": 381.33331298828125,
+            "y": 381,
+            "width": 237.33334350585938,
+            "height": 96,
+            "top": 381,
+            "right": 618.6666564941406,
+            "bottom": 477,
+            "left": 381.33331298828125
+          },
+          "handle": {
+            "x": 498,
+            "y": 375,
+            "width": 4,
+            "height": 108,
+            "top": 375,
+            "right": 502,
+            "bottom": 483,
+            "left": 498
+          },
+          "target": {
+            "x": 476,
+            "y": 375,
+            "width": 48,
+            "height": 108,
+            "top": 375,
+            "right": 524,
+            "bottom": 483,
+            "left": 476
+          },
+          "label": {
+            "x": 476,
+            "y": 319,
+            "width": 48,
+            "height": 44,
+            "top": 319,
+            "right": 524,
+            "bottom": 363,
+            "left": 476
+          }
+        }
+      ],
+      "expected": "16/24/40/56/96 tracks;44/44/52/68/108 handles;4 width;targets>=48",
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "custom-mark-dedup",
+      "actual": 3,
+      "expected": 3,
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "custom-marks-do-not-resnap",
+      "actual": [
+        50
+      ],
+      "expected": [
+        50
+      ],
+      "pass": true
+    },
+    {
+      "browser": "firefox",
+      "id": "axe-static-visuals",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "defaults",
+      "actual": {
+        "standard": [
+          0
+        ],
+        "centered": [
+          0
+        ],
+        "range": [
+          0,
+          100
+        ]
+      },
+      "expected": {
+        "standard": [
+          0
+        ],
+        "centered": [
+          0
+        ],
+        "range": [
+          0,
+          100
+        ]
+      },
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "keyboard-first-entry",
+      "expected": "scalar",
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "id": "scalar-key-sequence",
+      "actual": [
+        {
+          "key": "ArrowRight",
+          "values": [
+            30
+          ]
+        },
+        {
+          "key": "Shift+ArrowRight",
+          "values": [
+            30
+          ]
+        },
+        {
+          "key": "PageUp",
+          "values": [
+            30
+          ]
+        },
+        {
+          "key": "Home",
+          "values": [
+            30
+          ]
+        },
+        {
+          "key": "End",
+          "values": [
+            30
+          ]
+        },
+        {
+          "key": "ArrowRight",
+          "values": [
+            30
+          ]
+        }
+      ],
+      "expected": [
+        35,
+        55,
+        75,
+        0,
+        100,
+        100
+      ],
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "id": "tab-exit",
+      "actual": {
+        "exit": "",
+        "reverse": ""
+      },
+      "expected": {
+        "exit": "after-scalar",
+        "reverse": "before"
+      },
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "id": "range-separation",
+      "actual": {
+        "upperName": null,
+        "upperHome": [
+          20,
+          80
+        ],
+        "lowerEnd": [
+          20,
+          80
+        ]
+      },
+      "expected": {
+        "upperHome": [
+          20,
+          30
+        ],
+        "lowerEnd": [
+          90,
+          100
+        ]
+      },
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "id": "decimal-keys",
+      "actual": [
+        0.1,
+        0.7,
+        -0.3,
+        -0.1
+      ],
+      "expected": [
+        0.1,
+        0.7,
+        -0.3,
+        -0.1
+      ],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "controlled-update",
+      "actual": [
+        31
+      ],
+      "expected": [
+        31
+      ],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "controlled-prop-update",
+      "actual": [
+        65
+      ],
+      "expected": [
+        65
+      ],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "fixed-holds",
+      "actual": [
+        30
+      ],
+      "expected": [
+        30
+      ],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "veto-holds",
+      "actual": [
+        30
+      ],
+      "expected": [
+        30
+      ],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "prevent-holds",
+      "actual": [
+        30
+      ],
+      "expected": [
+        30
+      ],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "cancellation-no-commits",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "explicit-disabled",
+      "actual": {
+        "values": [
+          60
+        ],
+        "logs": [],
+        "state": [
+          {
+            "value": "60",
+            "disabled": true,
+            "effectiveDisabled": true,
+            "name": "",
+            "ariaNow": "60",
+            "min": "0",
+            "max": "100",
+            "step": "1"
+          }
+        ]
+      },
+      "expected": "value60; no events; disabled",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "hidden-native-parity",
+      "actual": {
+        "display": "none",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "native": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      "expected": "both width/height0",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "rtl",
+      "actual": {
+        "rtlKey": [
+          20
+        ],
+        "rtlClick": [
+          20
+        ]
+      },
+      "expected": {
+        "rtlKey": [
+          20
+        ],
+        "rtlClick": [
+          20
+        ]
+      },
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "vertical",
+      "actual": {
+        "verticalKey": [
+          35
+        ],
+        "click": [
+          80
+        ]
+      },
+      "expected": "35;80",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "refs-and-names",
+      "actual": {
+        "refs": {
+          "root": "DIV",
+          "input": "INPUT",
+          "type": "range",
+          "name": null
+        },
+        "snapshot": "- group \"Externally named slider\":\n  - slider \"Externally named slider\": \"10\""
+      },
+      "expected": "DIV + first INPUT range + external name",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "fresh-pointer-first",
+      "actual": {
+        "jump": [
+          75
+        ],
+        "drag": [
+          75,
+          65,
+          55,
+          45,
+          35,
+          25
+        ],
+        "pointerExit": "",
+        "events": [
+          {
+            "id": "scalar",
+            "phase": "change",
+            "type": "pointerdown",
+            "value": 75,
+            "index": 0,
+            "time": 249,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "commit",
+            "type": "pointerup",
+            "value": 75,
+            "time": 251,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "change",
+            "type": "pointermove",
+            "value": 65,
+            "index": 0,
+            "time": 265,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "change",
+            "type": "pointermove",
+            "value": 55,
+            "index": 0,
+            "time": 267,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "change",
+            "type": "pointermove",
+            "value": 45,
+            "index": 0,
+            "time": 269,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "change",
+            "type": "pointermove",
+            "value": 35,
+            "index": 0,
+            "time": 270,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "change",
+            "type": "pointermove",
+            "value": 25,
+            "index": 0,
+            "time": 272,
+            "prevented": false
+          },
+          {
+            "id": "scalar",
+            "phase": "commit",
+            "type": "pointerup",
+            "value": 25,
+            "time": 273,
+            "prevented": false
+          }
+        ]
+      },
+      "expected": "jump75, direct drag down to25, Tab exit",
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "id": "fieldset-disabled-pointer",
+      "actual": {
+        "before": [
+          {
+            "value": "30",
+            "disabled": false,
+            "effectiveDisabled": true,
+            "name": "fieldset-slider",
+            "form": "main-form",
+            "ariaNow": "30",
+            "min": "0",
+            "max": "100",
+            "step": "1"
+          }
+        ],
+        "after": [
+          {
+            "value": "80",
+            "disabled": false,
+            "effectiveDisabled": true,
+            "name": "fieldset-slider",
+            "form": "main-form",
+            "ariaNow": "80",
+            "min": "0",
+            "max": "100",
+            "step": "1"
+          }
+        ],
+        "nativeAfter": "30",
+        "events": [
+          {
+            "id": "fieldset-slider",
+            "phase": "change",
+            "type": "pointerdown",
+            "value": 80,
+            "index": 0,
+            "time": 254,
+            "prevented": false
+          },
+          {
+            "id": "fieldset-slider",
+            "phase": "commit",
+            "type": "pointerup",
+            "value": 80,
+            "time": 256,
+            "prevented": false
+          }
+        ],
+        "form": [
+          [
+            "legend-slider",
+            "30"
+          ],
+          [
+            "legend-native",
+            "30"
+          ],
+          [
+            "scalar",
+            "40"
+          ],
+          [
+            "interval",
+            "20"
+          ],
+          [
+            "interval",
+            "80"
+          ],
+          [
+            "controlled",
+            "30"
+          ],
+          [
+            "external",
+            "55"
+          ]
+        ]
+      },
+      "expected": "wrapped and bare value30/no events/omitted form",
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "id": "dynamic-fieldset",
+      "actual": {
+        "enabled": [
+          60
+        ],
+        "disabledAgain": [
+          20
+        ]
+      },
+      "expected": "enabled60 then remains60",
+      "pass": false
+    },
+    {
+      "browser": "webkit",
+      "id": "fieldset-legend-exception",
+      "actual": {
+        "slider": [
+          80
+        ],
+        "native": "87"
+      },
+      "expected": "both change from30",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "form-entries",
+      "actual": [
+        [
+          "legend-slider",
+          "80"
+        ],
+        [
+          "legend-native",
+          "87"
+        ],
+        [
+          "scalar",
+          "40"
+        ],
+        [
+          "interval",
+          "20"
+        ],
+        [
+          "interval",
+          "80"
+        ],
+        [
+          "controlled",
+          "30"
+        ],
+        [
+          "external",
+          "55"
+        ]
+      ],
+      "expected": "scalar40,interval20+80,controlled30,external55,no disabled",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "size-table",
+      "actual": [
+        {
+          "id": "size-extraSmall",
+          "root": {
+            "x": 44,
+            "y": 171,
+            "width": 285.328125,
+            "height": 76,
+            "top": 171,
+            "right": 329.328125,
+            "bottom": 247,
+            "left": 44
+          },
+          "track": {
+            "x": 68,
+            "y": 215,
+            "width": 237.328125,
+            "height": 16,
+            "top": 215,
+            "right": 305.328125,
+            "bottom": 231,
+            "left": 68
+          },
+          "handle": {
+            "x": 184.65625,
+            "y": 201,
+            "width": 4,
+            "height": 44,
+            "top": 201,
+            "right": 188.65625,
+            "bottom": 245,
+            "left": 184.65625
+          },
+          "target": {
+            "x": 162.65625,
+            "y": 199,
+            "width": 48,
+            "height": 48,
+            "top": 199,
+            "right": 210.65625,
+            "bottom": 247,
+            "left": 162.65625
+          },
+          "label": {
+            "x": 162.65625,
+            "y": 145,
+            "width": 48,
+            "height": 44,
+            "top": 145,
+            "right": 210.65625,
+            "bottom": 189,
+            "left": 162.65625
+          }
+        },
+        {
+          "id": "size-small",
+          "root": {
+            "x": 357.328125,
+            "y": 171,
+            "width": 285.328125,
+            "height": 76,
+            "top": 171,
+            "right": 642.65625,
+            "bottom": 247,
+            "left": 357.328125
+          },
+          "track": {
+            "x": 381.328125,
+            "y": 211,
+            "width": 237.328125,
+            "height": 24,
+            "top": 211,
+            "right": 618.65625,
+            "bottom": 235,
+            "left": 381.328125
+          },
+          "handle": {
+            "x": 497.984375,
+            "y": 201,
+            "width": 4,
+            "height": 44,
+            "top": 201,
+            "right": 501.984375,
+            "bottom": 245,
+            "left": 497.984375
+          },
+          "target": {
+            "x": 475.984375,
+            "y": 199,
+            "width": 48,
+            "height": 48,
+            "top": 199,
+            "right": 523.984375,
+            "bottom": 247,
+            "left": 475.984375
+          },
+          "label": {
+            "x": 475.984375,
+            "y": 145,
+            "width": 48,
+            "height": 44,
+            "top": 145,
+            "right": 523.984375,
+            "bottom": 189,
+            "left": 475.984375
+          }
+        },
+        {
+          "id": "size-medium",
+          "root": {
+            "x": 670.65625,
+            "y": 171,
+            "width": 285.328125,
+            "height": 80,
+            "top": 171,
+            "right": 955.984375,
+            "bottom": 251,
+            "left": 670.65625
+          },
+          "track": {
+            "x": 694.65625,
+            "y": 205,
+            "width": 237.328125,
+            "height": 40,
+            "top": 205,
+            "right": 931.984375,
+            "bottom": 245,
+            "left": 694.65625
+          },
+          "handle": {
+            "x": 811.3125,
+            "y": 199,
+            "width": 4,
+            "height": 52,
+            "top": 199,
+            "right": 815.3125,
+            "bottom": 251,
+            "left": 811.3125
+          },
+          "target": {
+            "x": 789.3125,
+            "y": 199,
+            "width": 48,
+            "height": 52,
+            "top": 199,
+            "right": 837.3125,
+            "bottom": 251,
+            "left": 789.3125
+          },
+          "label": {
+            "x": 789.3125,
+            "y": 143,
+            "width": 48,
+            "height": 44,
+            "top": 143,
+            "right": 837.3125,
+            "bottom": 187,
+            "left": 789.3125
+          }
+        },
+        {
+          "id": "size-large",
+          "root": {
+            "x": 44,
+            "y": 346,
+            "width": 285.328125,
+            "height": 96,
+            "top": 346,
+            "right": 329.328125,
+            "bottom": 442,
+            "left": 44
+          },
+          "track": {
+            "x": 68,
+            "y": 380,
+            "width": 237.328125,
+            "height": 56,
+            "top": 380,
+            "right": 305.328125,
+            "bottom": 436,
+            "left": 68
+          },
+          "handle": {
+            "x": 184.65625,
+            "y": 374,
+            "width": 4,
+            "height": 68,
+            "top": 374,
+            "right": 188.65625,
+            "bottom": 442,
+            "left": 184.65625
+          },
+          "target": {
+            "x": 162.65625,
+            "y": 374,
+            "width": 48,
+            "height": 68,
+            "top": 374,
+            "right": 210.65625,
+            "bottom": 442,
+            "left": 162.65625
+          },
+          "label": {
+            "x": 162.65625,
+            "y": 318,
+            "width": 48,
+            "height": 44,
+            "top": 318,
+            "right": 210.65625,
+            "bottom": 362,
+            "left": 162.65625
+          }
+        },
+        {
+          "id": "size-extraLarge",
+          "root": {
+            "x": 357.328125,
+            "y": 346,
+            "width": 285.328125,
+            "height": 136,
+            "top": 346,
+            "right": 642.65625,
+            "bottom": 482,
+            "left": 357.328125
+          },
+          "track": {
+            "x": 381.328125,
+            "y": 380,
+            "width": 237.328125,
+            "height": 96,
+            "top": 380,
+            "right": 618.65625,
+            "bottom": 476,
+            "left": 381.328125
+          },
+          "handle": {
+            "x": 497.984375,
+            "y": 374,
+            "width": 4,
+            "height": 108,
+            "top": 374,
+            "right": 501.984375,
+            "bottom": 482,
+            "left": 497.984375
+          },
+          "target": {
+            "x": 475.984375,
+            "y": 374,
+            "width": 48,
+            "height": 108,
+            "top": 374,
+            "right": 523.984375,
+            "bottom": 482,
+            "left": 475.984375
+          },
+          "label": {
+            "x": 475.984375,
+            "y": 318,
+            "width": 48,
+            "height": 44,
+            "top": 318,
+            "right": 523.984375,
+            "bottom": 362,
+            "left": 475.984375
+          }
+        }
+      ],
+      "expected": "16/24/40/56/96 tracks;44/44/52/68/108 handles;4 width;targets>=48",
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "custom-mark-dedup",
+      "actual": 3,
+      "expected": 3,
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "custom-marks-do-not-resnap",
+      "actual": [
+        50
+      ],
+      "expected": [
+        50
+      ],
+      "pass": true
+    },
+    {
+      "browser": "webkit",
+      "id": "axe-static-visuals",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    }
+  ],
+  "console": [],
+  "failures": []
+}

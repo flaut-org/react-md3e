@@ -1,0 +1,48 @@
+{
+  url: 'http://127.0.0.1:3100/indicators?_rsc',
+  status: 200,
+  type: 'text/x-component',
+  size: 55875,
+  progressMarkers: 14,
+  names: [
+    { name: 'flat linear progress', present: true },
+    { name: 'wavy circular progress', present: true },
+    { name: 'Custom range', present: true }
+  ],
+  clientReferences: [
+    '3:I[39756,["$2"],"default"]',
+    '4:I[37457,["$2"],"default"]',
+    '12:I[97367,["$2"],"$11"]',
+    '15:I[97367,["$2"],"$14"]',
+    '18:I[68027,["$2"],"default",1]',
+    '22:I[97367,["$2"],"OutletBoundary"]',
+    '27:I[94208,["$2","$25","$26"],"IndicatorDemo"]',
+    '2b:I[22016,["$2","$25","$26"],""]'
+  ]
+} {
+  status: 200,
+  type: 'text/x-component',
+  markers: 2,
+  streamedTestId: true
+} [
+  {
+    engine: 'chromium',
+    features: { d: true, mask: true, composite: true },
+    overrides: {
+      rect: [Object],
+      color: 'rgb(0, 102, 51)',
+      active: 'rgb(0, 102, 51)',
+      track: 'rgb(120, 150, 180)'
+    }
+  },
+  {
+    engine: 'webkit',
+    features: { d: false, mask: true, composite: true },
+    overrides: {
+      rect: [Object],
+      color: 'rgb(0, 102, 51)',
+      active: 'rgb(0, 102, 51)',
+      track: 'rgb(120, 150, 180)'
+    }
+  }
+]

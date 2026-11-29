@@ -1,0 +1,221 @@
+{
+  "component": "DialogTitle",
+  "slug": "dialog-title",
+  "overall": "FAIL",
+  "discoverySavedAt": "2026-11-28T22:31:09.974Z",
+  "firstUiCheckAt": "2026-11-28T22:34:24.944Z",
+  "inventory": "initial-inventory.md",
+  "version": 1,
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "environment": {
+    "os": "macOS arm64",
+    "node": "26.13.1 via asdf exec",
+    "playwright": "1.64.1",
+    "browsers": {
+      "chromium": "156.0.8078.4",
+      "firefox": "157.0",
+      "webkit": "27.2"
+    },
+    "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+    "consumer": "Built @flaut-travel/react-md3e1.0.0-alpha.3; immutable harness-v1; built Storybook6106; production Next3100"
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": "DT-01 name/text/ID/remount/reopen passes; DT-04 native hidden fails (DT-F01).",
+      "artifacts": [
+        "test-results/ui-review/2026-11-28/dialog-title/report.md",
+        "test-results/ui-review/2026-11-28/dialog-title/raw/audit-v1.json"
+      ]
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": "Plain title click once/no close; hidden full-screen child remains pointer-activatable (DT-F01). Mid-motion rapid interruption not separately run for static title.",
+      "artifacts": [
+        "test-results/ui-review/2026-11-28/dialog-title/report.md",
+        "test-results/ui-review/2026-11-28/dialog-title/raw/audit-v1.json"
+      ]
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": "Viewed official/basic/icon/theme/localized/native-frame evidence; hidden title visible and enlarged long title clipped (DT-F01/02). No Figma/pixel parity claim.",
+      "artifacts": [
+        "test-results/ui-review/2026-11-28/dialog-title/report.md",
+        "test-results/ui-review/2026-11-28/dialog-title/raw/audit-v1.json"
+      ]
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "evidence": "Intrinsic title motion NOT APPLICABLE. Parent coupling normal132 paired samples/75 poses/no violations, but max50.200ms exceeds declared50ms; native entry/exit frames viewed. Reduced102 paired/max49.400ms/no violations passes scoped coupling.",
+      "artifacts": [
+        "test-results/ui-review/2026-11-28/dialog-title/report.md",
+        "test-results/ui-review/2026-11-28/dialog-title/raw/audit-v1.json"
+      ]
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": "Paper scroll keeps concise title y24 in all engines; enlarged long title overflows clipped parent (DT-F02).",
+      "artifacts": [
+        "test-results/ui-review/2026-11-28/dialog-title/report.md",
+        "test-results/ui-review/2026-11-28/dialog-title/raw/audit-v1.json"
+      ]
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": "33 modal-scoped axe scans had0 violations; heading/name/ref/decorative icon/manual semantics pass tested scope. Hidden heading exposure and enlarged text loss remain DT-F01/02. AT/physical screen reader UNVERIFIED.",
+      "artifacts": [
+        "test-results/ui-review/2026-11-28/dialog-title/report.md",
+        "test-results/ui-review/2026-11-28/dialog-title/raw/audit-v1.json"
+      ]
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "evidence": "Three engines: title initialFocus/tabindex=-1 works, Tab→first control; settled Shift+Tab wraps to Save; Escape returns opener; visible full-screen authored close Enter works. Chromium hidden-state tab sequence retained as narrow control, not broad parent keyboard signoff.",
+      "artifacts": [
+        "test-results/ui-review/2026-11-28/dialog-title/report.md",
+        "test-results/ui-review/2026-11-28/dialog-title/raw/audit-v1.json"
+      ]
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": "Chromium real emulated-touch320×740 has actual viewport320; title-text tap does not close; authored close tap closes once. Physical devices UNVERIFIED.",
+      "artifacts": [
+        "test-results/ui-review/2026-11-28/dialog-title/report.md",
+        "test-results/ui-review/2026-11-28/dialog-title/raw/audit-v1.json"
+      ]
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "evidence": "320px, CJK/Arabic, resize640×480 and200% concise controls exercised; long title clips after enlargement (DT-F02).",
+      "artifacts": [
+        "test-results/ui-review/2026-11-28/dialog-title/report.md",
+        "test-results/ui-review/2026-11-28/dialog-title/raw/audit-v1.json"
+      ]
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": "Default portal escapes180×100 overflow-hidden origin; nested name scopes correct; full-screen hidden cascade and parent/title overflow fail DT-F01/02. Other parts have separate owners.",
+      "artifacts": [
+        "test-results/ui-review/2026-11-28/dialog-title/report.md",
+        "test-results/ui-review/2026-11-28/dialog-title/raw/audit-v1.json"
+      ]
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidence": "Material light, Expressive dark/light and Chromium forced colors inspected; title contrast10.41–13.09:1, forced21:1; token fonts/insets/icon roles inherited. Arbitrary themes UNVERIFIED.",
+      "artifacts": [
+        "test-results/ui-review/2026-11-28/dialog-title/report.md",
+        "test-results/ui-review/2026-11-28/dialog-title/raw/audit-v1.json"
+      ]
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": "Arabic dark320px in all engines: right/start alignment, complete exposed name, readable wrapped title, no horizontal popup overflow. Actual Chromium image viewed.",
+      "artifacts": [
+        "test-results/ui-review/2026-11-28/dialog-title/report.md",
+        "test-results/ui-review/2026-11-28/dialog-title/raw/audit-v1.json"
+      ]
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "Production /dialog200: title mounts on open, valid registered ID and server content, no console/page errors; current Chromium evidence. Server portal HTML absence is documented.",
+      "artifacts": [
+        "test-results/ui-review/2026-11-28/dialog-title/report.md",
+        "test-results/ui-review/2026-11-28/dialog-title/raw/audit-v1.json"
+      ]
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": "Production /streaming supplies a24px Dark collection title with correct name/theme and no page errors; built browser/node title modules preserve use client. No independent server-only/no-JS title promise. Package-wide validation not rerun.",
+      "artifacts": [
+        "test-results/ui-review/2026-11-28/dialog-title/report.md",
+        "test-results/ui-review/2026-11-28/dialog-title/raw/audit-v1.json"
+      ]
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": "Chromium156.0.8078.4, Firefox157.0 and WebKit27.2 ran14 common cases each. Both confirmed defects reproduce in all. Firefox isolated CFFIXED_USER_HOME workaround used; native mobile OS UNVERIFIED.",
+      "artifacts": [
+        "test-results/ui-review/2026-11-28/dialog-title/report.md",
+        "test-results/ui-review/2026-11-28/dialog-title/raw/audit-v1.json"
+      ]
+    }
+  ],
+  "findingsCount": 2,
+  "newIssueCandidates": 1,
+  "sharedDefectContributions": 1,
+  "methodologyGaps": [
+    "Registry has no DialogTitle-specific requirements; source tests omit live title-ID/remount naming, native hidden variant controls, enlarged title overflow and actual title-parent intermediate spatial contracts.",
+    "Automated axe remained green for both visual/native-prop failures; attribute checks or green accessibility scans alone are inadequate.",
+    "An initial exception for aria-label was imprecise; W3C precedence/hidden-reference clarification is recorded after observation and affected scenarios rerun. No new defect claimed from standards-correct naming.",
+    "Normal-motion max-rAF-gap criterion failed by0.200ms; native video inspected and original inadequate result retained. No threshold changes or blanket motion PASS."
+  ],
+  "unverified": [
+    "Normal-motion coupled geometry remains UNVERIFIED under the original50ms sampling criterion despite zero sampled spatial violations and viewed native interpolation.",
+    "Physical touch, real assistive technology, Figma parity, non-macOS browsers and canonical Linux pixel baselines were not verified.",
+    "Rapid parent-motion interruption was not separately executed; DialogTitle has no intrinsic motion API. Parent Dialog audit owns comprehensive transition coverage.",
+    "Production SSR/RSC/streaming checks ran in Chromium only; harness is CSR, not production performance evidence.",
+    "Long full-screen header stress is outside MD3 recommended concise-header placement; recorded as a boundary, not a separate full-screen defect or arbitrary-content fit guarantee.",
+    "No implementation fixes or independent post-fix reruns performed; no baselines generated/approved; no GitHub actions from this owner."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/dialog-title/images/official-specs.png",
+    "test-results/ui-review/2026-11-28/dialog-title/images/chromium-storybook-icon.png",
+    "test-results/ui-review/2026-11-28/dialog-title/images/chromium-icon-scheme-dark-theme-expressive.png",
+    "test-results/ui-review/2026-11-28/dialog-title/images/chromium-mode-long-scale-2.png",
+    "test-results/ui-review/2026-11-28/dialog-title/images/chromium-mode-full-hidden.png",
+    "test-results/ui-review/2026-11-28/dialog-title/images/chromium-rtl-scheme-dark.png",
+    "test-results/ui-review/2026-11-28/dialog-title/images/native-no-preference-contact.png",
+    "test-results/ui-review/2026-11-28/dialog-title/images/native-reduce-contact.png",
+    "test-results/ui-review/2026-11-28/dialog-title/images/chromium-next-streaming-title.png",
+    "test-results/ui-review/2026-11-28/dialog-title/images/firefox-mode-long-scale-2.png",
+    "test-results/ui-review/2026-11-28/dialog-title/images/webkit-mode-full-hidden.png",
+    "test-results/ui-review/2026-11-28/dialog-title/images/webkit-icon-scheme-dark-theme-expressive.png",
+    "test-results/ui-review/2026-11-28/dialog-title/images/chromium-investigation-short-200-short.png",
+    "test-results/ui-review/2026-11-28/dialog-title/images/native-normal-entry-dense.png",
+    "test-results/ui-review/2026-11-28/dialog-title/images/native-normal-exit-dense.png",
+    "test-results/ui-review/2026-11-28/dialog-title/images/chromium-long-control-scale-1.png",
+    "test-results/ui-review/2026-11-28/dialog-title/images/chromium-mode-cjk.png",
+    "test-results/ui-review/2026-11-28/dialog-title/images/chromium-forced-colors.png"
+  ],
+  "executed": {
+    "mainCases": 45,
+    "discriminatingCases": 15,
+    "nameOracleReruns": 2,
+    "longControls": 2,
+    "axeScans": 33,
+    "axeViolations": 0,
+    "consoleErrors": 0
+  },
+  "references": {
+    "specs": "https://m3.material.io/components/dialogs/specs",
+    "guidelines": "https://m3.material.io/components/dialogs/guidelines",
+    "accessibility": "https://m3.material.io/components/dialogs/accessibility",
+    "hidden": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+    "resize": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+    "reflow": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+    "name": "https://www.w3.org/TR/accname-1.1/#mapping_additional_nd_te",
+    "api": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/dialog.md",
+    "tokens": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/DialogTokens.kt"
+  },
+  "reportedAt": "2026-11-28T22:43:59.809Z"
+}

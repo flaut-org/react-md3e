@@ -1,0 +1,106 @@
+{
+  "fieldsetProof": {
+    "native": "30",
+    "slider": "80",
+    "effectivelyDisabled": true,
+    "callbacks": [
+      {
+        "id": "fieldset-slider",
+        "phase": "change",
+        "type": "pointerdown",
+        "value": 80,
+        "index": 0,
+        "time": 191.9000000357628,
+        "prevented": false
+      },
+      {
+        "id": "fieldset-slider",
+        "phase": "commit",
+        "type": "pointerup",
+        "value": 80,
+        "time": 194.30000001192093,
+        "prevented": false
+      }
+    ],
+    "form": [
+      [
+        "legend-slider",
+        "30"
+      ],
+      [
+        "legend-native",
+        "30"
+      ],
+      [
+        "scalar",
+        "40"
+      ],
+      [
+        "interval",
+        "20"
+      ],
+      [
+        "interval",
+        "80"
+      ],
+      [
+        "controlled",
+        "30"
+      ],
+      [
+        "external",
+        "55"
+      ]
+    ]
+  },
+  "rtl": {
+    "direction": "rtl",
+    "data": "rtl"
+  },
+  "streaming": {
+    "value": "35",
+    "handle": {
+      "x": 390,
+      "y": 393.65625,
+      "width": 4,
+      "height": 44
+    }
+  },
+  "webkitEntry": "scalar",
+  "webkitExit": "after-scalar",
+  "webkitReverse": "before",
+  "webkitRangeHome": [
+    "20",
+    "30"
+  ],
+  "webkitRangeLowerEnd": [
+    "90",
+    "100"
+  ],
+  "boundaries": [
+    {
+      "file": "packages/react-md3e/dist/slider.js",
+      "firstLine": "import { Slider } from \"./components/slider/slider.component.js\";",
+      "cssImports": [],
+      "runtimeStyleInsertion": false
+    },
+    {
+      "file": "packages/react-md3e/dist/node/slider.js",
+      "firstLine": "import { Slider } from \"./components/slider/slider.component.js\";",
+      "cssImports": [],
+      "runtimeStyleInsertion": false
+    },
+    {
+      "file": "packages/react-md3e/dist/index.js",
+      "firstLine": "import { Button } from \"./components/button/button.component.js\";",
+      "cssImports": [],
+      "runtimeStyleInsertion": false
+    },
+    {
+      "file": "packages/react-md3e/dist/components/slider/slider.component.js",
+      "firstLine": "\"use client\";",
+      "cssImports": [],
+      "runtimeStyleInsertion": false
+    }
+  ]
+}

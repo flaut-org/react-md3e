@@ -1,0 +1,4577 @@
+{
+  "versions": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "results": [
+    {
+      "name": "Storybook selection",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": "- listbox \"Language\":\n  - option \"English\"\n  - option \"Español\"\n  - option \"Français\" [selected]\n  - option \"Deutsch\" [disabled]",
+      "at": "2026-11-28T22:03:18.534Z"
+    },
+    {
+      "name": "Root listbox, default spacing",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "tag": "UL",
+        "role": "listbox",
+        "name": "Audit choices",
+        "gap": "2px",
+        "padding": "8px 0px",
+        "listStyle": "none",
+        "rect": {
+          "x": 17,
+          "y": 156.71875,
+          "width": 598,
+          "height": 362,
+          "top": 156.71875,
+          "right": 615,
+          "bottom": 518.71875,
+          "left": 17
+        },
+        "children": [
+          {
+            "x": 17,
+            "y": 164.71875,
+            "width": 598,
+            "height": 56,
+            "top": 164.71875,
+            "right": 615,
+            "bottom": 220.71875,
+            "left": 17
+          },
+          {
+            "x": 17,
+            "y": 222.71875,
+            "width": 598,
+            "height": 56,
+            "top": 222.71875,
+            "right": 615,
+            "bottom": 278.71875,
+            "left": 17
+          },
+          {
+            "x": 17,
+            "y": 280.71875,
+            "width": 598,
+            "height": 56,
+            "top": 280.71875,
+            "right": 615,
+            "bottom": 336.71875,
+            "left": 17
+          },
+          {
+            "x": 17,
+            "y": 338.71875,
+            "width": 598,
+            "height": 56,
+            "top": 338.71875,
+            "right": 615,
+            "bottom": 394.71875,
+            "left": 17
+          },
+          {
+            "x": 17,
+            "y": 396.71875,
+            "width": 598,
+            "height": 56,
+            "top": 396.71875,
+            "right": 615,
+            "bottom": 452.71875,
+            "left": 17
+          },
+          {
+            "x": 17,
+            "y": 454.71875,
+            "width": 598,
+            "height": 56,
+            "top": 454.71875,
+            "right": 615,
+            "bottom": 510.71875,
+            "left": 17
+          }
+        ]
+      },
+      "at": "2026-11-28T22:03:18.824Z"
+    },
+    {
+      "name": "Entry selected",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Café",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:18.847Z"
+    },
+    {
+      "name": "Arrow skip disabled without selecting",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Alpha",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-alpha"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:18.851Z"
+    },
+    {
+      "name": "End reaches last",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Cedar",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cedar"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:18.854Z"
+    },
+    {
+      "name": "Accent typeahead",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Café",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:18.860Z"
+    },
+    {
+      "name": "Repeated typeahead cycle",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Canada",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-canada"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:18.862Z"
+    },
+    {
+      "name": "Space selects once",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Canada",
+        "selected": [
+          "row-canada"
+        ],
+        "stops": [
+          "row-canada"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "canada",
+              "at": 315.80000001192093
+            }
+          ],
+          "value": "canada",
+          "nativeClick": 1,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:18.869Z"
+    },
+    {
+      "name": "Single cannot clear repeated choice",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Canada",
+        "selected": [
+          "row-canada"
+        ],
+        "stops": [
+          "row-canada"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "canada",
+              "at": 315.80000001192093
+            }
+          ],
+          "value": "canada",
+          "nativeClick": 2,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:18.874Z"
+    },
+    {
+      "name": "Tab exits",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "after",
+        "activeName": "After list",
+        "selected": [
+          "row-canada"
+        ],
+        "stops": [
+          "row-canada"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "canada",
+              "at": 315.80000001192093
+            }
+          ],
+          "value": "canada",
+          "nativeClick": 2,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:18.876Z"
+    },
+    {
+      "name": "Reverse entry selected",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Canada",
+        "selected": [
+          "row-canada"
+        ],
+        "stops": [
+          "row-canada"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "canada",
+              "at": 315.80000001192093
+            }
+          ],
+          "value": "canada",
+          "nativeClick": 2,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:18.878Z"
+    },
+    {
+      "name": "Native ref root/events/class/data/style",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "refcheck",
+        "activeName": "Check ref",
+        "selected": [
+          "row-canada"
+        ],
+        "stops": [
+          "row-canada"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "canada",
+              "at": 315.80000001192093
+            },
+            {
+              "type": "ref",
+              "tag": "UL",
+              "instance": true
+            }
+          ],
+          "value": "canada",
+          "nativeClick": 2,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:18.913Z"
+    },
+    {
+      "name": "Axe host",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": [],
+      "at": "2026-11-28T22:03:19.180Z"
+    },
+    {
+      "name": "Multiple independent toggles",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Alpha",
+        "selected": [
+          "row-cafe",
+          "row-delta"
+        ],
+        "stops": [
+          "row-alpha"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": [
+                "alpha",
+                "cafe",
+                "delta"
+              ],
+              "at": 228
+            },
+            {
+              "type": "value",
+              "next": [
+                "cafe",
+                "delta"
+              ],
+              "at": 260.89999997615814
+            }
+          ],
+          "value": [
+            "cafe",
+            "delta"
+          ],
+          "nativeClick": 2,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:19.446Z"
+    },
+    {
+      "name": "Multiple semantics",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": "- listbox \"Audit choices\":\n  - option \"Alpha\"\n  - option \"Bravo\" [disabled]\n  - option \"Café\" [selected]\n  - option \"Canada\"\n  - option \"Delta\" [selected]\n  - option \"Cedar\"",
+      "at": "2026-11-28T22:03:19.451Z"
+    },
+    {
+      "name": "Frozen single",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe",
+          "row-delta"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "delta",
+              "at": 229.39999997615814
+            }
+          ],
+          "value": "cafe",
+          "nativeClick": 1,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:19.686Z"
+    },
+    {
+      "name": "Frozen multiple",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta",
+        "selected": [
+          "row-alpha",
+          "row-cafe"
+        ],
+        "stops": [
+          "row-delta"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": [
+                "alpha",
+                "cafe",
+                "delta"
+              ],
+              "at": 228
+            }
+          ],
+          "value": [
+            "alpha",
+            "cafe"
+          ],
+          "nativeClick": 1,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:19.919Z"
+    },
+    {
+      "name": "ReadOnly focusable nonmutating",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Cedar",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cedar"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 2,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:20.190Z"
+    },
+    {
+      "name": "Disabled group skips entry",
+      "engine": "chromium",
+      "status": "FAIL",
+      "actual": {
+        "active": "after",
+        "activeName": "After list",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-alpha"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:20.421Z"
+    },
+    {
+      "name": "Disabled selected entry first enabled",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Alpha",
+        "selected": [
+          "row-bravo"
+        ],
+        "stops": [
+          "row-alpha"
+        ],
+        "audit": {
+          "events": [],
+          "value": "bravo",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:20.634Z"
+    },
+    {
+      "name": "All disabled skips",
+      "engine": "chromium",
+      "status": "FAIL",
+      "actual": {
+        "active": "after",
+        "activeName": "After list",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-alpha"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:20.866Z"
+    },
+    {
+      "name": "Filtered value retained",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "filter",
+        "activeName": "Filter selected",
+        "selected": [],
+        "stops": [
+          "row-alpha"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:21.101Z"
+    },
+    {
+      "name": "Restored selected entry",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Café",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:21.166Z"
+    },
+    {
+      "name": "Programmatic selected entry",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta",
+        "selected": [
+          "row-delta"
+        ],
+        "stops": [
+          "row-delta"
+        ],
+        "audit": {
+          "events": [],
+          "value": "delta",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:21.234Z"
+    },
+    {
+      "name": "Reordered selected entry",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta",
+        "selected": [
+          "row-delta"
+        ],
+        "stops": [
+          "row-delta"
+        ],
+        "audit": {
+          "events": [],
+          "value": "delta",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "cedar",
+            "delta",
+            "canada",
+            "cafe",
+            "bravo",
+            "alpha"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:21.298Z"
+    },
+    {
+      "name": "Empty retains value no option stops",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "empty",
+        "activeName": "Empty items",
+        "selected": [],
+        "stops": [],
+        "audit": {
+          "events": [],
+          "value": "delta",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": []
+        }
+      },
+      "at": "2026-11-28T22:03:21.333Z"
+    },
+    {
+      "name": "Repopulated selected entry",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta",
+        "selected": [
+          "row-delta"
+        ],
+        "stops": [
+          "row-delta"
+        ],
+        "audit": {
+          "events": [],
+          "value": "delta",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:21.398Z"
+    },
+    {
+      "name": "Static native semantics standard no-padding",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "role": null,
+        "tag": "UL",
+        "children": [
+          "LI",
+          "LI",
+          "LI",
+          "LI",
+          "LI",
+          "LI"
+        ],
+        "gap": "0px",
+        "padding": "0px"
+      },
+      "at": "2026-11-28T22:03:21.629Z"
+    },
+    {
+      "name": "Singleton entry and outer corners",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "s": {
+          "active": "",
+          "activeName": "Alpha",
+          "selected": [],
+          "stops": [
+            "row-alpha"
+          ],
+          "audit": {
+            "events": [],
+            "value": null,
+            "nativeClick": 0,
+            "refInstance": false,
+            "version": "v1",
+            "scheme": "light",
+            "direction": "ltr",
+            "items": [
+              "alpha"
+            ]
+          }
+        },
+        "radius": "16px"
+      },
+      "at": "2026-11-28T22:03:21.851Z"
+    },
+    {
+      "name": "Initially empty group skipped",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "after",
+        "activeName": "After list",
+        "selected": [],
+        "stops": [],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": []
+        }
+      },
+      "at": "2026-11-28T22:03:22.063Z"
+    },
+    {
+      "name": "Empty to populated entry",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Café",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:22.130Z"
+    },
+    {
+      "name": "Narrow RTL boxes contained",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "innerWidth": 390,
+        "clientWidth": 390,
+        "documentWidth": 390,
+        "host": {
+          "x": 134,
+          "y": -801.28125,
+          "width": 240,
+          "height": 1636,
+          "top": -801.28125,
+          "right": 374,
+          "bottom": 834.71875,
+          "left": 134
+        },
+        "list": {
+          "x": 135,
+          "y": -800.28125,
+          "width": 238,
+          "height": 1634,
+          "top": -800.28125,
+          "right": 373,
+          "bottom": 833.71875,
+          "left": 135
+        },
+        "rows": [
+          {
+            "id": "row-alpha",
+            "rect": {
+              "x": 135,
+              "y": -792.28125,
+              "width": 238,
+              "height": 268,
+              "top": -792.28125,
+              "right": 373,
+              "bottom": -524.28125,
+              "left": 135
+            },
+            "scroll": 238,
+            "client": 238,
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(234, 227, 239)",
+            "dir": "rtl"
+          },
+          {
+            "id": "row-bravo",
+            "rect": {
+              "x": 135,
+              "y": -522.28125,
+              "width": 238,
+              "height": 268,
+              "top": -522.28125,
+              "right": 373,
+              "bottom": -254.28125,
+              "left": 135
+            },
+            "scroll": 238,
+            "client": 238,
+            "background": "color(srgb 0.917647 0.890196 0.937255 / 0.1)",
+            "color": "color(srgb 0.917647 0.890196 0.937255 / 0.38)",
+            "dir": "rtl"
+          },
+          {
+            "id": "row-cafe",
+            "rect": {
+              "x": 135,
+              "y": -252.28125,
+              "width": 238,
+              "height": 268,
+              "top": -252.28125,
+              "right": 373,
+              "bottom": 15.71875,
+              "left": 135
+            },
+            "scroll": 238,
+            "client": 238,
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(234, 227, 239)",
+            "dir": "rtl"
+          },
+          {
+            "id": "row-canada",
+            "rect": {
+              "x": 135,
+              "y": 17.71875,
+              "width": 238,
+              "height": 268,
+              "top": 17.71875,
+              "right": 373,
+              "bottom": 285.71875,
+              "left": 135
+            },
+            "scroll": 238,
+            "client": 238,
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(234, 227, 239)",
+            "dir": "rtl"
+          },
+          {
+            "id": "row-delta",
+            "rect": {
+              "x": 135,
+              "y": 287.71875,
+              "width": 238,
+              "height": 268,
+              "top": 287.71875,
+              "right": 373,
+              "bottom": 555.71875,
+              "left": 135
+            },
+            "scroll": 238,
+            "client": 238,
+            "background": "rgb(62, 56, 76)",
+            "color": "rgb(196, 187, 212)",
+            "dir": "rtl"
+          },
+          {
+            "id": "row-cedar",
+            "rect": {
+              "x": 135,
+              "y": 557.71875,
+              "width": 238,
+              "height": 268,
+              "top": 557.71875,
+              "right": 373,
+              "bottom": 825.71875,
+              "left": 135
+            },
+            "scroll": 238,
+            "client": 238,
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(234, 227, 239)",
+            "dir": "rtl"
+          }
+        ],
+        "main": {
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(234, 227, 239)"
+        }
+      },
+      "at": "2026-11-28T22:03:22.775Z"
+    },
+    {
+      "name": "Resize preserves value",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta — A carefully planned journey through the countryside with comfortable connections and flexible arrival timesSupporting details remain readable when the list is narrow or the text size is enlarged.",
+        "selected": [
+          "row-delta"
+        ],
+        "stops": [
+          "row-cafe",
+          "row-delta"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "delta",
+              "at": 228.80000001192093
+            }
+          ],
+          "value": "delta",
+          "nativeClick": 1,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "dark",
+          "direction": "rtl",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:22.852Z"
+    },
+    {
+      "name": "200 percent typography no page overflow",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "root": 320,
+        "viewport": 320,
+        "list": {
+          "x": 17,
+          "y": -4435.5625,
+          "width": 238,
+          "height": 6386,
+          "top": -4435.5625,
+          "right": 255,
+          "bottom": 1950.4375,
+          "left": 17
+        },
+        "host": {
+          "x": 16,
+          "y": -4436.5625,
+          "width": 240,
+          "height": 6388,
+          "top": -4436.5625,
+          "right": 256,
+          "bottom": 1951.4375,
+          "left": 16
+        },
+        "font": "32px"
+      },
+      "at": "2026-11-28T22:03:23.164Z"
+    },
+    {
+      "name": "Native hidden presentation preserved",
+      "engine": "chromium",
+      "status": "FAIL",
+      "actual": {
+        "native-hidden": {
+          "hidden": true,
+          "display": "none",
+          "rects": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "focusable": 1
+        },
+        "static-hidden": {
+          "hidden": true,
+          "display": "flex",
+          "rects": 1,
+          "rect": {
+            "x": 16,
+            "y": 648.515625,
+            "width": 968,
+            "height": 72,
+            "top": 648.515625,
+            "right": 984,
+            "bottom": 720.515625,
+            "left": 16
+          },
+          "focusable": 1
+        },
+        "selection-hidden": {
+          "hidden": true,
+          "display": "flex",
+          "rects": 1,
+          "rect": {
+            "x": 16,
+            "y": 766.046875,
+            "width": 968,
+            "height": 130,
+            "top": 766.046875,
+            "right": 984,
+            "bottom": 896.046875,
+            "left": 16
+          },
+          "focusable": 1
+        }
+      },
+      "at": "2026-11-28T22:03:23.377Z"
+    },
+    {
+      "name": "Application selection not reset by native form",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": "- listbox \"Form choices\":\n  - option \"Form Alpha\"\n  - option \"Form Beta\" [selected]\n- button \"Submit form\"\n- button \"Reset form\"",
+      "at": "2026-11-28T22:03:23.518Z"
+    },
+    {
+      "name": "Option Enter does not submit form",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Form Alpha",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "form-value",
+              "next": "b"
+            },
+            {
+              "type": "reset"
+            },
+            {
+              "type": "form-value",
+              "next": "a"
+            }
+          ],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:23.528Z"
+    },
+    {
+      "name": "Inert root removed from navigation",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "after",
+        "activeName": "After list",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:23.758Z"
+    },
+    {
+      "name": "Keyboard reveals scrolling option",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "scroll": 224,
+        "active": "Cedar",
+        "r": {
+          "x": 17,
+          "y": 230.71875,
+          "width": 598,
+          "height": 56,
+          "top": 230.71875,
+          "right": 615,
+          "bottom": 286.71875,
+          "left": 17
+        },
+        "b": {
+          "x": 16,
+          "y": 155.71875,
+          "width": 600,
+          "height": 140,
+          "top": 155.71875,
+          "right": 616,
+          "bottom": 295.71875,
+          "left": 16
+        },
+        "hit": "Cedar"
+      },
+      "at": "2026-11-28T22:03:23.988Z"
+    },
+    {
+      "name": "Nested selection independent",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Nested Delta",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:24.245Z"
+    },
+    {
+      "name": "Nested overlay List remains usable",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": "- listbox \"Popover choices\":\n  - option \"Popover Alpha\" [selected]\n  - option \"Popover Beta\" [selected]",
+      "at": "2026-11-28T22:03:26.175Z"
+    },
+    {
+      "name": "Closing overlay preserves outside List",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "close-dialog",
+        "activeName": "Done",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:26.244Z"
+    },
+    {
+      "name": "Dark root/theme nontransparent row contrast review",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "theme": "<div dir=\"ltr\" class=\"t18l6vzx\" data-md3-theme=\"\" data-color-scheme=\"dark\"><main data-harness-version=\"v1\"><h1>List audit consumer</h1><div class=\"con",
+        "main": "rgb(15, 13, 18)",
+        "root": "rgba(0, 0, 0, 0)",
+        "rows": [
+          {
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(234, 227, 239)",
+            "primary": "rgb(234, 227, 239)",
+            "style": null
+          },
+          {
+            "background": "color(srgb 0.917647 0.890196 0.937255 / 0.1)",
+            "color": "color(srgb 0.917647 0.890196 0.937255 / 0.38)",
+            "primary": "color(srgb 0.917647 0.890196 0.937255 / 0.38)",
+            "style": null
+          },
+          {
+            "background": "rgb(62, 56, 76)",
+            "color": "rgb(196, 187, 212)",
+            "primary": "rgb(196, 187, 212)",
+            "style": null
+          },
+          {
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(234, 227, 239)",
+            "primary": "rgb(234, 227, 239)",
+            "style": null
+          },
+          {
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(234, 227, 239)",
+            "primary": "rgb(234, 227, 239)",
+            "style": null
+          },
+          {
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(234, 227, 239)",
+            "primary": "rgb(234, 227, 239)",
+            "style": null
+          }
+        ]
+      },
+      "at": "2026-11-28T22:03:26.913Z"
+    },
+    {
+      "name": "Rapid multiple parity and event count",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta",
+        "selected": [
+          "row-alpha",
+          "row-cafe"
+        ],
+        "stops": [
+          "row-delta"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": [
+                "alpha",
+                "cafe",
+                "delta"
+              ],
+              "at": 250.10000002384186
+            },
+            {
+              "type": "value",
+              "next": [
+                "alpha",
+                "cafe"
+              ],
+              "at": 299.9000000357628
+            },
+            {
+              "type": "value",
+              "next": [
+                "alpha",
+                "cafe",
+                "delta"
+              ],
+              "at": 350
+            },
+            {
+              "type": "value",
+              "next": [
+                "alpha",
+                "cafe"
+              ],
+              "at": 400.5
+            },
+            {
+              "type": "value",
+              "next": [
+                "alpha",
+                "cafe",
+                "delta"
+              ],
+              "at": 450
+            },
+            {
+              "type": "value",
+              "next": [
+                "alpha",
+                "cafe"
+              ],
+              "at": 500.7000000476837
+            },
+            {
+              "type": "value",
+              "next": [
+                "alpha",
+                "cafe",
+                "delta"
+              ],
+              "at": 549.9000000357628
+            },
+            {
+              "type": "value",
+              "next": [
+                "alpha",
+                "cafe"
+              ],
+              "at": 598.4000000357628
+            },
+            {
+              "type": "value",
+              "next": [
+                "alpha",
+                "cafe",
+                "delta"
+              ],
+              "at": 648.5
+            },
+            {
+              "type": "value",
+              "next": [
+                "alpha",
+                "cafe"
+              ],
+              "at": 698.1000000238419
+            }
+          ],
+          "value": [
+            "alpha",
+            "cafe"
+          ],
+          "nativeClick": 10,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:27.616Z"
+    },
+    {
+      "name": "Forced colors selected semantics",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": "- listbox \"Audit choices\":\n  - option \"Alpha\" [selected]\n  - option \"Bravo\" [disabled]\n  - option \"Café\" [selected]\n  - option \"Canada\"\n  - option \"Delta\"\n  - option \"Cedar\"",
+      "at": "2026-11-28T22:03:27.655Z"
+    },
+    {
+      "name": "Production hydrated selection",
+      "engine": "chromium",
+      "status": "PASS",
+      "actual": "- listbox \"Default language\":\n  - option \"English\"\n  - option \"Español\" [selected]\n  - option \"Français\"\n  - option \"Deutsch\" [disabled]",
+      "at": "2026-11-28T22:03:27.763Z"
+    },
+    {
+      "name": "Server static List styled without JS",
+      "engine": "chromium",
+      "status": "FAIL",
+      "actual": {
+        "tag": "UL",
+        "padding": "0px",
+        "rows": [
+          {
+            "tag": "LI",
+            "height": 56
+          },
+          {
+            "tag": "LI",
+            "height": 72
+          },
+          {
+            "tag": "LI",
+            "height": 88
+          }
+        ]
+      },
+      "at": "2026-11-28T22:03:27.870Z"
+    },
+    {
+      "name": "Root listbox, default spacing",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "tag": "UL",
+        "role": "listbox",
+        "name": "Audit choices",
+        "gap": "2px",
+        "padding": "8px 0px",
+        "listStyle": "none",
+        "rect": {
+          "x": 17,
+          "y": 156.6999969482422,
+          "width": 598,
+          "height": 362,
+          "top": 156.6999969482422,
+          "right": 615,
+          "bottom": 518.6999969482422,
+          "left": 17
+        },
+        "children": [
+          {
+            "x": 17,
+            "y": 164.6999969482422,
+            "width": 598,
+            "height": 56,
+            "top": 164.6999969482422,
+            "right": 615,
+            "bottom": 220.6999969482422,
+            "left": 17
+          },
+          {
+            "x": 17,
+            "y": 222.6999969482422,
+            "width": 598,
+            "height": 56,
+            "top": 222.6999969482422,
+            "right": 615,
+            "bottom": 278.6999969482422,
+            "left": 17
+          },
+          {
+            "x": 17,
+            "y": 280.70001220703125,
+            "width": 598,
+            "height": 56,
+            "top": 280.70001220703125,
+            "right": 615,
+            "bottom": 336.70001220703125,
+            "left": 17
+          },
+          {
+            "x": 17,
+            "y": 338.70001220703125,
+            "width": 598,
+            "height": 56,
+            "top": 338.70001220703125,
+            "right": 615,
+            "bottom": 394.70001220703125,
+            "left": 17
+          },
+          {
+            "x": 17,
+            "y": 396.70001220703125,
+            "width": 598,
+            "height": 56,
+            "top": 396.70001220703125,
+            "right": 615,
+            "bottom": 452.70001220703125,
+            "left": 17
+          },
+          {
+            "x": 17,
+            "y": 454.70001220703125,
+            "width": 598,
+            "height": 56,
+            "top": 454.70001220703125,
+            "right": 615,
+            "bottom": 510.70001220703125,
+            "left": 17
+          }
+        ]
+      },
+      "at": "2026-11-28T22:03:29.402Z"
+    },
+    {
+      "name": "Entry selected",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Café",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:29.440Z"
+    },
+    {
+      "name": "Arrow skip disabled without selecting",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Alpha",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-alpha"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:29.445Z"
+    },
+    {
+      "name": "End reaches last",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Cedar",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cedar"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:29.448Z"
+    },
+    {
+      "name": "Accent typeahead",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Café",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:29.454Z"
+    },
+    {
+      "name": "Repeated typeahead cycle",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Canada",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-canada"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:29.457Z"
+    },
+    {
+      "name": "Space selects once",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Canada",
+        "selected": [
+          "row-canada"
+        ],
+        "stops": [
+          "row-canada"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "canada",
+              "at": 581
+            }
+          ],
+          "value": "canada",
+          "nativeClick": 1,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:29.463Z"
+    },
+    {
+      "name": "Single cannot clear repeated choice",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Canada",
+        "selected": [
+          "row-canada"
+        ],
+        "stops": [
+          "row-canada"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "canada",
+              "at": 581
+            }
+          ],
+          "value": "canada",
+          "nativeClick": 2,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:29.466Z"
+    },
+    {
+      "name": "Tab exits",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "after",
+        "activeName": "After list",
+        "selected": [
+          "row-canada"
+        ],
+        "stops": [
+          "row-canada"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "canada",
+              "at": 581
+            }
+          ],
+          "value": "canada",
+          "nativeClick": 2,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:29.468Z"
+    },
+    {
+      "name": "Reverse entry selected",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Canada",
+        "selected": [
+          "row-canada"
+        ],
+        "stops": [
+          "row-canada"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "canada",
+              "at": 581
+            }
+          ],
+          "value": "canada",
+          "nativeClick": 2,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:29.475Z"
+    },
+    {
+      "name": "Native ref root/events/class/data/style",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "refcheck",
+        "activeName": "Check ref",
+        "selected": [
+          "row-canada"
+        ],
+        "stops": [
+          "row-canada"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "canada",
+              "at": 581
+            },
+            {
+              "type": "ref",
+              "tag": "UL",
+              "instance": true
+            }
+          ],
+          "value": "canada",
+          "nativeClick": 2,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:29.514Z"
+    },
+    {
+      "name": "Axe host",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": [],
+      "at": "2026-11-28T22:03:29.883Z"
+    },
+    {
+      "name": "Multiple independent toggles",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Alpha",
+        "selected": [
+          "row-cafe",
+          "row-delta"
+        ],
+        "stops": [
+          "row-alpha"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": [
+                "alpha",
+                "cafe",
+                "delta"
+              ],
+              "at": 385
+            },
+            {
+              "type": "value",
+              "next": [
+                "cafe",
+                "delta"
+              ],
+              "at": 416
+            }
+          ],
+          "value": [
+            "cafe",
+            "delta"
+          ],
+          "nativeClick": 2,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:30.312Z"
+    },
+    {
+      "name": "Multiple semantics",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": "- listbox \"Audit choices\":\n  - option \"Alpha\"\n  - option \"Bravo\" [disabled]\n  - option \"Café\" [selected]\n  - option \"Canada\"\n  - option \"Delta\" [selected]\n  - option \"Cedar\"",
+      "at": "2026-11-28T22:03:30.321Z"
+    },
+    {
+      "name": "Frozen single",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe",
+          "row-delta"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "delta",
+              "at": 388
+            }
+          ],
+          "value": "cafe",
+          "nativeClick": 1,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:30.715Z"
+    },
+    {
+      "name": "Frozen multiple",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta",
+        "selected": [
+          "row-alpha",
+          "row-cafe"
+        ],
+        "stops": [
+          "row-delta"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": [
+                "alpha",
+                "cafe",
+                "delta"
+              ],
+              "at": 401
+            }
+          ],
+          "value": [
+            "alpha",
+            "cafe"
+          ],
+          "nativeClick": 1,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:31.123Z"
+    },
+    {
+      "name": "ReadOnly focusable nonmutating",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Cedar",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cedar"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 2,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:31.552Z"
+    },
+    {
+      "name": "Disabled group skips entry",
+      "engine": "firefox",
+      "status": "FAIL",
+      "actual": {
+        "active": "after",
+        "activeName": "After list",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-alpha"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:31.947Z"
+    },
+    {
+      "name": "Disabled selected entry first enabled",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Alpha",
+        "selected": [
+          "row-bravo"
+        ],
+        "stops": [
+          "row-alpha"
+        ],
+        "audit": {
+          "events": [],
+          "value": "bravo",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:32.360Z"
+    },
+    {
+      "name": "All disabled skips",
+      "engine": "firefox",
+      "status": "FAIL",
+      "actual": {
+        "active": "after",
+        "activeName": "After list",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-alpha"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:32.765Z"
+    },
+    {
+      "name": "Filtered value retained",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "filter",
+        "activeName": "Filter selected",
+        "selected": [],
+        "stops": [
+          "row-alpha"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:33.153Z"
+    },
+    {
+      "name": "Restored selected entry",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Café",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:33.216Z"
+    },
+    {
+      "name": "Programmatic selected entry",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta",
+        "selected": [
+          "row-delta"
+        ],
+        "stops": [
+          "row-delta"
+        ],
+        "audit": {
+          "events": [],
+          "value": "delta",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:33.283Z"
+    },
+    {
+      "name": "Reordered selected entry",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta",
+        "selected": [
+          "row-delta"
+        ],
+        "stops": [
+          "row-delta"
+        ],
+        "audit": {
+          "events": [],
+          "value": "delta",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "cedar",
+            "delta",
+            "canada",
+            "cafe",
+            "bravo",
+            "alpha"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:33.348Z"
+    },
+    {
+      "name": "Empty retains value no option stops",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "empty",
+        "activeName": "Empty items",
+        "selected": [],
+        "stops": [],
+        "audit": {
+          "events": [],
+          "value": "delta",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": []
+        }
+      },
+      "at": "2026-11-28T22:03:33.373Z"
+    },
+    {
+      "name": "Repopulated selected entry",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta",
+        "selected": [
+          "row-delta"
+        ],
+        "stops": [
+          "row-delta"
+        ],
+        "audit": {
+          "events": [],
+          "value": "delta",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:33.431Z"
+    },
+    {
+      "name": "Static native semantics standard no-padding",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "role": null,
+        "tag": "UL",
+        "children": [
+          "LI",
+          "LI",
+          "LI",
+          "LI",
+          "LI",
+          "LI"
+        ],
+        "gap": "0px",
+        "padding": "0px"
+      },
+      "at": "2026-11-28T22:03:33.808Z"
+    },
+    {
+      "name": "Singleton entry and outer corners",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "s": {
+          "active": "",
+          "activeName": "Alpha",
+          "selected": [],
+          "stops": [
+            "row-alpha"
+          ],
+          "audit": {
+            "events": [],
+            "value": null,
+            "nativeClick": 0,
+            "refInstance": false,
+            "version": "v1",
+            "scheme": "light",
+            "direction": "ltr",
+            "items": [
+              "alpha"
+            ]
+          }
+        },
+        "radius": "16px"
+      },
+      "at": "2026-11-28T22:03:34.205Z"
+    },
+    {
+      "name": "Initially empty group skipped",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "after",
+        "activeName": "After list",
+        "selected": [],
+        "stops": [],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": []
+        }
+      },
+      "at": "2026-11-28T22:03:34.589Z"
+    },
+    {
+      "name": "Empty to populated entry",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Café",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:34.666Z"
+    },
+    {
+      "name": "Narrow RTL boxes contained",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "innerWidth": 390,
+        "clientWidth": 390,
+        "documentWidth": 390,
+        "host": {
+          "x": 134,
+          "y": -801.2999877929688,
+          "width": 240,
+          "height": 1636,
+          "top": -801.2999877929688,
+          "right": 374,
+          "bottom": 834.7000122070312,
+          "left": 134
+        },
+        "list": {
+          "x": 135,
+          "y": -800.2999877929688,
+          "width": 238,
+          "height": 1634,
+          "top": -800.2999877929688,
+          "right": 373,
+          "bottom": 833.7000122070312,
+          "left": 135
+        },
+        "rows": [
+          {
+            "id": "row-alpha",
+            "rect": {
+              "x": 135,
+              "y": -792.2999877929688,
+              "width": 238,
+              "height": 268,
+              "top": -792.2999877929688,
+              "right": 373,
+              "bottom": -524.2999877929688,
+              "left": 135
+            },
+            "scroll": 238,
+            "client": 238,
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(234, 227, 239)",
+            "dir": "rtl"
+          },
+          {
+            "id": "row-bravo",
+            "rect": {
+              "x": 135,
+              "y": -522.2999877929688,
+              "width": 238,
+              "height": 268,
+              "top": -522.2999877929688,
+              "right": 373,
+              "bottom": -254.29998779296875,
+              "left": 135
+            },
+            "scroll": 238,
+            "client": 238,
+            "background": "color(srgb 0.917647 0.890196 0.937255 / 0.1)",
+            "color": "color(srgb 0.917647 0.890196 0.937255 / 0.38)",
+            "dir": "rtl"
+          },
+          {
+            "id": "row-cafe",
+            "rect": {
+              "x": 135,
+              "y": -252.3000030517578,
+              "width": 238,
+              "height": 268,
+              "top": -252.3000030517578,
+              "right": 373,
+              "bottom": 15.699996948242188,
+              "left": 135
+            },
+            "scroll": 238,
+            "client": 238,
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(234, 227, 239)",
+            "dir": "rtl"
+          },
+          {
+            "id": "row-canada",
+            "rect": {
+              "x": 135,
+              "y": 17.699996948242188,
+              "width": 238,
+              "height": 268,
+              "top": 17.699996948242188,
+              "right": 373,
+              "bottom": 285.6999969482422,
+              "left": 135
+            },
+            "scroll": 238,
+            "client": 238,
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(234, 227, 239)",
+            "dir": "rtl"
+          },
+          {
+            "id": "row-delta",
+            "rect": {
+              "x": 135,
+              "y": 287.70001220703125,
+              "width": 238,
+              "height": 268,
+              "top": 287.70001220703125,
+              "right": 373,
+              "bottom": 555.7000122070312,
+              "left": 135
+            },
+            "scroll": 238,
+            "client": 238,
+            "background": "rgb(62, 56, 76)",
+            "color": "rgb(196, 187, 212)",
+            "dir": "rtl"
+          },
+          {
+            "id": "row-cedar",
+            "rect": {
+              "x": 135,
+              "y": 557.7000122070312,
+              "width": 238,
+              "height": 268,
+              "top": 557.7000122070312,
+              "right": 373,
+              "bottom": 825.7000122070312,
+              "left": 135
+            },
+            "scroll": 238,
+            "client": 238,
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(234, 227, 239)",
+            "dir": "rtl"
+          }
+        ],
+        "main": {
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(234, 227, 239)"
+        }
+      },
+      "at": "2026-11-28T22:03:35.476Z"
+    },
+    {
+      "name": "Resize preserves value",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta — A carefully planned journey through the countryside with comfortable connections and flexible arrival timesSupporting details remain readable when the list is narrow or the text size is enlarged.",
+        "selected": [
+          "row-delta"
+        ],
+        "stops": [
+          "row-cafe",
+          "row-delta"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "delta",
+              "at": 385
+            }
+          ],
+          "value": "delta",
+          "nativeClick": 1,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "dark",
+          "direction": "rtl",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:35.494Z"
+    },
+    {
+      "name": "200 percent typography no page overflow",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "root": 320,
+        "viewport": 320,
+        "list": {
+          "x": 17,
+          "y": -4436,
+          "width": 238,
+          "height": 6386,
+          "top": -4436,
+          "right": 255,
+          "bottom": 1950,
+          "left": 17
+        },
+        "host": {
+          "x": 16,
+          "y": -4437,
+          "width": 240,
+          "height": 6388,
+          "top": -4437,
+          "right": 256,
+          "bottom": 1951,
+          "left": 16
+        },
+        "font": "32px"
+      },
+      "at": "2026-11-28T22:03:35.876Z"
+    },
+    {
+      "name": "Native hidden presentation preserved",
+      "engine": "firefox",
+      "status": "FAIL",
+      "actual": {
+        "native-hidden": {
+          "hidden": true,
+          "display": "none",
+          "rects": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "focusable": 1
+        },
+        "static-hidden": {
+          "hidden": true,
+          "display": "flex",
+          "rects": 1,
+          "rect": {
+            "x": 16,
+            "y": 649.5499877929688,
+            "width": 968,
+            "height": 72,
+            "top": 649.5499877929688,
+            "right": 984,
+            "bottom": 721.5499877929688,
+            "left": 16
+          },
+          "focusable": 1
+        },
+        "selection-hidden": {
+          "hidden": true,
+          "display": "flex",
+          "rects": 1,
+          "rect": {
+            "x": 16,
+            "y": 767.11669921875,
+            "width": 968,
+            "height": 130,
+            "top": 767.11669921875,
+            "right": 984,
+            "bottom": 897.11669921875,
+            "left": 16
+          },
+          "focusable": 1
+        }
+      },
+      "at": "2026-11-28T22:03:36.255Z"
+    },
+    {
+      "name": "Application selection not reset by native form",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": "- listbox \"Form choices\":\n  - option \"Form Alpha\"\n  - option \"Form Beta\" [selected]\n- button \"Submit form\"\n- button \"Reset form\"",
+      "at": "2026-11-28T22:03:36.343Z"
+    },
+    {
+      "name": "Option Enter does not submit form",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Form Alpha",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "form-value",
+              "next": "b"
+            },
+            {
+              "type": "reset"
+            },
+            {
+              "type": "form-value",
+              "next": "a"
+            }
+          ],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:36.356Z"
+    },
+    {
+      "name": "Inert root removed from navigation",
+      "engine": "firefox",
+      "status": "PASS",
+      "actual": {
+        "active": "after",
+        "activeName": "After list",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:36.768Z"
+    },
+    {
+      "name": "Root listbox, default spacing",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "tag": "UL",
+        "role": "listbox",
+        "name": "Audit choices",
+        "gap": "2px",
+        "padding": "8px 0px",
+        "listStyle": "none",
+        "rect": {
+          "x": 17,
+          "y": 153.71875,
+          "width": 598,
+          "height": 362,
+          "top": 153.71875,
+          "right": 615,
+          "bottom": 515.71875,
+          "left": 17
+        },
+        "children": [
+          {
+            "x": 17,
+            "y": 161.71875,
+            "width": 598,
+            "height": 56,
+            "top": 161.71875,
+            "right": 615,
+            "bottom": 217.71875,
+            "left": 17
+          },
+          {
+            "x": 17,
+            "y": 219.71875,
+            "width": 598,
+            "height": 56,
+            "top": 219.71875,
+            "right": 615,
+            "bottom": 275.71875,
+            "left": 17
+          },
+          {
+            "x": 17,
+            "y": 277.71875,
+            "width": 598,
+            "height": 56,
+            "top": 277.71875,
+            "right": 615,
+            "bottom": 333.71875,
+            "left": 17
+          },
+          {
+            "x": 17,
+            "y": 335.71875,
+            "width": 598,
+            "height": 56,
+            "top": 335.71875,
+            "right": 615,
+            "bottom": 391.71875,
+            "left": 17
+          },
+          {
+            "x": 17,
+            "y": 393.71875,
+            "width": 598,
+            "height": 56,
+            "top": 393.71875,
+            "right": 615,
+            "bottom": 449.71875,
+            "left": 17
+          },
+          {
+            "x": 17,
+            "y": 451.71875,
+            "width": 598,
+            "height": 56,
+            "top": 451.71875,
+            "right": 615,
+            "bottom": 507.71875,
+            "left": 17
+          }
+        ]
+      },
+      "at": "2026-11-28T22:03:38.033Z"
+    },
+    {
+      "name": "Entry selected",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Café",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:38.063Z"
+    },
+    {
+      "name": "Arrow skip disabled without selecting",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Alpha",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-alpha"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:38.068Z"
+    },
+    {
+      "name": "End reaches last",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Cedar",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cedar"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:38.071Z"
+    },
+    {
+      "name": "Accent typeahead",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Café",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:38.074Z"
+    },
+    {
+      "name": "Repeated typeahead cycle",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Canada",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-canada"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:38.077Z"
+    },
+    {
+      "name": "Space selects once",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Canada",
+        "selected": [
+          "row-canada"
+        ],
+        "stops": [
+          "row-canada"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "canada",
+              "at": 532
+            }
+          ],
+          "value": "canada",
+          "nativeClick": 1,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:38.084Z"
+    },
+    {
+      "name": "Single cannot clear repeated choice",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Canada",
+        "selected": [
+          "row-canada"
+        ],
+        "stops": [
+          "row-canada"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "canada",
+              "at": 532
+            }
+          ],
+          "value": "canada",
+          "nativeClick": 2,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:38.089Z"
+    },
+    {
+      "name": "Tab exits",
+      "engine": "webkit",
+      "status": "FAIL",
+      "actual": {
+        "active": "",
+        "activeName": "List audit consumerToggle themeToggle directionFilter selectedRestore itemsEmpty itemsReverse orderSelect Delta from codeToggle disabledToggle readOnlyCheck refOpen choices dialogBefore listAlphaBravoCaféCanadaDeltaCedarAfter list\"canada\"2[\n  {\n    \"type\": \"value\",\n    \"next\": \"canada\",\n    \"at\": 532\n  }\n]\n",
+        "selected": [
+          "row-canada"
+        ],
+        "stops": [
+          "row-canada"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "canada",
+              "at": 532
+            }
+          ],
+          "value": "canada",
+          "nativeClick": 2,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:38.090Z"
+    },
+    {
+      "name": "Reverse entry selected",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Canada",
+        "selected": [
+          "row-canada"
+        ],
+        "stops": [
+          "row-canada"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "canada",
+              "at": 532
+            }
+          ],
+          "value": "canada",
+          "nativeClick": 2,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:38.092Z"
+    },
+    {
+      "name": "Native ref root/events/class/data/style",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "List audit consumerToggle themeToggle directionFilter selectedRestore itemsEmpty itemsReverse orderSelect Delta from codeToggle disabledToggle readOnlyCheck refOpen choices dialogBefore listAlphaBravoCaféCanadaDeltaCedarAfter list\"canada\"2[\n  {\n    \"type\": \"value\",\n    \"next\": \"canada\",\n    \"at\": 532\n  },\n  {\n    \"type\": \"ref\",\n    \"tag\": \"UL\",\n    \"instance\": true\n  }\n]\n",
+        "selected": [
+          "row-canada"
+        ],
+        "stops": [
+          "row-canada"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "canada",
+              "at": 532
+            },
+            {
+              "type": "ref",
+              "tag": "UL",
+              "instance": true
+            }
+          ],
+          "value": "canada",
+          "nativeClick": 2,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:38.130Z"
+    },
+    {
+      "name": "Axe host",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": [],
+      "at": "2026-11-28T22:03:38.460Z"
+    },
+    {
+      "name": "Multiple independent toggles",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Alpha",
+        "selected": [
+          "row-cafe",
+          "row-delta"
+        ],
+        "stops": [
+          "row-alpha"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": [
+                "alpha",
+                "cafe",
+                "delta"
+              ],
+              "at": 345
+            },
+            {
+              "type": "value",
+              "next": [
+                "cafe",
+                "delta"
+              ],
+              "at": 380
+            }
+          ],
+          "value": [
+            "cafe",
+            "delta"
+          ],
+          "nativeClick": 2,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:38.846Z"
+    },
+    {
+      "name": "Multiple semantics",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": "- listbox \"Audit choices\":\n  - option \"Alpha\"\n  - option \"Bravo\" [disabled]\n  - option \"Café\" [selected]\n  - option \"Canada\"\n  - option \"Delta\" [selected]\n  - option \"Cedar\"",
+      "at": "2026-11-28T22:03:38.853Z"
+    },
+    {
+      "name": "Frozen single",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe",
+          "row-delta"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "delta",
+              "at": 350
+            }
+          ],
+          "value": "cafe",
+          "nativeClick": 1,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:39.209Z"
+    },
+    {
+      "name": "Frozen multiple",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta",
+        "selected": [
+          "row-alpha",
+          "row-cafe"
+        ],
+        "stops": [
+          "row-delta"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": [
+                "alpha",
+                "cafe",
+                "delta"
+              ],
+              "at": 348
+            }
+          ],
+          "value": [
+            "alpha",
+            "cafe"
+          ],
+          "nativeClick": 1,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:39.561Z"
+    },
+    {
+      "name": "ReadOnly focusable nonmutating",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Cedar",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cedar"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 2,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:39.946Z"
+    },
+    {
+      "name": "Disabled group skips entry",
+      "engine": "webkit",
+      "status": "FAIL",
+      "actual": {
+        "active": "",
+        "activeName": "List audit consumerToggle themeToggle directionFilter selectedRestore itemsEmpty itemsReverse orderSelect Delta from codeToggle disabledToggle readOnlyCheck refOpen choices dialogBefore listAlphaBravoCaféCanadaDeltaCedarAfter list\"cafe\"0[]\n",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-alpha"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:40.290Z"
+    },
+    {
+      "name": "Disabled selected entry first enabled",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Alpha",
+        "selected": [
+          "row-bravo"
+        ],
+        "stops": [
+          "row-alpha"
+        ],
+        "audit": {
+          "events": [],
+          "value": "bravo",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:40.641Z"
+    },
+    {
+      "name": "All disabled skips",
+      "engine": "webkit",
+      "status": "FAIL",
+      "actual": {
+        "active": "",
+        "activeName": "List audit consumerToggle themeToggle directionFilter selectedRestore itemsEmpty itemsReverse orderSelect Delta from codeToggle disabledToggle readOnlyCheck refOpen choices dialogBefore listAlphaBravoCaféCanadaDeltaCedarAfter list\"cafe\"0[]\n",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-alpha"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:40.989Z"
+    },
+    {
+      "name": "Filtered value retained",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "List audit consumerToggle themeToggle directionFilter selectedRestore itemsEmpty itemsReverse orderSelect Delta from codeToggle disabledToggle readOnlyCheck refOpen choices dialogBefore listAlphaBravoCanadaDeltaCedarAfter list\"cafe\"0[]\n",
+        "selected": [],
+        "stops": [
+          "row-alpha"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:41.346Z"
+    },
+    {
+      "name": "Restored selected entry",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Café",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:41.407Z"
+    },
+    {
+      "name": "Programmatic selected entry",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta",
+        "selected": [
+          "row-delta"
+        ],
+        "stops": [
+          "row-delta"
+        ],
+        "audit": {
+          "events": [],
+          "value": "delta",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:41.481Z"
+    },
+    {
+      "name": "Reordered selected entry",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta",
+        "selected": [
+          "row-delta"
+        ],
+        "stops": [
+          "row-delta"
+        ],
+        "audit": {
+          "events": [],
+          "value": "delta",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "cedar",
+            "delta",
+            "canada",
+            "cafe",
+            "bravo",
+            "alpha"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:41.556Z"
+    },
+    {
+      "name": "Empty retains value no option stops",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "List audit consumerToggle themeToggle directionFilter selectedRestore itemsEmpty itemsReverse orderSelect Delta from codeToggle disabledToggle readOnlyCheck refOpen choices dialogBefore listAfter list\"delta\"0[]\n",
+        "selected": [],
+        "stops": [],
+        "audit": {
+          "events": [],
+          "value": "delta",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": []
+        }
+      },
+      "at": "2026-11-28T22:03:41.591Z"
+    },
+    {
+      "name": "Repopulated selected entry",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta",
+        "selected": [
+          "row-delta"
+        ],
+        "stops": [
+          "row-delta"
+        ],
+        "audit": {
+          "events": [],
+          "value": "delta",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:41.656Z"
+    },
+    {
+      "name": "Static native semantics standard no-padding",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "role": null,
+        "tag": "UL",
+        "children": [
+          "LI",
+          "LI",
+          "LI",
+          "LI",
+          "LI",
+          "LI"
+        ],
+        "gap": "0px",
+        "padding": "0px"
+      },
+      "at": "2026-11-28T22:03:41.997Z"
+    },
+    {
+      "name": "Singleton entry and outer corners",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "s": {
+          "active": "",
+          "activeName": "Alpha",
+          "selected": [],
+          "stops": [
+            "row-alpha"
+          ],
+          "audit": {
+            "events": [],
+            "value": null,
+            "nativeClick": 0,
+            "refInstance": false,
+            "version": "v1",
+            "scheme": "light",
+            "direction": "ltr",
+            "items": [
+              "alpha"
+            ]
+          }
+        },
+        "radius": "16px"
+      },
+      "at": "2026-11-28T22:03:42.354Z"
+    },
+    {
+      "name": "Initially empty group skipped",
+      "engine": "webkit",
+      "status": "FAIL",
+      "actual": {
+        "active": "",
+        "activeName": "List audit consumerToggle themeToggle directionFilter selectedRestore itemsEmpty itemsReverse orderSelect Delta from codeToggle disabledToggle readOnlyCheck refOpen choices dialogBefore listAfter list\"cafe\"0[]\n",
+        "selected": [],
+        "stops": [],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": []
+        }
+      },
+      "at": "2026-11-28T22:03:42.693Z"
+    },
+    {
+      "name": "Empty to populated entry",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Café",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:42.758Z"
+    },
+    {
+      "name": "Narrow RTL boxes contained",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "innerWidth": 390,
+        "clientWidth": 390,
+        "documentWidth": 390,
+        "host": {
+          "x": 134,
+          "y": -801.28125,
+          "width": 240,
+          "height": 1636,
+          "top": -801.28125,
+          "right": 374,
+          "bottom": 834.71875,
+          "left": 134
+        },
+        "list": {
+          "x": 135,
+          "y": -800.28125,
+          "width": 238,
+          "height": 1634,
+          "top": -800.28125,
+          "right": 373,
+          "bottom": 833.71875,
+          "left": 135
+        },
+        "rows": [
+          {
+            "id": "row-alpha",
+            "rect": {
+              "x": 135,
+              "y": -792.28125,
+              "width": 238,
+              "height": 268,
+              "top": -792.28125,
+              "right": 373,
+              "bottom": -524.28125,
+              "left": 135
+            },
+            "scroll": 238,
+            "client": 238,
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(234, 227, 239)",
+            "dir": "rtl"
+          },
+          {
+            "id": "row-bravo",
+            "rect": {
+              "x": 135,
+              "y": -522.28125,
+              "width": 238,
+              "height": 268,
+              "top": -522.28125,
+              "right": 373,
+              "bottom": -254.28125,
+              "left": 135
+            },
+            "scroll": 238,
+            "client": 238,
+            "background": "color(srgb 0.917647 0.890196 0.937255 / 0.1)",
+            "color": "color(srgb 0.917647 0.890196 0.937255 / 0.38)",
+            "dir": "rtl"
+          },
+          {
+            "id": "row-cafe",
+            "rect": {
+              "x": 135,
+              "y": -252.28125,
+              "width": 238,
+              "height": 268,
+              "top": -252.28125,
+              "right": 373,
+              "bottom": 15.71875,
+              "left": 135
+            },
+            "scroll": 238,
+            "client": 238,
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(234, 227, 239)",
+            "dir": "rtl"
+          },
+          {
+            "id": "row-canada",
+            "rect": {
+              "x": 135,
+              "y": 17.71875,
+              "width": 238,
+              "height": 268,
+              "top": 17.71875,
+              "right": 373,
+              "bottom": 285.71875,
+              "left": 135
+            },
+            "scroll": 238,
+            "client": 238,
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(234, 227, 239)",
+            "dir": "rtl"
+          },
+          {
+            "id": "row-delta",
+            "rect": {
+              "x": 135,
+              "y": 287.71875,
+              "width": 238,
+              "height": 268,
+              "top": 287.71875,
+              "right": 373,
+              "bottom": 555.71875,
+              "left": 135
+            },
+            "scroll": 238,
+            "client": 238,
+            "background": "rgb(62, 56, 76)",
+            "color": "rgb(196, 187, 212)",
+            "dir": "rtl"
+          },
+          {
+            "id": "row-cedar",
+            "rect": {
+              "x": 135,
+              "y": 557.71875,
+              "width": 238,
+              "height": 268,
+              "top": 557.71875,
+              "right": 373,
+              "bottom": 825.71875,
+              "left": 135
+            },
+            "scroll": 238,
+            "client": 238,
+            "background": "rgb(15, 13, 18)",
+            "color": "rgb(234, 227, 239)",
+            "dir": "rtl"
+          }
+        ],
+        "main": {
+          "background": "rgb(15, 13, 18)",
+          "color": "rgb(234, 227, 239)"
+        }
+      },
+      "at": "2026-11-28T22:03:43.537Z"
+    },
+    {
+      "name": "Resize preserves value",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Delta — A carefully planned journey through the countryside with comfortable connections and flexible arrival timesSupporting details remain readable when the list is narrow or the text size is enlarged.",
+        "selected": [
+          "row-delta"
+        ],
+        "stops": [
+          "row-cafe",
+          "row-delta"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "value",
+              "next": "delta",
+              "at": 364
+            }
+          ],
+          "value": "delta",
+          "nativeClick": 1,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "dark",
+          "direction": "rtl",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:43.578Z"
+    },
+    {
+      "name": "200 percent typography no page overflow",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "root": 320,
+        "viewport": 320,
+        "list": {
+          "x": 17,
+          "y": -4435.5625,
+          "width": 238,
+          "height": 6386,
+          "top": -4435.5625,
+          "right": 255,
+          "bottom": 1950.4375,
+          "left": 17
+        },
+        "host": {
+          "x": 16,
+          "y": -4436.5625,
+          "width": 240,
+          "height": 6388,
+          "top": -4436.5625,
+          "right": 256,
+          "bottom": 1951.4375,
+          "left": 16
+        },
+        "font": "32px"
+      },
+      "at": "2026-11-28T22:03:43.969Z"
+    },
+    {
+      "name": "Native hidden presentation preserved",
+      "engine": "webkit",
+      "status": "FAIL",
+      "actual": {
+        "native-hidden": {
+          "hidden": true,
+          "display": "none",
+          "rects": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "focusable": 1
+        },
+        "static-hidden": {
+          "hidden": true,
+          "display": "flex",
+          "rects": 1,
+          "rect": {
+            "x": 16,
+            "y": 644.515625,
+            "width": 968,
+            "height": 72,
+            "top": 644.515625,
+            "right": 984,
+            "bottom": 716.515625,
+            "left": 16
+          },
+          "focusable": 1
+        },
+        "selection-hidden": {
+          "hidden": true,
+          "display": "flex",
+          "rects": 1,
+          "rect": {
+            "x": 16,
+            "y": 762.046875,
+            "width": 968,
+            "height": 130,
+            "top": 762.046875,
+            "right": 984,
+            "bottom": 892.046875,
+            "left": 16
+          },
+          "focusable": 1
+        }
+      },
+      "at": "2026-11-28T22:03:44.303Z"
+    },
+    {
+      "name": "Application selection not reset by native form",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": "- listbox \"Form choices\":\n  - option \"Form Alpha\"\n  - option \"Form Beta\" [selected]\n- button \"Submit form\"\n- button \"Reset form\"",
+      "at": "2026-11-28T22:03:44.402Z"
+    },
+    {
+      "name": "Option Enter does not submit form",
+      "engine": "webkit",
+      "status": "PASS",
+      "actual": {
+        "active": "",
+        "activeName": "Form Alpha",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [
+            {
+              "type": "form-value",
+              "next": "b"
+            },
+            {
+              "type": "reset"
+            },
+            {
+              "type": "form-value",
+              "next": "a"
+            }
+          ],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refTag": "UL",
+          "refInstance": true,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:44.413Z"
+    },
+    {
+      "name": "Inert root removed from navigation",
+      "engine": "webkit",
+      "status": "FAIL",
+      "actual": {
+        "active": "",
+        "activeName": "List audit consumerToggle themeToggle directionFilter selectedRestore itemsEmpty itemsReverse orderSelect Delta from codeToggle disabledToggle readOnlyCheck refOpen choices dialogBefore listAlphaBravoCaféCanadaDeltaCedarAfter list\"cafe\"0[]\n",
+        "selected": [
+          "row-cafe"
+        ],
+        "stops": [
+          "row-cafe"
+        ],
+        "audit": {
+          "events": [],
+          "value": "cafe",
+          "nativeClick": 0,
+          "refInstance": false,
+          "version": "v1",
+          "scheme": "light",
+          "direction": "ltr",
+          "items": [
+            "alpha",
+            "bravo",
+            "cafe",
+            "canada",
+            "delta",
+            "cedar"
+          ]
+        }
+      },
+      "at": "2026-11-28T22:03:44.776Z"
+    }
+  ],
+  "consoles": [
+    {
+      "engine": "chromium",
+      "type": "error",
+      "text": "Base UI: A component is changing the default value state of an uncontrolled ToggleGroup after being initialized. To suppress this warning opt to use a controlled ToggleGroup.",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/list/harness.html?uncontrolled"
+    },
+    {
+      "engine": "chromium",
+      "type": "error",
+      "text": "Base UI: A component is changing the default value state of an uncontrolled ToggleGroup after being initialized. To suppress this warning opt to use a controlled ToggleGroup.",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/list/harness.html?mode=multiple&uncontrolled"
+    },
+    {
+      "engine": "firefox",
+      "type": "error",
+      "text": "Base UI: A component is changing the default value state of an uncontrolled ToggleGroup after being initialized. To suppress this warning opt to use a controlled ToggleGroup.",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/list/harness.html?uncontrolled"
+    },
+    {
+      "engine": "firefox",
+      "type": "error",
+      "text": "Base UI: A component is changing the default value state of an uncontrolled ToggleGroup after being initialized. To suppress this warning opt to use a controlled ToggleGroup.",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/list/harness.html?mode=multiple&uncontrolled"
+    },
+    {
+      "engine": "webkit",
+      "type": "error",
+      "text": "Base UI: A component is changing the default value state of an uncontrolled ToggleGroup after being initialized. To suppress this warning opt to use a controlled ToggleGroup.",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/list/harness.html?uncontrolled"
+    },
+    {
+      "engine": "webkit",
+      "type": "error",
+      "text": "Base UI: A component is changing the default value state of an uncontrolled ToggleGroup after being initialized. To suppress this warning opt to use a controlled ToggleGroup.",
+      "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/list/harness.html?mode=multiple&uncontrolled"
+    }
+  ]
+}

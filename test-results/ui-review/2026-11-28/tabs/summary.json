@@ -1,0 +1,259 @@
+{
+  "component": "Tabs",
+  "slug": "tabs",
+  "result": "FAIL",
+  "discoverySavedAt": "2026-11-29T20:35:05.276Z",
+  "firstUiCheckAt": "2026-11-29T20:38:44.294Z",
+  "reportWrittenAt": "2026-11-29T20:53:02.945Z",
+  "worktree": "/Users/abriginets/react-md3e",
+  "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "initialInventorySha256": "09b470269bca7e9c5c3071a165e02a459f5053a57c06d51448c9c6a4663e1f3b",
+  "environment": {
+    "os": "macOS27.2.1 (26B131)",
+    "arch": "arm64",
+    "node": "26.13.1",
+    "firefoxAppData": "/private/tmp/react-md3e-qa-firefox-tabs",
+    "storybook": 6106,
+    "diagnosticVite": 6206,
+    "productionNext": 3100
+  },
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "engine": "firefox",
+      "version": "157.0"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tabs/report.md",
+        "test-results/ui-review/2026-11-28/tabs/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/tabs/raw/investigation-results.json"
+      ],
+      "limits": "01–04 selection/cancellation/fallback/nested/native root; native form non-submit. Reset/polymorphic API not applicable."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tabs/report.md",
+        "test-results/ui-review/2026-11-28/tabs/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/tabs/raw/investigation-results.json"
+      ],
+      "limits": "13 inherited direction; basic/static behavior passes."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tabs/report.md",
+        "test-results/ui-review/2026-11-28/tabs/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/tabs/raw/investigation-results.json"
+      ],
+      "limits": "09 actual native secondary indicator paint escapes row; viewed35 images."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tabs/report.md",
+        "test-results/ui-review/2026-11-28/tabs/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/tabs/raw/investigation-results.json"
+      ],
+      "limits": "09 secondary paint;10 Chromium expressive primary reduced cadence remains unverified."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tabs/report.md",
+        "test-results/ui-review/2026-11-28/tabs/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/tabs/raw/investigation-results.json"
+      ],
+      "limits": "09 overflow crosses group boundary despite stable list/tab/label rectangles;08 precision limit."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tabs/report.md",
+        "test-results/ui-review/2026-11-28/tabs/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/tabs/raw/investigation-results.json"
+      ],
+      "limits": "13 inherited direction keyboard mismatch; default axe0/semantic controls pass. WebKit forced colors/AT speech unverified."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tabs/report.md",
+        "test-results/ui-review/2026-11-28/tabs/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/tabs/raw/investigation-results.json"
+      ],
+      "limits": "13; corrected fresh pointer/keyboard entry/exit pass in3engines; representative disabled/no-loop pass."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tabs/report.md",
+        "test-results/ui-review/2026-11-28/tabs/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/tabs/raw/investigation-results.json"
+      ],
+      "limits": "Chromium real emulated tap, verified375CSSpx. Physical devices unverified; swipe excluded by current contract."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tabs/report.md",
+        "test-results/ui-review/2026-11-28/tabs/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/tabs/raw/investigation-results.json"
+      ],
+      "limits": "Constrained/large text/resize/local scroll pass narrowly; strict0.5px whole-target reveal limited by native0.578px residual."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tabs/report.md",
+        "test-results/ui-review/2026-11-28/tabs/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/tabs/raw/investigation-results.json"
+      ],
+      "limits": "13/09; nested retention, native hidden/inert/form and Dialog/Popover/Next pass. Child custom-ID behavior delegated."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tabs/report.md",
+        "test-results/ui-review/2026-11-28/tabs/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/tabs/raw/investigation-results.json"
+      ],
+      "limits": "Representative light/dark/material/forest and schemes exercised. WebKit real forced-color adjustment unavailable."
+    },
+    {
+      "category": "RTL",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tabs/report.md",
+        "test-results/ui-review/2026-11-28/tabs/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/tabs/raw/investigation-results.json"
+      ],
+      "limits": "13 live inherited direction; fresh static and explicit controls work."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tabs/report.md",
+        "test-results/ui-review/2026-11-28/tabs/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/tabs/raw/investigation-results.json"
+      ],
+      "limits": "Three-engine production Next server markup/interaction, Chromium JS-disabled explicit selection/style/stream content."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tabs/report.md",
+        "test-results/ui-review/2026-11-28/tabs/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/tabs/raw/investigation-results.json"
+      ],
+      "limits": "Scoped real server-authored Next composition, Suspense/RSC markers, preserved emitted client/CSS boundaries; no client-root purity claim."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/tabs/report.md",
+        "test-results/ui-review/2026-11-28/tabs/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/tabs/raw/investigation-results.json"
+      ],
+      "limits": "Both defects reproduce in all3 actual engines; named narrow passing scopes retained."
+    }
+  ],
+  "findingsCount": 3,
+  "findingBreakdown": {
+    "confirmed": 2,
+    "proposal": 1,
+    "severity": {
+      "medium": 1,
+      "low": 2
+    }
+  },
+  "methodologyGaps": [
+    "Existing tests do not protect live inherited direction updates or intermediate full-width secondary indicator row confinement; no matching Tabs seed registry requirement found.",
+    "Input-only Tab-exit assertion was an invalid oracle for panels beginning with meaningful nonfocusable content. Original failures retained and corrected real sequences rerun.",
+    "Native scroll rounding and unsupported WebKit forced-color adjustment require bare controls; media matches/attribute presence alone are insufficient.",
+    "Native video start and page performance timelines differ; exact cross-timeline synchronization is not assumed. Original cadence failures retained."
+  ],
+  "unverified": [
+    "Chromium expressive primary reduced path: maximum rAF gap50.9/51ms exceeds predeclared50ms.",
+    "Original Chromium primary expressive interrupted capture max gap50.5ms; isolated ordinary normal control46.1ms does not erase that limit.",
+    "Strict0.5px complete-target reveal at native scroll extreme: bare Chromium control reproduces0.578125px residual.",
+    "WebKit real forced-colors adjustment: unsupported CSS; both native controls retain author colors despite media match.",
+    "Physical touch, screen-reader speech, Figma node parity, canonical Linux raster baselines/CI.",
+    "Production bundle tree-shaking/performance, progressive streaming chunk timing, velocity-preserving retargeting, secondary-standard intermediate matrix.",
+    "Consumer custom Tab/TabPanel IDs are separate-owner investigations, outside this default-ID composition evidence."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/tabs/images/chromium-storybook-primary.png",
+    "test-results/ui-review/2026-11-28/tabs/images/firefox-storybook-secondary.png",
+    "test-results/ui-review/2026-11-28/tabs/images/webkit-nested.png",
+    "test-results/ui-review/2026-11-28/tabs/images/chromium-live-direction.png",
+    "test-results/ui-review/2026-11-28/tabs/images/chromium-constrained-resize-rtl-failure.png",
+    "test-results/ui-review/2026-11-28/tabs/images/firefox-constrained-rtl-large.png",
+    "test-results/ui-review/2026-11-28/tabs/images/webkit-overlay-dark.png",
+    "test-results/ui-review/2026-11-28/tabs/images/chromium-live-ltr-to-rtl-settled.png",
+    "test-results/ui-review/2026-11-28/tabs/images/webkit-live-rtl-to-ltr-settled.png",
+    "test-results/ui-review/2026-11-28/tabs/images/chromium-forced-colors-control.png",
+    "test-results/ui-review/2026-11-28/tabs/images/webkit-forced-colors-control.png",
+    "test-results/ui-review/2026-11-28/tabs/images/chromium-next-no-js.png",
+    "test-results/ui-review/2026-11-28/tabs/images/chromium-touch.png",
+    "test-results/ui-review/2026-11-28/tabs/images/chromium-touch-swipe-unchanged.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-chromium-expressive-0.9.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-chromium-expressive-no-preference-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-chromium-expressive-reduce-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-chromium-standard-no-preference-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-chromium-standard-reduce-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-firefox-expressive-no-preference-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-firefox-expressive-reduce-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-webkit-expressive-no-preference-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-webkit-expressive-reduce-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-control-chromium-primary-no-preference-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-control-chromium-primary-reduce-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-control-chromium-secondary-no-preference-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-control-chromium-secondary-reduce-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-control-firefox-secondary-no-preference-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-control-firefox-secondary-reduce-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-control-webkit-secondary-no-preference-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-control-webkit-secondary-reduce-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-webkit-secondary-peak-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-chromium-interruption-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-firefox-interruption-contact.png",
+    "test-results/ui-review/2026-11-28/tabs/images/native-webkit-interruption-contact.png"
+  ],
+  "imagesViewedCount": 35,
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/tabs/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/tabs/source-access-control.json"
+  ],
+  "ownBrowsersAndCommandsClosed": true,
+  "productTestsBaselinesChanged": false,
+  "issuesOrAssetsPublished": false,
+  "baselineApproval": "NOT APPLICABLE — no baseline candidates or signoff",
+  "handoff": "Consolidate TABS-001 with independently demonstrated shared-hook consumers and TABS-002 with dedicated TabList owner. TABS-003 is optional capability proposal, not a regression."
+}

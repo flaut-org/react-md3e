@@ -1,0 +1,322 @@
+{
+  "engine": "webkit",
+  "name": "motion-no-preference",
+  "analysis": {
+    "violations": [],
+    "coverage": [
+      {
+        "rule": "PO-M01-popup-viewport",
+        "samples": 39
+      },
+      {
+        "rule": "PO-M01-note-popup",
+        "samples": 39
+      },
+      {
+        "rule": "PO-M01-sentinel-y",
+        "samples": 76
+      },
+      {
+        "rule": "PO-M01-sentinel-x",
+        "samples": 76
+      }
+    ],
+    "insufficient": [],
+    "maxFrameGapMs": 28,
+    "truncated": false,
+    "samplingAdequate": true
+  },
+  "intermediatePoses": [
+    {
+      "time": 1011,
+      "opacity": 0.007697,
+      "rect": [
+        176,
+        290.84674072265625,
+        313.6103515625,
+        164.64544677734375
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1029,
+      "opacity": 0.34904,
+      "rect": [
+        176,
+        291.365966796875,
+        314.4091796875,
+        165.0648193359375
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1045,
+      "opacity": 0.634904,
+      "rect": [
+        176,
+        292.16656494140625,
+        315.6408996582031,
+        165.71148681640625
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1059,
+      "opacity": 0.81255,
+      "rect": [
+        176,
+        293.0322570800781,
+        316.9726867675781,
+        166.41067504882812
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1078,
+      "opacity": 0.92506,
+      "rect": [
+        176,
+        294.0182800292969,
+        318.4896545410156,
+        167.20706176757812
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1095,
+      "opacity": 0.967988,
+      "rect": [
+        176,
+        294.6772155761719,
+        319.5033874511719,
+        167.7392578125
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1111,
+      "opacity": 0.985837,
+      "rect": [
+        176,
+        295.0838928222656,
+        320.12908935546875,
+        168.06777954101562
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1128,
+      "opacity": 0.993831,
+      "rect": [
+        176,
+        295.30682373046875,
+        320.4720458984375,
+        168.247802734375
+      ],
+      "animations": 2
+    },
+    {
+      "time": 1143,
+      "opacity": 0.997475,
+      "rect": [
+        176,
+        295.3877258300781,
+        320.59649658203125,
+        168.31314086914062
+      ],
+      "animations": 2
+    }
+  ],
+  "uniqueIntermediatePoses": 9,
+  "frameCount": 76,
+  "runningAnimationFrames": 21,
+  "rapid": {
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "PO-M01-popup-viewport",
+          "samples": 14
+        },
+        {
+          "rule": "PO-M01-note-popup",
+          "samples": 14
+        },
+        {
+          "rule": "PO-M01-sentinel-y",
+          "samples": 49
+        },
+        {
+          "rule": "PO-M01-sentinel-x",
+          "samples": 49
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 30,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "finalOpen": false,
+    "events": [
+      {
+        "kind": "focusin",
+        "at": 982,
+        "target": "options-trigger"
+      },
+      {
+        "kind": "triggerClick",
+        "at": 983
+      },
+      {
+        "kind": "change",
+        "at": 983,
+        "next": true,
+        "nativeEvent": true,
+        "eventType": "click",
+        "cancelable": true,
+        "defaultPrevented": false
+      },
+      {
+        "kind": "focusout",
+        "at": 1004,
+        "target": "options-trigger"
+      },
+      {
+        "kind": "focusin",
+        "at": 1005,
+        "target": "Native note"
+      },
+      {
+        "kind": "close",
+        "at": 1612,
+        "reason": "escapeKeyDown",
+        "nativeEvent": true,
+        "eventType": "keydown",
+        "cancelable": true
+      },
+      {
+        "kind": "change",
+        "at": 1612,
+        "next": false,
+        "nativeEvent": true,
+        "eventType": "keydown",
+        "cancelable": true,
+        "defaultPrevented": false
+      },
+      {
+        "kind": "focusout",
+        "at": 1618,
+        "target": "Native note"
+      },
+      {
+        "kind": "focusin",
+        "at": 1625,
+        "target": "options-trigger"
+      },
+      {
+        "kind": "triggerClick",
+        "at": 2239
+      },
+      {
+        "kind": "change",
+        "at": 2239,
+        "next": true,
+        "nativeEvent": true,
+        "eventType": "click",
+        "cancelable": true,
+        "defaultPrevented": false
+      },
+      {
+        "kind": "focusout",
+        "at": 2253,
+        "target": "options-trigger"
+      },
+      {
+        "kind": "focusin",
+        "at": 2253,
+        "target": "Native note"
+      },
+      {
+        "kind": "focusout",
+        "at": 2321,
+        "target": "Native note"
+      },
+      {
+        "kind": "focusin",
+        "at": 2321,
+        "target": "options-trigger"
+      },
+      {
+        "kind": "triggerClick",
+        "at": 2322
+      },
+      {
+        "kind": "close",
+        "at": 2322,
+        "reason": "triggerClick",
+        "nativeEvent": true,
+        "eventType": "click",
+        "cancelable": true
+      },
+      {
+        "kind": "change",
+        "at": 2322,
+        "next": false,
+        "nativeEvent": true,
+        "eventType": "click",
+        "cancelable": true,
+        "defaultPrevented": false
+      },
+      {
+        "kind": "triggerClick",
+        "at": 2389
+      },
+      {
+        "kind": "change",
+        "at": 2389,
+        "next": true,
+        "nativeEvent": true,
+        "eventType": "click",
+        "cancelable": true,
+        "defaultPrevented": false
+      },
+      {
+        "kind": "focusout",
+        "at": 2401,
+        "target": "options-trigger"
+      },
+      {
+        "kind": "focusin",
+        "at": 2401,
+        "target": "Native note"
+      },
+      {
+        "kind": "close",
+        "at": 2434,
+        "reason": "escapeKeyDown",
+        "nativeEvent": true,
+        "eventType": "keydown",
+        "cancelable": true
+      },
+      {
+        "kind": "change",
+        "at": 2434,
+        "next": false,
+        "nativeEvent": true,
+        "eventType": "keydown",
+        "cancelable": true,
+        "defaultPrevented": false
+      },
+      {
+        "kind": "focusout",
+        "at": 2436,
+        "target": "Native note"
+      },
+      {
+        "kind": "focusin",
+        "at": 2438,
+        "target": "options-trigger"
+      }
+    ]
+  }
+}

@@ -1,0 +1,730 @@
+[
+  {
+    "scenario": "container early first",
+    "actual": {
+      "insideCustomHost": true,
+      "parent": "<div data-open=\"\" role=\"presentation\" data-full-screen=\"false\" data-scroll=\"paper\" data-md3-dialog-viewport=\"\" class=\"d1kxl10u\"><span data-type=\"inside\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" data-base-ui-inert=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowr",
+      "scheme": "dark",
+      "color": "rgb(33, 30, 38)"
+    },
+    "events": [
+      {
+        "type": "error",
+        "error": null,
+        "value": "2024-02-28",
+        "time": 132.79999995231628
+      },
+      {
+        "type": "focus",
+        "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span clas",
+        "time": 178
+      },
+      {
+        "type": "open",
+        "time": 178.29999995231628
+      },
+      {
+        "type": "focus",
+        "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+        "time": 193.79999995231628
+      }
+    ]
+  },
+  {
+    "scenario": "container early reopen",
+    "actual": {
+      "insideCustomHost": true,
+      "parent": "<div data-open=\"\" role=\"presentation\" data-full-screen=\"false\" data-scroll=\"paper\" data-md3-dialog-viewport=\"\" class=\"d1kxl10u\"><span data-type=\"inside\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" data-base-ui-inert=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowr",
+      "scheme": "dark",
+      "color": "rgb(33, 30, 38)"
+    },
+    "events": [
+      {
+        "type": "error",
+        "error": null,
+        "value": "2024-02-28",
+        "time": 132.79999995231628
+      },
+      {
+        "type": "focus",
+        "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span clas",
+        "time": 178
+      },
+      {
+        "type": "open",
+        "time": 178.29999995231628
+      },
+      {
+        "type": "focus",
+        "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+        "time": 193.79999995231628
+      },
+      {
+        "type": "close",
+        "reason": "escapeKeyDown",
+        "time": 921.7999999523163
+      },
+      {
+        "type": "focus",
+        "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span clas",
+        "time": 1444
+      },
+      {
+        "type": "open",
+        "time": 1744.2999999523163
+      },
+      {
+        "type": "focus",
+        "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+        "time": 1757.699999988079
+      }
+    ]
+  },
+  {
+    "scenario": "container late first",
+    "actual": {
+      "insideCustomHost": false,
+      "parent": "<div data-open=\"\" role=\"presentation\" data-full-screen=\"false\" data-scroll=\"paper\" data-md3-dialog-viewport=\"\" class=\"d1kxl10u\"><span data-type=\"inside\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" data-base-ui-inert=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowr",
+      "scheme": "light",
+      "color": "rgb(236, 230, 240)"
+    },
+    "events": [
+      {
+        "type": "error",
+        "error": null,
+        "value": "2024-02-28",
+        "time": 130.80000001192093
+      },
+      {
+        "type": "focus",
+        "target": "<button>Mount portal host</button>",
+        "time": 174.5
+      },
+      {
+        "type": "focus",
+        "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span clas",
+        "time": 219.60000002384186
+      },
+      {
+        "type": "open",
+        "time": 219.80000001192093
+      },
+      {
+        "type": "focus",
+        "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+        "time": 234.19999998807907
+      }
+    ]
+  },
+  {
+    "scenario": "container late reopen",
+    "actual": {
+      "insideCustomHost": false,
+      "parent": "<div data-open=\"\" role=\"presentation\" data-full-screen=\"false\" data-scroll=\"paper\" data-md3-dialog-viewport=\"\" class=\"d1kxl10u\"><span data-type=\"inside\" aria-hidden=\"true\" tabindex=\"0\" data-base-ui-focus-guard=\"\" data-base-ui-inert=\"\" style=\"clip-path: inset(50%); overflow: hidden; white-space: nowr",
+      "scheme": "light",
+      "color": "rgb(236, 230, 240)"
+    },
+    "events": [
+      {
+        "type": "error",
+        "error": null,
+        "value": "2024-02-28",
+        "time": 130.80000001192093
+      },
+      {
+        "type": "focus",
+        "target": "<button>Mount portal host</button>",
+        "time": 174.5
+      },
+      {
+        "type": "focus",
+        "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span clas",
+        "time": 219.60000002384186
+      },
+      {
+        "type": "open",
+        "time": 219.80000001192093
+      },
+      {
+        "type": "focus",
+        "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+        "time": 234.19999998807907
+      },
+      {
+        "type": "close",
+        "reason": "escapeKeyDown",
+        "time": 937
+      },
+      {
+        "type": "focus",
+        "target": "<button type=\"button\" tabindex=\"0\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-label=\"Choose date, Wed, Feb 28\" data-md3-icon-button=\"\" data-variant=\"standard\" data-size=\"small\" data-shape=\"round\" data-width=\"default\" class=\"ivw5oqd\"><span clas",
+        "time": 1460.1000000238419
+      },
+      {
+        "type": "open",
+        "time": 1760.5
+      },
+      {
+        "type": "focus",
+        "target": "<button type=\"button\" tabindex=\"0\" data-date=\"2024-02-28\" data-outside=\"false\" aria-label=\"Wednesday, February 28, 2024\" data-selected=\"true\" data-today=\"false\" class=\"ct9olcq\">28</button>",
+        "time": 1775.3999999761581
+      }
+    ]
+  },
+  {
+    "scenario": "narrow calendar targets 320",
+    "actual": {
+      "width": 320,
+      "clientWidth": 320,
+      "mode": "calendar",
+      "cal": {
+        "x": 24,
+        "y": 176,
+        "width": 272,
+        "height": 416,
+        "top": 176,
+        "right": 296,
+        "bottom": 592,
+        "left": 24
+      },
+      "days": [
+        {
+          "date": "2024-02-04",
+          "rect": {
+            "x": 36,
+            "y": 340,
+            "width": 35.421875,
+            "height": 48,
+            "top": 340,
+            "right": 71.421875,
+            "bottom": 388,
+            "left": 36
+          },
+          "hitWidth": 33,
+          "hitMinX": 35.5,
+          "hitMaxX": 68
+        },
+        {
+          "date": "2024-02-05",
+          "rect": {
+            "x": 71.421875,
+            "y": 340,
+            "width": 35.421875,
+            "height": 48,
+            "top": 340,
+            "right": 106.84375,
+            "bottom": 388,
+            "left": 71.421875
+          },
+          "hitWidth": 36,
+          "hitMinX": 68.421875,
+          "hitMaxX": 103.921875
+        },
+        {
+          "date": "2024-02-06",
+          "rect": {
+            "x": 106.84375,
+            "y": 340,
+            "width": 35.4375,
+            "height": 48,
+            "top": 340,
+            "right": 142.28125,
+            "bottom": 388,
+            "left": 106.84375
+          },
+          "hitWidth": 35,
+          "hitMinX": 104.34375,
+          "hitMaxX": 138.84375
+        },
+        {
+          "date": "2024-02-07",
+          "rect": {
+            "x": 142.28125,
+            "y": 340,
+            "width": 35.421875,
+            "height": 48,
+            "top": 340,
+            "right": 177.703125,
+            "bottom": 388,
+            "left": 142.28125
+          },
+          "hitWidth": 35.5,
+          "hitMinX": 139.28125,
+          "hitMaxX": 174.28125
+        },
+        {
+          "date": "2024-02-08",
+          "rect": {
+            "x": 177.703125,
+            "y": 340,
+            "width": 35.4375,
+            "height": 48,
+            "top": 340,
+            "right": 213.140625,
+            "bottom": 388,
+            "left": 177.703125
+          },
+          "hitWidth": 35.5,
+          "hitMinX": 174.703125,
+          "hitMaxX": 209.703125
+        },
+        {
+          "date": "2024-02-09",
+          "rect": {
+            "x": 213.140625,
+            "y": 340,
+            "width": 35.421875,
+            "height": 48,
+            "top": 340,
+            "right": 248.5625,
+            "bottom": 388,
+            "left": 213.140625
+          },
+          "hitWidth": 35.5,
+          "hitMinX": 210.140625,
+          "hitMaxX": 245.140625
+        },
+        {
+          "date": "2024-02-10",
+          "rect": {
+            "x": 248.5625,
+            "y": 340,
+            "width": 35.421875,
+            "height": 48,
+            "top": 340,
+            "right": 283.984375,
+            "bottom": 388,
+            "left": 248.5625
+          },
+          "hitWidth": 38.5,
+          "hitMinX": 245.5625,
+          "hitMaxX": 283.5625
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "narrow selected 320",
+    "value": "2024-02-29"
+  },
+  {
+    "scenario": "narrow calendar targets 359",
+    "actual": {
+      "width": 359,
+      "clientWidth": 359,
+      "mode": "calendar",
+      "cal": {
+        "x": 24,
+        "y": 172,
+        "width": 311,
+        "height": 416,
+        "top": 172,
+        "right": 335,
+        "bottom": 588,
+        "left": 24
+      },
+      "days": [
+        {
+          "date": "2024-02-04",
+          "rect": {
+            "x": 36,
+            "y": 336,
+            "width": 41,
+            "height": 48,
+            "top": 336,
+            "right": 77,
+            "bottom": 384,
+            "left": 36
+          },
+          "hitWidth": 41,
+          "hitMinX": 35.5,
+          "hitMaxX": 76
+        },
+        {
+          "date": "2024-02-05",
+          "rect": {
+            "x": 77,
+            "y": 336,
+            "width": 41,
+            "height": 48,
+            "top": 336,
+            "right": 118,
+            "bottom": 384,
+            "left": 77
+          },
+          "hitWidth": 41,
+          "hitMinX": 76.5,
+          "hitMaxX": 117
+        },
+        {
+          "date": "2024-02-06",
+          "rect": {
+            "x": 118,
+            "y": 336,
+            "width": 41,
+            "height": 48,
+            "top": 336,
+            "right": 159,
+            "bottom": 384,
+            "left": 118
+          },
+          "hitWidth": 41,
+          "hitMinX": 117.5,
+          "hitMaxX": 158
+        },
+        {
+          "date": "2024-02-07",
+          "rect": {
+            "x": 159,
+            "y": 336,
+            "width": 41,
+            "height": 48,
+            "top": 336,
+            "right": 200,
+            "bottom": 384,
+            "left": 159
+          },
+          "hitWidth": 41,
+          "hitMinX": 158.5,
+          "hitMaxX": 199
+        },
+        {
+          "date": "2024-02-08",
+          "rect": {
+            "x": 200,
+            "y": 336,
+            "width": 41,
+            "height": 48,
+            "top": 336,
+            "right": 241,
+            "bottom": 384,
+            "left": 200
+          },
+          "hitWidth": 41,
+          "hitMinX": 199.5,
+          "hitMaxX": 240
+        },
+        {
+          "date": "2024-02-09",
+          "rect": {
+            "x": 241,
+            "y": 336,
+            "width": 41,
+            "height": 48,
+            "top": 336,
+            "right": 282,
+            "bottom": 384,
+            "left": 241
+          },
+          "hitWidth": 41,
+          "hitMinX": 240.5,
+          "hitMaxX": 281
+        },
+        {
+          "date": "2024-02-10",
+          "rect": {
+            "x": 282,
+            "y": 336,
+            "width": 41,
+            "height": 48,
+            "top": 336,
+            "right": 323,
+            "bottom": 384,
+            "left": 282
+          },
+          "hitWidth": 41.5,
+          "hitMinX": 281.5,
+          "hitMaxX": 322.5
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "narrow selected 359",
+    "value": "2024-02-29"
+  },
+  {
+    "scenario": "narrow calendar targets 360",
+    "actual": {
+      "width": 360,
+      "clientWidth": 360,
+      "mode": "calendar",
+      "cal": {
+        "x": 24,
+        "y": 172,
+        "width": 312,
+        "height": 416,
+        "top": 172,
+        "right": 336,
+        "bottom": 588,
+        "left": 24
+      },
+      "days": [
+        {
+          "date": "2024-02-04",
+          "rect": {
+            "x": 36,
+            "y": 336,
+            "width": 41.140625,
+            "height": 48,
+            "top": 336,
+            "right": 77.140625,
+            "bottom": 384,
+            "left": 36
+          },
+          "hitWidth": 41,
+          "hitMinX": 35.5,
+          "hitMaxX": 76
+        },
+        {
+          "date": "2024-02-05",
+          "rect": {
+            "x": 77.140625,
+            "y": 336,
+            "width": 41.140625,
+            "height": 48,
+            "top": 336,
+            "right": 118.28125,
+            "bottom": 384,
+            "left": 77.140625
+          },
+          "hitWidth": 41,
+          "hitMinX": 76.640625,
+          "hitMaxX": 117.140625
+        },
+        {
+          "date": "2024-02-06",
+          "rect": {
+            "x": 118.28125,
+            "y": 336,
+            "width": 41.140625,
+            "height": 48,
+            "top": 336,
+            "right": 159.421875,
+            "bottom": 384,
+            "left": 118.28125
+          },
+          "hitWidth": 41,
+          "hitMinX": 117.78125,
+          "hitMaxX": 158.28125
+        },
+        {
+          "date": "2024-02-07",
+          "rect": {
+            "x": 159.421875,
+            "y": 336,
+            "width": 41.140625,
+            "height": 48,
+            "top": 336,
+            "right": 200.5625,
+            "bottom": 384,
+            "left": 159.421875
+          },
+          "hitWidth": 41,
+          "hitMinX": 158.921875,
+          "hitMaxX": 199.421875
+        },
+        {
+          "date": "2024-02-08",
+          "rect": {
+            "x": 200.5625,
+            "y": 336,
+            "width": 41.140625,
+            "height": 48,
+            "top": 336,
+            "right": 241.703125,
+            "bottom": 384,
+            "left": 200.5625
+          },
+          "hitWidth": 41,
+          "hitMinX": 200.0625,
+          "hitMaxX": 240.5625
+        },
+        {
+          "date": "2024-02-09",
+          "rect": {
+            "x": 241.703125,
+            "y": 336,
+            "width": 41.140625,
+            "height": 48,
+            "top": 336,
+            "right": 282.84375,
+            "bottom": 384,
+            "left": 241.703125
+          },
+          "hitWidth": 41,
+          "hitMinX": 241.203125,
+          "hitMaxX": 281.703125
+        },
+        {
+          "date": "2024-02-10",
+          "rect": {
+            "x": 282.84375,
+            "y": 336,
+            "width": 41.140625,
+            "height": 48,
+            "top": 336,
+            "right": 323.984375,
+            "bottom": 384,
+            "left": 282.84375
+          },
+          "hitWidth": 42,
+          "hitMinX": 282.34375,
+          "hitMaxX": 323.84375
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "narrow selected 360",
+    "value": "2024-02-29"
+  },
+  {
+    "scenario": "narrow calendar targets 376",
+    "actual": {
+      "width": 376,
+      "clientWidth": 376,
+      "mode": "calendar",
+      "cal": {
+        "x": 24,
+        "y": 172,
+        "width": 328,
+        "height": 416,
+        "top": 172,
+        "right": 352,
+        "bottom": 588,
+        "left": 24
+      },
+      "days": [
+        {
+          "date": "2024-02-04",
+          "rect": {
+            "x": 36,
+            "y": 336,
+            "width": 43.421875,
+            "height": 48,
+            "top": 336,
+            "right": 79.421875,
+            "bottom": 384,
+            "left": 36
+          },
+          "hitWidth": 43,
+          "hitMinX": 35.5,
+          "hitMaxX": 78
+        },
+        {
+          "date": "2024-02-05",
+          "rect": {
+            "x": 79.421875,
+            "y": 336,
+            "width": 43.421875,
+            "height": 48,
+            "top": 336,
+            "right": 122.84375,
+            "bottom": 384,
+            "left": 79.421875
+          },
+          "hitWidth": 43,
+          "hitMinX": 78.921875,
+          "hitMaxX": 121.421875
+        },
+        {
+          "date": "2024-02-06",
+          "rect": {
+            "x": 122.84375,
+            "y": 336,
+            "width": 43.4375,
+            "height": 48,
+            "top": 336,
+            "right": 166.28125,
+            "bottom": 384,
+            "left": 122.84375
+          },
+          "hitWidth": 43,
+          "hitMinX": 122.34375,
+          "hitMaxX": 164.84375
+        },
+        {
+          "date": "2024-02-07",
+          "rect": {
+            "x": 166.28125,
+            "y": 336,
+            "width": 43.421875,
+            "height": 48,
+            "top": 336,
+            "right": 209.703125,
+            "bottom": 384,
+            "left": 166.28125
+          },
+          "hitWidth": 43,
+          "hitMinX": 165.78125,
+          "hitMaxX": 208.28125
+        },
+        {
+          "date": "2024-02-08",
+          "rect": {
+            "x": 209.703125,
+            "y": 336,
+            "width": 43.4375,
+            "height": 48,
+            "top": 336,
+            "right": 253.140625,
+            "bottom": 384,
+            "left": 209.703125
+          },
+          "hitWidth": 43,
+          "hitMinX": 209.203125,
+          "hitMaxX": 251.703125
+        },
+        {
+          "date": "2024-02-09",
+          "rect": {
+            "x": 253.140625,
+            "y": 336,
+            "width": 43.421875,
+            "height": 48,
+            "top": 336,
+            "right": 296.5625,
+            "bottom": 384,
+            "left": 253.140625
+          },
+          "hitWidth": 43,
+          "hitMinX": 252.640625,
+          "hitMaxX": 295.140625
+        },
+        {
+          "date": "2024-02-10",
+          "rect": {
+            "x": 296.5625,
+            "y": 336,
+            "width": 43.421875,
+            "height": 48,
+            "top": 336,
+            "right": 339.984375,
+            "bottom": 384,
+            "left": 296.5625
+          },
+          "hitWidth": 44,
+          "hitMinX": 296.0625,
+          "hitMaxX": 339.5625
+        }
+      ]
+    }
+  },
+  {
+    "scenario": "narrow selected 376",
+    "value": "2024-02-29"
+  },
+  {
+    "scenario": "production Next",
+    "status": 200,
+    "serverHasPicker": true,
+    "serverHasDate": true,
+    "valueAfterRealSelection": "02/29/2024",
+    "rscStatus": 200,
+    "rscContentType": "text/x-component",
+    "rscHasPicker": true,
+    "rscHasClientReference": true,
+    "errors": []
+  }
+]

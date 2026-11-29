@@ -1,0 +1,164 @@
+{
+  "component": "NavigationItem",
+  "slug": "navigation-item",
+  "overallResult": "FAIL",
+  "reportedAt": "2026-11-29T21:39:02.524Z",
+  "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "discoverySavedAt": "2026-11-29T21:19:56.546Z",
+  "firstUiCheckAt": "2026-11-29T21:23:41.973Z",
+  "initialInventorySha256": "7438fb1275b4549b7a79f31aba28863bc76312a8e318e6d249e34b7d79d4adf7",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "platform": "darwin"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "platform": "darwin"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "platform": "darwin"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": "NI-01/02/03 PASS for native defaults, controls/cancellation/links/forms; NI-05 custom keyboard failure; NI-11 unused row target failure. run-v1, corrected-v1, api-edges-v2, supplement-v1."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": "NI-04 fresh pointer/keyboard entry, repeat-current, rapid actions and modal selection persistence PASS; NI-05 custom Space/Enter fails. WebKit focus assumption resolved with native control."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": "NI-09 disabled forwarding div looks enabled. Native selected/hover/press/focus/theme states actually viewed. No baseline/Figma parity approval."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "PASS",
+      "evidence": "NI-10/12 sampled selection, expansion and80ms reverse all satisfy declared paired envelopes; normal/reduced three engines and standard Chromium; native contacts viewed; no exact source-video kinetics or subframe claim."
+    },
+    {
+      "category": "Layout stability",
+      "status": "UNVERIFIED",
+      "evidence": "NI-07 fixed icons/pills and NI-10/12 paired geometry PASS; expanded2x wrapping/local scroll PASS. Complete extreme long-bar scrolling/reachability belongs to Bar owner and was not fully examined here (NI-08 partial)."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": "NI-05 role/disabled/focus semantics fail; NI-11 target deviation. Native naming/current/disabled links, manual snapshots and scoped axe light/dark PASS; WebKit forced-color adjustment unavailable; physical AT unverified."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": "Native Enter/Space, link Space, Tab/Shift+Tab exits and rail arrows PASS; custom function div Enter/Space and disabled Tab behavior fail. Native WebKit Option+Tab controls retained."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "FAIL",
+      "evidence": "Native item emulated taps PASS all engines at measured360px; spare expanded row tap fails all three (NI-11). Physical devices unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "UNVERIFIED",
+      "evidence": "320x480 bar,360x640 touch,960x720 desktop,2x220px expanded rail and resize executed; full extreme bar scroll/reachability not assigned a PASS. No exhaustive viewport/prop Cartesian product."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": "NI-05 compatible custom div mismatch. Native props/refs/hidden/fieldset, local scroll, nested Dialog→Drawer item/persistence, built Storybook/Next PASS. Parent components are separate audits."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "FAIL",
+      "evidence": "Disabled forwarding div fails meaningful disabled presentation in material light. Material light/dark and forest dark RTL native states viewed; standard/expressive motion sampled. WebKit forced-color substitution remains UNVERIFIED (native control unsupported)."
+    },
+    {
+      "category": "RTL",
+      "status": "FAIL",
+      "evidence": "NI-11 full-row contract fails mirrored RTL hit case; native logical order/labels,2x wrapping and reduced motion geometry otherwise pass within executed scope."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "Production /navigation raw server HTML, Chromium JavaScript-disabled styled/current item and hydrated three-engine real selection/streamed destination; no Next hydration console error observed."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": "Actual production Next RSC response is200 text/x-component with NavigationItem client references and streamed destination. Emitted item retains use client; interactive item intentionally client. No bare-Node-react-server oracle or full package validation claim."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": "Executed Chromium156.0.8078.4, Firefox157.0, WebKit27.2 on macOS arm64; same two confirmed findings in each. Other browser/OS/device combinations unverified."
+    }
+  ],
+  "findingsCount": 2,
+  "methodologyGaps": [
+    "Existing rail test explicitly asserts unused row space must not activate; it encodes the documented adaptation and conflicts with current accessible official full-width target guidance.",
+    "Existing custom-component coverage centers on native Next router anchors; non-native forwarding components and disabled semantics need a native/intrinsic/function control matrix. Scoped axe returned zero violations even when the custom div had no role.",
+    "Initial boundary expanded precondition was invalid and one hit coordinate landed inside a wide badge pill. Original outcomes were retained; predeclared requirements were not relaxed.",
+    "Mouse focus and Tab platform assumptions require actual native controls; WebKit keyboard-first control corrected the fixture attribution.",
+    "One motion summary counted intermediate widths against220 rather than actual endpoints; corrected adequacy statistics preserve original raw samples and unchanged spatial rules."
+  ],
+  "unverified": [
+    "Figma nodes/parity and exact official native-video motion kinetics not assessed; not required by original task.",
+    "Physical devices/keyboards and assistive-technology announcement output; touch was emulated.",
+    "Real forced-color substitution in WebKit on this host (CSS.supports false and native auto/none control colors unchanged).",
+    "Complete extreme long-bar scrolling/reachability and full parent modal/swipe catalog are owned by their independent parent auditors; this report does not approve them.",
+    "Standard-motion full cross-browser matrix; standard was exercised in Chromium, expressive normal/reduced in all three.",
+    "Subframe violations, exact video/event timestamp alignment and Figma/pixel parity; native extraction offsets are approximate.",
+    "Global package/build/root suites, production tree-shaking/performance benchmarks and baseline comparisons/signoff not executed by this component agent."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-polymorphic.png",
+    "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-expanded.png",
+    "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-boundary-dark-rtl.png",
+    "test-results/ui-review/2026-11-28/navigation-item/artifacts/visual-core-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-item/artifacts/visual-boundary-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-item/artifacts/visual-integration-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-expressive-normal-ltr-native-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-item/artifacts/firefox-expressive-normal-ltr-native-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-item/artifacts/webkit-expressive-normal-ltr-native-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-standard-normal-ltr-native-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-expressive-reduced-rtl-native-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-item/artifacts/firefox-expressive-reduced-rtl-native-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-item/artifacts/webkit-expressive-reduced-rtl-native-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-item/artifacts/visual-supplement-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-poly-disabled-control.png",
+    "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-corrected-boundary.png",
+    "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-api-edges.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/navigation-item/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/navigation-item/source-access-control.json"
+  ],
+  "commands": [
+    "asdf exec node test-results/ui-review/2026-11-28/navigation-item/source-access.mjs",
+    "asdf exec node test-results/ui-review/2026-11-28/navigation-item/save-inventory.mjs",
+    "asdf exec node test-results/ui-review/2026-11-28/navigation-item/run-v1.mjs",
+    "asdf exec node test-results/ui-review/2026-11-28/navigation-item/corrected-v1.mjs",
+    "asdf exec node test-results/ui-review/2026-11-28/navigation-item/motion-v1.mjs",
+    "asdf exec node test-results/ui-review/2026-11-28/navigation-item/native-frames-v1.mjs",
+    "asdf exec node test-results/ui-review/2026-11-28/navigation-item/supplement-v1.mjs",
+    "asdf exec node test-results/ui-review/2026-11-28/navigation-item/webkit-focus-control-v1.mjs",
+    "asdf exec node test-results/ui-review/2026-11-28/navigation-item/api-edges-v2.mjs"
+  ],
+  "sourceAccess": "Official exact component pages rendered via Chromium and pinned AndroidX fetched via direct HTTPS before library UI observation; primary W3C and Base UI docs accessed by web tool.",
+  "deduplication": [
+    "NAVITEM-F02 should consolidate with NavigationRail full-row target finding.",
+    "NAVITEM-F01 shares the native-component-identity assumption reported by parent in Button; this report proves NavigationItem only."
+  ],
+  "browserCleanup": "All agent-created browser contexts/processes were closed by finally paths; shared services were not changed.",
+  "baselineSignoff": "UNVERIFIED; no baseline candidate generated or approved."
+}

@@ -1,0 +1,119 @@
+{
+  "component": "CalendarDay",
+  "scope": "Focused rendered official DatePicker source closure; no full parity claim",
+  "status": "PASS",
+  "accessDate": "2026-11-28T22:36:56.665Z",
+  "browser": {
+    "engine": "Chromium",
+    "version": "156.0.8078.4"
+  },
+  "sources": [
+    {
+      "exactURL": "https://m3.material.io/components/date-pickers/specs",
+      "status": "ACCESSED",
+      "httpStatus": 200,
+      "finalURL": "https://m3.material.io/components/date-pickers/specs",
+      "accessDate": "2026-11-28T22:33:00.942Z",
+      "title": "Date pickers – Material Design 3",
+      "readiness": {
+        "articleReady": true,
+        "articleElements": 1,
+        "articleTextCharacters": 4878
+      },
+      "actualOfficialNavigationLinks": [
+        "https://m3.material.io/components/date-pickers/specs",
+        "https://m3.material.io/components/date-pickers/guidelines",
+        "https://m3.material.io/components/date-pickers/accessibility"
+      ],
+      "briefFacts": [
+        "The rendered specs distinguish ordinary, current, outside-month and selected dates, including disabled, hover, focus and press states.",
+        "Date and range diagrams identify selected and interior color roles; exact diagram-only circle dimensions were not independently measured in this closure."
+      ],
+      "revision": "Live official article; no version identifier exposed in the rendered article"
+    },
+    {
+      "exactURL": "https://m3.material.io/components/date-pickers/guidelines",
+      "status": "ACCESSED",
+      "httpStatus": 200,
+      "finalURL": "https://m3.material.io/components/date-pickers/guidelines",
+      "accessDate": "2026-11-28T22:33:04.274Z",
+      "title": "Date pickers – Material Design 3",
+      "readiness": {
+        "articleReady": true,
+        "articleElements": 1,
+        "articleTextCharacters": 7025
+      },
+      "actualOfficialNavigationLinks": [
+        "https://m3.material.io/components/date-pickers/specs",
+        "https://m3.material.io/components/date-pickers/guidelines",
+        "https://m3.material.io/components/date-pickers/accessibility"
+      ],
+      "briefFacts": [
+        "Selection uses color and fill, while range endpoints are selected and interior dates form a connected highlight.",
+        "Picker modes include field, modal and full-screen flows; those enclosing controls are outside the public inline CalendarDay owner scope."
+      ],
+      "revision": "Live official article; no version identifier exposed in the rendered article"
+    },
+    {
+      "exactURL": "https://m3.material.io/components/date-pickers/accessibility",
+      "status": "ACCESSED",
+      "httpStatus": 200,
+      "finalURL": "https://m3.material.io/components/date-pickers/accessibility",
+      "accessDate": "2026-11-28T22:33:08.380Z",
+      "title": "Date pickers – Material Design 3",
+      "readiness": {
+        "articleReady": true,
+        "articleElements": 1,
+        "articleTextCharacters": 5579
+      },
+      "actualOfficialNavigationLinks": [
+        "https://m3.material.io/components/date-pickers/specs",
+        "https://m3.material.io/components/date-pickers/guidelines",
+        "https://m3.material.io/components/date-pickers/accessibility",
+        "https://m3.material.io/m3/pages/date-pickers/guidelines#523a5a5a-6e35-4fdf-86e5-18d1a23887c4",
+        "https://m3.material.io/m3/pages/date-pickers/guidelines#c5c0471f-aa8a-4205-ab4b-1ab8cb893c5c"
+      ],
+      "briefFacts": [
+        "The article requires at least 48×48 dp interactive targets and date text/background contrast of at least 4.5:1.",
+        "Complete date labels support screen readers; mode-specific field entry and closing shortcuts are parent-picker responsibilities."
+      ],
+      "revision": "Live official article; no version identifier exposed in the rendered article"
+    }
+  ],
+  "outcome": "All three exact official articles returned HTTP 200 and rendered readable article content. The previous web-extractor JavaScript shell was a tool-access limitation, not evidence that the official source was unavailable.",
+  "delta": [
+    {
+      "invariantIds": [
+        "CD-V1",
+        "CD-F01"
+      ],
+      "outcome": "Existing date-legibility finding gains explicit official date contrast support. The original readable-date expectation and 4.5:1 criterion predated this source closure; native normal/reduced evidence is reused without a new motion run."
+    },
+    {
+      "invariantIds": [
+        "CD-G1",
+        "CD-L1"
+      ],
+      "outcome": "Nominal 48px targets match the library adaptation. The initial smaller-target exception in constrained layouts was usability reasoning, not official Material permission. Material conformance for constrained targets is UNVERIFIED here and belongs to the Calendar layout owner; no additional CalendarDay geometry defect is inferred."
+    },
+    {
+      "invariantIds": [
+        "CD-IN1",
+        "CD-IN2"
+      ],
+      "outcome": "Previously measured full-date slot labels and selected/range state anatomy agree with the relevant article facts. Range row paint and widths remain parent-owned."
+    }
+  ],
+  "ownerAdaptations": [
+    "CalendarDay is an inline public button part within Calendar. Modal title/headline/action controls, text entry, picker dismissal and parent navigation are outside this part.",
+    "Library docs use APG calendar grid keyboard behavior. Official mode-level keyboard rows do not make this inline part a modal picker.",
+    "The 40px circular indicator remains a documented library/token adaptation; diagram-only numerical parity was not independently established."
+  ],
+  "limits": [
+    "No new pixel/Figma conformance claim.",
+    "Pinned AndroidX token fetch and full image-diagram numerical comparison remain unverified; rendered article text is now accessible.",
+    "Parent Calendar independently owns week-number and constrained target layout findings."
+  ],
+  "fullSourcePayloadsLocalOnly": true,
+  "publishFullSourcePayloads": false
+}

@@ -1,0 +1,888 @@
+{
+  "startedAt": "2026-11-29T21:52:31.487Z",
+  "contract": "Existing CS-10 only; parent-requested native popup control, Chromium, 200ms per Tab and final1000ms.",
+  "samples": [
+    {
+      "phase": "initial",
+      "time": 2035.300000011921,
+      "active": {
+        "id": "native-first",
+        "tag": "BUTTON",
+        "text": "Native first",
+        "insideDialog": false,
+        "insidePopup": true
+      },
+      "dialog": {
+        "rect": {
+          "x": 358.140625,
+          "y": 331.5,
+          "width": 283.71875,
+          "height": 117,
+          "top": 331.5,
+          "right": 641.859375,
+          "bottom": 448.5,
+          "left": 358.140625
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "data-open": "",
+          "id": "_r_0_",
+          "aria-labelledby": "dialog-title",
+          "role": "alertdialog",
+          "tabindex": "-1",
+          "data-base-ui-focusable": "",
+          "aria-modal": "true",
+          "dir": "ltr",
+          "data-md3-dialog": "",
+          "data-full-screen": "false",
+          "data-full-width": "false",
+          "data-scroll": "paper",
+          "class": "d2t1cug",
+          "style": "--nested-dialogs: 0;"
+        }
+      },
+      "popup": {
+        "rect": {
+          "x": 382,
+          "y": 433,
+          "width": 320,
+          "height": 80,
+          "top": 433,
+          "right": 702,
+          "bottom": 513,
+          "left": 382
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "data-open": "",
+          "data-side": "bottom",
+          "data-align": "start",
+          "id": "_r_4_",
+          "role": "dialog",
+          "tabindex": "-1",
+          "data-base-ui-focusable": "",
+          "aria-label": "Filter panel",
+          "dir": "ltr",
+          "data-md3-popover": "",
+          "data-match-anchor-width": "false",
+          "data-disable-padding": "false",
+          "class": "p1mxkuxo",
+          "style": ""
+        }
+      },
+      "before": {
+        "rect": {
+          "x": 24,
+          "y": 97.265625,
+          "width": 148,
+          "height": 21,
+          "top": 97.265625,
+          "right": 172,
+          "bottom": 118.265625,
+          "left": 24
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "id": "before",
+          "class": "sentinel",
+          "aria-label": "Before set",
+          "value": "Before set",
+          "aria-hidden": "true"
+        }
+      },
+      "events": []
+    },
+    {
+      "phase": "tab-1-settled200ms",
+      "time": 2246.699999988079,
+      "active": {
+        "id": "native-last",
+        "tag": "BUTTON",
+        "text": "Native last",
+        "insideDialog": false,
+        "insidePopup": true
+      },
+      "dialog": {
+        "rect": {
+          "x": 358.140625,
+          "y": 331.5,
+          "width": 283.71875,
+          "height": 117,
+          "top": 331.5,
+          "right": 641.859375,
+          "bottom": 448.5,
+          "left": 358.140625
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "data-open": "",
+          "id": "_r_0_",
+          "aria-labelledby": "dialog-title",
+          "role": "alertdialog",
+          "tabindex": "-1",
+          "data-base-ui-focusable": "",
+          "aria-modal": "true",
+          "dir": "ltr",
+          "data-md3-dialog": "",
+          "data-full-screen": "false",
+          "data-full-width": "false",
+          "data-scroll": "paper",
+          "class": "d2t1cug",
+          "style": "--nested-dialogs: 0;"
+        }
+      },
+      "popup": {
+        "rect": {
+          "x": 382,
+          "y": 433,
+          "width": 320,
+          "height": 80,
+          "top": 433,
+          "right": 702,
+          "bottom": 513,
+          "left": 382
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "data-open": "",
+          "data-side": "bottom",
+          "data-align": "start",
+          "id": "_r_4_",
+          "role": "dialog",
+          "tabindex": "-1",
+          "data-base-ui-focusable": "",
+          "aria-label": "Filter panel",
+          "dir": "ltr",
+          "data-md3-popover": "",
+          "data-match-anchor-width": "false",
+          "data-disable-padding": "false",
+          "class": "p1mxkuxo",
+          "style": ""
+        }
+      },
+      "before": {
+        "rect": {
+          "x": 24,
+          "y": 97.265625,
+          "width": 148,
+          "height": 21,
+          "top": 97.265625,
+          "right": 172,
+          "bottom": 118.265625,
+          "left": 24
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "id": "before",
+          "class": "sentinel",
+          "aria-label": "Before set",
+          "value": "Before set",
+          "aria-hidden": "true"
+        }
+      },
+      "events": []
+    },
+    {
+      "phase": "tab-2-settled200ms",
+      "time": 2459.699999988079,
+      "active": {
+        "id": "overlay-close",
+        "tag": "BUTTON",
+        "text": "Done",
+        "insideDialog": false,
+        "insidePopup": true
+      },
+      "dialog": {
+        "rect": {
+          "x": 358.140625,
+          "y": 331.5,
+          "width": 283.71875,
+          "height": 117,
+          "top": 331.5,
+          "right": 641.859375,
+          "bottom": 448.5,
+          "left": 358.140625
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "data-open": "",
+          "id": "_r_0_",
+          "aria-labelledby": "dialog-title",
+          "role": "alertdialog",
+          "tabindex": "-1",
+          "data-base-ui-focusable": "",
+          "aria-modal": "true",
+          "dir": "ltr",
+          "data-md3-dialog": "",
+          "data-full-screen": "false",
+          "data-full-width": "false",
+          "data-scroll": "paper",
+          "class": "d2t1cug",
+          "style": "--nested-dialogs: 0;"
+        }
+      },
+      "popup": {
+        "rect": {
+          "x": 382,
+          "y": 433,
+          "width": 320,
+          "height": 80,
+          "top": 433,
+          "right": 702,
+          "bottom": 513,
+          "left": 382
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "data-open": "",
+          "data-side": "bottom",
+          "data-align": "start",
+          "id": "_r_4_",
+          "role": "dialog",
+          "tabindex": "-1",
+          "data-base-ui-focusable": "",
+          "aria-label": "Filter panel",
+          "dir": "ltr",
+          "data-md3-popover": "",
+          "data-match-anchor-width": "false",
+          "data-disable-padding": "false",
+          "class": "p1mxkuxo",
+          "style": ""
+        }
+      },
+      "before": {
+        "rect": {
+          "x": 24,
+          "y": 97.265625,
+          "width": 148,
+          "height": 21,
+          "top": 97.265625,
+          "right": 172,
+          "bottom": 118.265625,
+          "left": 24
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "id": "before",
+          "class": "sentinel",
+          "aria-label": "Before set",
+          "value": "Before set",
+          "aria-hidden": "true"
+        }
+      },
+      "events": []
+    },
+    {
+      "phase": "tab-3-settled200ms",
+      "time": 2680.5,
+      "active": {
+        "id": "open-popover",
+        "tag": "BUTTON",
+        "text": "Open filters",
+        "insideDialog": true,
+        "insidePopup": false
+      },
+      "dialog": {
+        "rect": {
+          "x": 358.140625,
+          "y": 331.5,
+          "width": 283.71875,
+          "height": 117,
+          "top": 331.5,
+          "right": 641.859375,
+          "bottom": 448.5,
+          "left": 358.140625
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "data-open": "",
+          "id": "_r_0_",
+          "aria-labelledby": "dialog-title",
+          "role": "alertdialog",
+          "tabindex": "-1",
+          "data-base-ui-focusable": "",
+          "aria-modal": "true",
+          "dir": "ltr",
+          "data-md3-dialog": "",
+          "data-full-screen": "false",
+          "data-full-width": "false",
+          "data-scroll": "paper",
+          "class": "d2t1cug",
+          "style": "--nested-dialogs: 0;"
+        }
+      },
+      "popup": null,
+      "before": {
+        "rect": {
+          "x": 24,
+          "y": 97.265625,
+          "width": 148,
+          "height": 21,
+          "top": 97.265625,
+          "right": 172,
+          "bottom": 118.265625,
+          "left": 24
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "id": "before",
+          "class": "sentinel",
+          "aria-label": "Before set",
+          "value": "Before set",
+          "aria-hidden": "true"
+        }
+      },
+      "events": []
+    },
+    {
+      "phase": "tab-4-settled200ms",
+      "time": 2893.100000023842,
+      "active": {
+        "id": "open-popover",
+        "tag": "BUTTON",
+        "text": "Open filters",
+        "insideDialog": true,
+        "insidePopup": false
+      },
+      "dialog": {
+        "rect": {
+          "x": 358.140625,
+          "y": 331.5,
+          "width": 283.71875,
+          "height": 117,
+          "top": 331.5,
+          "right": 641.859375,
+          "bottom": 448.5,
+          "left": 358.140625
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "data-open": "",
+          "id": "_r_0_",
+          "aria-labelledby": "dialog-title",
+          "role": "alertdialog",
+          "tabindex": "-1",
+          "data-base-ui-focusable": "",
+          "aria-modal": "true",
+          "dir": "ltr",
+          "data-md3-dialog": "",
+          "data-full-screen": "false",
+          "data-full-width": "false",
+          "data-scroll": "paper",
+          "class": "d2t1cug",
+          "style": "--nested-dialogs: 0;"
+        }
+      },
+      "popup": null,
+      "before": {
+        "rect": {
+          "x": 24,
+          "y": 97.265625,
+          "width": 148,
+          "height": 21,
+          "top": 97.265625,
+          "right": 172,
+          "bottom": 118.265625,
+          "left": 24
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "id": "before",
+          "class": "sentinel",
+          "aria-label": "Before set",
+          "value": "Before set",
+          "aria-hidden": "true"
+        }
+      },
+      "events": []
+    },
+    {
+      "phase": "tab-5-settled200ms",
+      "time": 3103.100000023842,
+      "active": {
+        "id": "open-popover",
+        "tag": "BUTTON",
+        "text": "Open filters",
+        "insideDialog": true,
+        "insidePopup": false
+      },
+      "dialog": {
+        "rect": {
+          "x": 358.140625,
+          "y": 331.5,
+          "width": 283.71875,
+          "height": 117,
+          "top": 331.5,
+          "right": 641.859375,
+          "bottom": 448.5,
+          "left": 358.140625
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "data-open": "",
+          "id": "_r_0_",
+          "aria-labelledby": "dialog-title",
+          "role": "alertdialog",
+          "tabindex": "-1",
+          "data-base-ui-focusable": "",
+          "aria-modal": "true",
+          "dir": "ltr",
+          "data-md3-dialog": "",
+          "data-full-screen": "false",
+          "data-full-width": "false",
+          "data-scroll": "paper",
+          "class": "d2t1cug",
+          "style": "--nested-dialogs: 0;"
+        }
+      },
+      "popup": null,
+      "before": {
+        "rect": {
+          "x": 24,
+          "y": 97.265625,
+          "width": 148,
+          "height": 21,
+          "top": 97.265625,
+          "right": 172,
+          "bottom": 118.265625,
+          "left": 24
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "id": "before",
+          "class": "sentinel",
+          "aria-label": "Before set",
+          "value": "Before set",
+          "aria-hidden": "true"
+        }
+      },
+      "events": []
+    },
+    {
+      "phase": "tab-6-settled200ms",
+      "time": 3311.300000011921,
+      "active": {
+        "id": "open-popover",
+        "tag": "BUTTON",
+        "text": "Open filters",
+        "insideDialog": true,
+        "insidePopup": false
+      },
+      "dialog": {
+        "rect": {
+          "x": 358.140625,
+          "y": 331.5,
+          "width": 283.71875,
+          "height": 117,
+          "top": 331.5,
+          "right": 641.859375,
+          "bottom": 448.5,
+          "left": 358.140625
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "data-open": "",
+          "id": "_r_0_",
+          "aria-labelledby": "dialog-title",
+          "role": "alertdialog",
+          "tabindex": "-1",
+          "data-base-ui-focusable": "",
+          "aria-modal": "true",
+          "dir": "ltr",
+          "data-md3-dialog": "",
+          "data-full-screen": "false",
+          "data-full-width": "false",
+          "data-scroll": "paper",
+          "class": "d2t1cug",
+          "style": "--nested-dialogs: 0;"
+        }
+      },
+      "popup": null,
+      "before": {
+        "rect": {
+          "x": 24,
+          "y": 97.265625,
+          "width": 148,
+          "height": 21,
+          "top": 97.265625,
+          "right": 172,
+          "bottom": 118.265625,
+          "left": 24
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "id": "before",
+          "class": "sentinel",
+          "aria-label": "Before set",
+          "value": "Before set",
+          "aria-hidden": "true"
+        }
+      },
+      "events": []
+    },
+    {
+      "phase": "tab-7-settled200ms",
+      "time": 3522.400000035763,
+      "active": {
+        "id": "open-popover",
+        "tag": "BUTTON",
+        "text": "Open filters",
+        "insideDialog": true,
+        "insidePopup": false
+      },
+      "dialog": {
+        "rect": {
+          "x": 358.140625,
+          "y": 331.5,
+          "width": 283.71875,
+          "height": 117,
+          "top": 331.5,
+          "right": 641.859375,
+          "bottom": 448.5,
+          "left": 358.140625
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "data-open": "",
+          "id": "_r_0_",
+          "aria-labelledby": "dialog-title",
+          "role": "alertdialog",
+          "tabindex": "-1",
+          "data-base-ui-focusable": "",
+          "aria-modal": "true",
+          "dir": "ltr",
+          "data-md3-dialog": "",
+          "data-full-screen": "false",
+          "data-full-width": "false",
+          "data-scroll": "paper",
+          "class": "d2t1cug",
+          "style": "--nested-dialogs: 0;"
+        }
+      },
+      "popup": null,
+      "before": {
+        "rect": {
+          "x": 24,
+          "y": 97.265625,
+          "width": 148,
+          "height": 21,
+          "top": 97.265625,
+          "right": 172,
+          "bottom": 118.265625,
+          "left": 24
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "id": "before",
+          "class": "sentinel",
+          "aria-label": "Before set",
+          "value": "Before set",
+          "aria-hidden": "true"
+        }
+      },
+      "events": []
+    },
+    {
+      "phase": "tab-8-settled200ms",
+      "time": 3735.199999988079,
+      "active": {
+        "id": "open-popover",
+        "tag": "BUTTON",
+        "text": "Open filters",
+        "insideDialog": true,
+        "insidePopup": false
+      },
+      "dialog": {
+        "rect": {
+          "x": 358.140625,
+          "y": 331.5,
+          "width": 283.71875,
+          "height": 117,
+          "top": 331.5,
+          "right": 641.859375,
+          "bottom": 448.5,
+          "left": 358.140625
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "data-open": "",
+          "id": "_r_0_",
+          "aria-labelledby": "dialog-title",
+          "role": "alertdialog",
+          "tabindex": "-1",
+          "data-base-ui-focusable": "",
+          "aria-modal": "true",
+          "dir": "ltr",
+          "data-md3-dialog": "",
+          "data-full-screen": "false",
+          "data-full-width": "false",
+          "data-scroll": "paper",
+          "class": "d2t1cug",
+          "style": "--nested-dialogs: 0;"
+        }
+      },
+      "popup": null,
+      "before": {
+        "rect": {
+          "x": 24,
+          "y": 97.265625,
+          "width": 148,
+          "height": 21,
+          "top": 97.265625,
+          "right": 172,
+          "bottom": 118.265625,
+          "left": 24
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "id": "before",
+          "class": "sentinel",
+          "aria-label": "Before set",
+          "value": "Before set",
+          "aria-hidden": "true"
+        }
+      },
+      "events": []
+    },
+    {
+      "phase": "tab-9-settled200ms",
+      "time": 3944.800000011921,
+      "active": {
+        "id": "open-popover",
+        "tag": "BUTTON",
+        "text": "Open filters",
+        "insideDialog": true,
+        "insidePopup": false
+      },
+      "dialog": {
+        "rect": {
+          "x": 358.140625,
+          "y": 331.5,
+          "width": 283.71875,
+          "height": 117,
+          "top": 331.5,
+          "right": 641.859375,
+          "bottom": 448.5,
+          "left": 358.140625
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "data-open": "",
+          "id": "_r_0_",
+          "aria-labelledby": "dialog-title",
+          "role": "alertdialog",
+          "tabindex": "-1",
+          "data-base-ui-focusable": "",
+          "aria-modal": "true",
+          "dir": "ltr",
+          "data-md3-dialog": "",
+          "data-full-screen": "false",
+          "data-full-width": "false",
+          "data-scroll": "paper",
+          "class": "d2t1cug",
+          "style": "--nested-dialogs: 0;"
+        }
+      },
+      "popup": null,
+      "before": {
+        "rect": {
+          "x": 24,
+          "y": 97.265625,
+          "width": 148,
+          "height": 21,
+          "top": 97.265625,
+          "right": 172,
+          "bottom": 118.265625,
+          "left": 24
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "id": "before",
+          "class": "sentinel",
+          "aria-label": "Before set",
+          "value": "Before set",
+          "aria-hidden": "true"
+        }
+      },
+      "events": []
+    },
+    {
+      "phase": "tab-10-settled200ms",
+      "time": 4153.199999988079,
+      "active": {
+        "id": "open-popover",
+        "tag": "BUTTON",
+        "text": "Open filters",
+        "insideDialog": true,
+        "insidePopup": false
+      },
+      "dialog": {
+        "rect": {
+          "x": 358.140625,
+          "y": 331.5,
+          "width": 283.71875,
+          "height": 117,
+          "top": 331.5,
+          "right": 641.859375,
+          "bottom": 448.5,
+          "left": 358.140625
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "data-open": "",
+          "id": "_r_0_",
+          "aria-labelledby": "dialog-title",
+          "role": "alertdialog",
+          "tabindex": "-1",
+          "data-base-ui-focusable": "",
+          "aria-modal": "true",
+          "dir": "ltr",
+          "data-md3-dialog": "",
+          "data-full-screen": "false",
+          "data-full-width": "false",
+          "data-scroll": "paper",
+          "class": "d2t1cug",
+          "style": "--nested-dialogs: 0;"
+        }
+      },
+      "popup": null,
+      "before": {
+        "rect": {
+          "x": 24,
+          "y": 97.265625,
+          "width": 148,
+          "height": 21,
+          "top": 97.265625,
+          "right": 172,
+          "bottom": 118.265625,
+          "left": 24
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "id": "before",
+          "class": "sentinel",
+          "aria-label": "Before set",
+          "value": "Before set",
+          "aria-hidden": "true"
+        }
+      },
+      "events": []
+    },
+    {
+      "phase": "final-settled1000ms",
+      "time": 5157.699999988079,
+      "active": {
+        "id": "open-popover",
+        "tag": "BUTTON",
+        "text": "Open filters",
+        "insideDialog": true,
+        "insidePopup": false
+      },
+      "dialog": {
+        "rect": {
+          "x": 358.140625,
+          "y": 331.5,
+          "width": 283.71875,
+          "height": 117,
+          "top": 331.5,
+          "right": 641.859375,
+          "bottom": 448.5,
+          "left": 358.140625
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "data-open": "",
+          "id": "_r_0_",
+          "aria-labelledby": "dialog-title",
+          "role": "alertdialog",
+          "tabindex": "-1",
+          "data-base-ui-focusable": "",
+          "aria-modal": "true",
+          "dir": "ltr",
+          "data-md3-dialog": "",
+          "data-full-screen": "false",
+          "data-full-width": "false",
+          "data-scroll": "paper",
+          "class": "d2t1cug",
+          "style": "--nested-dialogs: 0;"
+        }
+      },
+      "popup": null,
+      "before": {
+        "rect": {
+          "x": 24,
+          "y": 97.265625,
+          "width": 148,
+          "height": 21,
+          "top": 97.265625,
+          "right": 172,
+          "bottom": 118.265625,
+          "left": 24
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "attributes": {
+          "id": "before",
+          "class": "sentinel",
+          "aria-label": "Before set",
+          "value": "Before set",
+          "aria-hidden": "true"
+        }
+      },
+      "events": []
+    }
+  ]
+}

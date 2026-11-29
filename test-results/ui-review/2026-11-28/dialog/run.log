@@ -1,0 +1,541 @@
+{
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "checks": [
+    {
+      "name": "chromium-no-preference: open/focus/name/geometry/motion",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium-no-preference: Tab containment and native form",
+      "status": "FAIL",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+    },
+    {
+      "name": "chromium-no-preference: axe/manual semantics",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium-no-preference: escape/focus restoration/exit motion",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium-no-preference: controlled veto/Escape disabled",
+      "status": "FAIL",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+    },
+    {
+      "name": "chromium-no-preference: nested confirmation/focus",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium-no-preference: compact dark RTL constrained parent",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium-reduce: open/focus/name/geometry/motion",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium-reduce: Tab containment and native form",
+      "status": "FAIL",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+    },
+    {
+      "name": "chromium-reduce: axe/manual semantics",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium-reduce: escape/focus restoration/exit motion",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium-reduce: controlled veto/Escape disabled",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium-reduce: nested confirmation/focus",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium-reduce: compact dark RTL constrained parent",
+      "status": "PASS"
+    },
+    {
+      "name": "Chromium: keepMounted hidden + preserves value",
+      "status": "PASS"
+    },
+    {
+      "name": "Chromium: initial/final focus refs",
+      "status": "PASS"
+    },
+    {
+      "name": "Chromium: inside-to-outside pointer drag",
+      "status": "PASS"
+    },
+    {
+      "name": "Chromium: long paper 320x480",
+      "status": "PASS"
+    },
+    {
+      "name": "Chromium: long paper 320x220",
+      "status": "PASS"
+    },
+    {
+      "name": "Chromium: long body 320x480",
+      "status": "PASS"
+    },
+    {
+      "name": "Chromium: long body 320x220",
+      "status": "PASS"
+    },
+    {
+      "name": "Chromium: 320x220 larger text paper accessibility",
+      "status": "PASS"
+    },
+    {
+      "name": "Chromium: full-screen resize + long body",
+      "status": "FAIL",
+      "error": "Error: expect(received).toBeCloseTo(expected, precision)\n\nExpected: 0\nReceived: 6.4000091552734375\n\nExpected precision:    0\nExpected difference: < 0.5\nReceived difference:   6.4000091552734375"
+    },
+    {
+      "name": "Chromium: named width caps and false",
+      "status": "PASS"
+    },
+    {
+      "name": "Chromium: interrupted open-close and unlocked root",
+      "status": "PASS"
+    },
+    {
+      "name": "Chromium: built Storybook basic real input",
+      "status": "PASS"
+    },
+    {
+      "name": "Chromium: production Next SSR/hydration",
+      "status": "PASS"
+    },
+    {
+      "name": "Chromium: emulated touch open/cancel",
+      "status": "PASS"
+    },
+    {
+      "name": "firefox-no-preference: open/focus/name/geometry/motion",
+      "status": "PASS"
+    },
+    {
+      "name": "firefox-no-preference: Tab containment and native form",
+      "status": "FAIL",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+    },
+    {
+      "name": "firefox-no-preference: axe/manual semantics",
+      "status": "PASS"
+    },
+    {
+      "name": "firefox-no-preference: escape/focus restoration/exit motion",
+      "status": "PASS"
+    },
+    {
+      "name": "firefox-no-preference: controlled veto/Escape disabled",
+      "status": "FAIL",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+    },
+    {
+      "name": "firefox-no-preference: nested confirmation/focus",
+      "status": "PASS"
+    },
+    {
+      "name": "firefox-no-preference: compact dark RTL constrained parent",
+      "status": "PASS"
+    },
+    {
+      "name": "firefox-reduce: open/focus/name/geometry/motion",
+      "status": "PASS"
+    },
+    {
+      "name": "firefox-reduce: Tab containment and native form",
+      "status": "FAIL",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+    },
+    {
+      "name": "firefox-reduce: axe/manual semantics",
+      "status": "PASS"
+    },
+    {
+      "name": "firefox-reduce: escape/focus restoration/exit motion",
+      "status": "PASS"
+    },
+    {
+      "name": "firefox-reduce: controlled veto/Escape disabled",
+      "status": "FAIL",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+    },
+    {
+      "name": "firefox-reduce: nested confirmation/focus",
+      "status": "PASS"
+    },
+    {
+      "name": "firefox-reduce: compact dark RTL constrained parent",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit-no-preference: open/focus/name/geometry/motion",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit-no-preference: Tab containment and native form",
+      "status": "FAIL",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+    },
+    {
+      "name": "webkit-no-preference: axe/manual semantics",
+      "status": "FAIL",
+      "error": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  -   1\n+ Received  + 115\n\n- Array []\n+ Array [\n+   Object {\n+     \"description\": \"Ensure every ARIA button, link and menuitem has an accessible name\",\n+     \"help\": \"ARIA commands must have an accessible name\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/aria-command-name?application=playwright\",\n+     \"id\": \"aria-command-name\",\n+     \"impact\": \"serious\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": null,\n+             \"id\": \"has-visible-text\",\n+             \"impact\": \"serious\",\n+             \"message\": \"Element does not have text that is visible to screen readers\",\n+             \"relatedNodes\": Array [],\n+           },\n+           Object {\n+             \"data\": null,\n+             \"id\": \"aria-label\",\n+             \"impact\": \"serious\",\n+             \"message\": \"aria-label attribute does not exist or is empty\",\n+             \"relatedNodes\": Array [],\n+           },\n+           Object {\n+             \"data\": null,\n+             \"id\": \"aria-labelledby\",\n+             \"impact\": \"serious\",\n+             \"message\": \"aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\",\n+             \"relatedNodes\": Array [],\n+           },\n+           Object {\n+             \"data\": Object {\n+               \"messageKey\": \"noAttr\",\n+             },\n+             \"id\": \"non-empty-title\",\n+             \"impact\": \"serious\",\n+             \"message\": \"Element has no title attribute\",\n+             \"relatedNodes\": Array [],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   Element does not have text that is visible to screen readers\n+   aria-label attribute does not exist or is empty\n+   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n+   Element has no title attribute\",\n+         \"html\": \"<span data-type=\\\"inside\\\" tabindex=\\\"0\\\" data-base-ui-focus-guard=\\\"\\\" role=\\\"button\\\" data-base-ui-inert=\\\"\\\" style=\\\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\\\"></span>\",\n+         \"impact\": \"serious\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"span[data-type=\\\"inside\\\"][data-base-ui-focus-guard=\\\"\\\"][role=\\\"button\\\"]:nth-child(1)\",\n+         ],\n+       },\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": null,\n+             \"id\": \"has-visible-text\",\n+             \"impact\": \"serious\",\n+             \"message\": \"Element does not have text that is visible to screen readers\",\n+             \"relatedNodes\": Array [],\n+           },\n+           Object {\n+             \"data\": null,\n+             \"id\": \"aria-label\",\n+             \"impact\": \"serious\",\n+             \"message\": \"aria-label attribute does not exist or is empty\",\n+             \"relatedNodes\": Array [],\n+           },\n+           Object {\n+             \"data\": null,\n+             \"id\": \"aria-labelledby\",\n+             \"impact\": \"serious\",\n+             \"message\": \"aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\",\n+             \"relatedNodes\": Array [],\n+           },\n+           Object {\n+             \"data\": Object {\n+               \"messageKey\": \"noAttr\",\n+             },\n+             \"id\": \"non-empty-title\",\n+             \"impact\": \"serious\",\n+             \"message\": \"Element has no title attribute\",\n+             \"relatedNodes\": Array [],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   Element does not have text that is visible to screen readers\n+   aria-label attribute does not exist or is empty\n+   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n+   Element has no title attribute\",\n+         \"html\": \"<span data-type=\\\"inside\\\" tabindex=\\\"0\\\" data-base-ui-focus-guard=\\\"\\\" role=\\\"button\\\" data-base-ui-inert=\\\"\\\" style=\\\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\\\"></span>\",\n+         \"impact\": \"serious\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"span[data-type=\\\"inside\\\"][data-base-ui-focus-guard=\\\"\\\"][role=\\\"button\\\"]:nth-child(3)\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.aria\",\n+       \"wcag2a\",\n+       \"wcag412\",\n+       \"TTv5\",\n+       \"TT6.a\",\n+       \"EN-301-549\",\n+       \"EN-9.4.1.2\",\n+       \"ACT\",\n+       \"RGAAv4\",\n+       \"RGAA-11.9.1\",\n+     ],\n+   },\n+ ]"
+    },
+    {
+      "name": "webkit-no-preference: escape/focus restoration/exit motion",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit-no-preference: controlled veto/Escape disabled",
+      "status": "FAIL",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+    },
+    {
+      "name": "webkit-no-preference: nested confirmation/focus",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit-no-preference: compact dark RTL constrained parent",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit-reduce: open/focus/name/geometry/motion",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit-reduce: Tab containment and native form",
+      "status": "FAIL",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+    },
+    {
+      "name": "webkit-reduce: axe/manual semantics",
+      "status": "FAIL",
+      "error": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  -   1\n+ Received  + 115\n\n- Array []\n+ Array [\n+   Object {\n+     \"description\": \"Ensure every ARIA button, link and menuitem has an accessible name\",\n+     \"help\": \"ARIA commands must have an accessible name\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/aria-command-name?application=playwright\",\n+     \"id\": \"aria-command-name\",\n+     \"impact\": \"serious\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": null,\n+             \"id\": \"has-visible-text\",\n+             \"impact\": \"serious\",\n+             \"message\": \"Element does not have text that is visible to screen readers\",\n+             \"relatedNodes\": Array [],\n+           },\n+           Object {\n+             \"data\": null,\n+             \"id\": \"aria-label\",\n+             \"impact\": \"serious\",\n+             \"message\": \"aria-label attribute does not exist or is empty\",\n+             \"relatedNodes\": Array [],\n+           },\n+           Object {\n+             \"data\": null,\n+             \"id\": \"aria-labelledby\",\n+             \"impact\": \"serious\",\n+             \"message\": \"aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\",\n+             \"relatedNodes\": Array [],\n+           },\n+           Object {\n+             \"data\": Object {\n+               \"messageKey\": \"noAttr\",\n+             },\n+             \"id\": \"non-empty-title\",\n+             \"impact\": \"serious\",\n+             \"message\": \"Element has no title attribute\",\n+             \"relatedNodes\": Array [],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   Element does not have text that is visible to screen readers\n+   aria-label attribute does not exist or is empty\n+   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n+   Element has no title attribute\",\n+         \"html\": \"<span data-type=\\\"inside\\\" tabindex=\\\"0\\\" data-base-ui-focus-guard=\\\"\\\" role=\\\"button\\\" data-base-ui-inert=\\\"\\\" style=\\\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\\\"></span>\",\n+         \"impact\": \"serious\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"span[data-type=\\\"inside\\\"][data-base-ui-focus-guard=\\\"\\\"][role=\\\"button\\\"]:nth-child(1)\",\n+         ],\n+       },\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": null,\n+             \"id\": \"has-visible-text\",\n+             \"impact\": \"serious\",\n+             \"message\": \"Element does not have text that is visible to screen readers\",\n+             \"relatedNodes\": Array [],\n+           },\n+           Object {\n+             \"data\": null,\n+             \"id\": \"aria-label\",\n+             \"impact\": \"serious\",\n+             \"message\": \"aria-label attribute does not exist or is empty\",\n+             \"relatedNodes\": Array [],\n+           },\n+           Object {\n+             \"data\": null,\n+             \"id\": \"aria-labelledby\",\n+             \"impact\": \"serious\",\n+             \"message\": \"aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\",\n+             \"relatedNodes\": Array [],\n+           },\n+           Object {\n+             \"data\": Object {\n+               \"messageKey\": \"noAttr\",\n+             },\n+             \"id\": \"non-empty-title\",\n+             \"impact\": \"serious\",\n+             \"message\": \"Element has no title attribute\",\n+             \"relatedNodes\": Array [],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   Element does not have text that is visible to screen readers\n+   aria-label attribute does not exist or is empty\n+   aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n+   Element has no title attribute\",\n+         \"html\": \"<span data-type=\\\"inside\\\" tabindex=\\\"0\\\" data-base-ui-focus-guard=\\\"\\\" role=\\\"button\\\" data-base-ui-inert=\\\"\\\" style=\\\"clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0px; padding: 0px; width: 1px; height: 1px; margin: 0px; position: fixed; top: 0px; left: 0px;\\\"></span>\",\n+         \"impact\": \"serious\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"span[data-type=\\\"inside\\\"][data-base-ui-focus-guard=\\\"\\\"][role=\\\"button\\\"]:nth-child(3)\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.aria\",\n+       \"wcag2a\",\n+       \"wcag412\",\n+       \"TTv5\",\n+       \"TT6.a\",\n+       \"EN-301-549\",\n+       \"EN-9.4.1.2\",\n+       \"ACT\",\n+       \"RGAAv4\",\n+       \"RGAA-11.9.1\",\n+     ],\n+   },\n+ ]"
+    },
+    {
+      "name": "webkit-reduce: escape/focus restoration/exit motion",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit-reduce: controlled veto/Escape disabled",
+      "status": "FAIL",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false"
+    },
+    {
+      "name": "webkit-reduce: nested confirmation/focus",
+      "status": "PASS"
+    },
+    {
+      "name": "webkit-reduce: compact dark RTL constrained parent",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "motion": [
+    {
+      "prefix": "chromium-no-preference",
+      "phase": "entry",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "DLG-06-popup",
+            "samples": 35
+          },
+          {
+            "rule": "DLG-06-scrim",
+            "samples": 35
+          },
+          {
+            "rule": "DLG-06-scrim-right",
+            "samples": 35
+          },
+          {
+            "rule": "DLG-06-scrim-bottom",
+            "samples": 35
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.600000023841858,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "poses": 32
+    },
+    {
+      "prefix": "chromium-no-preference",
+      "phase": "exit",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "DLG-06-exit-popup",
+            "samples": 32
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 25.100000023841858,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "prefix": "chromium-reduce",
+      "phase": "entry",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "DLG-06-popup",
+            "samples": 13
+          },
+          {
+            "rule": "DLG-06-scrim",
+            "samples": 13
+          },
+          {
+            "rule": "DLG-06-scrim-right",
+            "samples": 13
+          },
+          {
+            "rule": "DLG-06-scrim-bottom",
+            "samples": 13
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.19999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "poses": 2
+    },
+    {
+      "prefix": "chromium-reduce",
+      "phase": "exit",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "DLG-06-exit-popup",
+            "samples": 3
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 16.19999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "prefix": "firefox-no-preference",
+      "phase": "entry",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "DLG-06-popup",
+            "samples": 63
+          },
+          {
+            "rule": "DLG-06-scrim",
+            "samples": 63
+          },
+          {
+            "rule": "DLG-06-scrim-right",
+            "samples": 63
+          },
+          {
+            "rule": "DLG-06-scrim-bottom",
+            "samples": 63
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "poses": 51
+    },
+    {
+      "prefix": "firefox-no-preference",
+      "phase": "exit",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "DLG-06-exit-popup",
+            "samples": 62
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 15,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "prefix": "firefox-reduce",
+      "phase": "entry",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "DLG-06-popup",
+            "samples": 13
+          },
+          {
+            "rule": "DLG-06-scrim",
+            "samples": 13
+          },
+          {
+            "rule": "DLG-06-scrim-right",
+            "samples": 13
+          },
+          {
+            "rule": "DLG-06-scrim-bottom",
+            "samples": 13
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "poses": 2
+    },
+    {
+      "prefix": "firefox-reduce",
+      "phase": "exit",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "DLG-06-exit-popup",
+            "samples": 3
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 7,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "prefix": "webkit-no-preference",
+      "phase": "entry",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "DLG-06-popup",
+            "samples": 31
+          },
+          {
+            "rule": "DLG-06-scrim",
+            "samples": 31
+          },
+          {
+            "rule": "DLG-06-scrim-right",
+            "samples": 31
+          },
+          {
+            "rule": "DLG-06-scrim-bottom",
+            "samples": 31
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 63,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "poses": 29
+    },
+    {
+      "prefix": "webkit-no-preference",
+      "phase": "exit",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "DLG-06-exit-popup",
+            "samples": 32
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 27,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "prefix": "webkit-reduce",
+      "phase": "entry",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "DLG-06-popup",
+            "samples": 7
+          },
+          {
+            "rule": "DLG-06-scrim",
+            "samples": 7
+          },
+          {
+            "rule": "DLG-06-scrim-right",
+            "samples": 7
+          },
+          {
+            "rule": "DLG-06-scrim-bottom",
+            "samples": 7
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 20,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "poses": 2
+    },
+    {
+      "prefix": "webkit-reduce",
+      "phase": "exit",
+      "spatial": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "DLG-06-exit-popup",
+            "samples": 3
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 9,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    }
+  ]
+}

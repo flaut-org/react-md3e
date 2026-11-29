@@ -1,0 +1,229 @@
+[
+  {
+    "id": "CH-QA-001",
+    "component": "Chip",
+    "title": "Chip overrides the native hidden attribute and leaves hidden actions visible and operable",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Chip accepts native div attributes, but both interactive and passive hidden roots retain display:flex and 32px layout height without any consumer display override. The interactive hidden chip remains in the accessibility tree and is reached by actual Tab, mouse and Space in Chromium, Firefox and WebKit. An equivalent hidden native div remains absent.",
+    "steps": [
+      "Render <Chip kind=\"assist\" label=\"Hidden chip\" hidden onClick={handler} /> and a passive hidden input chip under ThemeProvider.",
+      "Render an equivalent native <div hidden><button>Hidden native button</button></div>.",
+      "Observe both Chip labels, inspect AX, Tab from the preceding control, click the hidden chip and press Space."
+    ],
+    "expected": "The accepted hidden root is absent from rendering, layout, accessibility and ordinary keyboard/pointer activation unless the consumer deliberately overrides visibility.",
+    "actual": "Both Chip roots render at 32px height. Hidden chip has AX button name, is the next Tab target, and fires the handler on real mouse/Space; native hidden div renders no box.",
+    "environment": {
+      "os": "macOS arm64",
+      "browsers": [
+        {
+          "name": "Chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "Firefox",
+          "version": "157.0",
+          "workaround": "CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-chip"
+        },
+        {
+          "name": "WebKit",
+          "version": "27.2"
+        }
+      ],
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "consumer": "built package; Storybook6106 / diagnostic Vite6206 / production Next3100"
+    },
+    "invariantIds": [
+      "C10"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Living Standard last updated27 November2026, accessed29 November2026. Authors must preserve expected hidden styling even though author CSS can override UA rules."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/chip.md",
+        "note": "Public native div-attribute contract read locally at audit HEAD; remote page availability is not asserted."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/chip/images/firefox-hidden-proof-v2.png",
+      "test-results/ui-review/2026-11-28/chip/images/chromium-overview.png",
+      "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+      "test-results/ui-review/2026-11-28/chip/raw/final-support-v2-results.json",
+      "test-results/ui-review/2026-11-28/chip/raw/chromium-initial-ax.json"
+    ],
+    "rootCause": "Extracted Chip root styling sets display:inline-flex without preserving native [hidden] display behavior; computed display is flex inside the diagnostic flex row. Native prop forwarding retains hidden but styling overrides its UA presentation.",
+    "suggestedSolution": "Preserve hidden behavior in the default root styling for passive and interactive paths, retaining intentional consumer style overrides where appropriate.",
+    "acceptanceCriteria": [
+      "Active and passive Chip hidden roots have no rendered box or AX exposure in all three engines.",
+      "Actual Tab and mouse/Space cannot activate hidden Chip controls.",
+      "Visible Chip geometry and intentional consumer visibility overrides retain their documented behavior."
+    ],
+    "regressionRecommendations": [
+      "Register a hidden/native-attribute requirement and add active/passive controls against an equivalent native hidden div.",
+      "Check layout, AX/name presence, actual sequential focus and callback outcomes instead of attribute presence alone."
+    ],
+    "affectedComponents": [
+      "Chip"
+    ]
+  },
+  {
+    "id": "CH-QA-002",
+    "component": "Chip",
+    "title": "Default compact Chip actions do not meet the official independent 48 by 48 target guidance",
+    "category": "specification deviation",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The documented compact remove adaptation provides about33–34px horizontal effective coverage and48px vertical coverage, on short, long and remove-only inputs. A short compound chip also has a24px primary region. Root-specific hit-test grids and real mouse/touch probes confirm separate small action regions. Official MD3 Chip guidance calls for independent48×48 secondary targets and advises against reducing default density. This is a known documented design adaptation/fidelity backlog, not a newly discovered regression or a claim that33px fails WCAG24px minimum.",
+    "steps": [
+      "Render a default input Chip label=\"A\" with both onClick and onDelete, a long compound input, and an onDelete-only input.",
+      "Measure effective same-owner hit regions through elementFromPoint at0.5px intervals across the center and the vertical extensions.",
+      "Use real mouse input2px before/inside the delete boundary and touch the right edge/vertical extension, inspecting independent callback logs."
+    ],
+    "expected": "Default independent action hit regions meet the official48×48 guidance while remaining separately operable. The24px painted remove circle and32px visual chip may remain compact.",
+    "actual": "Remove domains measure33–34px horizontally and48px vertically in all three engines regardless of longer label width. Short primary domain measures24px horizontally. Real boundary events distinguish the independent regions; larger overall pill width does not enlarge the remove target.",
+    "environment": {
+      "os": "macOS arm64",
+      "browsers": [
+        {
+          "name": "Chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "Firefox",
+          "version": "157.0",
+          "workaround": "CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-chip"
+        },
+        {
+          "name": "WebKit",
+          "version": "27.2"
+        }
+      ],
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "consumer": "built package; Storybook6106 / diagnostic Vite6206 / production Next3100"
+    },
+    "invariantIds": [
+      "C04"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/chips/guidelines",
+        "note": "Exact page loaded Chromium HTTP200; independent48×48 secondary targets and88px chip/42px text guidance. The88px value is a suggested means, not a separately asserted universal CSS width."
+      },
+      {
+        "url": "https://m3.material.io/components/chips/specs",
+        "note": "Exact page loaded HTTP200; input close icon minimum48dp target,32dp surface and18dp icon."
+      },
+      {
+        "url": "https://m3.material.io/components/chips/accessibility",
+        "note": "Exact page loaded HTTP200; default48×48 CSS-pixel best practice. Density reduction should be a user choice. Complete Figma parity not claimed."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/chip.md",
+        "note": "Locally accessed public docs intentionally describe24px painted circle and48px vertical extension, but no default-density opt-in exception satisfying the independent horizontal guidance."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/chip/images/chromium-remove-hover-v2.png",
+      "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+      "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+      "test-results/ui-review/2026-11-28/chip/source-access-control.json"
+    ],
+    "rootCause": "Default remove control has fixed33px inline size and only vertical pseudo-element extension. Compound primary area receives the remaining label width without an independent48px minimum.",
+    "suggestedSolution": "Revisit the compact target adaptation: reserve independent effective48px target widths, or provide an explicit accessible default/density contract. Keep painted circle geometry separate from invisible hit geometry.",
+    "acceptanceCriteria": [
+      "Short/long/remove-only default input targets meet the independently documented48×48 requirement with separate primary and remove routing.",
+      "Targets remain distinct in RTL, wrapped rows, constrained layouts and emulated touch.",
+      "Retain32px visual height,24px circular painted removal face,18px icon and documented focus geometry.",
+      "Any deliberate density exception is explicit, sourced and does not silently apply by default."
+    ],
+    "regressionRecommendations": [
+      "Add same-owner hit-domain and actual boundary mouse/touch regressions for independent horizontal and vertical target bounds.",
+      "Keep both short and long-label controls; do not substitute whole-pill width or another neighboring action for delete-target width.",
+      "Retain the existing vertical target assertion and add source-backed horizontal coverage without weakening it."
+    ],
+    "affectedComponents": [
+      "Chip"
+    ]
+  },
+  {
+    "id": "CH-QA-003",
+    "component": "Chip",
+    "title": "Clarify and validate the full delete-slot interaction responsibility",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "slots.deleteButton accepts unrestricted ElementType and replaces the interaction primitive. A native button slot preserves activation; intrinsic/function spans that only forward props have no button role/tab stop or Enter/Space adaptation, and forwarding disabled onto a span does not block onDelete. Docs describe a removal primitive, so this audit does not classify arbitrary spans as supported semantic controls. Clarifying the full replacement responsibilities, or defensive validation/normalization, would prevent an easy accessibility and disabled-state mistake.",
+    "steps": [
+      "Compare slots.deleteButton=\"button\" with slots.deleteButton=\"span\" and a ref/DOM-prop-forwarding function returning span.",
+      "Inspect role/tabIndex/disabled props and real mouse/Enter/Space outcomes, including disabled.",
+      "Compare the replacement behavior with the default native remove control."
+    ],
+    "expected": "The public API clearly specifies whether a slot must supply complete button semantics, disabled handling and keyboard/focus integration. Unsupported replacements are constrained or diagnosed; supported non-native adaptation has an explicit contract.",
+    "actual": "ElementType permits all three replacements without an explicit public native/non-native mode. Native button works; spans receive native button attributes but no semantic adaptation and disabled spans still call onDelete on actual mouse input. Source confirms full primitive replacement is intentional.",
+    "environment": {
+      "os": "macOS arm64",
+      "browsers": [
+        {
+          "name": "Chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "Firefox",
+          "version": "157.0",
+          "workaround": "CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-chip"
+        },
+        {
+          "name": "WebKit",
+          "version": "27.2"
+        }
+      ],
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "consumer": "built package; Storybook6106 / diagnostic Vite6206 / production Next3100"
+    },
+    "invariantIds": [
+      "C10"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/chip.md",
+        "note": "Locally read public composition contract refers to a removal primitive through slots.deleteButton; caller responsibility should be made explicit. Not a confirmed supported-span violation."
+      },
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+        "note": "Button naming, role, Enter/Space and unavailable-state obligations used to explain the responsibility gap."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+      "test-results/ui-review/2026-11-28/chip/raw/chromium-initial-ax.json",
+      "test-results/ui-review/2026-11-28/chip/images/chromium-remove-hover-v2.png",
+      "test-results/ui-review/2026-11-28/chip/harness-v1.tsx"
+    ],
+    "rootCause": "ChipControl renders an explicit supplied Control directly with attributes and bypasses the Base UI Button/Toggle path. The custom control therefore owns native/non-native semantics.",
+    "suggestedSolution": "Document the slot as a full interaction-primitive replacement with button/ref/disabled/event requirements; consider narrower typing, development diagnostics or a separate supported polymorphic adapter if non-native rendering is intended.",
+    "acceptanceCriteria": [
+      "Documented examples specify native semantic and disabled ownership for the replacement slot.",
+      "Native-button and proper primitive replacement controls continue to work.",
+      "The supported boundary for simple non-native forwarding controls is explicit and verified; do not imply arbitrary ElementType values automatically inherit Base UI behavior."
+    ],
+    "regressionRecommendations": [
+      "Keep native intrinsic and forwarding function controls as a contract test pair.",
+      "When non-native adaptation is intentionally supported, verify role, keyboard, real disabled activation and focus; otherwise test the documented rejection/diagnostic boundary."
+    ],
+    "affectedComponents": [
+      "Chip"
+    ]
+  }
+]

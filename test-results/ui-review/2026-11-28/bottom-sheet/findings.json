@@ -1,0 +1,468 @@
+[
+  {
+    "component": "BottomSheet",
+    "environment": "macOS arm64; Node26.13.1, Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2. Built public package at HEAD7d51532e4ab8785c9ccca063079a47de7272f435; Storybook6106 / isolated Vite6206 / production Next3100.",
+    "affectedComponents": [
+      "BottomSheet"
+    ],
+    "id": "BS-F01",
+    "title": "Cap the default wide BottomSheet at the MD3 maximum width",
+    "category": "specification deviation",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Default modal sheets grow to viewport width minus112px with no640px cap. At1200×800 the public Storybook and consumer sheet are1088px wide, contrary to the accessible MD3 default width specification. No consumer width override is present.",
+    "steps": [
+      "Open built Storybook components-bottomsheet--playground at1200×800.",
+      "Activate Open passengers and wait for motion to settle.",
+      "Measure the panel width; repeat in the isolated public consumer on Firefox/WebKit."
+    ],
+    "expected": "Default width ≤640 CSSpx, centered with at least56px side margins above the compact breakpoint; explicit consumer width overrides remain possible.",
+    "actual": "All three engines produce1088px at1200px viewport width (x56); compact390px width works.",
+    "invariantIds": [
+      "BS-G1"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/bottom-sheets/specs",
+        "note": "Exact page rendered in real Chromium, HTTP200 on2026-11-29; live unversioned MD3 specification. dp mapped to CSSpx."
+      },
+      {
+        "url": "https://m3.material.io/components/bottom-sheets/guidelines",
+        "note": "Exact page rendered in Chromium; bottom anchoring, scrolling, variants, responsive width and preset-height handle behavior."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/storybook-desktop.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/desktop-open.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/desktop-geometry.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/run.json"
+    ],
+    "rootCause": "sheet.styles.ts wide modal rule sets inlineSize:calc(100% -112px) without a maxInlineSize cap.",
+    "suggestedSolution": "Apply the documented640px default maximum while preserving compact full width, minimum wide gutters and intentional consumer overrides.",
+    "acceptanceCriteria": [
+      "Default390px compact and1200px wide sheets meet BS-G1 in all engines.",
+      "A documented intentional width override still works."
+    ],
+    "regressionRecommendations": [
+      "Add compact /641px /wide default geometry assertions with the exact MD3 source link.",
+      "View a wide content example to check resulting readability."
+    ]
+  },
+  {
+    "component": "BottomSheet",
+    "environment": "macOS arm64; Node26.13.1, Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2. Built public package at HEAD7d51532e4ab8785c9ccca063079a47de7272f435; Storybook6106 / isolated Vite6206 / production Next3100.",
+    "affectedComponents": [
+      "BottomSheet"
+    ],
+    "id": "BS-F02",
+    "title": "Prevent initial focus from scrolling the BottomSheet viewport during entry",
+    "category": "bug",
+    "severity": "high",
+    "priority": "P1",
+    "confidence": "confirmed",
+    "description": "Opening a normal-motion sheet with default initial focus scrolls its overflow:hidden Drawer viewport while the panel is translated below the screen. The viewport scroll compensates the transform, so Chromium and Firefox jump directly to the resting position with zero intermediate entry poses. In WebKit the420–432px scroll persists through the transition and pulls the surface far above its target, exposing a large lower strip. Clean native recordings and paired rectangles reproduce it; initialFocus=false is a discriminating control with zero ancestor scroll and12/16/13 true intermediate poses.",
+    "steps": [
+      "Open harness.html at390×700 with default props and normal motion.",
+      "Activate Open audit sheet from a closed state.",
+      "Record actual panel/ancestor rectangles before the action and inspect native frames.",
+      "Compare with ?focus=false in a fresh context."
+    ],
+    "expected": "Focus may move inside, but opening must preserve the declared bottom-anchored physical trajectory and show genuine intermediate entry poses. Viewport scroll must not cancel or multiply the panel translation.",
+    "actual": "Default entry has zero genuine inward intermediate poses in all3 engines. WebKit panel bottom reaches261.68px in a700px viewport (panel y−170.32, height432; viewport scrollTop432), then returns to its resting y268. Chromium/Firefox viewport scrolling similarly cancels the positive part of entry. Native accurate frames show the jump and large WebKit lower gap.",
+    "invariantIds": [
+      "BS-M1",
+      "BS-M2",
+      "BS-I1",
+      "BS-X1"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/bottom-sheet.md",
+        "note": "Public BottomSheet contract at audited commit."
+      },
+      {
+        "url": "https://m3.material.io/components/bottom-sheets/guidelines",
+        "note": "Exact page rendered in Chromium; bottom anchoring, scrolling, variants, responsive width and preset-height handle behavior."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/testing/ui-quality.md",
+        "note": "Actual intermediate geometry/ancestor scroll and native frames are required; transforms alone are insufficient."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/raster-native-contact.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/raster-focus-control-contact.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/native/webkit-1p1.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/investigation.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/webkit-clean-entry.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/chromium-clean-entry.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/firefox-clean-entry.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/final-checks.json"
+    ],
+    "rootCause": "Initial focus scrolls the scrollable overflow:hidden Sheet viewport while the popup is translated. Recorded ancestor scroll changes, and the initialFocus=false comparison, identify that mechanism. Exact upstream focus call attribution was not modified or debug-patched.",
+    "suggestedSolution": "Keep autofocus from scrolling the sheet viewport during entry while preserving accessible initial focus and the intended spring trajectory; verify actual rectangles rather than computed transform values.",
+    "acceptanceCriteria": [
+      "Default entry in all3 engines has genuine intermediate poses and no viewport-scroll compensation.",
+      "WebKit no longer exposes a lower strip or pulls controls past the top while opening.",
+      "Initial/final focus, nested overlays, resize and reduced motion remain usable."
+    ],
+    "regressionRecommendations": [
+      "Retain recordMotion ancestor scroll data and paired panel/scrim/header constraints.",
+      "Require default autofocus and focus-disabled controls in normal/reduced entry tests, with native frames and clean real-clock controls."
+    ]
+  },
+  {
+    "component": "BottomSheet",
+    "environment": "macOS arm64; Node26.13.1, Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2. Built public package at HEAD7d51532e4ab8785c9ccca063079a47de7272f435; Storybook6106 / isolated Vite6206 / production Next3100.",
+    "affectedComponents": [
+      "BottomSheet"
+    ],
+    "id": "BS-F03",
+    "title": "Keep the BottomSheet surface covering the bottom edge during spring overshoot",
+    "category": "visual defect",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "Even with initialFocus=false and no ancestor scrolling, the finite spring is applied directly to panel translation. It overshoots upward and exposes a6.3–6.5px strip below the sheet. The shared panel has no opaque pseudo-element continuation. This is independent of the default autofocus jump.",
+    "steps": [
+      "Open harness.html?focus=false at390×700 with normal motion.",
+      "Activate Open audit sheet and inspect the peak upward spring pose.",
+      "Repeat in Chromium, Firefox and WebKit; compare reduced motion."
+    ],
+    "expected": "Expressive motion may overshoot where geometry permits, but a visible bottom-anchored opaque surface must cover the viewport bottom throughout entry (BS-M1). An opaque continuation or bounded reveal is acceptable.",
+    "actual": "With zero ancestor scroll, minimum panel bottom is693.69px (Chromium),693.68px (Firefox),693.50px (WebKit) in a700px viewport. Native frames expose the lower scrim strip; reduced motion does not show it.",
+    "invariantIds": [
+      "BS-M1"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/bottom-sheets/guidelines",
+        "note": "Exact page rendered in Chromium; bottom anchoring, scrolling, variants, responsive width and preset-height handle behavior."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/bottom-sheet.md",
+        "note": "Public BottomSheet contract at audited commit."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/raster-focus-control-contact.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/native/chromium-0p9.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/final-checks.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/chromium-focus-false-entry.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/firefox-focus-false-entry.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/webkit-focus-false-entry.json"
+    ],
+    "rootCause": "The overshooting spatial spring drives translateY without bounding visible inward displacement or extending the opaque surface to preserve coverage.",
+    "suggestedSolution": "Preserve expressive spring timing while enforcing bottom coverage for visible entry, for example by a bounded reveal geometry or a source-supported opaque extension.",
+    "acceptanceCriteria": [
+      "The panel or evidenced opaque continuation covers the bottom at all paired visible samples.",
+      "No global overshoot prohibition is introduced for unrelated components.",
+      "Entry/exit/interruption, partial swipes and reduced motion keep their own declared envelopes."
+    ],
+    "regressionRecommendations": [
+      "Assert actual bottom attachment with0.5px tolerance and inspect native peak frames.",
+      "Include initialFocus=false so autofocus scrolling cannot mask the spring geometry."
+    ]
+  },
+  {
+    "component": "BottomSheet",
+    "environment": "macOS arm64; Node26.13.1, Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2. Built public package at HEAD7d51532e4ab8785c9ccca063079a47de7272f435; Storybook6106 / isolated Vite6206 / production Next3100.",
+    "affectedComponents": [
+      "BottomSheet"
+    ],
+    "id": "BS-F04",
+    "title": "Keep footer actions reachable in short viewports with enlarged sheet text",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "A390×300 viewport with32px body text and a wrapped44px header leaves the fixed header, padded minimum body and footer taller than the228px capped panel. The confirm action is entirely below the clipped viewport. Wheel scrolling moves only the body; it cannot reveal the footer. Keyboard/Playwright focus can programmatically scroll the overflow:hidden panel, which hid this defect in the first auto-scroll click check.",
+    "steps": [
+      "Open harness.html?long=1&font=2 at390×300.",
+      "Activate Open audit sheet; use ordinary wheel/touch body scrolling without focusing footer controls.",
+      "Inspect the footer action position and compare keyboard Tab focus scrolling."
+    ],
+    "expected": "Supported header/actions composition and enlarged text must leave actions reachable through intended visible scrolling or responsive reflow; body padding/header must not force a required footer below the clipped surface.",
+    "actual": "All3 engines put the action at y332–372 while the viewport ends at300 and panel ends at300. Body scrolling changes content scrollTop but not footer position. Keyboard later scrolls the hidden panel96px and clips the top header, rather than maintaining the intended fixed composition.",
+    "invariantIds": [
+      "BS-L1"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/bottom-sheets/guidelines",
+        "note": "Exact page rendered in Chromium; bottom anchoring, scrolling, variants, responsive width and preset-height handle behavior."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/bottom-sheet.md",
+        "note": "Public BottomSheet contract at audited commit."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/short-large-text.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/short-after-wheel.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/short-after-keyboard.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/investigation.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/exit-checks.json"
+    ],
+    "rootCause": "Nonshrinking handle/header/actions plus body padding exceed maxBlockSize; overflow:hidden clips excess while the intended body scroll cannot move the footer.",
+    "suggestedSolution": "Provide a responsive short-height/large-content layout that preserves an operable body and footer, or allow an intentional outer scroll region when fixed slots cannot fit.",
+    "acceptanceCriteria": [
+      "Footer actions are visibly reachable by ordinary pointer/touch scrolling in the reproduced short/large-text case.",
+      "Keyboard focus does not clip necessary header/close controls.",
+      "Normal compact/wide layouts and internal long-body scrolling remain intact."
+    ],
+    "regressionRecommendations": [
+      "Use real wheel/touch and hit testing; do not treat locator auto-scroll as pointer reachability.",
+      "Assert header/body/footer geometry at short heights and enlarged text in all engines."
+    ]
+  },
+  {
+    "component": "BottomSheet",
+    "environment": "macOS arm64; Node26.13.1, Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2. Built public package at HEAD7d51532e4ab8785c9ccca063079a47de7272f435; Storybook6106 / isolated Vite6206 / production Next3100.",
+    "affectedComponents": [
+      "BottomSheet"
+    ],
+    "id": "BS-F05",
+    "title": "Refresh stable BottomSheet portal-container callbacks when opening",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "A stable container callback resolving a sibling or later-mounted element is evaluated once while the ref is null. The sheet falls back to the theme scope and never re-evaluates on first open or reopen, even in controlled mode. An already-existing host works. This breaks the accepted element-returning callback contract and can bypass the intended portal stacking/scope.",
+    "steps": [
+      "Open portal.html?host=sibling or ?host=late, using the supplied stable useCallback container.",
+      "For late host, press Mount late host before opening.",
+      "Open and close Portal sheet twice.",
+      "Compare ?host=early, including controlled=1 controls."
+    ],
+    "expected": "When the callback returns a valid host before an opening request, the panel should mount in that host; reopening should resolve the current host.",
+    "actual": "Early host succeeds twice. Sibling and later-mounted hosts stay outside#late-host on both opens; callback log contains only its mount-time null result for controlled and uncontrolled cases.",
+    "invariantIds": [
+      "BS-X1"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/bottom-sheet.md",
+        "note": "Public BottomSheet contract at audited commit."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/investigation.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/portal-v1.tsx",
+      "test-results/ui-review/2026-11-28/bottom-sheet/portal.html"
+    ],
+    "rootCause": "Sheet calls usePortalContainer(container) without forwarding its open state. The shared hook effect depends on container/open; a stable callback is never refreshed on opening.",
+    "suggestedSolution": "Refresh the host resolution on actual opening for controlled and uncontrolled sheets, retaining fallback/theme inheritance and avoiding unnecessary portal remounts.",
+    "acceptanceCriteria": [
+      "Early, sibling and later-mounted stable callback hosts all receive the panel when valid before open.",
+      "Reopen resolves a replaced host.",
+      "Default theme inheritance and retained form state remain correct."
+    ],
+    "regressionRecommendations": [
+      "Add a stable-callback sibling ref fixture; do not use only callback identities recreated by unrelated parent renders.",
+      "Compare controlled/uncontrolled open and two opening cycles."
+    ]
+  },
+  {
+    "component": "BottomSheet",
+    "environment": "macOS arm64; Node26.13.1, Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2. Built public package at HEAD7d51532e4ab8785c9ccca063079a47de7272f435; Storybook6106 / isolated Vite6206 / production Next3100.",
+    "affectedComponents": [
+      "BottomSheet"
+    ],
+    "id": "BS-F06",
+    "title": "Use the specified 28px top corners for standard BottomSheet",
+    "category": "specification deviation",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "Natural standard BottomSheet uses16px top corner radii. The accessible MD3 specifications give standard and modal the same specifications, and the public BottomSheet document promises28px top corners without a standard exception. The documented inline layout adaptation does not describe a corner-scale change.",
+    "steps": [
+      "Open harness.html?standard=1&default=1 without geometry style overrides.",
+      "Measure both top corner radii in Chromium, Firefox and WebKit."
+    ],
+    "expected": "Top-start and top-end radii28±1 CSSpx for the default standard sheet; bottom-corner treatment may follow a separately documented inline adaptation.",
+    "actual": "Both top corner radii are16px in all3 engines.",
+    "invariantIds": [
+      "BS-G2"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/bottom-sheets/specs",
+        "note": "Exact page rendered in real Chromium, HTTP200 on2026-11-29; live unversioned MD3 specification. dp mapped to CSSpx."
+      },
+      {
+        "url": "https://m3.material.io/components/bottom-sheets/overview",
+        "note": "Rendered official overview states28dp top corners."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/bottom-sheet.md",
+        "note": "Public BottomSheet contract at audited commit."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/standard-inline-open.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/final-checks.json"
+    ],
+    "rootCause": "The shared standard variant rule overrides all border radii with the large16px token.",
+    "suggestedSolution": "Preserve BottomSheet28px top corners in standard mode or explicitly justify and document a separate web adaptation if the product intentionally chooses one.",
+    "acceptanceCriteria": [
+      "Standard top corners meet the retained source contract.",
+      "Modal shape and standard inline sibling layout remain correct."
+    ],
+    "regressionRecommendations": [
+      "Assert standard and modal shape separately, not only the handle dimension."
+    ]
+  },
+  {
+    "component": "BottomSheet",
+    "environment": "macOS arm64; Node26.13.1, Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2. Built public package at HEAD7d51532e4ab8785c9ccca063079a47de7272f435; Storybook6106 / isolated Vite6206 / production Next3100.",
+    "affectedComponents": [
+      "BottomSheet"
+    ],
+    "id": "BS-F07",
+    "title": "Preserve the BottomSheet drag-handle affordance in forced colors",
+    "category": "visual defect",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "Under actual Chromium forced-color substitution the handle fill becomes Canvas white, identical to the white panel. Its0.4 opacity and lack of border leave it invisible. The close button and text remain legible, so the forced-color media branch is active but does not retain this visual drag affordance. This is a derived discoverability issue, not an asserted WCAG ratio failure for a decorative span.",
+    "steps": [
+      "Open harness.html at390×700 with the default visible handle.",
+      "Enable forcedColors:active in Chromium.",
+      "Compare the visible handle and panel fills with native auto/none controls."
+    ],
+    "expected": "When showDragHandle is true, the affordance remains distinguishable from the sheet surface under supported forced colors; explicitly omitting the handle remains allowed.",
+    "actual": "Computed handle and panel backgrounds are both rgb(255,255,255), no ink border/outline is painted; the viewed forced-color screenshot has no visible handle. Native auto color becomes black while forcedColorAdjust:none retains red, confirming actual UA adjustment.",
+    "invariantIds": [
+      "BS-V2"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/bottom-sheet.md",
+        "note": "Public BottomSheet contract at audited commit."
+      },
+      {
+        "url": "https://m3.material.io/components/bottom-sheets/specs",
+        "note": "Exact page rendered in real Chromium, HTTP200 on2026-11-29; live unversioned MD3 specification. dp mapped to CSSpx."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/handle-active.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/forced-colors.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/forced-handle.json"
+    ],
+    "rootCause": "Forced-color styling covers the panel but the handle span background is auto-substituted to Canvas without a contrasting system-color override.",
+    "suggestedSolution": "Use a contrasting system color or another visible forced-color treatment for the handle while respecting the decorative semantics.",
+    "acceptanceCriteria": [
+      "The default handle is visible under actual forced colors with retained32×4 geometry.",
+      "showDragHandle=false still omits it.",
+      "No blanket forcedColorAdjust:none disables user colors for the panel."
+    ],
+    "regressionRecommendations": [
+      "Compare actual native auto/none adjustment before claiming forced-color support.",
+      "View a forced-color image and compare handle/panel colors."
+    ]
+  },
+  {
+    "component": "BottomSheet",
+    "environment": "macOS arm64; Node26.13.1, Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2. Built public package at HEAD7d51532e4ab8785c9ccca063079a47de7272f435; Storybook6106 / isolated Vite6206 / production Next3100.",
+    "affectedComponents": [
+      "BottomSheet"
+    ],
+    "id": "BS-P01",
+    "title": "Support sheet snap heights with an accessible non-dragging handle action",
+    "category": "missing feature",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "proposal",
+    "description": "The public API intentionally exposes only open/closed state and a decorative handle. It cannot express collapsed/expanded preset heights or select the handle to cycle heights. Official guidelines describe these behaviors, including a non-dragging alternative. README already marks snap points absent; this is a documented capability backlog item, not an undocumented regression.",
+    "steps": [
+      "Inspect the public BottomSheet/Sheet props and README support row.",
+      "Open a long-content sheet; there is no public snap-point or selected-height control."
+    ],
+    "expected": "An optional public contract for preset heights, controlled/uncontrolled selected height and an accessible single-pointer/keyboard alternative can support the official expanded/collapsed journeys.",
+    "actual": "No snapPoints/snapPoint/height-change callback or interactive handle API exists; showDragHandle is presentation only.",
+    "invariantIds": [
+      "BS-CAP1"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/bottom-sheets/guidelines",
+        "note": "Exact page rendered in Chromium; bottom anchoring, scrolling, variants, responsive width and preset-height handle behavior."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/README.md",
+        "note": "Support table explicitly marks snap points and swipe-to-open absent."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/bottom-sheet.md",
+        "note": "Public BottomSheet contract at audited commit."
+      },
+      {
+        "url": "https://base-ui.com/react/components/drawer",
+        "note": "Official primitive documents snap-point APIs; public library keeps those details private."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/compact-constrained.png"
+    ],
+    "rootCause": "Explicit initial API scope excludes snap points and native platform parity.",
+    "suggestedSolution": "Design an intentional library-level snap-height API and accessible handle behavior, retaining CSS extraction and Base UI encapsulation.",
+    "acceptanceCriteria": [
+      "Document supported height values, ownership, callbacks, cancellation and disabled/gesture behavior.",
+      "Provide non-dragging single-pointer/keyboard height changes.",
+      "Verify short viewports, internal scroll handoff, nested sheets and reduced motion."
+    ],
+    "regressionRecommendations": [
+      "Test height selection and resize boundaries with actual intermediate spatial envelopes and accessible handle actions."
+    ]
+  },
+  {
+    "component": "BottomSheet",
+    "environment": "macOS arm64; Node26.13.1, Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2. Built public package at HEAD7d51532e4ab8785c9ccca063079a47de7272f435; Storybook6106 / isolated Vite6206 / production Next3100.",
+    "affectedComponents": [
+      "BottomSheet"
+    ],
+    "id": "BS-P02",
+    "title": "Offer an opt-in swipe-to-open region for BottomSheet",
+    "category": "missing feature",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "README and component documentation explicitly omit swipe-to-open regions. Consumers needing edge/reveal gestures can only build separate application gesture logic and control open. This is a known optional capability gap rather than a failure of the current trigger contract.",
+    "steps": [
+      "Inspect the public API and support row; only trigger/defaultOpen/open can request initial opening."
+    ],
+    "expected": "If adopted, an optional opening region should have a documented gesture envelope, conflicts/opt-outs and ordinary accessible trigger alternative.",
+    "actual": "There is no public swipe-to-open region API; downward swipe dismissal is implemented and passed real emulated-touch checks.",
+    "invariantIds": [
+      "BS-CAP2"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/README.md",
+        "note": "Support table explicitly marks snap points and swipe-to-open absent."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/bottom-sheet.md",
+        "note": "Public BottomSheet contract at audited commit."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/final-checks.json"
+    ],
+    "rootCause": "Explicit initial API scope excludes swipe-to-open.",
+    "suggestedSolution": "Consider a scoped opt-in opening affordance with accessible button alternatives rather than making global edge capture the default.",
+    "acceptanceCriteria": [
+      "Opening region is optional and does not hijack page scrolling or browser edge navigation.",
+      "Button/keyboard opening remains available.",
+      "Touch intent, cancellation, scroll conflict and reduced motion are tested."
+    ],
+    "regressionRecommendations": [
+      "Use real emulated touch from a closed state and verify neighboring scroll regions remain usable."
+    ]
+  }
+]

@@ -1,0 +1,150 @@
+[
+  {
+    "id": "DT-F01",
+    "component": "DialogTitle",
+    "title": "Full-screen DialogTitle overrides the native hidden attribute",
+    "category": "API inconsistency",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "A public DialogTitle with hidden=true is visible in a fullScreen Dialog, occupies a56px row and exposes its heading/close child. The same title in a basic Dialog and a bare hidden h2 inside the same full-screen dialog are correctly absent from layout. Consumers cannot reliably hide or conditionally replace a title using the accepted native prop.",
+    "steps": [
+      "Open harness-v1.html?mode=full-hidden at320×740.",
+      "Activate Open title audit.",
+      "Inspect the visible Edit journey heading and close control; the H2 hidden property is true.",
+      "Compare with mode=hidden (basic title disappears) and the bare native-hidden h2 in DialogContent.",
+      "Click the visible header close child; the full-screen dialog closes despite the native hidden ancestor."
+    ],
+    "expected": "Native hidden=true suppresses default title rendering and interaction, consistent with a bare H2. Full-screen presentation must preserve the accepted native attribute.",
+    "actual": "Chromium, Firefox and WebKit all compute display:flex and a320×56 rectangle for the hidden title; bare control has display:none/zero client rects. Header child is hit-testable and pointer-activatable.",
+    "environment": {
+      "os": "macOS arm64",
+      "node": "26.13.1 via asdf exec",
+      "playwright": "1.64.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "consumer": "Built @flaut-travel/react-md3e1.0.0-alpha.3; immutable harness-v1; built Storybook6106; production Next3100"
+    },
+    "invariantIds": [
+      "DT-04",
+      "DT-06"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/dialog.md",
+        "note": "Parts accept native DOM props; DialogTitle is native H2."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "WHATWG hidden state should not render. Living Standard accessed2026-11-28; no deliberate consumer display override in reproduction."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/dialog-title/images/chromium-mode-full-hidden.png",
+      "test-results/ui-review/2026-11-28/dialog-title/images/webkit-mode-full-hidden.png",
+      "test-results/ui-review/2026-11-28/dialog-title/raw/audit-v1.json",
+      "test-results/ui-review/2026-11-28/dialog-title/raw/investigate-v1.json",
+      "test-results/ui-review/2026-11-28/dialog-title/raw/name-source-control-v1.json",
+      "test-results/ui-review/2026-11-28/dialog-title/harness-v1.tsx"
+    ],
+    "rootCause": "The full-screen popup descendant selector in dialog.styles.ts assigns display:flex to direct [data-md3-dialog-title] children without preserving [hidden]; it outranks the UA hidden display rule. Title native props are forwarded correctly.",
+    "suggestedSolution": "Preserve hidden semantics in the full-screen title selector or provide an equally specific hidden override. Keep the ordinary title and authored close composition intact.",
+    "acceptanceCriteria": [
+      "A hidden DialogTitle has no layout/client rects in both basic and full-screen modes.",
+      "Hidden title descendants cannot be hit or activated; visible full-screen title and close child still work.",
+      "Native H2, title ref and modal naming updates remain correct across Chromium/Firefox/WebKit."
+    ],
+    "regressionRecommendations": [
+      "Compare hidden DialogTitle against bare hidden h2 in both variants.",
+      "Use actual visibility, hit testing, accessible tree and activation; attribute presence alone is insufficient."
+    ],
+    "affectedComponents": [
+      "DialogTitle",
+      "Dialog"
+    ]
+  },
+  {
+    "id": "DT-F02",
+    "component": "DialogTitle",
+    "title": "Enlarged translated title is clipped by the basic Dialog chrome overflow",
+    "category": "accessibility",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "A92-character breakable translated basic title fits and is readable at100% font size, but at200% it grows taller than the popup. The popup scrolls programmatically after autofocus and overflow:hidden clips the beginning. Native wheel and PageUp cannot reveal it. This is additional title-specific evidence for the Dialog owner's DLG-F02 pinned-chrome overflow mechanism, to consolidate into one shared Issue.",
+    "steps": [
+      "Set a320×740 CSS viewport and open harness-v1.html?mode=long&scale=1; observe the entire German title.",
+      "Open the identical title with mode=long&scale=2 (root font32px).",
+      "Observe that the visible title begins with und while its beginning is above the popup.",
+      "Wheel upward over the title and press PageUp: popup scrollTop remains352 and the beginning remains clipped.",
+      "Compare the concise title control at320×400/200%, which remains within the popup."
+    ],
+    "expected": "Enlarging an accepted textual heading up to200% should retain a usable way to read its complete content. Wrapping, body scrolling or an explicit full-content fallback may be used; no requirement that arbitrary ReactNode content always fit without scrolling.",
+    "actual": "All three engines: title height936px, popup height692px, title y=-328 versus popup y=24,14 text lines; autofocus leaves popup scrollTop352.100% control: title264px inside536px popup. Wheel/PageUp do not recover text. Concise title control passes.",
+    "environment": {
+      "os": "macOS arm64",
+      "node": "26.13.1 via asdf exec",
+      "playwright": "1.64.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "consumer": "Built @flaut-travel/react-md3e1.0.0-alpha.3; immutable harness-v1; built Storybook6106; production Next3100"
+    },
+    "invariantIds": [
+      "DT-03"
+    ],
+    "sources": [
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+        "note": "WCAG22 SC1.4.4: resize text to200% without loss."
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+        "note": "WCAG22 SC1.4.10: reflow at320 CSSpx."
+      },
+      {
+        "url": "https://m3.material.io/components/dialogs/guidelines",
+        "note": "MD3 encourages succinct headings and permits wrapping/truncation. This is not a universal-fit claim; evidence is the absence of any reachable full-content path when the accepted text is enlarged."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/dialog.md",
+        "note": "Native title children and constrained Dialog paper layout are accepted; no public character cap."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/dialog-title/images/chromium-long-control-scale-1.png",
+      "test-results/ui-review/2026-11-28/dialog-title/images/chromium-mode-long-scale-2.png",
+      "test-results/ui-review/2026-11-28/dialog-title/images/firefox-mode-long-scale-2.png",
+      "test-results/ui-review/2026-11-28/dialog-title/raw/audit-v1.json",
+      "test-results/ui-review/2026-11-28/dialog-title/raw/final-controls-v1.json",
+      "test-results/ui-review/2026-11-28/dialog-title/images/chromium-investigation-short-200-short.png"
+    ],
+    "rootCause": "Nonshrinking title plus pinned actions can exceed the max-height popup. Popup overflow:hidden leaves a programmatically scrolled but non-user-scrollable region; title text falls outside its visible rectangle. Exact autofocus scroll call was not instrumented, but the352px scroll offset and clipping are directly observed.",
+    "suggestedSolution": "Consolidate with DLG-F02. Provide a usable overflow fallback for chrome taller than the available viewport, preserving title readability and reachable actions; keep the normal pinned layout when it fits.",
+    "acceptanceCriteria": [
+      "Retain the complete title through100%→200% enlargement at320px width, via visible content or a reachable documented full-content path.",
+      "Wheel/keyboard can reach overflowing title content when a scrolling fallback is used.",
+      "Concise title/pinned body layouts and action reachability do not regress."
+    ],
+    "regressionRecommendations": [
+      "Add paired title/popup geometry and actual native scroll controls for enlarged translated titles.",
+      "Keep a passing concise-title control; do not assert that arbitrary ReactNode content always fits."
+    ],
+    "affectedComponents": [
+      "Dialog",
+      "DialogTitle"
+    ],
+    "consolidation": {
+      "kind": "shared-defect-contribution",
+      "parentFinding": "DLG-F02",
+      "createSeparateIssue": false
+    }
+  }
+]

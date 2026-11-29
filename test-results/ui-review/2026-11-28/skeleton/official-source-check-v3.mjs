@@ -1,0 +1,13 @@
+import { chromium } from '@playwright/test';
+import { writeFile } from 'node:fs/promises';
+const root = 'test-results/ui-review/2026-11-28/skeleton';
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1280, height: 1000 } });
+await page.goto('https://m3.material.io/components');
+await page.getByRole('heading', { name: 'Loading & progress', exact: true }).scrollIntoViewIfNeeded();
+await page.waitForTimeout(1500);
+const componentLinks = await page.locator('a[href*="/components/"]').evaluateAll((nodes) => [...new Map(nodes.map((node) => [node.href, { name: node.innerText.trim(), url: node.href }])).values()].filter((item) => item.name));
+await page.screenshot({ path: `${root}/images/official-md3-loading-catalog-settled.png` });
+await writeFile(`${root}/raw/official-catalog-links-settled.json`, JSON.stringify({ accessedAt: new Date().toISOString(), url: page.url(), heading: await page.getByRole('heading', { name: 'Loading & progress', exact: true }).boundingBox(), componentLinks }, null, 2));
+console.log(JSON.stringify(componentLinks, null, 2));
+await browser.close();

@@ -1,0 +1,1213 @@
+{
+  "engine": "firefox",
+  "version": "157.0",
+  "platform": "darwin",
+  "arch": "arm64",
+  "startedAt": "2026-11-29T17:32:37.962Z",
+  "checks": [
+    {
+      "name": "built Storybook primary and sibling actions",
+      "status": "PASS",
+      "detail": {
+        "text": "Opened: 1; Saved: 1",
+        "url": "http://127.0.0.1:6106/iframe.html?id=components-card--primary-action&viewMode=story&globals=brand%3Aforest%3BcolorScheme%3Adark"
+      }
+    },
+    {
+      "name": "native roles names descriptions refs and default type",
+      "status": "PASS",
+      "detail": {
+        "data": {
+          "button": {
+            "tag": "BUTTON",
+            "type": "button",
+            "name": "Open mountain escape",
+            "description": "primary-description"
+          },
+          "link": {
+            "tag": "A",
+            "href": "#destination"
+          }
+        },
+        "snapshot": "- button \"Open mountain escape\":\n  - strong: Mountain escape\n  - text: An alpine lake and a quiet weekend.\n- button \"Save trip\"\n- link \"Read mountain guide\":\n  - /url: \"#destination\"\n  - strong: Mountain escape\n  - text: An alpine lake and a quiet weekend.\n- button \"Unavailable journey\" [disabled]\n- link \"Unavailable guide\" [disabled]\n- button \"No ripple journey\"\n- button \"Canceled key action\""
+      }
+    },
+    {
+      "name": "button pointer and keyboard exactly once / key cancellation",
+      "status": "PASS",
+      "detail": [
+        {
+          "id": "primary",
+          "type": "pointerdown",
+          "time": 261,
+          "pointerType": "mouse"
+        },
+        {
+          "id": "primary",
+          "type": "focus",
+          "time": 262
+        },
+        {
+          "id": "primary",
+          "type": "pointerup",
+          "time": 262,
+          "pointerType": "mouse"
+        },
+        {
+          "id": "primary",
+          "type": "click",
+          "time": 263,
+          "button": 0,
+          "detail": 1,
+          "metaKey": false,
+          "ctrlKey": false,
+          "defaultPrevented": false
+        },
+        {
+          "id": "primary",
+          "type": "keydown",
+          "time": 266,
+          "key": "Enter",
+          "repeat": false
+        },
+        {
+          "id": "primary",
+          "type": "click",
+          "time": 266,
+          "button": 0,
+          "detail": 0,
+          "metaKey": false,
+          "ctrlKey": false,
+          "defaultPrevented": false
+        },
+        {
+          "id": "primary",
+          "type": "keyup",
+          "time": 267,
+          "key": "Enter"
+        },
+        {
+          "id": "primary",
+          "type": "keydown",
+          "time": 267,
+          "key": " ",
+          "repeat": false
+        },
+        {
+          "id": "primary",
+          "type": "keyup",
+          "time": 268,
+          "key": " "
+        },
+        {
+          "id": "primary",
+          "type": "click",
+          "time": 268,
+          "button": 0,
+          "detail": 0,
+          "metaKey": false,
+          "ctrlKey": false,
+          "defaultPrevented": false
+        },
+        {
+          "id": "primary",
+          "type": "blur",
+          "time": 273
+        },
+        {
+          "id": "cancel",
+          "type": "focus",
+          "time": 273
+        },
+        {
+          "id": "cancel",
+          "type": "keydown",
+          "time": 273,
+          "key": "Enter"
+        },
+        {
+          "id": "cancel",
+          "type": "keyup",
+          "time": 273,
+          "key": "Enter"
+        },
+        {
+          "id": "cancel",
+          "type": "keydown",
+          "time": 274,
+          "key": " "
+        },
+        {
+          "id": "cancel",
+          "type": "keyup",
+          "time": 274,
+          "key": " "
+        }
+      ]
+    },
+    {
+      "name": "keyboard-first entry exit with native preference control",
+      "status": "PASS",
+      "detail": {
+        "ordinaryEntry": "primary",
+        "sequence": [
+          "primary",
+          "save",
+          "link",
+          "no-ripple",
+          "cancel",
+          "cancel",
+          "cancel",
+          "cancel",
+          "cancel",
+          "cancel",
+          "cancel"
+        ],
+        "alternative": null,
+        "next": "save",
+        "previous": "primary"
+      }
+    },
+    {
+      "name": "link Enter vs Space and native scrolling",
+      "status": "PASS",
+      "detail": {
+        "before": 0,
+        "after": 539,
+        "nativeBefore": 0,
+        "nativeAfter": 539,
+        "events": [
+          {
+            "id": "native-link",
+            "type": "focus",
+            "time": 248
+          },
+          {
+            "id": "native-link",
+            "type": "keydown",
+            "time": 249,
+            "key": " ",
+            "repeat": false
+          },
+          {
+            "id": "native-link",
+            "type": "keyup",
+            "time": 250,
+            "key": " "
+          }
+        ]
+      }
+    },
+    {
+      "name": "native target modified click and download",
+      "status": "PASS",
+      "detail": {
+        "targetUrl": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/card-action-area/harness.html?target=opened",
+        "modifiedUrl": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/card-action-area/harness.html#destination",
+        "file": "trip-guide.txt"
+      }
+    },
+    {
+      "name": "disabled pointer keyboard auxiliary and sibling independence",
+      "status": "FAIL",
+      "error": "Error: Dynamic disabled action clicked ",
+      "stack": "Error: Dynamic disabled action clicked \n    at assert (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/card-action-area/audit.mjs:22:72)\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/card-action-area/audit.mjs:89:83\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/card-action-area/audit.mjs:21:58)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/card-action-area/audit.mjs:85:3"
+    },
+    {
+      "name": "pointer cancel outside and rapid lifecycle cleanup",
+      "status": "PASS",
+      "detail": {
+        "events": [
+          {
+            "id": "primary",
+            "type": "pointerdown",
+            "time": 249,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "focus",
+            "time": 250
+          },
+          {
+            "id": "primary",
+            "type": "pointerdown",
+            "time": 282,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "pointerup",
+            "time": 298,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "click",
+            "time": 299,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "primary",
+            "type": "pointerdown",
+            "time": 323,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "pointerup",
+            "time": 340,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "click",
+            "time": 341,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "primary",
+            "type": "pointerdown",
+            "time": 365,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "pointerup",
+            "time": 383,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "click",
+            "time": 383,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "primary",
+            "type": "pointerdown",
+            "time": 407,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "pointerup",
+            "time": 425,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "click",
+            "time": 425,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "primary",
+            "type": "pointerdown",
+            "time": 463,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "pointerup",
+            "time": 479,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "primary",
+            "type": "click",
+            "time": 479,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "primary",
+            "type": "blur",
+            "time": 1720
+          }
+        ],
+        "refCleared": true
+      }
+    },
+    {
+      "name": "forms native default submit reset association and cancel",
+      "status": "PASS",
+      "detail": [
+        {
+          "id": "default-form",
+          "type": "pointerdown",
+          "time": 249,
+          "pointerType": "mouse"
+        },
+        {
+          "id": "default-form",
+          "type": "focus",
+          "time": 250
+        },
+        {
+          "id": "default-form",
+          "type": "pointerup",
+          "time": 250,
+          "pointerType": "mouse"
+        },
+        {
+          "id": "default-form",
+          "type": "click",
+          "time": 250,
+          "button": 0,
+          "detail": 1,
+          "metaKey": false,
+          "ctrlKey": false,
+          "defaultPrevented": false
+        },
+        {
+          "id": "submit-form",
+          "type": "pointerdown",
+          "time": 275,
+          "pointerType": "mouse"
+        },
+        {
+          "id": "default-form",
+          "type": "blur",
+          "time": 275
+        },
+        {
+          "id": "submit-form",
+          "type": "focus",
+          "time": 275
+        },
+        {
+          "id": "submit-form",
+          "type": "pointerup",
+          "time": 275,
+          "pointerType": "mouse"
+        },
+        {
+          "id": "submit-form",
+          "type": "click",
+          "time": 275,
+          "button": 0,
+          "detail": 1,
+          "metaKey": false,
+          "ctrlKey": false,
+          "defaultPrevented": false
+        },
+        {
+          "id": "form",
+          "type": "submit",
+          "time": 277,
+          "submitter": "submit-form",
+          "data": [
+            [
+              "traveler",
+              "Ada"
+            ],
+            [
+              "intent",
+              "book"
+            ]
+          ]
+        },
+        {
+          "id": "submit-form",
+          "type": "blur",
+          "time": 300
+        },
+        {
+          "id": "form",
+          "type": "submit",
+          "time": 300,
+          "submitter": "external-submit",
+          "data": [
+            [
+              "traveler",
+              "Ada"
+            ],
+            [
+              "intent",
+              "external"
+            ]
+          ]
+        },
+        {
+          "id": "cancel-submit",
+          "type": "click",
+          "time": 325
+        },
+        {
+          "id": "native-submit",
+          "type": "pointerdown",
+          "time": 349,
+          "pointerType": "mouse"
+        },
+        {
+          "id": "native-submit",
+          "type": "focus",
+          "time": 349
+        },
+        {
+          "id": "native-submit",
+          "type": "pointerup",
+          "time": 350,
+          "pointerType": "mouse"
+        },
+        {
+          "id": "native-submit",
+          "type": "click",
+          "time": 350,
+          "button": 0,
+          "detail": 1,
+          "metaKey": false,
+          "ctrlKey": false,
+          "defaultPrevented": false
+        },
+        {
+          "id": "form",
+          "type": "submit",
+          "time": 350,
+          "submitter": "native-submit",
+          "data": [
+            [
+              "traveler",
+              "Ada"
+            ],
+            [
+              "intent",
+              "native"
+            ]
+          ]
+        },
+        {
+          "id": "native-submit",
+          "type": "blur",
+          "time": 355
+        },
+        {
+          "id": "reset-form",
+          "type": "pointerdown",
+          "time": 382,
+          "pointerType": "mouse"
+        },
+        {
+          "id": "reset-form",
+          "type": "focus",
+          "time": 383
+        },
+        {
+          "id": "reset-form",
+          "type": "pointerup",
+          "time": 383,
+          "pointerType": "mouse"
+        },
+        {
+          "id": "reset-form",
+          "type": "click",
+          "time": 384,
+          "button": 0,
+          "detail": 1,
+          "metaKey": false,
+          "ctrlKey": false,
+          "defaultPrevented": false
+        },
+        {
+          "id": "form",
+          "type": "reset",
+          "time": 384
+        },
+        {
+          "id": "reset-form",
+          "type": "blur",
+          "time": 388
+        },
+        {
+          "id": "form",
+          "type": "reset",
+          "time": 421
+        }
+      ]
+    },
+    {
+      "name": "fieldset disabled and first legend native comparison",
+      "status": "PASS",
+      "detail": {
+        "data": {
+          "fieldset-library": true,
+          "fieldset-native": true,
+          "legend-library": false,
+          "legend-native": false
+        },
+        "events": [
+          {
+            "id": "fieldset-library",
+            "type": "pointerdown",
+            "time": 241,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "fieldset-library",
+            "type": "pointerup",
+            "time": 242,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "fieldset-native",
+            "type": "pointerdown",
+            "time": 248,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "fieldset-native",
+            "type": "pointerup",
+            "time": 249,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "legend-library",
+            "type": "pointerdown",
+            "time": 274,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "legend-library",
+            "type": "focus",
+            "time": 274
+          },
+          {
+            "id": "legend-library",
+            "type": "pointerup",
+            "time": 275,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "legend-library",
+            "type": "click",
+            "time": 275,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "legend-native",
+            "type": "pointerdown",
+            "time": 299,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "legend-library",
+            "type": "blur",
+            "time": 299
+          },
+          {
+            "id": "legend-native",
+            "type": "focus",
+            "time": 299
+          },
+          {
+            "id": "legend-native",
+            "type": "pointerup",
+            "time": 299,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "legend-native",
+            "type": "click",
+            "time": 299,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "fieldset-link",
+            "type": "pointerdown",
+            "time": 324,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "legend-native",
+            "type": "blur",
+            "time": 324
+          },
+          {
+            "id": "fieldset-link",
+            "type": "focus",
+            "time": 324
+          },
+          {
+            "id": "fieldset-link",
+            "type": "pointerup",
+            "time": 325,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "fieldset-link",
+            "type": "click",
+            "time": 325,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "accepted native hidden behavior compared to bare controls",
+      "status": "FAIL",
+      "error": "Error: Native hidden ignored by library action areas {\"data\":{\"hidden-button\":{\"hidden\":true,\"display\":\"block\",\"rects\":1,\"width\":952,\"height\":48,\"focused\":true},\"hidden-native-button\":{\"hidden\":true,\"display\":\"none\",\"rects\":0,\"width\":0,\"height\":0,\"focused\":false},\"hidden-link\":{\"hidden\":true,\"display\":\"block\",\"rects\":1,\"width\":952,\"height\":48,\"focused\":true},\"hidden-native-link\":{\"hidden\":true,\"display\":\"none\",\"rects\":0,\"width\":0,\"height\":0,\"focused\":false},\"hidden-parent\":{\"hidden\":false,\"display\":\"block\",\"rects\":0,\"width\":0,\"height\":0,\"focused\":false}},\"events\":[{\"id\":\"hidden-button\",\"type\":\"focus\",\"time\":223},{\"id\":\"hidden-button\",\"type\":\"blur\",\"time\":223},{\"id\":\"hidden-link\",\"type\":\"focus\",\"time\":224},{\"id\":\"hidden-button\",\"type\":\"pointerdown\",\"time\":254,\"pointerType\":\"mouse\"},{\"id\":\"hidden-link\",\"type\":\"blur\",\"time\":255},{\"id\":\"hidden-button\",\"type\":\"focus\",\"time\":255},{\"id\":\"hidden-button\",\"type\":\"pointerup\",\"time\":256,\"pointerType\":\"mouse\"},{\"id\":\"hidden-button\",\"type\":\"click\",\"time\":256,\"button\":0,\"detail\":1,\"metaKey\":false,\"ctrlKey\":false,\"defaultPrevented\":false},{\"id\":\"hidden-link\",\"type\":\"pointerdown\",\"time\":279,\"pointerType\":\"mouse\"},{\"id\":\"hidden-button\",\"type\":\"blur\",\"time\":280},{\"id\":\"hidden-link\",\"type\":\"focus\",\"time\":280},{\"id\":\"hidden-link\",\"type\":\"pointerup\",\"time\":281,\"pointerType\":\"mouse\"},{\"id\":\"hidden-link\",\"type\":\"click\",\"time\":281,\"button\":0,\"detail\":1,\"metaKey\":false,\"ctrlKey\":false,\"defaultPrevented\":false}]}",
+      "stack": "Error: Native hidden ignored by library action areas {\"data\":{\"hidden-button\":{\"hidden\":true,\"display\":\"block\",\"rects\":1,\"width\":952,\"height\":48,\"focused\":true},\"hidden-native-button\":{\"hidden\":true,\"display\":\"none\",\"rects\":0,\"width\":0,\"height\":0,\"focused\":false},\"hidden-link\":{\"hidden\":true,\"display\":\"block\",\"rects\":1,\"width\":952,\"height\":48,\"focused\":true},\"hidden-native-link\":{\"hidden\":true,\"display\":\"none\",\"rects\":0,\"width\":0,\"height\":0,\"focused\":false},\"hidden-parent\":{\"hidden\":false,\"display\":\"block\",\"rects\":0,\"width\":0,\"height\":0,\"focused\":false}},\"events\":[{\"id\":\"hidden-button\",\"type\":\"focus\",\"time\":223},{\"id\":\"hidden-button\",\"type\":\"blur\",\"time\":223},{\"id\":\"hidden-link\",\"type\":\"focus\",\"time\":224},{\"id\":\"hidden-button\",\"type\":\"pointerdown\",\"time\":254,\"pointerType\":\"mouse\"},{\"id\":\"hidden-link\",\"type\":\"blur\",\"time\":255},{\"id\":\"hidden-button\",\"type\":\"focus\",\"time\":255},{\"id\":\"hidden-button\",\"type\":\"pointerup\",\"time\":256,\"pointerType\":\"mouse\"},{\"id\":\"hidden-button\",\"type\":\"click\",\"time\":256,\"button\":0,\"detail\":1,\"metaKey\":false,\"ctrlKey\":false,\"defaultPrevented\":false},{\"id\":\"hidden-link\",\"type\":\"pointerdown\",\"time\":279,\"pointerType\":\"mouse\"},{\"id\":\"hidden-button\",\"type\":\"blur\",\"time\":280},{\"id\":\"hidden-link\",\"type\":\"focus\",\"time\":280},{\"id\":\"hidden-link\",\"type\":\"pointerup\",\"time\":281,\"pointerType\":\"mouse\"},{\"id\":\"hidden-link\",\"type\":\"click\",\"time\":281,\"button\":0,\"detail\":1,\"metaKey\":false,\"ctrlKey\":false,\"defaultPrevented\":false}]}\n    at assert (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/card-action-area/audit.mjs:22:72)\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/card-action-area/audit.mjs:117:5\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/card-action-area/audit.mjs:21:58)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/card-action-area/audit.mjs:112:3"
+    },
+    {
+      "name": "long constrained enlarged RTL dark and live resize",
+      "status": "PASS",
+      "detail": {
+        "data": {
+          "viewport": 320,
+          "documentWidth": 320,
+          "rows": [
+            {
+              "variant": "filled",
+              "action": {
+                "x": 76,
+                "y": 217,
+                "width": 220,
+                "height": 368,
+                "top": 217,
+                "right": 296,
+                "bottom": 585,
+                "left": 76
+              },
+              "card": {
+                "x": 76,
+                "y": 217,
+                "width": 220,
+                "height": 430,
+                "top": 217,
+                "right": 296,
+                "bottom": 647,
+                "left": 76
+              },
+              "clientWidth": 220,
+              "scrollWidth": 220,
+              "textClientHeight": 368,
+              "textScrollHeight": 368,
+              "fontSize": "16px",
+              "direction": "rtl",
+              "textAlign": "start",
+              "text": "Mountain escape with a quiet weekend beside an alpine lake — Подорож до гір та озера — رحلة هادئة إلى الجبال والبحيرة. Mountain escape with a quiet weekend beside an alpine lake — Подорож до гір та озера — رحلة هادئة إلى الجبال والبحيرة. Mountain escape with a quiet weekend beside an alpine lake — Подорож до гір та озера — رحلة هادئة إلى الجبال والبحيرة. "
+            },
+            {
+              "variant": "elevated",
+              "action": {
+                "x": 76,
+                "y": 667,
+                "width": 220,
+                "height": 368,
+                "top": 667,
+                "right": 296,
+                "bottom": 1035,
+                "left": 76
+              },
+              "card": {
+                "x": 76,
+                "y": 667,
+                "width": 220,
+                "height": 430,
+                "top": 667,
+                "right": 296,
+                "bottom": 1097,
+                "left": 76
+              },
+              "clientWidth": 220,
+              "scrollWidth": 220,
+              "textClientHeight": 368,
+              "textScrollHeight": 368,
+              "fontSize": "16px",
+              "direction": "rtl",
+              "textAlign": "start",
+              "text": "Mountain escape with a quiet weekend beside an alpine lake — Подорож до гір та озера — رحلة هادئة إلى الجبال والبحيرة. Mountain escape with a quiet weekend beside an alpine lake — Подорож до гір та озера — رحلة هادئة إلى الجبال والبحيرة. Mountain escape with a quiet weekend beside an alpine lake — Подорож до гір та озера — رحلة هادئة إلى الجبال والبحيرة. "
+            },
+            {
+              "variant": "outlined",
+              "action": {
+                "x": 77,
+                "y": 1118,
+                "width": 218,
+                "height": 392,
+                "top": 1118,
+                "right": 295,
+                "bottom": 1510,
+                "left": 77
+              },
+              "card": {
+                "x": 76,
+                "y": 1117,
+                "width": 220,
+                "height": 456,
+                "top": 1117,
+                "right": 296,
+                "bottom": 1573,
+                "left": 76
+              },
+              "clientWidth": 218,
+              "scrollWidth": 218,
+              "textClientHeight": 392,
+              "textScrollHeight": 392,
+              "fontSize": "16px",
+              "direction": "rtl",
+              "textAlign": "start",
+              "text": "Mountain escape with a quiet weekend beside an alpine lake — Подорож до гір та озера — رحلة هادئة إلى الجبال والبحيرة. Mountain escape with a quiet weekend beside an alpine lake — Подорож до гір та озера — رحلة هادئة إلى الجبال والبحيرة. Mountain escape with a quiet weekend beside an alpine lake — Подорож до гір та озера — رحلة هادئة إلى الجبال والبحيرة. "
+            }
+          ]
+        },
+        "events": [
+          {
+            "id": "layout-filled",
+            "type": "focus",
+            "time": 264
+          },
+          {
+            "id": "layout-filled",
+            "type": "pointerdown",
+            "time": 326,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "layout-filled",
+            "type": "pointerup",
+            "time": 327,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "layout-filled",
+            "type": "click",
+            "time": 327,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "layout-outlined",
+            "type": "pointerdown",
+            "time": 366,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "layout-filled",
+            "type": "blur",
+            "time": 366
+          },
+          {
+            "id": "layout-outlined",
+            "type": "focus",
+            "time": 367
+          },
+          {
+            "id": "layout-outlined",
+            "type": "pointerup",
+            "time": 367,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "layout-outlined",
+            "type": "click",
+            "time": 367,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "scroll-action",
+            "type": "pointerdown",
+            "time": 439,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "layout-outlined",
+            "type": "blur",
+            "time": 440
+          },
+          {
+            "id": "scroll-action",
+            "type": "focus",
+            "time": 440
+          },
+          {
+            "id": "scroll-action",
+            "type": "pointerup",
+            "time": 442,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "scroll-action",
+            "type": "click",
+            "time": 442,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          }
+        ],
+        "resizedViewport": {
+          "innerWidth": 780,
+          "width": 780
+        }
+      }
+    },
+    {
+      "name": "normal focus light dark and automated accessibility",
+      "status": "FAIL",
+      "error": "Error: Axe violations [{\"id\":\"label-content-name-mismatch\",\"nodes\":[[\"#primary\"],[\"#link\"]]}]",
+      "stack": "Error: Axe violations [{\"id\":\"label-content-name-mismatch\",\"nodes\":[[\"#primary\"],[\"#link\"]]}]\n    at assert (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/card-action-area/audit.mjs:22:72)\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/card-action-area/audit.mjs:131:180\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/card-action-area/audit.mjs:21:58)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/card-action-area/audit.mjs:129:3"
+    },
+    {
+      "name": "nested Dialog Popover action integration",
+      "status": "PASS",
+      "detail": {
+        "events": [
+          {
+            "id": "dialog-action",
+            "type": "focus",
+            "time": 269
+          },
+          {
+            "id": "dialog-action",
+            "type": "pointerdown",
+            "time": 1115,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "dialog-action",
+            "type": "pointerup",
+            "time": 1117,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "dialog-action",
+            "type": "click",
+            "time": 1117,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "dialog-action",
+            "type": "blur",
+            "time": 1148
+          },
+          {
+            "id": "popover-action",
+            "type": "focus",
+            "time": 1166
+          },
+          {
+            "id": "popover-action",
+            "type": "pointerdown",
+            "time": 2001,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "popover-action",
+            "type": "pointerup",
+            "time": 2002,
+            "pointerType": "mouse"
+          },
+          {
+            "id": "popover-action",
+            "type": "click",
+            "time": 2003,
+            "button": 0,
+            "detail": 1,
+            "metaKey": false,
+            "ctrlKey": false,
+            "defaultPrevented": false
+          },
+          {
+            "id": "popover-action",
+            "type": "keydown",
+            "time": 2027,
+            "key": "Escape",
+            "repeat": false
+          }
+        ],
+        "focusAfter": "open-dialog"
+      }
+    },
+    {
+      "name": "production Next SSR hydration actions",
+      "status": "PASS",
+      "detail": {
+        "status": 200,
+        "serverActionMarkup": true,
+        "counter": "Opened: 2; Saved: 1; Submitted: 0"
+      }
+    }
+  ],
+  "console": [],
+  "pageerrors": [],
+  "images": [
+    "test-results/ui-review/2026-11-28/card-action-area/firefox/storybook-primary.png",
+    "test-results/ui-review/2026-11-28/card-action-area/firefox/hidden-native-control.png",
+    "test-results/ui-review/2026-11-28/card-action-area/firefox/enlarged-rtl-dark.png",
+    "test-results/ui-review/2026-11-28/card-action-area/firefox/focus-light.png",
+    "test-results/ui-review/2026-11-28/card-action-area/firefox/nested-overlay.png"
+  ],
+  "motion": [],
+  "observations": {
+    "hidden": {
+      "data": {
+        "hidden-button": {
+          "hidden": true,
+          "display": "block",
+          "rects": 1,
+          "width": 952,
+          "height": 48,
+          "focused": true
+        },
+        "hidden-native-button": {
+          "hidden": true,
+          "display": "none",
+          "rects": 0,
+          "width": 0,
+          "height": 0,
+          "focused": false
+        },
+        "hidden-link": {
+          "hidden": true,
+          "display": "block",
+          "rects": 1,
+          "width": 952,
+          "height": 48,
+          "focused": true
+        },
+        "hidden-native-link": {
+          "hidden": true,
+          "display": "none",
+          "rects": 0,
+          "width": 0,
+          "height": 0,
+          "focused": false
+        },
+        "hidden-parent": {
+          "hidden": false,
+          "display": "block",
+          "rects": 0,
+          "width": 0,
+          "height": 0,
+          "focused": false
+        }
+      },
+      "events": [
+        {
+          "id": "hidden-button",
+          "type": "focus",
+          "time": 223
+        },
+        {
+          "id": "hidden-button",
+          "type": "blur",
+          "time": 223
+        },
+        {
+          "id": "hidden-link",
+          "type": "focus",
+          "time": 224
+        },
+        {
+          "id": "hidden-button",
+          "type": "pointerdown",
+          "time": 254,
+          "pointerType": "mouse"
+        },
+        {
+          "id": "hidden-link",
+          "type": "blur",
+          "time": 255
+        },
+        {
+          "id": "hidden-button",
+          "type": "focus",
+          "time": 255
+        },
+        {
+          "id": "hidden-button",
+          "type": "pointerup",
+          "time": 256,
+          "pointerType": "mouse"
+        },
+        {
+          "id": "hidden-button",
+          "type": "click",
+          "time": 256,
+          "button": 0,
+          "detail": 1,
+          "metaKey": false,
+          "ctrlKey": false,
+          "defaultPrevented": false
+        },
+        {
+          "id": "hidden-link",
+          "type": "pointerdown",
+          "time": 279,
+          "pointerType": "mouse"
+        },
+        {
+          "id": "hidden-button",
+          "type": "blur",
+          "time": 280
+        },
+        {
+          "id": "hidden-link",
+          "type": "focus",
+          "time": 280
+        },
+        {
+          "id": "hidden-link",
+          "type": "pointerup",
+          "time": 281,
+          "pointerType": "mouse"
+        },
+        {
+          "id": "hidden-link",
+          "type": "click",
+          "time": 281,
+          "button": 0,
+          "detail": 1,
+          "metaKey": false,
+          "ctrlKey": false,
+          "defaultPrevented": false
+        }
+      ]
+    },
+    "layout": {
+      "viewport": 320,
+      "documentWidth": 320,
+      "rows": [
+        {
+          "variant": "filled",
+          "action": {
+            "x": 76,
+            "y": 217,
+            "width": 220,
+            "height": 368,
+            "top": 217,
+            "right": 296,
+            "bottom": 585,
+            "left": 76
+          },
+          "card": {
+            "x": 76,
+            "y": 217,
+            "width": 220,
+            "height": 430,
+            "top": 217,
+            "right": 296,
+            "bottom": 647,
+            "left": 76
+          },
+          "clientWidth": 220,
+          "scrollWidth": 220,
+          "textClientHeight": 368,
+          "textScrollHeight": 368,
+          "fontSize": "16px",
+          "direction": "rtl",
+          "textAlign": "start",
+          "text": "Mountain escape with a quiet weekend beside an alpine lake — Подорож до гір та озера — رحلة هادئة إلى الجبال والبحيرة. Mountain escape with a quiet weekend beside an alpine lake — Подорож до гір та озера — رحلة هادئة إلى الجبال والبحيرة. Mountain escape with a quiet weekend beside an alpine lake — Подорож до гір та озера — رحلة هادئة إلى الجبال والبحيرة. "
+        },
+        {
+          "variant": "elevated",
+          "action": {
+            "x": 76,
+            "y": 667,
+            "width": 220,
+            "height": 368,
+            "top": 667,
+            "right": 296,
+            "bottom": 1035,
+            "left": 76
+          },
+          "card": {
+            "x": 76,
+            "y": 667,
+            "width": 220,
+            "height": 430,
+            "top": 667,
+            "right": 296,
+            "bottom": 1097,
+            "left": 76
+          },
+          "clientWidth": 220,
+          "scrollWidth": 220,
+          "textClientHeight": 368,
+          "textScrollHeight": 368,
+          "fontSize": "16px",
+          "direction": "rtl",
+          "textAlign": "start",
+          "text": "Mountain escape with a quiet weekend beside an alpine lake — Подорож до гір та озера — رحلة هادئة إلى الجبال والبحيرة. Mountain escape with a quiet weekend beside an alpine lake — Подорож до гір та озера — رحلة هادئة إلى الجبال والبحيرة. Mountain escape with a quiet weekend beside an alpine lake — Подорож до гір та озера — رحلة هادئة إلى الجبال والبحيرة. "
+        },
+        {
+          "variant": "outlined",
+          "action": {
+            "x": 77,
+            "y": 1118,
+            "width": 218,
+            "height": 392,
+            "top": 1118,
+            "right": 295,
+            "bottom": 1510,
+            "left": 77
+          },
+          "card": {
+            "x": 76,
+            "y": 1117,
+            "width": 220,
+            "height": 456,
+            "top": 1117,
+            "right": 296,
+            "bottom": 1573,
+            "left": 76
+          },
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "textClientHeight": 392,
+          "textScrollHeight": 392,
+          "fontSize": "16px",
+          "direction": "rtl",
+          "textAlign": "start",
+          "text": "Mountain escape with a quiet weekend beside an alpine lake — Подорож до гір та озера — رحلة هادئة إلى الجبال والبحيرة. Mountain escape with a quiet weekend beside an alpine lake — Подорож до гір та озера — رحلة هادئة إلى الجبال والبحيرة. Mountain escape with a quiet weekend beside an alpine lake — Подорож до гір та озера — رحلة هادئة إلى الجبال والبحيرة. "
+        }
+      ]
+    }
+  },
+  "finishedAt": "2026-11-29T17:32:47.763Z"
+}

@@ -1,0 +1,30 @@
+import { chromium,firefox,webkit } from '@playwright/test';
+import { mkdir,writeFile,readFile } from 'node:fs/promises';
+const out='test-results/ui-review/2026-11-28/avatar';
+const discovery=(await readFile(`${out}/enlargement-inventory.md`,'utf8')).match(/Mechanically saved: ([^ ]+)/)[1];
+const result={component:'Avatar',scope:'Bounded root-font/wrapper enlargement controls; original matrix not rerun',api:{sizes:{small:32,medium:40,large:56},content:'AB',theme:'default light',integration:'Explicit Avatar in ListItem leadingKind avatar; documented default40px slot',publicImport:'@flaut-travel/react-md3e built package'},timings:{discoverySavedAt:discovery,startedAt:new Date().toISOString(),firstNewUiCheckAt:null,completedAt:null},criteria:'enlargement-inventory.md AV-E1/E2/E3',runs:[],decision:'PENDING independent analysis/image review',evidence:[],limits:['Root-font and inherited-wrapper CSS simulations are not native browser text-only zoom.','Full page zoom/WCAG conformance not established by these controls.','No performance, motion, other component or original suite rerun.']};
+await mkdir(`${out}/enlargement-images`,{recursive:true});
+const save=()=>writeFile(`${out}/enlargement-control.json`,JSON.stringify(result,null,2));
+for(const [name,type] of Object.entries({chromium,firefox,webkit})){
+ await mkdir('/private/tmp/react-md3e-qa-firefox-avatar',{recursive:true});
+ const browser=await type.launch(name==='firefox'?{env:{...process.env,CFFIXED_USER_HOME:'/private/tmp/react-md3e-qa-firefox-avatar'}}:{});
+ try{
+  for(const mode of ['baseline','wrapper200','root200']){
+   const run={browser:name,version:browser.version(),mode,checksAt:new Date().toISOString(),environment:null,samples:[],errors:[],console:[],image:`${out}/enlargement-images/${name}-${mode}.png`};result.runs.push(run);
+   const context=await browser.newContext({viewport:{width:1100,height:1200},deviceScaleFactor:1,reducedMotion:'reduce',locale:'en-US'});const page=await context.newPage();page.setDefaultTimeout(8000);
+   page.on('pageerror',(e)=>run.errors.push(String(e)));page.on('console',(m)=>{if(['error','warning'].includes(m.type())){run.console.push(m.text())}});
+   const url=`http://127.0.0.1:6206/test-results/ui-review/2026-11-28/avatar/enlargement-v1.html?mode=${mode}`;
+   if(result.timings.firstNewUiCheckAt===null){result.timings.firstNewUiCheckAt=new Date().toISOString();await save()}
+   await page.goto(url,{waitUntil:'domcontentloaded'});await page.locator('[data-harness-version="avatar-enlargement-v1"]').waitFor();await page.evaluate(()=>document.fonts.ready);
+   run.environment=await page.evaluate(()=>({version:document.querySelector('[data-harness-version]').getAttribute('data-harness-version'),mode:document.querySelector('[data-mode]').getAttribute('data-mode'),rootFont:getComputedStyle(document.documentElement).fontSize,bodyFont:getComputedStyle(document.body).fontSize,wrapperFont:getComputedStyle(document.querySelector('#enlargement-scope')).fontSize,viewport:{innerWidth,innerHeight,visualWidth:visualViewport.width,visualScale:visualViewport.scale,devicePixelRatio},fontLoaded:document.fonts.check('500 32px Roboto')}));
+   run.samples=await page.locator('[data-case]').evaluateAll(nodes=>nodes.map(n=>{
+    const s=getComputedStyle(n),r=n.getBoundingClientRect(),g=n.querySelector('[data-glyph]')||n.querySelector('text'),gs=getComputedStyle(g),gr=g.getBoundingClientRect();const range=document.createRange();range.selectNodeContents(g);const textRect=range.getBoundingClientRect();
+    const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');ctx.font=`${gs.fontWeight} ${gs.fontSize} ${gs.fontFamily}`;if('letterSpacing' in ctx){ctx.letterSpacing=gs.letterSpacing}ctx.textBaseline='alphabetic';const m=ctx.measureText(g.textContent),lineHeight=parseFloat(gs.lineHeight)||parseFloat(gs.fontSize)*1.2;const ascent=m.fontBoundingBoxAscent??m.actualBoundingBoxAscent,descent=m.fontBoundingBoxDescent??m.actualBoundingBoxDescent,baseline=gr.y+(gr.height-(ascent+descent))/2+ascent;
+    const ink={left:gr.x-m.actualBoundingBoxLeft,right:gr.x+m.actualBoundingBoxRight,top:baseline-m.actualBoundingBoxAscent,bottom:baseline+m.actualBoundingBoxDescent,width:m.actualBoundingBoxLeft+m.actualBoundingBoxRight,height:m.actualBoundingBoxAscent+m.actualBoundingBoxDescent};
+    const rect=o=>({x:o.x,y:o.y,width:o.width,height:o.height,right:o.right,bottom:o.bottom});const attrs={role:n.getAttribute('role'),ariaHidden:n.getAttribute('aria-hidden'),ariaLabel:n.getAttribute('aria-label')};return{case:n.dataset.case,size:n.dataset.sizeControl,root:rect(r),glyph:rect(gr),range:rect(textRect),font:{size:gs.fontSize,lineHeight:gs.lineHeight,weight:gs.fontWeight,family:gs.fontFamily,letterSpacing:gs.letterSpacing},container:{fontSize:s.fontSize,width:s.width,height:s.height,overflow:s.overflow,borderRadius:s.borderRadius},canvas:{advance:m.width,left:m.actualBoundingBoxLeft,right:m.actualBoundingBoxRight,ascent:m.actualBoundingBoxAscent,descent:m.actualBoundingBoxDescent,fontBoundingBoxAscent:m.fontBoundingBoxAscent,fontBoundingBoxDescent:m.fontBoundingBoxDescent,letterSpacingSupported:'letterSpacing' in ctx,ink,squareInkExcess:{left:Math.max(0,r.left-ink.left),right:Math.max(0,ink.right-r.right),top:Math.max(0,r.top-ink.top),bottom:Math.max(0,ink.bottom-r.bottom)},note:'Canvas ink bounding box is a diagnostic approximation; circle-mask loss requires viewed native screenshot, not this square rectangle alone.'},attrs};
+   }));
+   await page.screenshot({path:run.image,fullPage:true,animations:'allow'});result.evidence.push(run.image);await context.close();await save();console.log(JSON.stringify({browser:name,mode,rootFont:run.environment.rootFont,wrapperFont:run.environment.wrapperFont,standalone:run.samples.filter(s=>s.case==='standalone').map(s=>({size:s.size,width:s.root.width,font:s.font.size,rangeWidth:s.range.width,inkWidth:s.canvas.ink.width,inkExcess:s.canvas.squareInkExcess})),errors:run.errors}));
+  }
+ }finally{await browser.close()}
+}
+result.timings.completedAt=new Date().toISOString();await save();

@@ -1,0 +1,171 @@
+[
+  {
+    "id": "LI-001",
+    "component": "ListItem",
+    "title": "Native hidden ListItem rows remain visible and actionable",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P1",
+    "confidence": "confirmed",
+    "description": "The accepted native hidden prop reaches the li but default ListItem CSS overrides its hidden presentation. Static, action and selectable rows render in all three engines. Hidden primary actions invoke handlers and hidden options change the selected value; a bare hidden li in the same fixture does not render. Chromium also confirms the expandable row remains visible and opens. This can expose content a consumer intentionally hid and creates extra keyboard stops for hidden actions.",
+    "steps": [
+      "Render <List><ListItem hidden primary=\"Hidden action\" action={{onClick}} /></List>, or an informational or selectable ListItem with hidden. Do not supply a display override.",
+      "Open the v3 harness with ?case=actions or ?case=selection; the row labelled Hidden action/Hidden option is visible.",
+      "Click the visible hidden action or option; inspect callbacks/value. Compare ?case=static bare #hidden-native with #hidden-static."
+    ],
+    "expected": "An ordinary native hidden li should not render or expose interactive descendants without an explicit consumer display override.",
+    "actual": "hidden=true is present, but computed display is flex for static and block for interactive rows. Actual hidden action callbacks fire; selecting the hidden option produces value=\"hidden\". Bare li has display:none and no client rectangles.",
+    "environment": "macOS arm64; HEAD7d51532e4ab8785c9ccca063079a47de7272f435; installed Playwright; Chromium156.0.8078.4, Firefox157.0, WebKit27.2. Built public @flaut-travel/react-md3e via immutable local Vite harness. Firefox CFFIXED_USER_HOME isolated workaround.",
+    "invariantIds": [
+      "LI-N1",
+      "LI-A1",
+      "LI-S1"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/list.md",
+        "note": "Public contract consulted from the local checkout at the exact HEAD; native li props, sibling native controls, keyboard group and reduced-motion promises."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Living Standard last updated2026-11-27, accessed2026-11-28; hidden state should not render, authors must preserve its expected styling."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/list-item/images/chromium-static-desktop.png",
+      "test-results/ui-review/2026-11-28/list-item/images/chromium-hidden-action.png",
+      "test-results/ui-review/2026-11-28/list-item/images/chromium-hidden-option.png",
+      "test-results/ui-review/2026-11-28/list-item/images/native-contracts.png",
+      "test-results/ui-review/2026-11-28/list-item/raw/investigate-v3.json",
+      "test-results/ui-review/2026-11-28/list-item/raw/native-contract-check.json",
+      "test-results/ui-review/2026-11-28/list-item/raw/audit-v2.json"
+    ],
+    "rootCause": "list-item.styles.ts sets display:flex and data-selectable/data-actionable display:block without preserving ordinary [hidden] presentation; these author rules override the UA hidden display rule. DOM attributes are forwarded correctly.",
+    "suggestedSolution": "Preserve ordinary native hidden semantics for every ListItem mode in extracted CSS while retaining any intentional, separately specified hidden-until-found or disclosure lifecycle behavior.",
+    "acceptanceCriteria": [
+      "Static, action, selectable and expandable ListItem hidden rows have no rendered client rectangles under default presentation.",
+      "Their descendants cannot be focused or activated by pointer, Tab or selection navigation.",
+      "An equivalent bare native li control agrees; visible rows and disclosure keepMounted behavior keep working."
+    ],
+    "regressionRecommendations": [
+      "Cover boolean hidden on all four modes with actual DOM geometry, accessibility tree, Tab and real pointer callbacks in Chromium/Firefox/WebKit.",
+      "Keep a bare li control and verify toggling hidden restores row behavior without changing selection unexpectedly."
+    ],
+    "affectedComponents": [
+      "ListItem",
+      "List"
+    ]
+  },
+  {
+    "id": "LI-002",
+    "component": "ListItem",
+    "title": "Supplementary text inputs become unreachable from the keyboard",
+    "category": "accessibility",
+    "severity": "high",
+    "priority": "P1",
+    "confidence": "confirmed",
+    "description": "A supported ordinary text input supplied through trailingAction is assigned tabindex=-1 and then disappears from the managed action sequence. Tab enters the primary action; ArrowRight and End skip the input; Tab leaves the group. Pointer users can focus and edit it, and an equivalent bare input remains in native keyboard navigation. This blocks the text-entry task for keyboard-only users in all three engines.",
+    "steps": [
+      "Render a static List with an action ListItem whose trailingAction is a named ordinary <input type=\"text\">, followed by another action row.",
+      "On a fresh page, focus the preceding native button and press Tab to enter the primary action.",
+      "Press ArrowRight, End and Tab. The textbox is never reached; pointer-clicking it still allows editing.",
+      "Reproduce with harness-v3.html?case=input and compare the native keyboard controls below."
+    ],
+    "expected": "Every supported enabled supplementary control remains keyboard reachable through the documented group navigation, while text editing keys remain native once the textbox is focused.",
+    "actual": "The initially focusable text input is rewritten to tabindex=-1. ArrowRight moves from input-primary directly to input-next-action, End chooses input-next-action, and Tab exits. Pointer focus/editing succeeds. The ordinary native input control receives Tab normally in Chromium/Firefox and the native WebKit text-field Tab model.",
+    "environment": "macOS arm64; HEAD7d51532e4ab8785c9ccca063079a47de7272f435; installed Playwright; Chromium156.0.8078.4, Firefox157.0, WebKit27.2. Built public @flaut-travel/react-md3e via immutable local Vite harness. Firefox CFFIXED_USER_HOME isolated workaround.",
+    "invariantIds": [
+      "LI-I2",
+      "LI-I3",
+      "LI-A1"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/list.md",
+        "note": "Public contract consulted from the local checkout at the exact HEAD; native li props, sibling native controls, keyboard group and reduced-motion promises."
+      },
+      {
+        "url": "https://m3.material.io/components/lists/accessibility",
+        "note": "Official rendered Chromium reference, HTTPS200, accessed2026-11-28. Action focus and keyboard activation; web selection roles."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/list-item/images/input-keyboard-contact.png",
+      "test-results/ui-review/2026-11-28/list-item/images/input-keyboard-primary.png",
+      "test-results/ui-review/2026-11-28/list-item/images/input-keyboard-skipped.png",
+      "test-results/ui-review/2026-11-28/list-item/raw/investigate-v3.json",
+      "test-results/ui-review/2026-11-28/list-item/harness-v3.tsx",
+      "test-results/ui-review/2026-11-28/list-item/raw/final-checks.json"
+    ],
+    "rootCause": "use-list-action-navigation.hook.ts actions() filters input[tabindex=\"-1\"], including a legitimate text input that its own synchronize() previously rewrote to -1. Subsequent action discovery excludes the managed input even though it was initially focusable.",
+    "suggestedSolution": "Distinguish originally excluded/hidden native inputs from ordinary inputs whose tabIndex is managed by the list. Preserve a keyboard path to supported supplementary inputs and retain their editing-key ownership.",
+    "acceptanceCriteria": [
+      "Fresh keyboard-first and pointer-first journeys can reach the supplementary text input through the supported list navigation.",
+      "Tab/Shift+Tab entry and exit retain one external entry without orphaning the textbox.",
+      "Arrow/Home/End and text editing keys retain native editing semantics while the input is focused.",
+      "Checkbox hidden inputs and explicitly nonfocusable consumer controls do not enter the action sequence."
+    ],
+    "regressionRecommendations": [
+      "Add a named native text input and a native control counterpart to action-list browser coverage.",
+      "Verify three engines, initial registration, changes/removal/disabled state and both leadingAction/trailingAction cases without duplicating the parent selection audit."
+    ],
+    "affectedComponents": [
+      "ListItem",
+      "List"
+    ]
+  },
+  {
+    "id": "LI-003",
+    "component": "ListItem",
+    "title": "Radio selection indicators still fade with reduced motion enabled",
+    "category": "bug",
+    "severity": "low",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The selectable ListItem radio indicator still animates its ::after dot for150ms under prefers-reduced-motion:reduce, contrary to the published promise that reduced motion disables transitions. Independent ListItem consumer evidence reproduces the parent List finding LIST-003; consolidate into that shared issue rather than opening another issue for this duplicate.",
+    "steps": [
+      "Enable prefers-reduced-motion:reduce and render a single-selection List with the default radio indicator.",
+      "Activate an unselected ListItem using real pointer input.",
+      "Sample the indicator ::after opacity every native rAF; compare normal-motion control and inspect the retained native video frames."
+    ],
+    "expected": "Under the published reduced-motion policy, the selection dot changes immediately and its finite transition is disabled, including pseudo-elements. Normal-motion feedback can still animate.",
+    "actual": "The reduce media query matches true, but the dot transition remains opacity0.15s. Chromium records9 intermediate selected opacity samples; Firefox18 and WebKit9 in the amended-contract rerun, matching normal control behavior. Row/control paired geometry stays stable.",
+    "environment": "macOS arm64; HEAD7d51532e4ab8785c9ccca063079a47de7272f435; installed Playwright; Chromium156.0.8078.4, Firefox157.0, WebKit27.2. Built public @flaut-travel/react-md3e via immutable local Vite harness. Firefox CFFIXED_USER_HOME isolated workaround.",
+    "invariantIds": [
+      "LI-M2",
+      "LI-V2"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/list.md",
+        "note": "Public contract consulted from the local checkout at the exact HEAD; native li props, sibling native controls, keyboard group and reduced-motion promises."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/motion.md",
+        "note": "Finite transitions disabled under reduced motion; this local explicit promise is stronger than a universal web requirement to remove opacity fades."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/list-item/images/reverified-reduced-radio-native-contact.png",
+      "test-results/ui-review/2026-11-28/list-item/raw/final-checks.json",
+      "test-results/ui-review/2026-11-28/list-item/raw/investigate-v3.json",
+      "test-results/ui-review/2026-11-28/list-item/raw/reduced-radio-geometry.json",
+      "test-results/ui-review/2026-11-28/list-item/videos/page@ece6a92205e1292d0b00b5d66c3429d6.webm"
+    ],
+    "rootCause": "Shared SelectionIndicator normal [data-indicator=radio]::after transition selector is more specific than the reduced-motion generic ::after transition:none selector.",
+    "suggestedSolution": "Make the reduced-motion pseudo-element rule override the radio-specific transition, then reverify the exercised List/ListItem consumer paths. Audit other consumers independently rather than assuming all are affected.",
+    "acceptanceCriteria": [
+      "The dot has no finite transition under reduce and no intermediate selected opacity samples on real-clock activation.",
+      "Normal motion retains intended feedback.",
+      "Selection state, visible dot and row geometry remain correct."
+    ],
+    "regressionRecommendations": [
+      "Assert actual radio pseudo-element transition/opacity in normal and reduced modes in Chromium/Firefox/WebKit.",
+      "Retain native intermediate frames and paired row geometry; parent LIST-003 should include this contribution."
+    ],
+    "affectedComponents": [
+      "ListItem",
+      "List"
+    ]
+  }
+]

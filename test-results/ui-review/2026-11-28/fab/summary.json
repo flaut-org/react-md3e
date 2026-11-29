@@ -1,0 +1,300 @@
+{
+  "component": "Fab",
+  "slug": "fab",
+  "overall": "FAIL",
+  "discoverySavedAt": "2026-11-28T19:37Z",
+  "discoveryTimePrecision": "minute; immutable inventory v1",
+  "initialInventorySha256": "78e4f92a7d86e1c94d9a1ce1d0ee614cd5362f71b65bccfb8dd549ac72675887",
+  "firstUiCheckAt": "2026-11-28T19:40:54.462Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "platform": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "platform": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "platform": "darwin",
+      "arch": "arm64"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab/report.md",
+        "test-results/ui-review/2026-11-28/fab/native-contract-control.json"
+      ],
+      "details": "FAB-S01/I01/I02; core-results.json, evidence-controls.json, final-controls.json; FAB-NC01/FAB-QA-003 exposes ordinary hidden actions; prior executed scopes retained.",
+      "limits": "Native buttons/links/forms/downloads; exact event counts. No selection/value API applies."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab/report.md",
+        "test-results/ui-review/2026-11-28/fab/native-contract-control.json"
+      ],
+      "details": "FAB-S01/N01/M01; core/followup-results.json; FAB-NC01/FAB-QA-003 exposes ordinary hidden actions; prior executed scopes retained.",
+      "limits": "Cancel/repeat/disable-held cleanup and nested focus restored in tested scopes."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab/report.md",
+        "test-results/ui-review/2026-11-28/fab/native-contract-control.json"
+      ],
+      "details": "FAB-L01/V01; text-icon-contact.png, elevation-contact.png; native-contract closure adds hidden-action defect and fieldset ripple as applicable.",
+      "limits": "Two confirmed defects. Exact Figma/baseline parity unverified."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab/report.md",
+        "test-results/ui-review/2026-11-28/fab/native-contract-control.json"
+      ],
+      "details": "FAB-M02; motion-engine-controls.json, native frame review; FAB-NC02/FAB-QA-004 confirms forbidden disabled press ripple.",
+      "limits": "Firefox shrink55ms exceeds predeclared50ms; concurrent screenshot/video caption artifact AN-4. Other sampled spatial runs pass. Native fieldset failure is confirmed independently of earlier temporal sampling gaps."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab/report.md",
+        "test-results/ui-review/2026-11-28/fab/native-contract-control.json"
+      ],
+      "details": "FAB-L01; investigation-results.json, text-icon-contact.png; native-contract closure adds hidden-action defect and fieldset ripple as applicable.",
+      "limits": "Text glyph clipping at200%; sampled body layout otherwise stable."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab/report.md",
+        "test-results/ui-review/2026-11-28/fab/native-contract-control.json"
+      ],
+      "details": "FAB-L01/G02/V02/I01; axe-v2 JSON and viewed focus/text images; native-contract closure adds hidden-action defect and fieldset ripple as applicable.",
+      "limits": "Obscured action glyph at enlarged text; axe0 in three engines; AT untested."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab/report.md",
+        "test-results/ui-review/2026-11-28/fab/native-contract-control.json"
+      ],
+      "details": "FAB-I01/S01/N01; core, keyboard, evidence and final controls; FAB-NC01/FAB-QA-003 exposes ordinary hidden actions; prior executed scopes retained.",
+      "limits": "Real Tab/ShiftTab/Space/Enter and nested Escape restoration. No roving-arrow contract for ordinary Fab."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab/report.md"
+      ],
+      "details": "FAB-S01; followup-results.json, touch-scroll-cancel.json",
+      "limits": "Chromium emulation taps3/actions3/disabled0; trusted scroll cancellation/action0/ink0. Physical devices unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab/report.md"
+      ],
+      "details": "FAB-L01; compact RTL200% images",
+      "limits": "Text clipping persists; fitting parent/open-overlay compact/short resize otherwise tested."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab/report.md",
+        "test-results/ui-review/2026-11-28/fab/native-contract-control.json"
+      ],
+      "details": "FAB-L01/N01; core and investigation JSON; native-contract closure adds hidden-action defect and fieldset ripple as applicable.",
+      "limits": "Inherited enlarged text clips glyph. Forms, scroll/hidden/transformed parent and nested overlays pass tested forwarding scope."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab/report.md"
+      ],
+      "details": "FAB-L01/V01; light/dark color images, contrast-summary.json",
+      "limits": "Text defect light/dark and pressed elevation; other brands/custom overrides unverified."
+    },
+    {
+      "category": "RTL",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab/report.md"
+      ],
+      "details": "FAB-L01; chromium-dark-rtl-compact-200.png, three-engine compact results",
+      "limits": "Text clipping at200% RTL; direction/centering/hits otherwise hold."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab/report.md"
+      ],
+      "details": "FAB-N02; investigation-results.json, chromium-next-no-javascript.png",
+      "limits": "Production Next three-engine submit/ref focus/streaming; styled no-JS Chromium. Other no-JS engines untested."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab/report.md"
+      ],
+      "details": "FAB-N02; native-node-import.json, emitted header inspection, Next route/stream",
+      "limits": "Passive Fab boundary and CSS-free Node imports verified; reviewer did not execute global package validator."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/fab/report.md",
+        "test-results/ui-review/2026-11-28/fab/native-contract-control.json"
+      ],
+      "details": "FAB-N03; core-results.json and defect controls; native-contract closure adds hidden-action defect and fieldset ripple as applicable.",
+      "limits": "Two confirmed defects in all3 actual engines; other OS/browsers/physical devices unverified."
+    }
+  ],
+  "findingsCount": 4,
+  "findings": [
+    "FAB-QA-001",
+    "FAB-QA-002",
+    "FAB-QA-003",
+    "FAB-QA-004"
+  ],
+  "methodologyGaps": [
+    "No Fab-specific stable requirement entries found in docs/testing/ui-requirements.json despite colocated browser tests.",
+    "Existing Fab press test checks radius and hover shadow inequality, not held-vs-rest elevation; glyph geometry tests omit enlarged-root text paint.",
+    "Diagnostic caution: programmatic focus after pointer input does not establish focus-visible; use real Tab and settle native entrance animation before visual review.",
+    "Native Fab checks omitted ordinary hidden button/href availability and effective fieldset-disabled ripple; new bounded controls distinguish native click blocking from painted feedback and preserve legend/anchor exceptions."
+  ],
+  "unverified": [
+    "Firefox normal shrink motion interval has55ms rAF gap vs50ms declared; native video reviewed but no continuous/sub-frame pass.",
+    "AN-4: original simultaneous screenshot/video capture shows partial unrelated captions; exact capture/repaint attribution unresolved. Separate native-video control is intact.",
+    "Figma/video/full selectable-token parity and pinned AndroidX source remain unverified; current official core measurement illustrations have now been read and match the retained geometry contract.",
+    "Physical touch/iOS/hardware keyboards/screen readers and untested platforms.",
+    "Other brand/custom token themes, global CI/full package validator and baseline human signoff."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/fab/chromium-storybook-sizes.png",
+    "test-results/ui-review/2026-11-28/fab/chromium-light-overview.png",
+    "test-results/ui-review/2026-11-28/fab/chromium-keyboard-focus.png",
+    "test-results/ui-review/2026-11-28/fab/chromium-nested-overlay.png",
+    "test-results/ui-review/2026-11-28/fab/firefox-light-overview.png",
+    "test-results/ui-review/2026-11-28/fab/webkit-light-overview.png",
+    "test-results/ui-review/2026-11-28/fab/chromium-dark-rtl-compact-200.png",
+    "test-results/ui-review/2026-11-28/fab/chromium-text-icons-100.png",
+    "test-results/ui-review/2026-11-28/fab/chromium-text-icons-200.png",
+    "test-results/ui-review/2026-11-28/fab/chromium-text-icons-200-lineheight-control.png",
+    "test-results/ui-review/2026-11-28/fab/firefox-text-icons-200.png",
+    "test-results/ui-review/2026-11-28/fab/webkit-text-icons-200.png",
+    "test-results/ui-review/2026-11-28/fab/official-md3-specs.png",
+    "test-results/ui-review/2026-11-28/fab/native-expressive-008.png",
+    "test-results/ui-review/2026-11-28/fab/native-expressive-011.png",
+    "test-results/ui-review/2026-11-28/fab/native-expressive-014.png",
+    "test-results/ui-review/2026-11-28/fab/native-expressive-019.png",
+    "test-results/ui-review/2026-11-28/fab/motion-expressive-normal-grow-1.png",
+    "test-results/ui-review/2026-11-28/fab/press-expressive-normal-1.png",
+    "test-results/ui-review/2026-11-28/fab/press-expressive-reduced-1.png",
+    "test-results/ui-review/2026-11-28/fab/chromium-forced-colors-real-keyboard.png",
+    "test-results/ui-review/2026-11-28/fab/webkit-forced-colors-real-keyboard.png",
+    "test-results/ui-review/2026-11-28/fab/native-control-chromium-020.png",
+    "test-results/ui-review/2026-11-28/fab/native-control-firefox-040.png",
+    "test-results/ui-review/2026-11-28/fab/native-control-firefox-047.png",
+    "test-results/ui-review/2026-11-28/fab/native-control-webkit-020.png",
+    "test-results/ui-review/2026-11-28/fab/native-expressive-061.png",
+    "test-results/ui-review/2026-11-28/fab/native-reduced-052.png",
+    "test-results/ui-review/2026-11-28/fab/chromium-dark-colors.png",
+    "test-results/ui-review/2026-11-28/fab/firefox-dark-colors.png",
+    "test-results/ui-review/2026-11-28/fab/webkit-dark-colors.png",
+    "test-results/ui-review/2026-11-28/fab/chromium-tooltip-real-keyboard.png",
+    "test-results/ui-review/2026-11-28/fab/chromium-next-no-javascript.png",
+    "test-results/ui-review/2026-11-28/fab/text-icon-contact.png",
+    "test-results/ui-review/2026-11-28/fab/elevation-contact.png",
+    "test-results/ui-review/2026-11-28/fab/firefox-forced-colors-real-keyboard.png",
+    "test-results/ui-review/2026-11-28/fab/chromium-tooltip-settled.png",
+    "test-results/ui-review/2026-11-28/fab/firefox-tooltip-settled.png",
+    "test-results/ui-review/2026-11-28/fab/webkit-tooltip-settled.png",
+    "test-results/ui-review/2026-11-28/fab/source-reconcile-specs-states.png",
+    "test-results/ui-review/2026-11-28/fab/source-reconcile-specs-measurements.png",
+    "test-results/ui-review/2026-11-28/fab/source-reconcile-measurement-9.png",
+    "test-results/ui-review/2026-11-28/fab/source-reconcile-measurement-10.png",
+    "test-results/ui-review/2026-11-28/fab/source-reconcile-measurement-11.png",
+    "test-results/ui-review/2026-11-28/fab/source-reconcile-guidelines-usage.png",
+    "test-results/ui-review/2026-11-28/fab/source-reconcile-accessibility-interaction-style.png",
+    "test-results/ui-review/2026-11-28/fab/source-reconcile-accessibility-keyboard-navigation.png",
+    "test-results/ui-review/2026-11-28/fab/source-full-0-4-states-of-a-fab-shown-in-light-and-dark-themes-.png",
+    "test-results/ui-review/2026-11-28/fab/source-full-1-fab-size-measurements-.png",
+    "test-results/ui-review/2026-11-28/fab/source-full-2-fab-padding-measurements-.png",
+    "test-results/ui-review/2026-11-28/fab/source-full-3-medium-fab-size-measurements-.png",
+    "test-results/ui-review/2026-11-28/fab/source-full-4-medium-fab-padding-measurements-.png",
+    "test-results/ui-review/2026-11-28/fab/source-full-5-large-fab-size-measurements-.png",
+    "test-results/ui-review/2026-11-28/fab/source-full-6-large-fab-padding-measurements-.png",
+    "test-results/ui-review/2026-11-28/fab/native-contract-chromium.png",
+    "test-results/ui-review/2026-11-28/fab/native-contract-firefox.png",
+    "test-results/ui-review/2026-11-28/fab/native-contract-webkit.png",
+    "test-results/ui-review/2026-11-28/fab/native-fieldset-chromium-fieldset-fab-button-rest.png",
+    "test-results/ui-review/2026-11-28/fab/native-fieldset-chromium-fieldset-fab-button-held.png",
+    "test-results/ui-review/2026-11-28/fab/native-fieldset-chromium-explicit-disabled-held.png",
+    "test-results/ui-review/2026-11-28/fab/native-fieldset-firefox-fieldset-fab-button-held.png",
+    "test-results/ui-review/2026-11-28/fab/native-fieldset-firefox-explicit-disabled-held.png",
+    "test-results/ui-review/2026-11-28/fab/native-fieldset-webkit-fieldset-fab-button-held.png",
+    "test-results/ui-review/2026-11-28/fab/native-fieldset-webkit-explicit-disabled-held.png",
+    "test-results/ui-review/2026-11-28/fab/native-fieldset-contact.png"
+  ],
+  "artifacts": {
+    "inventory": "test-results/ui-review/2026-11-28/fab/initial-inventory.md",
+    "report": "test-results/ui-review/2026-11-28/fab/report.md",
+    "findings": "test-results/ui-review/2026-11-28/fab/findings.json",
+    "recommendedIssueImages": [
+      "test-results/ui-review/2026-11-28/fab/text-icon-contact.png",
+      "test-results/ui-review/2026-11-28/fab/elevation-contact.png",
+      "test-results/ui-review/2026-11-28/fab/native-contract-chromium.png",
+      "test-results/ui-review/2026-11-28/fab/native-fieldset-contact.png"
+    ],
+    "sourceAccessControl": "test-results/ui-review/2026-11-28/fab/source-access-control.json",
+    "nativeContractControl": "test-results/ui-review/2026-11-28/fab/native-contract-control.json"
+  },
+  "sourceReconciliation": {
+    "artifact": "test-results/ui-review/2026-11-28/fab/source-access-control.json",
+    "accessDate": "2026-11-28",
+    "status": "Official Specs/Guidelines/Accessibility rendered in Chromium; current core measurements and source guidance inspected",
+    "findingDelta": 0,
+    "findingsRetained": [
+      "FAB-QA-001",
+      "FAB-QA-002"
+    ],
+    "newInvariants": [],
+    "componentRerun": "None required; source corroborated unchanged contract"
+  },
+  "nativeContractClosure": {
+    "artifact": "test-results/ui-review/2026-11-28/fab/native-contract-control.json",
+    "inventory": "test-results/ui-review/2026-11-28/fab/native-contract-inventory.md",
+    "amendment": "test-results/ui-review/2026-11-28/fab/native-contract-amendment.md",
+    "status": "FAIL",
+    "findingDelta": 2,
+    "newFindings": [
+      "FAB-QA-003",
+      "FAB-QA-004"
+    ],
+    "functionDivLead": "NOT APPLICABLE: no public component/render/as action root",
+    "sourceClosure": "Reused unchanged"
+  }
+}

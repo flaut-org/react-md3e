@@ -1,0 +1,191 @@
+{
+  "component": "Calendar",
+  "slug": "calendar",
+  "overallResult": "FAIL",
+  "discoverySavedAt": "2026-11-28T20:20:26.335052Z",
+  "firstUiCheckAt": "2026-11-28T20:21:32.670Z",
+  "worktreeHead": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "browsers": [
+    {
+      "name": "Chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "Firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "WebKit",
+      "version": "27.2"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "PASS",
+      "evidenceOrLimits": "CAL-01/02/03/05/06: finite input, controlled-hold, callback, bounds, coarse/fine, slot and loading matrix; audit-v3-results.json and supplement-results.json. Focus tracked separately below. CAL-18 accepted native hidden matches bare div and restores without events in all3 engines."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidenceOrLimits": "CAL-16/CAL-F01: final month/year selection loses focus in all engines; focus-investigation-results.json. Rapid navigation cleanup passes last-controls-results.json. CAL-17 policy-only change also replays completed navigation; CAL-F04."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidenceOrLimits": "CAL-17/CAL-F04: superseded November grid visible under December heading after policy-only toggle; native frames viewed across all3 engines. Existing dimension/caption proposals remain unresolved; no Figma parity."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "evidenceOrLimits": "CAL-17/CAL-F04: after completed reduced-media or reduceAnimations navigation, enabling motion replays stale slide in all3 engines. Original constant-policy CAL-09/10 scope still passes. Actual paired336px displacement and native frames; motion-preference-recheck-results.json."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidenceOrLimits": "CAL-17 current-grid at-rest position changes by336px after policy toggle; root/header/after stay stable. Custom-label contract remains separately UNVERIFIED. CAL-19 week-number mode compresses effective date targets to42px at nominal360px."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidenceOrLimits": "CAL-16 keyboard focus loss. Calendar-only/Storybook axe clean; nested WebKit focus-guard anomaly routed to parent. AT combinations unexecuted. CAL-19 nominal week-number Material/local target-size violation independently confirmed by boundary hits and touch; not a WCAG24px minimum claim."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidenceOrLimits": "CAL-04 day navigation and locale/RTL paths pass; CAL-16 month/year final selection fails. WebKit native Tab-control comparison distinguishes macOS policy."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "FAIL",
+      "evidenceOrLimits": "CAL-19/CAL-F05 nominal week-number effective targets42\u00d748px; real Chromium coarse-pointer boundary tap activates adjacent date within published48px region. Prior corrected390px ordinary interaction scope still passes; physical devices unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "UNVERIFIED",
+      "evidenceOrLimits": "280px parent, 320\u00d7568 resize, 200% root text and scroll/hidden boundaries exercised; standard captions readable. Custom full-caption overflow policy open; no universal reflow claim."
+    },
+    {
+      "category": "Integration",
+      "status": "UNVERIFIED",
+      "evidenceOrLimits": "Nested Dialog/Popover selection and form non-submit pass; WebKit overlay focus-guard axe anomaly outside Calendar ownership unresolved. Transformed ancestors not independently exercised."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidenceOrLimits": "Light/dark and actual forest Storybook theme verified across engines; computed primary/scheme in final-controls-results.json. Forced-color keyboard controls viewed, Firefox native-Tab control resolves heuristic artifact."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidenceOrLimits": "ar-EG mirrored ArrowRight/Home and next-page motion, Ukrainian Monday/ISO week53, ar-SA/fa-IR/th-TH Gregorian caption controls pass finite cases."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidenceOrLimits": "Production /calendars no-JS server CSS/date HTML and /streaming, plus hydrated selection/ref across all three engines; final-controls-results.json, no unexpected errors."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "UNVERIFIED",
+      "evidenceOrLimits": "Calendar client directive and public production server-parent/streaming consumption observed. Full package graph/serialization/bundler suite not rerun by this owner."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidenceOrLimits": "Chromium156.0.8078.4, Firefox157.0, WebKit27.2 on macOS arm64 all execute native Temporal and core matrix; CAL-F01 reproduces in each. No physical browser/AT matrix claim. CAL-F04 additionally reproduces in all3 engines with normal-completed and prop-locked controls. CAL-F05 actual42px target and boundary activation reproduce all3; native hidden control passes all3."
+    }
+  ],
+  "findingsCount": 5,
+  "confirmedFindingsCount": 3,
+  "proposalFindingsCount": 2,
+  "methodologyGaps": [
+    "Ad-hoc diagnostic default action timeout and month-label selector initially allowed a stalled attempt; failed attempts preserved and v3 bounded rerun isolated.",
+    "Motion selector and weekday-row versus text geometry mismatch generated invalid failures; corrected paired run preserved original contract/tolerances.",
+    "Results-file collision between diagnostic attempts required unique v3 outputs.",
+    "Mobile harness without viewport meta verified taps but not intended CSS viewport; corrected mobile control measured width390/scale1.",
+    "Programmatic focus in Firefox may not establish native focus-visible modality; real Tab path verified focus outlines.",
+    "Existing Calendar browser motion test pauses native animations and samples fixed fractions; it cannot establish real-clock cadence/cleanup/interpolation alone.",
+    "Existing tests omit final-only coarse-view focus retention and custom-caption contract.",
+    "Earlier fixed reduced-motion checks verified outgoing hidden/animation:none but omitted later media/prop re-enabling; a retained active transition can pass those checks yet replay stale content.",
+    "A web.open JavaScript shell did not establish MD3 source unavailability; actual-browser article traversal exposed the explicit48dp target policy and required nominal effective-hit checks beyond border-box geometry."
+  ],
+  "unverified": [
+    "Pinned AndroidX independent numerical confirmation (web fetch failed).",
+    "Ambiguous navigation size documentation and custom weekday-caption length/overflow contract.",
+    "Physical touch, screen readers and assistive-technology combinations.",
+    "Transformed-ancestor integration, full RSC/bundler/performance/CI matrix.",
+    "Nested WebKit overlay focus-guard accessible-name anomaly; parent/common overlay owner follow-up.",
+    "Figma pixel parity and exact versioned AndroidX numerical source remain unverified; official Material web articles now actually rendered/read."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/calendar/chromium-initial.png",
+    "test-results/ui-review/2026-11-28/calendar/firefox-initial.png",
+    "test-results/ui-review/2026-11-28/calendar/webkit-initial.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-month.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-large-text.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-narrow.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-supp-locale-ar-SA.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-supp-actual-200-text.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-forced-focus.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-dark.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-motion-sheet.png",
+    "test-results/ui-review/2026-11-28/calendar/firefox-motion-sheet.png",
+    "test-results/ui-review/2026-11-28/calendar/webkit-motion-sheet.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-state-sheet.png",
+    "test-results/ui-review/2026-11-28/calendar/firefox-state-sheet.png",
+    "test-results/ui-review/2026-11-28/calendar/webkit-state-sheet.png",
+    "test-results/ui-review/2026-11-28/calendar/webkit-v3-baseline.png",
+    "test-results/ui-review/2026-11-28/calendar/focus-month-before.png",
+    "test-results/ui-review/2026-11-28/calendar/focus-month-after.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-supp-view-native-2.png",
+    "test-results/ui-review/2026-11-28/calendar/firefox-supp-view-native-2.png",
+    "test-results/ui-review/2026-11-28/calendar/webkit-supp-view-native-2.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-v3-nested-overlay.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-forest-storybook.png",
+    "test-results/ui-review/2026-11-28/calendar/geometry-long-weekdays.png",
+    "test-results/ui-review/2026-11-28/calendar/touch.png",
+    "test-results/ui-review/2026-11-28/calendar/touch-viewport-corrected.png",
+    "test-results/ui-review/2026-11-28/calendar/firefox-forced-keyboard-verified.png",
+    "test-results/ui-review/2026-11-28/calendar/webkit-forced-keyboard-verified.png",
+    "test-results/ui-review/2026-11-28/calendar/firefox-tab-focus-active.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-pref-reduced-completed-to-normal-native-0.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-pref-reduced-completed-to-normal-native-2.png",
+    "test-results/ui-review/2026-11-28/calendar/firefox-pref-reduced-completed-to-normal-native-2.png",
+    "test-results/ui-review/2026-11-28/calendar/webkit-pref-reduced-completed-to-normal-native-2.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-pref-prop-true-to-false-native-2.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-pref-normal-completed-preference-cycle-native-2.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-pref-prop-true-media-control-native-2.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-native-hidden.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-native-shown.png",
+    "test-results/ui-review/2026-11-28/calendar/firefox-native-hidden.png",
+    "test-results/ui-review/2026-11-28/calendar/webkit-native-hidden.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-target-normal.png",
+    "test-results/ui-review/2026-11-28/calendar/chromium-target-weeks.png",
+    "test-results/ui-review/2026-11-28/calendar/source-target-policy-exact-crop.png",
+    "test-results/ui-review/2026-11-28/calendar/source-interaction-targets-crop.png",
+    "test-results/ui-review/2026-11-28/calendar/source-modal-day-measurements-crop.png",
+    "test-results/ui-review/2026-11-28/calendar/official-docked-measurement-original.png"
+  ],
+  "motionPreferenceRecheck": {
+    "savedContract": "CAL-17 amendment v2 in report.md before recheck UI",
+    "exposure": "Parent supplied RangeCalendar suspicion; not blind discovery. Other-owner artifacts not read.",
+    "started": "2026-11-28T20:45:56.636Z",
+    "finished": "2026-11-28T20:46:19.547Z",
+    "result": "FAIL",
+    "finding": "CAL-F04",
+    "browsers": [
+      "Chromium156.0.8078.4",
+      "Firefox157.0",
+      "WebKit27.2"
+    ],
+    "evidence": "test-results/ui-review/2026-11-28/calendar/motion-preference-recheck-results.json"
+  },
+  "sourceAccessClosure": {
+    "outcome": "ACCESS_CONFIRMED_AND_RECONCILED",
+    "artifact": "test-results/ui-review/2026-11-28/calendar/source-access-control.json",
+    "newFinding": "CAL-F05",
+    "nativeHidden": "PASS all3 engines",
+    "functionActionRoot": "NOT APPLICABLE"
+  }
+}

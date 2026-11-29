@@ -1,0 +1,1885 @@
+{
+  "startedAt": "2026-11-28T21:15:20.319Z",
+  "harnessVersion": "typography-v3",
+  "checks": [
+    {
+      "id": "TYP-06",
+      "name": "chromium: corrected default/reset vs explicit custom scope",
+      "status": "PASS",
+      "detail": {
+        "nested": {
+          "fontSize": "16px",
+          "color": "rgb(234, 227, 239)"
+        },
+        "reapplied": {
+          "fontSize": "19px",
+          "color": "rgb(226, 231, 217)"
+        }
+      }
+    },
+    {
+      "id": "TYP-06",
+      "name": "chromium: all 46 named colors light",
+      "status": "PASS",
+      "detail": [
+        {
+          "role": "primary",
+          "color": "rgb(72, 103, 56)"
+        },
+        {
+          "role": "onPrimary",
+          "color": "rgb(236, 255, 220)"
+        },
+        {
+          "role": "primaryContainer",
+          "color": "rgb(201, 237, 178)"
+        },
+        {
+          "role": "onPrimaryContainer",
+          "color": "rgb(60, 89, 44)"
+        },
+        {
+          "role": "inversePrimary",
+          "color": "rgb(218, 255, 194)"
+        },
+        {
+          "role": "secondary",
+          "color": "rgb(86, 99, 77)"
+        },
+        {
+          "role": "onSecondary",
+          "color": "rgb(239, 254, 224)"
+        },
+        {
+          "role": "secondaryContainer",
+          "color": "rgb(216, 231, 203)"
+        },
+        {
+          "role": "onSecondaryContainer",
+          "color": "rgb(73, 86, 64)"
+        },
+        {
+          "role": "tertiary",
+          "color": "rgb(101, 97, 42)"
+        },
+        {
+          "role": "onTertiary",
+          "color": "rgb(255, 249, 221)"
+        },
+        {
+          "role": "tertiaryContainer",
+          "color": "rgb(251, 243, 173)"
+        },
+        {
+          "role": "onTertiaryContainer",
+          "color": "rgb(96, 92, 37)"
+        },
+        {
+          "role": "error",
+          "color": "rgb(167, 59, 33)"
+        },
+        {
+          "role": "onError",
+          "color": "rgb(255, 247, 246)"
+        },
+        {
+          "role": "errorContainer",
+          "color": "rgb(253, 121, 90)"
+        },
+        {
+          "role": "onErrorContainer",
+          "color": "rgb(110, 20, 0)"
+        },
+        {
+          "role": "surface",
+          "color": "rgb(249, 250, 241)"
+        },
+        {
+          "role": "onSurface",
+          "color": "rgb(47, 52, 42)"
+        },
+        {
+          "role": "surfaceDim",
+          "color": "rgb(215, 220, 206)"
+        },
+        {
+          "role": "surfaceBright",
+          "color": "rgb(249, 250, 241)"
+        },
+        {
+          "role": "surfaceContainerLowest",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "role": "surfaceContainerLow",
+          "color": "rgb(242, 245, 234)"
+        },
+        {
+          "role": "surfaceContainer",
+          "color": "rgb(236, 239, 227)"
+        },
+        {
+          "role": "surfaceContainerHigh",
+          "color": "rgb(230, 234, 221)"
+        },
+        {
+          "role": "surfaceContainerHighest",
+          "color": "rgb(223, 228, 214)"
+        },
+        {
+          "role": "onSurfaceVariant",
+          "color": "rgb(91, 97, 85)"
+        },
+        {
+          "role": "outline",
+          "color": "rgb(119, 125, 112)"
+        },
+        {
+          "role": "outlineVariant",
+          "color": "rgb(174, 180, 166)"
+        },
+        {
+          "role": "inverseSurface",
+          "color": "rgb(12, 15, 10)"
+        },
+        {
+          "role": "inverseOnSurface",
+          "color": "rgb(156, 158, 150)"
+        },
+        {
+          "role": "shadow",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "role": "scrim",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "role": "surfaceTint",
+          "color": "rgb(72, 103, 56)"
+        },
+        {
+          "role": "primaryFixed",
+          "color": "rgb(201, 237, 178)"
+        },
+        {
+          "role": "primaryFixedDim",
+          "color": "rgb(187, 223, 164)"
+        },
+        {
+          "role": "onPrimaryFixed",
+          "color": "rgb(42, 70, 27)"
+        },
+        {
+          "role": "onPrimaryFixedVariant",
+          "color": "rgb(69, 100, 53)"
+        },
+        {
+          "role": "secondaryFixed",
+          "color": "rgb(216, 231, 203)"
+        },
+        {
+          "role": "secondaryFixedDim",
+          "color": "rgb(202, 217, 189)"
+        },
+        {
+          "role": "onSecondaryFixed",
+          "color": "rgb(54, 67, 46)"
+        },
+        {
+          "role": "onSecondaryFixedVariant",
+          "color": "rgb(82, 95, 73)"
+        },
+        {
+          "role": "tertiaryFixed",
+          "color": "rgb(251, 243, 173)"
+        },
+        {
+          "role": "tertiaryFixedDim",
+          "color": "rgb(236, 229, 160)"
+        },
+        {
+          "role": "onTertiaryFixed",
+          "color": "rgb(77, 73, 20)"
+        },
+        {
+          "role": "onTertiaryFixedVariant",
+          "color": "rgb(107, 102, 46)"
+        }
+      ]
+    },
+    {
+      "id": "TYP-06",
+      "name": "chromium: onSurface/surface body contrast light",
+      "status": "PASS",
+      "detail": {
+        "contrast": 12.137583947487075,
+        "onSurface": "#2f342a",
+        "surface": "#f9faf1"
+      }
+    },
+    {
+      "id": "TYP-06",
+      "name": "chromium: all 46 named colors dark",
+      "status": "PASS",
+      "detail": [
+        {
+          "role": "primary",
+          "color": "rgb(179, 207, 161)"
+        },
+        {
+          "role": "onPrimary",
+          "color": "rgb(48, 70, 36)"
+        },
+        {
+          "role": "primaryContainer",
+          "color": "rgb(65, 89, 52)"
+        },
+        {
+          "role": "onPrimaryContainer",
+          "color": "rgb(208, 236, 188)"
+        },
+        {
+          "role": "inversePrimary",
+          "color": "rgb(78, 102, 64)"
+        },
+        {
+          "role": "secondary",
+          "color": "rgb(189, 203, 176)"
+        },
+        {
+          "role": "onSecondary",
+          "color": "rgb(55, 68, 47)"
+        },
+        {
+          "role": "secondaryContainer",
+          "color": "rgb(51, 63, 43)"
+        },
+        {
+          "role": "onSecondaryContainer",
+          "color": "rgb(181, 196, 169)"
+        },
+        {
+          "role": "tertiary",
+          "color": "rgb(255, 250, 226)"
+        },
+        {
+          "role": "onTertiary",
+          "color": "rgb(101, 97, 42)"
+        },
+        {
+          "role": "tertiaryContainer",
+          "color": "rgb(245, 237, 168)"
+        },
+        {
+          "role": "onTertiaryContainer",
+          "color": "rgb(93, 88, 34)"
+        },
+        {
+          "role": "error",
+          "color": "rgb(249, 119, 88)"
+        },
+        {
+          "role": "onError",
+          "color": "rgb(69, 9, 0)"
+        },
+        {
+          "role": "errorContainer",
+          "color": "rgb(133, 35, 10)"
+        },
+        {
+          "role": "onErrorContainer",
+          "color": "rgb(255, 155, 130)"
+        },
+        {
+          "role": "surface",
+          "color": "rgb(12, 15, 10)"
+        },
+        {
+          "role": "onSurface",
+          "color": "rgb(226, 231, 217)"
+        },
+        {
+          "role": "surfaceDim",
+          "color": "rgb(12, 15, 10)"
+        },
+        {
+          "role": "surfaceBright",
+          "color": "rgb(40, 46, 36)"
+        },
+        {
+          "role": "surfaceContainerLowest",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "role": "surfaceContainerLow",
+          "color": "rgb(17, 20, 14)"
+        },
+        {
+          "role": "surfaceContainer",
+          "color": "rgb(23, 27, 20)"
+        },
+        {
+          "role": "surfaceContainerHigh",
+          "color": "rgb(28, 33, 25)"
+        },
+        {
+          "role": "surfaceContainerHighest",
+          "color": "rgb(34, 39, 30)"
+        },
+        {
+          "role": "onSurfaceVariant",
+          "color": "rgb(167, 173, 160)"
+        },
+        {
+          "role": "outline",
+          "color": "rgb(114, 119, 107)"
+        },
+        {
+          "role": "outlineVariant",
+          "color": "rgb(68, 74, 63)"
+        },
+        {
+          "role": "inverseSurface",
+          "color": "rgb(249, 250, 241)"
+        },
+        {
+          "role": "inverseOnSurface",
+          "color": "rgb(83, 86, 79)"
+        },
+        {
+          "role": "shadow",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "role": "scrim",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "role": "surfaceTint",
+          "color": "rgb(179, 207, 161)"
+        },
+        {
+          "role": "primaryFixed",
+          "color": "rgb(207, 235, 187)"
+        },
+        {
+          "role": "primaryFixedDim",
+          "color": "rgb(193, 221, 174)"
+        },
+        {
+          "role": "onPrimaryFixed",
+          "color": "rgb(47, 69, 35)"
+        },
+        {
+          "role": "onPrimaryFixedVariant",
+          "color": "rgb(74, 98, 61)"
+        },
+        {
+          "role": "secondaryFixed",
+          "color": "rgb(216, 231, 203)"
+        },
+        {
+          "role": "secondaryFixedDim",
+          "color": "rgb(202, 217, 189)"
+        },
+        {
+          "role": "onSecondaryFixed",
+          "color": "rgb(54, 67, 46)"
+        },
+        {
+          "role": "onSecondaryFixedVariant",
+          "color": "rgb(82, 95, 73)"
+        },
+        {
+          "role": "tertiaryFixed",
+          "color": "rgb(251, 243, 173)"
+        },
+        {
+          "role": "tertiaryFixedDim",
+          "color": "rgb(236, 229, 160)"
+        },
+        {
+          "role": "onTertiaryFixed",
+          "color": "rgb(77, 73, 20)"
+        },
+        {
+          "role": "onTertiaryFixedVariant",
+          "color": "rgb(107, 102, 46)"
+        }
+      ]
+    },
+    {
+      "id": "TYP-06",
+      "name": "chromium: onSurface/surface body contrast dark",
+      "status": "PASS",
+      "detail": {
+        "contrast": 15.3132204098844,
+        "onSurface": "#e2e7d9",
+        "surface": "#0c0f0a"
+      }
+    },
+    {
+      "id": "TYP-08",
+      "name": "chromium: native Tab-policy control",
+      "status": "PASS",
+      "detail": {
+        "typographyTab": {
+          "tag": "A",
+          "id": "native-link"
+        },
+        "plainTab": {
+          "tag": "A",
+          "id": "plain-link"
+        }
+      }
+    },
+    {
+      "id": "TYP-13",
+      "name": "chromium: own hidden prop matches native hosts",
+      "status": "PASS",
+      "detail": {
+        "hidden": [
+          {
+            "id": "own-hidden-span",
+            "display": "none",
+            "rects": 0,
+            "width": 0,
+            "height": 0,
+            "atOrigin": false
+          },
+          {
+            "id": "native-hidden-span",
+            "display": "none",
+            "rects": 0,
+            "width": 0,
+            "height": 0,
+            "atOrigin": false
+          },
+          {
+            "id": "own-hidden-p",
+            "display": "none",
+            "rects": 0,
+            "width": 0,
+            "height": 0,
+            "atOrigin": false
+          },
+          {
+            "id": "native-hidden-p",
+            "display": "none",
+            "rects": 0,
+            "width": 0,
+            "height": 0,
+            "atOrigin": false
+          },
+          {
+            "id": "own-hidden-button",
+            "display": "none",
+            "rects": 0,
+            "width": 0,
+            "height": 0,
+            "atOrigin": false
+          },
+          {
+            "id": "native-hidden-button",
+            "display": "none",
+            "rects": 0,
+            "width": 0,
+            "height": 0,
+            "atOrigin": false
+          }
+        ],
+        "axContainsHidden": false
+      }
+    },
+    {
+      "id": "TYP-12",
+      "name": "chromium: corrected fixture axe",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "id": "TYP-12",
+      "name": "chromium: forced-color support discriminating control",
+      "status": "PASS",
+      "detail": {
+        "normalSupports": {
+          "forcedColorAdjust": true,
+          "forcedColors": false
+        },
+        "forced": {
+          "active": true,
+          "supported": true,
+          "typography": "auto",
+          "native": "auto",
+          "textColor": "rgb(0, 0, 0)",
+          "nativeColor": "rgb(0, 0, 0)"
+        },
+        "coverageStatus": "PASS"
+      }
+    },
+    {
+      "id": "TYP-07",
+      "name": "chromium: LTR logical/physical bounds",
+      "status": "PASS",
+      "detail": [
+        {
+          "align": "start",
+          "direction": "ltr",
+          "box": {
+            "x": 60,
+            "right": 300
+          },
+          "text": {
+            "x": 67,
+            "right": 122.234375
+          }
+        },
+        {
+          "align": "end",
+          "direction": "ltr",
+          "box": {
+            "x": 353,
+            "right": 593
+          },
+          "text": {
+            "x": 530.765625,
+            "right": 586
+          }
+        },
+        {
+          "align": "left",
+          "direction": "ltr",
+          "box": {
+            "x": 646,
+            "right": 886
+          },
+          "text": {
+            "x": 653,
+            "right": 708.234375
+          }
+        },
+        {
+          "align": "right",
+          "direction": "ltr",
+          "box": {
+            "x": 939,
+            "right": 1179
+          },
+          "text": {
+            "x": 1116.765625,
+            "right": 1172
+          }
+        },
+        {
+          "align": "center",
+          "direction": "ltr",
+          "box": {
+            "x": 60,
+            "right": 300
+          },
+          "text": {
+            "x": 152.375,
+            "right": 207.609375
+          }
+        },
+        {
+          "align": "justify",
+          "direction": "ltr",
+          "box": {
+            "x": 353,
+            "right": 593
+          },
+          "text": {
+            "x": 360,
+            "right": 415.234375
+          }
+        },
+        {
+          "align": "inherit",
+          "direction": "ltr",
+          "box": {
+            "x": 646,
+            "right": 886
+          },
+          "text": {
+            "x": 653,
+            "right": 708.234375
+          }
+        }
+      ]
+    },
+    {
+      "id": "TYP-05",
+      "name": "chromium: explicit inline-block ellipsis",
+      "status": "PASS",
+      "detail": {
+        "display": "inline-block",
+        "whiteSpace": "nowrap",
+        "overflow": "hidden",
+        "textOverflow": "ellipsis",
+        "clientWidth": 180,
+        "scrollWidth": 758,
+        "text": "A long destination name with complete text remaining available in the DOM for assistive technology."
+      }
+    },
+    {
+      "id": "TYP-06",
+      "name": "firefox: corrected default/reset vs explicit custom scope",
+      "status": "PASS",
+      "detail": {
+        "nested": {
+          "fontSize": "16px",
+          "color": "rgb(234, 227, 239)"
+        },
+        "reapplied": {
+          "fontSize": "19px",
+          "color": "rgb(226, 231, 217)"
+        }
+      }
+    },
+    {
+      "id": "TYP-06",
+      "name": "firefox: all 46 named colors light",
+      "status": "PASS",
+      "detail": [
+        {
+          "role": "primary",
+          "color": "rgb(72, 103, 56)"
+        },
+        {
+          "role": "onPrimary",
+          "color": "rgb(236, 255, 220)"
+        },
+        {
+          "role": "primaryContainer",
+          "color": "rgb(201, 237, 178)"
+        },
+        {
+          "role": "onPrimaryContainer",
+          "color": "rgb(60, 89, 44)"
+        },
+        {
+          "role": "inversePrimary",
+          "color": "rgb(218, 255, 194)"
+        },
+        {
+          "role": "secondary",
+          "color": "rgb(86, 99, 77)"
+        },
+        {
+          "role": "onSecondary",
+          "color": "rgb(239, 254, 224)"
+        },
+        {
+          "role": "secondaryContainer",
+          "color": "rgb(216, 231, 203)"
+        },
+        {
+          "role": "onSecondaryContainer",
+          "color": "rgb(73, 86, 64)"
+        },
+        {
+          "role": "tertiary",
+          "color": "rgb(101, 97, 42)"
+        },
+        {
+          "role": "onTertiary",
+          "color": "rgb(255, 249, 221)"
+        },
+        {
+          "role": "tertiaryContainer",
+          "color": "rgb(251, 243, 173)"
+        },
+        {
+          "role": "onTertiaryContainer",
+          "color": "rgb(96, 92, 37)"
+        },
+        {
+          "role": "error",
+          "color": "rgb(167, 59, 33)"
+        },
+        {
+          "role": "onError",
+          "color": "rgb(255, 247, 246)"
+        },
+        {
+          "role": "errorContainer",
+          "color": "rgb(253, 121, 90)"
+        },
+        {
+          "role": "onErrorContainer",
+          "color": "rgb(110, 20, 0)"
+        },
+        {
+          "role": "surface",
+          "color": "rgb(249, 250, 241)"
+        },
+        {
+          "role": "onSurface",
+          "color": "rgb(47, 52, 42)"
+        },
+        {
+          "role": "surfaceDim",
+          "color": "rgb(215, 220, 206)"
+        },
+        {
+          "role": "surfaceBright",
+          "color": "rgb(249, 250, 241)"
+        },
+        {
+          "role": "surfaceContainerLowest",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "role": "surfaceContainerLow",
+          "color": "rgb(242, 245, 234)"
+        },
+        {
+          "role": "surfaceContainer",
+          "color": "rgb(236, 239, 227)"
+        },
+        {
+          "role": "surfaceContainerHigh",
+          "color": "rgb(230, 234, 221)"
+        },
+        {
+          "role": "surfaceContainerHighest",
+          "color": "rgb(223, 228, 214)"
+        },
+        {
+          "role": "onSurfaceVariant",
+          "color": "rgb(91, 97, 85)"
+        },
+        {
+          "role": "outline",
+          "color": "rgb(119, 125, 112)"
+        },
+        {
+          "role": "outlineVariant",
+          "color": "rgb(174, 180, 166)"
+        },
+        {
+          "role": "inverseSurface",
+          "color": "rgb(12, 15, 10)"
+        },
+        {
+          "role": "inverseOnSurface",
+          "color": "rgb(156, 158, 150)"
+        },
+        {
+          "role": "shadow",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "role": "scrim",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "role": "surfaceTint",
+          "color": "rgb(72, 103, 56)"
+        },
+        {
+          "role": "primaryFixed",
+          "color": "rgb(201, 237, 178)"
+        },
+        {
+          "role": "primaryFixedDim",
+          "color": "rgb(187, 223, 164)"
+        },
+        {
+          "role": "onPrimaryFixed",
+          "color": "rgb(42, 70, 27)"
+        },
+        {
+          "role": "onPrimaryFixedVariant",
+          "color": "rgb(69, 100, 53)"
+        },
+        {
+          "role": "secondaryFixed",
+          "color": "rgb(216, 231, 203)"
+        },
+        {
+          "role": "secondaryFixedDim",
+          "color": "rgb(202, 217, 189)"
+        },
+        {
+          "role": "onSecondaryFixed",
+          "color": "rgb(54, 67, 46)"
+        },
+        {
+          "role": "onSecondaryFixedVariant",
+          "color": "rgb(82, 95, 73)"
+        },
+        {
+          "role": "tertiaryFixed",
+          "color": "rgb(251, 243, 173)"
+        },
+        {
+          "role": "tertiaryFixedDim",
+          "color": "rgb(236, 229, 160)"
+        },
+        {
+          "role": "onTertiaryFixed",
+          "color": "rgb(77, 73, 20)"
+        },
+        {
+          "role": "onTertiaryFixedVariant",
+          "color": "rgb(107, 102, 46)"
+        }
+      ]
+    },
+    {
+      "id": "TYP-06",
+      "name": "firefox: onSurface/surface body contrast light",
+      "status": "PASS",
+      "detail": {
+        "contrast": 12.137583947487075,
+        "onSurface": "#2f342a",
+        "surface": "#f9faf1"
+      }
+    },
+    {
+      "id": "TYP-06",
+      "name": "firefox: all 46 named colors dark",
+      "status": "PASS",
+      "detail": [
+        {
+          "role": "primary",
+          "color": "rgb(179, 207, 161)"
+        },
+        {
+          "role": "onPrimary",
+          "color": "rgb(48, 70, 36)"
+        },
+        {
+          "role": "primaryContainer",
+          "color": "rgb(65, 89, 52)"
+        },
+        {
+          "role": "onPrimaryContainer",
+          "color": "rgb(208, 236, 188)"
+        },
+        {
+          "role": "inversePrimary",
+          "color": "rgb(78, 102, 64)"
+        },
+        {
+          "role": "secondary",
+          "color": "rgb(189, 203, 176)"
+        },
+        {
+          "role": "onSecondary",
+          "color": "rgb(55, 68, 47)"
+        },
+        {
+          "role": "secondaryContainer",
+          "color": "rgb(51, 63, 43)"
+        },
+        {
+          "role": "onSecondaryContainer",
+          "color": "rgb(181, 196, 169)"
+        },
+        {
+          "role": "tertiary",
+          "color": "rgb(255, 250, 226)"
+        },
+        {
+          "role": "onTertiary",
+          "color": "rgb(101, 97, 42)"
+        },
+        {
+          "role": "tertiaryContainer",
+          "color": "rgb(245, 237, 168)"
+        },
+        {
+          "role": "onTertiaryContainer",
+          "color": "rgb(93, 88, 34)"
+        },
+        {
+          "role": "error",
+          "color": "rgb(249, 119, 88)"
+        },
+        {
+          "role": "onError",
+          "color": "rgb(69, 9, 0)"
+        },
+        {
+          "role": "errorContainer",
+          "color": "rgb(133, 35, 10)"
+        },
+        {
+          "role": "onErrorContainer",
+          "color": "rgb(255, 155, 130)"
+        },
+        {
+          "role": "surface",
+          "color": "rgb(12, 15, 10)"
+        },
+        {
+          "role": "onSurface",
+          "color": "rgb(226, 231, 217)"
+        },
+        {
+          "role": "surfaceDim",
+          "color": "rgb(12, 15, 10)"
+        },
+        {
+          "role": "surfaceBright",
+          "color": "rgb(40, 46, 36)"
+        },
+        {
+          "role": "surfaceContainerLowest",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "role": "surfaceContainerLow",
+          "color": "rgb(17, 20, 14)"
+        },
+        {
+          "role": "surfaceContainer",
+          "color": "rgb(23, 27, 20)"
+        },
+        {
+          "role": "surfaceContainerHigh",
+          "color": "rgb(28, 33, 25)"
+        },
+        {
+          "role": "surfaceContainerHighest",
+          "color": "rgb(34, 39, 30)"
+        },
+        {
+          "role": "onSurfaceVariant",
+          "color": "rgb(167, 173, 160)"
+        },
+        {
+          "role": "outline",
+          "color": "rgb(114, 119, 107)"
+        },
+        {
+          "role": "outlineVariant",
+          "color": "rgb(68, 74, 63)"
+        },
+        {
+          "role": "inverseSurface",
+          "color": "rgb(249, 250, 241)"
+        },
+        {
+          "role": "inverseOnSurface",
+          "color": "rgb(83, 86, 79)"
+        },
+        {
+          "role": "shadow",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "role": "scrim",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "role": "surfaceTint",
+          "color": "rgb(179, 207, 161)"
+        },
+        {
+          "role": "primaryFixed",
+          "color": "rgb(207, 235, 187)"
+        },
+        {
+          "role": "primaryFixedDim",
+          "color": "rgb(193, 221, 174)"
+        },
+        {
+          "role": "onPrimaryFixed",
+          "color": "rgb(47, 69, 35)"
+        },
+        {
+          "role": "onPrimaryFixedVariant",
+          "color": "rgb(74, 98, 61)"
+        },
+        {
+          "role": "secondaryFixed",
+          "color": "rgb(216, 231, 203)"
+        },
+        {
+          "role": "secondaryFixedDim",
+          "color": "rgb(202, 217, 189)"
+        },
+        {
+          "role": "onSecondaryFixed",
+          "color": "rgb(54, 67, 46)"
+        },
+        {
+          "role": "onSecondaryFixedVariant",
+          "color": "rgb(82, 95, 73)"
+        },
+        {
+          "role": "tertiaryFixed",
+          "color": "rgb(251, 243, 173)"
+        },
+        {
+          "role": "tertiaryFixedDim",
+          "color": "rgb(236, 229, 160)"
+        },
+        {
+          "role": "onTertiaryFixed",
+          "color": "rgb(77, 73, 20)"
+        },
+        {
+          "role": "onTertiaryFixedVariant",
+          "color": "rgb(107, 102, 46)"
+        }
+      ]
+    },
+    {
+      "id": "TYP-06",
+      "name": "firefox: onSurface/surface body contrast dark",
+      "status": "PASS",
+      "detail": {
+        "contrast": 15.3132204098844,
+        "onSurface": "#e2e7d9",
+        "surface": "#0c0f0a"
+      }
+    },
+    {
+      "id": "TYP-08",
+      "name": "firefox: native Tab-policy control",
+      "status": "PASS",
+      "detail": {
+        "typographyTab": {
+          "tag": "A",
+          "id": "native-link"
+        },
+        "plainTab": {
+          "tag": "A",
+          "id": "plain-link"
+        }
+      }
+    },
+    {
+      "id": "TYP-13",
+      "name": "firefox: own hidden prop matches native hosts",
+      "status": "PASS",
+      "detail": {
+        "hidden": [
+          {
+            "id": "own-hidden-span",
+            "display": "none",
+            "rects": 0,
+            "width": 0,
+            "height": 0,
+            "atOrigin": false
+          },
+          {
+            "id": "native-hidden-span",
+            "display": "none",
+            "rects": 0,
+            "width": 0,
+            "height": 0,
+            "atOrigin": false
+          },
+          {
+            "id": "own-hidden-p",
+            "display": "none",
+            "rects": 0,
+            "width": 0,
+            "height": 0,
+            "atOrigin": false
+          },
+          {
+            "id": "native-hidden-p",
+            "display": "none",
+            "rects": 0,
+            "width": 0,
+            "height": 0,
+            "atOrigin": false
+          },
+          {
+            "id": "own-hidden-button",
+            "display": "none",
+            "rects": 0,
+            "width": 0,
+            "height": 0,
+            "atOrigin": false
+          },
+          {
+            "id": "native-hidden-button",
+            "display": "none",
+            "rects": 0,
+            "width": 0,
+            "height": 0,
+            "atOrigin": false
+          }
+        ],
+        "axContainsHidden": false
+      }
+    },
+    {
+      "id": "TYP-12",
+      "name": "firefox: corrected fixture axe",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "id": "TYP-12",
+      "name": "firefox: forced-color support discriminating control",
+      "status": "PASS",
+      "detail": {
+        "normalSupports": {
+          "forcedColorAdjust": true,
+          "forcedColors": false
+        },
+        "forced": {
+          "active": true,
+          "supported": true,
+          "typography": "auto",
+          "native": "auto",
+          "textColor": "rgb(0, 0, 0)",
+          "nativeColor": "rgb(0, 0, 0)"
+        },
+        "coverageStatus": "PASS"
+      }
+    },
+    {
+      "id": "TYP-07",
+      "name": "firefox: LTR logical/physical bounds",
+      "status": "PASS",
+      "detail": [
+        {
+          "align": "start",
+          "direction": "ltr",
+          "box": {
+            "x": 60,
+            "right": 300
+          },
+          "text": {
+            "x": 67,
+            "right": 125.58332824707031
+          }
+        },
+        {
+          "align": "end",
+          "direction": "ltr",
+          "box": {
+            "x": 353,
+            "right": 593
+          },
+          "text": {
+            "x": 527.4166870117188,
+            "right": 586.0000152587891
+          }
+        },
+        {
+          "align": "left",
+          "direction": "ltr",
+          "box": {
+            "x": 646,
+            "right": 886
+          },
+          "text": {
+            "x": 653,
+            "right": 711.5833282470703
+          }
+        },
+        {
+          "align": "right",
+          "direction": "ltr",
+          "box": {
+            "x": 939,
+            "right": 1179
+          },
+          "text": {
+            "x": 1113.4166259765625,
+            "right": 1171.9999542236328
+          }
+        },
+        {
+          "align": "center",
+          "direction": "ltr",
+          "box": {
+            "x": 60,
+            "right": 300
+          },
+          "text": {
+            "x": 150.6999969482422,
+            "right": 209.28334045410156
+          }
+        },
+        {
+          "align": "justify",
+          "direction": "ltr",
+          "box": {
+            "x": 353,
+            "right": 593
+          },
+          "text": {
+            "x": 360,
+            "right": 418.5833282470703
+          }
+        },
+        {
+          "align": "inherit",
+          "direction": "ltr",
+          "box": {
+            "x": 646,
+            "right": 886
+          },
+          "text": {
+            "x": 653,
+            "right": 711.5833282470703
+          }
+        }
+      ]
+    },
+    {
+      "id": "TYP-05",
+      "name": "firefox: explicit inline-block ellipsis",
+      "status": "PASS",
+      "detail": {
+        "display": "inline-block",
+        "whiteSpace": "nowrap",
+        "overflow": "hidden",
+        "textOverflow": "ellipsis",
+        "clientWidth": 180,
+        "scrollWidth": 759,
+        "text": "A long destination name with complete text remaining available in the DOM for assistive technology."
+      }
+    },
+    {
+      "id": "TYP-06",
+      "name": "webkit: corrected default/reset vs explicit custom scope",
+      "status": "PASS",
+      "detail": {
+        "nested": {
+          "fontSize": "16px",
+          "color": "rgb(234, 227, 239)"
+        },
+        "reapplied": {
+          "fontSize": "19px",
+          "color": "rgb(226, 231, 217)"
+        }
+      }
+    },
+    {
+      "id": "TYP-06",
+      "name": "webkit: all 46 named colors light",
+      "status": "PASS",
+      "detail": [
+        {
+          "role": "primary",
+          "color": "rgb(72, 103, 56)"
+        },
+        {
+          "role": "onPrimary",
+          "color": "rgb(236, 255, 220)"
+        },
+        {
+          "role": "primaryContainer",
+          "color": "rgb(201, 237, 178)"
+        },
+        {
+          "role": "onPrimaryContainer",
+          "color": "rgb(60, 89, 44)"
+        },
+        {
+          "role": "inversePrimary",
+          "color": "rgb(218, 255, 194)"
+        },
+        {
+          "role": "secondary",
+          "color": "rgb(86, 99, 77)"
+        },
+        {
+          "role": "onSecondary",
+          "color": "rgb(239, 254, 224)"
+        },
+        {
+          "role": "secondaryContainer",
+          "color": "rgb(216, 231, 203)"
+        },
+        {
+          "role": "onSecondaryContainer",
+          "color": "rgb(73, 86, 64)"
+        },
+        {
+          "role": "tertiary",
+          "color": "rgb(101, 97, 42)"
+        },
+        {
+          "role": "onTertiary",
+          "color": "rgb(255, 249, 221)"
+        },
+        {
+          "role": "tertiaryContainer",
+          "color": "rgb(251, 243, 173)"
+        },
+        {
+          "role": "onTertiaryContainer",
+          "color": "rgb(96, 92, 37)"
+        },
+        {
+          "role": "error",
+          "color": "rgb(167, 59, 33)"
+        },
+        {
+          "role": "onError",
+          "color": "rgb(255, 247, 246)"
+        },
+        {
+          "role": "errorContainer",
+          "color": "rgb(253, 121, 90)"
+        },
+        {
+          "role": "onErrorContainer",
+          "color": "rgb(110, 20, 0)"
+        },
+        {
+          "role": "surface",
+          "color": "rgb(249, 250, 241)"
+        },
+        {
+          "role": "onSurface",
+          "color": "rgb(47, 52, 42)"
+        },
+        {
+          "role": "surfaceDim",
+          "color": "rgb(215, 220, 206)"
+        },
+        {
+          "role": "surfaceBright",
+          "color": "rgb(249, 250, 241)"
+        },
+        {
+          "role": "surfaceContainerLowest",
+          "color": "rgb(255, 255, 255)"
+        },
+        {
+          "role": "surfaceContainerLow",
+          "color": "rgb(242, 245, 234)"
+        },
+        {
+          "role": "surfaceContainer",
+          "color": "rgb(236, 239, 227)"
+        },
+        {
+          "role": "surfaceContainerHigh",
+          "color": "rgb(230, 234, 221)"
+        },
+        {
+          "role": "surfaceContainerHighest",
+          "color": "rgb(223, 228, 214)"
+        },
+        {
+          "role": "onSurfaceVariant",
+          "color": "rgb(91, 97, 85)"
+        },
+        {
+          "role": "outline",
+          "color": "rgb(119, 125, 112)"
+        },
+        {
+          "role": "outlineVariant",
+          "color": "rgb(174, 180, 166)"
+        },
+        {
+          "role": "inverseSurface",
+          "color": "rgb(12, 15, 10)"
+        },
+        {
+          "role": "inverseOnSurface",
+          "color": "rgb(156, 158, 150)"
+        },
+        {
+          "role": "shadow",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "role": "scrim",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "role": "surfaceTint",
+          "color": "rgb(72, 103, 56)"
+        },
+        {
+          "role": "primaryFixed",
+          "color": "rgb(201, 237, 178)"
+        },
+        {
+          "role": "primaryFixedDim",
+          "color": "rgb(187, 223, 164)"
+        },
+        {
+          "role": "onPrimaryFixed",
+          "color": "rgb(42, 70, 27)"
+        },
+        {
+          "role": "onPrimaryFixedVariant",
+          "color": "rgb(69, 100, 53)"
+        },
+        {
+          "role": "secondaryFixed",
+          "color": "rgb(216, 231, 203)"
+        },
+        {
+          "role": "secondaryFixedDim",
+          "color": "rgb(202, 217, 189)"
+        },
+        {
+          "role": "onSecondaryFixed",
+          "color": "rgb(54, 67, 46)"
+        },
+        {
+          "role": "onSecondaryFixedVariant",
+          "color": "rgb(82, 95, 73)"
+        },
+        {
+          "role": "tertiaryFixed",
+          "color": "rgb(251, 243, 173)"
+        },
+        {
+          "role": "tertiaryFixedDim",
+          "color": "rgb(236, 229, 160)"
+        },
+        {
+          "role": "onTertiaryFixed",
+          "color": "rgb(77, 73, 20)"
+        },
+        {
+          "role": "onTertiaryFixedVariant",
+          "color": "rgb(107, 102, 46)"
+        }
+      ]
+    },
+    {
+      "id": "TYP-06",
+      "name": "webkit: onSurface/surface body contrast light",
+      "status": "PASS",
+      "detail": {
+        "contrast": 12.137583947487075,
+        "onSurface": "#2f342a",
+        "surface": "#f9faf1"
+      }
+    },
+    {
+      "id": "TYP-06",
+      "name": "webkit: all 46 named colors dark",
+      "status": "PASS",
+      "detail": [
+        {
+          "role": "primary",
+          "color": "rgb(179, 207, 161)"
+        },
+        {
+          "role": "onPrimary",
+          "color": "rgb(48, 70, 36)"
+        },
+        {
+          "role": "primaryContainer",
+          "color": "rgb(65, 89, 52)"
+        },
+        {
+          "role": "onPrimaryContainer",
+          "color": "rgb(208, 236, 188)"
+        },
+        {
+          "role": "inversePrimary",
+          "color": "rgb(78, 102, 64)"
+        },
+        {
+          "role": "secondary",
+          "color": "rgb(189, 203, 176)"
+        },
+        {
+          "role": "onSecondary",
+          "color": "rgb(55, 68, 47)"
+        },
+        {
+          "role": "secondaryContainer",
+          "color": "rgb(51, 63, 43)"
+        },
+        {
+          "role": "onSecondaryContainer",
+          "color": "rgb(181, 196, 169)"
+        },
+        {
+          "role": "tertiary",
+          "color": "rgb(255, 250, 226)"
+        },
+        {
+          "role": "onTertiary",
+          "color": "rgb(101, 97, 42)"
+        },
+        {
+          "role": "tertiaryContainer",
+          "color": "rgb(245, 237, 168)"
+        },
+        {
+          "role": "onTertiaryContainer",
+          "color": "rgb(93, 88, 34)"
+        },
+        {
+          "role": "error",
+          "color": "rgb(249, 119, 88)"
+        },
+        {
+          "role": "onError",
+          "color": "rgb(69, 9, 0)"
+        },
+        {
+          "role": "errorContainer",
+          "color": "rgb(133, 35, 10)"
+        },
+        {
+          "role": "onErrorContainer",
+          "color": "rgb(255, 155, 130)"
+        },
+        {
+          "role": "surface",
+          "color": "rgb(12, 15, 10)"
+        },
+        {
+          "role": "onSurface",
+          "color": "rgb(226, 231, 217)"
+        },
+        {
+          "role": "surfaceDim",
+          "color": "rgb(12, 15, 10)"
+        },
+        {
+          "role": "surfaceBright",
+          "color": "rgb(40, 46, 36)"
+        },
+        {
+          "role": "surfaceContainerLowest",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "role": "surfaceContainerLow",
+          "color": "rgb(17, 20, 14)"
+        },
+        {
+          "role": "surfaceContainer",
+          "color": "rgb(23, 27, 20)"
+        },
+        {
+          "role": "surfaceContainerHigh",
+          "color": "rgb(28, 33, 25)"
+        },
+        {
+          "role": "surfaceContainerHighest",
+          "color": "rgb(34, 39, 30)"
+        },
+        {
+          "role": "onSurfaceVariant",
+          "color": "rgb(167, 173, 160)"
+        },
+        {
+          "role": "outline",
+          "color": "rgb(114, 119, 107)"
+        },
+        {
+          "role": "outlineVariant",
+          "color": "rgb(68, 74, 63)"
+        },
+        {
+          "role": "inverseSurface",
+          "color": "rgb(249, 250, 241)"
+        },
+        {
+          "role": "inverseOnSurface",
+          "color": "rgb(83, 86, 79)"
+        },
+        {
+          "role": "shadow",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "role": "scrim",
+          "color": "rgb(0, 0, 0)"
+        },
+        {
+          "role": "surfaceTint",
+          "color": "rgb(179, 207, 161)"
+        },
+        {
+          "role": "primaryFixed",
+          "color": "rgb(207, 235, 187)"
+        },
+        {
+          "role": "primaryFixedDim",
+          "color": "rgb(193, 221, 174)"
+        },
+        {
+          "role": "onPrimaryFixed",
+          "color": "rgb(47, 69, 35)"
+        },
+        {
+          "role": "onPrimaryFixedVariant",
+          "color": "rgb(74, 98, 61)"
+        },
+        {
+          "role": "secondaryFixed",
+          "color": "rgb(216, 231, 203)"
+        },
+        {
+          "role": "secondaryFixedDim",
+          "color": "rgb(202, 217, 189)"
+        },
+        {
+          "role": "onSecondaryFixed",
+          "color": "rgb(54, 67, 46)"
+        },
+        {
+          "role": "onSecondaryFixedVariant",
+          "color": "rgb(82, 95, 73)"
+        },
+        {
+          "role": "tertiaryFixed",
+          "color": "rgb(251, 243, 173)"
+        },
+        {
+          "role": "tertiaryFixedDim",
+          "color": "rgb(236, 229, 160)"
+        },
+        {
+          "role": "onTertiaryFixed",
+          "color": "rgb(77, 73, 20)"
+        },
+        {
+          "role": "onTertiaryFixedVariant",
+          "color": "rgb(107, 102, 46)"
+        }
+      ]
+    },
+    {
+      "id": "TYP-06",
+      "name": "webkit: onSurface/surface body contrast dark",
+      "status": "PASS",
+      "detail": {
+        "contrast": 15.3132204098844,
+        "onSurface": "#e2e7d9",
+        "surface": "#0c0f0a"
+      }
+    },
+    {
+      "id": "TYP-08",
+      "name": "webkit: native Tab-policy control",
+      "status": "FAIL",
+      "detail": {
+        "typographyTab": {
+          "tag": "INPUT",
+          "id": "plain-input"
+        },
+        "plainTab": {
+          "tag": "BODY",
+          "id": ""
+        }
+      }
+    },
+    {
+      "id": "TYP-13",
+      "name": "webkit: own hidden prop matches native hosts",
+      "status": "PASS",
+      "detail": {
+        "hidden": [
+          {
+            "id": "own-hidden-span",
+            "display": "none",
+            "rects": 0,
+            "width": 0,
+            "height": 0,
+            "atOrigin": false
+          },
+          {
+            "id": "native-hidden-span",
+            "display": "none",
+            "rects": 0,
+            "width": 0,
+            "height": 0,
+            "atOrigin": false
+          },
+          {
+            "id": "own-hidden-p",
+            "display": "none",
+            "rects": 0,
+            "width": 0,
+            "height": 0,
+            "atOrigin": false
+          },
+          {
+            "id": "native-hidden-p",
+            "display": "none",
+            "rects": 0,
+            "width": 0,
+            "height": 0,
+            "atOrigin": false
+          },
+          {
+            "id": "own-hidden-button",
+            "display": "none",
+            "rects": 0,
+            "width": 0,
+            "height": 0,
+            "atOrigin": false
+          },
+          {
+            "id": "native-hidden-button",
+            "display": "none",
+            "rects": 0,
+            "width": 0,
+            "height": 0,
+            "atOrigin": false
+          }
+        ],
+        "axContainsHidden": false
+      }
+    },
+    {
+      "id": "TYP-12",
+      "name": "webkit: corrected fixture axe",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "id": "TYP-12",
+      "name": "webkit: forced-color support discriminating control",
+      "status": "PASS",
+      "detail": {
+        "normalSupports": {
+          "forcedColorAdjust": false,
+          "forcedColors": false
+        },
+        "forced": {
+          "active": true,
+          "supported": false,
+          "typography": "",
+          "native": "",
+          "textColor": "rgb(52, 49, 58)",
+          "nativeColor": "rgba(0, 0, 0, 0.847)"
+        },
+        "coverageStatus": "UNVERIFIED"
+      }
+    },
+    {
+      "id": "TYP-07",
+      "name": "webkit: LTR logical/physical bounds",
+      "status": "PASS",
+      "detail": [
+        {
+          "align": "start",
+          "direction": "ltr",
+          "box": {
+            "x": 60,
+            "right": 300
+          },
+          "text": {
+            "x": 67,
+            "right": 130.9140625
+          }
+        },
+        {
+          "align": "end",
+          "direction": "ltr",
+          "box": {
+            "x": 353,
+            "right": 593
+          },
+          "text": {
+            "x": 522.0859375,
+            "right": 586
+          }
+        },
+        {
+          "align": "left",
+          "direction": "ltr",
+          "box": {
+            "x": 646,
+            "right": 886
+          },
+          "text": {
+            "x": 653,
+            "right": 716.9140625
+          }
+        },
+        {
+          "align": "right",
+          "direction": "ltr",
+          "box": {
+            "x": 939,
+            "right": 1179
+          },
+          "text": {
+            "x": 1108.0859375,
+            "right": 1172
+          }
+        },
+        {
+          "align": "center",
+          "direction": "ltr",
+          "box": {
+            "x": 60,
+            "right": 300
+          },
+          "text": {
+            "x": 148.04296875,
+            "right": 211.95703125
+          }
+        },
+        {
+          "align": "justify",
+          "direction": "ltr",
+          "box": {
+            "x": 353,
+            "right": 593
+          },
+          "text": {
+            "x": 360,
+            "right": 423.9140625
+          }
+        },
+        {
+          "align": "inherit",
+          "direction": "ltr",
+          "box": {
+            "x": 646,
+            "right": 886
+          },
+          "text": {
+            "x": 653,
+            "right": 716.9140625
+          }
+        }
+      ]
+    },
+    {
+      "id": "TYP-05",
+      "name": "webkit: explicit inline-block ellipsis",
+      "status": "PASS",
+      "detail": {
+        "display": "inline-block",
+        "whiteSpace": "nowrap",
+        "overflow": "hidden",
+        "textOverflow": "ellipsis",
+        "clientWidth": 180,
+        "scrollWidth": 758,
+        "text": "A long destination name with complete text remaining available in the DOM for assistive technology."
+      }
+    }
+  ],
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "logs": [],
+  "completedAt": "2026-11-28T21:15:24.891Z"
+}

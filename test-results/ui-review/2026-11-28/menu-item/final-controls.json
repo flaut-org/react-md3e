@@ -1,0 +1,1270 @@
+{
+  "startedAt": "2026-11-29T19:43:33.825Z",
+  "cases": [
+    {
+      "name": "chromium keyboard-first Tab exit",
+      "completed": true,
+      "detail": {
+        "events": [
+          {
+            "type": "focus",
+            "id": "opener",
+            "text": "Open commands",
+            "at": 667.5
+          },
+          {
+            "type": "open",
+            "open": true,
+            "event": "keydown",
+            "at": 675.6000000238419
+          },
+          {
+            "type": "focus",
+            "id": "base-ui-_r_9_",
+            "text": "New documentCreate a fresh documentCtrl+N",
+            "at": 691.1000000238419
+          },
+          {
+            "type": "close",
+            "reason": "focusOut",
+            "event": "focusin",
+            "at": 1303.8999999761581
+          },
+          {
+            "type": "open",
+            "open": false,
+            "event": "focusin",
+            "at": 1303.8999999761581
+          },
+          {
+            "type": "focus",
+            "id": "after",
+            "text": "",
+            "at": 1319.300000011921
+          },
+          {
+            "type": "focus",
+            "id": "",
+            "text": "",
+            "at": 1319.699999988079
+          },
+          {
+            "type": "focus",
+            "id": "",
+            "text": "",
+            "at": 1319.800000011921
+          }
+        ],
+        "focus": "after",
+        "hash": "",
+        "open": false,
+        "version": "1"
+      }
+    },
+    {
+      "name": "chromium keyboard-first Shift+Tab exit",
+      "completed": true,
+      "detail": {
+        "events": [
+          {
+            "type": "focus",
+            "id": "opener",
+            "text": "Open commands",
+            "at": 664.1000000238419
+          },
+          {
+            "type": "open",
+            "open": true,
+            "event": "keydown",
+            "at": 664.9000000357628
+          },
+          {
+            "type": "focus",
+            "id": "base-ui-_r_9_",
+            "text": "New documentCreate a fresh documentCtrl+N",
+            "at": 681.5
+          },
+          {
+            "type": "close",
+            "reason": "focusOut",
+            "event": "keydown",
+            "at": 1290.1000000238419
+          },
+          {
+            "type": "open",
+            "open": false,
+            "event": "keydown",
+            "at": 1290.1000000238419
+          },
+          {
+            "type": "focus",
+            "id": "opener",
+            "text": "Open commands",
+            "at": 1293
+          }
+        ],
+        "focus": "opener",
+        "hash": "",
+        "open": false,
+        "version": "1"
+      }
+    },
+    {
+      "name": "chromium Space default activation",
+      "completed": true,
+      "detail": {
+        "events": [
+          {
+            "type": "focus",
+            "id": "opener",
+            "text": "Open commands",
+            "at": 661.8000000119209
+          },
+          {
+            "type": "open",
+            "open": true,
+            "event": "keydown",
+            "at": 662.7000000476837
+          },
+          {
+            "type": "focus",
+            "id": "base-ui-_r_9_",
+            "text": "New documentCreate a fresh documentCtrl+N",
+            "at": 679.7000000476837
+          },
+          {
+            "type": "action",
+            "id": "action",
+            "detail": 0,
+            "prevented": false,
+            "at": 1289.9000000357628
+          },
+          {
+            "type": "close",
+            "reason": "itemClick",
+            "event": "click",
+            "at": 1290.2000000476837
+          },
+          {
+            "type": "open",
+            "open": false,
+            "event": "click",
+            "at": 1290.2000000476837
+          },
+          {
+            "type": "native-click",
+            "id": "action",
+            "prevented": false,
+            "at": 1291.1000000238419
+          },
+          {
+            "type": "focus",
+            "id": "opener",
+            "text": "Open commands",
+            "at": 1669
+          }
+        ],
+        "focus": "opener",
+        "hash": "",
+        "open": false,
+        "version": "1"
+      }
+    },
+    {
+      "name": "chromium keyboard native link and cancellation",
+      "completed": true,
+      "detail": [
+        {
+          "id": "link",
+          "state": {
+            "events": [
+              {
+                "type": "focus",
+                "id": "opener",
+                "text": "Open commands",
+                "at": 647.6999999880791
+              },
+              {
+                "type": "open",
+                "open": true,
+                "event": "keydown",
+                "at": 648.5
+              },
+              {
+                "type": "focus",
+                "id": "base-ui-_r_9_",
+                "text": "New documentCreate a fresh documentCtrl+N",
+                "at": 663.8999999761581
+              },
+              {
+                "type": "focus",
+                "id": "base-ui-_r_o_",
+                "text": "Navigate destination",
+                "at": 1277.800000011921
+              },
+              {
+                "type": "action",
+                "id": "link",
+                "detail": 0,
+                "prevented": false,
+                "at": 1282.300000011921
+              },
+              {
+                "type": "close",
+                "reason": "itemClick",
+                "event": "click",
+                "at": 1282.3999999761581
+              },
+              {
+                "type": "open",
+                "open": false,
+                "event": "click",
+                "at": 1282.3999999761581
+              },
+              {
+                "type": "native-click",
+                "id": "link",
+                "prevented": false,
+                "at": 1288.300000011921
+              },
+              {
+                "type": "focus",
+                "id": "opener",
+                "text": "Open commands",
+                "at": 1666
+              }
+            ],
+            "focus": "opener",
+            "hash": "#destination",
+            "open": false,
+            "version": "1"
+          }
+        },
+        {
+          "id": "disabled-link",
+          "state": {
+            "events": [
+              {
+                "type": "focus",
+                "id": "opener",
+                "text": "Open commands",
+                "at": 669.1999999880791
+              },
+              {
+                "type": "open",
+                "open": true,
+                "event": "keydown",
+                "at": 670.3999999761581
+              },
+              {
+                "type": "focus",
+                "id": "base-ui-_r_9_",
+                "text": "New documentCreate a fresh documentCtrl+N",
+                "at": 690.3000000119209
+              },
+              {
+                "type": "focus",
+                "id": "base-ui-_r_r_",
+                "text": "Disabled destination",
+                "at": 1296.300000011921
+              }
+            ],
+            "focus": "disabled-link",
+            "hash": "",
+            "open": true,
+            "version": "1"
+          }
+        },
+        {
+          "id": "cancel-link",
+          "state": {
+            "events": [
+              {
+                "type": "focus",
+                "id": "opener",
+                "text": "Open commands",
+                "at": 672.5
+              },
+              {
+                "type": "open",
+                "open": true,
+                "event": "keydown",
+                "at": 673.5
+              },
+              {
+                "type": "focus",
+                "id": "base-ui-_r_9_",
+                "text": "New documentCreate a fresh documentCtrl+N",
+                "at": 693
+              },
+              {
+                "type": "focus",
+                "id": "base-ui-_r_u_",
+                "text": "Canceled destination",
+                "at": 1308.2000000476837
+              },
+              {
+                "type": "action",
+                "id": "cancel-link",
+                "detail": 0,
+                "prevented": false,
+                "at": 1314.6000000238419
+              },
+              {
+                "type": "native-click",
+                "id": "cancel-link",
+                "prevented": true,
+                "at": 1316.5
+              }
+            ],
+            "focus": "cancel-link",
+            "hash": "",
+            "open": true,
+            "version": "1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "firefox keyboard-first Tab exit",
+      "completed": true,
+      "detail": {
+        "events": [
+          {
+            "type": "focus",
+            "id": "opener",
+            "text": "Open commands",
+            "at": 903
+          },
+          {
+            "type": "open",
+            "open": true,
+            "event": "keydown",
+            "at": 904
+          },
+          {
+            "type": "focus",
+            "id": "base-ui-_r_9_",
+            "text": "New documentCreate a fresh documentCtrl+N",
+            "at": 927
+          },
+          {
+            "type": "close",
+            "reason": "focusOut",
+            "event": "focusin",
+            "at": 1548
+          },
+          {
+            "type": "open",
+            "open": false,
+            "event": "focusin",
+            "at": 1548
+          },
+          {
+            "type": "focus",
+            "id": "after",
+            "text": "",
+            "at": 1565
+          },
+          {
+            "type": "focus",
+            "id": "",
+            "text": "",
+            "at": 1565
+          },
+          {
+            "type": "focus",
+            "id": "",
+            "text": "",
+            "at": 1565
+          }
+        ],
+        "focus": "after",
+        "hash": "",
+        "open": false,
+        "version": "1"
+      }
+    },
+    {
+      "name": "firefox keyboard-first Shift+Tab exit",
+      "completed": true,
+      "detail": {
+        "events": [
+          {
+            "type": "focus",
+            "id": "opener",
+            "text": "Open commands",
+            "at": 800
+          },
+          {
+            "type": "open",
+            "open": true,
+            "event": "keydown",
+            "at": 801
+          },
+          {
+            "type": "focus",
+            "id": "base-ui-_r_9_",
+            "text": "New documentCreate a fresh documentCtrl+N",
+            "at": 822
+          },
+          {
+            "type": "close",
+            "reason": "focusOut",
+            "event": "keydown",
+            "at": 1433
+          },
+          {
+            "type": "open",
+            "open": false,
+            "event": "keydown",
+            "at": 1433
+          },
+          {
+            "type": "focus",
+            "id": "opener",
+            "text": "Open commands",
+            "at": 1436
+          }
+        ],
+        "focus": "opener",
+        "hash": "",
+        "open": false,
+        "version": "1"
+      }
+    },
+    {
+      "name": "firefox Space default activation",
+      "completed": true,
+      "detail": {
+        "events": [
+          {
+            "type": "focus",
+            "id": "opener",
+            "text": "Open commands",
+            "at": 783
+          },
+          {
+            "type": "open",
+            "open": true,
+            "event": "keydown",
+            "at": 784
+          },
+          {
+            "type": "focus",
+            "id": "base-ui-_r_9_",
+            "text": "New documentCreate a fresh documentCtrl+N",
+            "at": 805
+          },
+          {
+            "type": "action",
+            "id": "action",
+            "detail": 0,
+            "prevented": false,
+            "at": 1417
+          },
+          {
+            "type": "close",
+            "reason": "itemClick",
+            "event": "click",
+            "at": 1417
+          },
+          {
+            "type": "open",
+            "open": false,
+            "event": "click",
+            "at": 1417
+          },
+          {
+            "type": "native-click",
+            "id": "action",
+            "prevented": false,
+            "at": 1418
+          },
+          {
+            "type": "focus",
+            "id": "opener",
+            "text": "Open commands",
+            "at": 1785
+          }
+        ],
+        "focus": "opener",
+        "hash": "",
+        "open": false,
+        "version": "1"
+      }
+    },
+    {
+      "name": "firefox keyboard native link and cancellation",
+      "completed": true,
+      "detail": [
+        {
+          "id": "link",
+          "state": {
+            "events": [
+              {
+                "type": "focus",
+                "id": "opener",
+                "text": "Open commands",
+                "at": 767
+              },
+              {
+                "type": "open",
+                "open": true,
+                "event": "keydown",
+                "at": 768
+              },
+              {
+                "type": "focus",
+                "id": "base-ui-_r_9_",
+                "text": "New documentCreate a fresh documentCtrl+N",
+                "at": 788
+              },
+              {
+                "type": "focus",
+                "id": "base-ui-_r_o_",
+                "text": "Navigate destination",
+                "at": 1400
+              },
+              {
+                "type": "action",
+                "id": "link",
+                "detail": 1,
+                "prevented": false,
+                "at": 1404
+              },
+              {
+                "type": "close",
+                "reason": "itemClick",
+                "event": "click",
+                "at": 1404
+              },
+              {
+                "type": "open",
+                "open": false,
+                "event": "click",
+                "at": 1404
+              },
+              {
+                "type": "native-click",
+                "id": "link",
+                "prevented": false,
+                "at": 1404
+              },
+              {
+                "type": "focus",
+                "id": "opener",
+                "text": "Open commands",
+                "at": 1774
+              }
+            ],
+            "focus": "opener",
+            "hash": "#destination",
+            "open": false,
+            "version": "1"
+          }
+        },
+        {
+          "id": "disabled-link",
+          "state": {
+            "events": [
+              {
+                "type": "focus",
+                "id": "opener",
+                "text": "Open commands",
+                "at": 781
+              },
+              {
+                "type": "open",
+                "open": true,
+                "event": "keydown",
+                "at": 782
+              },
+              {
+                "type": "focus",
+                "id": "base-ui-_r_9_",
+                "text": "New documentCreate a fresh documentCtrl+N",
+                "at": 802
+              },
+              {
+                "type": "focus",
+                "id": "base-ui-_r_r_",
+                "text": "Disabled destination",
+                "at": 1424
+              }
+            ],
+            "focus": "disabled-link",
+            "hash": "",
+            "open": true,
+            "version": "1"
+          }
+        },
+        {
+          "id": "cancel-link",
+          "state": {
+            "events": [
+              {
+                "type": "focus",
+                "id": "opener",
+                "text": "Open commands",
+                "at": 769
+              },
+              {
+                "type": "open",
+                "open": true,
+                "event": "keydown",
+                "at": 769
+              },
+              {
+                "type": "focus",
+                "id": "base-ui-_r_9_",
+                "text": "New documentCreate a fresh documentCtrl+N",
+                "at": 790
+              },
+              {
+                "type": "focus",
+                "id": "base-ui-_r_u_",
+                "text": "Canceled destination",
+                "at": 1407
+              },
+              {
+                "type": "action",
+                "id": "cancel-link",
+                "detail": 1,
+                "prevented": false,
+                "at": 1412
+              },
+              {
+                "type": "native-click",
+                "id": "cancel-link",
+                "prevented": true,
+                "at": 1412
+              }
+            ],
+            "focus": "cancel-link",
+            "hash": "",
+            "open": true,
+            "version": "1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "webkit keyboard-first Tab exit",
+      "completed": true,
+      "detail": {
+        "events": [
+          {
+            "type": "focus",
+            "id": "opener",
+            "text": "Open commands",
+            "at": 870
+          },
+          {
+            "type": "open",
+            "open": true,
+            "event": "keydown",
+            "at": 872
+          },
+          {
+            "type": "focus",
+            "id": "base-ui-_r_9_",
+            "text": "New documentCreate a fresh documentCtrl+N",
+            "at": 904
+          },
+          {
+            "type": "close",
+            "reason": "focusOut",
+            "event": "focusin",
+            "at": 1518
+          },
+          {
+            "type": "open",
+            "open": false,
+            "event": "focusin",
+            "at": 1518
+          },
+          {
+            "type": "focus",
+            "id": "after",
+            "text": "",
+            "at": 1531
+          },
+          {
+            "type": "focus",
+            "id": "",
+            "text": "",
+            "at": 1531
+          },
+          {
+            "type": "focus",
+            "id": "",
+            "text": "",
+            "at": 1531
+          }
+        ],
+        "focus": "after",
+        "hash": "",
+        "open": false,
+        "version": "1"
+      }
+    },
+    {
+      "name": "webkit keyboard-first Shift+Tab exit",
+      "completed": true,
+      "detail": {
+        "events": [
+          {
+            "type": "focus",
+            "id": "opener",
+            "text": "Open commands",
+            "at": 810
+          },
+          {
+            "type": "open",
+            "open": true,
+            "event": "keydown",
+            "at": 812
+          },
+          {
+            "type": "focus",
+            "id": "base-ui-_r_9_",
+            "text": "New documentCreate a fresh documentCtrl+N",
+            "at": 839
+          },
+          {
+            "type": "close",
+            "reason": "focusOut",
+            "event": "keydown",
+            "at": 1447
+          },
+          {
+            "type": "open",
+            "open": false,
+            "event": "keydown",
+            "at": 1447
+          },
+          {
+            "type": "focus",
+            "id": "opener",
+            "text": "Open commands",
+            "at": 1449
+          }
+        ],
+        "focus": "opener",
+        "hash": "",
+        "open": false,
+        "version": "1"
+      }
+    },
+    {
+      "name": "webkit Space default activation",
+      "completed": true,
+      "detail": {
+        "events": [
+          {
+            "type": "focus",
+            "id": "opener",
+            "text": "Open commands",
+            "at": 818
+          },
+          {
+            "type": "open",
+            "open": true,
+            "event": "keydown",
+            "at": 820
+          },
+          {
+            "type": "focus",
+            "id": "base-ui-_r_9_",
+            "text": "New documentCreate a fresh documentCtrl+N",
+            "at": 844
+          },
+          {
+            "type": "action",
+            "id": "action",
+            "detail": 0,
+            "prevented": false,
+            "at": 1459
+          },
+          {
+            "type": "close",
+            "reason": "itemClick",
+            "event": "click",
+            "at": 1460
+          },
+          {
+            "type": "open",
+            "open": false,
+            "event": "click",
+            "at": 1460
+          },
+          {
+            "type": "native-click",
+            "id": "action",
+            "prevented": false,
+            "at": 1461
+          },
+          {
+            "type": "focus",
+            "id": "opener",
+            "text": "Open commands",
+            "at": 1838
+          }
+        ],
+        "focus": "opener",
+        "hash": "",
+        "open": false,
+        "version": "1"
+      }
+    },
+    {
+      "name": "webkit keyboard native link and cancellation",
+      "completed": true,
+      "detail": [
+        {
+          "id": "link",
+          "state": {
+            "events": [
+              {
+                "type": "focus",
+                "id": "opener",
+                "text": "Open commands",
+                "at": 812
+              },
+              {
+                "type": "open",
+                "open": true,
+                "event": "keydown",
+                "at": 815
+              },
+              {
+                "type": "focus",
+                "id": "base-ui-_r_9_",
+                "text": "New documentCreate a fresh documentCtrl+N",
+                "at": 840
+              },
+              {
+                "type": "focus",
+                "id": "base-ui-_r_o_",
+                "text": "Navigate destination",
+                "at": 1455
+              },
+              {
+                "type": "action",
+                "id": "link",
+                "detail": 0,
+                "prevented": false,
+                "at": 1459
+              },
+              {
+                "type": "close",
+                "reason": "itemClick",
+                "event": "click",
+                "at": 1459
+              },
+              {
+                "type": "open",
+                "open": false,
+                "event": "click",
+                "at": 1459
+              },
+              {
+                "type": "native-click",
+                "id": "link",
+                "prevented": false,
+                "at": 1465
+              },
+              {
+                "type": "focus",
+                "id": "opener",
+                "text": "Open commands",
+                "at": 1824
+              }
+            ],
+            "focus": "opener",
+            "hash": "#destination",
+            "open": false,
+            "version": "1"
+          }
+        },
+        {
+          "id": "disabled-link",
+          "state": {
+            "events": [
+              {
+                "type": "focus",
+                "id": "opener",
+                "text": "Open commands",
+                "at": 823
+              },
+              {
+                "type": "open",
+                "open": true,
+                "event": "keydown",
+                "at": 824
+              },
+              {
+                "type": "focus",
+                "id": "base-ui-_r_9_",
+                "text": "New documentCreate a fresh documentCtrl+N",
+                "at": 849
+              },
+              {
+                "type": "focus",
+                "id": "base-ui-_r_r_",
+                "text": "Disabled destination",
+                "at": 1470
+              }
+            ],
+            "focus": "disabled-link",
+            "hash": "",
+            "open": true,
+            "version": "1"
+          }
+        },
+        {
+          "id": "cancel-link",
+          "state": {
+            "events": [
+              {
+                "type": "focus",
+                "id": "opener",
+                "text": "Open commands",
+                "at": 832
+              },
+              {
+                "type": "open",
+                "open": true,
+                "event": "keydown",
+                "at": 835
+              },
+              {
+                "type": "focus",
+                "id": "base-ui-_r_9_",
+                "text": "New documentCreate a fresh documentCtrl+N",
+                "at": 863
+              },
+              {
+                "type": "focus",
+                "id": "base-ui-_r_u_",
+                "text": "Canceled destination",
+                "at": 1470
+              },
+              {
+                "type": "action",
+                "id": "cancel-link",
+                "detail": 0,
+                "prevented": false,
+                "at": 1473
+              },
+              {
+                "type": "native-click",
+                "id": "cancel-link",
+                "prevented": true,
+                "at": 1474
+              }
+            ],
+            "focus": "cancel-link",
+            "hash": "",
+            "open": true,
+            "version": "1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "webkit nested console control clipped=false",
+      "completed": true,
+      "detail": {
+        "messages": [
+          "ResizeObserver loop completed with undelivered notifications."
+        ],
+        "state": {
+          "events": [
+            {
+              "type": "focus",
+              "id": "dialog-opener",
+              "text": "Open dialog",
+              "at": 831
+            },
+            {
+              "type": "native-click",
+              "prevented": false,
+              "at": 847
+            },
+            {
+              "type": "focus",
+              "id": "nested-opener",
+              "text": "Open commands",
+              "at": 849
+            },
+            {
+              "type": "open",
+              "open": true,
+              "event": "keydown",
+              "at": 854
+            },
+            {
+              "type": "focus",
+              "id": "base-ui-_r_1q_",
+              "text": "New documentCreate a fresh documentCtrl+N",
+              "at": 879
+            },
+            {
+              "type": "focus",
+              "id": "_r_2m_",
+              "text": "More actions",
+              "at": 1478
+            },
+            {
+              "type": "focus",
+              "id": "base-ui-_r_2u_",
+              "text": "Nested command",
+              "at": 1494
+            },
+            {
+              "type": "action",
+              "id": "nested-action",
+              "detail": 1,
+              "prevented": false,
+              "at": 2124
+            },
+            {
+              "type": "close",
+              "reason": "itemClick",
+              "event": "click",
+              "at": 2124
+            },
+            {
+              "type": "open",
+              "open": false,
+              "event": "click",
+              "at": 2124
+            },
+            {
+              "type": "native-click",
+              "id": "nested-action",
+              "prevented": false,
+              "at": 2130
+            },
+            {
+              "type": "focus",
+              "id": "nested-opener",
+              "text": "Open commands",
+              "at": 2505
+            }
+          ],
+          "focus": "nested-opener",
+          "hash": "",
+          "open": false,
+          "version": "1"
+        }
+      }
+    },
+    {
+      "name": "webkit nested console control clipped=true",
+      "completed": true,
+      "detail": {
+        "messages": [
+          "ResizeObserver loop completed with undelivered notifications."
+        ],
+        "state": {
+          "events": [
+            {
+              "type": "focus",
+              "id": "dialog-opener",
+              "text": "Open dialog",
+              "at": 852
+            },
+            {
+              "type": "native-click",
+              "prevented": false,
+              "at": 869
+            },
+            {
+              "type": "focus",
+              "id": "nested-opener",
+              "text": "Open commands",
+              "at": 871
+            },
+            {
+              "type": "open",
+              "open": true,
+              "event": "keydown",
+              "at": 878
+            },
+            {
+              "type": "focus",
+              "id": "base-ui-_r_1q_",
+              "text": "New documentCreate a fresh documentCtrl+N",
+              "at": 906
+            },
+            {
+              "type": "focus",
+              "id": "_r_2m_",
+              "text": "More actions",
+              "at": 1507
+            },
+            {
+              "type": "focus",
+              "id": "base-ui-_r_2u_",
+              "text": "Nested command",
+              "at": 1530
+            },
+            {
+              "type": "action",
+              "id": "nested-action",
+              "detail": 1,
+              "prevented": false,
+              "at": 2164
+            },
+            {
+              "type": "close",
+              "reason": "itemClick",
+              "event": "click",
+              "at": 2164
+            },
+            {
+              "type": "open",
+              "open": false,
+              "event": "click",
+              "at": 2164
+            },
+            {
+              "type": "native-click",
+              "id": "nested-action",
+              "prevented": false,
+              "at": 2171
+            },
+            {
+              "type": "focus",
+              "id": "nested-opener",
+              "text": "Open commands",
+              "at": 2542
+            }
+          ],
+          "focus": "nested-opener",
+          "hash": "",
+          "open": false,
+          "version": "1"
+        }
+      }
+    },
+    {
+      "name": "Chromium touch ripple disabled=false",
+      "completed": true,
+      "detail": {
+        "state": {
+          "events": [
+            {
+              "type": "focus",
+              "id": "opener",
+              "text": "Open commands",
+              "at": 765.8999999761581
+            },
+            {
+              "type": "native-click",
+              "prevented": false,
+              "at": 766.5999999642372
+            },
+            {
+              "type": "open",
+              "open": true,
+              "event": "mousedown",
+              "at": 766.8999999761581
+            },
+            {
+              "type": "focus",
+              "id": "base-ui-_r_2_",
+              "text": "☆New documentCreate a fresh documentCtrl+N★Current destinationCtrl+2↺Unavailable",
+              "at": 785.5999999642372
+            },
+            {
+              "type": "focus",
+              "id": "base-ui-_r_9_",
+              "text": "☆New documentCreate a fresh documentCtrl+N",
+              "at": 1440.699999988079
+            },
+            {
+              "type": "action",
+              "id": "action",
+              "detail": 1,
+              "prevented": false,
+              "at": 1441.5999999642372
+            },
+            {
+              "type": "native-click",
+              "id": "action",
+              "prevented": false,
+              "at": 1442.8999999761581
+            }
+          ],
+          "focus": "action",
+          "hash": "",
+          "open": true,
+          "version": "5"
+        },
+        "inks": 1
+      }
+    },
+    {
+      "name": "Chromium touch ripple disabled=true",
+      "completed": true,
+      "detail": {
+        "state": {
+          "events": [
+            {
+              "type": "focus",
+              "id": "opener",
+              "text": "Open commands",
+              "at": 693.8000000119209
+            },
+            {
+              "type": "native-click",
+              "prevented": false,
+              "at": 694
+            },
+            {
+              "type": "open",
+              "open": true,
+              "event": "mousedown",
+              "at": 705.1999999880791
+            },
+            {
+              "type": "focus",
+              "id": "base-ui-_r_2_",
+              "text": "☆New documentCreate a fresh documentCtrl+N★Current destinationCtrl+2↺Unavailable",
+              "at": 721.8999999761581
+            },
+            {
+              "type": "focus",
+              "id": "base-ui-_r_9_",
+              "text": "☆New documentCreate a fresh documentCtrl+N",
+              "at": 1346.199999988079
+            },
+            {
+              "type": "action",
+              "id": "action",
+              "detail": 1,
+              "prevented": false,
+              "at": 1347.199999988079
+            },
+            {
+              "type": "native-click",
+              "id": "action",
+              "prevented": false,
+              "at": 1348.800000011921
+            }
+          ],
+          "focus": "action",
+          "hash": "",
+          "open": true,
+          "version": "5"
+        },
+        "inks": 0
+      }
+    }
+  ],
+  "finishedAt": "2026-11-29T19:44:22.823Z"
+}

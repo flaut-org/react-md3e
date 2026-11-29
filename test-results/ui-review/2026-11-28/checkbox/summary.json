@@ -1,0 +1,190 @@
+{
+  "component": "Checkbox",
+  "slug": "checkbox",
+  "overall": "FAIL",
+  "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "discoverySavedAt": "2026-11-28T22:04:42.295Z",
+  "inventoryMtime": "2026-11-28T22:04:42.235Z",
+  "firstUiCheckAt": "2026-11-28T22:07:51.413Z",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "environment": "macOS arm64; Playwright1.64.1; Node26.13.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; built public package HEAD7d51532e4ab8785c9ccca063079a47de7272f435",
+  "checklist": {
+    "Functional correctness": {
+      "status": "FAIL",
+      "evidence": "CB-S01/S02/F01 pass for booleans, mixed ownership, veto, refs and native validation/data; CB-N01 hidden/fieldset faults remain. CB-FIND-05/CB-F01-R1: native uncontrolled reset leaves visible/ARIA choices opposite to native checked/FormData in all three engines via reset button and form.reset(); see native-form-reset-control.json."
+    },
+    "Behavioral correctness": {
+      "status": "FAIL",
+      "evidence": "Real cancellation/rapid10click parity pass; inherited-disabled controller still changes/calls back (CB-FIND-02). CB-FIND-05/CB-F01-R1: native uncontrolled reset leaves visible/ARIA choices opposite to native checked/FormData in all three engines via reset button and form.reset(); see native-form-reset-control.json."
+    },
+    "Visual correctness": {
+      "status": "FAIL",
+      "evidence": "Viewed states/themes/focus; initial inner-SVG18px oracle corrected with pinned drawing anatomy (A5), no product issue established. Supported forced-colors error adaptation still FAIL (CB-FIND-04). CB-FIND-05/CB-F01-R1: native uncontrolled reset leaves visible/ARIA choices opposite to native checked/FormData in all three engines via reset button and form.reset(); see native-form-reset-control.json."
+    },
+    "Motion correctness": {
+      "status": "PASS",
+      "evidence": "CB-M01: v4 all6 normal/reduced on/off+rapid+mixed paired runs nontruncated, no violations, max gaps11–43.2ms; v1/v3 inadequacy retained. Native frames actually viewed."
+    },
+    "Layout stability": {
+      "status": "PASS",
+      "evidence": "CB-L01/M01: actual48/18/40px rectangles and label positions stable;96px constraints and corrected320px/200% fixture no overflow."
+    },
+    "Accessibility": {
+      "status": "FAIL",
+      "evidence": "Axe0violations in all3 and public labels/error semantics verified; hidden control appears in AX snapshot and disabled-fieldset state not exposed; forced error palette bypass. Physical AT untested. Chromium/Firefox native forced-color controls demonstrate UA forcing; WebKit lacks forced-color-adjust support and its UA behavior is UNVERIFIED. CB-FIND-05/CB-F01-R1: native uncontrolled reset leaves visible/ARIA choices opposite to native checked/FormData in all three engines via reset button and form.reset(); see native-form-reset-control.json."
+    },
+    "Keyboard interaction": {
+      "status": "FAIL",
+      "evidence": "Space, refs, labels, required focus, readOnly and disabled prop pass; hidden/inherited-disabled targets remain Tab-operable."
+    },
+    "Touch interaction": {
+      "status": "PASS",
+      "evidence": "Chromium390px real CSS viewport; emulated center/edge taps, readOnly rejection and touch-scroll cancellation (no toggle/stuck ripple). Physical touch untested."
+    },
+    "Responsive behavior": {
+      "status": "PASS",
+      "evidence": "CB-L01:320×640 and640×320,200% text,96px constrained target; after fixing consumer grid/fieldset minima, scrollWidth=innerWidth320 in all3."
+    },
+    "Integration": {
+      "status": "FAIL",
+      "evidence": "Nested Dialog→Popover and transformed/scroll/hidden parents usable; native fieldset/UI mismatch and hidden native-prop defect. CB-FIND-05/CB-F01-R1: native uncontrolled reset leaves visible/ARIA choices opposite to native checked/FormData in all three engines via reset button and form.reset(); see native-form-reset-control.json."
+    },
+    "Theme compatibility": {
+      "status": "FAIL",
+      "evidence": "Material light/dark, forest dark and expressive light/RTL viewed, nested opposite scheme; role contrasts≥6.02 for active pairs. Forced error palette fails; separate standard-motion theme not executed."
+    },
+    "RTL": {
+      "status": "PASS",
+      "evidence": "RTL expressive state grid and Arabic wrapped label/200% text viewed; actual toggle works. Checkbox has no arrow-navigation direction contract."
+    },
+    "SSR and hydration": {
+      "status": "PASS",
+      "evidence": "Production/selection-controls HTTPS-equivalent local HTTP200: no-JS48px named checked control+input; hydrated real toggle; streamed Checkbox observed; no hydration/page error. Expected Avatar404 isolated."
+    },
+    "RSC compatibility": {
+      "status": "UNVERIFIED",
+      "evidence": "Built browser/native Checkbox retains use-client; root barrel does not. Production RSC parent/stream succeeds. Full independent package validation/consumer bundler graph not run."
+    },
+    "Browser compatibility": {
+      "status": "FAIL",
+      "evidence": "Chromium156.0.8078.4/Firefox157.0/WebKit27.2 actually exercised; hidden/fieldset defects reproduced across3, supported forced-error palette bypass demonstrated in Chromium/Firefox. WebKit native forced-color support UNVERIFIED; physical Windows/iOS untested. CB-FIND-05/CB-F01-R1: native uncontrolled reset leaves visible/ARIA choices opposite to native checked/FormData in all three engines via reset button and form.reset(); see native-form-reset-control.json."
+    }
+  },
+  "findingsCount": 4,
+  "findingsBySeverity": {
+    "medium": 4
+  },
+  "methodologyGaps": [
+    "The seed requirement registry has no Checkbox-specific requirements; promote the local invariants and add regressions for the3 confirmed findings.",
+    "Existing tests cover state/required/forms, but do not protect native hidden semantics, disabled fieldset/first-legend behavior, actual mark geometry, or error-specific forced-color values. forced-color-adjust:none alone is insufficient.",
+    "The shared recorder cannot directly sample pseudo-element rectangles; reduced mode hides the DOM ripple surface while the pseudo state layer remains. Record actual root/glyph and inspect pseudo geometry/paint, with absent ripple explicitly NOT APPLICABLE.",
+    "Fixed frame caps truncate high-refresh Firefox long scenarios; segment bounded transitions while retaining original failures. Combined clipped screenshots/native video produced one gray frame; retain and compare no-screenshot controls.",
+    "Consumer fixtures need native fieldset/grid min-width controls and overlay-exit settlement before compact screenshots; invalid harness layout/transition captures must not become component defects.",
+    "Official MD3 Checkbox accessibility page contains a chip keyboard table typo; APG resolved Space semantics instead of importing chip keys.",
+    "A token named icon-size can denote whole composite drawing geometry; compare normalized path/stroke/paint, not unlike SVG/border boxes. The18px inner-SVG oracle was corrected rather than turned into a product issue.",
+    "forced-colors matchMedia alone is insufficient; CSS.supports/computed property and meaningful native auto/none controls revealed unsupported WebKit UA behavior.",
+    "The initial audit retained an uncontrolled reset snapshot with visible/native divergence but failed to investigate it; “reset observed” was not reset correctness evidence. A7 preserves that exposure and the settled native-control closure confirms CB-FIND-05."
+  ],
+  "unverified": [
+    "Figma parity (not required; no Figma node accessed).",
+    "Physical touch/keyboard devices, assistive technologies and Windows forced-color palettes; emulation is not physical-device verification.",
+    "Full independent package/RSC consumer validation, production tree-shaking/performance benchmark, CI and canonical Linux visual baseline comparisons.",
+    "Independent standard-motion theme transition variant; executed native normal/reduced motion used the supplied default expressive scheme.",
+    "Exact cause of the isolated gray native-video frame in the screenshot+video recorder remains unknown; bounded no-screenshot controls do not reproduce it. This limits that artifact, not the adequate later transitions.",
+    "No fixes were made or independently reverified; confirmed findings remain FAIL.",
+    "WebKit27.2 native UA forced-color behavior (CSS.supports forced-color-adjust=false, native controls not forced). Authored @media cascade was observed only.",
+    "Exact cross-platform mark paint/pixel parity remains unverified and outside required full-Figma parity. No distinct legibility/contract defect remained after correcting unlike icon anatomy."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/checkbox/chromium-states.png",
+    "test-results/ui-review/2026-11-28/checkbox/firefox-states.png",
+    "test-results/ui-review/2026-11-28/checkbox/webkit-states.png",
+    "test-results/ui-review/2026-11-28/checkbox/chromium-hidden-prop.png",
+    "test-results/ui-review/2026-11-28/checkbox/chromium-fieldset-control.png",
+    "test-results/ui-review/2026-11-28/checkbox/chromium-focus.png",
+    "test-results/ui-review/2026-11-28/checkbox/theme--scheme-dark.png",
+    "test-results/ui-review/2026-11-28/checkbox/theme--brand-expressive-dir-rtl.png",
+    "test-results/ui-review/2026-11-28/checkbox/chromium-constraints.png",
+    "test-results/ui-review/2026-11-28/checkbox/chromium-compact.png",
+    "test-results/ui-review/2026-11-28/checkbox/chromium-nested.png",
+    "test-results/ui-review/2026-11-28/checkbox/native-chromium-normal.png",
+    "test-results/ui-review/2026-11-28/checkbox/native-chromium-reduced.png",
+    "test-results/ui-review/2026-11-28/checkbox/native-firefox-normal.png",
+    "test-results/ui-review/2026-11-28/checkbox/native-firefox-reduced.png",
+    "test-results/ui-review/2026-11-28/checkbox/native-webkit-normal.png",
+    "test-results/ui-review/2026-11-28/checkbox/native-webkit-reduced.png",
+    "test-results/ui-review/2026-11-28/checkbox/v2-native-chromium-false.png",
+    "test-results/ui-review/2026-11-28/checkbox/v2-native-firefox-false.png",
+    "test-results/ui-review/2026-11-28/checkbox/v2-native-webkit-false.png",
+    "test-results/ui-review/2026-11-28/checkbox/chromium-compact-valid.png",
+    "test-results/ui-review/2026-11-28/checkbox/forced-colors.png",
+    "test-results/ui-review/2026-11-28/checkbox/production-no-js.png",
+    "test-results/ui-review/2026-11-28/checkbox/storybook-default.png",
+    "test-results/ui-review/2026-11-28/checkbox/glyph-checked-close.png",
+    "test-results/ui-review/2026-11-28/checkbox/glyph-mixed-close.png",
+    "test-results/ui-review/2026-11-28/checkbox/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/checkbox/firefox-forced-colors.png",
+    "test-results/ui-review/2026-11-28/checkbox/theme--brand-forest-scheme-dark.png",
+    "test-results/ui-review/2026-11-28/checkbox/v3-native-chromium-true.png",
+    "test-results/ui-review/2026-11-28/checkbox/chromium-forced-native-controls.png",
+    "test-results/ui-review/2026-11-28/checkbox/firefox-forced-native-controls.png",
+    "test-results/ui-review/2026-11-28/checkbox/webkit-forced-native-controls.png",
+    "test-results/ui-review/2026-11-28/checkbox/native-reset-chromium-button.png",
+    "test-results/ui-review/2026-11-28/checkbox/native-reset-firefox-button.png",
+    "test-results/ui-review/2026-11-28/checkbox/native-reset-webkit-button.png"
+  ],
+  "completedAt": "2026-11-29T00:04:30.241Z",
+  "confirmedFindingsCount": 4,
+  "investigationFindingsCount": 0,
+  "nativeFormResetClosure": {
+    "status": "FAIL",
+    "discoverySavedAt": "2026-11-29T00:02:47.083Z",
+    "startedAt": "2026-11-29T00:02:51.200Z",
+    "completedAt": "2026-11-29T00:03:03.910Z",
+    "api": "Accepted uncontrolled defaultChecked=false/true",
+    "cases": [
+      {
+        "browser": "chromium",
+        "version": "156.0.8078.4",
+        "method": "button",
+        "status": "FAIL"
+      },
+      {
+        "browser": "chromium",
+        "version": "156.0.8078.4",
+        "method": "form.reset",
+        "status": "FAIL"
+      },
+      {
+        "browser": "firefox",
+        "version": "157.0",
+        "method": "button",
+        "status": "FAIL"
+      },
+      {
+        "browser": "firefox",
+        "version": "157.0",
+        "method": "form.reset",
+        "status": "FAIL"
+      },
+      {
+        "browser": "webkit",
+        "version": "27.2",
+        "method": "button",
+        "status": "FAIL"
+      },
+      {
+        "browser": "webkit",
+        "version": "27.2",
+        "method": "form.reset",
+        "status": "FAIL"
+      }
+    ],
+    "evidence": "test-results/ui-review/2026-11-28/checkbox/native-form-reset-control.json",
+    "controlledPolicy": "consumer-owned; not altered"
+  }
+}

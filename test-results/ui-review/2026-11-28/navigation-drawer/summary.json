@@ -1,0 +1,560 @@
+{
+  "component": "NavigationDrawer",
+  "slug": "navigation-drawer",
+  "result": "FAIL",
+  "discoverySavedAt": "2026-11-29T21:13:22.994Z",
+  "firstUiCheckAt": "2026-11-29T21:16:43.312Z",
+  "completedAt": "2026-11-29T21:34:14.143Z",
+  "worktree": {
+    "path": "/Users/abriginets/react-md3e",
+    "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+    "changes": "No product/tests/baselines changed by this reviewer; unrelated untracked Issue-template/audit checkpoint files left intact."
+  },
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "environment": {
+    "os": "darwin 27.2.0 arm64",
+    "node": "v26.13.1",
+    "browsers": [
+      {
+        "name": "chromium",
+        "version": "156.0.8078.4"
+      },
+      {
+        "name": "firefox",
+        "version": "157.0"
+      },
+      {
+        "name": "webkit",
+        "version": "27.2"
+      }
+    ],
+    "viewport": "1200×900; 1200×800; 390×700/844; 320×568; 390×320; resize to 1024×768",
+    "inputs": "real mouse/keyboard; emulated touchscreen taps; Chromium native CDP touch swipes",
+    "themes": "material light, forest dark RTL; expressive and standard motion; normal/reduced motion; forced-colors with native controls"
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "NDQ-03 PASS; NDQ-09 PASS; NDQ-11 FAIL",
+        "test-results/ui-review/2026-11-28/navigation-drawer/audit-v1.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3.json"
+      ],
+      "limits": "Selection/state scopes pass; accepted late custom container is ignored. Native form/reset and polymorphic root contracts are NOT APPLICABLE: root is a native nav, not a form control."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "PASS",
+      "evidence": [
+        "NDQ-04; scoped focus parts of NDQ-05; NDQ-09",
+        "test-results/ui-review/2026-11-28/navigation-drawer/audit-v1.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/motion-v1.json"
+      ],
+      "limits": "Real opening, dismissal, onClose false/prevent cancellation, Escape opt-out, focus refs, nested Escape, repeated/interrupted input, mounted/unmounted child state. onOpenChange-specific return-false cancellation was not separately exercised. Added Linux artifact scope is incomplete for motion because the first-mount cadence assertions failed; it does not inherit host PASS."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "NDQ-02, NDQ-11; viewed images below",
+        "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2/chromium-long.png",
+        "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3/portal-host-comparison.png"
+      ],
+      "limits": "Baseline label-source deviation and late-host color loss. No Figma/pixel parity or baseline approval claim."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "NDQ-06, ND-001/ND-002 matching edge/interruption scopes",
+        "test-results/ui-review/2026-11-28/navigation-drawer/motion-v1.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/touch-v2.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/touch-long-v3.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/native-detail/normal-exit-contact.png",
+        "test-results/ui-review/2026-11-28/navigation-drawer/native-detail/interruption-contact.png",
+        "test-results/ui-review/2026-11-28/navigation-drawer/native-detail/touch-return-contact.png",
+        "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/classification.json"
+      ],
+      "limits": "Finite declared matrix: 52 actual paired recordings, zero sampled violations, min 5 paired samples, max gap 66.3ms, no truncation. Normal entries 12–27 distinct intermediate poses; native 25fps frames viewed. No sub-frame/exact-reference kinetics or velocity-preserving retargeting claim. Canonical Linux follow-up: 253ms/251ms gaps fail unchanged 100ms cadence; no sampled geometry defect, cause unresolved. Original host sub-scope PASS only.",
+      "originalHostStatus": "PASS"
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": [
+        "NDQ-01 PASS; NDQ-02 FAIL",
+        "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/artifacts-v1/chromium-compact-long-large.png"
+      ],
+      "limits": "Drawer/page independent scrolling, resize and anchoring pass. Baseline single-line layout contract fails; arbitrary consumer standard overflow remains permitted. Added Linux artifact scope is incomplete for motion because the first-mount cadence assertions failed; it does not inherit host PASS."
+    },
+    {
+      "category": "Accessibility",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "NDQ-05, NDQ-07; NDQ-F03",
+        "test-results/ui-review/2026-11-28/navigation-drawer/audit-v1.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3.json"
+      ],
+      "limits": "Named dialog/nav/full destination names and tested focus work; Chromium/Firefox unfiltered axe zero. WebKit unnamed guards require real VoiceOver. WebKit forced-color emulation does not substitute native colors."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "evidence": [
+        "NDQ-03/04; keyboard subset of NDQ-05",
+        "test-results/ui-review/2026-11-28/navigation-drawer/audit-v1.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3.json"
+      ],
+      "limits": "Fresh keyboard/pointer entry, Tab/ShiftTab, arrows/Home/End, Enter, Escape, restoration and opt-out. WebKit exit/containment probes use Option+Tab; ordinary Tab fresh standard entry was also executed. Actual speech is separate."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": [
+        "NDQ-03/04/06",
+        "test-results/ui-review/2026-11-28/navigation-drawer/touch-v2.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/touch-long-v3.json"
+      ],
+      "limits": "Three-engine emulated taps at actual 390px CSS width; Chromium native CDP short/long swipes and opt-out in LTR/RTL normal/reduced. Physical devices and native platform gestures remain UNVERIFIED."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "evidence": [
+        "NDQ-01/02/08",
+        "test-results/ui-review/2026-11-28/navigation-drawer/audit-v1.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2.json"
+      ],
+      "limits": "Compact/short fit, ≥56px scrim, long-content reachability and open resize pass; label single-line contract fails in normal/enlarged/compact examples. Automatic breakpoint replacement is application policy, not an absent feature."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "NDQ-08/11",
+        "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3.json"
+      ],
+      "limits": "Constrained overflow parent escape, nested Popover/focus and production Next pass; late custom host fails."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "NDQ-07/08/11",
+        "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3/browser-theme-focus.png",
+        "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3/portal-host-comparison.png",
+        "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3/forced-colors-controls.png"
+      ],
+      "limits": "Material light, forest dark and inherited RTL viewed across engines. Late host loses expected theme. Real WebKit forced-color substitution UNVERIFIED by native auto/none control."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": [
+        "NDQ-06/08",
+        "test-results/ui-review/2026-11-28/navigation-drawer/motion-v1.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/touch-v2.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3/browser-theme-focus.png"
+      ],
+      "limits": "Inherited logical-start anchoring, right-edge entry/exit, corners, visual ordering and swipe direction exercised; same late-host defect is direction-independent."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "SSR/hydration subset of NDQ-10",
+        "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2/next-server-drawer-nojs.png",
+        "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2/next-modal-hydrated.png"
+      ],
+      "limits": "Production /navigation standard drawer visible at 360px without JS; hydrated modal opens/closes/restores focus with no pageerror. No blanket catalog/streaming-payload claim."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "RSC subset of NDQ-10",
+        "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2/next-rsc.txt",
+        "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2.json"
+      ],
+      "limits": "Actual Next text/x-component response contains server-authored native nav with server-drawer and NavigationSelection client reference; emitted passive wrapper/client directive read. No standalone react-server Node oracle or package-wide bundler validation claim."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "chromium 156.0.8078.4",
+        "firefox 157.0",
+        "webkit 27.2",
+        "test-results/ui-review/2026-11-28/navigation-drawer/audit-v1.json",
+        "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2.json"
+      ],
+      "limits": "All three engines executed component interactions; both confirmed findings reproduce in each. Keyboard platform and WebKit AX/forced-color limits recorded. Emulation is not real iOS. Added Linux artifact scope is incomplete for motion because the first-mount cadence assertions failed; it does not inherit host PASS."
+    }
+  ],
+  "findingsCount": 3,
+  "confirmedFindingsCount": 2,
+  "investigationFindingsCount": 1,
+  "methodologyGaps": [
+    "Original harness-v1 360px border-box left only 358px content; default size oracle corrected with outline in immutable v2. Original false flags retained.",
+    "Immediate post-Tab focus evaluation sampled a compatibility guard before asynchronous redirect; settled-focus control passes.",
+    "Absolute scrollY=0 was invalid after opener reveal; pre/post arrow/wheel delta control passes.",
+    "Original early host was a later sibling; corrected earlier ref control passes, late host still fails.",
+    "Mobile v1/v2 underlying authored layout overflow expanded innerWidth to 533px despite viewport meta; touch-v1 invalid LTR/WebKit attempts retained. Immutable v3 fixes diagnostic underlying flow and gates actual width before inputs.",
+    "Unfiltered WebKit axe shows compatibility guards excluded by the existing test; speech remains unverified, not silently accepted.",
+    "Python PIL contact-sheet attempt failed because PIL is absent; installed sharp generated the viewed contacts. Native frame timing is 25fps and only approximately aligned; full raw frames resolve thin exit poses that thumbnails obscure.",
+    "Canonical Linux first-mount gaps exceed the unchanged 100ms contract. Installed Playwright setFixedTime wraps rAF/performance through its realtime controller; actual native/real-clock same-environment control is needed before clock attribution. Screenshot-only blame is contradicted by original call ordering and screenshot-free ND-002."
+  ],
+  "unverified": [
+    "Real VoiceOver/screen-reader behavior around WebKit focus guards (NDQ-F03).",
+    "Native forced-color substitution in WebKit on this host; media match true but CSS support false and native auto/none remain identical.",
+    "Physical touch devices, real iOS/Safari and native OS navigation gestures.",
+    "Figma node parity, pixel baseline parity, human baseline review, exact reference kinetics, sub-frame certainty and velocity preservation.",
+    "Separate onOpenChange return-false cancellation branch and the entire public-prop Cartesian product.",
+    "Package-wide CSS extraction/runtime-rule/bundler validation and UI CI suites were not run; NDQ-10 CSS subclaim stays UNVERIFIED.",
+    "Canonical Linux ND-001/ND-002 complete motion trajectory, nav-child coupling and loop cases not reached after initial cadence failures; cold-mount, instrumentation, emulation and clock causality unresolved."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/navigation-drawer/artifacts-v1/chromium-compact-long-large.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/artifacts-v1/chromium-compact-end.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/artifacts-v1/chromium-modal-focus.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/artifacts-v1/chromium-rtl-dark-forest.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2/chromium-long.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2/chromium-variant-standard-long.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/native-frames-v1/chromium-ltr-expressive-normal-1200-0.74.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/native-frames-v1/chromium-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/native-frames-v1/firefox-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/native-frames-v1/webkit-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/native-frames-v2/chromium-entry-exit-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/native-frames-v2/firefox-entry-exit-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/native-frames-v2/webkit-entry-exit-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3/portal-host-comparison.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3/browser-theme-focus.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3/forced-colors-controls.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2/next-server-drawer-nojs.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2/next-modal-hydrated.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/native-detail/normal-exit-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/native-detail/interruption-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/native-detail/touch-return-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/native-detail/normal-exit-firefox-rtl-standard-normal-390-2.02.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/native-frames-v2/firefox-rtl-standard-normal-390-exit-mid.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/native-detail/normal-exit-chromium-ltr-expressive-normal-1200-1.86.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/artifacts-v1/storybook-standard.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/artifacts-v1/storybook-modal.png",
+    "test-results/ui-review/2026-11-28/canonical-comparison/output/src-components-navigation--40f26-tached-to-the-viewport-edge-chromium-light/expressive-ltr-1000-entry-0.png",
+    "test-results/ui-review/2026-11-28/canonical-comparison/output/src-components-navigation--40f26-tached-to-the-viewport-edge-chromium-light/test-failed-1.png",
+    "test-results/ui-review/2026-11-28/canonical-comparison/output/src-components-navigation--f590a--edge-constraints-and-focus-chromium-light/test-failed-1.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/ND-001-native-contact-v1.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/ND-002-native-contact-v1.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/ND-001-trace-contact.png",
+    "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/ND-002-trace-contact.png"
+  ],
+  "spatial": {
+    "recordings": 52,
+    "violations": 0,
+    "inadequate": 0,
+    "maxFrameGapMs": 66.30000001192093,
+    "minPairedSamples": 5,
+    "truncated": 0
+  },
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/navigation-drawer/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/navigation-drawer/source-access-control.json"
+  ],
+  "baselineApproval": "No baseline candidates generated or approved; human signoff UNVERIFIED",
+  "commandsClosed": true,
+  "updatedAt": "2026-11-29T23:03:22.798Z",
+  "canonicalFollowup": {
+    "recordedAt": "2026-11-29T23:03:22.798Z",
+    "scopeSavedAt": "2026-11-29T22:56:12.761Z",
+    "source": "Original retained canonical outputs only; no new browser run, suite, build, host server or baseline operation.",
+    "classification": "Inadequate Linux canonical recording; no confirmed new component geometry defect; gap cause unresolved.",
+    "motionStatus": "UNVERIFIED",
+    "existingAssertions": "FAIL (253ms and 251ms > unchanged 100ms)",
+    "environment": {
+      "browser": "Chromium 156.0.8078.80",
+      "platform": "linux",
+      "architecture": "x64",
+      "playwright": "1.64.1",
+      "node": "v26.13.1",
+      "project": "chromium-light",
+      "container": "pinned linux/amd64 Docker run supplied by parent; source traced as unchanged"
+    },
+    "cases": [
+      {
+        "id": "ND-001",
+        "result": "UNVERIFIED",
+        "failure": "Existing 100ms cadence assertion FAIL; original failure preserved.",
+        "artifact": "test-results/ui-review/2026-11-28/canonical-comparison/output/src-components-navigation--40f26-tached-to-the-viewport-edge-chromium-light/expressive-ltr-1000-entry-motion.json",
+        "frames": 46,
+        "pairedDrawerBackdropSamples": 42,
+        "maxFrameGapMs": 253,
+        "spatialViolations": 0,
+        "additionalSpatialViolations": 0,
+        "truncated": false,
+        "gap": {
+          "duration": 253,
+          "before": {
+            "i": 3,
+            "time": 1825,
+            "active": "BODY",
+            "viewport": {
+              "x": 0,
+              "y": 0,
+              "width": 1000,
+              "height": 720
+            },
+            "drawer": null,
+            "backdrop": null
+          },
+          "after": {
+            "i": 4,
+            "time": 2078,
+            "active": "base-ui-_r_1_",
+            "viewport": {
+              "x": 0,
+              "y": 0,
+              "width": 1000,
+              "height": 720
+            },
+            "drawer": {
+              "x": -360,
+              "y": 0,
+              "width": 360,
+              "height": 720,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "matrix(1, 0, 0, 1, -360, 0)",
+              "animations": 0,
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_2_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "storybook-root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ]
+            },
+            "backdrop": {
+              "opacity": 0,
+              "animations": 0,
+              "x": 0,
+              "y": 0,
+              "width": 1000,
+              "height": 720
+            }
+          }
+        },
+        "sampledXRange": [
+          -360,
+          0
+        ],
+        "distinctIntermediatePoses": 12,
+        "sourceIdentityMatches": true,
+        "maxGapWithDrawerInBothSamples": 72,
+        "executedScope": "Only first expressive LTR 1000×720 entry; assertion stopped before exit and remaining loop cases."
+      },
+      {
+        "id": "ND-002",
+        "result": "UNVERIFIED",
+        "failure": "Existing 100ms cadence assertion FAIL; original failure preserved.",
+        "artifact": "test-results/ui-review/2026-11-28/canonical-comparison/output/src-components-navigation--f590a--edge-constraints-and-focus-chromium-light/expressive-ltr-repeat-0.json",
+        "frames": 94,
+        "pairedDrawerBackdropSamples": 82,
+        "maxFrameGapMs": 251,
+        "spatialViolations": 0,
+        "additionalSpatialViolations": 0,
+        "truncated": false,
+        "gap": {
+          "duration": 251,
+          "before": {
+            "i": 2,
+            "time": 1458,
+            "active": "BODY",
+            "viewport": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 700
+            },
+            "drawer": null,
+            "backdrop": null
+          },
+          "after": {
+            "i": 3,
+            "time": 1709,
+            "active": "base-ui-_r_1_",
+            "viewport": {
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 700
+            },
+            "drawer": {
+              "x": -334,
+              "y": 0,
+              "width": 334,
+              "height": 700,
+              "opacity": 1,
+              "rendered": true,
+              "visibility": "visible",
+              "transform": "matrix(1, 0, 0, 1, -334, 0)",
+              "animations": 0,
+              "scrollLeft": 0,
+              "scrollTop": 0,
+              "ancestors": [
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "_r_2_",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "DIV",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "storybook-root",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "BODY",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                },
+                {
+                  "target": "HTML",
+                  "scrollLeft": 0,
+                  "scrollTop": 0
+                }
+              ]
+            },
+            "backdrop": {
+              "opacity": 0,
+              "animations": 0,
+              "x": 0,
+              "y": 0,
+              "width": 390,
+              "height": 700
+            }
+          }
+        },
+        "sampledXRange": [
+          -334,
+          0
+        ],
+        "distinctIntermediatePoses": 27,
+        "sourceIdentityMatches": true,
+        "maxGapWithDrawerInBothSamples": 70,
+        "executedScope": "Only expressive LTR 390×700 repeat 0; interrupted first opening, close, reopen, close. Remaining repeats/directions/schemes did not run."
+      }
+    ],
+    "competingExplanations": [
+      "Cold modal mount/initialization main-thread work under emulation.",
+      "Trace/snapshot/video instrumentation and two-worker load.",
+      "Clock-controller rAF/timer scheduling and performance observation under realtime mode.",
+      "A component/runtime performance problem specific to the canonical environment; not excluded by legal sampled geometry."
+    ],
+    "discriminatingEvidence": [
+      "Each single large gap spans no mounted drawer to a fully offscreen drawer with animations=0; ancestor scroll offsets remain zero.",
+      "ND-001 screenshot calls start only after the gap; ND-002 has no screenshot API during its recording. captureFrames is not the common initiating cause.",
+      "ND-002 second opening does not repeat the >100ms gap, supporting first-mount specificity without proving its cause.",
+      "Both original tests, Storybook fixture, motion.ts and spatial.ts embedded in traces SHA-match current unchanged workspace files.",
+      "Installed Playwright 1.64.1 setFixedTime installs its clock controller; the injected API routes rAF through clock.addTimer and wraps performance. Realtime operation must not be described as literal native callback identity. This does not prove that the clock caused these gaps.",
+      "Actually viewed original PNGs, native video frames and timestamped trace JPEGs show intermediate attached surfaces; 25fps scaled video and missing trace/rAF intervals cannot certify every missing pose."
+    ],
+    "controlDecision": "No rerun requested: original artifacts establish inadequate cadence and no demonstrated sampled geometry violation. A same-environment real-clock/native-recorder control would be needed before causal attribution; root cause intentionally remains unresolved. No passing control is inferred.",
+    "limits": [
+      "No >100ms interval is excused, deleted, resampled or assigned PASS.",
+      "Original records include drawer/backdrop, not nav/child targets: Linux child-coupling claims remain UNVERIFIED.",
+      "ND-001 exit and remaining loop scopes and ND-002 remaining repeats/directions/schemes did not execute.",
+      "Native video is 800×576 at 25fps; compact viewport is letterboxed/scaled in that fixed canvas. Video PTS, trace monotonic timestamps and clock performance values are not assumed to share an exact origin.",
+      "No Linux real-clock control, CPU/long-task profile or native amd64 hardware comparison was executed; emulation, clock and component-cost attribution remains unresolved."
+    ],
+    "imagesViewed": [
+      "test-results/ui-review/2026-11-28/canonical-comparison/output/src-components-navigation--40f26-tached-to-the-viewport-edge-chromium-light/expressive-ltr-1000-entry-0.png",
+      "test-results/ui-review/2026-11-28/canonical-comparison/output/src-components-navigation--40f26-tached-to-the-viewport-edge-chromium-light/test-failed-1.png",
+      "test-results/ui-review/2026-11-28/canonical-comparison/output/src-components-navigation--f590a--edge-constraints-and-focus-chromium-light/test-failed-1.png",
+      "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/ND-001-native-contact-v1.png",
+      "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/ND-002-native-contact-v1.png",
+      "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/ND-001-trace-contact.png",
+      "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/ND-002-trace-contact.png"
+    ],
+    "artifacts": [
+      "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup-scope.md",
+      "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/analysis-v1.json",
+      "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/trace-curated-v1.json",
+      "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/trace-analysis-v1.json"
+    ]
+  },
+  "motionScopes": {
+    "originalHost": {
+      "status": "PASS",
+      "recordings": 52,
+      "maxFrameGapMs": 66.30000001192093,
+      "evidence": "test-results/ui-review/2026-11-28/navigation-drawer/motion-v1.json",
+      "limits": "Original executed macOS/three-engine matrix only; no Linux transfer."
+    },
+    "canonicalLinux": {
+      "status": "UNVERIFIED",
+      "originalAssertions": "FAIL",
+      "evidence": "test-results/ui-review/2026-11-28/navigation-drawer/canonical-followup/classification.json",
+      "limits": "253ms/251ms initial-mount gaps exceed unchanged 100ms; remaining canonical loop scopes did not run."
+    }
+  }
+}

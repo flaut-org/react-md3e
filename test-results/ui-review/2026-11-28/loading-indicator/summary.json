@@ -1,0 +1,189 @@
+{
+  "component": "LoadingIndicator",
+  "slug": "loading-indicator",
+  "reviewer": "/root/qa_loading_indicator",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "overallResult": "FAIL",
+  "discoverySavedAt": "2026-11-29T19:22:38.994Z",
+  "firstUiCheckAt": "2026-11-29T19:25:33.636Z",
+  "completedAt": "2026-11-29T19:34:25.520Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "environment": {
+    "os": "macOS arm64",
+    "node": "26.13.1",
+    "playwright": "1.64.1",
+    "browsers": [
+      {
+        "name": "chromium",
+        "version": "156.0.8078.4"
+      },
+      {
+        "name": "firefox",
+        "version": "157.0"
+      },
+      {
+        "name": "webkit",
+        "version": "27.2"
+      }
+    ],
+    "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+    "consumer": "Built public /loading-indicator import through shared diagnostic Vite6206; no source aliases",
+    "viewports": [
+      "850x900 isolated controls",
+      "1100x900 atlas",
+      "320x640 compact RTL",
+      "700x600 real-clock motion"
+    ],
+    "motion": "normal and prefers-reduced-motion:reduce"
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": "LI-01/02 pass value/range semantics; LI-09 native hidden fails. audit-results.json,isolation-results.json,server-results.json."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "PASS",
+      "evidence": "LI-08: rapid mode/value updates preserve focus and correct paused/running state; repeated overlay input succeeds. This scoped PASS does not cover native visibility,which fails under functional/layout. supplement-results.json."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": "LI-11 ellipse/protrusion and LI-12 ignored colors. Three isolated boundary images and atlases actually viewed. Full Figma/video parity unavailable."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "evidence": "LI-05/06: real-clock2+cycles,intermediate native frames,nontruncated paired spatial records,forward winding and reduced freeze verified. WebKit .607deg/.720deg phase comparator discrepancy exceeds predeclared .5deg; equivalent bare CSS reproduces .604deg. Exact subdegree trajectory precision stays UNVERIFIED; no confirmed component motion defect."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": "LI-04 loop/mode anchoring passes actual geometry; LI-09 hidden occupies space and LI-11 percentage frame fails square/proportional layout."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": "LI-01 visible names/ranges/decorative modes and axe0 violations each engine; LI-09 hidden progressbar remains exposed in ariaSnapshot. AT speech/physical keyboard unverified."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "PASS",
+      "evidence": "LI-08 passive root bypassed by realTab/ShiftTab,never focusable by default. WebKit skips native button control under host preference,also bypasses root. Selection/arrows/forms/reset N/A for passive span."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": "LI-08 Chromium emulatedtouch emits one pointer-touch and one click,does not supply a value/focusable state; actual viewport320 verified. Physical touch devices not tested."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "evidence": "LI-04 fixed sizes fit320px RTL/200%text and resizing; LI-11 percentage sizing depends on parent height and distorts frame."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": "LI-08 Button20px,nestedDialog/Popover actions and normalDialog containment pass; LI-09 native hidden and LI-12 component override precedence fail."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "FAIL",
+      "evidence": "LI-07 stock light/dark/forest roles minimum observed contrast6.069:1 and Chromium/Firefox forced substitution work; LI-12 overrides fail. WebKit forced adjustment unsupported(native control unchanged),so real forced-color substitution there UNVERIFIED."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": "LI-04/07 passive semantics,320px long neighbor and shapes preserve square fixed-size geometry/logical gap12px in RTL. Percentage defect independently applies to both directions."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "LI-10 productionNext /indicators default48px and2CSSanimations beforeJS and afterhydration; no console/pageerrors; SSR valid/invalid ranges. Next streaming fallback visible withoutJS,ready content revealed afterhydration."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": "LI-10 actualNext text/x-component serializes indicator span rather than LoadingIndicator client ref; server-authored routes and live streamed fallback5ms precedes ready788ms. Emitted4module subpath graph CSS-only,nohooks/clientdirective/generator/runtime rules. No bare mixed-barrel react-server oracle used."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": "All3confirmed issues reproduced Chromium156.0.8078.4,Firefox157.0,WebKit27.2 onmacOSarm64. Motion precisephase and WebKit forced-colors limits retained. Not real iOS/Android/physicalAT."
+    }
+  ],
+  "findingsCount": 3,
+  "confirmedCount": 3,
+  "proposalCount": 0,
+  "investigationFindingCount": 0,
+  "methodologyGaps": [
+    "Axe passes do not catch visible hidden progressbar,percentage frame distortion or component-variable precedence.",
+    "Existing component tests omit native hidden,rectangular-parent percentage sizing and nonprimary token overrides.",
+    "Supplemental pose sampler continued during shared-recorder serialization; only synchronized interval is analyzed and raw tail retained.",
+    "Initial analytical delta used negative JS modulo for angles beyond one turn; initial invalid result preserved and independently corrected;no thresholds changed.",
+    "First motion-scheme supplement followed final determinate100 and did not exercise indeterminate timing; real-input Loop control rerun preserved both attempts.",
+    "WebKit native CSS phase/interpolation precision can exceed .5deg comparator tolerance; equivalent bare CSS reproduced discrepancy,no component bug attributed.",
+    "WebKit forced-colors media emulation lacks native forced-color-adjust substitution on thishost; media match alone cannot establish support."
+  ],
+  "unverified": [
+    "Subdegree WebKit choreography reference precision beyond predeclared .5deg tolerance.",
+    "Original supplied recording pixel/video-fit parity and Figma unavailable.",
+    "Canonical Linux visual baselines/human review and CI not run; no baseline candidates or signoff.",
+    "Physical touch devices,real iOS/Android,assistive-technology speech,untested browser versions.",
+    "WebKit actual forced-color UA substitution.",
+    "No subframe guarantees or exhaustive Cartesian scenario coverage; nativevideo frames are selected diagnostic samples."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/loading-indicator/chromium-hidden-comparison.png",
+    "test-results/ui-review/2026-11-28/loading-indicator/chromium-atlas.png",
+    "test-results/ui-review/2026-11-28/loading-indicator/firefox-atlas.png",
+    "test-results/ui-review/2026-11-28/loading-indicator/webkit-atlas.png",
+    "test-results/ui-review/2026-11-28/loading-indicator/chromium-isolated-boundaries.png",
+    "test-results/ui-review/2026-11-28/loading-indicator/firefox-isolated-boundaries.png",
+    "test-results/ui-review/2026-11-28/loading-indicator/webkit-isolated-boundaries.png",
+    "test-results/ui-review/2026-11-28/loading-indicator/chromium-native-contact.png",
+    "test-results/ui-review/2026-11-28/loading-indicator/firefox-native-contact.png",
+    "test-results/ui-review/2026-11-28/loading-indicator/webkit-native-contact.png",
+    "test-results/ui-review/2026-11-28/loading-indicator/chromium-compact-rtl.png",
+    "test-results/ui-review/2026-11-28/loading-indicator/chromium-forced.png",
+    "test-results/ui-review/2026-11-28/loading-indicator/webkit-forced.png",
+    "test-results/ui-review/2026-11-28/loading-indicator/chromium-nested.png",
+    "test-results/ui-review/2026-11-28/loading-indicator/chromium-normal-dialog.png",
+    "test-results/ui-review/2026-11-28/loading-indicator/chromium-reduced.png",
+    "test-results/ui-review/2026-11-28/loading-indicator/next-nojs.png",
+    "test-results/ui-review/2026-11-28/loading-indicator/next-hydrated.png"
+  ],
+  "referenceImagesViewed": [
+    "test-results/ui-review/2026-11-28/loading-indicator/source-local/md3-overview.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/loading-indicator/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/loading-indicator/source-access-control.json"
+  ],
+  "artifacts": {
+    "report": "test-results/ui-review/2026-11-28/loading-indicator/report.md",
+    "inventory": "test-results/ui-review/2026-11-28/loading-indicator/initial-inventory.md",
+    "findings": "test-results/ui-review/2026-11-28/loading-indicator/findings.json",
+    "isolation": "test-results/ui-review/2026-11-28/loading-indicator/isolation-results.json",
+    "motion": "test-results/ui-review/2026-11-28/loading-indicator/pose-analysis.json",
+    "nativeFrames": "test-results/ui-review/2026-11-28/loading-indicator/native-frame-index.json"
+  },
+  "baselineApproval": "UNVERIFIED; no candidates generated or approved",
+  "scopeNARationale": "No form/input/reset/uncontrolled/defaultValue or polymorphic render API. No component-owned overlay entry/dismissal,keyboard selection or interactive progress changes. Decorative aria-hidden only hides redundant announcements; application still owns meaningful ongoing loading status."
+}

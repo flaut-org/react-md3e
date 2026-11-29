@@ -1,0 +1,52 @@
+{
+  "inspected": [
+    {
+      "path": "packages/react-md3e/dist/components/skeleton/skeleton.component.js",
+      "useClient": false,
+      "imports": [
+        "import { jsx } from \"react/jsx-runtime\";",
+        "import { skeletonRoot } from \"./skeleton.styles.js\";"
+      ],
+      "hasHooks": false,
+      "hasDynamicStyles": false
+    },
+    {
+      "path": "packages/react-md3e/dist/components/skeleton/skeleton.styles.js",
+      "useClient": false,
+      "imports": [
+        "import \"../../styles/components/skeleton/skeleton.styles.wyw-in-js-DUUuMZui.css\";"
+      ],
+      "hasHooks": false,
+      "hasDynamicStyles": false
+    },
+    {
+      "path": "packages/react-md3e/dist/node/components/skeleton/skeleton.component.js",
+      "useClient": false,
+      "imports": [
+        "import { jsx } from \"react/jsx-runtime\";",
+        "import { skeletonRoot } from \"./skeleton.styles.js\";"
+      ],
+      "hasHooks": false,
+      "hasDynamicStyles": false
+    },
+    {
+      "path": "packages/react-md3e/dist/node/components/skeleton/skeleton.styles.js",
+      "useClient": false,
+      "imports": null,
+      "hasHooks": false,
+      "hasDynamicStyles": false
+    },
+    {
+      "path": "apps/next-fixture/app/essentials/page.tsx",
+      "useClient": false,
+      "imports": [
+        "import { Skeleton, Divider, Typography, ThemeProvider } from '@flaut-travel/react-md3e';",
+        "import { createTheme } from '@flaut-travel/react-md3e/theme';",
+        "import { EssentialsDemo } from './essentials-demo/essentials-demo.component';"
+      ],
+      "hasHooks": false,
+      "hasDynamicStyles": false
+    }
+  ],
+  "nativeNodeSSR": "<span hidden=\"\" id=\"server-probe\" role=\"presentation\" aria-hidden=\"true\" inert=\"\" class=\"saf487k\" data-md3-skeleton=\"\" data-variant=\"rounded\" data-animation=\"false\" style=\"width:160px;height:40px\"></span>"
+}

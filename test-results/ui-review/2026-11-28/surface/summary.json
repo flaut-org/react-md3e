@@ -1,0 +1,307 @@
+{
+  "component": "Surface",
+  "slug": "surface",
+  "overallResult": "FAIL",
+  "discoverySavedAt": "2026-11-28T21:01:51.699Z",
+  "firstUiCheckAt": "2026-11-28T21:05:58.329Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "environment": {
+    "os": "macOS arm64",
+    "node": "v26.13.1",
+    "playwright": "1.64.1",
+    "browsers": [
+      {
+        "name": "chromium",
+        "version": "156.0.8078.4"
+      },
+      {
+        "name": "firefox",
+        "version": "157.0"
+      },
+      {
+        "name": "webkit",
+        "version": "27.2"
+      }
+    ],
+    "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+    "consumer": "Built public package via isolated Vite6206; Storybook6106; production Next3100"
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/surface/evidence/raw-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/investigation-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/assertion-results.json"
+      ],
+      "limits": "SF-06 hidden overridden; all public shape/color/elevation/native-tag/ref checks otherwise meet tested contract."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/surface/evidence/raw-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/investigation-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/assertion-results.json"
+      ],
+      "limits": "Hidden child focuses/Enter-activates. Visible controls/events correct; corner-hit acceptance unresolved."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/surface/evidence/raw-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/investigation-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/assertion-results.json"
+      ],
+      "limits": "Hidden content paints. Meaningful theme/shape/compact/focus/server images actually viewed; no unavailable MD3/Figma parity claim."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "NOT APPLICABLE",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/surface/evidence/raw-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/investigation-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/assertion-results.json"
+      ],
+      "limits": "Surface owns no transition, interpolation or continuous carrier. Normal/reduced static spatial persistence separately passed37 paired frames/case, max18.7/18.6ms, native frames viewed."
+    },
+    {
+      "category": "Layout stability",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/surface/evidence/raw-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/investigation-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/assertion-results.json"
+      ],
+      "limits": "SF-05/SF-08 scoped wrapping/growth and fixed220×80 root through rapid changes; no geometry violations. Hidden visibility failure remains distinct."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/surface/evidence/raw-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/investigation-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/assertion-results.json"
+      ],
+      "limits": "Hidden content remains visible/focusable. Axe0 only in visible child-control region; physical AT untested."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/surface/evidence/raw-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/investigation-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/assertion-results.json"
+      ],
+      "limits": "Hidden child activates; visible child parity verified, including WebKit Option+Tab/plain controls."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/surface/evidence/raw-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/investigation-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/assertion-results.json"
+      ],
+      "limits": "Chromium390px emulated visible native/library/RTL actions once; physical devices, hidden-child tap and other-engine touch UNVERIFIED."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/surface/evidence/raw-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/investigation-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/assertion-results.json"
+      ],
+      "limits": "320/1280 resize,220px parent,32px text, RTL/LTR; actual document viewport and scrollWidth320."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/surface/evidence/raw-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/investigation-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/assertion-results.json"
+      ],
+      "limits": "Native hidden passthrough contract fails. Nested theme/portal and constrained/scroll/overflow-hidden/transformed-parent interactions passed; rounded hit expectation unresolved."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/surface/evidence/raw-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/investigation-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/assertion-results.json"
+      ],
+      "limits": "17 roles×5 theme/scheme states×3 engines, custom corners/elevations; Chromium forced colors. Other-engine forced colors/unrestricted consumer contrast UNVERIFIED."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/surface/evidence/raw-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/investigation-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/assertion-results.json"
+      ],
+      "limits": "Forwarded dir, Arabic label real activation, no overflow and normal native logical reflow; Surface owns no directional keyboard algorithm."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/surface/evidence/raw-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/investigation-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/assertion-results.json"
+      ],
+      "limits": "Production Next no-JS styled Surface, ref hydration without errors, streaming; native SSR section."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/surface/evidence/raw-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/investigation-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/assertion-results.json"
+      ],
+      "limits": "Pure Surface react-server subpath and actual Next root-import RSC/streaming. Raw root Node failure retained as documented oracle/environment limitation."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/surface/evidence/raw-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/investigation-results.json",
+        "test-results/ui-review/2026-11-28/surface/evidence/assertion-results.json"
+      ],
+      "limits": "Chromium156.0.8078.4/Firefox157.0/WebKit27.2 actually executed; hidden fails all3. Rounded hit expectation unresolved; no actual Safari/iOS claim."
+    }
+  ],
+  "findingsCount": 4,
+  "findingBreakdown": {
+    "confirmed": 1,
+    "proposal": 3,
+    "investigation": 0,
+    "severity": {
+      "medium": 1,
+      "low": 3
+    }
+  },
+  "methodologyGaps": [
+    "Capture discovery/amendment timestamps mechanically; handwritten labels were inaccurate and corrected using preserved file creation metadata.",
+    "The seed registry has no Surface-specific IDs; local SF IDs are retained without editing the registry.",
+    "Computed overflow/border-radius and screenshots do not establish child input masking; legitimate larger transparent targets require a declared contract.",
+    "WebKit native Tab/focus defaults need plain controls and Option+Tab comparison before attributing differences.",
+    "Raw Node react-server roots cannot interpret client-reference directives; actual RSC bundler and pure subpath are the proper controls.",
+    "Bundled ffmpeg lacked VP9 decode; native Chromium decoding successfully supplied the reviewed retained video frames.",
+    "Official MD3 JavaScript shells and pinned-source web-tool cache misses require actual-browser/direct-HTTPS controls before reporting source inaccessibility; bounded closure retrieved the exact relevant sources."
+  ],
+  "unverified": [
+    "Figma parity remains unverified. Exact relevant MD3 articles and documented AndroidX pin were retrieved and read in the bounded source closure; the prior text-tool/cache access limitation is closed.",
+    "Whether clip=true promises descendant input masking in rounded corners; demonstrated native WebKit behavior is a compatibility proposal, not confirmed library bug.",
+    "Default display on component=span acceptance decision; docs promise tag/semantics but do not explicitly preserve UA display.",
+    "Physical AT, touch hardware, actual iOS/Safari/Android and other-engine forced-color emulation.",
+    "Hidden-child touch activation, full child-overlay audit, every bundler/tree-shaking consumer and quantitative performance budgets.",
+    "Human baseline approval and independent fix re-verification; no candidates or fixes were created."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/surface/evidence/chromium-storybook.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/firefox-storybook.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/webkit-storybook.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/chromium-gallery-light.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/chromium-gallery-dark.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/firefox-gallery-light.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/webkit-gallery-light.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/webkit-gallery-dark.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/chromium-native-hidden.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/chromium-minimal-hidden.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/webkit-minimal-hidden.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/webkit-corner-hit-target.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/chromium-clipping-focus.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/webkit-clipping-focus.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/chromium-keyboard-focus-ring.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/chromium-compact-200text.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/firefox-compact-200text.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/chromium-touch.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/chromium-nested-popup.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/chromium-nested-popup-settled.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/chromium-stability-no-preference.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/chromium-stability-reduce.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/native-video-2_6.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/native-video-3_2.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/native-video-3_8.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/chromium-production-nojs-corners.png",
+    "test-results/ui-review/2026-11-28/surface/evidence/chromium-production-streamed-surface.png"
+  ],
+  "files": {
+    "inventory": "test-results/ui-review/2026-11-28/surface/initial-inventory.md",
+    "report": "test-results/ui-review/2026-11-28/surface/report.md",
+    "findings": "test-results/ui-review/2026-11-28/surface/findings.json",
+    "raw": "test-results/ui-review/2026-11-28/surface/evidence/raw-results.json",
+    "controls": "test-results/ui-review/2026-11-28/surface/evidence/investigation-results.json"
+  },
+  "sourceAccessClosure": {
+    "completedAt": "2026-11-28T23:33:20.458Z",
+    "metadata": "test-results/ui-review/2026-11-28/surface/source-access-control.json",
+    "findingDelta": {
+      "added": [],
+      "removed": [],
+      "reclassified": [],
+      "changed": [],
+      "total": 4,
+      "confirmed": 1,
+      "proposals": 3,
+      "findingsFileSha256": "f3e347ac60b1ca74b3a4ce26663e2feeec0be237710d531a432643c3e565af69",
+      "webkitRoundedHitTest": "SF-F02 remains a compatibility/contract improvement proposal; these sources do not define browser pointer-hit masking."
+    },
+    "originalInventoryUnchanged": true,
+    "localReferenceImagesViewed": [
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/corner-radius-scale.png",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/elevation-overview.png",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/color-roles.png",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/corner-radius-section.png",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/surface-color-section.png",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/elevation-tokens.png",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/applying-elevation.png"
+    ],
+    "localOnlyDoNotPublish": [
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/ShapeTokens.kt",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/applying-elevation.body.txt",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/applying-elevation.png",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/browser-access-metadata.json",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/color-roles.body.txt",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/color-roles.png",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/corner-radius-scale.body.txt",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/corner-radius-scale.png",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/corner-radius-section.body.txt",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/corner-radius-section.png",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/elevation-overview.body.txt",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/elevation-overview.png",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/elevation-tokens.body.txt",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/elevation-tokens.png",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/shape-principles.body.txt",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/shape-principles.png",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/supplement-access-metadata.json",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/surface-color-section.body.txt",
+      "test-results/ui-review/2026-11-28/surface/source-access-local-only/surface-color-section.png",
+      "test-results/ui-review/2026-11-28/surface/source-access-closure-run.log",
+      "test-results/ui-review/2026-11-28/surface/source-access-supplement-run.log",
+      "test-results/ui-review/2026-11-28/surface/evidence/source-finalize-syntax-attempt.log"
+    ]
+  }
+}

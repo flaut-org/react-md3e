@@ -1,0 +1,2261 @@
+{
+  "stamp": {
+    "discoverySavedAt": "2026-11-28T23:32:12.547Z",
+    "firstUiCheckAt": "2026-11-28T23:35:16.158Z"
+  },
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2"
+    }
+  ],
+  "rows": [
+    {
+      "browser": "chromium",
+      "scenario": "Storybook Playground",
+      "expected": "Built public story renders two radios",
+      "actual": [
+        {
+          "label": "Economy",
+          "checked": "true",
+          "disabled": null
+        },
+        {
+          "label": null,
+          "checked": "false",
+          "disabled": null
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "Storybook Disabled",
+      "expected": "Built public story renders two radios",
+      "actual": [
+        {
+          "label": "Economy",
+          "checked": "true",
+          "disabled": "true"
+        },
+        {
+          "label": null,
+          "checked": "false",
+          "disabled": null
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "Storybook Read Only",
+      "expected": "Built public story renders two radios",
+      "actual": [
+        {
+          "label": "Economy",
+          "checked": "true",
+          "disabled": null
+        },
+        {
+          "label": null,
+          "checked": "false",
+          "disabled": null
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "Storybook Error",
+      "expected": "Built public story renders two radios",
+      "actual": [
+        {
+          "label": "Economy",
+          "checked": "true",
+          "disabled": null
+        },
+        {
+          "label": null,
+          "checked": "false",
+          "disabled": null
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "Storybook Without Ripple",
+      "expected": "Built public story renders two radios",
+      "actual": [
+        {
+          "label": "Economy",
+          "checked": "true",
+          "disabled": null
+        },
+        {
+          "label": null,
+          "checked": "false",
+          "disabled": null
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "default geometry/state",
+      "expected": "48px root / checked a",
+      "actual": {
+        "checked": "true",
+        "tabIndex": 0,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 37,
+          "y": 213.34375,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "ref forwarding",
+      "expected": "span root and input radio",
+      "actual": {
+        "rootTag": "SPAN",
+        "inputTag": "INPUT",
+        "inputType": "radio"
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "ring/dot/layer dimensions",
+      "expected": "ring20,dot10,inset4 within48",
+      "actual": {
+        "ring": {
+          "x": 51,
+          "y": 227.34375,
+          "width": 20,
+          "height": 20
+        },
+        "dot": {
+          "width": "10px",
+          "height": "10px",
+          "opacity": "1",
+          "color": "rgb(101, 87, 137)",
+          "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+        },
+        "layer": {
+          "inset": "4px",
+          "opacity": "0"
+        },
+        "ringColor": "rgb(101, 87, 137)",
+        "rootColor": "rgb(101, 87, 137)"
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "fresh keyboard entry",
+      "expected": "primary a focused",
+      "actual": "primary-a",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "arrow selection",
+      "expected": "b focused checked",
+      "actual": {
+        "checked": "true",
+        "tabIndex": 0,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 37,
+          "y": 269.34375,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "Space does not clear",
+      "expected": "b stays checked",
+      "actual": {
+        "checked": "true",
+        "tabIndex": 0,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 37,
+          "y": 269.34375,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "arrow skips disabled/readOnly state",
+      "expected": "disabled x remains unselected and readonly does not change group",
+      "actual": {
+        "x": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": "true",
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 325.34375,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "ro": {
+          "checked": "false",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 381.34375,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "b": {
+          "checked": "true",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 269.34375,
+            "width": 48,
+            "height": 48
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "Tab exits group",
+      "expected": "primary-after focus",
+      "actual": "primary-after",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "backward group entry",
+      "expected": "checked b focused",
+      "actual": "primary-ro",
+      "status": "FAIL"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "fresh pointer-first Tab exit",
+      "expected": "primary-after focus after clicking b",
+      "actual": "primary-after",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "restriction primary-x",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": "true",
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 325.34375,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "restriction primary-ro",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 381.34375,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "restriction disabled-b",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": "true",
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 521,
+            "y": 635.53125,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "restriction readonly-b",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 521,
+            "y": 739.53125,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "restriction frozen-b",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 993.71875,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "restriction cancelled-b",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 1097.71875,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "restriction empty-b",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 1201.71875,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "external controlled update",
+      "expected": "updated b checked",
+      "actual": {
+        "checked": "true",
+        "tabIndex": -1,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 37,
+          "y": 669.71875,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "axe baseline",
+      "expected": "no violations",
+      "actual": [],
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "for label activation",
+      "expected": "for radio checked",
+      "actual": {
+        "labels": [
+          {
+            "id": "wrapped",
+            "aria": null,
+            "labelledBy": "base-ui-_r_2_-label"
+          },
+          {
+            "id": "for-choice",
+            "aria": null,
+            "labelledBy": "for-label"
+          },
+          {
+            "id": "aria-choice",
+            "aria": "ARIA choice",
+            "labelledBy": null
+          },
+          {
+            "id": "referenced-choice",
+            "aria": null,
+            "labelledBy": "reference-label"
+          }
+        ],
+        "state": {
+          "checked": "true",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 269.34375,
+            "width": 48,
+            "height": 48
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "required empty invalid",
+      "expected": "form invalid",
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "real form submit",
+      "expected": "one form-choice b and required b",
+      "actual": "[[\"form-choice\",\"b\"],[\"disabled-choice\",\"a\"],[\"required\",\"b\"]]",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "uncontrolled reset",
+      "expected": "choice a checked",
+      "actual": {
+        "checked": "false",
+        "tabIndex": -1,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 37,
+          "y": 213.34375,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "FAIL"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "external form association",
+      "expected": "external-choice b submitted",
+      "actual": "[[\"external-choice\",\"b\"]]",
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "per-radio disabled native association",
+      "expected": "disabled b not selected / enabled a in FormData",
+      "actual": [
+        [
+          "form-choice",
+          "b"
+        ],
+        [
+          "disabled-choice",
+          "a"
+        ],
+        [
+          "required",
+          "b"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "disabled fieldset actual pointer",
+      "expected": "ordinary library and native descendants both inert",
+      "actual": {
+        "library": {
+          "checked": "true",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 40,
+            "y": 376.9375,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "libraryInputs": [
+          {
+            "checked": false,
+            "disabled": false,
+            "matchesDisabled": true,
+            "name": "fieldset",
+            "value": "a"
+          },
+          {
+            "checked": true,
+            "disabled": false,
+            "matchesDisabled": true,
+            "name": "fieldset",
+            "value": "b"
+          }
+        ],
+        "libraryEvents": [
+          {
+            "id": "fieldset",
+            "value": "b",
+            "type": "click",
+            "native": true,
+            "time": 809.8000000119209,
+            "defaultPrevented": false
+          }
+        ],
+        "nativeChecked": false,
+        "formBefore": [
+          [
+            "legend",
+            "a"
+          ],
+          [
+            "native-legend",
+            "a"
+          ]
+        ],
+        "formAfter": [
+          [
+            "legend",
+            "a"
+          ],
+          [
+            "native-legend",
+            "a"
+          ]
+        ]
+      },
+      "status": "FAIL"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "fieldset first legend exception",
+      "expected": "legend b can select",
+      "actual": {
+        "checked": "true",
+        "tabIndex": 0,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 42,
+          "y": 162.15625,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "disabled fieldset keyboard",
+      "expected": "ordinary descendants cannot be focused selected",
+      "actual": {
+        "active": "fieldset-b",
+        "a": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 40,
+            "y": 320.9375,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "b": {
+          "checked": "true",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 40,
+            "y": 376.9375,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": [
+          {
+            "id": "fieldset",
+            "value": "b",
+            "type": "click",
+            "native": true,
+            "time": 798.3999999761581,
+            "defaultPrevented": false
+          }
+        ]
+      },
+      "status": "FAIL"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "enabled fieldset control",
+      "expected": "b selectable",
+      "actual": {
+        "checked": "true",
+        "tabIndex": 0,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 40,
+          "y": 376.9375,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "native hidden visible and activation control",
+      "expected": "hidden root non-rendered and not selectable",
+      "actual": {
+        "library": {
+          "hidden": true,
+          "display": "flex",
+          "box": {
+            "width": 48,
+            "height": 48
+          }
+        },
+        "state": {
+          "checked": "true",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 320.34375,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "bareSpan": null,
+        "bareInput": null
+      },
+      "status": "FAIL"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "RTL constrained200% text",
+      "expected": "target48 fits180px and selected without document overflow",
+      "actual": {
+        "geometry": {
+          "innerWidth": 320,
+          "clientWidth": 320,
+          "scrollWidth": 320,
+          "radio": {
+            "x": 174,
+            "y": 687.34375,
+            "width": 48,
+            "height": 48
+          },
+          "parent": {
+            "x": 37,
+            "y": 284.34375,
+            "width": 190,
+            "height": 542
+          }
+        },
+        "state": {
+          "checked": "true",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 174,
+            "y": 687.34375,
+            "width": 48,
+            "height": 48
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "chromium",
+      "scenario": "resize persistence",
+      "expected": "layout b remains selected",
+      "actual": {
+        "checked": "true",
+        "tabIndex": 0,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 174,
+          "y": 620.34375,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "default geometry/state",
+      "expected": "48px root / checked a",
+      "actual": {
+        "checked": "true",
+        "tabIndex": 0,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 37,
+          "y": 214.36666870117188,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "ref forwarding",
+      "expected": "span root and input radio",
+      "actual": {
+        "rootTag": "SPAN",
+        "inputTag": "INPUT",
+        "inputType": "radio"
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "ring/dot/layer dimensions",
+      "expected": "ring20,dot10,inset4 within48",
+      "actual": {
+        "ring": {
+          "x": 51,
+          "y": 228.36666870117188,
+          "width": 20,
+          "height": 20
+        },
+        "dot": {
+          "width": "10px",
+          "height": "10px",
+          "opacity": "1",
+          "color": "rgb(101, 87, 137)",
+          "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+        },
+        "layer": {
+          "inset": "4px",
+          "opacity": "0"
+        },
+        "ringColor": "rgb(101, 87, 137)",
+        "rootColor": "rgb(101, 87, 137)"
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "fresh keyboard entry",
+      "expected": "primary a focused",
+      "actual": "primary-a",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "arrow selection",
+      "expected": "b focused checked",
+      "actual": {
+        "checked": "true",
+        "tabIndex": 0,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 37,
+          "y": 270.3666687011719,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "Space does not clear",
+      "expected": "b stays checked",
+      "actual": {
+        "checked": "true",
+        "tabIndex": 0,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 37,
+          "y": 270.3666687011719,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "arrow skips disabled/readOnly state",
+      "expected": "disabled x remains unselected and readonly does not change group",
+      "actual": {
+        "x": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": "true",
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 326.3666687011719,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "ro": {
+          "checked": "false",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 382.3666687011719,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "b": {
+          "checked": "true",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 270.3666687011719,
+            "width": 48,
+            "height": 48
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "Tab exits group",
+      "expected": "primary-after focus",
+      "actual": "primary-after",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "backward group entry",
+      "expected": "checked b focused",
+      "actual": "primary-ro",
+      "status": "FAIL"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "fresh pointer-first Tab exit",
+      "expected": "primary-after focus after clicking b",
+      "actual": "primary-after",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "restriction primary-x",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": "true",
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 326.3666687011719,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "restriction primary-ro",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 382.3666687011719,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "restriction disabled-b",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": "true",
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 521,
+            "y": 636.566650390625,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "restriction readonly-b",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 521,
+            "y": 740.566650390625,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "restriction frozen-b",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 994.7666625976562,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "restriction cancelled-b",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 1098.7666015625,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "restriction empty-b",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 1202.7666015625,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "external controlled update",
+      "expected": "updated b checked",
+      "actual": {
+        "checked": "true",
+        "tabIndex": -1,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 37,
+          "y": 668.7666625976562,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "axe baseline",
+      "expected": "no violations",
+      "actual": [],
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "for label activation",
+      "expected": "for radio checked",
+      "actual": {
+        "labels": [
+          {
+            "id": "wrapped",
+            "aria": null,
+            "labelledBy": "base-ui-_r_2_-label"
+          },
+          {
+            "id": "for-choice",
+            "aria": null,
+            "labelledBy": "for-label"
+          },
+          {
+            "id": "aria-choice",
+            "aria": "ARIA choice",
+            "labelledBy": null
+          },
+          {
+            "id": "referenced-choice",
+            "aria": null,
+            "labelledBy": "reference-label"
+          }
+        ],
+        "state": {
+          "checked": "true",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 270.3666687011719,
+            "width": 48,
+            "height": 48
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "required empty invalid",
+      "expected": "form invalid",
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "real form submit",
+      "expected": "one form-choice b and required b",
+      "actual": "[[\"form-choice\",\"b\"],[\"disabled-choice\",\"a\"],[\"required\",\"b\"]]",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "uncontrolled reset",
+      "expected": "choice a checked",
+      "actual": {
+        "checked": "false",
+        "tabIndex": -1,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 37,
+          "y": 214.36666870117188,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "FAIL"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "external form association",
+      "expected": "external-choice b submitted",
+      "actual": "[[\"external-choice\",\"b\"]]",
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "per-radio disabled native association",
+      "expected": "disabled b not selected / enabled a in FormData",
+      "actual": [
+        [
+          "form-choice",
+          "b"
+        ],
+        [
+          "disabled-choice",
+          "a"
+        ],
+        [
+          "required",
+          "b"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "disabled fieldset actual pointer",
+      "expected": "ordinary library and native descendants both inert",
+      "actual": {
+        "library": {
+          "checked": "true",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 40,
+            "y": 377.9666748046875,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "libraryInputs": [
+          {
+            "checked": false,
+            "disabled": false,
+            "matchesDisabled": true,
+            "name": "fieldset",
+            "value": "a"
+          },
+          {
+            "checked": true,
+            "disabled": false,
+            "matchesDisabled": true,
+            "name": "fieldset",
+            "value": "b"
+          }
+        ],
+        "libraryEvents": [
+          {
+            "id": "fieldset",
+            "value": "b",
+            "type": "click",
+            "native": true,
+            "time": 945,
+            "defaultPrevented": false
+          }
+        ],
+        "nativeChecked": false,
+        "formBefore": [
+          [
+            "legend",
+            "a"
+          ],
+          [
+            "native-legend",
+            "a"
+          ]
+        ],
+        "formAfter": [
+          [
+            "legend",
+            "a"
+          ],
+          [
+            "native-legend",
+            "a"
+          ]
+        ]
+      },
+      "status": "FAIL"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "fieldset first legend exception",
+      "expected": "legend b can select",
+      "actual": {
+        "checked": "true",
+        "tabIndex": 0,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 42,
+          "y": 163.1666717529297,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "disabled fieldset keyboard",
+      "expected": "ordinary descendants cannot be focused selected",
+      "actual": {
+        "active": "fieldset-b",
+        "a": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 40,
+            "y": 321.9666748046875,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "b": {
+          "checked": "true",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 40,
+            "y": 377.9666748046875,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": [
+          {
+            "id": "fieldset",
+            "value": "b",
+            "type": "click",
+            "native": true,
+            "time": 905,
+            "defaultPrevented": false
+          }
+        ]
+      },
+      "status": "FAIL"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "enabled fieldset control",
+      "expected": "b selectable",
+      "actual": {
+        "checked": "true",
+        "tabIndex": 0,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 40,
+          "y": 377.9666748046875,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "native hidden visible and activation control",
+      "expected": "hidden root non-rendered and not selectable",
+      "actual": {
+        "library": {
+          "hidden": true,
+          "display": "flex",
+          "box": {
+            "width": 48,
+            "height": 48
+          }
+        },
+        "state": {
+          "checked": "true",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 321.3666687011719,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "bareSpan": null,
+        "bareInput": null
+      },
+      "status": "FAIL"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "RTL constrained200% text",
+      "expected": "target48 fits180px and selected without document overflow",
+      "actual": {
+        "geometry": {
+          "innerWidth": 320,
+          "clientWidth": 320,
+          "scrollWidth": 320,
+          "radio": {
+            "x": 174,
+            "y": 674.36669921875,
+            "width": 48,
+            "height": 48
+          },
+          "parent": {
+            "x": 37,
+            "y": 286.3666687011719,
+            "width": 190,
+            "height": 512
+          }
+        },
+        "state": {
+          "checked": "true",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 174,
+            "y": 674.36669921875,
+            "width": 48,
+            "height": 48
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "firefox",
+      "scenario": "resize persistence",
+      "expected": "layout b remains selected",
+      "actual": {
+        "checked": "true",
+        "tabIndex": 0,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 174,
+          "y": 621.36669921875,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "default geometry/state",
+      "expected": "48px root / checked a",
+      "actual": {
+        "checked": "true",
+        "tabIndex": 0,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 37,
+          "y": 213.34375,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "ref forwarding",
+      "expected": "span root and input radio",
+      "actual": {
+        "rootTag": "SPAN",
+        "inputTag": "INPUT",
+        "inputType": "radio"
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "ring/dot/layer dimensions",
+      "expected": "ring20,dot10,inset4 within48",
+      "actual": {
+        "ring": {
+          "x": 51,
+          "y": 227.34375,
+          "width": 20,
+          "height": 20
+        },
+        "dot": {
+          "width": "10px",
+          "height": "10px",
+          "opacity": "1",
+          "color": "rgb(101, 87, 137)",
+          "transition": "opacity 0.15s linear(0 0%, 0.0048 1.1%, 0.0197 2.3%, 0.0445 3.6%, 0.0817 5.1%, 0.1162 6.3%, 0.16 7.7%, 0.3647 13.8%, 0.4629 16.9%, 0.5129 18.6%, 0.557 20.2%, 0.5982 21.8%, 0.6365 23.4%, 0.6718 25%, 0.7062 26.7%, 0.7376 28.4%, 0.7661 30.1%, 0.7932 31.9%, 0.8175 33.7%, 0.8404 35.6%, 0.8606 37.5%, 0.8811 39.7%, 0.8988 41.9%, 0.9152 44.3%, 0.9297 46.8%, 0.9426 49.5%, 0.9537 52.3%, 0.9713 58.5%, 0.9833 65.4%, 0.9914 73.7%, 0.996 83.1%, 1 100%)"
+        },
+        "layer": {
+          "inset": "4px",
+          "opacity": "0"
+        },
+        "ringColor": "rgb(101, 87, 137)",
+        "rootColor": "rgb(101, 87, 137)"
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "fresh keyboard entry",
+      "expected": "primary a focused",
+      "actual": "primary-a",
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "arrow selection",
+      "expected": "b focused checked",
+      "actual": {
+        "checked": "true",
+        "tabIndex": 0,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 37,
+          "y": 269.34375,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "Space does not clear",
+      "expected": "b stays checked",
+      "actual": {
+        "checked": "true",
+        "tabIndex": 0,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 37,
+          "y": 269.34375,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "arrow skips disabled/readOnly state",
+      "expected": "disabled x remains unselected and readonly does not change group",
+      "actual": {
+        "x": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": "true",
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 325.34375,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "ro": {
+          "checked": "false",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 381.34375,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "b": {
+          "checked": "true",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 269.34375,
+            "width": 48,
+            "height": 48
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "Tab exits group",
+      "expected": "primary-after focus",
+      "actual": "base-ui-_r_e_",
+      "status": "FAIL"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "backward group entry",
+      "expected": "checked b focused",
+      "actual": "primary-ro",
+      "status": "FAIL"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "fresh pointer-first Tab exit",
+      "expected": "primary-after focus after clicking b",
+      "actual": "base-ui-_r_e_",
+      "status": "FAIL"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "restriction primary-x",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": "true",
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 325.34375,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "restriction primary-ro",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 381.34375,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "restriction disabled-b",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": "true",
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 521,
+            "y": 635.53125,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "restriction readonly-b",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 521,
+            "y": 739.53125,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "restriction frozen-b",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 993.71875,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "restriction cancelled-b",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 1097.71875,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "restriction empty-b",
+      "expected": "remains unchecked; disabled/readOnly no callback; controlled/veto callbacks permitted",
+      "actual": {
+        "state": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 1201.71875,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": []
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "external controlled update",
+      "expected": "updated b checked",
+      "actual": {
+        "checked": "true",
+        "tabIndex": -1,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 37,
+          "y": 669.71875,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "axe baseline",
+      "expected": "no violations",
+      "actual": [],
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "for label activation",
+      "expected": "for radio checked",
+      "actual": {
+        "labels": [
+          {
+            "id": "wrapped",
+            "aria": null,
+            "labelledBy": "base-ui-_r_2_-label"
+          },
+          {
+            "id": "for-choice",
+            "aria": null,
+            "labelledBy": "for-label"
+          },
+          {
+            "id": "aria-choice",
+            "aria": "ARIA choice",
+            "labelledBy": null
+          },
+          {
+            "id": "referenced-choice",
+            "aria": null,
+            "labelledBy": "reference-label"
+          }
+        ],
+        "state": {
+          "checked": "true",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 269.34375,
+            "width": 48,
+            "height": 48
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "required empty invalid",
+      "expected": "form invalid",
+      "actual": false,
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "real form submit",
+      "expected": "one form-choice b and required b",
+      "actual": "[[\"form-choice\",\"b\"],[\"disabled-choice\",\"a\"],[\"required\",\"b\"]]",
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "uncontrolled reset",
+      "expected": "choice a checked",
+      "actual": {
+        "checked": "false",
+        "tabIndex": -1,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 37,
+          "y": 213.34375,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "FAIL"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "external form association",
+      "expected": "external-choice b submitted",
+      "actual": "[[\"external-choice\",\"b\"]]",
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "per-radio disabled native association",
+      "expected": "disabled b not selected / enabled a in FormData",
+      "actual": [
+        [
+          "form-choice",
+          "b"
+        ],
+        [
+          "disabled-choice",
+          "a"
+        ],
+        [
+          "required",
+          "b"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "disabled fieldset actual pointer",
+      "expected": "ordinary library and native descendants both inert",
+      "actual": {
+        "library": {
+          "checked": "true",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 40,
+            "y": 376.9375,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "libraryInputs": [
+          {
+            "checked": false,
+            "disabled": false,
+            "matchesDisabled": true,
+            "name": "fieldset",
+            "value": "a"
+          },
+          {
+            "checked": true,
+            "disabled": false,
+            "matchesDisabled": true,
+            "name": "fieldset",
+            "value": "b"
+          }
+        ],
+        "libraryEvents": [
+          {
+            "id": "fieldset",
+            "value": "b",
+            "type": "click",
+            "native": true,
+            "time": 957,
+            "defaultPrevented": false
+          }
+        ],
+        "nativeChecked": false,
+        "formBefore": [
+          [
+            "legend",
+            "a"
+          ],
+          [
+            "native-legend",
+            "a"
+          ]
+        ],
+        "formAfter": [
+          [
+            "legend",
+            "a"
+          ],
+          [
+            "native-legend",
+            "a"
+          ]
+        ]
+      },
+      "status": "FAIL"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "fieldset first legend exception",
+      "expected": "legend b can select",
+      "actual": {
+        "checked": "true",
+        "tabIndex": 0,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 42,
+          "y": 162.15625,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "disabled fieldset keyboard",
+      "expected": "ordinary descendants cannot be focused selected",
+      "actual": {
+        "active": "fieldset-b",
+        "a": {
+          "checked": "false",
+          "tabIndex": -1,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 40,
+            "y": 320.9375,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "b": {
+          "checked": "true",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 40,
+            "y": 376.9375,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "events": [
+          {
+            "id": "fieldset",
+            "value": "b",
+            "type": "click",
+            "native": true,
+            "time": 951,
+            "defaultPrevented": false
+          }
+        ]
+      },
+      "status": "FAIL"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "enabled fieldset control",
+      "expected": "b selectable",
+      "actual": {
+        "checked": "true",
+        "tabIndex": 0,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 40,
+          "y": 376.9375,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "native hidden visible and activation control",
+      "expected": "hidden root non-rendered and not selectable",
+      "actual": {
+        "library": {
+          "hidden": true,
+          "display": "flex",
+          "box": {
+            "width": 48,
+            "height": 48
+          }
+        },
+        "state": {
+          "checked": "true",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 37,
+            "y": 320.34375,
+            "width": 48,
+            "height": 48
+          }
+        },
+        "bareSpan": null,
+        "bareInput": null
+      },
+      "status": "FAIL"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "RTL constrained200% text",
+      "expected": "target48 fits180px and selected without document overflow",
+      "actual": {
+        "geometry": {
+          "innerWidth": 320,
+          "clientWidth": 320,
+          "scrollWidth": 320,
+          "radio": {
+            "x": 174,
+            "y": 698,
+            "width": 48,
+            "height": 48
+          },
+          "parent": {
+            "x": 37,
+            "y": 284.34375,
+            "width": 190,
+            "height": 563.3125
+          }
+        },
+        "state": {
+          "checked": "true",
+          "tabIndex": 0,
+          "role": "radio",
+          "disabled": null,
+          "readonly": null,
+          "tag": "SPAN",
+          "box": {
+            "x": 174,
+            "y": 698,
+            "width": 48,
+            "height": 48
+          }
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "browser": "webkit",
+      "scenario": "resize persistence",
+      "expected": "layout b remains selected",
+      "actual": {
+        "checked": "true",
+        "tabIndex": 0,
+        "role": "radio",
+        "disabled": null,
+        "readonly": null,
+        "tag": "SPAN",
+        "box": {
+          "x": 174,
+          "y": 646,
+          "width": 48,
+          "height": 48
+        }
+      },
+      "status": "PASS"
+    }
+  ],
+  "consoles": []
+}

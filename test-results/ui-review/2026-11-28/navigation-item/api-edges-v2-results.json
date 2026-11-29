@@ -1,0 +1,83 @@
+{
+  "startedAt": "2026-11-29T21:34:52.785Z",
+  "checks": [
+    {
+      "engine": "chromium",
+      "name": "named icon-only, initially empty, disabled link actual input, router-selected ownership",
+      "pass": true,
+      "evidence": {
+        "initial": 0,
+        "nameCount": 1,
+        "current": "page",
+        "tabs": [
+          "iconOnly",
+          "next",
+          "routeCurrent"
+        ],
+        "events": [
+          "icon"
+        ],
+        "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/navigation-item/harness-v2.html",
+        "routerCurrent": "page",
+        "snapshot": "- main:\n  - heading \"NavigationItem API edges v2\" [level=1]\n  - textbox \"Before edge navigation\"\n  - navigation \"Empty initial selection\":\n    - button \"Named icon destination\"\n    - link \"Disabled link\" [disabled]\n    - button \"Next\"\n  - navigation \"Router owned selection\":\n    - button \"Current route\"\n    - button \"Other route\"\n  - textbox \"After edge navigation\"",
+        "fixture": {
+          "marker": "navigation-item-v2",
+          "width": 960,
+          "overlay": false
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "named icon-only, initially empty, disabled link actual input, router-selected ownership",
+      "pass": true,
+      "evidence": {
+        "initial": 0,
+        "nameCount": 1,
+        "current": "page",
+        "tabs": [
+          "iconOnly",
+          "next",
+          "routeCurrent"
+        ],
+        "events": [
+          "icon"
+        ],
+        "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/navigation-item/harness-v2.html",
+        "routerCurrent": "page",
+        "snapshot": "- main:\n  - heading \"NavigationItem API edges v2\" [level=1]\n  - textbox \"Before edge navigation\"\n  - navigation \"Empty initial selection\":\n    - button \"Named icon destination\"\n    - link \"Disabled link\" [disabled]\n    - button \"Next\"\n  - navigation \"Router owned selection\":\n    - button \"Current route\"\n    - button \"Other route\"\n  - textbox \"After edge navigation\"",
+        "fixture": {
+          "marker": "navigation-item-v2",
+          "width": 960,
+          "overlay": false
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "named icon-only, initially empty, disabled link actual input, router-selected ownership",
+      "pass": true,
+      "evidence": {
+        "initial": 0,
+        "nameCount": 1,
+        "current": "page",
+        "tabs": [
+          "iconOnly",
+          "next",
+          "routeCurrent"
+        ],
+        "events": [
+          "icon"
+        ],
+        "url": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/navigation-item/harness-v2.html",
+        "routerCurrent": "page",
+        "snapshot": "- main:\n  - heading \"NavigationItem API edges v2\" [level=1]\n  - textbox \"Before edge navigation\"\n  - navigation \"Empty initial selection\":\n    - button \"Named icon destination\"\n    - link \"Disabled link\" [disabled]\n    - button \"Next\"\n  - navigation \"Router owned selection\":\n    - button \"Current route\"\n    - button \"Other route\"\n  - textbox \"After edge navigation\"",
+        "fixture": {
+          "marker": "navigation-item-v2",
+          "width": 960,
+          "overlay": false
+        }
+      }
+    }
+  ]
+}

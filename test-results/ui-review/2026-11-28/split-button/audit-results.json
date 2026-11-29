@@ -1,0 +1,4159 @@
+{
+  "startedAt": "2026-11-28T20:03:30.523Z",
+  "browsers": {
+    "chromium": {
+      "version": "156.0.8078.4",
+      "os": "darwin",
+      "arch": "arm64",
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/video/chromium/page@094f02284475cdcd040bbdd817e7e7d7.webm"
+    },
+    "firefox": {
+      "version": "157.0",
+      "os": "darwin",
+      "arch": "arm64",
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/video/firefox/page@62bf29b2e69f430f730f2895ae6eabaa.webm"
+    },
+    "webkit": {
+      "version": "27.2",
+      "os": "darwin",
+      "arch": "arm64",
+      "video": "/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/video/webkit/page@78cd8b09e48010edea7066b0cdb4fd3e.webm"
+    }
+  },
+  "checks": [
+    {
+      "name": "chromium action ownership keyboard focus",
+      "status": "PASS",
+      "detail": {
+        "events": [
+          {
+            "time": 193,
+            "type": "primary"
+          },
+          {
+            "time": 237.89999997615814,
+            "type": "primary"
+          },
+          {
+            "time": 241.10000002384186,
+            "type": "open",
+            "open": true,
+            "event": "keydown"
+          },
+          {
+            "time": 782.6000000238419,
+            "type": "close",
+            "reason": "escapeKeyDown",
+            "event": "keydown"
+          },
+          {
+            "time": 782.6000000238419,
+            "type": "open",
+            "open": false,
+            "event": "keydown"
+          },
+          {
+            "time": 1589.800000011921,
+            "type": "open",
+            "open": true,
+            "event": "keydown"
+          },
+          {
+            "time": 2158.399999976158,
+            "type": "close",
+            "reason": "escapeKeyDown",
+            "event": "keydown"
+          },
+          {
+            "time": 2158.399999976158,
+            "type": "open",
+            "open": false,
+            "event": "keydown"
+          },
+          {
+            "time": 2945.800000011921,
+            "type": "open",
+            "open": true,
+            "event": "click"
+          },
+          {
+            "time": 3482.100000023842,
+            "type": "close",
+            "reason": "focusOut",
+            "event": "focusin"
+          },
+          {
+            "time": 3482.100000023842,
+            "type": "open",
+            "open": false,
+            "event": "focusin"
+          }
+        ],
+        "focus": {
+          "text": "Neighbor action",
+          "label": null,
+          "role": null,
+          "id": "neighbor"
+        }
+      }
+    },
+    {
+      "name": "chromium native form refs",
+      "status": "PASS",
+      "detail": {
+        "events": [
+          {
+            "time": 127.30000001192093,
+            "type": "primary"
+          },
+          {
+            "time": 128.39999997615814,
+            "type": "submit",
+            "data": {
+              "intent": "send"
+            }
+          },
+          {
+            "time": 175.10000002384186,
+            "type": "open",
+            "open": true,
+            "event": "mousedown"
+          },
+          {
+            "time": 1065.1000000238419,
+            "type": "schedule"
+          },
+          {
+            "time": 1065.1000000238419,
+            "type": "close",
+            "reason": "itemClick",
+            "event": "click"
+          },
+          {
+            "time": 1065.1000000238419,
+            "type": "open",
+            "open": false,
+            "event": "click"
+          }
+        ],
+        "refs": {
+          "target-primary": "BUTTON",
+          "target-trigger": "BUTTON",
+          "target-group": "DIV",
+          "target-menu": "DIV"
+        }
+      }
+    },
+    {
+      "name": "chromium controlled and cancelable menu",
+      "status": "FAIL",
+      "error": "Error: expect(received).toHaveLength(expected)\n\nExpected length: 1\nReceived length: 0\nReceived array:  []\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toHaveLength (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/audit.mjs:34:213\n    at async check (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/audit.mjs:11:47)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/audit.mjs:33:2"
+    },
+    {
+      "name": "chromium unavailable and independent halves",
+      "status": "PASS",
+      "detail": [
+        {
+          "q": "?disabled",
+          "primary": true,
+          "trailing": true,
+          "busy": null
+        },
+        {
+          "q": "?loading",
+          "primary": true,
+          "trailing": true,
+          "busy": "true"
+        },
+        {
+          "q": "?half=primary",
+          "primary": true,
+          "trailing": false,
+          "busy": null
+        },
+        {
+          "q": "?half=trailing",
+          "primary": false,
+          "trailing": true,
+          "busy": null
+        }
+      ]
+    },
+    {
+      "name": "chromium RTL keyboard order and submenu",
+      "status": "PASS",
+      "detail": {
+        "primary": {
+          "x": 847.203125,
+          "y": 156.46875,
+          "width": 103.796875,
+          "height": 40,
+          "top": 156.46875,
+          "right": 951,
+          "bottom": 196.46875,
+          "left": 847.203125
+        },
+        "trailing": {
+          "x": 797.203125,
+          "y": 156.46875,
+          "width": 48,
+          "height": 40,
+          "top": 156.46875,
+          "right": 845.203125,
+          "bottom": 196.46875,
+          "left": 797.203125
+        },
+        "focus": {
+          "text": "",
+          "label": "More send options",
+          "role": null,
+          "id": "_r_0_"
+        }
+      }
+    },
+    {
+      "name": "chromium nested Dialog menu focus",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 146.19999998807907,
+          "type": "open",
+          "open": true,
+          "event": "keydown"
+        },
+        {
+          "time": 686.6000000238419,
+          "type": "close",
+          "reason": "escapeKeyDown",
+          "event": "keydown"
+        },
+        {
+          "time": 686.6000000238419,
+          "type": "open",
+          "open": false,
+          "event": "keydown"
+        },
+        {
+          "time": 1484.300000011921,
+          "type": "dialog-close",
+          "reason": "escapeKeyDown"
+        }
+      ]
+    },
+    {
+      "name": "Chromium size color geometry matrix",
+      "status": "PASS",
+      "detail": [
+        {
+          "id": "filled-extraSmall",
+          "primary": {
+            "x": 52,
+            "y": 152,
+            "width": 54.0625,
+            "height": 32,
+            "top": 152,
+            "right": 106.0625,
+            "bottom": 184,
+            "left": 52
+          },
+          "trigger": {
+            "x": 108.0625,
+            "y": 152,
+            "width": 48,
+            "height": 32,
+            "top": 152,
+            "right": 156.0625,
+            "bottom": 184,
+            "left": 108.0625
+          },
+          "gap": 2,
+          "icon": 22,
+          "primaryStyle": {
+            "paddingStart": "11px",
+            "paddingEnd": "9px"
+          },
+          "corners": {
+            "inner": "4px",
+            "outer": "16px"
+          }
+        },
+        {
+          "id": "filled-small",
+          "primary": {
+            "x": 52,
+            "y": 208,
+            "width": 60.0625,
+            "height": 40,
+            "top": 208,
+            "right": 112.0625,
+            "bottom": 248,
+            "left": 52
+          },
+          "trigger": {
+            "x": 114.0625,
+            "y": 208,
+            "width": 48,
+            "height": 40,
+            "top": 208,
+            "right": 162.0625,
+            "bottom": 248,
+            "left": 114.0625
+          },
+          "gap": 2,
+          "icon": 22,
+          "primaryStyle": {
+            "paddingStart": "15px",
+            "paddingEnd": "11px"
+          },
+          "corners": {
+            "inner": "4px",
+            "outer": "20px"
+          }
+        },
+        {
+          "id": "filled-medium",
+          "primary": {
+            "x": 52,
+            "y": 272,
+            "width": 84.984375,
+            "height": 56,
+            "top": 272,
+            "right": 136.984375,
+            "bottom": 328,
+            "left": 52
+          },
+          "trigger": {
+            "x": 138.984375,
+            "y": 272,
+            "width": 56,
+            "height": 56,
+            "top": 272,
+            "right": 194.984375,
+            "bottom": 328,
+            "left": 138.984375
+          },
+          "gap": 2,
+          "icon": 26,
+          "primaryStyle": {
+            "paddingStart": "23px",
+            "paddingEnd": "23px"
+          },
+          "corners": {
+            "inner": "4px",
+            "outer": "28px"
+          }
+        },
+        {
+          "id": "filled-large",
+          "primary": {
+            "x": 52,
+            "y": 352,
+            "width": 149.765625,
+            "height": 96,
+            "top": 352,
+            "right": 201.765625,
+            "bottom": 448,
+            "left": 52
+          },
+          "trigger": {
+            "x": 203.765625,
+            "y": 352,
+            "width": 96,
+            "height": 96,
+            "top": 352,
+            "right": 299.765625,
+            "bottom": 448,
+            "left": 203.765625
+          },
+          "gap": 2,
+          "icon": 38,
+          "primaryStyle": {
+            "paddingStart": "46px",
+            "paddingEnd": "46px"
+          },
+          "corners": {
+            "inner": "8px",
+            "outer": "48px"
+          }
+        },
+        {
+          "id": "filled-extraLarge",
+          "primary": {
+            "x": 52,
+            "y": 472,
+            "width": 199.6875,
+            "height": 136,
+            "top": 472,
+            "right": 251.6875,
+            "bottom": 608,
+            "left": 52
+          },
+          "trigger": {
+            "x": 253.6875,
+            "y": 472,
+            "width": 136,
+            "height": 136,
+            "top": 472,
+            "right": 389.6875,
+            "bottom": 608,
+            "left": 253.6875
+          },
+          "gap": 2,
+          "icon": 50,
+          "primaryStyle": {
+            "paddingStart": "61px",
+            "paddingEnd": "61px"
+          },
+          "corners": {
+            "inner": "12px",
+            "outer": "68px"
+          }
+        },
+        {
+          "id": "tonal-extraSmall",
+          "primary": {
+            "x": 714,
+            "y": 152,
+            "width": 54.0625,
+            "height": 32,
+            "top": 152,
+            "right": 768.0625,
+            "bottom": 184,
+            "left": 714
+          },
+          "trigger": {
+            "x": 770.0625,
+            "y": 152,
+            "width": 48,
+            "height": 32,
+            "top": 152,
+            "right": 818.0625,
+            "bottom": 184,
+            "left": 770.0625
+          },
+          "gap": 2,
+          "icon": 22,
+          "primaryStyle": {
+            "paddingStart": "11px",
+            "paddingEnd": "9px"
+          },
+          "corners": {
+            "inner": "4px",
+            "outer": "16px"
+          }
+        },
+        {
+          "id": "tonal-small",
+          "primary": {
+            "x": 714,
+            "y": 208,
+            "width": 60.0625,
+            "height": 40,
+            "top": 208,
+            "right": 774.0625,
+            "bottom": 248,
+            "left": 714
+          },
+          "trigger": {
+            "x": 776.0625,
+            "y": 208,
+            "width": 48,
+            "height": 40,
+            "top": 208,
+            "right": 824.0625,
+            "bottom": 248,
+            "left": 776.0625
+          },
+          "gap": 2,
+          "icon": 22,
+          "primaryStyle": {
+            "paddingStart": "15px",
+            "paddingEnd": "11px"
+          },
+          "corners": {
+            "inner": "4px",
+            "outer": "20px"
+          }
+        },
+        {
+          "id": "tonal-medium",
+          "primary": {
+            "x": 714,
+            "y": 272,
+            "width": 84.984375,
+            "height": 56,
+            "top": 272,
+            "right": 798.984375,
+            "bottom": 328,
+            "left": 714
+          },
+          "trigger": {
+            "x": 800.984375,
+            "y": 272,
+            "width": 56,
+            "height": 56,
+            "top": 272,
+            "right": 856.984375,
+            "bottom": 328,
+            "left": 800.984375
+          },
+          "gap": 2,
+          "icon": 26,
+          "primaryStyle": {
+            "paddingStart": "23px",
+            "paddingEnd": "23px"
+          },
+          "corners": {
+            "inner": "4px",
+            "outer": "28px"
+          }
+        },
+        {
+          "id": "tonal-large",
+          "primary": {
+            "x": 714,
+            "y": 352,
+            "width": 149.765625,
+            "height": 96,
+            "top": 352,
+            "right": 863.765625,
+            "bottom": 448,
+            "left": 714
+          },
+          "trigger": {
+            "x": 865.765625,
+            "y": 352,
+            "width": 96,
+            "height": 96,
+            "top": 352,
+            "right": 961.765625,
+            "bottom": 448,
+            "left": 865.765625
+          },
+          "gap": 2,
+          "icon": 38,
+          "primaryStyle": {
+            "paddingStart": "46px",
+            "paddingEnd": "46px"
+          },
+          "corners": {
+            "inner": "8px",
+            "outer": "48px"
+          }
+        },
+        {
+          "id": "tonal-extraLarge",
+          "primary": {
+            "x": 714,
+            "y": 472,
+            "width": 199.6875,
+            "height": 136,
+            "top": 472,
+            "right": 913.6875,
+            "bottom": 608,
+            "left": 714
+          },
+          "trigger": {
+            "x": 915.6875,
+            "y": 472,
+            "width": 136,
+            "height": 136,
+            "top": 472,
+            "right": 1051.6875,
+            "bottom": 608,
+            "left": 915.6875
+          },
+          "gap": 2,
+          "icon": 50,
+          "primaryStyle": {
+            "paddingStart": "61px",
+            "paddingEnd": "61px"
+          },
+          "corners": {
+            "inner": "12px",
+            "outer": "68px"
+          }
+        },
+        {
+          "id": "outlined-extraSmall",
+          "primary": {
+            "x": 52,
+            "y": 729.53125,
+            "width": 54.0625,
+            "height": 32,
+            "top": 729.53125,
+            "right": 106.0625,
+            "bottom": 761.53125,
+            "left": 52
+          },
+          "trigger": {
+            "x": 108.0625,
+            "y": 729.53125,
+            "width": 48,
+            "height": 32,
+            "top": 729.53125,
+            "right": 156.0625,
+            "bottom": 761.53125,
+            "left": 108.0625
+          },
+          "gap": 2,
+          "icon": 22,
+          "primaryStyle": {
+            "paddingStart": "11px",
+            "paddingEnd": "9px"
+          },
+          "corners": {
+            "inner": "4px",
+            "outer": "16px"
+          }
+        },
+        {
+          "id": "outlined-small",
+          "primary": {
+            "x": 52,
+            "y": 785.53125,
+            "width": 60.0625,
+            "height": 40,
+            "top": 785.53125,
+            "right": 112.0625,
+            "bottom": 825.53125,
+            "left": 52
+          },
+          "trigger": {
+            "x": 114.0625,
+            "y": 785.53125,
+            "width": 48,
+            "height": 40,
+            "top": 785.53125,
+            "right": 162.0625,
+            "bottom": 825.53125,
+            "left": 114.0625
+          },
+          "gap": 2,
+          "icon": 22,
+          "primaryStyle": {
+            "paddingStart": "15px",
+            "paddingEnd": "11px"
+          },
+          "corners": {
+            "inner": "4px",
+            "outer": "20px"
+          }
+        },
+        {
+          "id": "outlined-medium",
+          "primary": {
+            "x": 52,
+            "y": 849.53125,
+            "width": 84.984375,
+            "height": 56,
+            "top": 849.53125,
+            "right": 136.984375,
+            "bottom": 905.53125,
+            "left": 52
+          },
+          "trigger": {
+            "x": 138.984375,
+            "y": 849.53125,
+            "width": 56,
+            "height": 56,
+            "top": 849.53125,
+            "right": 194.984375,
+            "bottom": 905.53125,
+            "left": 138.984375
+          },
+          "gap": 2,
+          "icon": 26,
+          "primaryStyle": {
+            "paddingStart": "23px",
+            "paddingEnd": "23px"
+          },
+          "corners": {
+            "inner": "4px",
+            "outer": "28px"
+          }
+        },
+        {
+          "id": "outlined-large",
+          "primary": {
+            "x": 52,
+            "y": 929.53125,
+            "width": 149.765625,
+            "height": 96,
+            "top": 929.53125,
+            "right": 201.765625,
+            "bottom": 1025.53125,
+            "left": 52
+          },
+          "trigger": {
+            "x": 203.765625,
+            "y": 929.53125,
+            "width": 96,
+            "height": 96,
+            "top": 929.53125,
+            "right": 299.765625,
+            "bottom": 1025.53125,
+            "left": 203.765625
+          },
+          "gap": 2,
+          "icon": 38,
+          "primaryStyle": {
+            "paddingStart": "46px",
+            "paddingEnd": "46px"
+          },
+          "corners": {
+            "inner": "8px",
+            "outer": "48px"
+          }
+        },
+        {
+          "id": "outlined-extraLarge",
+          "primary": {
+            "x": 52,
+            "y": 1049.53125,
+            "width": 199.6875,
+            "height": 136,
+            "top": 1049.53125,
+            "right": 251.6875,
+            "bottom": 1185.53125,
+            "left": 52
+          },
+          "trigger": {
+            "x": 253.6875,
+            "y": 1049.53125,
+            "width": 136,
+            "height": 136,
+            "top": 1049.53125,
+            "right": 389.6875,
+            "bottom": 1185.53125,
+            "left": 253.6875
+          },
+          "gap": 2,
+          "icon": 50,
+          "primaryStyle": {
+            "paddingStart": "61px",
+            "paddingEnd": "61px"
+          },
+          "corners": {
+            "inner": "12px",
+            "outer": "68px"
+          }
+        },
+        {
+          "id": "elevated-extraSmall",
+          "primary": {
+            "x": 714,
+            "y": 729.53125,
+            "width": 54.0625,
+            "height": 32,
+            "top": 729.53125,
+            "right": 768.0625,
+            "bottom": 761.53125,
+            "left": 714
+          },
+          "trigger": {
+            "x": 770.0625,
+            "y": 729.53125,
+            "width": 48,
+            "height": 32,
+            "top": 729.53125,
+            "right": 818.0625,
+            "bottom": 761.53125,
+            "left": 770.0625
+          },
+          "gap": 2,
+          "icon": 22,
+          "primaryStyle": {
+            "paddingStart": "11px",
+            "paddingEnd": "9px"
+          },
+          "corners": {
+            "inner": "4px",
+            "outer": "16px"
+          }
+        },
+        {
+          "id": "elevated-small",
+          "primary": {
+            "x": 714,
+            "y": 785.53125,
+            "width": 60.0625,
+            "height": 40,
+            "top": 785.53125,
+            "right": 774.0625,
+            "bottom": 825.53125,
+            "left": 714
+          },
+          "trigger": {
+            "x": 776.0625,
+            "y": 785.53125,
+            "width": 48,
+            "height": 40,
+            "top": 785.53125,
+            "right": 824.0625,
+            "bottom": 825.53125,
+            "left": 776.0625
+          },
+          "gap": 2,
+          "icon": 22,
+          "primaryStyle": {
+            "paddingStart": "15px",
+            "paddingEnd": "11px"
+          },
+          "corners": {
+            "inner": "4px",
+            "outer": "20px"
+          }
+        },
+        {
+          "id": "elevated-medium",
+          "primary": {
+            "x": 714,
+            "y": 849.53125,
+            "width": 84.984375,
+            "height": 56,
+            "top": 849.53125,
+            "right": 798.984375,
+            "bottom": 905.53125,
+            "left": 714
+          },
+          "trigger": {
+            "x": 800.984375,
+            "y": 849.53125,
+            "width": 56,
+            "height": 56,
+            "top": 849.53125,
+            "right": 856.984375,
+            "bottom": 905.53125,
+            "left": 800.984375
+          },
+          "gap": 2,
+          "icon": 26,
+          "primaryStyle": {
+            "paddingStart": "23px",
+            "paddingEnd": "23px"
+          },
+          "corners": {
+            "inner": "4px",
+            "outer": "28px"
+          }
+        },
+        {
+          "id": "elevated-large",
+          "primary": {
+            "x": 714,
+            "y": 929.53125,
+            "width": 149.765625,
+            "height": 96,
+            "top": 929.53125,
+            "right": 863.765625,
+            "bottom": 1025.53125,
+            "left": 714
+          },
+          "trigger": {
+            "x": 865.765625,
+            "y": 929.53125,
+            "width": 96,
+            "height": 96,
+            "top": 929.53125,
+            "right": 961.765625,
+            "bottom": 1025.53125,
+            "left": 865.765625
+          },
+          "gap": 2,
+          "icon": 38,
+          "primaryStyle": {
+            "paddingStart": "46px",
+            "paddingEnd": "46px"
+          },
+          "corners": {
+            "inner": "8px",
+            "outer": "48px"
+          }
+        },
+        {
+          "id": "elevated-extraLarge",
+          "primary": {
+            "x": 714,
+            "y": 1049.53125,
+            "width": 199.6875,
+            "height": 136,
+            "top": 1049.53125,
+            "right": 913.6875,
+            "bottom": 1185.53125,
+            "left": 714
+          },
+          "trigger": {
+            "x": 915.6875,
+            "y": 1049.53125,
+            "width": 136,
+            "height": 136,
+            "top": 1049.53125,
+            "right": 1051.6875,
+            "bottom": 1185.53125,
+            "left": 915.6875
+          },
+          "gap": 2,
+          "icon": 50,
+          "primaryStyle": {
+            "paddingStart": "61px",
+            "paddingEnd": "61px"
+          },
+          "corners": {
+            "inner": "12px",
+            "outer": "68px"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chromium constrained content exploratory",
+      "status": "PASS",
+      "detail": [
+        {
+          "q": "?width=240&long&icon",
+          "group": {
+            "x": 49,
+            "y": 156.46875,
+            "width": 206,
+            "height": 40,
+            "top": 156.46875,
+            "right": 255,
+            "bottom": 196.46875,
+            "left": 49
+          },
+          "primary": {
+            "x": 49,
+            "y": 156.46875,
+            "width": 156,
+            "height": 40,
+            "top": 156.46875,
+            "right": 205,
+            "bottom": 196.46875,
+            "left": 49
+          },
+          "primaryScroll": 241,
+          "primaryClient": 154,
+          "label": {
+            "x": -33.359375,
+            "y": 166.46875,
+            "width": 8.53125,
+            "height": 20,
+            "top": 166.46875,
+            "right": -24.828125,
+            "bottom": 186.46875,
+            "left": -33.359375
+          },
+          "labelScroll": 9,
+          "labelClient": 9,
+          "html": "<div data-testid=\"target\" role=\"group\" aria-label=\"Schedule delivery to all international recipients\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"true\"><button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery to all international recipients</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" aria-label=\"More send options\" data-md3-split-menu-button=\"\" id=\"_r_0_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+        },
+        {
+          "q": "?width=180&long&icon",
+          "group": {
+            "x": 49,
+            "y": 156.46875,
+            "width": 146,
+            "height": 40,
+            "top": 156.46875,
+            "right": 195,
+            "bottom": 196.46875,
+            "left": 49
+          },
+          "primary": {
+            "x": 49,
+            "y": 156.46875,
+            "width": 96,
+            "height": 40,
+            "top": 156.46875,
+            "right": 145,
+            "bottom": 196.46875,
+            "left": 49
+          },
+          "primaryScroll": 211,
+          "primaryClient": 94,
+          "label": {
+            "x": -63.359375,
+            "y": 166.46875,
+            "width": 8.53125,
+            "height": 20,
+            "top": 166.46875,
+            "right": -54.828125,
+            "bottom": 186.46875,
+            "left": -63.359375
+          },
+          "labelScroll": 9,
+          "labelClient": 9,
+          "html": "<div data-testid=\"target\" role=\"group\" aria-label=\"Schedule delivery to all international recipients\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"true\"><button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery to all international recipients</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" aria-label=\"More send options\" data-md3-split-menu-button=\"\" id=\"_r_0_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+        },
+        {
+          "q": "?width=240&long&icon&dir=rtl",
+          "group": {
+            "x": 745,
+            "y": 156.46875,
+            "width": 206,
+            "height": 40,
+            "top": 156.46875,
+            "right": 951,
+            "bottom": 196.46875,
+            "left": 745
+          },
+          "primary": {
+            "x": 795,
+            "y": 156.46875,
+            "width": 156,
+            "height": 40,
+            "top": 156.46875,
+            "right": 951,
+            "bottom": 196.46875,
+            "left": 795
+          },
+          "primaryScroll": 241,
+          "primaryClient": 154,
+          "label": {
+            "x": 1024.828125,
+            "y": 166.46875,
+            "width": 8.53125,
+            "height": 20,
+            "top": 166.46875,
+            "right": 1033.359375,
+            "bottom": 186.46875,
+            "left": 1024.828125
+          },
+          "labelScroll": 9,
+          "labelClient": 9,
+          "html": "<div data-testid=\"target\" dir=\"rtl\" role=\"group\" aria-label=\"Schedule delivery to all international recipients\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"true\"><button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery to all international recipients</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" aria-label=\"More send options\" data-md3-split-menu-button=\"\" id=\"_r_0_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+        },
+        {
+          "q": "?width=240&long&icon&font=2",
+          "group": {
+            "x": 49,
+            "y": 156.46875,
+            "width": 206,
+            "height": 40,
+            "top": 156.46875,
+            "right": 255,
+            "bottom": 196.46875,
+            "left": 49
+          },
+          "primary": {
+            "x": 49,
+            "y": 156.46875,
+            "width": 156,
+            "height": 40,
+            "top": 156.46875,
+            "right": 205,
+            "bottom": 196.46875,
+            "left": 49
+          },
+          "primaryScroll": 387,
+          "primaryClient": 154,
+          "label": {
+            "x": -179.265625,
+            "y": 166.46875,
+            "width": 16.96875,
+            "height": 20,
+            "top": 166.46875,
+            "right": -162.296875,
+            "bottom": 186.46875,
+            "left": -179.265625
+          },
+          "labelScroll": 17,
+          "labelClient": 17,
+          "html": "<div data-testid=\"target\" role=\"group\" aria-label=\"Schedule delivery to all international recipients\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"true\"><button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery to all international recipients</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" aria-label=\"More send options\" data-md3-split-menu-button=\"\" id=\"_r_0_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+        }
+      ]
+    },
+    {
+      "name": "Chromium viewport edge hidden transform scroll resize",
+      "status": "PASS",
+      "detail": [
+        {
+          "q": "?edge&longmenu",
+          "before": {
+            "x": 803,
+            "y": 271,
+            "width": 171.703125,
+            "height": 480,
+            "top": 271,
+            "right": 974.703125,
+            "bottom": 751,
+            "left": 803
+          },
+          "hit": {
+            "box": {
+              "x": 807,
+              "y": 275,
+              "width": 163.703125,
+              "height": 48,
+              "top": 275,
+              "right": 970.703125,
+              "bottom": 323,
+              "left": 807
+            },
+            "hit": true
+          },
+          "compact": {
+            "x": 123,
+            "y": 8,
+            "width": 171.703125,
+            "height": 403,
+            "top": 8,
+            "right": 294.703125,
+            "bottom": 411,
+            "left": 123
+          }
+        },
+        {
+          "q": "?hidden&transform",
+          "before": {
+            "x": 111,
+            "y": 200,
+            "width": 171.59375,
+            "height": 206,
+            "top": 200,
+            "right": 282.59375,
+            "bottom": 406,
+            "left": 111
+          },
+          "hit": {
+            "box": {
+              "x": 115,
+              "y": 204,
+              "width": 163.59375,
+              "height": 48,
+              "top": 204,
+              "right": 278.59375,
+              "bottom": 252,
+              "left": 115
+            },
+            "hit": true
+          },
+          "compact": {
+            "x": 111,
+            "y": 37,
+            "width": 171.59375,
+            "height": 206,
+            "top": 37,
+            "right": 282.59375,
+            "bottom": 243,
+            "left": 111
+          }
+        },
+        {
+          "q": "?scroll&transform",
+          "before": {
+            "x": 111,
+            "y": 200,
+            "width": 171.59375,
+            "height": 206,
+            "top": 200,
+            "right": 282.59375,
+            "bottom": 406,
+            "left": 111
+          },
+          "hit": {
+            "box": {
+              "x": 115,
+              "y": 204,
+              "width": 163.59375,
+              "height": 48,
+              "top": 204,
+              "right": 278.59375,
+              "bottom": 252,
+              "left": 115
+            },
+            "hit": true
+          },
+          "compact": {
+            "x": 111,
+            "y": 37,
+            "width": 171.59375,
+            "height": 206,
+            "top": 37,
+            "right": 282.59375,
+            "bottom": 243,
+            "left": 111
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chromium accessibility light dark open forced colors",
+      "status": "FAIL",
+      "error": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  -   1\n+ Received  + 113\n\n- Array []\n+ Array [\n+   Object {\n+     \"description\": \"Ensure all page content is contained by landmarks\",\n+     \"help\": \"All page content should be contained by landmarks\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/region?application=playwright\",\n+     \"id\": \"region\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": Object {\n+               \"isIframe\": false,\n+             },\n+             \"id\": \"region\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"Some page content is not contained by landmarks\",\n+             \"relatedNodes\": Array [],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   Some page content is not contained by landmarks\",\n+         \"html\": \"<div data-side=\\\"bottom\\\" data-align=\\\"start\\\" tabindex=\\\"-1\\\" data-base-ui-focusab...=\\\"\\\" id=\\\"base-ui-_r_2_\\\" role=\\\"menu\\\" data-testid=\\\"target-menu\\\" aria-label=\\\"Send actions\\\" dir=\\\"ltr\\\" data-md3-menu=\\\"\\\" data-nested=\\\"false\\\" data-rootownerid=\\\"base-ui-_r_1_\\\" class=\\\"m1ry8u9i m38ehex\\\" data-variant=\\\"standard\\\" ...>\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"#base-ui-_r_2_\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.keyboard\",\n+       \"best-practice\",\n+       \"RGAAv4\",\n+       \"RGAA-9.2.1\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure all page content is contained by landmarks\",\n+     \"help\": \"All page content should be contained by landmarks\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/region?application=playwright\",\n+     \"id\": \"region\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": Object {\n+               \"isIframe\": false,\n+             },\n+             \"id\": \"region\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"Some page content is not contained by landmarks\",\n+             \"relatedNodes\": Array [],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   Some page content is not contained by landmarks\",\n+         \"html\": \"<div data-side=\\\"bottom\\\" data-align=\\\"start\\\" tabindex=\\\"-1\\\" data-base-ui-focusab...=\\\"\\\" id=\\\"base-ui-_r_2_\\\" role=\\\"menu\\\" data-testid=\\\"target-menu\\\" aria-label=\\\"Send actions\\\" dir=\\\"ltr\\\" data-md3-menu=\\\"\\\" data-nested=\\\"false\\\" data-rootownerid=\\\"base-ui-_r_1_\\\" class=\\\"m1ry8u9i m38ehex\\\" data-variant=\\\"standard\\\" ...>\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"#base-ui-_r_2_\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.keyboard\",\n+       \"best-practice\",\n+       \"RGAAv4\",\n+       \"RGAA-9.2.1\",\n+     ],\n+   },\n+   Object {\n+     \"description\": \"Ensure all page content is contained by landmarks\",\n+     \"help\": \"All page content should be contained by landmarks\",\n+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/region?application=playwright\",\n+     \"id\": \"region\",\n+     \"impact\": \"moderate\",\n+     \"nodes\": Array [\n+       Object {\n+         \"all\": Array [],\n+         \"any\": Array [\n+           Object {\n+             \"data\": Object {\n+               \"isIframe\": false,\n+             },\n+             \"id\": \"region\",\n+             \"impact\": \"moderate\",\n+             \"message\": \"Some page content is not contained by landmarks\",\n+             \"relatedNodes\": Array [],\n+           },\n+         ],\n+         \"failureSummary\": \"Fix any of the following:\n+   Some page content is not contained by landmarks\",\n+         \"html\": \"<div data-side=\\\"bottom\\\" data-align=\\\"start\\\" tabindex=\\\"-1\\\" data-base-ui-focusab...=\\\"\\\" id=\\\"base-ui-_r_2_\\\" role=\\\"menu\\\" data-testid=\\\"target-menu\\\" aria-label=\\\"Send actions\\\" dir=\\\"ltr\\\" data-md3-menu=\\\"\\\" data-nested=\\\"false\\\" data-rootownerid=\\\"base-ui-_r_1_\\\" class=\\\"m1ry8u9i m38ehex\\\" data-variant=\\\"standard\\\" ...>\",\n+         \"impact\": \"moderate\",\n+         \"none\": Array [],\n+         \"target\": Array [\n+           \"#base-ui-_r_2_\",\n+         ],\n+       },\n+     ],\n+     \"tags\": Array [\n+       \"cat.keyboard\",\n+       \"best-practice\",\n+       \"RGAAv4\",\n+       \"RGAA-9.2.1\",\n+     ],\n+   },\n+ ]\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toEqual (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/audit.mjs:45:879\n    at async check (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/audit.mjs:11:47)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/audit.mjs:45:3"
+    },
+    {
+      "name": "Chromium normal motion spatial actual rectangles",
+      "status": "FAIL",
+      "error": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  -   1\n+ Received  + 284\n\n- Array []\n+ Array [\n+   Object {\n+     \"excess\": 4.464752197265625,\n+     \"rule\": \"menu-top-gap\",\n+     \"time\": 156.89999997615814,\n+     \"value\": -0.464752197265625,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 156.89999997615814,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 4.464752197265625,\n+     \"rule\": \"menu-top-gap\",\n+     \"time\": 173.60000002384186,\n+     \"value\": -0.464752197265625,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 173.60000002384186,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 4.09796142578125,\n+     \"rule\": \"menu-top-gap\",\n+     \"time\": 190.5,\n+     \"value\": -0.09796142578125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 190.5,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 3.2885894775390625,\n+     \"rule\": \"menu-top-gap\",\n+     \"time\": 207.10000002384186,\n+     \"value\": 0.7114105224609375,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 207.10000002384186,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 2.3563232421875,\n+     \"rule\": \"menu-top-gap\",\n+     \"time\": 223.30000001192093,\n+     \"value\": 1.6436767578125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 223.30000001192093,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 1.5209808349609375,\n+     \"rule\": \"menu-top-gap\",\n+     \"time\": 240.69999998807907,\n+     \"value\": 2.4790191650390625,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 240.69999998807907,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 0.8651885986328125,\n+     \"rule\": \"menu-top-gap\",\n+     \"time\": 256.69999998807907,\n+     \"value\": 3.1348114013671875,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 256.69999998807907,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 273.69999998807907,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 290.39999997615814,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 307.19999998807907,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 323.30000001192093,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 340.5,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 357.10000002384186,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 373.69999998807907,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 390,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 407.10000002384186,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 423.89999997615814,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 440.5,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 0.5024261474609375,\n+     \"rule\": \"menu-top-gap\",\n+     \"time\": 456.60000002384186,\n+     \"value\": 3.4975738525390625,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 456.60000002384186,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 473.80000001192093,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 490.80000001192093,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 507.10000002384186,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 524.1999999880791,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 540.6999999880791,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 556.1999999880791,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 573.3000000119209,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 589.3999999761581,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 606.6999999880791,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 623.3000000119209,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 640,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 656.1000000238419,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 673.3000000119209,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 689.3999999761581,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 706.6000000238419,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 722.6999999880791,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 740,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 756.6000000238419,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 773.3999999761581,\n+     \"value\": 123.53125,\n+   },\n+   Object {\n+     \"excess\": 123.53125,\n+     \"rule\": \"menu-anchor-end\",\n+     \"time\": 780.1000000238419,\n+     \"value\": 123.53125,\n+   },\n+ ]\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toEqual (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/audit.mjs:46:2042\n    at async check (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/audit.mjs:11:47)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/audit.mjs:46:3"
+    },
+    {
+      "name": "Chromium reduced motion and rapid interruption",
+      "status": "FAIL",
+      "error": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"true\"\nReceived: \"false\"\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toBe (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/audit.mjs:47:528\n    at async check (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/audit.mjs:11:47)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/audit.mjs:47:3"
+    },
+    {
+      "name": "Chromium 48px actual fringe hit area",
+      "status": "PASS",
+      "detail": [
+        {
+          "size": "extraSmall",
+          "role": "primary",
+          "point": {
+            "x": 76.03125,
+            "y": 149.46875
+          },
+          "box": {
+            "x": 49,
+            "y": 156.46875,
+            "width": 54.0625,
+            "height": 32,
+            "top": 156.46875,
+            "right": 103.0625,
+            "bottom": 188.46875,
+            "left": 49
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closest": "primary",
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"extraSmall\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send</span></button>"
+          },
+          "events": [
+            {
+              "time": 98.5,
+              "type": "primary"
+            }
+          ]
+        },
+        {
+          "size": "extraSmall",
+          "role": "trigger",
+          "point": {
+            "x": 129.0625,
+            "y": 149.46875
+          },
+          "box": {
+            "x": 105.0625,
+            "y": 156.46875,
+            "width": 48,
+            "height": 32,
+            "top": 156.46875,
+            "right": 153.0625,
+            "bottom": 188.46875,
+            "left": 105.0625
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closest": "primary",
+            "html": "<button type=\"button\" tabindex=\"0\" aria-label=\"More send options\" data-md3-split-menu-button=\"\" id=\"_r_0_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"extraSmall\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button>"
+          },
+          "events": [
+            {
+              "time": 98.5,
+              "type": "primary"
+            },
+            {
+              "time": 136,
+              "type": "open",
+              "open": true,
+              "event": "mousedown"
+            }
+          ]
+        },
+        {
+          "size": "small",
+          "role": "primary",
+          "point": {
+            "x": 79.03125,
+            "y": 153.46875
+          },
+          "box": {
+            "x": 49,
+            "y": 156.46875,
+            "width": 60.0625,
+            "height": 40,
+            "top": 156.46875,
+            "right": 109.0625,
+            "bottom": 196.46875,
+            "left": 49
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closest": "primary",
+            "html": "<button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\">Send</span></button>"
+          },
+          "events": [
+            {
+              "time": 92.09999996423721,
+              "type": "primary"
+            }
+          ]
+        },
+        {
+          "size": "small",
+          "role": "trigger",
+          "point": {
+            "x": 135.0625,
+            "y": 153.46875
+          },
+          "box": {
+            "x": 111.0625,
+            "y": 156.46875,
+            "width": 48,
+            "height": 40,
+            "top": 156.46875,
+            "right": 159.0625,
+            "bottom": 196.46875,
+            "left": 111.0625
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "closest": "primary",
+            "html": "<button type=\"button\" tabindex=\"0\" aria-label=\"More send options\" data-md3-split-menu-button=\"\" id=\"_r_0_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button>"
+          },
+          "events": [
+            {
+              "time": 92.09999996423721,
+              "type": "primary"
+            },
+            {
+              "time": 128.19999998807907,
+              "type": "open",
+              "open": true,
+              "event": "mousedown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chromium production SSR hydration and streaming",
+      "status": "PASS",
+      "detail": {
+        "serverButtons": 2,
+        "hydratedCount": 1,
+        "streamedFocus": {
+          "text": "Streamed split action",
+          "label": null,
+          "role": "menuitem",
+          "id": "base-ui-_r_b_"
+        }
+      }
+    },
+    {
+      "name": "firefox action ownership keyboard focus",
+      "status": "PASS",
+      "detail": {
+        "events": [
+          {
+            "time": 442,
+            "type": "primary"
+          },
+          {
+            "time": 458,
+            "type": "primary"
+          },
+          {
+            "time": 462,
+            "type": "open",
+            "open": true,
+            "event": "keydown"
+          },
+          {
+            "time": 1035,
+            "type": "close",
+            "reason": "escapeKeyDown",
+            "event": "keydown"
+          },
+          {
+            "time": 1035,
+            "type": "open",
+            "open": false,
+            "event": "keydown"
+          },
+          {
+            "time": 1853,
+            "type": "open",
+            "open": true,
+            "event": "keydown"
+          },
+          {
+            "time": 2512,
+            "type": "close",
+            "reason": "escapeKeyDown",
+            "event": "keydown"
+          },
+          {
+            "time": 2512,
+            "type": "open",
+            "open": false,
+            "event": "keydown"
+          },
+          {
+            "time": 3320,
+            "type": "open",
+            "open": true,
+            "event": "click"
+          },
+          {
+            "time": 3855,
+            "type": "close",
+            "reason": "focusOut",
+            "event": "focusin"
+          },
+          {
+            "time": 3855,
+            "type": "open",
+            "open": false,
+            "event": "focusin"
+          }
+        ],
+        "focus": {
+          "text": "Neighbor action",
+          "label": null,
+          "role": null,
+          "id": "neighbor"
+        }
+      }
+    },
+    {
+      "name": "firefox native form refs",
+      "status": "PASS",
+      "detail": {
+        "events": [
+          {
+            "time": 287,
+            "type": "primary"
+          },
+          {
+            "time": 289,
+            "type": "submit",
+            "data": {
+              "intent": "send"
+            }
+          },
+          {
+            "time": 325,
+            "type": "open",
+            "open": true,
+            "event": "mousedown"
+          },
+          {
+            "time": 522,
+            "type": "schedule"
+          },
+          {
+            "time": 522,
+            "type": "close",
+            "reason": "itemClick",
+            "event": "click"
+          },
+          {
+            "time": 522,
+            "type": "open",
+            "open": false,
+            "event": "click"
+          }
+        ],
+        "refs": {
+          "target-primary": "BUTTON",
+          "target-trigger": "BUTTON",
+          "target-group": "DIV",
+          "target-menu": "DIV"
+        }
+      }
+    },
+    {
+      "name": "firefox controlled and cancelable menu",
+      "status": "FAIL",
+      "error": "Error: expect(received).toHaveLength(expected)\n\nExpected length: 1\nReceived length: 0\nReceived array:  []\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toHaveLength (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/audit.mjs:34:213\n    at async check (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/audit.mjs:11:47)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/audit.mjs:33:2"
+    },
+    {
+      "name": "firefox unavailable and independent halves",
+      "status": "PASS",
+      "detail": [
+        {
+          "q": "?disabled",
+          "primary": true,
+          "trailing": true,
+          "busy": null
+        },
+        {
+          "q": "?loading",
+          "primary": true,
+          "trailing": true,
+          "busy": "true"
+        },
+        {
+          "q": "?half=primary",
+          "primary": true,
+          "trailing": false,
+          "busy": null
+        },
+        {
+          "q": "?half=trailing",
+          "primary": false,
+          "trailing": true,
+          "busy": null
+        }
+      ]
+    },
+    {
+      "name": "firefox RTL keyboard order and submenu",
+      "status": "PASS",
+      "detail": {
+        "primary": {
+          "x": 860.4833374023438,
+          "y": 160.46665954589844,
+          "width": 90.51666259765625,
+          "height": 40,
+          "top": 160.46665954589844,
+          "right": 951,
+          "bottom": 200.46665954589844,
+          "left": 860.4833374023438
+        },
+        "trailing": {
+          "x": 810.4833374023438,
+          "y": 160.46665954589844,
+          "width": 48,
+          "height": 40,
+          "top": 160.46665954589844,
+          "right": 858.4833374023438,
+          "bottom": 200.46665954589844,
+          "left": 810.4833374023438
+        },
+        "focus": {
+          "text": "",
+          "label": "More send options",
+          "role": null,
+          "id": "_r_0_"
+        }
+      }
+    },
+    {
+      "name": "firefox nested Dialog menu focus",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 302,
+          "type": "open",
+          "open": true,
+          "event": "keydown"
+        },
+        {
+          "time": 844,
+          "type": "close",
+          "reason": "escapeKeyDown",
+          "event": "keydown"
+        },
+        {
+          "time": 844,
+          "type": "open",
+          "open": false,
+          "event": "keydown"
+        },
+        {
+          "time": 1666,
+          "type": "dialog-close",
+          "reason": "escapeKeyDown"
+        }
+      ]
+    },
+    {
+      "name": "webkit action ownership keyboard focus",
+      "status": "PASS",
+      "detail": {
+        "events": [
+          {
+            "time": 443,
+            "type": "primary"
+          },
+          {
+            "time": 455,
+            "type": "primary"
+          },
+          {
+            "time": 458,
+            "type": "open",
+            "open": true,
+            "event": "keydown"
+          },
+          {
+            "time": 1107,
+            "type": "close",
+            "reason": "escapeKeyDown",
+            "event": "keydown"
+          },
+          {
+            "time": 1107,
+            "type": "open",
+            "open": false,
+            "event": "keydown"
+          },
+          {
+            "time": 1915,
+            "type": "open",
+            "open": true,
+            "event": "keydown"
+          },
+          {
+            "time": 2497,
+            "type": "close",
+            "reason": "escapeKeyDown",
+            "event": "keydown"
+          },
+          {
+            "time": 2497,
+            "type": "open",
+            "open": false,
+            "event": "keydown"
+          },
+          {
+            "time": 3308,
+            "type": "open",
+            "open": true,
+            "event": "click"
+          },
+          {
+            "time": 3829,
+            "type": "close",
+            "reason": "focusOut",
+            "event": "focusin"
+          },
+          {
+            "time": 3829,
+            "type": "open",
+            "open": false,
+            "event": "focusin"
+          }
+        ],
+        "focus": {
+          "text": "Neighbor action",
+          "label": null,
+          "role": null,
+          "id": "neighbor"
+        }
+      }
+    },
+    {
+      "name": "webkit native form refs",
+      "status": "PASS",
+      "detail": {
+        "events": [
+          {
+            "time": 243,
+            "type": "primary"
+          },
+          {
+            "time": 244,
+            "type": "submit",
+            "data": {
+              "intent": "send"
+            }
+          },
+          {
+            "time": 300,
+            "type": "open",
+            "open": true,
+            "event": "mousedown"
+          },
+          {
+            "time": 1198,
+            "type": "schedule"
+          },
+          {
+            "time": 1198,
+            "type": "close",
+            "reason": "itemClick",
+            "event": "click"
+          },
+          {
+            "time": 1198,
+            "type": "open",
+            "open": false,
+            "event": "click"
+          }
+        ],
+        "refs": {
+          "target-primary": "BUTTON",
+          "target-trigger": "BUTTON",
+          "target-group": "DIV",
+          "target-menu": "DIV"
+        }
+      }
+    },
+    {
+      "name": "webkit controlled and cancelable menu",
+      "status": "FAIL",
+      "error": "Error: expect(received).toHaveLength(expected)\n\nExpected length: 1\nReceived length: 0\nReceived array:  []\n    at captureRawStack (/Users/abriginets/react-md3e/node_modules/playwright-core/lib/coreBundle.js:9282:17)\n    at callMatcherAsStep (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13316:57)\n    at Object.toHaveLength (/Users/abriginets/react-md3e/node_modules/playwright/lib/matchers/expect.js:13308:23)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/audit.mjs:34:213\n    at async check (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/audit.mjs:11:47)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/split-button/audit.mjs:33:2"
+    },
+    {
+      "name": "webkit unavailable and independent halves",
+      "status": "PASS",
+      "detail": [
+        {
+          "q": "?disabled",
+          "primary": true,
+          "trailing": true,
+          "busy": null
+        },
+        {
+          "q": "?loading",
+          "primary": true,
+          "trailing": true,
+          "busy": "true"
+        },
+        {
+          "q": "?half=primary",
+          "primary": true,
+          "trailing": false,
+          "busy": null
+        },
+        {
+          "q": "?half=trailing",
+          "primary": false,
+          "trailing": true,
+          "busy": null
+        }
+      ]
+    },
+    {
+      "name": "webkit RTL keyboard order and submenu",
+      "status": "PASS",
+      "detail": {
+        "primary": {
+          "x": 847.5625,
+          "y": 153.46875,
+          "width": 103.4375,
+          "height": 40,
+          "top": 153.46875,
+          "right": 951,
+          "bottom": 193.46875,
+          "left": 847.5625
+        },
+        "trailing": {
+          "x": 797.5625,
+          "y": 153.46875,
+          "width": 48,
+          "height": 40,
+          "top": 153.46875,
+          "right": 845.5625,
+          "bottom": 193.46875,
+          "left": 797.5625
+        },
+        "focus": {
+          "text": "",
+          "label": "More send options",
+          "role": null,
+          "id": "_r_0_"
+        }
+      }
+    },
+    {
+      "name": "webkit nested Dialog menu focus",
+      "status": "PASS",
+      "detail": [
+        {
+          "time": 276,
+          "type": "open",
+          "open": true,
+          "event": "keydown"
+        },
+        {
+          "time": 826,
+          "type": "close",
+          "reason": "escapeKeyDown",
+          "event": "keydown"
+        },
+        {
+          "time": 826,
+          "type": "open",
+          "open": false,
+          "event": "keydown"
+        },
+        {
+          "time": 1621,
+          "type": "dialog-close",
+          "reason": "escapeKeyDown"
+        }
+      ]
+    },
+    {
+      "name": "Chromium emulated touch small pair",
+      "status": "PASS",
+      "detail": {
+        "pointer": true,
+        "events": [
+          {
+            "time": 259.30000001192093,
+            "type": "primary"
+          },
+          {
+            "time": 329.30000001192093,
+            "type": "open",
+            "open": true,
+            "event": "mousedown"
+          },
+          {
+            "time": 600.3000000119209,
+            "type": "schedule"
+          },
+          {
+            "time": 600.4000000357628,
+            "type": "close",
+            "reason": "itemClick",
+            "event": "click"
+          },
+          {
+            "time": 600.4000000357628,
+            "type": "open",
+            "open": false,
+            "event": "click"
+          }
+        ]
+      }
+    }
+  ],
+  "console": [],
+  "geometry": [
+    {
+      "id": "filled-extraSmall",
+      "primary": {
+        "x": 52,
+        "y": 152,
+        "width": 54.0625,
+        "height": 32,
+        "top": 152,
+        "right": 106.0625,
+        "bottom": 184,
+        "left": 52
+      },
+      "trigger": {
+        "x": 108.0625,
+        "y": 152,
+        "width": 48,
+        "height": 32,
+        "top": 152,
+        "right": 156.0625,
+        "bottom": 184,
+        "left": 108.0625
+      },
+      "gap": 2,
+      "icon": 22,
+      "primaryStyle": {
+        "paddingStart": "11px",
+        "paddingEnd": "9px"
+      },
+      "corners": {
+        "inner": "4px",
+        "outer": "16px"
+      }
+    },
+    {
+      "id": "filled-small",
+      "primary": {
+        "x": 52,
+        "y": 208,
+        "width": 60.0625,
+        "height": 40,
+        "top": 208,
+        "right": 112.0625,
+        "bottom": 248,
+        "left": 52
+      },
+      "trigger": {
+        "x": 114.0625,
+        "y": 208,
+        "width": 48,
+        "height": 40,
+        "top": 208,
+        "right": 162.0625,
+        "bottom": 248,
+        "left": 114.0625
+      },
+      "gap": 2,
+      "icon": 22,
+      "primaryStyle": {
+        "paddingStart": "15px",
+        "paddingEnd": "11px"
+      },
+      "corners": {
+        "inner": "4px",
+        "outer": "20px"
+      }
+    },
+    {
+      "id": "filled-medium",
+      "primary": {
+        "x": 52,
+        "y": 272,
+        "width": 84.984375,
+        "height": 56,
+        "top": 272,
+        "right": 136.984375,
+        "bottom": 328,
+        "left": 52
+      },
+      "trigger": {
+        "x": 138.984375,
+        "y": 272,
+        "width": 56,
+        "height": 56,
+        "top": 272,
+        "right": 194.984375,
+        "bottom": 328,
+        "left": 138.984375
+      },
+      "gap": 2,
+      "icon": 26,
+      "primaryStyle": {
+        "paddingStart": "23px",
+        "paddingEnd": "23px"
+      },
+      "corners": {
+        "inner": "4px",
+        "outer": "28px"
+      }
+    },
+    {
+      "id": "filled-large",
+      "primary": {
+        "x": 52,
+        "y": 352,
+        "width": 149.765625,
+        "height": 96,
+        "top": 352,
+        "right": 201.765625,
+        "bottom": 448,
+        "left": 52
+      },
+      "trigger": {
+        "x": 203.765625,
+        "y": 352,
+        "width": 96,
+        "height": 96,
+        "top": 352,
+        "right": 299.765625,
+        "bottom": 448,
+        "left": 203.765625
+      },
+      "gap": 2,
+      "icon": 38,
+      "primaryStyle": {
+        "paddingStart": "46px",
+        "paddingEnd": "46px"
+      },
+      "corners": {
+        "inner": "8px",
+        "outer": "48px"
+      }
+    },
+    {
+      "id": "filled-extraLarge",
+      "primary": {
+        "x": 52,
+        "y": 472,
+        "width": 199.6875,
+        "height": 136,
+        "top": 472,
+        "right": 251.6875,
+        "bottom": 608,
+        "left": 52
+      },
+      "trigger": {
+        "x": 253.6875,
+        "y": 472,
+        "width": 136,
+        "height": 136,
+        "top": 472,
+        "right": 389.6875,
+        "bottom": 608,
+        "left": 253.6875
+      },
+      "gap": 2,
+      "icon": 50,
+      "primaryStyle": {
+        "paddingStart": "61px",
+        "paddingEnd": "61px"
+      },
+      "corners": {
+        "inner": "12px",
+        "outer": "68px"
+      }
+    },
+    {
+      "id": "tonal-extraSmall",
+      "primary": {
+        "x": 714,
+        "y": 152,
+        "width": 54.0625,
+        "height": 32,
+        "top": 152,
+        "right": 768.0625,
+        "bottom": 184,
+        "left": 714
+      },
+      "trigger": {
+        "x": 770.0625,
+        "y": 152,
+        "width": 48,
+        "height": 32,
+        "top": 152,
+        "right": 818.0625,
+        "bottom": 184,
+        "left": 770.0625
+      },
+      "gap": 2,
+      "icon": 22,
+      "primaryStyle": {
+        "paddingStart": "11px",
+        "paddingEnd": "9px"
+      },
+      "corners": {
+        "inner": "4px",
+        "outer": "16px"
+      }
+    },
+    {
+      "id": "tonal-small",
+      "primary": {
+        "x": 714,
+        "y": 208,
+        "width": 60.0625,
+        "height": 40,
+        "top": 208,
+        "right": 774.0625,
+        "bottom": 248,
+        "left": 714
+      },
+      "trigger": {
+        "x": 776.0625,
+        "y": 208,
+        "width": 48,
+        "height": 40,
+        "top": 208,
+        "right": 824.0625,
+        "bottom": 248,
+        "left": 776.0625
+      },
+      "gap": 2,
+      "icon": 22,
+      "primaryStyle": {
+        "paddingStart": "15px",
+        "paddingEnd": "11px"
+      },
+      "corners": {
+        "inner": "4px",
+        "outer": "20px"
+      }
+    },
+    {
+      "id": "tonal-medium",
+      "primary": {
+        "x": 714,
+        "y": 272,
+        "width": 84.984375,
+        "height": 56,
+        "top": 272,
+        "right": 798.984375,
+        "bottom": 328,
+        "left": 714
+      },
+      "trigger": {
+        "x": 800.984375,
+        "y": 272,
+        "width": 56,
+        "height": 56,
+        "top": 272,
+        "right": 856.984375,
+        "bottom": 328,
+        "left": 800.984375
+      },
+      "gap": 2,
+      "icon": 26,
+      "primaryStyle": {
+        "paddingStart": "23px",
+        "paddingEnd": "23px"
+      },
+      "corners": {
+        "inner": "4px",
+        "outer": "28px"
+      }
+    },
+    {
+      "id": "tonal-large",
+      "primary": {
+        "x": 714,
+        "y": 352,
+        "width": 149.765625,
+        "height": 96,
+        "top": 352,
+        "right": 863.765625,
+        "bottom": 448,
+        "left": 714
+      },
+      "trigger": {
+        "x": 865.765625,
+        "y": 352,
+        "width": 96,
+        "height": 96,
+        "top": 352,
+        "right": 961.765625,
+        "bottom": 448,
+        "left": 865.765625
+      },
+      "gap": 2,
+      "icon": 38,
+      "primaryStyle": {
+        "paddingStart": "46px",
+        "paddingEnd": "46px"
+      },
+      "corners": {
+        "inner": "8px",
+        "outer": "48px"
+      }
+    },
+    {
+      "id": "tonal-extraLarge",
+      "primary": {
+        "x": 714,
+        "y": 472,
+        "width": 199.6875,
+        "height": 136,
+        "top": 472,
+        "right": 913.6875,
+        "bottom": 608,
+        "left": 714
+      },
+      "trigger": {
+        "x": 915.6875,
+        "y": 472,
+        "width": 136,
+        "height": 136,
+        "top": 472,
+        "right": 1051.6875,
+        "bottom": 608,
+        "left": 915.6875
+      },
+      "gap": 2,
+      "icon": 50,
+      "primaryStyle": {
+        "paddingStart": "61px",
+        "paddingEnd": "61px"
+      },
+      "corners": {
+        "inner": "12px",
+        "outer": "68px"
+      }
+    },
+    {
+      "id": "outlined-extraSmall",
+      "primary": {
+        "x": 52,
+        "y": 729.53125,
+        "width": 54.0625,
+        "height": 32,
+        "top": 729.53125,
+        "right": 106.0625,
+        "bottom": 761.53125,
+        "left": 52
+      },
+      "trigger": {
+        "x": 108.0625,
+        "y": 729.53125,
+        "width": 48,
+        "height": 32,
+        "top": 729.53125,
+        "right": 156.0625,
+        "bottom": 761.53125,
+        "left": 108.0625
+      },
+      "gap": 2,
+      "icon": 22,
+      "primaryStyle": {
+        "paddingStart": "11px",
+        "paddingEnd": "9px"
+      },
+      "corners": {
+        "inner": "4px",
+        "outer": "16px"
+      }
+    },
+    {
+      "id": "outlined-small",
+      "primary": {
+        "x": 52,
+        "y": 785.53125,
+        "width": 60.0625,
+        "height": 40,
+        "top": 785.53125,
+        "right": 112.0625,
+        "bottom": 825.53125,
+        "left": 52
+      },
+      "trigger": {
+        "x": 114.0625,
+        "y": 785.53125,
+        "width": 48,
+        "height": 40,
+        "top": 785.53125,
+        "right": 162.0625,
+        "bottom": 825.53125,
+        "left": 114.0625
+      },
+      "gap": 2,
+      "icon": 22,
+      "primaryStyle": {
+        "paddingStart": "15px",
+        "paddingEnd": "11px"
+      },
+      "corners": {
+        "inner": "4px",
+        "outer": "20px"
+      }
+    },
+    {
+      "id": "outlined-medium",
+      "primary": {
+        "x": 52,
+        "y": 849.53125,
+        "width": 84.984375,
+        "height": 56,
+        "top": 849.53125,
+        "right": 136.984375,
+        "bottom": 905.53125,
+        "left": 52
+      },
+      "trigger": {
+        "x": 138.984375,
+        "y": 849.53125,
+        "width": 56,
+        "height": 56,
+        "top": 849.53125,
+        "right": 194.984375,
+        "bottom": 905.53125,
+        "left": 138.984375
+      },
+      "gap": 2,
+      "icon": 26,
+      "primaryStyle": {
+        "paddingStart": "23px",
+        "paddingEnd": "23px"
+      },
+      "corners": {
+        "inner": "4px",
+        "outer": "28px"
+      }
+    },
+    {
+      "id": "outlined-large",
+      "primary": {
+        "x": 52,
+        "y": 929.53125,
+        "width": 149.765625,
+        "height": 96,
+        "top": 929.53125,
+        "right": 201.765625,
+        "bottom": 1025.53125,
+        "left": 52
+      },
+      "trigger": {
+        "x": 203.765625,
+        "y": 929.53125,
+        "width": 96,
+        "height": 96,
+        "top": 929.53125,
+        "right": 299.765625,
+        "bottom": 1025.53125,
+        "left": 203.765625
+      },
+      "gap": 2,
+      "icon": 38,
+      "primaryStyle": {
+        "paddingStart": "46px",
+        "paddingEnd": "46px"
+      },
+      "corners": {
+        "inner": "8px",
+        "outer": "48px"
+      }
+    },
+    {
+      "id": "outlined-extraLarge",
+      "primary": {
+        "x": 52,
+        "y": 1049.53125,
+        "width": 199.6875,
+        "height": 136,
+        "top": 1049.53125,
+        "right": 251.6875,
+        "bottom": 1185.53125,
+        "left": 52
+      },
+      "trigger": {
+        "x": 253.6875,
+        "y": 1049.53125,
+        "width": 136,
+        "height": 136,
+        "top": 1049.53125,
+        "right": 389.6875,
+        "bottom": 1185.53125,
+        "left": 253.6875
+      },
+      "gap": 2,
+      "icon": 50,
+      "primaryStyle": {
+        "paddingStart": "61px",
+        "paddingEnd": "61px"
+      },
+      "corners": {
+        "inner": "12px",
+        "outer": "68px"
+      }
+    },
+    {
+      "id": "elevated-extraSmall",
+      "primary": {
+        "x": 714,
+        "y": 729.53125,
+        "width": 54.0625,
+        "height": 32,
+        "top": 729.53125,
+        "right": 768.0625,
+        "bottom": 761.53125,
+        "left": 714
+      },
+      "trigger": {
+        "x": 770.0625,
+        "y": 729.53125,
+        "width": 48,
+        "height": 32,
+        "top": 729.53125,
+        "right": 818.0625,
+        "bottom": 761.53125,
+        "left": 770.0625
+      },
+      "gap": 2,
+      "icon": 22,
+      "primaryStyle": {
+        "paddingStart": "11px",
+        "paddingEnd": "9px"
+      },
+      "corners": {
+        "inner": "4px",
+        "outer": "16px"
+      }
+    },
+    {
+      "id": "elevated-small",
+      "primary": {
+        "x": 714,
+        "y": 785.53125,
+        "width": 60.0625,
+        "height": 40,
+        "top": 785.53125,
+        "right": 774.0625,
+        "bottom": 825.53125,
+        "left": 714
+      },
+      "trigger": {
+        "x": 776.0625,
+        "y": 785.53125,
+        "width": 48,
+        "height": 40,
+        "top": 785.53125,
+        "right": 824.0625,
+        "bottom": 825.53125,
+        "left": 776.0625
+      },
+      "gap": 2,
+      "icon": 22,
+      "primaryStyle": {
+        "paddingStart": "15px",
+        "paddingEnd": "11px"
+      },
+      "corners": {
+        "inner": "4px",
+        "outer": "20px"
+      }
+    },
+    {
+      "id": "elevated-medium",
+      "primary": {
+        "x": 714,
+        "y": 849.53125,
+        "width": 84.984375,
+        "height": 56,
+        "top": 849.53125,
+        "right": 798.984375,
+        "bottom": 905.53125,
+        "left": 714
+      },
+      "trigger": {
+        "x": 800.984375,
+        "y": 849.53125,
+        "width": 56,
+        "height": 56,
+        "top": 849.53125,
+        "right": 856.984375,
+        "bottom": 905.53125,
+        "left": 800.984375
+      },
+      "gap": 2,
+      "icon": 26,
+      "primaryStyle": {
+        "paddingStart": "23px",
+        "paddingEnd": "23px"
+      },
+      "corners": {
+        "inner": "4px",
+        "outer": "28px"
+      }
+    },
+    {
+      "id": "elevated-large",
+      "primary": {
+        "x": 714,
+        "y": 929.53125,
+        "width": 149.765625,
+        "height": 96,
+        "top": 929.53125,
+        "right": 863.765625,
+        "bottom": 1025.53125,
+        "left": 714
+      },
+      "trigger": {
+        "x": 865.765625,
+        "y": 929.53125,
+        "width": 96,
+        "height": 96,
+        "top": 929.53125,
+        "right": 961.765625,
+        "bottom": 1025.53125,
+        "left": 865.765625
+      },
+      "gap": 2,
+      "icon": 38,
+      "primaryStyle": {
+        "paddingStart": "46px",
+        "paddingEnd": "46px"
+      },
+      "corners": {
+        "inner": "8px",
+        "outer": "48px"
+      }
+    },
+    {
+      "id": "elevated-extraLarge",
+      "primary": {
+        "x": 714,
+        "y": 1049.53125,
+        "width": 199.6875,
+        "height": 136,
+        "top": 1049.53125,
+        "right": 913.6875,
+        "bottom": 1185.53125,
+        "left": 714
+      },
+      "trigger": {
+        "x": 915.6875,
+        "y": 1049.53125,
+        "width": 136,
+        "height": 136,
+        "top": 1049.53125,
+        "right": 1051.6875,
+        "bottom": 1185.53125,
+        "left": 915.6875
+      },
+      "gap": 2,
+      "icon": 50,
+      "primaryStyle": {
+        "paddingStart": "61px",
+        "paddingEnd": "61px"
+      },
+      "corners": {
+        "inner": "12px",
+        "outer": "68px"
+      }
+    }
+  ],
+  "boundaries": [
+    {
+      "q": "?width=240&long&icon",
+      "group": {
+        "x": 49,
+        "y": 156.46875,
+        "width": 206,
+        "height": 40,
+        "top": 156.46875,
+        "right": 255,
+        "bottom": 196.46875,
+        "left": 49
+      },
+      "primary": {
+        "x": 49,
+        "y": 156.46875,
+        "width": 156,
+        "height": 40,
+        "top": 156.46875,
+        "right": 205,
+        "bottom": 196.46875,
+        "left": 49
+      },
+      "primaryScroll": 241,
+      "primaryClient": 154,
+      "label": {
+        "x": -33.359375,
+        "y": 166.46875,
+        "width": 8.53125,
+        "height": 20,
+        "top": 166.46875,
+        "right": -24.828125,
+        "bottom": 186.46875,
+        "left": -33.359375
+      },
+      "labelScroll": 9,
+      "labelClient": 9,
+      "html": "<div data-testid=\"target\" role=\"group\" aria-label=\"Schedule delivery to all international recipients\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"true\"><button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery to all international recipients</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" aria-label=\"More send options\" data-md3-split-menu-button=\"\" id=\"_r_0_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+    },
+    {
+      "q": "?width=180&long&icon",
+      "group": {
+        "x": 49,
+        "y": 156.46875,
+        "width": 146,
+        "height": 40,
+        "top": 156.46875,
+        "right": 195,
+        "bottom": 196.46875,
+        "left": 49
+      },
+      "primary": {
+        "x": 49,
+        "y": 156.46875,
+        "width": 96,
+        "height": 40,
+        "top": 156.46875,
+        "right": 145,
+        "bottom": 196.46875,
+        "left": 49
+      },
+      "primaryScroll": 211,
+      "primaryClient": 94,
+      "label": {
+        "x": -63.359375,
+        "y": 166.46875,
+        "width": 8.53125,
+        "height": 20,
+        "top": 166.46875,
+        "right": -54.828125,
+        "bottom": 186.46875,
+        "left": -63.359375
+      },
+      "labelScroll": 9,
+      "labelClient": 9,
+      "html": "<div data-testid=\"target\" role=\"group\" aria-label=\"Schedule delivery to all international recipients\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"true\"><button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery to all international recipients</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" aria-label=\"More send options\" data-md3-split-menu-button=\"\" id=\"_r_0_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+    },
+    {
+      "q": "?width=240&long&icon&dir=rtl",
+      "group": {
+        "x": 745,
+        "y": 156.46875,
+        "width": 206,
+        "height": 40,
+        "top": 156.46875,
+        "right": 951,
+        "bottom": 196.46875,
+        "left": 745
+      },
+      "primary": {
+        "x": 795,
+        "y": 156.46875,
+        "width": 156,
+        "height": 40,
+        "top": 156.46875,
+        "right": 951,
+        "bottom": 196.46875,
+        "left": 795
+      },
+      "primaryScroll": 241,
+      "primaryClient": 154,
+      "label": {
+        "x": 1024.828125,
+        "y": 166.46875,
+        "width": 8.53125,
+        "height": 20,
+        "top": 166.46875,
+        "right": 1033.359375,
+        "bottom": 186.46875,
+        "left": 1024.828125
+      },
+      "labelScroll": 9,
+      "labelClient": 9,
+      "html": "<div data-testid=\"target\" dir=\"rtl\" role=\"group\" aria-label=\"Schedule delivery to all international recipients\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"true\"><button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery to all international recipients</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" aria-label=\"More send options\" data-md3-split-menu-button=\"\" id=\"_r_0_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+    },
+    {
+      "q": "?width=240&long&icon&font=2",
+      "group": {
+        "x": 49,
+        "y": 156.46875,
+        "width": 206,
+        "height": 40,
+        "top": 156.46875,
+        "right": 255,
+        "bottom": 196.46875,
+        "left": 49
+      },
+      "primary": {
+        "x": 49,
+        "y": 156.46875,
+        "width": 156,
+        "height": 40,
+        "top": 156.46875,
+        "right": 205,
+        "bottom": 196.46875,
+        "left": 49
+      },
+      "primaryScroll": 387,
+      "primaryClient": 154,
+      "label": {
+        "x": -179.265625,
+        "y": 166.46875,
+        "width": 16.96875,
+        "height": 20,
+        "top": 166.46875,
+        "right": -162.296875,
+        "bottom": 186.46875,
+        "left": -179.265625
+      },
+      "labelScroll": 17,
+      "labelClient": 17,
+      "html": "<div data-testid=\"target\" role=\"group\" aria-label=\"Schedule delivery to all international recipients\" class=\"snz0r05\" data-md3-split-button=\"\" data-size=\"small\" data-full-width=\"true\"><button type=\"button\" tabindex=\"0\" data-md3-split-action=\"\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s24gvoc\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bv6izkw\" data-md3-icon=\"start\" aria-hidden=\"true\"><span aria-hidden=\"true\">✉</span></span><span class=\"bft8a62\">Schedule delivery to all international recipients</span></button><span hidden=\"\"></span><button type=\"button\" tabindex=\"0\" aria-label=\"More send options\" data-md3-split-menu-button=\"\" id=\"_r_0_\" aria-haspopup=\"menu\" aria-expanded=\"false\" data-md3-button=\"\" data-variant=\"filled\" data-size=\"small\" data-shape=\"round\" data-ripple=\"enabled\" data-loading=\"false\" data-full-width=\"false\" class=\"b1bjfiiu s1ec727c m1jxmpmv\"><span class=\"r1et3fq5\" aria-hidden=\"true\"></span><span class=\"bft8a62\"><svg class=\"s1ese71s\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m7 10 5 5 5-5\"></path></svg></span></button><span hidden=\"\"></span></div>"
+    }
+  ],
+  "motions": [
+    {
+      "q": "?motion=expressive",
+      "file": "motion-0.json",
+      "analysis": {
+        "violations": [
+          {
+            "rule": "menu-top-gap",
+            "time": 156.89999997615814,
+            "value": -0.464752197265625,
+            "excess": 4.464752197265625
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 156.89999997615814,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 173.60000002384186,
+            "value": -0.464752197265625,
+            "excess": 4.464752197265625
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 173.60000002384186,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 190.5,
+            "value": -0.09796142578125,
+            "excess": 4.09796142578125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 190.5,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 207.10000002384186,
+            "value": 0.7114105224609375,
+            "excess": 3.2885894775390625
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 207.10000002384186,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 223.30000001192093,
+            "value": 1.6436767578125,
+            "excess": 2.3563232421875
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 223.30000001192093,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 240.69999998807907,
+            "value": 2.4790191650390625,
+            "excess": 1.5209808349609375
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 240.69999998807907,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 256.69999998807907,
+            "value": 3.1348114013671875,
+            "excess": 0.8651885986328125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 256.69999998807907,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 273.69999998807907,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 290.39999997615814,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 307.19999998807907,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 323.30000001192093,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 340.5,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 357.10000002384186,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 373.69999998807907,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 390,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 407.10000002384186,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 423.89999997615814,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 440.5,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 456.60000002384186,
+            "value": 3.4975738525390625,
+            "excess": 0.5024261474609375
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 456.60000002384186,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 473.80000001192093,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 490.80000001192093,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 507.10000002384186,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 524.1999999880791,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 540.6999999880791,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 556.1999999880791,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 573.3000000119209,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 589.3999999761581,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 606.6999999880791,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 623.3000000119209,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 640,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 656.1000000238419,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 673.3000000119209,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 689.3999999761581,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 706.6000000238419,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 722.6999999880791,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 740,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 756.6000000238419,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 773.3999999761581,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 780.1000000238419,
+            "value": 123.53125,
+            "excess": 123.53125
+          }
+        ],
+        "coverage": [
+          {
+            "rule": "primary-x",
+            "samples": 43
+          },
+          {
+            "rule": "trigger-x",
+            "samples": 43
+          },
+          {
+            "rule": "primary-y",
+            "samples": 43
+          },
+          {
+            "rule": "trigger-y",
+            "samples": 43
+          },
+          {
+            "rule": "primary-width",
+            "samples": 43
+          },
+          {
+            "rule": "trigger-width",
+            "samples": 43
+          },
+          {
+            "rule": "primary-height",
+            "samples": 43
+          },
+          {
+            "rule": "trigger-height",
+            "samples": 43
+          },
+          {
+            "rule": "pair-gap",
+            "samples": 43
+          },
+          {
+            "rule": "menu-top-gap",
+            "samples": 39
+          },
+          {
+            "rule": "menu-anchor-end",
+            "samples": 39
+          },
+          {
+            "rule": "chevron-in-trigger",
+            "samples": 43
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.399999976158142,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "poseCount": 18,
+      "poses": [
+        {
+          "time": 156.89999997615814,
+          "height": 0.2060089111328125,
+          "chevron": "matrix(0.911562, 0.411162, -0.411162, 0.911562, -0.865123, 0)",
+          "opacity": 0
+        },
+        {
+          "time": 173.60000002384186,
+          "height": 0.2060089111328125,
+          "chevron": "matrix(0.387231, 0.921983, -0.921983, 0.387231, -0.626568, 0)",
+          "opacity": 0
+        },
+        {
+          "time": 190.5,
+          "height": 19.095626831054688,
+          "chevron": "matrix(-0.289298, 0.957239, -0.957239, -0.289298, -0.406578, 0)",
+          "opacity": 0.274789
+        },
+        {
+          "time": 207.10000002384186,
+          "height": 60.77845764160156,
+          "chevron": "matrix(-0.719757, 0.694226, -0.694226, -0.719757, -0.244253, 0)",
+          "opacity": 0.607472
+        },
+        {
+          "time": 223.30000001192093,
+          "height": 108.79025268554688,
+          "chevron": "matrix(-0.912111, 0.409942, -0.409942, -0.912111, -0.134451, 0)",
+          "opacity": 0.813279
+        },
+        {
+          "time": 240.69999998807907,
+          "height": 151.8102569580078,
+          "chevron": "matrix(-0.976335, 0.216266, -0.216266, -0.976335, -0.0693877, 0)",
+          "opacity": 0.915707
+        },
+        {
+          "time": 256.69999998807907,
+          "height": 185.58314514160156,
+          "chevron": "matrix(-0.994594, 0.103839, -0.103839, -0.994594, -0.0331126, 0)",
+          "opacity": 0.962843
+        },
+        {
+          "time": 273.69999998807907,
+          "height": 208.08267211914062,
+          "chevron": "matrix(-0.999163, 0.0409097, -0.0409097, -0.999163, -0.0130256, 0)",
+          "opacity": 0.984524
+        },
+        {
+          "time": 290.39999997615814,
+          "height": 216.3000030517578,
+          "chevron": "matrix(-0.999936, 0.0112977, -0.0112977, -0.999936, -0.00359625, 0)",
+          "opacity": 0.993368
+        },
+        {
+          "time": 307.19999998807907,
+          "height": 216.3000030517578,
+          "chevron": "matrix(-1, -0.000529231, 0.000529231, -1, 0.000168459, 0)",
+          "opacity": 0.997378
+        },
+        {
+          "time": 323.30000001192093,
+          "height": 216.3000030517578,
+          "chevron": "matrix(-0.999994, -0.00333801, 0.00333801, -0.999994, 0.00106252, 0)",
+          "opacity": 0.999997
+        },
+        {
+          "time": 340.5,
+          "height": 216.3000030517578,
+          "chevron": "matrix(-0.99999, -0.00449058, 0.00449058, -0.99999, 0.0014294, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 357.10000002384186,
+          "height": 216.3000030517578,
+          "chevron": "matrix(-0.999992, -0.00399092, 0.00399092, -0.999992, 0.00127035, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 373.69999998807907,
+          "height": 212.39630126953125,
+          "chevron": "matrix(-0.999994, -0.00349126, 0.00349126, -0.999994, 0.0011113, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 390,
+          "height": 209.05909729003906,
+          "chevron": "matrix(-0.999996, -0.0029916, 0.0029916, -0.999996, 0.000952257, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 407.10000002384186,
+          "height": 206.64273071289062,
+          "chevron": "matrix(-0.999997, -0.00249493, 0.00249493, -0.999997, 0.000794162, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 423.89999997615814,
+          "height": 204.9475555419922,
+          "chevron": "matrix(-0.999998, -0.00199527, 0.00199527, -0.999998, 0.000635114, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 440.5,
+          "height": 204.4619903564453,
+          "chevron": "matrix(-0.999999, -0.00149561, 0.00149561, -0.999999, 0.000476067, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 456.60000002384186,
+          "height": 204.26588439941406,
+          "chevron": "matrix(-1, -0.000995945, 0.000995945, -1, 0.000317019, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 473.80000001192093,
+          "height": 204.607421875,
+          "chevron": "matrix(-1, -0.000499274, 0.000499274, -1, 0.000158924, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 490.80000001192093,
+          "height": 204.95103454589844,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 507.10000002384186,
+          "height": 205.29238891601562,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 524.1999999880791,
+          "height": 205.97982788085938,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 540.6999999880791,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 556.1999999880791,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 573.3000000119209,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 589.3999999761581,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 606.6999999880791,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 623.3000000119209,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 640,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 656.1000000238419,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 673.3000000119209,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 689.3999999761581,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 706.6000000238419,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 722.6999999880791,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 740,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 756.6000000238419,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 773.3999999761581,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 780.1000000238419,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "q": "?motion=standard",
+      "file": "motion-1.json",
+      "analysis": {
+        "violations": [
+          {
+            "rule": "menu-top-gap",
+            "time": 158.10000002384186,
+            "value": -0.464752197265625,
+            "excess": 4.464752197265625
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 158.10000002384186,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 174.69999998807907,
+            "value": -0.464752197265625,
+            "excess": 4.464752197265625
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 174.69999998807907,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 191.60000002384186,
+            "value": 0.0678253173828125,
+            "excess": 3.9321746826171875
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 191.60000002384186,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 208.30000001192093,
+            "value": 1.02764892578125,
+            "excess": 2.97235107421875
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 208.30000001192093,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 225.10000002384186,
+            "value": 1.9070587158203125,
+            "excess": 2.0929412841796875
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 225.10000002384186,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 241.80000001192093,
+            "value": 2.5557708740234375,
+            "excess": 1.4442291259765625
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 241.80000001192093,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 258.4000000357628,
+            "value": 2.992401123046875,
+            "excess": 1.007598876953125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 258.4000000357628,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 275,
+            "value": 3.2542724609375,
+            "excess": 0.7457275390625
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 275,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 291.69999998807907,
+            "value": 3.3990936279296875,
+            "excess": 0.6009063720703125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 291.69999998807907,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 308.5,
+            "value": 3.4793243408203125,
+            "excess": 0.5206756591796875
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 308.5,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 325,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 341.60000002384186,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 358.30000001192093,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 374.9000000357628,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 391.69999998807907,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 408.30000001192093,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 424.80000001192093,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 441.60000002384186,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 458.60000002384186,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 475.10000002384186,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 491.9000000357628,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 508.5,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 525.3000000119209,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 541.1999999880791,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 557.6999999880791,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 574.4000000357628,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 591.1000000238419,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 607.8000000119209,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 624.5,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 641.1999999880791,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 657.8000000119209,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 674.5,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 691.1999999880791,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 707.8000000119209,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 724.4000000357628,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 741,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 757.6999999880791,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 774.4000000357628,
+            "value": 123.53125,
+            "excess": 123.53125
+          },
+          {
+            "rule": "menu-anchor-end",
+            "time": 780.8000000119209,
+            "value": 123.53125,
+            "excess": 123.53125
+          }
+        ],
+        "coverage": [
+          {
+            "rule": "primary-x",
+            "samples": 43
+          },
+          {
+            "rule": "trigger-x",
+            "samples": 43
+          },
+          {
+            "rule": "primary-y",
+            "samples": 43
+          },
+          {
+            "rule": "trigger-y",
+            "samples": 43
+          },
+          {
+            "rule": "primary-width",
+            "samples": 43
+          },
+          {
+            "rule": "trigger-width",
+            "samples": 43
+          },
+          {
+            "rule": "primary-height",
+            "samples": 43
+          },
+          {
+            "rule": "trigger-height",
+            "samples": 43
+          },
+          {
+            "rule": "pair-gap",
+            "samples": 43
+          },
+          {
+            "rule": "menu-top-gap",
+            "samples": 39
+          },
+          {
+            "rule": "menu-anchor-end",
+            "samples": 39
+          },
+          {
+            "rule": "chevron-in-trigger",
+            "samples": 43
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "poseCount": 21,
+      "poses": [
+        {
+          "time": 158.10000002384186,
+          "height": 0.2060089111328125,
+          "chevron": "matrix(0.913693, 0.406404, -0.406404, 0.913693, -0.866782, 0)",
+          "opacity": 0
+        },
+        {
+          "time": 174.69999998807907,
+          "height": 0.2060089111328125,
+          "chevron": "matrix(0.383939, 0.923358, -0.923358, 0.383939, -0.625433, 0)",
+          "opacity": 0
+        },
+        {
+          "time": 191.60000002384186,
+          "height": 27.63323974609375,
+          "chevron": "matrix(-0.288532, 0.95747, -0.95747, -0.288532, -0.406833, 0)",
+          "opacity": 0.274296
+        },
+        {
+          "time": 208.30000001192093,
+          "height": 77.0648193359375,
+          "chevron": "matrix(-0.721172, 0.692756, -0.692756, -0.721172, -0.243604, 0)",
+          "opacity": 0.608717
+        },
+        {
+          "time": 225.10000002384186,
+          "height": 122.35453796386719,
+          "chevron": "matrix(-0.911974, 0.410248, -0.410248, -0.911974, -0.134558, 0)",
+          "opacity": 0.813081
+        },
+        {
+          "time": 241.80000001192093,
+          "height": 155.7627716064453,
+          "chevron": "matrix(-0.976501, 0.215514, -0.215514, -0.976501, -0.0691426, 0)",
+          "opacity": 0.916008
+        },
+        {
+          "time": 258.4000000357628,
+          "height": 178.24911499023438,
+          "chevron": "matrix(-0.994635, 0.103442, -0.103442, -0.994635, -0.0329856, 0)",
+          "opacity": 0.96299
+        },
+        {
+          "time": 275,
+          "height": 191.7359619140625,
+          "chevron": "matrix(-0.99916, 0.0409782, -0.0409782, -0.99916, -0.0130474, 0)",
+          "opacity": 0.984509
+        },
+        {
+          "time": 291.69999998807907,
+          "height": 199.1941680908203,
+          "chevron": "matrix(-0.999937, 0.0112428, -0.0112428, -0.999937, -0.00357877, 0)",
+          "opacity": 0.993393
+        },
+        {
+          "time": 308.5,
+          "height": 203.3261260986328,
+          "chevron": "matrix(-1, -0.000513743, 0.000513743, -1, 0.000163529, 0)",
+          "opacity": 0.997374
+        },
+        {
+          "time": 325,
+          "height": 205.26129150390625,
+          "chevron": "matrix(-0.999994, -0.00333472, 0.00333472, -0.999994, 0.00106148, 0)",
+          "opacity": 0.999994
+        },
+        {
+          "time": 341.60000002384186,
+          "height": 206.032958984375,
+          "chevron": "matrix(-0.99999, -0.00448824, 0.00448824, -0.99999, 0.00142866, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 358.30000001192093,
+          "height": 206.21835327148438,
+          "chevron": "matrix(-0.999992, -0.00398859, 0.00398859, -0.999992, 0.00126961, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 374.9000000357628,
+          "height": 206.29457092285156,
+          "chevron": "matrix(-0.999994, -0.00349192, 0.00349192, -0.999994, 0.00111151, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 391.69999998807907,
+          "height": 206.2616424560547,
+          "chevron": "matrix(-0.999996, -0.00299226, 0.00299226, -0.999996, 0.000952467, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 408.30000001192093,
+          "height": 206.22865295410156,
+          "chevron": "matrix(-0.999997, -0.0024926, 0.0024926, -0.999997, 0.000793419, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 424.80000001192093,
+          "height": 206.19569396972656,
+          "chevron": "matrix(-0.999998, -0.00199593, 0.00199593, -0.999998, 0.000635324, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 441.60000002384186,
+          "height": 206.16273498535156,
+          "chevron": "matrix(-0.999999, -0.00149627, 0.00149627, -0.999999, 0.000476276, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 458.60000002384186,
+          "height": 206.1318359375,
+          "chevron": "matrix(-1, -0.000999595, 0.000999595, -1, 0.000318181, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 475.10000002384186,
+          "height": 206.09890747070312,
+          "chevron": "matrix(-1, -0.000499932, 0.000499932, -1, 0.000159133, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 491.9000000357628,
+          "height": 206.06591796875,
+          "chevron": "matrix(-1, -2.6928e-07, 2.6928e-07, -1, 8.57146e-08, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 508.5,
+          "height": 206.032958984375,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 525.3000000119209,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 541.1999999880791,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 557.6999999880791,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 574.4000000357628,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 591.1000000238419,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 607.8000000119209,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 624.5,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 641.1999999880791,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 657.8000000119209,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 674.5,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 691.1999999880791,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 707.8000000119209,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 724.4000000357628,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 741,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 757.6999999880791,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 774.4000000357628,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 780.8000000119209,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "q": "?dir=rtl",
+      "file": "motion-2.json",
+      "analysis": {
+        "violations": [
+          {
+            "rule": "menu-top-gap",
+            "time": 174.69999998807907,
+            "value": -0.464752197265625,
+            "excess": 4.464752197265625
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 190.80000001192093,
+            "value": -0.464752197265625,
+            "excess": 4.464752197265625
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 208.30000001192093,
+            "value": -0.099090576171875,
+            "excess": 4.099090576171875
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 225,
+            "value": 0.709808349609375,
+            "excess": 3.290191650390625
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 241.69999998807907,
+            "value": 1.6420745849609375,
+            "excess": 2.3579254150390625
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 257.9000000357628,
+            "value": 2.4869842529296875,
+            "excess": 1.5130157470703125
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 275,
+            "value": 3.13720703125,
+            "excess": 0.86279296875
+          },
+          {
+            "rule": "menu-top-gap",
+            "time": 475,
+            "value": 3.497528076171875,
+            "excess": 0.502471923828125
+          }
+        ],
+        "coverage": [
+          {
+            "rule": "primary-x",
+            "samples": 43
+          },
+          {
+            "rule": "trigger-x",
+            "samples": 43
+          },
+          {
+            "rule": "primary-y",
+            "samples": 43
+          },
+          {
+            "rule": "trigger-y",
+            "samples": 43
+          },
+          {
+            "rule": "primary-width",
+            "samples": 43
+          },
+          {
+            "rule": "trigger-width",
+            "samples": 43
+          },
+          {
+            "rule": "primary-height",
+            "samples": 43
+          },
+          {
+            "rule": "trigger-height",
+            "samples": 43
+          },
+          {
+            "rule": "pair-gap",
+            "samples": 43
+          },
+          {
+            "rule": "menu-top-gap",
+            "samples": 39
+          },
+          {
+            "rule": "menu-anchor-end",
+            "samples": 39
+          },
+          {
+            "rule": "chevron-in-trigger",
+            "samples": 43
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.200000047683716,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "poseCount": 18,
+      "poses": [
+        {
+          "time": 174.69999998807907,
+          "height": 0.2060089111328125,
+          "chevron": "matrix(0.912071, -0.410032, 0.410032, 0.912071, 0.865518, 0)",
+          "opacity": 0
+        },
+        {
+          "time": 190.80000001192093,
+          "height": 0.2060089111328125,
+          "chevron": "matrix(0.384235, -0.923235, 0.923235, 0.384235, 0.625535, 0)",
+          "opacity": 0
+        },
+        {
+          "time": 208.30000001192093,
+          "height": 19.0372314453125,
+          "chevron": "matrix(-0.288289, -0.957544, 0.957544, -0.288289, 0.406914, 0)",
+          "opacity": 0.27414
+        },
+        {
+          "time": 225,
+          "height": 60.69561767578125,
+          "chevron": "matrix(-0.71923, -0.694772, 0.694772, -0.71923, 0.244495, 0)",
+          "opacity": 0.607009
+        },
+        {
+          "time": 241.69999998807907,
+          "height": 108.70744323730469,
+          "chevron": "matrix(-0.91193, -0.410346, 0.410346, -0.91193, 0.134592, 0)",
+          "opacity": 0.813018
+        },
+        {
+          "time": 257.9000000357628,
+          "height": 152.2204132080078,
+          "chevron": "matrix(-0.976698, -0.214617, 0.214617, -0.976698, 0.0688503, 0)",
+          "opacity": 0.916368
+        },
+        {
+          "time": 275,
+          "height": 185.70693969726562,
+          "chevron": "matrix(-0.994632, -0.103478, 0.103478, -0.994632, 0.032997, 0)",
+          "opacity": 0.962977
+        },
+        {
+          "time": 291.10000002384186,
+          "height": 208.05177307128906,
+          "chevron": "matrix(-0.999159, -0.041, 0.041, -0.999159, 0.0130544, 0)",
+          "opacity": 0.984505
+        },
+        {
+          "time": 308.10000002384186,
+          "height": 216.3000030517578,
+          "chevron": "matrix(-0.999937, -0.0112477, 0.0112477, -0.999937, 0.00358034, 0)",
+          "opacity": 0.993391
+        },
+        {
+          "time": 324.60000002384186,
+          "height": 216.3000030517578,
+          "chevron": "matrix(-1, 0.000508815, -0.000508815, -1, -0.000161961, 0)",
+          "opacity": 0.997373
+        },
+        {
+          "time": 341.69999998807907,
+          "height": 216.3000030517578,
+          "chevron": "matrix(-0.999994, 0.00334863, -0.00334863, -0.999994, -0.0010659, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 357.69999998807907,
+          "height": 216.3000030517578,
+          "chevron": "matrix(-0.99999, 0.00448845, -0.00448845, -0.99999, -0.00142872, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 375.9000000357628,
+          "height": 216.3000030517578,
+          "chevron": "matrix(-0.999992, 0.00399179, -0.00399179, -0.999992, -0.00127063, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 391.5,
+          "height": 212.37774658203125,
+          "chevron": "matrix(-0.999994, 0.00348914, -0.00348914, -0.999994, -0.00111063, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 408.9000000357628,
+          "height": 209.0652618408203,
+          "chevron": "matrix(-0.999996, 0.00299247, -0.00299247, -0.999996, -0.000952533, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 425.60000002384186,
+          "height": 206.63656616210938,
+          "chevron": "matrix(-0.999997, 0.00249281, -0.00249281, -0.999997, -0.000793486, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 441.5,
+          "height": 204.94546508789062,
+          "chevron": "matrix(-0.999998, 0.00199314, -0.00199314, -0.999998, -0.000634438, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 457.80000001192093,
+          "height": 204.46282958984375,
+          "chevron": "matrix(-0.999999, 0.00149647, -0.00149647, -0.999999, -0.000476343, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 475,
+          "height": 204.26321411132812,
+          "chevron": "matrix(-1, 0.000999804, -0.000999804, -1, -0.000318248, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 491.69999998807907,
+          "height": 204.60682678222656,
+          "chevron": "matrix(-1, 0.000500142, -0.000500142, -1, -0.0001592, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 508.4000000357628,
+          "height": 204.950439453125,
+          "chevron": "matrix(-1, 4.7872e-07, -4.7872e-07, -1, -1.52381e-07, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 524.6999999880791,
+          "height": 205.29383850097656,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 542,
+          "height": 205.94911193847656,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 558.1999999880791,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 574.5,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 590.5,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 607.6999999880791,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 624,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 641.1999999880791,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 657.3000000119209,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 674.4000000357628,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 690.5,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 707.6999999880791,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 723.8000000119209,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 741,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 757.1999999880791,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 774.3000000119209,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 790.5,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        },
+        {
+          "time": 798.6999999880791,
+          "height": 206,
+          "chevron": "matrix(-1, 0, 0, -1, 0, 0)",
+          "opacity": 1
+        }
+      ]
+    }
+  ],
+  "completedAt": "2026-11-28T20:04:24.618Z"
+}

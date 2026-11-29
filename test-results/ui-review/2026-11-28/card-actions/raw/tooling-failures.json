@@ -1,0 +1,15 @@
+[
+  {
+    "kind": "diagnostic-path",
+    "beforeUi": true,
+    "command": "Initial runner.ts import used ../../../../../../packages/.../motion.ts",
+    "error": "ERR_MODULE_NOT_FOUND: /Users/packages/react-md3e/tests/browser/ui-quality/motion.ts",
+    "resolution": "Corrected diagnostic-only import to ../../../../packages/... before first UI execution."
+  },
+  {
+    "kind": "optional-contact-tool",
+    "command": "python3 import PIL",
+    "error": "ModuleNotFoundError: No module named PIL",
+    "resolution": "Used installed Playwright browser Canvas to compose labelled unchanged screenshots/native crops; no dependency installed."
+  }
+]

@@ -1,0 +1,331 @@
+{
+  "startedAt": "2026-11-29T21:31:49.369Z",
+  "checks": [
+    {
+      "engine": "chromium",
+      "name": "hover and disableRipple pressed feedback",
+      "pass": true,
+      "evidence": {
+        "hover": "0.08",
+        "press": {
+          "opacity": "0.1",
+          "ink": false
+        }
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "settled visual indicator corresponds to single current",
+      "pass": true,
+      "evidence": [
+        {
+          "id": "home",
+          "current": null,
+          "opacity": "0"
+        },
+        {
+          "id": "saved",
+          "current": null,
+          "opacity": "0"
+        },
+        {
+          "id": "disabled",
+          "current": null,
+          "opacity": "0"
+        },
+        {
+          "id": "account",
+          "current": "page",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "name": "dark forest RTL axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "engine": "chromium",
+      "name": "2x boundary native scrolling reaches final destination",
+      "pass": true,
+      "evidence": {
+        "before": {
+          "scroll": 0,
+          "height": 330,
+          "scrollHeight": 668
+        },
+        "after": {
+          "scroll": 338,
+          "height": 330,
+          "scrollHeight": 668,
+          "current": "localized"
+        }
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "focus acquired during expansion is retained",
+      "pass": true,
+      "evidence": {
+        "initialFocus": "account",
+        "finalFocus": "account"
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "router selected presentation stays consumer-owned",
+      "pass": true,
+      "evidence": {
+        "snapshot": "- navigation \"Route-controlled navigation\":\n  - link \"Current route\":\n    - /url: \"#route\"\n  - link \"Another route\":\n    - /url: \"#another\"",
+        "url": "http://127.0.0.1:3100/navigation#another"
+      }
+    },
+    {
+      "engine": "chromium",
+      "name": "touch expanded spare-row hit target",
+      "pass": false,
+      "evidence": {
+        "nav": {
+          "x": 24,
+          "y": 89,
+          "width": 197.71875,
+          "height": 380
+        },
+        "target": {
+          "x": 44,
+          "y": 301,
+          "width": 116.796875,
+          "height": 56
+        },
+        "point": {
+          "x": 196.71875,
+          "y": 329
+        },
+        "outside": true,
+        "afterSpace": "home",
+        "afterPill": "account",
+        "width": 360
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "hover and disableRipple pressed feedback",
+      "pass": true,
+      "evidence": {
+        "hover": "0.08",
+        "press": {
+          "opacity": "0.1",
+          "ink": false
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "settled visual indicator corresponds to single current",
+      "pass": true,
+      "evidence": [
+        {
+          "id": "home",
+          "current": null,
+          "opacity": "0"
+        },
+        {
+          "id": "saved",
+          "current": null,
+          "opacity": "0"
+        },
+        {
+          "id": "disabled",
+          "current": null,
+          "opacity": "0"
+        },
+        {
+          "id": "account",
+          "current": "page",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "name": "dark forest RTL axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "engine": "firefox",
+      "name": "2x boundary native scrolling reaches final destination",
+      "pass": true,
+      "evidence": {
+        "before": {
+          "scroll": 0,
+          "height": 330,
+          "scrollHeight": 668
+        },
+        "after": {
+          "scroll": 338,
+          "height": 330,
+          "scrollHeight": 668,
+          "current": "localized"
+        }
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "focus acquired during expansion is retained",
+      "pass": true,
+      "evidence": {
+        "initialFocus": "account",
+        "finalFocus": "account"
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "router selected presentation stays consumer-owned",
+      "pass": true,
+      "evidence": {
+        "snapshot": "- navigation \"Route-controlled navigation\":\n  - link \"Current route\":\n    - /url: \"#route\"\n  - link \"Another route\":\n    - /url: \"#another\"",
+        "url": "http://127.0.0.1:3100/navigation#another"
+      }
+    },
+    {
+      "engine": "firefox",
+      "name": "touch expanded spare-row hit target",
+      "pass": false,
+      "evidence": {
+        "nav": {
+          "x": 24,
+          "y": 91,
+          "width": 197.6999969482422,
+          "height": 380
+        },
+        "target": {
+          "x": 44,
+          "y": 303,
+          "width": 116.7833251953125,
+          "height": 56
+        },
+        "point": {
+          "x": 196.6999969482422,
+          "y": 331
+        },
+        "outside": true,
+        "afterSpace": "home",
+        "afterPill": "account",
+        "width": 360
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "hover and disableRipple pressed feedback",
+      "pass": true,
+      "evidence": {
+        "hover": "0.08",
+        "press": {
+          "opacity": "0.1",
+          "ink": false
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "settled visual indicator corresponds to single current",
+      "pass": true,
+      "evidence": [
+        {
+          "id": "home",
+          "current": null,
+          "opacity": "0"
+        },
+        {
+          "id": "saved",
+          "current": null,
+          "opacity": "0"
+        },
+        {
+          "id": "disabled",
+          "current": null,
+          "opacity": "0"
+        },
+        {
+          "id": "account",
+          "current": "page",
+          "opacity": "1"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "name": "dark forest RTL axe",
+      "pass": true,
+      "evidence": []
+    },
+    {
+      "engine": "webkit",
+      "name": "2x boundary native scrolling reaches final destination",
+      "pass": true,
+      "evidence": {
+        "before": {
+          "scroll": 0,
+          "height": 330,
+          "scrollHeight": 668
+        },
+        "after": {
+          "scroll": 338,
+          "height": 330,
+          "scrollHeight": 668,
+          "current": "localized"
+        }
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "focus acquired during expansion is retained",
+      "pass": false,
+      "evidence": {
+        "initialFocus": "expand",
+        "finalFocus": "expand"
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "router selected presentation stays consumer-owned",
+      "pass": true,
+      "evidence": {
+        "snapshot": "- navigation \"Route-controlled navigation\":\n  - link \"Current route\":\n    - /url: \"#route\"\n  - link \"Another route\":\n    - /url: \"#another\"",
+        "url": "http://127.0.0.1:3100/navigation#another"
+      }
+    },
+    {
+      "engine": "webkit",
+      "name": "touch expanded spare-row hit target",
+      "pass": false,
+      "evidence": {
+        "nav": {
+          "x": 24,
+          "y": 89.3125,
+          "width": 197.71875,
+          "height": 380
+        },
+        "target": {
+          "x": 44,
+          "y": 301.3125,
+          "width": 116.796875,
+          "height": 56
+        },
+        "point": {
+          "x": 196.71875,
+          "y": 329.3125
+        },
+        "outside": true,
+        "afterSpace": "home",
+        "afterPill": "account",
+        "width": 360
+      }
+    }
+  ],
+  "errors": [],
+  "completedAt": "2026-11-29T21:32:25.659Z"
+}

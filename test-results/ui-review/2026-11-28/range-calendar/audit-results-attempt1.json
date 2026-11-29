@@ -1,0 +1,864 @@
+{
+  "started": "2026-11-28T20:37:00.035Z",
+  "cases": [
+    {
+      "name": "empty-completion",
+      "config": {},
+      "checks": [
+        {
+          "id": "RC-S01",
+          "status": "PASS",
+          "actual": [
+            {
+              "value": [
+                "2024-02-10",
+                null
+              ],
+              "state": "partial",
+              "view": "day",
+              "types": [
+                "string",
+                "null"
+              ]
+            },
+            {
+              "value": [
+                "2024-02-10",
+                "2024-03-04"
+              ],
+              "state": "finish",
+              "view": "day",
+              "types": [
+                "string",
+                "string"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "RC-I01",
+          "status": "PASS",
+          "actual": [
+            {
+              "date": "2024-03-04",
+              "disabled": false
+            }
+          ]
+        }
+      ],
+      "initial": {
+        "events": [],
+        "position": "start",
+        "headings": [
+          "February 2024",
+          "March 2024"
+        ],
+        "active": null,
+        "tabs": [
+          {
+            "date": "2024-02-01",
+            "disabled": false
+          }
+        ],
+        "selected": []
+      },
+      "result": {
+        "partial": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 127.39999997615814
+            },
+            {
+              "type": "change",
+              "payload": {
+                "value": [
+                  "2024-02-10",
+                  null
+                ],
+                "state": "partial",
+                "view": "day",
+                "types": [
+                  "string",
+                  "null"
+                ]
+              },
+              "at": 135.69999998807907
+            },
+            {
+              "type": "position",
+              "payload": "end",
+              "at": 135.69999998807907
+            }
+          ],
+          "position": "end",
+          "headings": [
+            "February 2024",
+            "March 2024"
+          ],
+          "active": "2024-02-10",
+          "tabs": [
+            {
+              "date": "2024-02-10",
+              "disabled": false
+            }
+          ],
+          "selected": [
+            "2024-02-10"
+          ]
+        },
+        "complete": {
+          "events": [
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 127.39999997615814
+            },
+            {
+              "type": "change",
+              "payload": {
+                "value": [
+                  "2024-02-10",
+                  null
+                ],
+                "state": "partial",
+                "view": "day",
+                "types": [
+                  "string",
+                  "null"
+                ]
+              },
+              "at": 135.69999998807907
+            },
+            {
+              "type": "position",
+              "payload": "end",
+              "at": 135.69999998807907
+            },
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": false
+              },
+              "at": 174.5999999642372
+            },
+            {
+              "type": "focus",
+              "payload": {
+                "view": "day",
+                "focused": true
+              },
+              "at": 174.69999998807907
+            },
+            {
+              "type": "change",
+              "payload": {
+                "value": [
+                  "2024-02-10",
+                  "2024-03-04"
+                ],
+                "state": "finish",
+                "view": "day",
+                "types": [
+                  "string",
+                  "string"
+                ]
+              },
+              "at": 183.19999998807907
+            },
+            {
+              "type": "position",
+              "payload": "start",
+              "at": 183.19999998807907
+            }
+          ],
+          "position": "start",
+          "headings": [
+            "February 2024",
+            "March 2024"
+          ],
+          "active": "2024-03-04",
+          "tabs": [
+            {
+              "date": "2024-03-04",
+              "disabled": false
+            }
+          ],
+          "selected": [
+            "2024-02-10",
+            "2024-02-11",
+            "2024-02-12",
+            "2024-02-13",
+            "2024-02-14",
+            "2024-02-15",
+            "2024-02-16",
+            "2024-02-17",
+            "2024-02-18",
+            "2024-02-19",
+            "2024-02-20",
+            "2024-02-21",
+            "2024-02-22",
+            "2024-02-23",
+            "2024-02-24",
+            "2024-02-25",
+            "2024-02-26",
+            "2024-02-27",
+            "2024-02-28",
+            "2024-02-29",
+            "2024-03-01",
+            "2024-03-02",
+            "2024-03-03",
+            "2024-03-04"
+          ]
+        }
+      },
+      "final": {
+        "events": [
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 127.39999997615814
+          },
+          {
+            "type": "change",
+            "payload": {
+              "value": [
+                "2024-02-10",
+                null
+              ],
+              "state": "partial",
+              "view": "day",
+              "types": [
+                "string",
+                "null"
+              ]
+            },
+            "at": 135.69999998807907
+          },
+          {
+            "type": "position",
+            "payload": "end",
+            "at": 135.69999998807907
+          },
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": false
+            },
+            "at": 174.5999999642372
+          },
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 174.69999998807907
+          },
+          {
+            "type": "change",
+            "payload": {
+              "value": [
+                "2024-02-10",
+                "2024-03-04"
+              ],
+              "state": "finish",
+              "view": "day",
+              "types": [
+                "string",
+                "string"
+              ]
+            },
+            "at": 183.19999998807907
+          },
+          {
+            "type": "position",
+            "payload": "start",
+            "at": 183.19999998807907
+          }
+        ],
+        "position": "start",
+        "headings": [
+          "February 2024",
+          "March 2024"
+        ],
+        "active": "2024-03-04",
+        "tabs": [
+          {
+            "date": "2024-03-04",
+            "disabled": false
+          }
+        ],
+        "selected": [
+          "2024-02-10",
+          "2024-02-11",
+          "2024-02-12",
+          "2024-02-13",
+          "2024-02-14",
+          "2024-02-15",
+          "2024-02-16",
+          "2024-02-17",
+          "2024-02-18",
+          "2024-02-19",
+          "2024-02-20",
+          "2024-02-21",
+          "2024-02-22",
+          "2024-02-23",
+          "2024-02-24",
+          "2024-02-25",
+          "2024-02-26",
+          "2024-02-27",
+          "2024-02-28",
+          "2024-02-29",
+          "2024-03-01",
+          "2024-03-02",
+          "2024-03-03",
+          "2024-03-04"
+        ]
+      }
+    },
+    {
+      "name": "same-day",
+      "config": {},
+      "checks": [
+        {
+          "id": "RC-S02",
+          "status": "PASS",
+          "actual": [
+            {
+              "value": [
+                "2024-02-10",
+                null
+              ],
+              "state": "partial",
+              "view": "day",
+              "types": [
+                "string",
+                "null"
+              ]
+            },
+            {
+              "value": [
+                "2024-02-10",
+                "2024-02-10"
+              ],
+              "state": "finish",
+              "view": "day",
+              "types": [
+                "string",
+                "string"
+              ]
+            }
+          ]
+        }
+      ],
+      "initial": {
+        "events": [],
+        "position": "start",
+        "headings": [
+          "February 2024",
+          "March 2024"
+        ],
+        "active": null,
+        "tabs": [
+          {
+            "date": "2024-02-01",
+            "disabled": false
+          }
+        ],
+        "selected": []
+      },
+      "result": {
+        "events": [
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 108.5
+          },
+          {
+            "type": "change",
+            "payload": {
+              "value": [
+                "2024-02-10",
+                null
+              ],
+              "state": "partial",
+              "view": "day",
+              "types": [
+                "string",
+                "null"
+              ]
+            },
+            "at": 115.19999998807907
+          },
+          {
+            "type": "position",
+            "payload": "end",
+            "at": 115.19999998807907
+          },
+          {
+            "type": "change",
+            "payload": {
+              "value": [
+                "2024-02-10",
+                "2024-02-10"
+              ],
+              "state": "finish",
+              "view": "day",
+              "types": [
+                "string",
+                "string"
+              ]
+            },
+            "at": 157.39999997615814
+          },
+          {
+            "type": "position",
+            "payload": "start",
+            "at": 157.39999997615814
+          }
+        ],
+        "position": "start",
+        "headings": [
+          "February 2024",
+          "March 2024"
+        ],
+        "active": "2024-02-10",
+        "tabs": [
+          {
+            "date": "2024-02-10",
+            "disabled": false
+          }
+        ],
+        "selected": [
+          "2024-02-10"
+        ]
+      },
+      "final": {
+        "events": [
+          {
+            "type": "focus",
+            "payload": {
+              "view": "day",
+              "focused": true
+            },
+            "at": 108.5
+          },
+          {
+            "type": "change",
+            "payload": {
+              "value": [
+                "2024-02-10",
+                null
+              ],
+              "state": "partial",
+              "view": "day",
+              "types": [
+                "string",
+                "null"
+              ]
+            },
+            "at": 115.19999998807907
+          },
+          {
+            "type": "position",
+            "payload": "end",
+            "at": 115.19999998807907
+          },
+          {
+            "type": "change",
+            "payload": {
+              "value": [
+                "2024-02-10",
+                "2024-02-10"
+              ],
+              "state": "finish",
+              "view": "day",
+              "types": [
+                "string",
+                "string"
+              ]
+            },
+            "at": 157.39999997615814
+          },
+          {
+            "type": "position",
+            "payload": "start",
+            "at": 157.39999997615814
+          }
+        ],
+        "position": "start",
+        "headings": [
+          "February 2024",
+          "March 2024"
+        ],
+        "active": "2024-02-10",
+        "tabs": [
+          {
+            "date": "2024-02-10",
+            "disabled": false
+          }
+        ],
+        "selected": [
+          "2024-02-10"
+        ]
+      }
+    },
+    {
+      "name": "end-before-start",
+      "config": {
+        "value": [
+          "2024-02-20",
+          "2024-03-02"
+        ],
+        "position": "end"
+      },
+      "checks": [],
+      "initial": {
+        "events": [],
+        "position": "end",
+        "headings": [
+          "March 2024",
+          "April 2024"
+        ],
+        "active": null,
+        "tabs": [
+          {
+            "date": "2024-03-02",
+            "disabled": false
+          }
+        ],
+        "selected": [
+          "2024-03-01",
+          "2024-03-02"
+        ]
+      },
+      "error": {
+        "message": "locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for locator('[data-calendar-current] button[data-date=\"2024-02-10\"]')\u001b[22m\n",
+        "stack": "locator.click: Target page, context or browser has been closed\nCall log:\n\u001b[2m  - waiting for locator('[data-calendar-current] button[data-date=\"2024-02-10\"]')\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:61:117\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:54)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:61:2"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "start-after-end",
+      "config": {
+        "value": [
+          "2024-02-10",
+          "2024-02-20"
+        ]
+      },
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:62:8"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "controlled-held",
+      "config": {
+        "mode": "held",
+        "value": [
+          "2024-02-10",
+          "2024-02-20"
+        ]
+      },
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:63:8"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "controlled-echo",
+      "config": {
+        "mode": "echo"
+      },
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:64:8"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "only-start",
+      "config": {
+        "value": [
+          "2024-02-10",
+          "2024-02-20"
+        ],
+        "available": [
+          "start"
+        ],
+        "position": "start"
+      },
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:65:39"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "only-end",
+      "config": {
+        "value": [
+          "2024-02-10",
+          "2024-02-20"
+        ],
+        "available": [
+          "end"
+        ],
+        "position": "end"
+      },
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:65:39"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "endpoint-disable",
+      "config": {
+        "predicate": "endpoint"
+      },
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:66:8"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "disabled-interior",
+      "config": {
+        "predicate": "interior"
+      },
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:67:8"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "min-max",
+      "config": {
+        "min": "2024-02-29",
+        "max": "2024-02-29"
+      },
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:68:8"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "disablePast",
+      "config": {
+        "disablePast": true
+      },
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:69:60"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "disableFuture",
+      "config": {
+        "disableFuture": true
+      },
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:69:60"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "coarse-month-disabled",
+      "config": {
+        "disableMonth": 2
+      },
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:70:8"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "coarse-year-disabled",
+      "config": {
+        "disableYear": 2024
+      },
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:71:8"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "all-disabled",
+      "config": {
+        "predicate": "all"
+      },
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:72:8"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "readOnly",
+      "config": {
+        "readOnly": true,
+        "value": [
+          "2024-02-10",
+          "2024-02-20"
+        ]
+      },
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:73:8"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "disabled",
+      "config": {
+        "disabled": true,
+        "value": [
+          "2024-02-10",
+          "2024-02-20"
+        ]
+      },
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:74:8"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "loading",
+      "config": {
+        "loading": true
+      },
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:75:8"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "keyboard-cross-panels",
+      "config": {},
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:76:8"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "keyboard-skip-disabled",
+      "config": {
+        "predicate": "weekend"
+      },
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:83:8"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    },
+    {
+      "name": "header-reentry",
+      "config": {},
+      "checks": [],
+      "error": {
+        "message": "page.goto: Target page, context or browser has been closed",
+        "stack": "page.goto: Target page, context or browser has been closed\n    at load (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:13:13)\n    at test (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:23:24)\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/range-calendar/audit.mjs:84:8"
+      },
+      "final": {
+        "snapshotError": "page.evaluate: Target page, context or browser has been closed"
+      }
+    }
+  ],
+  "browsers": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "capabilities": {
+        "temporal": "object",
+        "intlTemporal": "2/29/2024",
+        "weekInfo": "function"
+      }
+    }
+  ],
+  "messages": []
+}

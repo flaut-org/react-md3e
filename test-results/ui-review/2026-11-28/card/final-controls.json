@@ -1,0 +1,492 @@
+{
+  "at": "2026-11-29T00:26:06.200Z",
+  "checks": [
+    {
+      "id": "CAR-02",
+      "scenario": "chromium native style/class/ref/title",
+      "passed": true,
+      "details": {
+        "margin": "7px",
+        "ref": "ARTICLE",
+        "custom": true,
+        "title": "forwarded title"
+      }
+    },
+    {
+      "id": "CAR-03",
+      "scenario": "chromium hidden actual sequential focus excluded",
+      "passed": false,
+      "details": {
+        "activeElement": "hidden-card-button"
+      }
+    },
+    {
+      "id": "CAR-06",
+      "scenario": "chromium normal drag appearance both directions",
+      "passed": true,
+      "details": {
+        "on": "true",
+        "off": "false",
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "drag-x",
+              "samples": 51
+            },
+            {
+              "rule": "drag-y",
+              "samples": 51
+            },
+            {
+              "rule": "drag-width",
+              "samples": 51
+            },
+            {
+              "rule": "drag-height",
+              "samples": 51
+            },
+            {
+              "rule": "drag-child-paired",
+              "samples": 51
+            },
+            {
+              "rule": "drag-sibling-gap",
+              "samples": 51
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 18.899999976158142,
+          "truncated": false,
+          "samplingAdequate": true
+        }
+      }
+    },
+    {
+      "id": "CAR-06",
+      "scenario": "chromium reduced drag appearance both directions",
+      "passed": true,
+      "details": {
+        "on": "true",
+        "off": "false",
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "drag-x",
+              "samples": 50
+            },
+            {
+              "rule": "drag-y",
+              "samples": 50
+            },
+            {
+              "rule": "drag-width",
+              "samples": 50
+            },
+            {
+              "rule": "drag-height",
+              "samples": 50
+            },
+            {
+              "rule": "drag-child-paired",
+              "samples": 50
+            },
+            {
+              "rule": "drag-sibling-gap",
+              "samples": 50
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 19,
+          "truncated": false,
+          "samplingAdequate": true
+        }
+      }
+    },
+    {
+      "id": "CAR-02",
+      "scenario": "firefox native style/class/ref/title",
+      "passed": true,
+      "details": {
+        "margin": "7px",
+        "ref": "ARTICLE",
+        "custom": true,
+        "title": "forwarded title"
+      }
+    },
+    {
+      "id": "CAR-03",
+      "scenario": "firefox hidden actual sequential focus excluded",
+      "passed": false,
+      "details": {
+        "activeElement": "hidden-card-button"
+      }
+    },
+    {
+      "id": "CAR-06",
+      "scenario": "firefox normal drag appearance both directions",
+      "passed": true,
+      "details": {
+        "on": "true",
+        "off": "false",
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "drag-x",
+              "samples": 96
+            },
+            {
+              "rule": "drag-y",
+              "samples": 96
+            },
+            {
+              "rule": "drag-width",
+              "samples": 96
+            },
+            {
+              "rule": "drag-height",
+              "samples": 96
+            },
+            {
+              "rule": "drag-child-paired",
+              "samples": 96
+            },
+            {
+              "rule": "drag-sibling-gap",
+              "samples": 96
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 11,
+          "truncated": false,
+          "samplingAdequate": true
+        }
+      }
+    },
+    {
+      "id": "CAR-06",
+      "scenario": "firefox reduced drag appearance both directions",
+      "passed": true,
+      "details": {
+        "on": "true",
+        "off": "false",
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "drag-x",
+              "samples": 97
+            },
+            {
+              "rule": "drag-y",
+              "samples": 97
+            },
+            {
+              "rule": "drag-width",
+              "samples": 97
+            },
+            {
+              "rule": "drag-height",
+              "samples": 97
+            },
+            {
+              "rule": "drag-child-paired",
+              "samples": 97
+            },
+            {
+              "rule": "drag-sibling-gap",
+              "samples": 97
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 11,
+          "truncated": false,
+          "samplingAdequate": true
+        }
+      }
+    },
+    {
+      "id": "CAR-02",
+      "scenario": "webkit native style/class/ref/title",
+      "passed": true,
+      "details": {
+        "margin": "7px",
+        "ref": "ARTICLE",
+        "custom": true,
+        "title": "forwarded title"
+      }
+    },
+    {
+      "id": "CAR-03",
+      "scenario": "webkit hidden actual sequential focus excluded",
+      "passed": false,
+      "details": {
+        "activeElement": "hidden-card-button"
+      }
+    },
+    {
+      "id": "CAR-06",
+      "scenario": "webkit normal drag appearance both directions",
+      "passed": true,
+      "details": {
+        "on": "true",
+        "off": "false",
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "drag-x",
+              "samples": 56
+            },
+            {
+              "rule": "drag-y",
+              "samples": 56
+            },
+            {
+              "rule": "drag-width",
+              "samples": 56
+            },
+            {
+              "rule": "drag-height",
+              "samples": 56
+            },
+            {
+              "rule": "drag-child-paired",
+              "samples": 56
+            },
+            {
+              "rule": "drag-sibling-gap",
+              "samples": 56
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 21,
+          "truncated": false,
+          "samplingAdequate": true
+        }
+      }
+    },
+    {
+      "id": "CAR-06",
+      "scenario": "webkit reduced drag appearance both directions",
+      "passed": true,
+      "details": {
+        "on": "true",
+        "off": "false",
+        "spatial": {
+          "violations": [],
+          "coverage": [
+            {
+              "rule": "drag-x",
+              "samples": 55
+            },
+            {
+              "rule": "drag-y",
+              "samples": 55
+            },
+            {
+              "rule": "drag-width",
+              "samples": 55
+            },
+            {
+              "rule": "drag-height",
+              "samples": 55
+            },
+            {
+              "rule": "drag-child-paired",
+              "samples": 55
+            },
+            {
+              "rule": "drag-sibling-gap",
+              "samples": 55
+            }
+          ],
+          "insufficient": [],
+          "maxFrameGapMs": 19,
+          "truncated": false,
+          "samplingAdequate": true
+        }
+      }
+    },
+    {
+      "id": "CAR-09",
+      "scenario": "valid emulated touch actual CSS viewport",
+      "passed": true,
+      "details": {
+        "viewport": {
+          "inner": 390,
+          "client": 390
+        },
+        "counts": {
+          "root": 0,
+          "native": 1,
+          "primary": 0,
+          "save": 0,
+          "overlay": 0,
+          "static": 2
+        }
+      }
+    },
+    {
+      "id": "CAR-10",
+      "scenario": "streamed Card raw server HTML control",
+      "passed": true,
+      "details": [
+        {
+          "id": "streamed-card",
+          "visible": false,
+          "hiddenAncestor": {
+            "tag": "DIV",
+            "id": "S:0",
+            "hidden": true
+          },
+          "text": "Streamed card content"
+        },
+        {
+          "id": "streamed-surface",
+          "visible": false,
+          "hiddenAncestor": {
+            "tag": "DIV",
+            "id": "S:0",
+            "hidden": true
+          },
+          "text": "Streamed card content"
+        },
+        {
+          "id": "streamed-typography",
+          "visible": false,
+          "hiddenAncestor": {
+            "tag": "DIV",
+            "id": "S:0",
+            "hidden": true
+          },
+          "text": "Streamed typography"
+        },
+        {
+          "id": "streamed-divider",
+          "visible": false,
+          "hiddenAncestor": {
+            "tag": "DIV",
+            "id": "S:0",
+            "hidden": true
+          },
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "CAR-10",
+      "scenario": "streamed Card normal script reveal",
+      "passed": true,
+      "details": [
+        {
+          "id": "streamed-card",
+          "visible": true,
+          "hiddenAncestor": null,
+          "text": "Streamed card content"
+        },
+        {
+          "id": "streamed-surface",
+          "visible": true,
+          "hiddenAncestor": null,
+          "text": "Streamed card content"
+        },
+        {
+          "id": "streamed-typography",
+          "visible": true,
+          "hiddenAncestor": null,
+          "text": "Streamed typography"
+        },
+        {
+          "id": "streamed-divider",
+          "visible": true,
+          "hiddenAncestor": null,
+          "text": ""
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "scenario": "React streamed boundary native pure sibling control",
+      "js": false,
+      "status": 200,
+      "observation": [
+        {
+          "id": "streamed-card",
+          "visible": false,
+          "hiddenAncestor": {
+            "tag": "DIV",
+            "id": "S:0",
+            "hidden": true
+          },
+          "text": "Streamed card content"
+        },
+        {
+          "id": "streamed-surface",
+          "visible": false,
+          "hiddenAncestor": {
+            "tag": "DIV",
+            "id": "S:0",
+            "hidden": true
+          },
+          "text": "Streamed card content"
+        },
+        {
+          "id": "streamed-typography",
+          "visible": false,
+          "hiddenAncestor": {
+            "tag": "DIV",
+            "id": "S:0",
+            "hidden": true
+          },
+          "text": "Streamed typography"
+        },
+        {
+          "id": "streamed-divider",
+          "visible": false,
+          "hiddenAncestor": {
+            "tag": "DIV",
+            "id": "S:0",
+            "hidden": true
+          },
+          "text": ""
+        }
+      ]
+    },
+    {
+      "scenario": "React streamed boundary native pure sibling control",
+      "js": true,
+      "status": 200,
+      "observation": [
+        {
+          "id": "streamed-card",
+          "visible": true,
+          "hiddenAncestor": null,
+          "text": "Streamed card content"
+        },
+        {
+          "id": "streamed-surface",
+          "visible": true,
+          "hiddenAncestor": null,
+          "text": "Streamed card content"
+        },
+        {
+          "id": "streamed-typography",
+          "visible": true,
+          "hiddenAncestor": null,
+          "text": "Streamed typography"
+        },
+        {
+          "id": "streamed-divider",
+          "visible": true,
+          "hiddenAncestor": null,
+          "text": ""
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

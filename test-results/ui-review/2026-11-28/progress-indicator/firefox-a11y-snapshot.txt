@@ -1,0 +1,105 @@
+- heading "ProgressIndicator independent QA" [level=1]
+- text: linear flat 4 determinate
+- progressbar "linear-flat-4-determinate"
+- text: linear flat 4 indeterminate
+- progressbar "linear-flat-4-indeterminate"
+- text: linear flat 8 determinate
+- progressbar "linear-flat-8-determinate"
+- text: linear flat 8 indeterminate
+- progressbar "linear-flat-8-indeterminate"
+- text: linear wavy 4 determinate
+- progressbar "linear-wavy-4-determinate"
+- text: linear wavy 4 indeterminate
+- progressbar "linear-wavy-4-indeterminate"
+- text: linear wavy 8 determinate
+- progressbar "linear-wavy-8-determinate"
+- text: linear wavy 8 indeterminate
+- progressbar "linear-wavy-8-indeterminate"
+- text: circular flat 4 determinate
+- progressbar "circular-flat-4-determinate"
+- text: circular flat 4 indeterminate
+- progressbar "circular-flat-4-indeterminate"
+- text: circular flat 8 determinate
+- progressbar "circular-flat-8-determinate"
+- text: circular flat 8 indeterminate
+- progressbar "circular-flat-8-indeterminate"
+- text: circular wavy 4 determinate
+- progressbar "circular-wavy-4-determinate"
+- text: circular wavy 4 indeterminate
+- progressbar "circular-wavy-4-indeterminate"
+- text: circular wavy 8 determinate
+- progressbar "circular-wavy-8-determinate"
+- text: circular wavy 8 indeterminate
+- progressbar "circular-wavy-8-indeterminate"
+- 'heading "Boundary progress: linear / circular" [level=2]'
+- heading "flat" [level=3]
+- text: 0%
+- progressbar "boundary-flat-0"
+- progressbar "boundary-c-flat-0"
+- text: 0.1%
+- progressbar "boundary-flat-0.1"
+- progressbar "boundary-c-flat-0.1"
+- text: 1%
+- progressbar "boundary-flat-1"
+- progressbar "boundary-c-flat-1"
+- text: 5%
+- progressbar "boundary-flat-5"
+- progressbar "boundary-c-flat-5"
+- text: 40%
+- progressbar "boundary-flat-40"
+- progressbar "boundary-c-flat-40"
+- text: 99%
+- progressbar "boundary-flat-99"
+- progressbar "boundary-c-flat-99"
+- text: 99.9%
+- progressbar "boundary-flat-99.9"
+- progressbar "boundary-c-flat-99.9"
+- text: 100%
+- progressbar "boundary-flat-100"
+- progressbar "boundary-c-flat-100"
+- heading "wavy" [level=3]
+- text: 0%
+- progressbar "boundary-wavy-0"
+- progressbar "boundary-c-wavy-0"
+- text: 0.1%
+- progressbar "boundary-wavy-0.1"
+- progressbar "boundary-c-wavy-0.1"
+- text: 1%
+- progressbar "boundary-wavy-1"
+- progressbar "boundary-c-wavy-1"
+- text: 5%
+- progressbar "boundary-wavy-5"
+- progressbar "boundary-c-wavy-5"
+- text: 40%
+- progressbar "boundary-wavy-40"
+- progressbar "boundary-c-wavy-40"
+- text: 99%
+- progressbar "boundary-wavy-99"
+- progressbar "boundary-c-wavy-99"
+- text: 99.9%
+- progressbar "boundary-wavy-99.9"
+- progressbar "boundary-c-wavy-99.9"
+- text: 100%
+- progressbar "boundary-wavy-100"
+- progressbar "boundary-c-wavy-100"
+- heading "Colors and custom sizes" [level=2]
+- text: primary
+- progressbar "color-primary"
+- text: secondary
+- progressbar "color-secondary"
+- text: tertiary
+- progressbar "color-tertiary"
+- text: inherit
+- progressbar "color-inherit"
+- progressbar "size-24"
+- progressbar "size-96"
+- progressbar "size-240"
+- heading "Names and DOM attributes" [level=2]
+- text: Uploading audit files
+- progressbar "Uploading audit files"
+- progressbar "hidden-progress"
+- progressbar "forwarded"
+- textbox "Before progress"
+- progressbar "passive"
+- textbox "After progress"
+- text: A B

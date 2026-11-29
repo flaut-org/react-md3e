@@ -1,0 +1,5 @@
+import fs from 'node:fs/promises';import path from 'node:path';import {execFileSync} from 'node:child_process';
+const dir=path.dirname(new URL(import.meta.url).pathname);const ffmpeg='/Users/abriginets/Library/Caches/ms-playwright/ffmpeg-1013/ffmpeg-mac';await fs.mkdir(path.join(dir,'native-frames'),{recursive:true});
+const sets=[['normal-v3','page@70306c6a775625ab4ec523f6b0506243.webm',[1.88,1.96,2.04,2.16,2.4,5.68,5.84,6.0]],['reduced-v4','page@4e43d8249e04242b6c2a058077fda6b8.webm',[1.84,1.96,2.08,2.4,5.72,5.84,6.0,6.4]],['initial-gap','page@305a70d29705d5d241e91099bea549aa.webm',[0.86,0.94,1.02,1.1,1.18,1.26]]];
+const metadata=[];for(const[label,file,times]of sets){for(const time of times){const output=path.join(dir,'native-frames',`${label}-${time.toFixed(2)}.png`);execFileSync(ffmpeg,['-hide_banner','-loglevel','error','-ss',String(time),'-i',path.join(dir,'native-video',file),'-frames:v','1','-y',output]);metadata.push({label,time,video:`native-video/${file}`,frame:`native-frames/${path.basename(output)}`});}}
+await fs.writeFile(path.join(dir,'native-frame-index.json'),JSON.stringify(metadata,null,2));

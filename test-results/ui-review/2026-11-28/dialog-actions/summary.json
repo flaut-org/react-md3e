@@ -1,0 +1,325 @@
+{
+  "component": "DialogActions",
+  "slug": "dialog-actions",
+  "overallResult": "FAIL",
+  "discoverySavedAt": "2026-11-28T23:22:42.046Z",
+  "firstUiCheckAt": "2026-11-28T23:26:26.560Z",
+  "completedAt": "2026-11-28T23:39:25.953Z",
+  "initialInventorySha256": "10703277f0cf03e8212710e99cbb1dfafd49de675d71e89372eb4ae72c13cf63",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "os": "darwin",
+      "arch": "arm64"
+    }
+  ],
+  "environment": {
+    "os": "macOS 27.2.1 (26B131)",
+    "architecture": "arm64",
+    "node": "26.13.1",
+    "npm": "11.20.0",
+    "playwright": "1.64.1",
+    "browsers": [
+      {
+        "name": "chromium",
+        "version": "156.0.8078.4",
+        "os": "darwin",
+        "arch": "arm64"
+      },
+      {
+        "name": "firefox",
+        "version": "157.0",
+        "os": "darwin",
+        "arch": "arm64"
+      },
+      {
+        "name": "webkit",
+        "version": "27.2",
+        "os": "darwin",
+        "arch": "arm64"
+      }
+    ],
+    "viewport": "native comparison 1000×900; clean issue comparison1000×700; emulated touch360×740",
+    "worktreeHead": "7d51532e4ab8785c9ccca063079a47de7272f435"
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": [
+        "DA-04 native hidden failure; DA-01/02/05 layout/forms finite checks pass",
+        "test-results/ui-review/2026-11-28/dialog-actions/audit-results.json"
+      ],
+      "limits": []
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": [
+        "DA-04 hidden child can activate; A2 native platform controls resolve unhidden WebKit oracle",
+        "test-results/ui-review/2026-11-28/dialog-actions/audit-results.json",
+        "test-results/ui-review/2026-11-28/dialog-actions/addendum-results.json"
+      ],
+      "limits": []
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": [
+        "DA-04 visible hidden content; actually viewed images list",
+        "test-results/ui-review/2026-11-28/dialog-actions/images-viewed.json",
+        "test-results/ui-review/2026-11-28/dialog-actions/hidden-equivalent-controls.png"
+      ],
+      "limits": [
+        "A5 Firefox transient native paint UNVERIFIED"
+      ]
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "DA-06 actual paired containment/intermediate normal/reduced geometry passes",
+        "test-results/ui-review/2026-11-28/dialog-actions/audit-results.json",
+        "test-results/ui-review/2026-11-28/dialog-actions/completion-probes-results.json"
+      ],
+      "limits": [
+        "A5 original Firefox video paint vs capture attribution unresolved; own static transition NOT APPLICABLE"
+      ]
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "evidence": [
+        "DA-04 hidden root reserves space; DA-02/06/07 sampled normal layout/resize containment passes",
+        "test-results/ui-review/2026-11-28/dialog-actions/audit-results.json",
+        "test-results/ui-review/2026-11-28/dialog-actions/addendum-results.json"
+      ],
+      "limits": [
+        "A5 native paint caveat"
+      ]
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": [
+        "DA-04 hidden child focus/activation; three-engine static axe and fullscreen scans0 violations",
+        "test-results/ui-review/2026-11-28/dialog-actions/audit-results.json",
+        "test-results/ui-review/2026-11-28/dialog-actions/addendum-results.json"
+      ],
+      "limits": [
+        "Physical AT/screen readers UNVERIFIED"
+      ]
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": [
+        "Hidden child reachable Chromium/Firefox; unhidden Tab/Shift+Tab and WebKit Option+Tab equivalent controls",
+        "test-results/ui-review/2026-11-28/dialog-actions/audit-results.json",
+        "test-results/ui-review/2026-11-28/dialog-actions/addendum-results.json"
+      ],
+      "limits": [
+        "OS keyboard preferences beyond tested defaults UNVERIFIED"
+      ]
+    },
+    {
+      "category": "Touch interaction",
+      "status": "FAIL",
+      "evidence": [
+        "360px emulated touch hidden activation; normal cancel/confirm/submit event counts correct",
+        "test-results/ui-review/2026-11-28/dialog-actions/audit-results.json",
+        "test-results/ui-review/2026-11-28/dialog-actions/completion-probes-results.json"
+      ],
+      "limits": [
+        "Physical touch/real iOS UNVERIFIED"
+      ]
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": [
+        "DA-02/03/07 240/320px constraints,200% native text,360px mobile/RTL,open landscape-to-portrait resize",
+        "test-results/ui-review/2026-11-28/dialog-actions/audit-results.json",
+        "test-results/ui-review/2026-11-28/dialog-actions/addendum-results.json"
+      ],
+      "limits": [
+        "Single indivisible oversized child outside wrapper-only fit contract"
+      ]
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": [
+        "Native hidden interoperation DA-04 fails; constrained ancestor,paper scroll,fullscreen,nested and forms tested",
+        "test-results/ui-review/2026-11-28/dialog-actions/audit-results.json",
+        "test-results/ui-review/2026-11-28/dialog-actions/addendum-results.json",
+        "test-results/ui-review/2026-11-28/dialog-actions/production-server-response.json"
+      ],
+      "limits": [
+        "A5 Firefox transient paint UNVERIFIED; root extreme chrome audit owned by Dialog"
+      ]
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "evidence": [
+        "Viewed light Material,dark forest,expressive RTL and forced colors static presentation",
+        "test-results/ui-review/2026-11-28/dialog-actions/images-viewed.json",
+        "test-results/ui-review/2026-11-28/dialog-actions/forced-colors.png"
+      ],
+      "limits": [
+        "Finite theme combinations; no all-combination or Figma claim"
+      ]
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": [
+        "DA-01/02/03 logical trailing alignment and reversed stack/wrap across three engines",
+        "test-results/ui-review/2026-11-28/dialog-actions/chromium-layouts.json",
+        "test-results/ui-review/2026-11-28/dialog-actions/firefox-layouts.json",
+        "test-results/ui-review/2026-11-28/dialog-actions/webkit-layouts.json"
+      ],
+      "limits": [
+        "Passive wrapper has no arrow navigation contract"
+      ]
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": [
+        "Public root/subpath identity,native SSR,standalone hydrate zero errors,production form submit",
+        "test-results/ui-review/2026-11-28/dialog-actions/ssr-results.json",
+        "test-results/ui-review/2026-11-28/dialog-actions/addendum-results.json",
+        "test-results/ui-review/2026-11-28/dialog-actions/audit-results.json"
+      ],
+      "limits": [
+        "Portal server visibility not expected; request-time Actions streaming not executed"
+      ]
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": [
+        "Finite static module graph/react-server element and actual public Next Flight native action fragment",
+        "test-results/ui-review/2026-11-28/dialog-actions/react-server-results.json",
+        "test-results/ui-review/2026-11-28/dialog-actions/production-server-response.json"
+      ],
+      "limits": [
+        "Request-time Actions streaming and complete package/bundle audit UNVERIFIED"
+      ]
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": [
+        "Chromium156.0.8078.4,Firefox157.0,WebKit27.2 actually tested; DA-04 hidden fails all3",
+        "test-results/ui-review/2026-11-28/dialog-actions/audit-results.json"
+      ],
+      "limits": [
+        "A5 Firefox native paint unresolved; no real iOS/CI/Linux baseline claim"
+      ]
+    }
+  ],
+  "findingsCount": 1,
+  "findingsBySeverity": {
+    "critical": 0,
+    "high": 0,
+    "medium": 1,
+    "low": 0
+  },
+  "methodologyGaps": [
+    {
+      "id": "DA-MG01",
+      "description": "Native platform keyboard default assumptions need equivalent bare controls and a distinction between pointer focus and actually keyboard-focused opener; original WebKit false outcomes retained and controlled reruns completed.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/dialog-actions/amendment-1.md",
+        "test-results/ui-review/2026-11-28/dialog-actions/addendum-results.json"
+      ]
+    },
+    {
+      "id": "DA-MG02",
+      "description": "Adequate paired geometry/rAF and clean later PNGs do not resolve transient native-video paint artifacts. Original Firefox lower strips retained with capture-vs-rendering attribution unresolved.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/dialog-actions/firefox-no-preference-native-contact.png",
+        "test-results/ui-review/2026-11-28/dialog-actions/completion-probes-results.json"
+      ]
+    }
+  ],
+  "unverified": [
+    "A5 Firefox original native-video lower-strip/partial-paint attribution; transient visual-motion correctness remains UNVERIFIED.",
+    "Fresh settled Firefox control video retained but not decoded/viewed; three intermediate actual PNGs viewed.",
+    "Request-time Actions streaming, complete production bundle/tree shaking/performance budget,CI/Linux baselines.",
+    "Figma/precise Android diagram parity,physical touch/real iOS,assistive technology and untested OS keyboard preferences.",
+    "Human baseline review/signoff and independent re-verification after fix; no candidates/fixes generated."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/dialog-actions/official-specs.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/chromium-native-hidden.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/chromium-layouts-light.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/firefox-layouts-dark-forest.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/webkit-mobile-rtl.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/storybook-playground.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/storybook-stacked-actions.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/chromium-no-preference-resize.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/webkit-native-hidden.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/native-video-contact-sheet.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/forced-colors.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/fullscreen-no-preference.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/standalone-hydrated.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/official-guidelines-detail.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/official-specs-detail.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/official-accessibility-detail.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/hidden-equivalent-controls.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/chromium-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/chromium-reduce-native-contact.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/firefox-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/firefox-reduce-native-contact.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/webkit-no-preference-native-contact.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/webkit-reduce-native-contact.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/firefox-settled-pose-0.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/firefox-settled-pose-2.png",
+    "test-results/ui-review/2026-11-28/dialog-actions/firefox-settled-pose-5.png"
+  ],
+  "anomalies": [
+    {
+      "id": "A1",
+      "disposition": "confirmed defect",
+      "findingId": "DA-F01"
+    },
+    {
+      "id": "A2",
+      "disposition": "intended native behavior / corrected initial oracle",
+      "evidence": "test-results/ui-review/2026-11-28/dialog-actions/addendum-results.json"
+    },
+    {
+      "id": "A3",
+      "disposition": "diagnostic axe setup artifact, corrected and rerun",
+      "evidence": "test-results/ui-review/2026-11-28/dialog-actions/addendum-attempt1-failure.json"
+    },
+    {
+      "id": "A4",
+      "disposition": "initial insufficient reduced record retained; same contract rerun adequate",
+      "evidence": "test-results/ui-review/2026-11-28/dialog-actions/completion-probes-results.json"
+    },
+    {
+      "id": "A5",
+      "disposition": "unconfirmed anomaly",
+      "status": "UNVERIFIED",
+      "evidence": "test-results/ui-review/2026-11-28/dialog-actions/firefox-no-preference-native-contact.png"
+    }
+  ]
+}

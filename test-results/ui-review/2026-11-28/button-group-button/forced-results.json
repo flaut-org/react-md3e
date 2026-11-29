@@ -1,0 +1,412 @@
+{
+  "startedAt": "2026-11-29T18:40:39.367Z",
+  "runs": [
+    {
+      "forced": true,
+      "supports": true,
+      "styles": {
+        "group-selected": {
+          "text": "Selected option",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(5, 0, 73, 0.8)",
+          "adjust": "auto",
+          "children": [
+            {
+              "tag": "SPAN",
+              "hidden": "true",
+              "text": "",
+              "color": "rgb(255, 255, 255)",
+              "background": "rgba(255, 255, 255, 0)",
+              "adjust": "auto"
+            },
+            {
+              "tag": "SPAN",
+              "hidden": null,
+              "text": "Selected option",
+              "color": "rgb(255, 255, 255)",
+              "background": "rgba(255, 255, 255, 0)",
+              "adjust": "auto"
+            }
+          ]
+        },
+        "group-unselected": {
+          "text": "Other option",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgb(255, 255, 255)",
+          "adjust": "auto",
+          "children": [
+            {
+              "tag": "SPAN",
+              "hidden": "true",
+              "text": "",
+              "color": "rgb(0, 0, 0)",
+              "background": "rgba(255, 255, 255, 0)",
+              "adjust": "auto"
+            },
+            {
+              "tag": "SPAN",
+              "hidden": null,
+              "text": "Other option",
+              "color": "rgb(0, 0, 0)",
+              "background": "rgba(255, 255, 255, 0)",
+              "adjust": "auto"
+            }
+          ]
+        },
+        "button-selected": {
+          "text": "Selected Button",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(5, 0, 73, 0.8)",
+          "adjust": "auto",
+          "children": [
+            {
+              "tag": "SPAN",
+              "hidden": "true",
+              "text": "",
+              "color": "rgb(255, 255, 255)",
+              "background": "rgba(255, 255, 255, 0)",
+              "adjust": "auto"
+            },
+            {
+              "tag": "SPAN",
+              "hidden": null,
+              "text": "Selected Button",
+              "color": "rgb(255, 255, 255)",
+              "background": "rgba(255, 255, 255, 0)",
+              "adjust": "auto"
+            }
+          ]
+        },
+        "native-ordinary": {
+          "text": "Native ordinary",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgb(255, 255, 255)",
+          "adjust": "auto",
+          "children": []
+        },
+        "native-flat": {
+          "text": "Native Highlight text",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(5, 0, 73, 0.8)",
+          "adjust": "auto",
+          "children": []
+        },
+        "native-nested": {
+          "text": "Native Highlight span",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(5, 0, 73, 0.8)",
+          "adjust": "auto",
+          "children": [
+            {
+              "tag": "SPAN",
+              "hidden": null,
+              "text": "Native Highlight span",
+              "color": "rgb(255, 255, 255)",
+              "background": "rgba(255, 255, 255, 0)",
+              "adjust": "auto"
+            }
+          ]
+        },
+        "native-none": {
+          "text": "Native span, adjustment none",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgba(5, 0, 73, 0.8)",
+          "adjust": "none",
+          "children": [
+            {
+              "tag": "SPAN",
+              "hidden": null,
+              "text": "Native span, adjustment none",
+              "color": "rgb(255, 255, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "adjust": "none"
+            }
+          ]
+        },
+        "auto": {
+          "text": "Auto adjustment red/yellow",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgb(255, 255, 255)",
+          "adjust": "auto",
+          "children": []
+        },
+        "none": {
+          "text": "None adjustment red/yellow",
+          "color": "rgb(255, 0, 0)",
+          "background": "rgb(255, 255, 0)",
+          "adjust": "none",
+          "children": []
+        }
+      },
+      "engine": "chromium",
+      "version": "156.0.8078.4",
+      "screenshot": "test-results/ui-review/2026-11-28/button-group-button/artifacts/forced-focused-chromium.png"
+    },
+    {
+      "forced": true,
+      "supports": true,
+      "styles": {
+        "group-selected": {
+          "text": "Selected option",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(51, 153, 255)",
+          "adjust": "auto",
+          "children": [
+            {
+              "tag": "SPAN",
+              "hidden": "true",
+              "text": "",
+              "color": "rgb(255, 255, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "adjust": "auto"
+            },
+            {
+              "tag": "SPAN",
+              "hidden": null,
+              "text": "Selected option",
+              "color": "rgb(255, 255, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "adjust": "auto"
+            }
+          ]
+        },
+        "group-unselected": {
+          "text": "Other option",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgb(233, 233, 237)",
+          "adjust": "auto",
+          "children": [
+            {
+              "tag": "SPAN",
+              "hidden": "true",
+              "text": "",
+              "color": "rgb(0, 0, 0)",
+              "background": "rgba(0, 0, 0, 0)",
+              "adjust": "auto"
+            },
+            {
+              "tag": "SPAN",
+              "hidden": null,
+              "text": "Other option",
+              "color": "rgb(0, 0, 0)",
+              "background": "rgba(0, 0, 0, 0)",
+              "adjust": "auto"
+            }
+          ]
+        },
+        "button-selected": {
+          "text": "Selected Button",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(51, 153, 255)",
+          "adjust": "auto",
+          "children": [
+            {
+              "tag": "SPAN",
+              "hidden": "true",
+              "text": "",
+              "color": "rgb(255, 255, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "adjust": "auto"
+            },
+            {
+              "tag": "SPAN",
+              "hidden": null,
+              "text": "Selected Button",
+              "color": "rgb(255, 255, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "adjust": "auto"
+            }
+          ]
+        },
+        "native-ordinary": {
+          "text": "Native ordinary",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgb(233, 233, 237)",
+          "adjust": "auto",
+          "children": []
+        },
+        "native-flat": {
+          "text": "Native Highlight text",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(51, 153, 255)",
+          "adjust": "auto",
+          "children": []
+        },
+        "native-nested": {
+          "text": "Native Highlight span",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(51, 153, 255)",
+          "adjust": "auto",
+          "children": [
+            {
+              "tag": "SPAN",
+              "hidden": null,
+              "text": "Native Highlight span",
+              "color": "rgb(255, 255, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "adjust": "auto"
+            }
+          ]
+        },
+        "native-none": {
+          "text": "Native span, adjustment none",
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(51, 153, 255)",
+          "adjust": "none",
+          "children": [
+            {
+              "tag": "SPAN",
+              "hidden": null,
+              "text": "Native span, adjustment none",
+              "color": "rgb(255, 255, 255)",
+              "background": "rgba(0, 0, 0, 0)",
+              "adjust": "none"
+            }
+          ]
+        },
+        "auto": {
+          "text": "Auto adjustment red/yellow",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgb(255, 255, 255)",
+          "adjust": "auto",
+          "children": []
+        },
+        "none": {
+          "text": "None adjustment red/yellow",
+          "color": "rgb(255, 0, 0)",
+          "background": "rgb(255, 255, 0)",
+          "adjust": "none",
+          "children": []
+        }
+      },
+      "engine": "firefox",
+      "version": "157.0",
+      "screenshot": "test-results/ui-review/2026-11-28/button-group-button/artifacts/forced-focused-firefox.png"
+    },
+    {
+      "forced": true,
+      "supports": false,
+      "styles": {
+        "group-selected": {
+          "text": "Selected option",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(128, 188, 254, 0.6)",
+          "children": [
+            {
+              "tag": "SPAN",
+              "hidden": "true",
+              "text": "",
+              "color": "rgb(0, 0, 0)",
+              "background": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "tag": "SPAN",
+              "hidden": null,
+              "text": "Selected option",
+              "color": "rgb(0, 0, 0)",
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          ]
+        },
+        "group-unselected": {
+          "text": "Other option",
+          "color": "rgba(0, 0, 0, 0.847)",
+          "background": "rgb(192, 192, 192)",
+          "children": [
+            {
+              "tag": "SPAN",
+              "hidden": "true",
+              "text": "",
+              "color": "rgba(0, 0, 0, 0.847)",
+              "background": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "tag": "SPAN",
+              "hidden": null,
+              "text": "Other option",
+              "color": "rgba(0, 0, 0, 0.847)",
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          ]
+        },
+        "button-selected": {
+          "text": "Selected Button",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(128, 188, 254, 0.6)",
+          "children": [
+            {
+              "tag": "SPAN",
+              "hidden": "true",
+              "text": "",
+              "color": "rgb(0, 0, 0)",
+              "background": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "tag": "SPAN",
+              "hidden": null,
+              "text": "Selected Button",
+              "color": "rgb(0, 0, 0)",
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          ]
+        },
+        "native-ordinary": {
+          "text": "Native ordinary",
+          "color": "rgba(0, 0, 0, 0.847)",
+          "background": "rgb(192, 192, 192)",
+          "children": []
+        },
+        "native-flat": {
+          "text": "Native Highlight text",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(128, 188, 254, 0.6)",
+          "children": []
+        },
+        "native-nested": {
+          "text": "Native Highlight span",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(128, 188, 254, 0.6)",
+          "children": [
+            {
+              "tag": "SPAN",
+              "hidden": null,
+              "text": "Native Highlight span",
+              "color": "rgb(0, 0, 0)",
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          ]
+        },
+        "native-none": {
+          "text": "Native span, adjustment none",
+          "color": "rgb(0, 0, 0)",
+          "background": "rgba(128, 188, 254, 0.6)",
+          "children": [
+            {
+              "tag": "SPAN",
+              "hidden": null,
+              "text": "Native span, adjustment none",
+              "color": "rgb(0, 0, 0)",
+              "background": "rgba(0, 0, 0, 0)"
+            }
+          ]
+        },
+        "auto": {
+          "text": "Auto adjustment red/yellow",
+          "color": "rgb(255, 0, 0)",
+          "background": "rgb(255, 255, 0)",
+          "children": []
+        },
+        "none": {
+          "text": "None adjustment red/yellow",
+          "color": "rgb(255, 0, 0)",
+          "background": "rgb(255, 255, 0)",
+          "children": []
+        }
+      },
+      "engine": "webkit",
+      "version": "27.2",
+      "screenshot": "test-results/ui-review/2026-11-28/button-group-button/artifacts/forced-focused-webkit.png"
+    }
+  ],
+  "finishedAt": "2026-11-29T18:40:45.349Z"
+}

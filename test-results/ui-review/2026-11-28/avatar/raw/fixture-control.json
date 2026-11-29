@@ -1,0 +1,44 @@
+[
+  {
+    "validImageBody": true,
+    "status": 404,
+    "avatar": {
+      "naturalWidth": 80,
+      "dataError": false,
+      "dataLoading": false,
+      "visibility": "visible"
+    },
+    "events": [
+      {
+        "type": "load",
+        "source": "http://127.0.0.1:6206/qa-avatar-network/error.svg?0",
+        "time": 302.9000000357628
+      }
+    ],
+    "bare": {
+      "event": "load",
+      "naturalWidth": 80
+    }
+  },
+  {
+    "validImageBody": false,
+    "status": 404,
+    "avatar": {
+      "naturalWidth": 0,
+      "dataError": true,
+      "dataLoading": false,
+      "visibility": "hidden"
+    },
+    "events": [
+      {
+        "type": "error",
+        "source": "http://127.0.0.1:6206/qa-avatar-network/error.svg?0",
+        "time": 267.60000002384186
+      }
+    ],
+    "bare": {
+      "event": "error",
+      "naturalWidth": 0
+    }
+  }
+]

@@ -1,0 +1,12 @@
+import {chromium,firefox,webkit} from '@playwright/test';
+import {writeFile,mkdir} from 'node:fs/promises';
+import path from 'node:path';
+const out=path.resolve('test-results/ui-review/2026-11-28/fab');
+const results:any={startedAt:new Date().toISOString(),controls:[],images:[]};
+for(const[name,engine]of Object.entries({chromium,firefox,webkit})){
+ const opts:any={headless:true};if(name==='firefox'){await mkdir('/private/tmp/react-md3e-qa-firefox-fab',{recursive:true});opts.env={...process.env,CFFIXED_USER_HOME:'/private/tmp/react-md3e-qa-firefox-fab'};}
+ const browser=await engine.launch(opts);const page=await browser.newPage({viewport:{width:1280,height:960}});page.setDefaultTimeout(8000);await page.goto('http://127.0.0.1:6206/test-results/ui-review/2026-11-28/fab/harness-v2.html');await page.locator('[data-harness-version="fab-harness-v2"]').waitFor();await page.evaluate(()=>document.fonts.ready);
+ const tooltip=page.locator('[data-testid="tooltip-fab"]');await tooltip.focus();await page.keyboard.press('Shift+Tab');await page.keyboard.press('Tab');const focused=await tooltip.evaluate(n=>({active:n===document.activeElement,focusVisible:n.matches(':focus-visible')}));let open=false;let description;try{await page.getByRole('tooltip').waitFor();open=true;description=await tooltip.getAttribute('aria-describedby');}catch(e){results.controls.push({browser:name,phase:'tooltip-keyboard-error',error:String(e)});}const tipShot=`${name}-tooltip-real-keyboard.png`;await page.screenshot({path:path.join(out,tipShot)});results.images.push(tipShot);await page.keyboard.press('Escape');results.controls.push({browser:name,phase:'tooltip-real-keyboard',focused,open,description});
+ await page.emulateMedia({forcedColors:'active'});const target=page.locator('[data-testid="no-ripple"]');await target.focus();await page.keyboard.press('Shift+Tab');await page.keyboard.press('Tab');const forced=await target.evaluate(n=>{const s=getComputedStyle(n);return{active:n===document.activeElement,focusVisible:n.matches(':focus-visible'),outline:s.outline,outlineWidth:s.outlineWidth,bg:s.backgroundColor,fg:s.color};});const forceShot=`${name}-forced-colors-real-keyboard.png`;await page.locator('[data-scene="states"]').screenshot({path:path.join(out,forceShot)});results.images.push(forceShot);results.controls.push({browser:name,phase:'forced-colors-real-keyboard',data:forced});await browser.close();await writeFile(path.join(out,'keyboard-controls.json'),JSON.stringify(results,null,2));
+}
+console.log(JSON.stringify(results,null,2));

@@ -1,0 +1,219 @@
+[
+  {
+    "id": "PC-001",
+    "component": "PopoverClose",
+    "title": "PopoverClose ignores its documented onClick.preventDefault cancellation",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The public PopoverClose contract explicitly permits its click handler to cancel the close action with preventDefault. A minimal uncontrolled Popover still closes after that handler sets defaultPrevented=true. The same result occurs with mouse in Chromium/Firefox/WebKit and emulated touch in Chromium. Parent onClose/onOpenChange vetoes work and native form defaults are separately preserved, isolating this to the documented consumer click cancellation path.",
+    "steps": [
+      "Render a named uncontrolled Popover with a native Button trigger.",
+      "Inside it render <PopoverClose onClick={(event) => event.preventDefault()}>Done</PopoverClose>.",
+      "Open the popover and activate Done.",
+      "Wait for the real exit transition to finish (the retained diagnostic observes1200ms, within the predeclared2s settling bound)."
+    ],
+    "expected": "The prevented close action keeps the popup and its editable content available. Consumer-side veto must be honored before committing closure.",
+    "actual": "The event is prevented in the consumer handler; one onClose(closeButtonClick) and one onOpenChange(false) receive the already-prevented native event, then the popup is removed and focus returns to the opener. In the minimal fixture popupExists=false after settling.",
+    "environment": {
+      "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "os": "macOS arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        "chromium 156.0.8078.4",
+        "firefox 157.0",
+        "webkit 27.2"
+      ],
+      "builtStorybook": "http://127.0.0.1:6106",
+      "diagnosticVite": "http://127.0.0.1:6206",
+      "productionNext": "http://127.0.0.1:3100"
+    },
+    "invariantIds": [
+      "PC-S2",
+      "PC-S1"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/popover.md#L106",
+        "note": "Explicit guarantee in the public contract; consulted before first UI observation."
+      },
+      {
+        "url": "https://base-ui.com/react/components/popover",
+        "note": "Underlying Close action/context reference; wrapper owns its documented cancellation adaptation."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/popover-close/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/popover-close/isolated-results.json",
+      "test-results/ui-review/2026-11-28/popover-close/final-input-controls.json",
+      "test-results/ui-review/2026-11-28/popover-close/settled-results.json",
+      "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-cancel-before.png",
+      "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-cancel-after.png",
+      "test-results/ui-review/2026-11-28/popover-close/isolation-v2.tsx"
+    ],
+    "rootCause": "PopoverClose puts consumer props on its rendered Button. Base UI Close still requests closure for the prevented click; Popover.handleOpenChange snapshots the already-prevented event and only cancels newly introduced preventDefault, so this request is accepted. Confirmed from source and event logs.",
+    "suggestedSolution": "Honor the consumer click veto before the Base UI close request/commit, preserving one handler invocation, native form defaults, and the existing parent callback veto contract.",
+    "acceptanceCriteria": [
+      "Mouse, Enter, Space and emulated touch on a consumer-prevented Close leave the uncontrolled popup open and usable.",
+      "Controlled consumers receive a consistent cancelled-action contract.",
+      "Unprevented activation still closes once with closeButtonClick and restores focus.",
+      "Parent false/preventDefault vetoes and explicit native submit/reset behavior continue to work."
+    ],
+    "regressionRecommendations": [
+      "Add a requirement-linked Close.onClick.preventDefault regression distinct from parent callback veto tests.",
+      "Use actual activation and wait for finite native motion rather than testing only an intermediate DOM-presence sample."
+    ],
+    "affectedComponents": [
+      "PopoverClose"
+    ]
+  },
+  {
+    "id": "PC-002",
+    "component": "PopoverClose",
+    "title": "Native hidden buttons remain visible and operable through Button styling",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "An accepted native hidden=true prop renders PopoverClose as inline-flex. The clean fixture also reproduces this on ordinary Button; an equivalent bare native button is display:none with no rendered rectangle. There is no consumer CSS override of button display. The hidden Close remains in actual Tab order, appears as a named button in the browser accessibility snapshot, and pointer activation emits its close request in all three engines.",
+    "steps": [
+      "Render a named Popover with <PopoverClose hidden>Hidden close</PopoverClose>, an ordinary <Button hidden>, and a bare <button hidden> control.",
+      "Open the popover without any author display rule for those controls.",
+      "Inspect the action, Tab from the preceding input, and activate the visible hidden close action."
+    ],
+    "expected": "Accepted ordinary hidden=true removes the default control presentation and sequential focus/hit target, matching native button semantics unless the consumer deliberately overrides visibility.",
+    "actual": "PopoverClose and Button compute display:inline-flex and have nonzero40px-high rendered rectangles; the bare button computes display:none and a zero rectangle. Tab focuses hidden-close; its accessibility snapshot contains button Hidden close; clicking it invokes onClose(closeButtonClick).",
+    "environment": {
+      "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "os": "macOS arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        "chromium 156.0.8078.4",
+        "firefox 157.0",
+        "webkit 27.2"
+      ],
+      "builtStorybook": "http://127.0.0.1:6106",
+      "diagnosticVite": "http://127.0.0.1:6206",
+      "productionNext": "http://127.0.0.1:3100"
+    },
+    "invariantIds": [
+      "PC-N1",
+      "PC-I1",
+      "PC-V1"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/popover/popover-close/popover-close.types.ts",
+        "note": "Public props alias native-button ButtonProps."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/button.md#api",
+        "note": "Native props/behavior are public."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Hidden-state rendering contract and author stylesheet responsibility; exact page confirmed in real Chromium after observation as reinforcement."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/popover-close/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/popover-close/isolated-results.json",
+      "test-results/ui-review/2026-11-28/popover-close/final-input-controls.json",
+      "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-hidden.png",
+      "test-results/ui-review/2026-11-28/popover-close/firefox-isolated-hidden.png",
+      "test-results/ui-review/2026-11-28/popover-close/webkit-isolated-hidden.png",
+      "test-results/ui-review/2026-11-28/popover-close/isolation-v2.tsx"
+    ],
+    "rootCause": "Button root CSS unconditionally sets display:inline-flex and has no ordinary [hidden] display guard, overriding the browser UA hidden rule. PopoverClose composes that Button. Both affected components were measured directly.",
+    "suggestedSolution": "Preserve accepted HTML hidden-state presentation in the shared Button styling, with explicit handling of supported hidden states and consumer overrides.",
+    "acceptanceCriteria": [
+      "Without consumer display overrides, hidden=true on Button and PopoverClose produces no rendered hit region, sequential focus stop or exposed visible action.",
+      "hidden=false restores normal presentation and activation.",
+      "The fix preserves native fieldset, loading/disabled, styling and close-state behavior."
+    ],
+    "regressionRecommendations": [
+      "Compare actual computed visibility, DOM rectangles, Tab navigation, accessible snapshots and real hit activation with bare HTML controls.",
+      "Consolidate this finding with other independently evidenced native-hidden-styling reports; do not infer untested components."
+    ],
+    "affectedComponents": [
+      "Button",
+      "PopoverClose"
+    ]
+  },
+  {
+    "id": "PC-003",
+    "component": "PopoverClose",
+    "title": "Full-width Button labels lose text after 200% text enlargement in compact popovers",
+    "category": "accessibility",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "At320CSSpx, the localized fullWidth label fits at100% root font size. At200%, the centered unwrapped label grows beyond both the button and popup clipping region. The same default-style mechanism is directly reproduced on ordinary Button. Popup scrolling cannot reveal the entire label: the text is about530.7px wide inside a272px control and304px popup, while available horizontal scrolling is113px. This is a demonstrated text-enlargement/content-loss defect; the audit does not claim complete WCAG conformance certification from one scaling mechanism.",
+    "steps": [
+      "Use the default theme in a320x568CSSpx viewport with an RTL Popover.",
+      "Render <PopoverClose fullWidth>Зберегти зміни й закрити налаштування</PopoverClose> and an equivalent ordinary Button.",
+      "Open at root font-size:100% and compare with font-size:200%. No fixed button width or author white-space override is applied.",
+      "Inspect both clipped label ends and the available popup horizontal scroll extremes."
+    ],
+    "expected": "Text enlargement preserves a readable complete action label through appropriate wrapping, sizing, or another usable full-text presentation. Parent scrolling may be legitimate but cannot leave part of the label permanently clipped.",
+    "actual": "At100% the label is about265.4px and fits the272px control. At200% it is about530.7px, with boundsx=-105.4..425.4 against popupx=8..312. The RTL scroll extremes0 and-113 cannot display the complete label. The screenshot visibly loses both ends. Chromium, Firefox and WebKit reproduce; ordinary Button matches.",
+    "environment": {
+      "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "os": "macOS arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        "chromium 156.0.8078.4",
+        "firefox 157.0",
+        "webkit 27.2"
+      ],
+      "builtStorybook": "http://127.0.0.1:6106",
+      "diagnosticVite": "http://127.0.0.1:6206",
+      "productionNext": "http://127.0.0.1:3100"
+    },
+    "invariantIds": [
+      "PC-L1"
+    ],
+    "sources": [
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+        "note": "Primary user-impact rationale for resized control labels and content loss; exact page browser-confirmed after observation, reinforces the predeclared derived invariant."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/button.md#loading-and-navigation",
+        "note": "Public fullWidth composition and theme typography contract."
+      },
+      {
+        "url": "https://m3.material.io/components/buttons/specs",
+        "note": "Accessible exact official reference rendered before discovery. No separate PopoverClose pixel-parity claim."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/popover-close/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/popover-close/isolated-results.json",
+      "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-label-100.png",
+      "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-label-200.png",
+      "test-results/ui-review/2026-11-28/popover-close/firefox-isolated-label-200.png",
+      "test-results/ui-review/2026-11-28/popover-close/webkit-isolated-label-200.png",
+      "test-results/ui-review/2026-11-28/popover-close/isolation-v2.tsx"
+    ],
+    "rootCause": "Shared Button root styles combine fullWidth sizing with centered nowrap label content. A long enlarged label protrudes beyond both sides of the control; the scrollable popup clips overflow and cannot recover the entire centered text. Direct equivalent Button control reproduces the mechanism.",
+    "suggestedSolution": "Define a constrained/enlarged-label policy in shared Button presentation that retains readable text, such as wrapping with adaptive block size or a supported complete-label reveal pattern.",
+    "acceptanceCriteria": [
+      "The retained100% and200% compact localized comparisons preserve the whole visible action label or provide a usable documented full-text presentation.",
+      "LTR/RTL, fullWidth and normal-size labels remain operable without unrecoverable clipping.",
+      "Ordinary Button and PopoverClose share the corrected behavior."
+    ],
+    "regressionRecommendations": [
+      "Add a source-linked text-enlargement scenario with a label that fits at100% and fails at200% before the fix.",
+      "Use text range rectangles and actual reviewed images; do not infer cropping solely from scrollWidth because internal padding measurements differ by engine."
+    ],
+    "affectedComponents": [
+      "Button",
+      "PopoverClose"
+    ]
+  }
+]

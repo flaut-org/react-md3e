@@ -1,0 +1,34 @@
+{
+  "sourceCommit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "packageVersion": "1.0.0-alpha.3",
+  "os": "macOS 27.2.1",
+  "architecture": "arm64",
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "playwright": "1.64.1",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "services": {
+    "storybook": 6106,
+    "diagnosticVite": 6206,
+    "productionNext": 3100
+  },
+  "checks": {
+    "package": "PASS:1715 packed files",
+    "http": "PASS:14 tests",
+    "uiContract": "PASS:8 tests",
+    "unit": {
+      "result": "PASS",
+      "tests": 49,
+      "passed": 49,
+      "failed": 0,
+      "executedAt": "2026-11-29T17:40:30.509Z",
+      "command": "asdf exec npm run test:unit",
+      "evidence": "test-results/ui-review/2026-11-28/orchestration/unit-tests-resume.log",
+      "scope": "Existing Node unit suite only; not a UI, accessibility or cross-browser signoff."
+    }
+  }
+}

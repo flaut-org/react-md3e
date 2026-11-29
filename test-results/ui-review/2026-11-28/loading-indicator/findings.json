@@ -1,0 +1,245 @@
+[
+  {
+    "id": "LI-F01",
+    "component": "LoadingIndicator",
+    "title": "LoadingIndicator overrides native hidden and remains visible and exposed to accessibility",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The public component forwards native span props, but its compiled inline-grid display overrides the UA hidden style. hidden=true leaves the progressbar visibly painted, occupying48×48 layout space, and present in the browser accessibility snapshot. A bare hidden span in the same layout is display:none with no client rects. Unhide/re-hide does not suppress LoadingIndicator. This can leave completed or inactive loading status visible and announced.",
+    "steps": [
+      "Render <LoadingIndicator hidden aria-label=\"Hidden component\" /> beside a bare <span hidden>Hidden native</span>, without consumer display overrides.",
+      "Observe the layout and accessibility tree.",
+      "Toggle hidden false and then true again."
+    ],
+    "expected": "Native hidden suppresses the indicator paint, layout footprint and accessibility exposure, matching a bare span. Removing hidden restores the component.",
+    "actual": "All three engines report hidden=true plus display:grid,48×48 bounds; the shape remains visible and ariaSnapshot includes progressbar \"Hidden component\". The bare hidden span has display:none and0×0 bounds. Explicit style display:none does hide the indicator.",
+    "environment": {
+      "os": "macOS arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "consumer": "Built public /loading-indicator import through shared diagnostic Vite6206; no source aliases",
+      "viewports": [
+        "850x900 isolated controls",
+        "1100x900 atlas",
+        "320x640 compact RTL",
+        "700x600 real-clock motion"
+      ],
+      "motion": "normal and prefers-reduced-motion:reduce"
+    },
+    "invariantIds": [
+      "LI-09",
+      "LI-01"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/loading-indicator.md#props",
+        "note": "Public DOM attributes/events forward to root span; public types extend ComponentPropsWithRef<span>."
+      },
+      {
+        "url": "https://www.w3.org/TR/wai-aria-1.2/#progressbar",
+        "note": "A progressbar communicates ongoing application activity; stale hidden presentation miscommunicates state."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/loading-indicator/chromium-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/firefox-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/webkit-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/isolation-results.json",
+      "test-results/ui-review/2026-11-28/loading-indicator/audit-results.json",
+      "test-results/ui-review/2026-11-28/loading-indicator/repro-v1.tsx"
+    ],
+    "rootCause": "loadingRoot declares display:inline-grid with no native hidden selector; this author style overrides the UA [hidden] display:none rule.",
+    "suggestedSolution": "Honor native hidden state in compiled root styles, with intentional handling for supported hidden values. Preserve explicit consumer display overrides according to the chosen native contract.",
+    "acceptanceCriteria": [
+      "hidden=true produces no painted indicator, no layout box and no accessible progressbar in Chromium,Firefox and WebKit.",
+      "Removing hidden restores normal geometry; toggling it back suppresses the component again.",
+      "Named visible and aria-hidden decorative controls retain their existing semantics."
+    ],
+    "regressionRecommendations": [
+      "Add a requirement for native hidden span behavior with a bare span control.",
+      "Exercise initial hidden,unhide and re-hide through actual consumer updates; assert boxes and accessibility tree,not attribute presence alone."
+    ],
+    "affectedComponents": [
+      "LoadingIndicator"
+    ]
+  },
+  {
+    "id": "LI-F02",
+    "component": "LoadingIndicator",
+    "title": "Percentage LoadingIndicator sizes distort the contained circle in rectangular parents",
+    "category": "visual defect",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "size accepts CSS width values and promises proportional scaling, but the component assigns the same percentage to inlineSize and blockSize. These resolve against different parent axes. In a200×120 parent,size=\"50%\" renders100×60 instead of a100×100 square, flattening the container into an ellipse while the square rotor protrudes below the colored surface. Equivalent100px and square-parent controls remain circular.",
+    "steps": [
+      "Render a200px-wide,120px-high parent with no component width/height overrides.",
+      "Place <LoadingIndicator size=\"50%\" variant=\"contained\" aria-label=\"Loading\" /> inside.",
+      "Compare with size={100} in the same parent and size=\"50%\" in a200×200 parent."
+    ],
+    "expected": "A CSS width size determines a square frame; size50% of200px width yields100×100 with a circular contained surface and proportional centered active shape.",
+    "actual": "Chromium,Firefox and WebKit render100×60. Both controls are100×100. The viewed image shows an elliptical contained surface and the active shape extending beyond it.",
+    "environment": {
+      "os": "macOS arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "consumer": "Built public /loading-indicator import through shared diagnostic Vite6206; no source aliases",
+      "viewports": [
+        "850x900 isolated controls",
+        "1100x900 atlas",
+        "320x640 compact RTL",
+        "700x600 real-clock motion"
+      ],
+      "motion": "normal and prefers-reduced-motion:reduce"
+    },
+    "invariantIds": [
+      "LI-11",
+      "LI-03",
+      "LI-04"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/loading-indicator.md#props",
+        "note": "size is CSS width and scales48px frame and nominal38px rotor proportionally."
+      },
+      {
+        "url": "https://m3.material.io/components/loading-indicator/guidelines",
+        "note": "Responsive layout retains the container/active-indicator ratio when resizing."
+      },
+      {
+        "url": "https://m3.material.io/components/loading-indicator/specs",
+        "note": "Optional container is circular, with48dp frame and38dp shape container."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/loading-indicator/chromium-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/firefox-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/webkit-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/isolation-results.json",
+      "test-results/ui-review/2026-11-28/loading-indicator/repro-v1.tsx",
+      "test-results/ui-review/2026-11-28/loading-indicator/amendments.md"
+    ],
+    "rootCause": "Component inline styles set inlineSize:size and blockSize:size. A percentage blockSize references parent height independently of width, preventing aspect-ratio:1 from determining the second axis.",
+    "suggestedSolution": "Derive the second axis from the resolved inline size/aspect ratio rather than applying a width percentage to block size, while retaining deliberate explicit style overrides.",
+    "acceptanceCriteria": [
+      "A50% indicator in a200×120 fitting parent is100×100 within0.5CSSpx and the contained surface is circular.",
+      "Changing only the fitting parent height does not change indicator height for the same resolved width size.",
+      "Pixel,em,CSS-variable,default and RTL sizing keep their existing scaling/override behavior."
+    ],
+    "regressionRecommendations": [
+      "Add percentage-size geometry tests with differing definite parent width and height.",
+      "Compare parent-size and pixel-size controls and inspect contained surface/shape relationships; use actual bounds plus viewed image."
+    ],
+    "affectedComponents": [
+      "LoadingIndicator"
+    ]
+  },
+  {
+    "id": "LI-F03",
+    "component": "LoadingIndicator",
+    "title": "LoadingIndicator color variables are ignored by secondary and tertiary variants",
+    "category": "API inconsistency",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "The documented component variables --md-loading-indicator-color and --md-loading-indicator-container-color customize the primary variant, but secondary and tertiary rules bypass them. Identical inline variables produce the requested dark ink/pale surface only for primary; secondary/tertiary continue using theme role colors. The ink variable is also ignored on uncontained secondary/tertiary indicators.",
+    "steps": [
+      "Render primary,secondary and tertiary LoadingIndicators with the same root style variables.",
+      "Set --md-loading-indicator-color:rgb(10,20,30) and --md-loading-indicator-container-color:rgb(230,235,240).",
+      "Compare contained and uncontained resolved colors."
+    ],
+    "expected": "Documented component variables override active ink and contained surface consistently; color supplies the fallback semantic role when no variable is supplied.",
+    "actual": "Only primary usesrgb(10,20,30)/rgb(230,235,240). Contained secondary resolvesrgb(85,79,99)/rgb(232,222,248) and tertiaryrgb(95,57,86)/rgb(244,191,227); plain secondary/tertiary also ignore the ink override. Reproduced in all three engines.",
+    "environment": {
+      "os": "macOS arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "name": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "name": "firefox",
+          "version": "157.0"
+        },
+        {
+          "name": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "consumer": "Built public /loading-indicator import through shared diagnostic Vite6206; no source aliases",
+      "viewports": [
+        "850x900 isolated controls",
+        "1100x900 atlas",
+        "320x640 compact RTL",
+        "700x600 real-clock motion"
+      ],
+      "motion": "normal and prefers-reduced-motion:reduce"
+    },
+    "invariantIds": [
+      "LI-12",
+      "LI-07"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/loading-indicator.md#theme-and-motion",
+        "note": "Documents these component overrides with no secondary/tertiary exclusion."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/loading-indicator/chromium-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/firefox-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/webkit-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/isolation-results.json",
+      "test-results/ui-review/2026-11-28/loading-indicator/repro-v1.tsx"
+    ],
+    "rootCause": "Secondary/tertiary selectors directly assign theme color roles instead of var(--md-loading-indicator-...,roleFallback), unlike primary rules.",
+    "suggestedSolution": "Keep semantic color role fallbacks within the documented component variable references for secondary and tertiary, or explicitly narrow the public override contract if that limitation is intentional.",
+    "acceptanceCriteria": [
+      "Inline component ink variable resolves to the supplied ink for primary,secondary and tertiary contained/uncontained variants.",
+      "Container variable resolves consistently for contained primary,secondary and tertiary.",
+      "Without overrides,all variants keep their documented semantic role pairs and>=3:1 contrast in the tested stock themes."
+    ],
+    "regressionRecommendations": [
+      "Add per-color override precedence coverage with one identical explicit variable set and no unrelated consumer selectors.",
+      "Assert actual computed colors and retain a visual control across contained/plain variants."
+    ],
+    "affectedComponents": [
+      "LoadingIndicator"
+    ]
+  }
+]

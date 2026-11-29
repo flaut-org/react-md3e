@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-11-29T21:07:10.876Z",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "package": "@flaut-travel/react-md3e",
+  "version": "1.0.0-alpha.3",
+  "rootExport": {
+    "types": "./dist/index.d.ts",
+    "module": "./dist/index.js",
+    "browser": "./dist/index.js",
+    "node": "./dist/node/index.js",
+    "import": "./dist/index.js",
+    "default": "./dist/index.js"
+  },
+  "tabsExport": {
+    "types": "./dist/components/tabs/index.d.ts",
+    "module": "./dist/tabs.js",
+    "browser": "./dist/tabs.js",
+    "node": "./dist/node/tabs.js",
+    "import": "./dist/tabs.js",
+    "default": "./dist/tabs.js"
+  },
+  "panelModule": "packages/react-md3e/dist/components/tabs/tab-panel/tab-panel.component.js",
+  "useClientPreserved": true,
+  "consumerImports": [
+    "@flaut-travel/react-md3e",
+    "@base-ui/react/tabs (minimal discrimination only)"
+  ],
+  "aliasToSource": false,
+  "rscEvidence": [
+    "next-tabs-response.html",
+    "next-tabs-rsc.txt",
+    "motion-touch-next-v1-results.json"
+  ],
+  "sourceAttribution": {
+    "installedBaseUiVersion": "1.9.0",
+    "panelMjsPath": "node_modules/@base-ui/react/tabs/panel/TabsPanel.mjs",
+    "mechanism": "Generated useBaseUiId is registered to Tabs root. Native id remains in later elementProps merge, replacing DOM id without changing registered id; undefined removes it.",
+    "relevantLines": [
+      42,
+      68,
+      72,
+      93
+    ],
+    "localOnlyReference": "source-local/installed-baseui-1.9.0-TabsPanel.mjs"
+  }
+}

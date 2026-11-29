@@ -1,0 +1,613 @@
+{
+  "ND-001": {
+    "metadata": [
+      {
+        "version": 10,
+        "type": "context-options",
+        "origin": "library",
+        "browserName": "chromium",
+        "playwrightVersion": "1.64.1",
+        "options": {
+          "noDefaultViewport": false,
+          "viewport": {
+            "width": 1000,
+            "height": 720
+          },
+          "ignoreHTTPSErrors": false,
+          "javaScriptEnabled": true,
+          "bypassCSP": false,
+          "locale": "en-US",
+          "timezoneId": "UTC",
+          "offline": false,
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "colorScheme": "light",
+          "reducedMotion": "no-preference",
+          "forcedColors": "none",
+          "acceptDownloads": "accept",
+          "contrast": "no-preference",
+          "baseURL": "http://127.0.0.1:6106",
+          "recordVideo": {
+            "dir": "/work/test-results/ui/.playwright-artifacts-0"
+          },
+          "serviceWorkers": "block",
+          "selectorEngines": [],
+          "testIdAttributeName": "data-testid"
+        },
+        "platform": "linux",
+        "wallTime": 1795992801907,
+        "monotonicTime": 39206.321,
+        "sdkLanguage": "javascript",
+        "testIdAttributeName": "data-testid",
+        "title": "src/components/navigation-drawer/tests/navigation-drawer.quality.spec.ts:45 \u203a [ND-001] drawer entry and exit remain attached to the viewport edge"
+      }
+    ],
+    "environment": [
+      {
+        "name": "attachments/25f04e8ee9320a49d9e3b7e2ca1bc7e4c3c0d93a",
+        "value": {
+          "browser": "chromium",
+          "version": "156.0.8078.80",
+          "platform": "linux",
+          "architecture": "x64",
+          "node": "v26.13.1",
+          "playwright": "1.64.1",
+          "project": "chromium-light"
+        }
+      },
+      {
+        "name": "attachments/97d170e1550eee4afc0af065b78cda302a97674c",
+        "value": []
+      }
+    ],
+    "relevantCalls": [
+      {
+        "id": "qvce@2482",
+        "start": 39840.616,
+        "end": 39883.779,
+        "duration": 43.163000000000466,
+        "class": "BrowserContext",
+        "method": "clockSetFixedTime",
+        "params": {
+          "timeNumber": 1709208000000
+        },
+        "error": null
+      },
+      {
+        "id": "qvce@2625",
+        "start": 41116.148,
+        "end": 41126.385,
+        "duration": 10.23700000000099,
+        "class": "Frame",
+        "method": "evaluateExpressionHandle",
+        "params": {
+          "purpose": "original recordMotion arm; selectors drawer/backdrop; maxFrames 600"
+        },
+        "error": null
+      },
+      {
+        "id": "qvce@2627",
+        "start": 41129.755,
+        "end": 41434.496,
+        "duration": 304.7410000000018,
+        "class": "Frame",
+        "method": "click",
+        "params": {
+          "selector": "internal:role=button[name=\"Open navigation drawer\"s]",
+          "strict": true
+        },
+        "error": null
+      },
+      {
+        "id": "qvce@2639",
+        "start": 41577.01,
+        "end": 41625.887,
+        "duration": 48.87700000000041,
+        "class": "Page",
+        "method": "screenshot",
+        "params": {
+          "type": "png",
+          "animations": "allow"
+        },
+        "error": null
+      },
+      {
+        "id": "qvce@2644",
+        "start": 41674.966,
+        "end": 41724.591,
+        "duration": 49.625,
+        "class": "Page",
+        "method": "screenshot",
+        "params": {
+          "type": "png",
+          "animations": "allow"
+        },
+        "error": null
+      },
+      {
+        "id": "qvce@2649",
+        "start": 41784.556,
+        "end": 41825.288,
+        "duration": 40.73200000000361,
+        "class": "Page",
+        "method": "screenshot",
+        "params": {
+          "type": "png",
+          "animations": "allow"
+        },
+        "error": null
+      },
+      {
+        "id": "qvce@2654",
+        "start": 41879.784,
+        "end": 41906.214,
+        "duration": 26.43000000000029,
+        "class": "Page",
+        "method": "screenshot",
+        "params": {
+          "type": "png",
+          "animations": "allow"
+        },
+        "error": null
+      },
+      {
+        "id": "qvce@2659",
+        "start": 41959.774,
+        "end": 41997.628,
+        "duration": 37.85399999999936,
+        "class": "Page",
+        "method": "screenshot",
+        "params": {
+          "type": "png",
+          "animations": "allow"
+        },
+        "error": null
+      },
+      {
+        "id": "qvce@2664",
+        "start": 42056.301,
+        "end": 42079.95,
+        "duration": 23.648999999997613,
+        "class": "Page",
+        "method": "screenshot",
+        "params": {
+          "type": "png",
+          "animations": "allow"
+        },
+        "error": null
+      }
+    ],
+    "sourceIdentity": [
+      {
+        "name": "src/3358f6098f8f64cefd1bb5c45c9cec05b07211b9.ts",
+        "sha256": "93140f8cd7e5517e6cb98700933450c4966e8f6f289a1e897155567be76be2d5",
+        "length": 3551,
+        "candidate": "packages/react-md3e/tests/browser/ui-quality/storybook.ts",
+        "workspaceExists": true,
+        "matchesWorkspace": true
+      },
+      {
+        "name": "src/ea4bead839c1d2fa93e5e553559aa6f6f5117eb7.ts",
+        "sha256": "0617957e06c7d3f741956add6d9b0de4fd5c3d5dc1b682bb7b00bcd4d3c955c9",
+        "length": 6477,
+        "candidate": "packages/react-md3e/src/components/navigation-drawer/tests/navigation-drawer.quality.spec.ts",
+        "workspaceExists": true,
+        "matchesWorkspace": true
+      },
+      {
+        "name": "src/40a15fb056672772aa0cf7af208eeb540b522775.ts",
+        "sha256": "0eca494d132a55d70c92659d94022488098e403b3e8264a30b93214c860ef759",
+        "length": 7026,
+        "candidate": "packages/react-md3e/tests/browser/ui-quality/motion.ts",
+        "workspaceExists": true,
+        "matchesWorkspace": true
+      },
+      {
+        "name": "src/b9676e6d813e87a5e4a62f1a987dc2feeca512e0.ts",
+        "sha256": "f83a4b03b0eb039c3991dddfe1bd5e0a9880ca585ad827f2823d70d1bd040942",
+        "length": 6446,
+        "candidate": "packages/react-md3e/tests/browser/ui-quality/spatial.ts",
+        "workspaceExists": true,
+        "matchesWorkspace": true
+      }
+    ],
+    "traceFrames": [
+      {
+        "type": "screencast-frame",
+        "pageId": "page@29cfa157c4c804023eaae50ec611a3da",
+        "file": "screencast/page@29cfa157c4c804023eaae50ec611a3da-1795992803812.jpeg",
+        "width": 1000,
+        "height": 720,
+        "timestamp": 41111.286,
+        "frameSwapWallTime": 1795992803805.571,
+        "localPath": "ND-001/trace-frame-00.jpeg",
+        "sha256": "ada6e55f65cea58dbfe6eaf0371a6e80f5ef57f84b292d8fa53d40b63aff2f04"
+      },
+      {
+        "type": "screencast-frame",
+        "pageId": "page@29cfa157c4c804023eaae50ec611a3da",
+        "file": "screencast/page@29cfa157c4c804023eaae50ec611a3da-1795992803818.jpeg",
+        "width": 1000,
+        "height": 720,
+        "timestamp": 41118.024,
+        "frameSwapWallTime": 1795992803822.237,
+        "localPath": "ND-001/trace-frame-01.jpeg",
+        "sha256": "ada6e55f65cea58dbfe6eaf0371a6e80f5ef57f84b292d8fa53d40b63aff2f04"
+      },
+      {
+        "type": "screencast-frame",
+        "pageId": "page@29cfa157c4c804023eaae50ec611a3da",
+        "file": "screencast/page@29cfa157c4c804023eaae50ec611a3da-1795992804147.jpeg",
+        "width": 1000,
+        "height": 720,
+        "timestamp": 41447.059,
+        "frameSwapWallTime": 1795992804138.8918,
+        "localPath": "ND-001/trace-frame-02.jpeg",
+        "sha256": "98b37121e68bc8704c6fa7f5ca5f173dab0b7246b5f72bc33ba89b7aef786b63"
+      },
+      {
+        "type": "screencast-frame",
+        "pageId": "page@29cfa157c4c804023eaae50ec611a3da",
+        "file": "screencast/page@29cfa157c4c804023eaae50ec611a3da-1795992804150.jpeg",
+        "width": 1000,
+        "height": 720,
+        "timestamp": 41449.779,
+        "frameSwapWallTime": 1795992804155.557,
+        "localPath": "ND-001/trace-frame-03.jpeg",
+        "sha256": "d580464d982937951cfdfc67ea77373db0860cc7971732afea8c2dff604bfbfb"
+      },
+      {
+        "type": "screencast-frame",
+        "pageId": "page@29cfa157c4c804023eaae50ec611a3da",
+        "file": "screencast/page@29cfa157c4c804023eaae50ec611a3da-1795992804175.jpeg",
+        "width": 1000,
+        "height": 720,
+        "timestamp": 41474.712,
+        "frameSwapWallTime": 1795992804172.224,
+        "localPath": "ND-001/trace-frame-04.jpeg",
+        "sha256": "c137deb49a293dce7b66c50f4e5613364ff7ac2912de561e9005d2d0ed6174fa"
+      },
+      {
+        "type": "screencast-frame",
+        "pageId": "page@29cfa157c4c804023eaae50ec611a3da",
+        "file": "screencast/page@29cfa157c4c804023eaae50ec611a3da-1795992804188.jpeg",
+        "width": 1000,
+        "height": 720,
+        "timestamp": 41487.774,
+        "frameSwapWallTime": 1795992804188.889,
+        "localPath": "ND-001/trace-frame-05.jpeg",
+        "sha256": "31d24aee7f84723abf1b8997897e5c2f3d9ea14ff74bf43fd9b7cddc27368b60"
+      },
+      {
+        "type": "screencast-frame",
+        "pageId": "page@29cfa157c4c804023eaae50ec611a3da",
+        "file": "screencast/page@29cfa157c4c804023eaae50ec611a3da-1795992804203.jpeg",
+        "width": 1000,
+        "height": 720,
+        "timestamp": 41503.029,
+        "frameSwapWallTime": 1795992804205.555,
+        "localPath": "ND-001/trace-frame-06.jpeg",
+        "sha256": "f44243c56a669a5bdbbfeb76e566054c3f8f8a97d5c29057a8671d434d5d2940"
+      },
+      {
+        "type": "screencast-frame",
+        "pageId": "page@29cfa157c4c804023eaae50ec611a3da",
+        "file": "screencast/page@29cfa157c4c804023eaae50ec611a3da-1795992804217.jpeg",
+        "width": 1000,
+        "height": 720,
+        "timestamp": 41516.276,
+        "frameSwapWallTime": 1795992804222.221,
+        "localPath": "ND-001/trace-frame-07.jpeg",
+        "sha256": "fca823fc0fa3397d4e9d2e91557cab89e269ef32ba04ae5ceffe4c94a5d8be91"
+      },
+      {
+        "type": "screencast-frame",
+        "pageId": "page@29cfa157c4c804023eaae50ec611a3da",
+        "file": "screencast/page@29cfa157c4c804023eaae50ec611a3da-1795992804781.jpeg",
+        "width": 1000,
+        "height": 720,
+        "timestamp": 42081.206,
+        "frameSwapWallTime": 1795992804772.199,
+        "localPath": "ND-001/trace-frame-08.jpeg",
+        "sha256": "458fef2c077f985ae71c75a066b093d248be8a227acaae649db07cd76efb9b06"
+      },
+      {
+        "type": "screencast-frame",
+        "pageId": "page@29cfa157c4c804023eaae50ec611a3da",
+        "file": "screencast/page@29cfa157c4c804023eaae50ec611a3da-1795992804895.jpeg",
+        "width": 1000,
+        "height": 720,
+        "timestamp": 42195.22,
+        "frameSwapWallTime": 1795992804888.8608,
+        "localPath": "ND-001/trace-frame-09.jpeg",
+        "sha256": "458fef2c077f985ae71c75a066b093d248be8a227acaae649db07cd76efb9b06"
+      }
+    ]
+  },
+  "ND-002": {
+    "metadata": [
+      {
+        "version": 10,
+        "type": "context-options",
+        "origin": "library",
+        "browserName": "chromium",
+        "playwrightVersion": "1.64.1",
+        "options": {
+          "noDefaultViewport": false,
+          "viewport": {
+            "width": 1000,
+            "height": 720
+          },
+          "ignoreHTTPSErrors": false,
+          "javaScriptEnabled": true,
+          "bypassCSP": false,
+          "locale": "en-US",
+          "timezoneId": "UTC",
+          "offline": false,
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "colorScheme": "light",
+          "reducedMotion": "no-preference",
+          "forcedColors": "none",
+          "acceptDownloads": "accept",
+          "contrast": "no-preference",
+          "baseURL": "http://127.0.0.1:6106",
+          "recordVideo": {
+            "dir": "/work/test-results/ui/.playwright-artifacts-1"
+          },
+          "serviceWorkers": "block",
+          "selectorEngines": [],
+          "testIdAttributeName": "data-testid"
+        },
+        "platform": "linux",
+        "wallTime": 1795992804975,
+        "monotonicTime": 42274.231,
+        "sdkLanguage": "javascript",
+        "testIdAttributeName": "data-testid",
+        "title": "src/components/navigation-drawer/tests/navigation-drawer.quality.spec.ts:125 \u203a [ND-002] interrupted drawer motion preserves edge constraints and focus"
+      }
+    ],
+    "environment": [
+      {
+        "name": "attachments/25f04e8ee9320a49d9e3b7e2ca1bc7e4c3c0d93a",
+        "value": {
+          "browser": "chromium",
+          "version": "156.0.8078.80",
+          "platform": "linux",
+          "architecture": "x64",
+          "node": "v26.13.1",
+          "playwright": "1.64.1",
+          "project": "chromium-light"
+        }
+      },
+      {
+        "name": "attachments/97d170e1550eee4afc0af065b78cda302a97674c",
+        "value": []
+      }
+    ],
+    "relevantCalls": [
+      {
+        "id": "jprs@3282",
+        "start": 42915.237,
+        "end": 42957.115,
+        "duration": 41.87799999999697,
+        "class": "BrowserContext",
+        "method": "clockSetFixedTime",
+        "params": {
+          "timeNumber": 1709208000000
+        },
+        "error": null
+      },
+      {
+        "id": "jprs@3425",
+        "start": 44199.586,
+        "end": 44211.691,
+        "duration": 12.104999999995925,
+        "class": "Frame",
+        "method": "evaluateExpressionHandle",
+        "params": {
+          "purpose": "original recordMotion arm; selectors drawer/backdrop; maxFrames 600"
+        },
+        "error": null
+      },
+      {
+        "id": "jprs@3427",
+        "start": 44215.447,
+        "end": 44498.194,
+        "duration": 282.747000000003,
+        "class": "Frame",
+        "method": "click",
+        "params": {
+          "selector": "internal:role=button[name=\"Open navigation drawer\"s]",
+          "strict": true
+        },
+        "error": null
+      },
+      {
+        "id": "jprs@3442",
+        "start": 44609.309,
+        "end": 44668.703,
+        "duration": 59.39400000000023,
+        "class": "Page",
+        "method": "keyboardPress",
+        "params": {
+          "key": "Escape"
+        },
+        "error": null
+      },
+      {
+        "id": "jprs@3448",
+        "start": 44800.509,
+        "end": 44902.282,
+        "duration": 101.77300000000105,
+        "class": "Frame",
+        "method": "click",
+        "params": {
+          "selector": "internal:role=button[name=\"Open navigation drawer\"s]",
+          "strict": true
+        },
+        "error": null
+      },
+      {
+        "id": "jprs@3475",
+        "start": 45847.17,
+        "end": 45878.378,
+        "duration": 31.20799999999872,
+        "class": "Page",
+        "method": "keyboardPress",
+        "params": {
+          "key": "Escape"
+        },
+        "error": null
+      }
+    ],
+    "sourceIdentity": [
+      {
+        "name": "src/3358f6098f8f64cefd1bb5c45c9cec05b07211b9.ts",
+        "sha256": "93140f8cd7e5517e6cb98700933450c4966e8f6f289a1e897155567be76be2d5",
+        "length": 3551,
+        "candidate": "packages/react-md3e/tests/browser/ui-quality/storybook.ts",
+        "workspaceExists": true,
+        "matchesWorkspace": true
+      },
+      {
+        "name": "src/ea4bead839c1d2fa93e5e553559aa6f6f5117eb7.ts",
+        "sha256": "0617957e06c7d3f741956add6d9b0de4fd5c3d5dc1b682bb7b00bcd4d3c955c9",
+        "length": 6477,
+        "candidate": "packages/react-md3e/src/components/navigation-drawer/tests/navigation-drawer.quality.spec.ts",
+        "workspaceExists": true,
+        "matchesWorkspace": true
+      },
+      {
+        "name": "src/40a15fb056672772aa0cf7af208eeb540b522775.ts",
+        "sha256": "0eca494d132a55d70c92659d94022488098e403b3e8264a30b93214c860ef759",
+        "length": 7026,
+        "candidate": "packages/react-md3e/tests/browser/ui-quality/motion.ts",
+        "workspaceExists": true,
+        "matchesWorkspace": true
+      },
+      {
+        "name": "src/b9676e6d813e87a5e4a62f1a987dc2feeca512e0.ts",
+        "sha256": "f83a4b03b0eb039c3991dddfe1bd5e0a9880ca585ad827f2823d70d1bd040942",
+        "length": 6446,
+        "candidate": "packages/react-md3e/tests/browser/ui-quality/spatial.ts",
+        "workspaceExists": true,
+        "matchesWorkspace": true
+      }
+    ],
+    "traceFrames": [
+      {
+        "type": "screencast-frame",
+        "pageId": "page@561b1712a18c859338f45ab1387f6ae7",
+        "file": "screencast/page@561b1712a18c859338f45ab1387f6ae7-1795992806887.jpeg",
+        "width": 390,
+        "height": 700,
+        "timestamp": 44186.938,
+        "frameSwapWallTime": 1795992806888.782,
+        "localPath": "ND-002/trace-frame-00.jpeg",
+        "sha256": "2694ba87c9e029245e9f060b67fbbed2f33d70a9ec83c7d74f7b628278f1a85d"
+      },
+      {
+        "type": "screencast-frame",
+        "pageId": "page@561b1712a18c859338f45ab1387f6ae7",
+        "file": "screencast/page@561b1712a18c859338f45ab1387f6ae7-1795992807208.jpeg",
+        "width": 390,
+        "height": 700,
+        "timestamp": 44507.936,
+        "frameSwapWallTime": 1795992807205.435,
+        "localPath": "ND-002/trace-frame-01.jpeg",
+        "sha256": "3f73141b0609a631f172ddf4a21c24021178771b2b1dfde3a86be872db2dd1b7"
+      },
+      {
+        "type": "screencast-frame",
+        "pageId": "page@561b1712a18c859338f45ab1387f6ae7",
+        "file": "screencast/page@561b1712a18c859338f45ab1387f6ae7-1795992807211.jpeg",
+        "width": 390,
+        "height": 700,
+        "timestamp": 44510.63,
+        "frameSwapWallTime": 1795992807222.1018,
+        "localPath": "ND-002/trace-frame-02.jpeg",
+        "sha256": "491f213484586488c576bcfd6e3de90d208798f9747a0188d537eeaad240f0e3"
+      },
+      {
+        "type": "screencast-frame",
+        "pageId": "page@561b1712a18c859338f45ab1387f6ae7",
+        "file": "screencast/page@561b1712a18c859338f45ab1387f6ae7-1795992807240.jpeg",
+        "width": 390,
+        "height": 700,
+        "timestamp": 44539.948,
+        "frameSwapWallTime": 1795992807238.7668,
+        "localPath": "ND-002/trace-frame-03.jpeg",
+        "sha256": "5fdf27eb275b854206b421fdf793628c9b13dd3430cbffb619ebdfb67a3f4979"
+      },
+      {
+        "type": "screencast-frame",
+        "pageId": "page@561b1712a18c859338f45ab1387f6ae7",
+        "file": "screencast/page@561b1712a18c859338f45ab1387f6ae7-1795992807243.jpeg",
+        "width": 390,
+        "height": 700,
+        "timestamp": 44542.514,
+        "frameSwapWallTime": 1795992807255.433,
+        "localPath": "ND-002/trace-frame-04.jpeg",
+        "sha256": "c9e61df60ed174b8822109d7b1065b8328028c52488a43868dc07aea9ae0323f"
+      },
+      {
+        "type": "screencast-frame",
+        "pageId": "page@561b1712a18c859338f45ab1387f6ae7",
+        "file": "screencast/page@561b1712a18c859338f45ab1387f6ae7-1795992807260.jpeg",
+        "width": 390,
+        "height": 700,
+        "timestamp": 44559.394,
+        "frameSwapWallTime": 1795992807272.099,
+        "localPath": "ND-002/trace-frame-05.jpeg",
+        "sha256": "669faa4e6cfac82d99732a494bb66b371d869a31da1ee007b34cb4f13330ca05"
+      },
+      {
+        "type": "screencast-frame",
+        "pageId": "page@561b1712a18c859338f45ab1387f6ae7",
+        "file": "screencast/page@561b1712a18c859338f45ab1387f6ae7-1795992807277.jpeg",
+        "width": 390,
+        "height": 700,
+        "timestamp": 44576.601,
+        "frameSwapWallTime": 1795992807288.765,
+        "localPath": "ND-002/trace-frame-06.jpeg",
+        "sha256": "57285978bff0b23ca6bf024cb3f22fd64a8194aa1fcb8867d0c1a4785b4d6408"
+      },
+      {
+        "type": "screencast-frame",
+        "pageId": "page@561b1712a18c859338f45ab1387f6ae7",
+        "file": "screencast/page@561b1712a18c859338f45ab1387f6ae7-1795992807293.jpeg",
+        "width": 390,
+        "height": 700,
+        "timestamp": 44593,
+        "frameSwapWallTime": 1795992807305.431,
+        "localPath": "ND-002/trace-frame-07.jpeg",
+        "sha256": "3f42ffec0dc308f39eeb6b1cc97d57bcb181c56a0ce95d7e5e984566f8efa035"
+      },
+      {
+        "type": "screencast-frame",
+        "pageId": "page@561b1712a18c859338f45ab1387f6ae7",
+        "file": "screencast/page@561b1712a18c859338f45ab1387f6ae7-1795992808881.jpeg",
+        "width": 390,
+        "height": 700,
+        "timestamp": 46180.706,
+        "frameSwapWallTime": 1795992808888.702,
+        "localPath": "ND-002/trace-frame-08.jpeg",
+        "sha256": "972b7c1afcc5176a189f79957a8c9ad0fbc3760507c7986905501878b5a19647"
+      },
+      {
+        "type": "screencast-frame",
+        "pageId": "page@561b1712a18c859338f45ab1387f6ae7",
+        "file": "screencast/page@561b1712a18c859338f45ab1387f6ae7-1795992808899.jpeg",
+        "width": 390,
+        "height": 700,
+        "timestamp": 46198.726,
+        "frameSwapWallTime": 1795992808905.3682,
+        "localPath": "ND-002/trace-frame-09.jpeg",
+        "sha256": "972b7c1afcc5176a189f79957a8c9ad0fbc3760507c7986905501878b5a19647"
+      }
+    ]
+  }
+}

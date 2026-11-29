@@ -1,0 +1,227 @@
+[
+  {
+    "id": "PO-P01",
+    "component": "Popover",
+    "title": "Refresh a stable Popover container callback when a delayed portal host becomes available",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "A stable container callback resolves null during the first layout effect. After its delayed sibling host is attached, opening and reopening the popup never reevaluates the callback; the popup retains the fallback light scope. Replacing the callback identity resolves the same existing host and immediately gives the intended dark scope. This is confirmed behavior, but Popover public docs do not explicitly guarantee delayed-host refresh timing; this audit retains its initial hypothesis and proposes the capability rather than asserting a stronger public promise.",
+    "steps": [
+      "Serve the retained built-package harness-v2.html?mode=late.",
+      "Wait for #late-host to be attached (it is intentionally empty and zero-size).",
+      "Open, close and reopen Toggle options with the same callback identity.",
+      "Close, activate Resolve new callback, then reopen."
+    ],
+    "expected": "Proposed behavior: resolve the current custom host at the opening lifecycle for controlled and uncontrolled popovers, with a documented fallback while null.",
+    "actual": "All three engines: stable callback called once with found=false; first and second opening stay outside late host in light scope. New callback identity produces found=true, host ancestry and dark scope.",
+    "environment": "macOS arm64; Node 26.13.1/npm 11.20.0 via asdf; Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2. Built package/Storybook and production Next; no source alias. Firefox CFFIXED_USER_HOME isolated per-agent app-data workaround.",
+    "invariantIds": [
+      "PO-N03",
+      "PO-V01"
+    ],
+    "sources": [
+      {
+        "url": "docs/components/popover.md",
+        "note": "Public container/callback and scope inheritance contract; no explicit delayed-refresh promise."
+      },
+      {
+        "url": "packages/react-md3e/src/internal/hooks/use-portal-container.hook.ts",
+        "note": "Hook comment documents reopening refresh; effect depends on container and optional open."
+      },
+      {
+        "url": "packages/react-md3e/src/components/popover/popover.component.tsx",
+        "note": "After-discovery attribution: caller passes container without open. This mechanism is explanation, not an independent geometry oracle."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/popover/raw/controls-results.json",
+      "test-results/ui-review/2026-11-28/popover/images/chromium-late-stable-host.png",
+      "test-results/ui-review/2026-11-28/popover/images/chromium-late-refreshed-host.png",
+      "test-results/ui-review/2026-11-28/popover/harness-v2.tsx"
+    ],
+    "rootCause": "Popover does not supply the optional open lifecycle dependency to usePortalContainer; with a stable callback identity its resolving effect is not rerun. Controlled and uncontrolled lifecycle need deliberate handling.",
+    "suggestedSolution": "Define/document container resolution timing and refresh a stable callback at accepted openings while preserving null fallback and theme scope.",
+    "acceptanceCriteria": [
+      "A delayed sibling host can be resolved on a later opening without changing callback identity.",
+      "Controlled and uncontrolled openings both honor the documented timing.",
+      "Null fallback and custom-host theme inheritance remain predictable."
+    ],
+    "regressionRecommendations": [
+      "Use a stable callback returning null first, attach a sibling host later, then open/reopen and assert actual ancestry and inherited color scheme.",
+      "Retain callback invocation logs and a changed-identity control."
+    ],
+    "affectedComponents": [
+      "Popover"
+    ]
+  },
+  {
+    "id": "PO-I01",
+    "component": "Popover",
+    "title": "Investigate a WebKit ResizeObserver loop during ordinary Popover content growth",
+    "category": "investigation",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "investigation",
+    "description": "WebKit emitted ResizeObserver loop completed with undelivered notifications while the public Popover grew from its short contents to 18 paragraphs. A bounded screenshot-free repetition reproduced one warning across six growth/shrink toggles; an equivalent bare growing overflow panel produced none. Resting popup bounds and controls remained usable. The observer and whether this affects user-visible performance remain unknown.",
+    "steps": [
+      "Open the built-package harness-v2.html at 1000×800 in WebKit 27.2.",
+      "Open Toggle options, then alternate Grow content six times.",
+      "Observe window error events and compare the bare-native-grow control in final-discrimination.mts."
+    ],
+    "expected": "Ordinary content changes should settle without an unexplained observer error and preserve a usable positioned panel; root attribution requires a discriminating primitive/platform check.",
+    "actual": "Original run: one error in dynamic-content. Independent bounded repeat: one error in six public toggles, zero in six bare toggles; no observed stuck/orphaned panel or resting viewport overflow.",
+    "environment": "macOS arm64; Node 26.13.1/npm 11.20.0 via asdf; Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2. Built package/Storybook and production Next; no source alias. Firefox CFFIXED_USER_HOME isolated per-agent app-data workaround.",
+    "invariantIds": [
+      "PO-L01",
+      "PO-G02",
+      "PO-N01"
+    ],
+    "sources": [
+      {
+        "url": "https://base-ui.com/react/components/popover",
+        "note": "Upstream anchored popup/collision contract; no claim this warning is documented intended behavior."
+      },
+      {
+        "url": "docs/components/popover.md",
+        "note": "Arbitrary interactive content and internal overflow are supported."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/popover/raw/console.json",
+      "test-results/ui-review/2026-11-28/popover/raw/final-discrimination.json",
+      "test-results/ui-review/2026-11-28/popover/images/webkit-public-grow-repeat.png",
+      "test-results/ui-review/2026-11-28/popover/images/webkit-bare-native-grow-repeat.png",
+      "test-results/ui-review/2026-11-28/popover/final-discrimination.mts"
+    ],
+    "rootCause": "unknown",
+    "suggestedSolution": "Identify the emitting observer and compare a minimal direct Base UI size/positioning control before choosing a component or primitive fix. Do not merge with another overlay solely because the console message matches.",
+    "acceptanceCriteria": [
+      "Ordinary grow/shrink scenario has a documented and independently reproduced disposition.",
+      "No console loop error under the accepted solution, or a proven platform limitation with bounded impact.",
+      "Last controls, focus and viewport containment remain usable."
+    ],
+    "regressionRecommendations": [
+      "Retain a bounded dynamic-content test with pageerror capture, real input, actual bounds and last-action activation.",
+      "Compare bare and direct primitive controls without screenshots during the transition."
+    ],
+    "affectedComponents": [
+      "Popover"
+    ]
+  },
+  {
+    "id": "PO-I02",
+    "component": "Popover",
+    "title": "Investigate WebKit Popover focus guards that fail accessible button naming checks",
+    "category": "investigation",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "investigation",
+    "description": "Open Popover produces six visually hidden, unnamed role=button focus guards in WebKit. Axe reports aria-command-name; closed harness scans are clean. A direct Base UI 1.9.0 nested popup reproduces this class of result. Pinned upstream code intentionally uses this branch to make VoiceOver cursor focus reach the trap, so neither removing the guard role nor asserting screen-reader harm is justified by the automated result alone.",
+    "steps": [
+      "Open harness-v1/v2 Options panel in WebKit 27.2.",
+      "Run the retained WCAG-tagged axe scan.",
+      "Compare raw/webkit-base-ui-control-axe.json and pinned upstream FocusGuard source.",
+      "Perform native VoiceOver navigation in a separate manual investigation."
+    ],
+    "expected": "The dialog must remain named and operable for assistive technology; reconcile the intentional VoiceOver focus-trap workaround with automated unnamed-button violations before changing it.",
+    "actual": "Dialog/trigger naming and keyboard operation work. Open WebKit axe reports six unnamed guards; direct Base UI control also reports this rule. Actual VoiceOver operation was not available and remains unverified.",
+    "environment": "macOS arm64; Node 26.13.1/npm 11.20.0 via asdf; Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2. Built package/Storybook and production Next; no source alias. Firefox CFFIXED_USER_HOME isolated per-agent app-data workaround.",
+    "invariantIds": [
+      "PO-I02",
+      "PO-I03"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/mui/base-ui/blob/v1.9.0/packages/react/src/utils/FocusGuard.tsx",
+        "note": "Pinned v1.9.0 intentional WebKit/VoiceOver branch; accessible during this audit."
+      },
+      {
+        "url": "https://base-ui.com/react/components/popover",
+        "note": "Primitive owns focus containment and dismissal."
+      },
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+        "note": "Dialog naming and focus rationale; automated failure alone does not establish user harm."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/popover/raw/webkit-axe-open.json",
+      "test-results/ui-review/2026-11-28/popover/raw/webkit-base-ui-control-axe.json",
+      "test-results/ui-review/2026-11-28/popover/raw/controls-results.json",
+      "test-results/ui-review/2026-11-28/popover/images/webkit-basic-focus.png"
+    ],
+    "rootCause": "Intentional upstream WebKit/VoiceOver FocusGuard branch explains DOM/axe result; user impact and an appropriate resolution remain unknown.",
+    "suggestedSolution": "Consolidate with the shared Base UI focus-guard investigation and validate native VoiceOver before altering roles, names or aria-hidden behavior.",
+    "acceptanceCriteria": [
+      "Native VoiceOver can enter, traverse and leave/close the popup as intended.",
+      "The automated-rule conflict has a documented source-backed disposition.",
+      "Any change preserves keyboard trapping and nested-layer dismissal."
+    ],
+    "regressionRecommendations": [
+      "Keep WebKit automated scan and manual VoiceOver evidence distinct.",
+      "Compare direct Base UI with the same primitive version; do not suppress aria-command-name merely to make a run green."
+    ],
+    "affectedComponents": [
+      "Popover"
+    ]
+  },
+  {
+    "id": "PO-I03",
+    "component": "Popover",
+    "title": "Investigate Firefox native-frame paint bands during Popover entry",
+    "category": "investigation",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "investigation",
+    "description": "Firefox native video shows transient horizontal blank/repaint bands, first outside the popup and then inside it in a clean repeat. The native recording control used no locator screenshots and no motion recorder. An equivalent bare static popup recording showed none. The rAF rectangle samples, paired containment and cadence passed, so the evidence cannot yet distinguish real headless compositor painting from the browser recording path or component motion.",
+    "steps": [
+      "Review firefox-standard-edge-native-contact.png and native frame 1.08s.",
+      "Compare fast-seek and sequential ffmpeg decode (identical SHA256).",
+      "Review the one clean screenshot-free/no-recorder Popover repeat and bare static-popup clip.",
+      "Use a headed Firefox native screen recording or independent capture path to determine actual user-visible paint before treating it as a component defect."
+    ],
+    "expected": "Visible popup content and neighboring controls should remain painted through entry. A recording artifact must be discriminated from actual rendered clipping before product attribution.",
+    "actual": "Original standard-edge clip: a background band at 1.08s. Clean Popover repeat: bands at 0.92s/1.08s, including a missing lower popup region; bare static control has none in inspected sampled frames. No sampled geometry violations; real displayed-pixel attribution unresolved.",
+    "environment": "macOS arm64; Node 26.13.1/npm 11.20.0 via asdf; Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2. Built package/Storybook and production Next; no source alias. Firefox CFFIXED_USER_HOME isolated per-agent app-data workaround.",
+    "invariantIds": [
+      "PO-M01",
+      "PO-V01",
+      "PO-L01"
+    ],
+    "sources": [
+      {
+        "url": "docs/testing/ui-quality.md",
+        "note": "Native frames and anomalies outside passing geometry assertions require investigation, not implicit pass."
+      },
+      {
+        "url": "docs/components/popover.md",
+        "note": "Interactive anchored panel and CSS motion purpose."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/popover/images/firefox-standard-edge-native-contact.png",
+      "test-results/ui-review/2026-11-28/popover/native-frames/firefox-standard-edge-1.08-sequential.png",
+      "test-results/ui-review/2026-11-28/popover/images/firefox-popover-no-recorder-contact.png",
+      "test-results/ui-review/2026-11-28/popover/images/firefox-bare-no-recorder-contact.png",
+      "test-results/ui-review/2026-11-28/popover/raw/paint-control.json",
+      "test-results/ui-review/2026-11-28/popover/videos/firefox-popover-no-recorder.webm",
+      "test-results/ui-review/2026-11-28/popover/videos/firefox-bare-no-recorder.webm"
+    ],
+    "rootCause": "unknown",
+    "suggestedSolution": "Verify with headed/native or independent rendering capture before selecting a component, browser or recording-tool remedy. Do not infer a common cause from other overlay paint-band observations.",
+    "acceptanceCriteria": [
+      "Identify whether the transient bands exist in the actual displayed rendering.",
+      "If product-visible, preserve complete readable popup and background painting through entry.",
+      "If capture-only, document the recorder limitation and retain a trustworthy native-frame verification path."
+    ],
+    "regressionRecommendations": [
+      "Keep the real-clock paired spatial regression; it alone cannot reject a painted-pixel discontinuity.",
+      "Retain clean video, independent capture and equivalent bare control evidence."
+    ],
+    "affectedComponents": [
+      "Popover"
+    ]
+  }
+]

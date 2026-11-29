@@ -1,0 +1,297 @@
+{
+  "at": "2026-11-29T00:58:34.517Z",
+  "note": "Re-evaluates initial20ms nested Escape sequence after full700ms parent exit; keyboard opener avoids native pointer-blur artifact.",
+  "rows": [
+    {
+      "engine": "chromium",
+      "childOpen": false,
+      "parentOpen": false,
+      "focus": "outer-opener",
+      "events": [
+        {
+          "kind": "focusin",
+          "at": 727.8000000119209,
+          "target": "outer-opener"
+        },
+        {
+          "kind": "parentOpen",
+          "at": 743.5
+        },
+        {
+          "kind": "focusout",
+          "at": 759.3999999761581,
+          "target": "outer-opener"
+        },
+        {
+          "kind": "focusin",
+          "at": 761.0999999642372,
+          "target": "Parent note"
+        },
+        {
+          "kind": "focusout",
+          "at": 1367.300000011921,
+          "target": "Parent note"
+        },
+        {
+          "kind": "focusin",
+          "at": 1367.3999999761581,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "triggerClick",
+          "at": 1367.800000011921
+        },
+        {
+          "kind": "change",
+          "at": 1368,
+          "next": true,
+          "nativeEvent": true,
+          "eventType": "click",
+          "cancelable": true,
+          "defaultPrevented": false
+        },
+        {
+          "kind": "focusout",
+          "at": 1425,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "focusin",
+          "at": 1425.3999999761581,
+          "target": "Native note"
+        },
+        {
+          "kind": "close",
+          "at": 1888.699999988079,
+          "reason": "escapeKeyDown",
+          "nativeEvent": true,
+          "eventType": "keydown",
+          "cancelable": true
+        },
+        {
+          "kind": "change",
+          "at": 1888.699999988079,
+          "next": false,
+          "nativeEvent": true,
+          "eventType": "keydown",
+          "cancelable": true,
+          "defaultPrevented": false
+        },
+        {
+          "kind": "focusout",
+          "at": 1901.300000011921,
+          "target": "Native note"
+        },
+        {
+          "kind": "focusin",
+          "at": 1903.300000011921,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "parentClose",
+          "at": 1923.3999999761581,
+          "reason": "escapeKeyDown"
+        },
+        {
+          "kind": "focusout",
+          "at": 2420.599999964237,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "focusin",
+          "at": 2423.399999976158,
+          "target": "outer-opener"
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "childOpen": false,
+      "parentOpen": false,
+      "focus": "outer-opener",
+      "events": [
+        {
+          "kind": "focusin",
+          "at": 868,
+          "target": "outer-opener"
+        },
+        {
+          "kind": "parentOpen",
+          "at": 871
+        },
+        {
+          "kind": "focusout",
+          "at": 893,
+          "target": "outer-opener"
+        },
+        {
+          "kind": "focusin",
+          "at": 895,
+          "target": "Parent note"
+        },
+        {
+          "kind": "focusout",
+          "at": 1476,
+          "target": "Parent note"
+        },
+        {
+          "kind": "focusin",
+          "at": 1476,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "triggerClick",
+          "at": 1477
+        },
+        {
+          "kind": "change",
+          "at": 1477,
+          "next": true,
+          "nativeEvent": true,
+          "eventType": "click",
+          "cancelable": true,
+          "defaultPrevented": false
+        },
+        {
+          "kind": "focusout",
+          "at": 1496,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "focusin",
+          "at": 1497,
+          "target": "Native note"
+        },
+        {
+          "kind": "close",
+          "at": 1959,
+          "reason": "escapeKeyDown",
+          "nativeEvent": true,
+          "eventType": "keydown",
+          "cancelable": true
+        },
+        {
+          "kind": "change",
+          "at": 1959,
+          "next": false,
+          "nativeEvent": true,
+          "eventType": "keydown",
+          "cancelable": true,
+          "defaultPrevented": false
+        },
+        {
+          "kind": "focusin",
+          "at": 1979,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "parentClose",
+          "at": 2003,
+          "reason": "escapeKeyDown"
+        },
+        {
+          "kind": "focusin",
+          "at": 2521,
+          "target": "outer-opener"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "childOpen": false,
+      "parentOpen": false,
+      "focus": "outer-opener",
+      "events": [
+        {
+          "kind": "focusin",
+          "at": 867,
+          "target": "outer-opener"
+        },
+        {
+          "kind": "parentOpen",
+          "at": 871
+        },
+        {
+          "kind": "focusout",
+          "at": 887,
+          "target": "outer-opener"
+        },
+        {
+          "kind": "focusin",
+          "at": 887,
+          "target": "Parent note"
+        },
+        {
+          "kind": "focusout",
+          "at": 1477,
+          "target": "Parent note"
+        },
+        {
+          "kind": "focusin",
+          "at": 1477,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "triggerClick",
+          "at": 1479
+        },
+        {
+          "kind": "change",
+          "at": 1480,
+          "next": true,
+          "nativeEvent": true,
+          "eventType": "click",
+          "cancelable": true,
+          "defaultPrevented": false
+        },
+        {
+          "kind": "focusout",
+          "at": 1498,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "focusin",
+          "at": 1498,
+          "target": "Native note"
+        },
+        {
+          "kind": "close",
+          "at": 1958,
+          "reason": "escapeKeyDown",
+          "nativeEvent": true,
+          "eventType": "keydown",
+          "cancelable": true
+        },
+        {
+          "kind": "change",
+          "at": 1958,
+          "next": false,
+          "nativeEvent": true,
+          "eventType": "keydown",
+          "cancelable": true,
+          "defaultPrevented": false
+        },
+        {
+          "kind": "focusout",
+          "at": 1969,
+          "target": "Native note"
+        },
+        {
+          "kind": "focusin",
+          "at": 1975,
+          "target": "options-trigger"
+        },
+        {
+          "kind": "parentClose",
+          "at": 1998,
+          "reason": "escapeKeyDown"
+        },
+        {
+          "kind": "focusin",
+          "at": 2524,
+          "target": "outer-opener"
+        }
+      ]
+    }
+  ]
+}

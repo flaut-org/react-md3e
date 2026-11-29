@@ -1,0 +1,92 @@
+[
+  {
+    "id": "BS-001",
+    "component": "ButtonSegment",
+    "title": "ButtonSegment ignores the native hidden attribute and keeps hidden options visible and selectable",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "ButtonSegment publicly accepts native button attributes, including hidden. With hidden={true}, its author display style overrides the UA hidden presentation: the option still occupies its grid cell, is drawn, receives pointer hits and arrow focus, remains in the accessible radio list, and can become selected. Equivalent bare hidden buttons have no box. This makes consumers unable to hide a segment through the accepted native API.",
+    "steps": [
+      "Use HEAD7d51532e4ab8785c9ccca063079a47de7272f435 with the built package and ThemeProvider.",
+      "Render a named SegmentedButton with three direct ButtonSegment children and values a,b,c. Set hidden on the middle child; give it text Hidden.",
+      "Observe the middle segment remains visible. Click it and inspect aria-checked.",
+      "Focus the first segment,press ArrowRight,then Enter. Observe the hidden middle segment receives focus and selection.",
+      "Compare a bare <button hidden> in the same page;it has display:none and a zero-sized box. Retained executable consumer: controls.html / controls-v2.tsx."
+    ],
+    "expected": "A natively hidden ButtonSegment is absent from rendering/layout,hit testing,keyboard navigation and the accessible option list. Visible enabled neighbors remain operable. Consumers do not need CSS overrides to make the accepted hidden attribute work.",
+    "actual": "All three engines render the hidden segment with computed display:flex and a nonzero48px-tall box. Real pointer click selects it. Real ArrowRight focuses hidden-b and Enter changes aria-checked to true;the accessibility snapshot includes radio Hidden [checked]. The hidden attribute remains true. Bare control display:none/zero box.",
+    "environment": {
+      "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "os": "macOS darwin arm64",
+      "node": "26.13.1",
+      "npm": "11.20.0",
+      "playwright": "1.64.1",
+      "react": "19.3.1",
+      "baseUI": "1.9.0",
+      "browsers": [
+        {
+          "engine": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "engine": "firefox",
+          "version": "157.0"
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "viewport": "1000×850 minimal desktop;also1200×950 primary harness",
+      "fixture": "http://127.0.0.1:6206/test-results/ui-review/2026-11-28/button-segment/controls.html"
+    },
+    "invariantIds": [
+      "BS-I2"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Living HTML standard updated27November2026;hidden state indicates element not rendered. Accessed29November2026."
+      },
+      {
+        "url": "docs/components/segmented-button.md",
+        "note": "HEAD7d51532: native button attributes/ref belong to ButtonSegment,with explicit exceptions that do not include hidden."
+      },
+      {
+        "url": "packages/react-md3e/src/components/segmented-button/segmented-button.types.ts",
+        "note": "ButtonSegmentProps derives from native button props and accepts hidden;value/roles/form/type are customized or omitted."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-segment/images/hidden-contact.png",
+      "test-results/ui-review/2026-11-28/button-segment/images/chromium-hidden-minimal.png",
+      "test-results/ui-review/2026-11-28/button-segment/images/firefox-hidden-minimal.png",
+      "test-results/ui-review/2026-11-28/button-segment/images/webkit-hidden-minimal.png",
+      "test-results/ui-review/2026-11-28/button-segment/raw/chromium-hidden-minimal.json",
+      "test-results/ui-review/2026-11-28/button-segment/raw/firefox-hidden-minimal.json",
+      "test-results/ui-review/2026-11-28/button-segment/raw/webkit-hidden-minimal.json",
+      "test-results/ui-review/2026-11-28/button-segment/raw/hidden-keyboard.json",
+      "test-results/ui-review/2026-11-28/button-segment/controls-v2.tsx",
+      "test-results/ui-review/2026-11-28/button-segment/hidden-keyboard.mjs"
+    ],
+    "rootCause": "The segment author style declares display:inline-flex (blockified to flex as a grid child) without preserving native hidden presentation. It outranks the normal UA [hidden] display rule. The attribute is forwarded,but presentation and keyboard registration remain active.",
+    "suggestedSolution": "Preserve native hidden behavior in the default segment styles and ensure roving navigation excludes the hidden cell. Verify neighboring outline/corner composition when a segment is hidden. Keep explicit consumer style overrides a separate opt-in case.",
+    "acceptanceCriteria": [
+      "With hidden=true,the segment has no rendered box and is not returned by visible accessible-role queries.",
+      "Mouse/touch cannot target it,Arrow navigation skips it,and Enter/Space on visible neighbors never select it accidentally.",
+      "A hidden selection/visibility change keeps group state/form ownership predictable without exposing hidden content.",
+      "Equivalent native controls and visible ButtonSegment controls retain behavior in Chromium,Firefox and WebKit."
+    ],
+    "regressionRecommendations": [
+      "Add requirement-backed regression for native hidden semantics against a bare HTML button.",
+      "Cover hidden first,middle and last segments,one real keyboard path and pointer/touch hit testing.",
+      "Include a visible-only geometry/outline control,controlled selection and group FormData when hiding a previously selected value;derive the desired value-ownership policy explicitly.",
+      "Keep actual image review separate from automated assertions."
+    ],
+    "affectedComponents": [
+      "ButtonSegment"
+    ]
+  }
+]

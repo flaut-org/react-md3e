@@ -1,0 +1,421 @@
+{
+  "component": "AppBar",
+  "slug": "app-bar",
+  "overallResult": "FAIL",
+  "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "discoverySavedAt": "2026-11-28T21:00:42.305Z",
+  "firstUiCheckAt": "2026-11-28T21:04:37.421Z",
+  "timestampNote": "Initial inventory handwritten20:59:10 was drafting clock; immutable file creation21:00:42.305 is authoritative. Approximate amendment minute corrections are preserved in report/raw timeline.",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "environment": {
+    "os": "macOS27.2.1 build26B131",
+    "architecture": "arm64",
+    "node": "26.13.1",
+    "viewports": [
+      "900x760",
+      "320x700",
+      "700x360",
+      "390x844 emulated touch",
+      "844x390 emulated touch"
+    ],
+    "input": [
+      "real mouse/wheel",
+      "keyboard Tab/Enter/Space/Escape",
+      "emulated touch taps"
+    ],
+    "motion": [
+      "normal real clock",
+      "reduced"
+    ],
+    "themes": [
+      "default light",
+      "default dark",
+      "coherent custom light",
+      "forced colors"
+    ],
+    "directions": [
+      "ltr",
+      "rtl Arabic"
+    ]
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "AB-01",
+        "AB-04",
+        "AB-13"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/app-bar/report.md",
+        "test-results/ui-review/2026-11-28/app-bar/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/rerun-v2/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/final-probes.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/edge-completion.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/completion-v3.json"
+      ],
+      "limits": "F001 native hidden ignored; ordinary variants/ref/state examined."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "AB-02",
+        "AB-07"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/app-bar/report.md",
+        "test-results/ui-review/2026-11-28/app-bar/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/rerun-v2/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/final-probes.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/edge-completion.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/completion-v3.json"
+      ],
+      "limits": "F002 clipped compact actions; ordinary focus/repetition works."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "AB-02",
+        "AB-13"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/app-bar/report.md",
+        "test-results/ui-review/2026-11-28/app-bar/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/rerun-v2/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/final-probes.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/edge-completion.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/completion-v3.json"
+      ],
+      "limits": "Hidden content paints and enlarged compact controls vanish; viewed contacts/full images; I003 is investigation."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "AB-05",
+        "AB-06"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/app-bar/report.md",
+        "test-results/ui-review/2026-11-28/app-bar/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/rerun-v2/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/final-probes.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/edge-completion.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/completion-v3.json"
+      ],
+      "limits": "I003 effective top coverage unresolved. Real-clock intermediate controls and reduced geometry examined; single-wheel interpolation not established."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "invariantIds": [
+        "AB-02",
+        "AB-05",
+        "AB-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/app-bar/report.md",
+        "test-results/ui-review/2026-11-28/app-bar/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/rerun-v2/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/final-probes.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/edge-completion.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/completion-v3.json"
+      ],
+      "limits": "F002 action clipping; ordinary reserved-frame/paired relations pass."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "invariantIds": [
+        "AB-12",
+        "AB-13"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/app-bar/report.md",
+        "test-results/ui-review/2026-11-28/app-bar/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/rerun-v2/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/final-probes.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/edge-completion.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/completion-v3.json"
+      ],
+      "limits": "Hidden aria exposure F001; valid diagnostic fixture axe0 violations/17 passes."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "invariantIds": [
+        "AB-07",
+        "AB-13"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/app-bar/report.md",
+        "test-results/ui-review/2026-11-28/app-bar/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/rerun-v2/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/final-probes.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/edge-completion.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/completion-v3.json"
+      ],
+      "limits": "Hidden actions enter Chrome/Firefox Tab route; ordinary focus reveal and Enter/Space exact events pass."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "invariantIds": [
+        "AB-08"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/app-bar/report.md",
+        "test-results/ui-review/2026-11-28/app-bar/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/rerun-v2/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/final-probes.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/edge-completion.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/completion-v3.json"
+      ],
+      "limits": "390px emulated taps, exact activation and reserved-space pass-through; physical swipe/momentum/OS keyboard unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "FAIL",
+      "invariantIds": [
+        "AB-02",
+        "AB-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/app-bar/report.md",
+        "test-results/ui-review/2026-11-28/app-bar/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/rerun-v2/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/final-probes.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/edge-completion.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/completion-v3.json"
+      ],
+      "limits": "F002 enlarged narrow/tall controls; ordinary landscape/content/open-search resize examined."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "invariantIds": [
+        "AB-04",
+        "AB-10",
+        "AB-13"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/app-bar/report.md",
+        "test-results/ui-review/2026-11-28/app-bar/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/rerun-v2/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/final-probes.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/edge-completion.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/completion-v3.json"
+      ],
+      "limits": "F001 native integration and F002 constrained layout; Popover/Search/targets examined; deep Search geometry attribution unverified."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "invariantIds": [
+        "AB-03"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/app-bar/report.md",
+        "test-results/ui-review/2026-11-28/app-bar/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/rerun-v2/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/final-probes.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/edge-completion.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/completion-v3.json"
+      ],
+      "limits": "Default light/dark, coherent custom light, forced-color boundary and search color mapping; arbitrary custom themes not certified."
+    },
+    {
+      "category": "RTL",
+      "status": "FAIL",
+      "invariantIds": [
+        "AB-02",
+        "AB-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/app-bar/report.md",
+        "test-results/ui-review/2026-11-28/app-bar/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/rerun-v2/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/final-probes.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/edge-completion.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/completion-v3.json"
+      ],
+      "limits": "F002 long centered enlarged Arabic case; ordinary mirrored placement and RTL Search tested."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "invariantIds": [
+        "AB-11"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/app-bar/report.md",
+        "test-results/ui-review/2026-11-28/app-bar/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/rerun-v2/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/final-probes.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/edge-completion.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/completion-v3.json"
+      ],
+      "limits": "Production Next no-JS expanded HTML, hydrated/restored scrolling, no observed hydration errors; fixture scope only."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "invariantIds": [
+        "AB-11"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/app-bar/report.md",
+        "test-results/ui-review/2026-11-28/app-bar/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/rerun-v2/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/final-probes.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/edge-completion.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/completion-v3.json"
+      ],
+      "limits": "Direct react-server AppBar subpath import, emitted directives/CSS, production server and streaming evidence; other bundlers not certified."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "invariantIds": [
+        "AB-12",
+        "AB-13"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/app-bar/report.md",
+        "test-results/ui-review/2026-11-28/app-bar/raw/audit-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/rerun-v2/raw/supplement-results.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/final-probes.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/edge-completion.json",
+        "test-results/ui-review/2026-11-28/app-bar/raw/completion-v3.json"
+      ],
+      "limits": "Actual Chromium156/Firefox157/WebKit27.2; F001/F002 reproduced; physical platforms beyond macOS unverified."
+    }
+  ],
+  "findingsCount": 3,
+  "findingsByConfidence": {
+    "confirmed": 2,
+    "investigation": 1,
+    "proposal": 0
+  },
+  "findingsBySeverity": {
+    "critical": 0,
+    "high": 0,
+    "medium": 2,
+    "low": 1
+  },
+  "methodologyGaps": [
+    "No AppBar IDs found in the seed ui-requirements registry.",
+    "Paused-transition/endpoint tests do not establish native user-input interpolation, composite top paint or enlarged-control reachability.",
+    "Browser native scroll-container Tab stops and consumer diagnostic labels/roles require validated controls; failed attempts retained.",
+    "Bounding rectangles alone do not determine effective composite coverage when descendants/shadows may paint beyond them.",
+    "Text-tool JS shells, cache misses and not-yet-loaded lazy figures do not establish source unavailability; verify exact article in JS Chromium and pinned source via direct HTTPS."
+  ],
+  "unverified": [
+    "AppBar quick-return effective painted top-edge coverage / acceptable expressive excursion (AB-I003).",
+    "Chromium single-wheel/burst below midpoint native interpolation; smooth real-clock control does interpolate.",
+    "Deep Search post-resize outer geometry/focus attribution routed to parent; Search owns its contract.",
+    "Physical touch devices, hardware wheel/trackpad momentum, OS keyboard and assistive technologies.",
+    "Full variant x engine x theme Cartesian coverage, arbitrary custom children/themes and unsupported bundlers.",
+    "Performance profiling, exact sub-frame motion and velocity-preserving physics.",
+    "Human baseline review and independent post-fix re-verification; no fixes authorized in this audit.",
+    "Search variant with no outside navigation/actions: documented12px empty-column inset subcase was not executed; ordinary with-side-slot56/64px geometry was measured.",
+    "Figma parity and full pixel conformity to official diagrams remain UNVERIFIED; exact AppBar articles, selected measurement figures and documented pinned sources are now accessible and read.",
+    "Official wide-space Search312dp/50% guideline versus documented full remaining-width web adaptation: exact parity interpretation not resolved by bounded source closure."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/app-bar/images/chromium-narrow-rtl-collapsed.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/chromium-enlarged-tall-collapsed.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/chromium-nested-popover.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/chromium-search.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/official-m3-specs-access.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/chromium-native-hidden-contract.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/chromium-dark-brand.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/app-bar/rerun-v2/images/webkit-enlarged-standard-controls-clipped.png",
+    "test-results/ui-review/2026-11-28/app-bar/raw/gap-video-10.png",
+    "test-results/ui-review/2026-11-28/app-bar/raw/gap-native-video-10.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/contact-ordinary-and-themes.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/contact-boundaries.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/contact-search-focus-and-production.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/contact-native-motion.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/contact-native-video-gap.png",
+    "test-results/ui-review/2026-11-28/app-bar/rerun-v2/images/next-hydrated-scroll.png",
+    "test-results/ui-review/2026-11-28/app-bar/rerun-v2/images/next-ssr-no-javascript.png",
+    "test-results/ui-review/2026-11-28/app-bar/rerun-v2/images/chromium-search-open-correct-role.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/completion-v3-default-dark.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/next-nested-stacking-control.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/chromium-search-open-resized.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/firefox-search-open-resized.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/webkit-search-open-resized.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/firefox-native-hidden-contract.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/webkit-native-hidden-contract.png",
+    "test-results/ui-review/2026-11-28/app-bar/rerun-v2/images/chromium-mobile-touch.png",
+    "test-results/ui-review/2026-11-28/app-bar/rerun-v2/images/chromium-mobile-landscape.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/gap-paint-probe.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/search-light-scrolled-false.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/search-light-scrolled-true.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/search-dark-scrolled-false.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/search-dark-scrolled-true.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/official-m3-guidelines-access.png",
+    "test-results/ui-review/2026-11-28/app-bar/raw/source-closure/specs-reference.png",
+    "test-results/ui-review/2026-11-28/app-bar/raw/source-closure/guidelines-reference.png",
+    "test-results/ui-review/2026-11-28/app-bar/raw/source-closure/accessibility-reference.png",
+    "test-results/ui-review/2026-11-28/app-bar/raw/source-closure/medium-flexible-measurement.png",
+    "test-results/ui-review/2026-11-28/app-bar/raw/source-closure/search-measurement.png",
+    "test-results/ui-review/2026-11-28/app-bar/raw/source-closure/small-measurement.png",
+    "test-results/ui-review/2026-11-28/app-bar/raw/source-closure/large-flexible-measurement.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/firefox-enlarged-tall-collapsed.png",
+    "test-results/ui-review/2026-11-28/app-bar/images/webkit-enlarged-tall-collapsed.png"
+  ],
+  "imageReviewNote": "Contacts were actually viewed with source panels/crops recorded in raw/contact-sheets.json. raw/gap-video-10.png is a viewed wrong-video recorder artifact and is excluded from motion evidence. No claim that all captured images were individually inspected.",
+  "files": {
+    "initialInventory": "test-results/ui-review/2026-11-28/app-bar/initial-inventory.md",
+    "report": "test-results/ui-review/2026-11-28/app-bar/report.md",
+    "findings": "test-results/ui-review/2026-11-28/app-bar/findings.json",
+    "summary": "test-results/ui-review/2026-11-28/app-bar/summary.json"
+  },
+  "fixesPerformed": false,
+  "baselineApproval": "UNVERIFIED",
+  "issuesCreated": 0,
+  "sourceAccess": {
+    "control": "test-results/ui-review/2026-11-28/app-bar/source-access-control.json",
+    "closureCompletedAt": "2026-11-28T23:24:31.361Z",
+    "articleStatuses": [
+      {
+        "url": "https://m3.material.io/components/app-bars/specs",
+        "status": 200,
+        "revision": null
+      },
+      {
+        "url": "https://m3.material.io/components/app-bars/guidelines",
+        "status": 200,
+        "revision": null
+      },
+      {
+        "url": "https://m3.material.io/components/app-bars/accessibility",
+        "status": 200,
+        "revision": null
+      }
+    ],
+    "pinnedRevision": "89d9aa6a5b9fc6e4847002be42f3c6891b091c9e",
+    "pinnedFilesAccessible": 5,
+    "libraryUiRerun": false,
+    "originalInventoryUnchanged": true
+  },
+  "sourceReferenceImagesLocalOnly": [
+    "test-results/ui-review/2026-11-28/app-bar/raw/source-closure/specs-reference.png",
+    "test-results/ui-review/2026-11-28/app-bar/raw/source-closure/guidelines-reference.png",
+    "test-results/ui-review/2026-11-28/app-bar/raw/source-closure/accessibility-reference.png",
+    "test-results/ui-review/2026-11-28/app-bar/raw/source-closure/medium-flexible-measurement.png",
+    "test-results/ui-review/2026-11-28/app-bar/raw/source-closure/search-measurement.png",
+    "test-results/ui-review/2026-11-28/app-bar/raw/source-closure/small-measurement.png",
+    "test-results/ui-review/2026-11-28/app-bar/raw/source-closure/large-flexible-measurement.png"
+  ]
+}

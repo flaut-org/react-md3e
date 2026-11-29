@@ -1,0 +1,210 @@
+[
+  {
+    "id": "DRF-001",
+    "component": "DateRangeField",
+    "title": "Cancelled native form reset discards uncontrolled range edits",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "A trusted native Reset restores defaultValue in both single-input and multi-input DateRangeField even when capture, native or React reset handlers preventDefault. Same-form bare inputs retain their edits. Both visible ranges and hidden ISO FormData change without an onChange callback. Invalid drafts and their validation state are also discarded. This is the shared DateEntry mechanism; DateRangeField reproduction is independent.",
+    "steps": [
+      "Open harness-v3.html?mode=forms&cancel=react on the diagnostic Vite service.",
+      "Edit Reset single and Reset start/end to March1–12; edit the bare comparator inputs identically.",
+      "Check Cancel reset and click the native Reset form button.",
+      "Inspect final native reset event, visible fields, hidden ISO entries and callbacks after settling. Repeat with cancel=capture or cancel=native."
+    ],
+    "expected": "A reset whose final defaultPrevented is true retains all uncontrolled edited raw values, canonical dates, validity and FormData. Uncancelled reset restores defaultValue; controlled ownership remains with caller.",
+    "actual": "Final isTrusted=true/defaultPrevented=true, but both range layouts restore February29–March10 defaults; bare inputs remain March1–12. No synthetic change callback signals that loss.",
+    "environment": "macOS arm64; Node26.13.1/Playwright1.64.1; built public package at 7d51532e4ab8785c9ccca063079a47de7272f435; Chromium156.0.8078.4, Firefox157.0, WebKit27.2",
+    "invariantIds": [
+      "DRF-S4",
+      "DRF-N3"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#resetting-a-form",
+        "note": "Cancelable reset event must finish before proceeding with control reset."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/date-pickers.md#drafts-confirmation-and-forms",
+        "note": "Public uncontrolled native form reset and caller ownership promises."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-range-field/cancel-reset-comparison.png",
+      "test-results/ui-review/2026-11-28/date-range-field/final-controls-v3.json",
+      "test-results/ui-review/2026-11-28/date-range-field/functional-v1.json",
+      "test-results/ui-review/2026-11-28/date-range-field/harness-v3.tsx"
+    ],
+    "rootCause": "DateEntry attaches a form reset listener that unconditionally changes editing state and invokes onReset without observing the reset event or final defaultPrevented.",
+    "suggestedSolution": "Apply the reset only after event propagation has completed and the event is not defaultPrevented; preserve native cancellation and controlled ownership.",
+    "acceptanceCriteria": [
+      "Capture, native and React preventDefault cancellation preserves raw text, error, canonical range, FormData and callbacks in both layouts.",
+      "Ordinary trusted native reset restores defaultValue and clears draft errors without synthetic change/accept.",
+      "Controlled fields retain caller values under ordinary and cancelled reset.",
+      "Native first-legend/disabled and external form association behavior remains correct."
+    ],
+    "regressionRecommendations": [
+      "Add owner-colocated cancelled trusted Reset regression with same-form bare input comparator and final native event reference.",
+      "Cover valid and invalid/partial edits and both range layouts; assert hidden ISO/FormData as well as visible text.",
+      "Keep ordinary reset and controlled tests as discriminating controls."
+    ],
+    "affectedComponents": [
+      "DateRangeField"
+    ]
+  },
+  {
+    "id": "DRF-002",
+    "component": "DateRangeField",
+    "title": "Focused invalid ranges use primary label and outline colors",
+    "category": "visual defect",
+    "severity": "low",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "When a reversed range is focused, aria-invalid and data-error are true and the helper uses the error role, but the label and outline use primary. The same invalid field returns to error colors on blur. A fresh rerun against a consumer-resolved error-token reference confirms the mismatch with pinned official ErrorFocusLabelColor/ErrorFocusOutlineColor.",
+    "steps": [
+      "Open harness-v3.html?mode=core.",
+      "Enter 03/10/2024 – 02/29/2024 in Travel dates and keep focus there.",
+      "Wait for finite label/color animation to settle; inspect label/outline and error helper.",
+      "Blur the same invalid field and compare; then correct the range and compare valid focus."
+    ],
+    "expected": "Focused invalid outlined field label and outline use inherited error role; valid focus uses primary. Error must remain apparent while correcting the range.",
+    "actual": "Focused invalid label/outline are rgb(101,87,137), the resolved primary role; expected error is rgb(168,54,75). Blurred invalid label/outline and helper use rgb(168,54,75).",
+    "environment": "macOS arm64; Node26.13.1/Playwright1.64.1; built public package at 7d51532e4ab8785c9ccca063079a47de7272f435; independently measured Chromium156.0.8078.4/light outlined field",
+    "invariantIds": [
+      "DRF-V1",
+      "DRF-V2"
+    ],
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/androidx/androidx/89d9aa6a5b9fc6e4847002be42f3c6891b091c9e/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/OutlinedTextFieldTokens.kt",
+        "note": "Pinned revision89d9aa6a5b9fc6e4847002be42f3c6891b091c9e: ErrorFocusLabelColor and ErrorFocusOutlineColor resolve to Error; fetched HTTP200."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/text-field.md#appearance-and-server-boundaries",
+        "note": "Public error and focus semantic color roles inherited by DateRangeField."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-range-field/focused-invalid-range-v2.png",
+      "test-results/ui-review/2026-11-28/date-range-field/blurred-invalid-range-v2.png",
+      "test-results/ui-review/2026-11-28/date-range-field/focused-error-v2.json",
+      "test-results/ui-review/2026-11-28/date-range-field/amendments.md"
+    ],
+    "rootCause": "Shared TextField focused selectors override error label/outline presentation; no DateRangeField-specific styling exception is documented.",
+    "suggestedSolution": "Keep shared focused-error label/outline selectors on the error role while retaining the focused outline thickness.",
+    "acceptanceCriteria": [
+      "Focused invalid single/multi range label and outline resolve to error token.",
+      "Blurred invalid stays error and focused valid stays primary.",
+      "Cover light/dark, filled/outlined and native forced colors in the shared owner regression."
+    ],
+    "regressionRecommendations": [
+      "Add a source-backed semantic color assertion for focused invalid fields, not only aria-invalid and helper text.",
+      "Consolidate with independently confirmed shared TextField issue rather than creating duplicate family tickets."
+    ],
+    "affectedComponents": [
+      "DateRangeField"
+    ]
+  },
+  {
+    "id": "DRF-003",
+    "component": "DateRangeField",
+    "title": "Offer an unmasked date entry option aligned with Material accessibility guidance",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "The accessible current official Material date-input guidance recommends formatting after Enter/blur and avoiding typing-time masks for screen-reader predictability. DateRangeField explicitly promises a section mask and exposes no opt-out. Preserve that documented behavior, but consider an optional unmasked native text-entry mode. This is a source conflict and feature proposal, not a regression or proven assistive-technology failure.",
+    "steps": [
+      "Focus an empty DateRangeField and type the first date section.",
+      "Observe mask text, inserted punctuation and section advancement during typing.",
+      "Compare public DateRangeField/DateField props with the current official accessibility guidance."
+    ],
+    "expected": "An opt-in unmasked mode allows ordinary text editing and formats only on commit/blur while preserving range validation and ISO serialization.",
+    "actual": "Section masking and formatting are mandatory in the current public API.",
+    "environment": "macOS arm64; Node26.13.1/Playwright1.64.1; built public package at 7d51532e4ab8785c9ccca063079a47de7272f435; official source read live in Chromium HTTP200 on2026-11-29",
+    "invariantIds": [
+      "DRF-I3"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/date-pickers/accessibility",
+        "note": "Accessible date input guidance: delayed formatting and broad separator acceptance."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/date-pickers.md#dates-formats-and-localization",
+        "note": "Explicit web adaptation requires native-textbox section masking."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-range-field/native-motion-contact.png",
+      "test-results/ui-review/2026-11-28/date-range-field/final-controls-v3.json",
+      "test-results/ui-review/2026-11-28/date-range-field/source-access-control.json"
+    ],
+    "rootCause": "Intentional bounded public API has no unmasked entry option.",
+    "suggestedSolution": "Evaluate an opt-in unmasked native textbox path with accessibility review; retain existing section-mask compatibility.",
+    "acceptanceCriteria": [
+      "Define unmasked interaction, commit/blur formatting and invalid draft ownership before implementation.",
+      "Preserve start/end distinction, ordinary selection/paste/delete, native validity and ISO form values.",
+      "Verify representative assistive technologies; do not infer accessibility superiority from appearance alone."
+    ],
+    "regressionRecommendations": [
+      "Add explicit mode-dependent tests for formatting timing, native selection, raw invalid retention and accessible format description."
+    ],
+    "affectedComponents": [
+      "DateRangeField"
+    ]
+  },
+  {
+    "id": "DRF-004",
+    "component": "DateRangeField",
+    "title": "Investigate brief label and mask text overlap during empty-field focus",
+    "category": "investigation",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "investigation",
+    "description": "Screenshot-free native normal-motion recordings show brief label/mask glyph overlap as an empty DateRangeField floats its label. Equivalent public TextField placeholder control repeats the effect. Shared rectangle constraints pass because input rectangles include padding and do not model glyph visibility. Accessible sources do not establish a permitted overlap duration; no defect is asserted. Transient visual/motion claims remain UNVERIFIED.",
+    "steps": [
+      "Use focus-control-v1.html with normal native motion.",
+      "Click empty DateRangeField, then the equivalent TextField placeholder control from fresh empty states.",
+      "Inspect the initial native frames in focus-comparison-contact.png and raw native video."
+    ],
+    "expected": "Open criterion: decide whether/how visible label and entry-hint glyphs may overlap during the floating-label transition; then define a falsifiable opacity/glyph envelope before judging a fix.",
+    "actual": "Both controls paint overlapping label and hint text in early focus frames; settled states are clear and reduced motion has no interpolated poses.",
+    "environment": "macOS arm64; Node26.13.1/Playwright1.64.1; built public package at 7d51532e4ab8785c9ccca063079a47de7272f435; Chromium156.0.8078.4 normal real-clock native video",
+    "invariantIds": [
+      "DRF-M2",
+      "DRF-V1"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/text-field.md#appearance-and-server-boundaries",
+        "note": "Floating-label transitions documented, but no explicit temporary text-overlap exception or duration contract."
+      },
+      {
+        "url": "https://m3.material.io/components/date-pickers/accessibility",
+        "note": "Readability and predictable date entry support investigation, not a numeric temporal oracle."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-range-field/focus-comparison-contact.png",
+      "test-results/ui-review/2026-11-28/date-range-field/focus-comparison-v1.json",
+      "test-results/ui-review/2026-11-28/date-range-field/focus-comparison-motion.json",
+      "test-results/ui-review/2026-11-28/date-range-field/native-motion-contact.png"
+    ],
+    "rootCause": "Unknown; likely shared label/placeholder or mask visibility choreography. Native comparator rules out DateRangeField-only attribution, but does not establish intendedness.",
+    "suggestedSolution": "Obtain a design/accessibility decision, then evaluate whether input hint visibility should be delayed or otherwise coordinated with label motion.",
+    "acceptanceCriteria": [
+      "Declare allowed intermediate glyph/opacity relationship and justified exceptions independently.",
+      "Review clean native normal/reduced frames and interrupted focus transitions.",
+      "Separate shared TextField attribution from DateRangeField mask integration; retain original evidence."
+    ],
+    "regressionRecommendations": [
+      "Add actual visible text choreography coverage beyond container rectangles if a defect is accepted."
+    ],
+    "affectedComponents": [
+      "DateRangeField"
+    ]
+  }
+]

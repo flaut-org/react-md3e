@@ -1,0 +1,50 @@
+{
+  "createdAt": "2026-11-28T23:39:29.203Z",
+  "rationale": "Radio independently found native uncontrolled form reset restoring the successful input to the default while the visible selected model remains stale. Existing TextField reports meaningful uncontrolled native reset checks in six engine/motion sets; Checkbox wording, Switch app-reset/remount and Slider report do not establish equivalent native uncontrolled reset coverage. Ask original owners for bounded accepted-API controls or adequate retained proof; do not infer a shared defect.",
+  "pendingOwners": [],
+  "activeOwners": [],
+  "resolvedOwners": [
+    {
+      "component": "Checkbox",
+      "agent": "qa_checkbox",
+      "reviewedAt": "2026-11-29T00:05:48.854Z",
+      "evidence": "test-results/ui-review/2026-11-28/checkbox/native-form-reset-control.json",
+      "sha256": "89e8a10f7dce49f96157c1467f6778a3507e5f8f90ef73732aff6d5a2eeeaa8b",
+      "outcome": "FAIL"
+    },
+    {
+      "component": "Switch",
+      "agent": "qa_switch",
+      "reviewedAt": "2026-11-29T00:10:45.149Z",
+      "evidence": "test-results/ui-review/2026-11-28/switch/native-form-reset-control.json",
+      "sha256": "05c3cd034ca236105a5083725d279628559056aced1abf29f9efe81d8fef06cc",
+      "outcome": "FAIL SW-13 derived state consistency: all 6 engine/reset-method cases restore native checked/FormData defaults while visible checked styling, thumb and aria-checked remain edited."
+    },
+    {
+      "component": "Slider",
+      "agent": "qa_slider",
+      "reviewedAt": "2026-11-29T00:18:16.457Z",
+      "evidence": "test-results/ui-review/2026-11-28/slider/raw/native-form-reset-control.json",
+      "sha256": "a1d1ca6aec2409c81cfa3f237a5fdc92f3f3798a5b674300d8a2b3ffe5d55d54",
+      "outcome": {
+        "nativeAutomaticRestoration": "NOT APPLICABLE: explicitly excluded from current public reset contract; capability gap documented",
+        "stateConsistency": "PASS",
+        "bareNativeComparator": "PASS",
+        "documentedRemountWorkaround": "PASS",
+        "resetEventSemantics": "PASS",
+        "newConfirmedDefects": 0
+      }
+    }
+  ],
+  "contract": [
+    "Verify the component accepts uncontrolled defaultChecked/defaultValue; otherwise explicit N/A, no casts.",
+    "Compare real form.reset() or native reset-button outcome against the component's initial default and an equivalent native input, after actual user editing and settlement.",
+    "Assert visible state/ARIA, native checked/value, FormData and callback counts separately; controlled external state follows its own contract and must not be reset by assumption.",
+    "Dynamic default prop changes and library-wide inference are outside this small closure unless an observed anomaly requires a discriminator."
+  ],
+  "passingCounterexample": {
+    "component": "TextField",
+    "evidence": "test-results/ui-review/2026-11-28/text-field/report.md",
+    "scope": "TF-05 and Functional row attest actual uncontrolled reset, not a new root execution."
+  }
+}

@@ -1,0 +1,51 @@
+[
+  {
+    "scenario": "static",
+    "geometry": {
+      "inStatic": true,
+      "inLate": false,
+      "background": "rgb(33, 30, 38)",
+      "colorScheme": "dark"
+    }
+  },
+  {
+    "scenario": "late",
+    "geometry": {
+      "inStatic": false,
+      "inLate": false,
+      "background": "rgb(236, 230, 240)",
+      "colorScheme": "light"
+    }
+  },
+  {
+    "scenario": "touch320",
+    "before": {
+      "innerWidth": 320,
+      "client": 320,
+      "scroll": 320
+    },
+    "rect": {
+      "x": 138.84375,
+      "y": 381,
+      "width": 42.296875,
+      "height": 48
+    },
+    "events": [
+      {
+        "time": 1644.5,
+        "type": "change",
+        "payload": [
+          [
+            "2024-02-14",
+            "2024-02-15"
+          ],
+          {
+            "validationError": null,
+            "source": "calendar",
+            "selectionState": "partial"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,2631 @@
+{
+  "scope": "Fab only; ordinary hidden=true/native disabled fieldset, no caller action-root display override; unsupported polymorphic root lead not applicable",
+  "inventory": "native-contract-inventory.md",
+  "startedAt": "2026-11-28T23:07:01.355Z",
+  "firstCheckAt": "2026-11-28T23:07:01.660Z",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "os": "darwin",
+      "arch": "arm64"
+    }
+  ],
+  "runs": [
+    {
+      "browser": "chromium",
+      "pre": [
+        {
+          "id": "hidden-fab-button",
+          "tag": "BUTTON",
+          "hidden": true,
+          "hiddenAttr": "",
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 50,
+            "y": 246.03125,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(212, 195, 253)",
+          "color": "rgb(73, 60, 108)",
+          "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+          "ripple": "enabled"
+        },
+        {
+          "id": "hidden-bare-button",
+          "tag": "BUTTON",
+          "hidden": true,
+          "hiddenAttr": "",
+          "display": "none",
+          "rectCount": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(239, 239, 239)",
+          "color": "rgb(0, 0, 0)",
+          "shadow": "none",
+          "ripple": null
+        },
+        {
+          "id": "hidden-fab-link",
+          "tag": "A",
+          "hidden": true,
+          "hiddenAttr": "",
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 514,
+            "y": 246.03125,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": null,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(212, 195, 253)",
+          "color": "rgb(73, 60, 108)",
+          "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+          "ripple": "enabled"
+        },
+        {
+          "id": "hidden-bare-link",
+          "tag": "A",
+          "hidden": true,
+          "hiddenAttr": "",
+          "display": "none",
+          "rectCount": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "ownDisabled": null,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 238)",
+          "shadow": "none",
+          "ripple": null
+        },
+        {
+          "id": "visible-fab-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 41,
+            "y": 314.03125,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(212, 195, 253)",
+          "color": "rgb(73, 60, 108)",
+          "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+          "ripple": "enabled"
+        },
+        {
+          "id": "visible-fab-link",
+          "tag": "A",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 119,
+            "y": 314.03125,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": null,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(212, 195, 253)",
+          "color": "rgb(73, 60, 108)",
+          "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+          "ripple": "enabled"
+        },
+        {
+          "id": "fieldset-fab-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 68,
+            "y": 681.90625,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": true,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "color(srgb 0.203922 0.192157 0.227451 / 0.1)",
+          "color": "color(srgb 0.203922 0.192157 0.227451 / 0.38)",
+          "shadow": "none",
+          "ripple": "enabled"
+        },
+        {
+          "id": "fieldset-bare-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline-block",
+          "rectCount": 1,
+          "rect": {
+            "x": 300,
+            "y": 681.90625,
+            "width": 97.53125,
+            "height": 21
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": true,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgba(239, 239, 239, 0.3)",
+          "color": "rgba(16, 16, 16, 0.3)",
+          "shadow": "none",
+          "ripple": null
+        },
+        {
+          "id": "legend-fab-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 75,
+            "y": 565.90625,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(212, 195, 253)",
+          "color": "rgb(73, 60, 108)",
+          "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+          "ripple": "enabled"
+        },
+        {
+          "id": "legend-bare-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline-block",
+          "rectCount": 1,
+          "rect": {
+            "x": 267,
+            "y": 565.90625,
+            "width": 87.890625,
+            "height": 21
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(239, 239, 239)",
+          "color": "rgb(0, 0, 0)",
+          "shadow": "none",
+          "ripple": null
+        },
+        {
+          "id": "fieldset-fab-link",
+          "tag": "A",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 532,
+            "y": 681.90625,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": null,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(212, 195, 253)",
+          "color": "rgb(73, 60, 108)",
+          "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+          "ripple": "enabled"
+        },
+        {
+          "id": "fieldset-bare-link",
+          "tag": "A",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline",
+          "rectCount": 1,
+          "rect": {
+            "x": 764,
+            "y": 681.90625,
+            "width": 64.53125,
+            "height": 19
+          },
+          "ownDisabled": null,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 238)",
+          "shadow": "none",
+          "ripple": null
+        },
+        {
+          "id": "explicit-disabled",
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 41,
+            "y": 812.90625,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": true,
+          "effectiveDisabled": true,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "color(srgb 0.203922 0.192157 0.227451 / 0.1)",
+          "color": "color(srgb 0.203922 0.192157 0.227451 / 0.38)",
+          "shadow": "none",
+          "ripple": "enabled"
+        }
+      ],
+      "availability": [
+        {
+          "role": "button",
+          "label": "Hidden Fab button",
+          "available": 1,
+          "includingHidden": 1
+        },
+        {
+          "role": "button",
+          "label": "Hidden bare button",
+          "available": 0,
+          "includingHidden": 1
+        },
+        {
+          "role": "link",
+          "label": "Hidden Fab link",
+          "available": 1,
+          "includingHidden": 1
+        },
+        {
+          "role": "link",
+          "label": "Hidden bare link",
+          "available": 0,
+          "includingHidden": 1
+        },
+        {
+          "role": "button",
+          "label": "Fieldset Fab button",
+          "available": 1,
+          "includingHidden": 1
+        },
+        {
+          "role": "button",
+          "label": "Fieldset bare button",
+          "available": 1,
+          "includingHidden": 1
+        },
+        {
+          "role": "button",
+          "label": "Legend Fab button",
+          "available": 1,
+          "includingHidden": 1
+        },
+        {
+          "role": "link",
+          "label": "Fieldset Fab link",
+          "available": 1,
+          "includingHidden": 1
+        }
+      ],
+      "programmaticFocus": [
+        {
+          "id": "hidden-fab-button",
+          "active": "hidden-fab-button"
+        },
+        {
+          "id": "hidden-bare-button",
+          "active": "before-hidden"
+        },
+        {
+          "id": "hidden-fab-link",
+          "active": "hidden-fab-link"
+        },
+        {
+          "id": "hidden-bare-link",
+          "active": "before-hidden"
+        },
+        {
+          "id": "visible-fab-button",
+          "active": "visible-fab-button"
+        },
+        {
+          "id": "visible-fab-link",
+          "active": "visible-fab-link"
+        },
+        {
+          "id": "fieldset-fab-button",
+          "active": "before-hidden"
+        },
+        {
+          "id": "fieldset-bare-button",
+          "active": "before-hidden"
+        },
+        {
+          "id": "legend-fab-button",
+          "active": "legend-fab-button"
+        },
+        {
+          "id": "legend-bare-button",
+          "active": "legend-bare-button"
+        },
+        {
+          "id": "fieldset-fab-link",
+          "active": "fieldset-fab-link"
+        },
+        {
+          "id": "fieldset-bare-link",
+          "active": "fieldset-bare-link"
+        },
+        {
+          "id": "explicit-disabled",
+          "active": "before-hidden"
+        }
+      ],
+      "tab": [
+        {
+          "start": "before-hidden",
+          "end": "after-hidden",
+          "actual": [
+            "hidden-fab-button",
+            "hidden-fab-link",
+            "visible-fab-button",
+            "visible-fab-link",
+            "after-hidden"
+          ]
+        },
+        {
+          "start": "before-fieldset",
+          "end": "after-fieldset",
+          "actual": [
+            "legend-fab-button",
+            "legend-bare-button",
+            "fieldset-fab-link",
+            "fieldset-bare-link",
+            "after-fieldset"
+          ]
+        }
+      ],
+      "pointer": [
+        {
+          "id": "hidden-fab-button",
+          "hit": true,
+          "events": [
+            {
+              "id": "hidden-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 355.5
+            }
+          ]
+        },
+        {
+          "id": "hidden-bare-button",
+          "notRendered": true,
+          "events": []
+        },
+        {
+          "id": "hidden-fab-link",
+          "hit": true,
+          "events": [
+            {
+              "id": "hidden-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 7429.600000023842
+            }
+          ]
+        },
+        {
+          "id": "hidden-bare-link",
+          "notRendered": true,
+          "events": []
+        },
+        {
+          "id": "visible-fab-button",
+          "hit": true,
+          "events": [
+            {
+              "id": "visible-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14492.100000023842
+            }
+          ]
+        },
+        {
+          "id": "visible-fab-link",
+          "hit": true,
+          "events": [
+            {
+              "id": "visible-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14539.800000011921
+            }
+          ]
+        },
+        {
+          "id": "fieldset-fab-button",
+          "hit": true,
+          "events": []
+        },
+        {
+          "id": "fieldset-bare-button",
+          "hit": true,
+          "events": []
+        },
+        {
+          "id": "legend-fab-button",
+          "hit": true,
+          "events": [
+            {
+              "id": "legend-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14636
+            }
+          ]
+        },
+        {
+          "id": "legend-bare-button",
+          "hit": true,
+          "events": [
+            {
+              "id": "legend-bare-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14670.300000011921
+            }
+          ]
+        },
+        {
+          "id": "fieldset-fab-link",
+          "hit": true,
+          "events": [
+            {
+              "id": "fieldset-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14703.300000011921
+            }
+          ]
+        },
+        {
+          "id": "fieldset-bare-link",
+          "hit": true,
+          "events": [
+            {
+              "id": "fieldset-bare-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14736.100000023842
+            }
+          ]
+        },
+        {
+          "id": "explicit-disabled",
+          "hit": true,
+          "events": []
+        }
+      ],
+      "keys": [
+        {
+          "id": "hidden-fab-button",
+          "active": "hidden-fab-button",
+          "events": [
+            {
+              "id": "hidden-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14771.900000035763
+            },
+            {
+              "id": "hidden-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14774.699999988079
+            }
+          ]
+        },
+        {
+          "id": "hidden-bare-button",
+          "active": "before-hidden",
+          "events": []
+        },
+        {
+          "id": "hidden-fab-link",
+          "active": "hidden-fab-link",
+          "events": [
+            {
+              "id": "hidden-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14785.300000011921
+            }
+          ]
+        },
+        {
+          "id": "hidden-bare-link",
+          "active": "before-hidden",
+          "events": []
+        },
+        {
+          "id": "visible-fab-button",
+          "active": "visible-fab-button",
+          "events": [
+            {
+              "id": "visible-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14793.600000023842
+            },
+            {
+              "id": "visible-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14794.600000023842
+            }
+          ]
+        },
+        {
+          "id": "visible-fab-link",
+          "active": "visible-fab-link",
+          "events": [
+            {
+              "id": "visible-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14799.900000035763
+            }
+          ]
+        },
+        {
+          "id": "fieldset-fab-button",
+          "active": "before-hidden",
+          "events": []
+        },
+        {
+          "id": "fieldset-bare-button",
+          "active": "before-hidden",
+          "events": []
+        },
+        {
+          "id": "legend-fab-button",
+          "active": "legend-fab-button",
+          "events": [
+            {
+              "id": "legend-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14813.300000011921
+            },
+            {
+              "id": "legend-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14814.300000011921
+            }
+          ]
+        },
+        {
+          "id": "legend-bare-button",
+          "active": "legend-bare-button",
+          "events": [
+            {
+              "id": "legend-bare-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14818.199999988079
+            },
+            {
+              "id": "legend-bare-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14818.600000023842
+            }
+          ]
+        },
+        {
+          "id": "fieldset-fab-link",
+          "active": "fieldset-fab-link",
+          "events": [
+            {
+              "id": "fieldset-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14822
+            }
+          ]
+        },
+        {
+          "id": "fieldset-bare-link",
+          "active": "fieldset-bare-link",
+          "events": [
+            {
+              "id": "fieldset-bare-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14825.800000011921
+            }
+          ]
+        },
+        {
+          "id": "explicit-disabled",
+          "active": "before-hidden",
+          "events": []
+        }
+      ],
+      "ariaSnapshot": "- main:\n  - heading \"Fab — ordinary native hidden and disabled fieldset\" [level=1]\n  - paragraph: No action-root display override. Fab imported from the built public package; bare controls keep native styles.\n  - 'heading \"Ordinary hidden=true: Fab versus bare controls\" [level=2]'\n  - button \"Before hidden controls\"\n  - paragraph: Fab button, hidden=true\n  - button \"Hidden Fab button\"\n  - paragraph: Bare button, hidden=true\n  - paragraph: Fab href, hidden=true\n  - link \"Hidden Fab link\":\n    - /url: \"#destination\"\n  - paragraph: Bare href, hidden=true\n  - button \"Visible Fab button\"\n  - link \"Visible Fab link\":\n    - /url: \"#destination\"\n  - button \"After hidden controls\"\n  - heading \"Native disabled fieldset; first legend and links are controls\" [level=2]\n  - button \"Before fieldset\"\n  - group \"First legend exemption Fab button in first legend Legend Fab button Bare button in first legend Legend bare button\":\n    - text: First legend exemption\n    - paragraph: Fab button in first legend\n    - button \"Legend Fab button\"\n    - paragraph: Bare button in first legend\n    - button \"Legend bare button\": Bare legend\n    - paragraph: Fab button, fieldset disabled\n    - button \"Fieldset Fab button\" [disabled]\n    - paragraph: Bare button, fieldset disabled\n    - button \"Fieldset bare button\" [disabled]: Bare disabled\n    - paragraph: Fab href is not a form control\n    - link \"Fieldset Fab link\":\n      - /url: \"#destination\"\n    - paragraph: Bare href is not a form control\n    - link \"Fieldset bare link\":\n      - /url: \"#destination\"\n      - text: Bare href\n  - paragraph: Explicit disabled Fab comparison\n  - button \"Explicit disabled Fab\" [disabled]\n  - button \"After fieldset\"\n  - text: Local destination (anchor default prevented by consumer handler for stationary controls)",
+      "fieldsetHeld": {
+        "effectiveDisabled": true,
+        "ink": 1,
+        "animations": 1
+      },
+      "fieldsetCleanup": 0,
+      "events": [
+        {
+          "id": "hidden-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 355.5
+        },
+        {
+          "id": "hidden-fab-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 7429.600000023842
+        },
+        {
+          "id": "visible-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14492.100000023842
+        },
+        {
+          "id": "visible-fab-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14539.800000011921
+        },
+        {
+          "id": "legend-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14636
+        },
+        {
+          "id": "legend-bare-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14670.300000011921
+        },
+        {
+          "id": "fieldset-fab-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14703.300000011921
+        },
+        {
+          "id": "fieldset-bare-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14736.100000023842
+        },
+        {
+          "id": "hidden-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14771.900000035763
+        },
+        {
+          "id": "hidden-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14774.699999988079
+        },
+        {
+          "id": "hidden-fab-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14785.300000011921
+        },
+        {
+          "id": "visible-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14793.600000023842
+        },
+        {
+          "id": "visible-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14794.600000023842
+        },
+        {
+          "id": "visible-fab-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14799.900000035763
+        },
+        {
+          "id": "legend-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14813.300000011921
+        },
+        {
+          "id": "legend-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14814.300000011921
+        },
+        {
+          "id": "legend-bare-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14818.199999988079
+        },
+        {
+          "id": "legend-bare-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14818.600000023842
+        },
+        {
+          "id": "fieldset-fab-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14822
+        },
+        {
+          "id": "fieldset-bare-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14825.800000011921
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "pre": [
+        {
+          "id": "hidden-fab-button",
+          "tag": "BUTTON",
+          "hidden": true,
+          "hiddenAttr": "",
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 50,
+            "y": 251.03334045410156,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(212, 195, 253)",
+          "color": "rgb(73, 60, 108)",
+          "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+          "ripple": "enabled"
+        },
+        {
+          "id": "hidden-bare-button",
+          "tag": "BUTTON",
+          "hidden": true,
+          "hiddenAttr": "",
+          "display": "none",
+          "rectCount": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(233, 233, 237)",
+          "color": "rgb(0, 0, 0)",
+          "shadow": "none",
+          "ripple": null
+        },
+        {
+          "id": "hidden-fab-link",
+          "tag": "A",
+          "hidden": true,
+          "hiddenAttr": "",
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 514,
+            "y": 251.03334045410156,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": null,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(212, 195, 253)",
+          "color": "rgb(73, 60, 108)",
+          "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+          "ripple": "enabled"
+        },
+        {
+          "id": "hidden-bare-link",
+          "tag": "A",
+          "hidden": true,
+          "hiddenAttr": "",
+          "display": "none",
+          "rectCount": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "ownDisabled": null,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 238)",
+          "shadow": "none",
+          "ripple": null
+        },
+        {
+          "id": "visible-fab-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 41,
+            "y": 317.0333251953125,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(212, 195, 253)",
+          "color": "rgb(73, 60, 108)",
+          "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+          "ripple": "enabled"
+        },
+        {
+          "id": "visible-fab-link",
+          "tag": "A",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 119,
+            "y": 317.0333251953125,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": null,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(212, 195, 253)",
+          "color": "rgb(73, 60, 108)",
+          "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+          "ripple": "enabled"
+        },
+        {
+          "id": "fieldset-fab-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 68,
+            "y": 690.9000244140625,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": true,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "color(srgb 0.203922 0.192157 0.227451 / 0.1)",
+          "color": "color(srgb 0.203922 0.192157 0.227451 / 0.38)",
+          "shadow": "none",
+          "ripple": "enabled"
+        },
+        {
+          "id": "fieldset-bare-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline-block",
+          "rectCount": 1,
+          "rect": {
+            "x": 300,
+            "y": 690.9000244140625,
+            "width": 96.33332824707031,
+            "height": 22
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": true,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgba(233, 233, 237, 0.5)",
+          "color": "rgb(109, 109, 109)",
+          "shadow": "none",
+          "ripple": null
+        },
+        {
+          "id": "legend-fab-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 75,
+            "y": 572.9000244140625,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(212, 195, 253)",
+          "color": "rgb(73, 60, 108)",
+          "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+          "ripple": "enabled"
+        },
+        {
+          "id": "legend-bare-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline-block",
+          "rectCount": 1,
+          "rect": {
+            "x": 267,
+            "y": 572.9000244140625,
+            "width": 86.06666564941406,
+            "height": 22
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(233, 233, 237)",
+          "color": "rgb(0, 0, 0)",
+          "shadow": "none",
+          "ripple": null
+        },
+        {
+          "id": "fieldset-fab-link",
+          "tag": "A",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 532,
+            "y": 690.9000244140625,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": null,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(212, 195, 253)",
+          "color": "rgb(73, 60, 108)",
+          "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+          "ripple": "enabled"
+        },
+        {
+          "id": "fieldset-bare-link",
+          "tag": "A",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline",
+          "rectCount": 1,
+          "rect": {
+            "x": 764,
+            "y": 690.9000244140625,
+            "width": 64.51666259765625,
+            "height": 19
+          },
+          "ownDisabled": null,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 238)",
+          "shadow": "none",
+          "ripple": null
+        },
+        {
+          "id": "explicit-disabled",
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 41,
+            "y": 821.9000244140625,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": true,
+          "effectiveDisabled": true,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "color(srgb 0.203922 0.192157 0.227451 / 0.1)",
+          "color": "color(srgb 0.203922 0.192157 0.227451 / 0.38)",
+          "shadow": "none",
+          "ripple": "enabled"
+        }
+      ],
+      "availability": [
+        {
+          "role": "button",
+          "label": "Hidden Fab button",
+          "available": 1,
+          "includingHidden": 1
+        },
+        {
+          "role": "button",
+          "label": "Hidden bare button",
+          "available": 0,
+          "includingHidden": 1
+        },
+        {
+          "role": "link",
+          "label": "Hidden Fab link",
+          "available": 1,
+          "includingHidden": 1
+        },
+        {
+          "role": "link",
+          "label": "Hidden bare link",
+          "available": 0,
+          "includingHidden": 1
+        },
+        {
+          "role": "button",
+          "label": "Fieldset Fab button",
+          "available": 1,
+          "includingHidden": 1
+        },
+        {
+          "role": "button",
+          "label": "Fieldset bare button",
+          "available": 1,
+          "includingHidden": 1
+        },
+        {
+          "role": "button",
+          "label": "Legend Fab button",
+          "available": 1,
+          "includingHidden": 1
+        },
+        {
+          "role": "link",
+          "label": "Fieldset Fab link",
+          "available": 1,
+          "includingHidden": 1
+        }
+      ],
+      "programmaticFocus": [
+        {
+          "id": "hidden-fab-button",
+          "active": "hidden-fab-button"
+        },
+        {
+          "id": "hidden-bare-button",
+          "active": "before-hidden"
+        },
+        {
+          "id": "hidden-fab-link",
+          "active": "hidden-fab-link"
+        },
+        {
+          "id": "hidden-bare-link",
+          "active": "before-hidden"
+        },
+        {
+          "id": "visible-fab-button",
+          "active": "visible-fab-button"
+        },
+        {
+          "id": "visible-fab-link",
+          "active": "visible-fab-link"
+        },
+        {
+          "id": "fieldset-fab-button",
+          "active": "before-hidden"
+        },
+        {
+          "id": "fieldset-bare-button",
+          "active": "before-hidden"
+        },
+        {
+          "id": "legend-fab-button",
+          "active": "legend-fab-button"
+        },
+        {
+          "id": "legend-bare-button",
+          "active": "legend-bare-button"
+        },
+        {
+          "id": "fieldset-fab-link",
+          "active": "fieldset-fab-link"
+        },
+        {
+          "id": "fieldset-bare-link",
+          "active": "fieldset-bare-link"
+        },
+        {
+          "id": "explicit-disabled",
+          "active": "before-hidden"
+        }
+      ],
+      "tab": [
+        {
+          "start": "before-hidden",
+          "end": "after-hidden",
+          "actual": [
+            "hidden-fab-button",
+            "hidden-fab-link",
+            "visible-fab-button",
+            "visible-fab-link",
+            "after-hidden"
+          ]
+        },
+        {
+          "start": "before-fieldset",
+          "end": "after-fieldset",
+          "actual": [
+            "legend-fab-button",
+            "legend-bare-button",
+            "fieldset-fab-link",
+            "fieldset-bare-link",
+            "after-fieldset"
+          ]
+        }
+      ],
+      "pointer": [
+        {
+          "id": "hidden-fab-button",
+          "hit": true,
+          "events": [
+            {
+              "id": "hidden-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 583
+            }
+          ]
+        },
+        {
+          "id": "hidden-bare-button",
+          "notRendered": true,
+          "events": []
+        },
+        {
+          "id": "hidden-fab-link",
+          "hit": true,
+          "events": [
+            {
+              "id": "hidden-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 7617
+            }
+          ]
+        },
+        {
+          "id": "hidden-bare-link",
+          "notRendered": true,
+          "events": []
+        },
+        {
+          "id": "visible-fab-button",
+          "hit": true,
+          "events": [
+            {
+              "id": "visible-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14670
+            }
+          ]
+        },
+        {
+          "id": "visible-fab-link",
+          "hit": true,
+          "events": [
+            {
+              "id": "visible-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14700
+            }
+          ]
+        },
+        {
+          "id": "fieldset-fab-button",
+          "hit": true,
+          "events": []
+        },
+        {
+          "id": "fieldset-bare-button",
+          "hit": true,
+          "events": []
+        },
+        {
+          "id": "legend-fab-button",
+          "hit": true,
+          "events": [
+            {
+              "id": "legend-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14808
+            }
+          ]
+        },
+        {
+          "id": "legend-bare-button",
+          "hit": true,
+          "events": [
+            {
+              "id": "legend-bare-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14832
+            }
+          ]
+        },
+        {
+          "id": "fieldset-fab-link",
+          "hit": true,
+          "events": [
+            {
+              "id": "fieldset-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14859
+            }
+          ]
+        },
+        {
+          "id": "fieldset-bare-link",
+          "hit": true,
+          "events": [
+            {
+              "id": "fieldset-bare-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14891
+            }
+          ]
+        },
+        {
+          "id": "explicit-disabled",
+          "hit": true,
+          "events": []
+        }
+      ],
+      "keys": [
+        {
+          "id": "hidden-fab-button",
+          "active": "hidden-fab-button",
+          "events": [
+            {
+              "id": "hidden-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14923
+            },
+            {
+              "id": "hidden-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14924
+            }
+          ]
+        },
+        {
+          "id": "hidden-bare-button",
+          "active": "before-hidden",
+          "events": []
+        },
+        {
+          "id": "hidden-fab-link",
+          "active": "hidden-fab-link",
+          "events": [
+            {
+              "id": "hidden-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14936
+            }
+          ]
+        },
+        {
+          "id": "hidden-bare-link",
+          "active": "before-hidden",
+          "events": []
+        },
+        {
+          "id": "visible-fab-button",
+          "active": "visible-fab-button",
+          "events": [
+            {
+              "id": "visible-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14949
+            },
+            {
+              "id": "visible-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14950
+            }
+          ]
+        },
+        {
+          "id": "visible-fab-link",
+          "active": "visible-fab-link",
+          "events": [
+            {
+              "id": "visible-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14957
+            }
+          ]
+        },
+        {
+          "id": "fieldset-fab-button",
+          "active": "before-hidden",
+          "events": []
+        },
+        {
+          "id": "fieldset-bare-button",
+          "active": "before-hidden",
+          "events": []
+        },
+        {
+          "id": "legend-fab-button",
+          "active": "legend-fab-button",
+          "events": [
+            {
+              "id": "legend-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14975
+            },
+            {
+              "id": "legend-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14976
+            }
+          ]
+        },
+        {
+          "id": "legend-bare-button",
+          "active": "legend-bare-button",
+          "events": [
+            {
+              "id": "legend-bare-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14982
+            },
+            {
+              "id": "legend-bare-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14983
+            }
+          ]
+        },
+        {
+          "id": "fieldset-fab-link",
+          "active": "fieldset-fab-link",
+          "events": [
+            {
+              "id": "fieldset-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14988
+            }
+          ]
+        },
+        {
+          "id": "fieldset-bare-link",
+          "active": "fieldset-bare-link",
+          "events": [
+            {
+              "id": "fieldset-bare-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14995
+            }
+          ]
+        },
+        {
+          "id": "explicit-disabled",
+          "active": "before-hidden",
+          "events": []
+        }
+      ],
+      "ariaSnapshot": "- main:\n  - heading \"Fab — ordinary native hidden and disabled fieldset\" [level=1]\n  - paragraph: No action-root display override. Fab imported from the built public package; bare controls keep native styles.\n  - 'heading \"Ordinary hidden=true: Fab versus bare controls\" [level=2]'\n  - button \"Before hidden controls\"\n  - paragraph: Fab button, hidden=true\n  - button \"Hidden Fab button\"\n  - paragraph: Bare button, hidden=true\n  - paragraph: Fab href, hidden=true\n  - link \"Hidden Fab link\":\n    - /url: \"#destination\"\n  - paragraph: Bare href, hidden=true\n  - button \"Visible Fab button\"\n  - link \"Visible Fab link\":\n    - /url: \"#destination\"\n  - button \"After hidden controls\"\n  - heading \"Native disabled fieldset; first legend and links are controls\" [level=2]\n  - button \"Before fieldset\"\n  - group \"First legend exemption Fab button in first legend Legend Fab button Bare button in first legend Legend bare button\":\n    - text: First legend exemption\n    - paragraph: Fab button in first legend\n    - button \"Legend Fab button\"\n    - paragraph: Bare button in first legend\n    - button \"Legend bare button\": Bare legend\n    - paragraph: Fab button, fieldset disabled\n    - button \"Fieldset Fab button\" [disabled]\n    - paragraph: Bare button, fieldset disabled\n    - button \"Fieldset bare button\" [disabled]: Bare disabled\n    - paragraph: Fab href is not a form control\n    - link \"Fieldset Fab link\":\n      - /url: \"#destination\"\n    - paragraph: Bare href is not a form control\n    - link \"Fieldset bare link\":\n      - /url: \"#destination\"\n      - text: Bare href\n  - paragraph: Explicit disabled Fab comparison\n  - button \"Explicit disabled Fab\" [disabled]\n  - button \"After fieldset\"\n  - text: Local destination (anchor default prevented by consumer handler for stationary controls)",
+      "fieldsetHeld": {
+        "effectiveDisabled": true,
+        "ink": 1,
+        "animations": 1
+      },
+      "fieldsetCleanup": 0,
+      "events": [
+        {
+          "id": "hidden-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 583
+        },
+        {
+          "id": "hidden-fab-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 7617
+        },
+        {
+          "id": "visible-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14670
+        },
+        {
+          "id": "visible-fab-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14700
+        },
+        {
+          "id": "legend-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14808
+        },
+        {
+          "id": "legend-bare-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14832
+        },
+        {
+          "id": "fieldset-fab-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14859
+        },
+        {
+          "id": "fieldset-bare-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14891
+        },
+        {
+          "id": "hidden-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14923
+        },
+        {
+          "id": "hidden-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14924
+        },
+        {
+          "id": "hidden-fab-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14936
+        },
+        {
+          "id": "visible-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14949
+        },
+        {
+          "id": "visible-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14950
+        },
+        {
+          "id": "visible-fab-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14957
+        },
+        {
+          "id": "legend-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14975
+        },
+        {
+          "id": "legend-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14976
+        },
+        {
+          "id": "legend-bare-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14982
+        },
+        {
+          "id": "legend-bare-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14983
+        },
+        {
+          "id": "fieldset-fab-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14988
+        },
+        {
+          "id": "fieldset-bare-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14995
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "pre": [
+        {
+          "id": "hidden-fab-button",
+          "tag": "BUTTON",
+          "hidden": true,
+          "hiddenAttr": "",
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 50,
+            "y": 245.34375,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(212, 195, 253)",
+          "color": "rgb(73, 60, 108)",
+          "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+          "ripple": "enabled"
+        },
+        {
+          "id": "hidden-bare-button",
+          "tag": "BUTTON",
+          "hidden": true,
+          "hiddenAttr": "",
+          "display": "none",
+          "rectCount": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(192, 192, 192)",
+          "color": "rgba(0, 0, 0, 0.847)",
+          "shadow": "none",
+          "ripple": null
+        },
+        {
+          "id": "hidden-fab-link",
+          "tag": "A",
+          "hidden": true,
+          "hiddenAttr": "",
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 514,
+            "y": 245.34375,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": null,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(212, 195, 253)",
+          "color": "rgb(73, 60, 108)",
+          "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+          "ripple": "enabled"
+        },
+        {
+          "id": "hidden-bare-link",
+          "tag": "A",
+          "hidden": true,
+          "hiddenAttr": "",
+          "display": "none",
+          "rectCount": 0,
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "ownDisabled": null,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 238)",
+          "shadow": "none",
+          "ripple": null
+        },
+        {
+          "id": "visible-fab-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 41,
+            "y": 313.34375,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(212, 195, 253)",
+          "color": "rgb(73, 60, 108)",
+          "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+          "ripple": "enabled"
+        },
+        {
+          "id": "visible-fab-link",
+          "tag": "A",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 119,
+            "y": 313.34375,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": null,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(212, 195, 253)",
+          "color": "rgb(73, 60, 108)",
+          "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+          "ripple": "enabled"
+        },
+        {
+          "id": "fieldset-fab-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 68,
+            "y": 680.53125,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": true,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "color(srgb 0.203922 0.192157 0.227451 / 0.1)",
+          "color": "color(srgb 0.203922 0.192157 0.227451 / 0.38)",
+          "shadow": "none",
+          "ripple": "enabled"
+        },
+        {
+          "id": "fieldset-bare-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline-block",
+          "rectCount": 1,
+          "rect": {
+            "x": 300,
+            "y": 682.84375,
+            "width": 87.4375,
+            "height": 18
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": true,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(192, 192, 192)",
+          "color": "rgba(0, 0, 0, 0.26)",
+          "shadow": "none",
+          "ripple": null
+        },
+        {
+          "id": "legend-fab-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 75,
+            "y": 564.53125,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(212, 195, 253)",
+          "color": "rgb(73, 60, 108)",
+          "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+          "ripple": "enabled"
+        },
+        {
+          "id": "legend-bare-button",
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline-block",
+          "rectCount": 1,
+          "rect": {
+            "x": 267,
+            "y": 566.84375,
+            "width": 78.65625,
+            "height": 18
+          },
+          "ownDisabled": false,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(192, 192, 192)",
+          "color": "rgba(0, 0, 0, 0.847)",
+          "shadow": "none",
+          "ripple": null
+        },
+        {
+          "id": "fieldset-fab-link",
+          "tag": "A",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 532,
+            "y": 680.53125,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": null,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgb(212, 195, 253)",
+          "color": "rgb(73, 60, 108)",
+          "shadow": "color(srgb 0 0 0 / 0.3) 0px 1px 3px 0px, color(srgb 0 0 0 / 0.15) 0px 4px 8px 3px",
+          "ripple": "enabled"
+        },
+        {
+          "id": "fieldset-bare-link",
+          "tag": "A",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline",
+          "rectCount": 1,
+          "rect": {
+            "x": 764,
+            "y": 680.65625,
+            "width": 64.53125,
+            "height": 18.75
+          },
+          "ownDisabled": null,
+          "effectiveDisabled": false,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(0, 0, 238)",
+          "shadow": "none",
+          "ripple": null
+        },
+        {
+          "id": "explicit-disabled",
+          "tag": "BUTTON",
+          "hidden": false,
+          "hiddenAttr": null,
+          "display": "inline-flex",
+          "rectCount": 1,
+          "rect": {
+            "x": 41,
+            "y": 811.53125,
+            "width": 56,
+            "height": 56
+          },
+          "ownDisabled": true,
+          "effectiveDisabled": true,
+          "ariaDisabled": null,
+          "tabIndex": 0,
+          "background": "color(srgb 0.203922 0.192157 0.227451 / 0.1)",
+          "color": "color(srgb 0.203922 0.192157 0.227451 / 0.38)",
+          "shadow": "none",
+          "ripple": "enabled"
+        }
+      ],
+      "availability": [
+        {
+          "role": "button",
+          "label": "Hidden Fab button",
+          "available": 1,
+          "includingHidden": 1
+        },
+        {
+          "role": "button",
+          "label": "Hidden bare button",
+          "available": 0,
+          "includingHidden": 1
+        },
+        {
+          "role": "link",
+          "label": "Hidden Fab link",
+          "available": 1,
+          "includingHidden": 1
+        },
+        {
+          "role": "link",
+          "label": "Hidden bare link",
+          "available": 0,
+          "includingHidden": 1
+        },
+        {
+          "role": "button",
+          "label": "Fieldset Fab button",
+          "available": 1,
+          "includingHidden": 1
+        },
+        {
+          "role": "button",
+          "label": "Fieldset bare button",
+          "available": 1,
+          "includingHidden": 1
+        },
+        {
+          "role": "button",
+          "label": "Legend Fab button",
+          "available": 1,
+          "includingHidden": 1
+        },
+        {
+          "role": "link",
+          "label": "Fieldset Fab link",
+          "available": 1,
+          "includingHidden": 1
+        }
+      ],
+      "programmaticFocus": [
+        {
+          "id": "hidden-fab-button",
+          "active": "hidden-fab-button"
+        },
+        {
+          "id": "hidden-bare-button",
+          "active": "before-hidden"
+        },
+        {
+          "id": "hidden-fab-link",
+          "active": "hidden-fab-link"
+        },
+        {
+          "id": "hidden-bare-link",
+          "active": "before-hidden"
+        },
+        {
+          "id": "visible-fab-button",
+          "active": "visible-fab-button"
+        },
+        {
+          "id": "visible-fab-link",
+          "active": "visible-fab-link"
+        },
+        {
+          "id": "fieldset-fab-button",
+          "active": "before-hidden"
+        },
+        {
+          "id": "fieldset-bare-button",
+          "active": "before-hidden"
+        },
+        {
+          "id": "legend-fab-button",
+          "active": "legend-fab-button"
+        },
+        {
+          "id": "legend-bare-button",
+          "active": "legend-bare-button"
+        },
+        {
+          "id": "fieldset-fab-link",
+          "active": "fieldset-fab-link"
+        },
+        {
+          "id": "fieldset-bare-link",
+          "active": "fieldset-bare-link"
+        },
+        {
+          "id": "explicit-disabled",
+          "active": "before-hidden"
+        }
+      ],
+      "tab": [
+        {
+          "start": "before-hidden",
+          "end": "after-hidden",
+          "actual": [
+            "hidden-fab-button",
+            "visible-fab-button",
+            "legend-fab-button",
+            "BODY",
+            "hidden-fab-button",
+            "visible-fab-button",
+            "legend-fab-button",
+            "BODY",
+            "hidden-fab-button",
+            "visible-fab-button",
+            "legend-fab-button",
+            "BODY",
+            "hidden-fab-button",
+            "visible-fab-button",
+            "legend-fab-button",
+            "BODY"
+          ]
+        },
+        {
+          "start": "before-fieldset",
+          "end": "after-fieldset",
+          "actual": [
+            "legend-fab-button",
+            "BODY",
+            "hidden-fab-button",
+            "visible-fab-button",
+            "legend-fab-button",
+            "BODY",
+            "hidden-fab-button",
+            "visible-fab-button",
+            "legend-fab-button",
+            "BODY",
+            "hidden-fab-button",
+            "visible-fab-button",
+            "legend-fab-button",
+            "BODY",
+            "hidden-fab-button",
+            "visible-fab-button"
+          ]
+        }
+      ],
+      "pointer": [
+        {
+          "id": "hidden-fab-button",
+          "hit": true,
+          "events": [
+            {
+              "id": "hidden-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 571
+            }
+          ]
+        },
+        {
+          "id": "hidden-bare-button",
+          "notRendered": true,
+          "events": []
+        },
+        {
+          "id": "hidden-fab-link",
+          "hit": true,
+          "events": [
+            {
+              "id": "hidden-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 7614
+            }
+          ]
+        },
+        {
+          "id": "hidden-bare-link",
+          "notRendered": true,
+          "events": []
+        },
+        {
+          "id": "visible-fab-button",
+          "hit": true,
+          "events": [
+            {
+              "id": "visible-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14645
+            }
+          ]
+        },
+        {
+          "id": "visible-fab-link",
+          "hit": true,
+          "events": [
+            {
+              "id": "visible-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14683
+            }
+          ]
+        },
+        {
+          "id": "fieldset-fab-button",
+          "hit": true,
+          "events": []
+        },
+        {
+          "id": "fieldset-bare-button",
+          "hit": true,
+          "events": []
+        },
+        {
+          "id": "legend-fab-button",
+          "hit": true,
+          "events": [
+            {
+              "id": "legend-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14780
+            }
+          ]
+        },
+        {
+          "id": "legend-bare-button",
+          "hit": true,
+          "events": [
+            {
+              "id": "legend-bare-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14811
+            }
+          ]
+        },
+        {
+          "id": "fieldset-fab-link",
+          "hit": true,
+          "events": [
+            {
+              "id": "fieldset-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14844
+            }
+          ]
+        },
+        {
+          "id": "fieldset-bare-link",
+          "hit": true,
+          "events": [
+            {
+              "id": "fieldset-bare-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 1,
+              "time": 14877
+            }
+          ]
+        },
+        {
+          "id": "explicit-disabled",
+          "hit": true,
+          "events": []
+        }
+      ],
+      "keys": [
+        {
+          "id": "hidden-fab-button",
+          "active": "hidden-fab-button",
+          "events": [
+            {
+              "id": "hidden-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14918
+            },
+            {
+              "id": "hidden-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14919
+            }
+          ]
+        },
+        {
+          "id": "hidden-bare-button",
+          "active": "before-hidden",
+          "events": []
+        },
+        {
+          "id": "hidden-fab-link",
+          "active": "hidden-fab-link",
+          "events": [
+            {
+              "id": "hidden-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14929
+            }
+          ]
+        },
+        {
+          "id": "hidden-bare-link",
+          "active": "before-hidden",
+          "events": []
+        },
+        {
+          "id": "visible-fab-button",
+          "active": "visible-fab-button",
+          "events": [
+            {
+              "id": "visible-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14940
+            },
+            {
+              "id": "visible-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14941
+            }
+          ]
+        },
+        {
+          "id": "visible-fab-link",
+          "active": "visible-fab-link",
+          "events": [
+            {
+              "id": "visible-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14949
+            }
+          ]
+        },
+        {
+          "id": "fieldset-fab-button",
+          "active": "before-hidden",
+          "events": []
+        },
+        {
+          "id": "fieldset-bare-button",
+          "active": "before-hidden",
+          "events": []
+        },
+        {
+          "id": "legend-fab-button",
+          "active": "legend-fab-button",
+          "events": [
+            {
+              "id": "legend-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14966
+            },
+            {
+              "id": "legend-fab-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14967
+            }
+          ]
+        },
+        {
+          "id": "legend-bare-button",
+          "active": "legend-bare-button",
+          "events": [
+            {
+              "id": "legend-bare-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14971
+            },
+            {
+              "id": "legend-bare-button",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14972
+            }
+          ]
+        },
+        {
+          "id": "fieldset-fab-link",
+          "active": "fieldset-fab-link",
+          "events": [
+            {
+              "id": "fieldset-fab-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14977
+            }
+          ]
+        },
+        {
+          "id": "fieldset-bare-link",
+          "active": "fieldset-bare-link",
+          "events": [
+            {
+              "id": "fieldset-bare-link",
+              "type": "click",
+              "trusted": true,
+              "detail": 0,
+              "time": 14981
+            }
+          ]
+        },
+        {
+          "id": "explicit-disabled",
+          "active": "before-hidden",
+          "events": []
+        }
+      ],
+      "ariaSnapshot": "- main:\n  - heading \"Fab — ordinary native hidden and disabled fieldset\" [level=1]\n  - paragraph: No action-root display override. Fab imported from the built public package; bare controls keep native styles.\n  - 'heading \"Ordinary hidden=true: Fab versus bare controls\" [level=2]'\n  - button \"Before hidden controls\"\n  - paragraph: Fab button, hidden=true\n  - button \"Hidden Fab button\"\n  - paragraph: Bare button, hidden=true\n  - paragraph: Fab href, hidden=true\n  - link \"Hidden Fab link\":\n    - /url: \"#destination\"\n  - paragraph: Bare href, hidden=true\n  - button \"Visible Fab button\"\n  - link \"Visible Fab link\":\n    - /url: \"#destination\"\n  - button \"After hidden controls\"\n  - heading \"Native disabled fieldset; first legend and links are controls\" [level=2]\n  - button \"Before fieldset\"\n  - group \"First legend exemption Fab button in first legend Legend Fab button Bare button in first legend Legend bare button\":\n    - text: First legend exemption\n    - paragraph: Fab button in first legend\n    - button \"Legend Fab button\"\n    - paragraph: Bare button in first legend\n    - button \"Legend bare button\": Bare legend\n    - paragraph: Fab button, fieldset disabled\n    - button \"Fieldset Fab button\" [disabled]\n    - paragraph: Bare button, fieldset disabled\n    - button \"Fieldset bare button\" [disabled]: Bare disabled\n    - paragraph: Fab href is not a form control\n    - link \"Fieldset Fab link\":\n      - /url: \"#destination\"\n    - paragraph: Bare href is not a form control\n    - link \"Fieldset bare link\":\n      - /url: \"#destination\"\n      - text: Bare href\n  - paragraph: Explicit disabled Fab comparison\n  - button \"Explicit disabled Fab\" [disabled]\n  - button \"After fieldset\"\n  - text: Local destination (anchor default prevented by consumer handler for stationary controls)",
+      "fieldsetHeld": {
+        "effectiveDisabled": true,
+        "ink": 1,
+        "animations": 1
+      },
+      "fieldsetCleanup": 0,
+      "events": [
+        {
+          "id": "hidden-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 571
+        },
+        {
+          "id": "hidden-fab-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 7614
+        },
+        {
+          "id": "visible-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14645
+        },
+        {
+          "id": "visible-fab-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14683
+        },
+        {
+          "id": "legend-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14780
+        },
+        {
+          "id": "legend-bare-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14811
+        },
+        {
+          "id": "fieldset-fab-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14844
+        },
+        {
+          "id": "fieldset-bare-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 1,
+          "time": 14877
+        },
+        {
+          "id": "hidden-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14918
+        },
+        {
+          "id": "hidden-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14919
+        },
+        {
+          "id": "hidden-fab-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14929
+        },
+        {
+          "id": "visible-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14940
+        },
+        {
+          "id": "visible-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14941
+        },
+        {
+          "id": "visible-fab-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14949
+        },
+        {
+          "id": "legend-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14966
+        },
+        {
+          "id": "legend-fab-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14967
+        },
+        {
+          "id": "legend-bare-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14971
+        },
+        {
+          "id": "legend-bare-button",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14972
+        },
+        {
+          "id": "fieldset-fab-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14977
+        },
+        {
+          "id": "fieldset-bare-link",
+          "type": "click",
+          "trusted": true,
+          "detail": 0,
+          "time": 14981
+        }
+      ]
+    }
+  ],
+  "console": [],
+  "images": [
+    "native-contract-chromium.png",
+    "native-contract-firefox.png",
+    "native-contract-webkit.png"
+  ],
+  "finishedAt": "2026-11-28T23:07:49.994Z"
+}

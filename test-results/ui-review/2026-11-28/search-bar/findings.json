@@ -1,0 +1,149 @@
+[
+  {
+    "id": "SB-001",
+    "component": "SearchBar",
+    "title": "SearchBar overrides the native hidden attribute and remains visible and focusable",
+    "category": "API inconsistency",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "SearchBarProps accepts ordinary div attributes, including hidden. With no consumer display override, hidden=true is forwarded but the compiled display:flex keeps the entire bar rendered. Its input can be edited by pointer and is the first real Tab stop; the equivalent hidden native div is not rendered. This can expose a query interface the application has explicitly hidden.",
+    "steps": [
+      "Open the isolated harness.html?case=hidden from the diagnostic Vite server.",
+      "Render <SearchBar hidden label=\"Hidden root query\" defaultValue=\"Should be hidden\" /> beside <div hidden><input /></div>.",
+      "Observe the round bar, click and type in its input, or press Tab on a fresh page."
+    ],
+    "expected": "An ordinary hidden=true root is absent from rendering and focus navigation, matching the accepted native div contract.",
+    "actual": "All3 engines compute display:flex on the hidden root with360×56px bounds. The equivalent hidden div computes display:none with zero bounds. Pointer typing changes the query and actual Tab focuses Hidden root query. The input remains exposed as a searchbox in the browser accessibility snapshot.",
+    "environment": {
+      "os": "macOS 27.2.1 arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "react": "19.3.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "viewport": "1000×850 desktop;390×700 responsive/emulated Chromium touch;1100×1000 reset isolation",
+      "headless": true,
+      "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "firefoxControl": "CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-search-bar",
+      "fixtures": "built public package; built Storybook6106; isolated Vite6206; production Next3100"
+    },
+    "invariantIds": [
+      "SB-I3",
+      "SB-I2"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Living Standard2026-11-27 accessed2026-11-29; the hidden state suppresses presentation, and author CSS must preserve it."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/search/search-bar/search-bar.types.ts",
+        "note": "SearchBarProps extends native div props; no hidden exclusion."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-hidden.png",
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/webkit-hidden-confirmed.png",
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/audit-v1.json",
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/followup-v1.json",
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/final-controls-v1.json"
+    ],
+    "rootCause": "search-bar.styles.ts applies display:flex unconditionally. This author rule overrides the browser hidden presentation rule; there is no scoped hidden-state rule.",
+    "suggestedSolution": "Preserve accepted native hidden presentation in the compiled SearchBar root styling, including any supported until-found semantics, without requiring consumer CSS.",
+    "acceptanceCriteria": [
+      "hidden=true SearchBar has no rendered root/input hit box and cannot receive real Tab or pointer focus.",
+      "Equivalent default native controls and SearchBar agree in Chromium, Firefox and WebKit.",
+      "Toggling hidden off restores the query and normal layout without losing its value."
+    ],
+    "regressionRecommendations": [
+      "Add a native-attribute browser regression with an equivalent hidden div/control, actual focus and pointer input, rather than only checking the hidden attribute.",
+      "Keep inputProps.hidden coverage separate: it correctly hides only the native input in this audit."
+    ],
+    "affectedComponents": [
+      "SearchBar"
+    ]
+  },
+  {
+    "id": "SB-002",
+    "component": "SearchBar",
+    "title": "Search query resets even when a trusted reset-button event is cancelled",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "Clicking a native reset button silently restores an uncontrolled SearchBar to defaultValue even when React onReset or a later native reset listener prevents the reset. The equivalent bare input and direct Base UI Input retain their edited values. Search uses the same useSearchValue hook and reproduces the same outcome in one bounded Chromium comparison. This discards user query edits after the consumer explicitly vetoes reset.",
+    "steps": [
+      "Open reset.html from the diagnostic Vite server.",
+      "In the react form, edit the uncontrolled SearchBar, bare input and direct Base UI Input from Initial to Edited.",
+      "Click Reset react; the form onReset calls preventDefault().",
+      "Compare visible values and new FormData(form)."
+    ],
+    "expected": "After the cancelled reset, all uncontrolled controls retain Edited and serialize Edited, with no input/clear change callbacks. An uncancelled reset still restores Initial.",
+    "actual": "In Chromium, Firefox and WebKit the uncontrolled SearchBar becomes Initial and serializes q=Initial while bare and direct Base UI controls remain Edited. No SearchBar change callback is emitted. Later target bubble cancellation also fails. Early capture cancellation and programmatic form.reset() cancellation pass. Ordinary reset passes; controlled SearchBar remains application-owned. Bounded Search Chromium comparator also serializes Initial versus bare Edited.",
+    "environment": {
+      "os": "macOS 27.2.1 arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "react": "19.3.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "viewport": "1000×850 desktop;390×700 responsive/emulated Chromium touch;1100×1000 reset isolation",
+      "headless": true,
+      "commit": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "firefoxControl": "CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-search-bar",
+      "fixtures": "built public package; built Storybook6106; isolated Vite6206; production Next3100",
+      "scope": "SearchBar all3 engines; Search one bounded Chromium comparator"
+    },
+    "invariantIds": [
+      "SB-S1",
+      "SB-S1a",
+      "SB-N1"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#resetting-a-form",
+        "note": "Living Standard2026-11-27 accessed2026-11-29; the cancellable reset event completes before successful reset algorithms run."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/search.md",
+        "note": "Keyboard/forms promises shared native reset and application-owned controlled reset."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/internal/hooks/use-search-value.hook.ts",
+        "note": "Shared reset listener used by SearchBar and Search; queues a microtask before checking defaultPrevented."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-cancelled-reset-react.png",
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/firefox-cancelled-reset-native.png",
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/reset-investigation-v1.json",
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/followup-v1.json",
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/search-reset-comparator-v1.json",
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-search-shared-cancelled-reset.png"
+    ],
+    "rootCause": "Source inspection and event-phase controls support an early check in shared useSearchValue: its native target reset listener already queues a microtask, but a checkpoint during trusted reset-button dispatch runs before later native/React handlers can cancel. The recorded React cancellation sees defaultPrevented false only after the hook has restored state. Programmatic reset keeps the invoking stack active and capture cancellation sets the flag early, explaining their positive controls. This ordering explanation is inferred from source plus measured event logs.",
+    "suggestedSolution": "Observe the final cancellation result after the whole native reset dispatch before committing uncontrolled state. A plain queueMicrotask is already present and is insufficient here; retain cancellation and lifecycle cleanup when choosing a later dispatch-safe mechanism.",
+    "acceptanceCriteria": [
+      "Real reset-button clicks cancelled by React onReset or later native reset listeners preserve visible query, internal clear state and FormData.",
+      "Cancelled reset emits no input/clear callback and does not alter controlled values.",
+      "Uncancelled internal/external owner resets continue restoring defaults exactly once.",
+      "SearchBar passes in all3 engines and Search passes the retained bounded comparator after the shared fix."
+    ],
+    "regressionRecommendations": [
+      "Use an actual reset-button click; form.reset() alone misses this trusted dispatch ordering defect.",
+      "Retain bare input and direct Base UI controls plus React/native/capture/programmatic cancellation and ordinary reset positives.",
+      "Add requirement IDs for this distinct cancelled-reset contract; do not merge its oracle with uncancelled reset-staleness assertions."
+    ],
+    "affectedComponents": [
+      "SearchBar",
+      "Search"
+    ]
+  }
+]

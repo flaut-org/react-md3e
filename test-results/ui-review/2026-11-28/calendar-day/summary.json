@@ -1,0 +1,213 @@
+{
+  "component": "CalendarDay",
+  "slug": "calendar-day",
+  "overallResult": "FAIL",
+  "discoverySavedAt": "2026-11-28T20:41:38.376Z",
+  "firstUiCheckAt": "2026-11-28T20:44:48.428Z",
+  "completedAt": "2026-11-28T22:36:56.665Z",
+  "browsers": {
+    "chromium": {
+      "version": "156.0.8078.4",
+      "platform": "macOS arm64",
+      "nativeTemporal": {
+        "Temporal": "object",
+        "IntlTemporal": "Thursday, February 29, 2024"
+      }
+    },
+    "firefox": {
+      "version": "157.0",
+      "platform": "macOS arm64",
+      "nativeTemporal": {
+        "Temporal": "object",
+        "IntlTemporal": "Thursday, February 29, 2024"
+      },
+      "firefoxWorkaround": "CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-calendar-day"
+    },
+    "webkit": {
+      "version": "27.2",
+      "platform": "macOS arm64",
+      "nativeTemporal": {
+        "Temporal": "object",
+        "IntlTemporal": "Thursday, February 29, 2024"
+      }
+    }
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": "CD-I1/CD-F02: controlled flags, native activation and validation pass; accepted native type ignored. raw-results-v1.json CD-N1/CD-F03 native hidden default style failure independently confirmed in proper owner composition."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": "CD-S1/CD-IN1: controlled click does not mutate flags; veto/disabled/readOnly correct; slot arrow+selection routing and nested activation pass. Full root behavior delegated. Source/native closure: CD-N1/CD-F03 hidden Day remains visible, focusable and activatable in all three engines."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": "CD-V1/CD-F01: native normal selection frames lose/fade date numeral; settled day states/themes inspected. Official/Figma parity unavailable."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "FAIL",
+      "evidence": "CD-M1 geometry passes, paint coupling fails CD-F01. All6v1 records complete/paired; Firefox long-v2 diagnostic truncates and cannot earn long-run motion PASS."
+    },
+    {
+      "category": "Layout stability",
+      "status": "PASS",
+      "evidence": "CD-G1/CD-L1/CD-M1: actual target/cell rectangles stationary within0.5px, no sampled spatial violations; normal/reduced hover/press and selected updates. Standalone pseudo reset scope limit retained."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": "CD-V1/CD-F01; axe0violations in all3engines; full-date slot labels, current/selected semantics, visible focus, disabled suppression pass. Real AT unverified."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": "CD-I1/CD-IN1: native Tab, Enter, Space, one roving grid stop, day-arrow skip of disabled16 and selection17. Complete root keyboard matrix outside Day scope. Source/native closure: CD-N1/CD-F03 hidden Day remains visible, focusable and activatable in all three engines."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": "CD-I1: real Playwright emulated tap emits exactly1click in all3engines; no physical-device claim."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "UNVERIFIED",
+      "evidence": "CD-L1: 320x640 viewport,280px Calendar parent, corrected onscreen hit36.58x48 and resize while focused;200%day text fits. Harness nominal state grid itself overflows320 and is not a Calendar defect. Source closure correction: the earlier operability result does not establish Material 48×48 dp conformance for constrained columns; owner-layout review remains with Calendar."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": "CD-IN1..4: built slots/Range/Popover-in-Dialog/production hydration pass narrow smoke; form accepted type inconsistency CD-F02. CD-N1/CD-F03 native hidden default style failure independently confirmed in proper owner composition."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "FAIL",
+      "evidence": "CD-V1: light/dark/forced-color settled states viewed; normal light selection defect CD-F01. Custom generated brand/motion schemes unverified."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": "CD-IN2: inheritedRTL/Arabicfull-date name, mirrored range row, one-day range cap and actualRTL20selection in all3engines. Full root mirrored navigation delegated."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "CD-IN4: production Next/calendars200; serverselectedtoday29markup equals hydrated markup; decorated20selects; no hydration/pageerror. Chromium scope."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "UNVERIFIED",
+      "evidence": "CalendarDay is an appropriate client interaction part; emitted use-client retained and productionRSCroute consumes it. Dedicated react-server/streaming package validation not rerun in this scoped audit."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": "CD-B1: actualChromium156.0.8078.4/Firefox157.0/WebKit27.2, nativeTemporal/Intl supported, same2findings reproduce. No other platforms/AT claim. CD-N1/CD-F03 native hidden default style failure independently confirmed in proper owner composition."
+    }
+  ],
+  "findingsCount": 3,
+  "findingsByConfidence": {
+    "confirmed": 3,
+    "proposal": 0,
+    "investigation": 0
+  },
+  "methodologyGaps": [
+    "Default 360 frame recordMotion capacity can truncate a short Firefox real-clock sequence on high-cadence displays. Detect capacity before expanding scenarios; split transitions or increase diagnostic capacity before run without relaxing cadence/geometry criteria.",
+    "Axe/endpoint CSS checks cannot establish transient text/container legibility. Preserve native intermediate paint evidence and coupled color diagnostics.",
+    "elementFromPoint on an offscreen element yields invalid hit evidence. Ensure onscreen preconditions; original failure retained and corrected in v2.",
+    "Native-video crop coordinates require anatomy validation. v3 calendar crop targeted the wrong column; v4 preserves original and corrects to actual date 25 cell. Native 25 fps frames limit subframe claims.",
+    "Public composition-part inherited native props can promise unsupported values despite parent behavior tests passing. Audit public types against actual native semantics.",
+    "A JavaScript shell from a text-only web extractor is not proof of official source unavailability. Retry exact official article routes in a real browser and wait for article readiness."
+  ],
+  "unverified": [
+    "No physical touch device, screen reader/real assistive technology, Windows forced-color environment or browsers beyond the three listed macOS engines.",
+    "Dedicated react-server import/streaming check, custom brand/motion schemes, container pixel baselines and human baseline review were not executed.",
+    "Firefox extended-v2 spatial records hit the 360 frame recorder limit; affected long-run spatial coverage is UNVERIFIED. Complete v1 normal/reduced and hover records cover the original local contract.",
+    "Standalone CalendarDay pseudo-element dimensions depend on the owner reset; 40 px standalone geometry is not established as a documented promise. Contradictory range flags remain undefined.",
+    "Rendered Material Specs/Guidelines/Accessibility are now accessed. Diagram-only 40 px numeric circle parity, pinned AndroidX token fetch and Figma parity remain unverified.",
+    "Official 48×48 dp target guidance invalidates any claimed Material permission for the initial narrower-layout exception. Constrained target conformance is UNVERIFIED in this Day scope and routed to Calendar owner; no new Day geometry finding."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-light-states.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-normal-pose-0.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-reduced-pose-0.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-range-preview.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-dark-rtl.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-narrow-rtl.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-focus.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-nested-overlay.png",
+    "test-results/ui-review/2026-11-28/calendar-day/firefox-light-states.png",
+    "test-results/ui-review/2026-11-28/calendar-day/webkit-light-states.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-geometry-original.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-geometry-borderbox-control.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-280px-focused.png",
+    "test-results/ui-review/2026-11-28/calendar-day/production-decorated-day.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-normal-investigation-controlled-native-sheet.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-reduced-investigation-controlled-native-sheet.png",
+    "test-results/ui-review/2026-11-28/calendar-day/firefox-dark-rtl.png",
+    "test-results/ui-review/2026-11-28/calendar-day/webkit-dark-rtl.png",
+    "test-results/ui-review/2026-11-28/calendar-day/firefox-normal-pose-0.png",
+    "test-results/ui-review/2026-11-28/calendar-day/webkit-normal-pose-0.png",
+    "test-results/ui-review/2026-11-28/calendar-day/firefox-forced-colors.png",
+    "test-results/ui-review/2026-11-28/calendar-day/webkit-forced-colors.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-storybook.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-normal-investigation-calendar-native-v4-sheet.png",
+    "test-results/ui-review/2026-11-28/calendar-day/firefox-normal-investigation-controlled-native-v4-sheet.png",
+    "test-results/ui-review/2026-11-28/calendar-day/webkit-normal-investigation-controlled-native-sheet.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-single-day-rtl.png",
+    "test-results/ui-review/2026-11-28/calendar-day/webkit-forced-colors-settled.png",
+    "test-results/ui-review/2026-11-28/calendar-day/firefox-forced-colors-settled.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-normal-press.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-reduced-press.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-reduced-investigation-calendar-native-v4-sheet.png",
+    "test-results/ui-review/2026-11-28/calendar-day/selection-normal-calendar-native-strip.png",
+    "test-results/ui-review/2026-11-28/calendar-day/selection-reduced-calendar-native-strip.png",
+    "test-results/ui-review/2026-11-28/calendar-day/selection-normal-webkit-native-strip.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-forced-colors-settled.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-native-hidden-owner.png",
+    "test-results/ui-review/2026-11-28/calendar-day/firefox-native-hidden-owner.png",
+    "test-results/ui-review/2026-11-28/calendar-day/webkit-native-hidden-owner.png",
+    "test-results/ui-review/2026-11-28/calendar-day/chromium-native-hidden-owner-v2.png",
+    "test-results/ui-review/2026-11-28/calendar-day/firefox-native-hidden-owner-v2.png",
+    "test-results/ui-review/2026-11-28/calendar-day/webkit-native-hidden-owner-v2.png"
+  ],
+  "findings": [
+    {
+      "id": "CD-F01",
+      "title": "Calendar day selection briefly makes the date numeral unreadable during the fill transition",
+      "severity": "medium",
+      "category": "accessibility"
+    },
+    {
+      "id": "CD-F02",
+      "title": "CalendarDay accepts native submit/reset types but silently renders every type as button",
+      "severity": "low",
+      "category": "API inconsistency"
+    },
+    {
+      "id": "CD-F03",
+      "title": "CalendarDay default display overrides the native hidden prop inside Calendar slots",
+      "severity": "medium",
+      "category": "bug"
+    }
+  ],
+  "sourceClosure": "test-results/ui-review/2026-11-28/calendar-day/source-access-control.json",
+  "nativeContractClosure": "test-results/ui-review/2026-11-28/calendar-day/native-contract-control.json",
+  "closureDelta": {
+    "newConfirmedFindings": [
+      "CD-F03"
+    ],
+    "newNotApplicable": [
+      "CD-N2: unsupported element replacement"
+    ],
+    "existingFindingsStrengthened": [
+      "CD-F01: explicit official date contrast rule"
+    ],
+    "initialInventoryPreserved": true
+  }
+}

@@ -1,0 +1,3500 @@
+{
+  "Button:BTN-F01": {
+    "group": "custom-component-button-semantics",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: button",
+      "priority: P1",
+      "status: confirmed"
+    ],
+    "disposition": "create",
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button/contact-sheet.png",
+      "test-results/ui-review/2026-11-28/button/chromium-custom-component.png",
+      "test-results/ui-review/2026-11-28/button/isolation-results.json",
+      "test-results/ui-review/2026-11-28/button/boundary.tsx",
+      "test-results/ui-review/2026-11-28/button/boundary.html",
+      "test-results/ui-review/2026-11-28/button/isolation.mjs",
+      "test-results/ui-review/2026-11-28/button/cache-control-results.json",
+      "test-results/ui-review/2026-11-28/button/cache-control-recheck.mjs",
+      "test-results/ui-review/2026-11-28/button/button-cache-control-v2.tsx",
+      "test-results/ui-review/2026-11-28/button/button-cache-control-v2.html",
+      "test-results/ui-review/2026-11-28/button/chromium-cache-control-v2-200.png"
+    ],
+    "reviewNote": "Original independent Button3engine intrinsic-div versus ref/prop-forwarding-div keyboard/role evidence and immutable cache-control recheck retained. NavigationItem independently reproduces identical INLINE component-identity nativeButton predicate in a second module; one architectural inference-policy Issue. There is no shared helper function. Collapsible omission that also breaks intrinsic div remains a distinct cause/task."
+  },
+  "Button:BTN-F02": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: a11y",
+      "area: styling",
+      "component: button",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "group": "button-constrained-labels"
+  },
+  "Button:BTN-F03": {
+    "disposition": "create",
+    "labels": [
+      "type: documentation",
+      "component: button",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "rootCause": "The public exclusion paragraph and API table contradict the later Loading and navigation section and the exported prop types. The edit chronology was not independently established."
+  },
+  "Dialog:DLG-F01": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: dialog",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "Dialog:DLG-F02": {
+    "disposition": "create",
+    "group": "dialog-oversized-chrome",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: a11y",
+      "area: styling",
+      "component: dialog",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "Dialog:DLG-F03": {
+    "disposition": "create",
+    "group": "upstream-webkit-focus-guards",
+    "labels": [
+      "type: maintenance",
+      "area: a11y",
+      "component: dialog",
+      "priority: P2",
+      "status: needs verification",
+      "upstream"
+    ]
+  },
+  "Dialog:DLG-F04": {
+    "disposition": "create",
+    "labels": [
+      "type: documentation",
+      "component: dialog",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "rootCause": "The public introductory exclusion/API table contradict the Width caps section and the exported maxWidth prop. The edit chronology was not independently established."
+  },
+  "TextField:TF-F01": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "component: text-field",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "TextField:TF-F02": {
+    "disposition": "create",
+    "labels": [
+      "type: feature",
+      "component: text-field",
+      "priority: P3",
+      "status: needs discussion"
+    ]
+  },
+  "TextField:TF-F03": {
+    "disposition": "create",
+    "labels": [
+      "type: feature",
+      "component: text-field",
+      "priority: P3",
+      "status: needs discussion"
+    ]
+  },
+  "TextField:TF-F04": {
+    "disposition": "create",
+    "labels": [
+      "type: enhancement",
+      "area: styling",
+      "component: text-field",
+      "priority: P3",
+      "status: needs discussion"
+    ]
+  },
+  "Fab:FAB-QA-001": {
+    "disposition": "create",
+    "group": "fab-text-icon-line-height",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "component: fab",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "Fab:FAB-QA-002": {
+    "disposition": "create",
+    "group": "fab-held-press-elevation",
+    "labels": [
+      "type: bug",
+      "area: md3",
+      "area: visual",
+      "component: fab",
+      "priority: P3",
+      "status: confirmed"
+    ]
+  },
+  "ExtendedFab:EF-F01": {
+    "disposition": "create",
+    "group": "fab-held-press-elevation",
+    "labels": [
+      "type: bug",
+      "area: md3",
+      "area: visual",
+      "component: fab",
+      "priority: P3",
+      "status: confirmed"
+    ]
+  },
+  "ExtendedFab:EF-F02": {
+    "disposition": "create",
+    "labels": [
+      "type: enhancement",
+      "area: motion",
+      "component: fab",
+      "priority: P2",
+      "status: needs discussion"
+    ],
+    "group": "intrinsic-size-motion-fallback"
+  },
+  "IconButton:IB-P01": {
+    "disposition": "create",
+    "labels": [
+      "type: documentation",
+      "area: a11y",
+      "component: icon-button",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/icon-button/chromium/standard-guidance-rest-light.png",
+      "test-results/ui-review/2026-11-28/icon-button/chromium/standard-guidance-rest-dark.png",
+      "test-results/ui-review/2026-11-28/icon-button/rest-state-evidence.json",
+      "test-results/ui-review/2026-11-28/icon-button/chromium/investigation.json"
+    ],
+    "consolidationRationale": "Consumer-guidance proposal; full external source text retained locally and replaced by exact official URLs already present in sources."
+  },
+  "SplitButton:SB-F01": {
+    "disposition": "create",
+    "group": "button-constrained-labels",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: a11y",
+      "area: styling",
+      "component: button",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "SplitButton:SB-I02": {
+    "disposition": "create",
+    "group": "firefox-menu-focus-modality",
+    "labels": [
+      "type: maintenance",
+      "area: a11y",
+      "component: menu",
+      "priority: P3",
+      "status: needs verification"
+    ]
+  },
+  "FabMenu:FM-F01": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: motion",
+      "area: expressive",
+      "component: fab",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "FabMenu:FM-F02": {
+    "disposition": "create",
+    "group": "menu-late-callback-container",
+    "labels": [
+      "type: bug",
+      "area: theming",
+      "component: menu",
+      "component: fab",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "FabMenu:FM-P01": {
+    "disposition": "create",
+    "group": "intrinsic-size-motion-fallback",
+    "labels": [
+      "type: enhancement",
+      "area: motion",
+      "component: fab",
+      "priority: P2",
+      "status: needs discussion"
+    ]
+  },
+  "Tooltip:TT-F01": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: a11y",
+      "area: styling",
+      "component: tooltip",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "Tooltip:TT-F02": {
+    "disposition": "create",
+    "group": "upstream-webkit-focus-guards",
+    "labels": [
+      "type: maintenance",
+      "area: a11y",
+      "component: dialog",
+      "component: tooltip",
+      "priority: P2",
+      "status: needs verification",
+      "upstream"
+    ]
+  },
+  "Tooltip:TT-F03": {
+    "disposition": "create",
+    "labels": [
+      "type: enhancement",
+      "area: a11y",
+      "component: tooltip",
+      "priority: P3",
+      "status: needs discussion"
+    ]
+  },
+  "Tooltip:TT-F04": {
+    "disposition": "create",
+    "group": "floating-content-webkit-resize-observer-loop",
+    "labels": [
+      "type: maintenance",
+      "area: performance",
+      "component: tooltip",
+      "priority: P3",
+      "status: needs verification"
+    ],
+    "evidenceCaptions": {
+      "test-results/ui-review/2026-11-28/tooltip/chromium/dynamic-content.png": "Chromium dynamic-content control; the WebKit error is established by the linked raw error records, not this image."
+    }
+  },
+  "Calendar:CAL-F01": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "area: motion",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "Calendar:CAL-F02": {
+    "disposition": "create",
+    "labels": [
+      "type: enhancement",
+      "area: visual",
+      "area: styling",
+      "priority: P3",
+      "status: needs discussion"
+    ]
+  },
+  "Calendar:CAL-F03": {
+    "disposition": "create",
+    "labels": [
+      "type: documentation",
+      "area: testing",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/calendar/geometry-controls-results.json",
+      "test-results/ui-review/2026-11-28/calendar/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/calendar/report.md"
+    ],
+    "consolidationRationale": "Nonvisual wording ambiguity is supported by the source and recorded geometry. The nominal PNG was captured but not attested in imagesViewed, so it is not used as inline visual evidence."
+  },
+  "Menu:MNU-F01": {
+    "disposition": "create",
+    "group": "menu-late-callback-container",
+    "labels": [
+      "type: bug",
+      "area: theming",
+      "component: menu",
+      "component: fab",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "Menu:MNU-F02": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: menu",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "relatedFindingKeys": [
+      "Dialog:DLG-F01"
+    ],
+    "consolidationRationale": "Related visible focus symptom but distinct public veto protocols: Menu explicit return-false adapter/native-event default versus Dialog non-updating controlled state. A shared implementation cause/fix across both has not been established; keep actionable owner fixes separate."
+  },
+  "Menu:MNU-F03": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: menu",
+      "priority: P3",
+      "status: confirmed"
+    ]
+  },
+  "Menu:MNU-I01": {
+    "disposition": "create",
+    "labels": [
+      "type: maintenance",
+      "area: testing",
+      "area: visual",
+      "area: motion",
+      "component: menu",
+      "priority: P2",
+      "status: needs verification"
+    ]
+  },
+  "Menu:MNU-P01": {
+    "disposition": "create",
+    "labels": [
+      "type: feature",
+      "component: menu",
+      "priority: P3",
+      "status: needs discussion"
+    ]
+  },
+  "Menu:MNU-P02": {
+    "disposition": "create",
+    "labels": [
+      "type: feature",
+      "component: menu",
+      "priority: P3",
+      "status: needs discussion"
+    ]
+  },
+  "Menu:MNU-P03": {
+    "disposition": "create",
+    "labels": [
+      "type: feature",
+      "component: menu",
+      "priority: P3",
+      "status: needs discussion"
+    ]
+  },
+  "Calendar:CAL-F04": {
+    "disposition": "create",
+    "group": "calendar-motion-policy-cleanup",
+    "labels": [
+      "type: bug",
+      "area: motion",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "CalendarDay:CD-F01": {
+    "disposition": "create",
+    "group": "calendar-day-selection-paint",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "area: visual",
+      "area: motion",
+      "area: styling",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "CalendarDay:CD-F02": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: typescript",
+      "priority: P3",
+      "status: confirmed"
+    ]
+  },
+  "RangeCalendar:RC-F01": {
+    "disposition": "create",
+    "group": "calendar-motion-policy-cleanup",
+    "labels": [
+      "type: bug",
+      "area: motion",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "RangeCalendar:RC-F02": {
+    "disposition": "create",
+    "group": "calendar-day-selection-paint",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "area: visual",
+      "area: motion",
+      "area: styling",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "Surface:SF-F01": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "area: styling",
+      "component: button",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "Button:BTN-F04": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "area: styling",
+      "component: button",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "Surface:SF-F02": {
+    "disposition": "create",
+    "labels": [
+      "type: enhancement",
+      "area: styling",
+      "area: visual",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "reviewNote": "Native WebKit control reproduces; keep paint/input contract proposal, not unconditional library bug."
+  },
+  "Surface:SF-F03": {
+    "disposition": "create",
+    "labels": [
+      "type: documentation",
+      "priority: P3",
+      "status: needs discussion"
+    ]
+  },
+  "Surface:SF-F04": {
+    "disposition": "create",
+    "labels": [
+      "type: documentation",
+      "area: storybook",
+      "priority: P3",
+      "status: needs discussion"
+    ]
+  },
+  "AppBar:AB-F001": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "area: styling",
+      "component: top-app-bar",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "AppBar:AB-F002": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: a11y",
+      "component: top-app-bar",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "AppBar:AB-I003": {
+    "disposition": "create",
+    "labels": [
+      "type: maintenance",
+      "area: motion",
+      "area: visual",
+      "component: top-app-bar",
+      "priority: P3",
+      "status: needs verification"
+    ],
+    "reviewNote": "Outer-rectangle excursion is established, effective composite paint envelope remains unresolved. Preserve investigation confidence and no automatic ban on expressive overshoot."
+  },
+  "Shape:SH-F01": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "Skeleton:SK-F02": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "Skeleton:SK-F01": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/skeleton/images/cross-browser-defect-contact.png",
+      "test-results/ui-review/2026-11-28/skeleton/raw/investigation-v2.json",
+      "test-results/ui-review/2026-11-28/skeleton/harness-v2.tsx",
+      "test-results/ui-review/2026-11-28/skeleton/initial-inventory.md"
+    ],
+    "reviewNote": "Inline curation uses the explicitly viewed cross-browser focused contact sheet. Individual source captures are not attested separately in imagesViewed and are not claimed as separately inspected; all three controls and raw geometry remain in the viewed sheet/report."
+  },
+  "Shape:SH-F02": {
+    "disposition": "create",
+    "labels": [
+      "type: documentation",
+      "area: a11y",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "reviewNote": "Optional decorative-child guidance; native Chromium control reproduces AX data, no proved screen-reader harm or blanket hide-SVG rule."
+  },
+  "Divider:DIV-F01": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "component: divider",
+      "priority: P3",
+      "status: confirmed"
+    ]
+  },
+  "Divider:DIV-F02": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "component: divider",
+      "priority: P3",
+      "status: confirmed"
+    ]
+  },
+  "Avatar:AV-F01": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "ExtendedFab:EF-F03": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "component: fab",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "Badge:BD-F01": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "SplitButton:SB-F03": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "component: button",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "IconButton:IB-D01": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "component: icon-button",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Ordinary Hidden state is unrendered; CSS authors must preserve intended hiding. Public IconButtonProps accepts hidden via native button props and docs promise native DOM behavior."
+      },
+      {
+        "url": "packages/react-md3e/src/components/icon-button/icon-button.types.ts",
+        "note": "Audited public native-button prop contract accepts ordinary hidden; arbitrary component/render replacements are rejected."
+      },
+      {
+        "url": "docs/components/icon-button.md",
+        "note": "Audited IconButton native DOM/ref forwarding contract."
+      }
+    ]
+  },
+  "IconButton:IB-P02": {
+    "disposition": "create",
+    "labels": [
+      "type: documentation",
+      "area: a11y",
+      "component: icon-button",
+      "priority: P3",
+      "status: needs discussion"
+    ]
+  },
+  "List:LIST-001": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "component: list",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "List:LIST-002": {
+    "disposition": "create",
+    "group": "list-selected-entry-focus",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: list",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "List:LIST-003": {
+    "disposition": "create",
+    "group": "selection-indicator-reduced-policy",
+    "labels": [
+      "type: bug",
+      "area: motion",
+      "area: styling",
+      "component: list",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "reviewNote": "Specific documented transition-disable contract; opacity-only fade is not automatically a WCAG violation. Confirmed Chromium/List only until other owner evidence."
+  },
+  "Checkbox:CB-FIND-01": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "component: checkbox",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "Checkbox:CB-FIND-02": {
+    "disposition": "create",
+    "group": "native-fieldset-disabled-control",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: checkbox",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Actual native :disabled/form model vs proxy UI mismatch, all3 engines; first-legend and explicit-disabled controls preserved. No bare-span native-disabled assumption."
+  },
+  "Checkbox:CB-FIND-04": {
+    "disposition": "create",
+    "group": "selection-control-forced-error-palette",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "area: styling",
+      "component: checkbox",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Actual UA-forcing emulation confirmed Chromium/Firefox; WebKit authored media only with support=false, no physical Windows or contrast-failure claim."
+  },
+  "Calendar:CAL-F05": {
+    "disposition": "create",
+    "group": "calendar-week-number-targets",
+    "labels": [
+      "type: bug",
+      "area: md3",
+      "area: a11y",
+      "area: visual",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Applicable local48px contract + real nominal week-number42px hit regions; three-engine actual neighbor selections and coarse-pointer control. Not visual/BCR-only and not arbitrary280px parent or WCAG24px claim."
+  },
+  "CalendarDay:CD-F03": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Native CalendarDay button fails in supported Calendar day-slot composition, not an unsupported standalone styling scenario. Calendar ROOT hidden independently passes; its affected scope here is slotProps.day only."
+  },
+  "DialogTitle:DT-F01": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "component: dialog",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Full-screen title only; ordinary basic DialogTitle and native H2 controls pass. Preserve condition and hidden close-child activation evidence."
+  },
+  "DialogTitle:DT-F02": {
+    "disposition": "create",
+    "group": "dialog-oversized-chrome",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: a11y",
+      "area: styling",
+      "component: dialog",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "ListItem:LI-001": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "component: list",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Raw owner rated medium/P1; consolidated shared cascade retains primary medium/P2 with all scopes/proof. Static/action/selectable all3 and expandable Chromium scope retained."
+  },
+  "ListItem:LI-002": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: list",
+      "priority: P1",
+      "status: confirmed"
+    ]
+  },
+  "ListItem:LI-003": {
+    "disposition": "create",
+    "group": "selection-indicator-reduced-policy",
+    "labels": [
+      "type: bug",
+      "area: motion",
+      "area: styling",
+      "component: list",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "reviewNote": "Raw owner low/P2 retained in original report; consolidated minor decorative documented-contract discrepancy low/P3. Not a universal WCAG opacity-fade violation."
+  },
+  "RangeCalendar:RC-F03": {
+    "disposition": "create",
+    "group": "calendar-week-number-targets",
+    "labels": [
+      "type: bug",
+      "area: md3",
+      "area: a11y",
+      "area: visual",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "RangeCalendar:RC-F04": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Direct RangeCalendar root and proper public day-slot controls recorded separately; both fail all3. Calendar root positive remains a separate scope."
+  },
+  "RangeCalendar:RC-F05": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Direct RangeCalendar root and proper public day-slot controls recorded separately; both fail all3. Calendar root positive remains a separate scope."
+  },
+  "DialogContent:DC-F01": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: dialog",
+      "priority: P1",
+      "status: confirmed"
+    ],
+    "reviewNote": "Distinct from pinned-chrome overflow: ordinary fitting-header body is wheel-scrollable but has no default keyboard focus/scroll path. Bare div inside same modal reproduces and explicit tabindex0 resolves; no Base UI implementation defect claimed."
+  },
+  "TextField:TF-F05": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "component: text-field",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Actual INPUT/TEXTAREA leaves only; decorated root need not disappear. Hidden-but-enabled successful FormData remains native, unlike disabled."
+  },
+  "TextField:TF-F06": {
+    "disposition": "create",
+    "labels": [
+      "type: enhancement",
+      "area: md3",
+      "area: styling",
+      "component: text-field",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "reviewNote": "Documented16/12 vs current official12/16 frame spacing requires an adaptation decision; proposal, no invented functional defect or same-net-offset masking."
+  },
+  "TextField:TF-F07": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: text-field",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Missing declared dynamic error-role/live DOM contract; association preserved, real AT/description-mutation announcements explicitly UNVERIFIED."
+  },
+  "TextField:TF-F08": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "area: md3",
+      "component: text-field",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Both filled/outlined focused-error colors all3 against pinned ErrorFocus tokens and idle/focus controls; separate from spacing/alert/leading-prefix defects.",
+    "group": "field-focused-error-palette"
+  },
+  "Switch:SW-FIND-01": {
+    "disposition": "create",
+    "group": "native-fieldset-disabled-control",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: switch",
+      "priority: P1",
+      "status: confirmed"
+    ],
+    "reviewNote": "Real pointer/Space changes and consumer callbacks despite effective disabled native input, all3; first-legend/native/explicit-disabled controls. Shared Checkbox mechanism; consolidated high/P1 reflects actual unintended settings callbacks, not hypothetical security harm."
+  },
+  "Switch:SW-FIND-02": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "component: switch",
+      "priority: P2",
+      "status: confirmed"
+    ]
+  },
+  "Switch:SW-FIND-03": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: motion",
+      "component: switch",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Trusted mouse down→4px→actual Tab→up changes value after documented cancellation; no-blur and native-touchCancel controls retained. Separate from synthetic pointercancel artifact."
+  },
+  "Fab:FAB-QA-003": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "component: fab",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Both supported native button and href overloads; actual 3-engine bare and trusted input controls, WebKit native Tab differences scoped. Function-div composition rejected by public API."
+  },
+  "Fab:FAB-QA-004": {
+    "disposition": "create",
+    "group": "effective-disabled-ripple-feedback",
+    "labels": [
+      "type: bug",
+      "area: motion",
+      "area: styling",
+      "component: fab",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "reviewNote": "Confirmed visible ink despite effective fieldset :disabled, actual painted rest/held control all3. Native activation/focus blocking PASS; first-legend and anchors enabled as native contract. Distinct lower-impact feedback mechanism from Checkbox/Switch state mutation."
+  },
+  "Slider:SLIDER-F01": {
+    "disposition": "create",
+    "group": "native-fieldset-disabled-control",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: slider",
+      "priority: P1",
+      "status: confirmed"
+    ],
+    "reviewNote": "All3 actual pointer changes and commits while native effective-disabled/FormData omitted; native Tab skipping PASS. Shared visible-interaction/native-input disability mismatch, not a blanket keyboard leak."
+  },
+  "Slider:SLIDER-P01": {
+    "disposition": "create",
+    "labels": [
+      "type: enhancement",
+      "area: visual",
+      "component: slider",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "reviewNote": "Caption/settled value-pill coexistence improvement; temporary-overlay intent remains unspecified and accessible name intact. No proven normative violation. Range outgoing-pill overlap withdrawn as intended active-priority behavior."
+  },
+  "Slider:SLIDER-P02": {
+    "disposition": "create",
+    "labels": [
+      "type: enhancement",
+      "area: performance",
+      "component: slider",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "reviewNote": "Duplicate native pointermove/touchmove notifications for same value proved only Chromium CDP-emulated touch. Efficiency/API proposal, no physical-device claim or established unique-cardinality contract."
+  },
+  "DialogActions:DA-F01": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "component: dialog",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Independent Actions native-div hidden all3, actual child activation/bare no-box controls, clean viewed comparison. Firefox original transient native-video paint attribution remains UNVERIFIED and is not asserted as a separate Actions defect."
+  },
+  "Radio:RADIO-001": {
+    "disposition": "create",
+    "group": "native-fieldset-disabled-control",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: radio",
+      "priority: P1",
+      "status: confirmed"
+    ],
+    "reviewNote": "All3 visible pointer/keyboard/callback selection despite effective native disabling and omitted data; Group composition affected, not a claim that every Group root is native-input-disabled."
+  },
+  "Radio:RADIO-002": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "component: radio",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Actual Radio span root versus bare span/input all3; hidden enabled selected values must retain ordinary native form submission semantics."
+  },
+  "Radio:RADIO-003": {
+    "disposition": "create",
+    "group": "uncontrolled-native-form-reset-state",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: radio",
+      "priority: P1",
+      "status: confirmed"
+    ],
+    "reviewNote": "All3 actual uncontrolled reset followed by real successful submit: displayed Bravo differs from native Alpha. Controlled reset remains consumer-owned; original Group independent audit receives lead only after its own initial."
+  },
+  "Radio:RADIO-004": {
+    "disposition": "create",
+    "group": "radio-readonly-checked-reentry",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: radio",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Actual3engine ArrowDown to unselected readonly, Tab out, ShiftTab reentry disagrees with documented checked-item entry. Distinct from List pointer-first stale-entry mechanism; native WebKit destination policy scoped."
+  },
+  "Radio:RADIO-005": {
+    "disposition": "create",
+    "group": "selection-indicator-reduced-policy",
+    "labels": [
+      "type: bug",
+      "area: motion",
+      "area: styling",
+      "component: radio",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "reviewNote": "Exact same private SelectionIndicator radio pseudo specificity; actual7/13/10 intermediate opacity samples all3. Specific project finite-transition-disable contract, not a universal WCAG fade prohibition."
+  },
+  "Menu:MNU-I02": {
+    "disposition": "create",
+    "labels": [
+      "type: maintenance",
+      "area: a11y",
+      "component: menu",
+      "priority: P3",
+      "status: needs verification"
+    ],
+    "environment": "Bounded fresh pointer/keyboard DOM and accessibility-tree controls: macOS arm64, Chromium156.0.8078.4, Playwright1.64.1, built public package at7d51532e4ab8785c9ccca063079a47de7272f435. The original wider Menu audit also tested Firefox157/WebKit27.2; these exact source-closure AX controls are not claimed executed there.",
+    "nonvisualRationale": "This investigation concerns actual DOM/accessibility focus and interpretation of the source policy. A screenshot alone does not establish the focused AX node; the linked raw DOM/AX records provide the discriminating evidence.",
+    "reviewNote": "Actual Chromium pointer AX composite focus versus keyboard-first item is established. Expected pointer-modality adaptation remains unresolved; category investigation low/P3, no proven WCAG defect. Group-padding lead separately deferred until own MenuGroup initial."
+  },
+  "RadioGroup:RG-F001": {
+    "disposition": "create",
+    "group": "uncontrolled-native-form-reset-state",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: radio",
+      "status: confirmed",
+      "priority: P1"
+    ],
+    "reviewNote": "Separate independent Group owner reproduces same mechanism with actual3engine native/input/focus/FormData controls. Preserve raw severity and exact eligible native/sentinel keyboard policy."
+  },
+  "RadioGroup:RG-F002": {
+    "disposition": "create",
+    "group": "radio-readonly-checked-reentry",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: radio",
+      "status: confirmed",
+      "priority: P2"
+    ],
+    "reviewNote": "Separate independent Group owner reproduces same mechanism with actual3engine native/input/focus/FormData controls. Preserve raw severity and exact eligible native/sentinel keyboard policy."
+  },
+  "RadioGroup:RG-F003": {
+    "disposition": "create",
+    "group": "native-fieldset-disabled-control",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: radio",
+      "status: confirmed",
+      "priority: P2"
+    ],
+    "reviewNote": "Separate independent Group owner reproduces same mechanism with actual3engine native/input/focus/FormData controls. Preserve raw severity and exact eligible native/sentinel keyboard policy."
+  },
+  "RadioGroup:RG-F004": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "component: radio",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Independent GROUP div root hidden all3, distinct from previously confirmed Radio leaf span; actual Tab and bare-div zero-rectangle controls."
+  },
+  "RadioGroup:RG-F005": {
+    "disposition": "create",
+    "group": "selection-indicator-reduced-policy",
+    "labels": [
+      "type: bug",
+      "area: motion",
+      "area: styling",
+      "component: radio",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "reviewNote": "Independent six formal motion-scheme/engine reruns after amended criterion show8/17/9 intermediate dot opacities, preference-aware native control0. First50.7ms cadence gap remainsUNVERIFIED, not rounded down."
+  },
+  "Checkbox:CB-FIND-05": {
+    "disposition": "create",
+    "group": "uncontrolled-native-form-reset-state",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "component: checkbox",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Six actual native reset-method/browser controls, explicit uncontrolled false/true defaults, coherent pre-reset/toggled models and1s settled divergence; equivalent bare controls pass. Earlier own raw reset mismatch was missed and acknowledged, not accepted as prior PASS."
+  },
+  "Switch:SW-FIND-04": {
+    "disposition": "create",
+    "group": "native-uncontrolled-reset-capability",
+    "labels": [
+      "type: enhancement",
+      "area: a11y",
+      "component: switch",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "sources": [
+      {
+        "url": "docs/components/switch.md",
+        "note": "At audited HEAD: accepts defaultChecked/native form participation; explicitly documents app remount to restore uncontrolled defaults. Limitation retained in classification."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/input.html#the-input-element",
+        "note": "Input reset restores default checkedness; accessed 2026-11-29, Living Standard updated 2026-11-27."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#resetting-a-form",
+        "note": "Native form reset algorithm and cancelable reset event; accessed 2026-11-29."
+      },
+      {
+        "url": "https://react.dev/reference/react-dom/components/input",
+        "note": "React input documentation: defaultChecked denotes initial uncontrolled state; controlled reset remains consumer-owned."
+      }
+    ],
+    "reviewNote": "Verified medium/P2 capability gap with documented remount workaround, not a current automatic-reset promise. Group with Slider documented reset-support proposal, separately from Checkbox/Radio current consistency defects."
+  },
+  "FabMenuItem:FMI-F01": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "area: a11y",
+      "component: fab",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Supported public web wrapping path, 200%/320px tall fully visible item. Own shape mask removes actual required glyph paint all3; same-geometry overflow-visible diagnostic isolates clipping, not approved blanket fix or parent scroll bug. Native concise-label scope remains narrower and ordinary56px positive. Inline proof uses the actually viewed all3-engine corner contact and Chromium source/control; individual FF/WebKit files are not separately attested and are not claimed separately inspected.",
+    "evidence": [
+      "test-results/ui-review/2026-11-28/fab-menu-item/images/corner-comparison.png",
+      "test-results/ui-review/2026-11-28/fab-menu-item/images/chromium-corner-control-default.png",
+      "test-results/ui-review/2026-11-28/fab-menu-item/images/chromium-corner-overflow-visible-diagnostic.png",
+      "test-results/ui-review/2026-11-28/fab-menu-item/investigation.json",
+      "test-results/ui-review/2026-11-28/fab-menu-item/media-review.json",
+      "test-results/ui-review/2026-11-28/fab-menu-item/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/fab-menu-item/amendments.md"
+    ]
+  },
+  "FabMenuItem:FMI-P01": {
+    "disposition": "create",
+    "group": "intrinsic-size-motion-fallback",
+    "labels": [
+      "type: enhancement",
+      "area: motion",
+      "component: fab",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "reviewNote": "Independent complete actual native item entry/exit recordings all3 +font-preloaded Firefox control corroborate intrinsic width snapping with unsupported CSS. Documented support limitation =>proposal, not promised-browser regression; does not resolve parent positioner trajectory."
+  },
+  "Slider:SLIDER-P03": {
+    "disposition": "create",
+    "group": "native-uncontrolled-reset-capability",
+    "labels": [
+      "type: feature",
+      "area: a11y",
+      "component: slider",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "reviewNote": "All3 scalar/range native reset controls remain UI/ARIA/native/FormData-consistent at edited values; remount restores defaults as explicitly documented. Low/P3 proposal for added support, not a stale-data defect or regression."
+  },
+  "Avatar:AV-F02": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "All3 direct-string AB controls isolate inherited ListItem overflow-wrap:anywhere→2lines clipped out of32/40px mask under actual CSSroot-font200. Native/direct/span/nowrap controls rule out diagnostic span/rasterization. No universalWCAG or requirement for all graphical avatars to resize; standalone side-clipping policy explicitlyUNVERIFIED. Repository has no Avatar component label; existing visual/styling/priority/status labels are sufficient, no label created."
+  },
+  "Autocomplete:ACQ-F01": {
+    "disposition": "create",
+    "group": "uncontrolled-native-form-reset-state",
+    "labels": [
+      "type: bug",
+      "area: a11y",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "All3 native reset fails accepted uncontrolled single/multiple defaults. BOTHUIandFormData remain edited, unlikeCheckbox/Radio native/UI split; current docs lack Switch/Slider explicit remount exclusion. Preserve distinct outcome within common native-adapter reset contract, no upstream exact repair claim."
+  },
+  "Autocomplete:ACQ-F02": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Own root display inline-flex visible all3; exact extra sequential-Tab discrimination Chromium only. Fieldset/firstlegend independentlyPASSall3, no scope extension to inherited-disabled issue."
+  },
+  "Autocomplete:ACQ-F03": {
+    "disposition": "create",
+    "labels": [
+      "type: documentation",
+      "area: a11y",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "reviewNote": "Documented skip promise contradicts actual virtual-focusable disabled items; APG permits discoverability and activation isblocked. No WCAG violation asserted; chooseconsistentpolicy/docs."
+  },
+  "Autocomplete:ACQ-F04": {
+    "disposition": "create",
+    "group": "field-focused-error-palette",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Targeted exact color/DOM/actual images Chromium only; own emitted component imports sameTextField. MergeexactCSS focus/error specificity, not broadenown newtesttoFF/WK."
+  },
+  "Autocomplete:ACQ-P01": {
+    "disposition": "create",
+    "group": "early-popup-option-text-policy",
+    "labels": [
+      "type: enhancement",
+      "area: visual",
+      "area: motion",
+      "priority: P3",
+      "status: needs discussion"
+    ],
+    "reviewNote": "Chromium screenshot-free native early glyph/row overlap is actual, permitted policy undefined =>lowproposal. Entrycadence>50ms remainsUNVERIFIED. No Menu consumer attribution withoutownmatching source/evidence."
+  },
+  "Card:CARD-001": {
+    "disposition": "create",
+    "group": "native-hidden-styling",
+    "labels": [
+      "type: bug",
+      "area: styling",
+      "area: a11y",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "reviewNote": "Own Card root/descendant native hidden all3 with real sequential focus/hit/role/native controls; exact shared Surface author display. CardContent independently preserves own hidden, not included by inheritance."
+  },
+  "Card:CARD-002": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "area: visual",
+      "area: styling",
+      "area: md3",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "reviewNote": "Separate Card-owned :has hover:notfocus specificity(0,6,0) vsactive(0,5,0), allvariants/all3/normalreduce actual freshpointer holds. Keep separate from FabButton shared missing-pressed-restore selectors: related visual symptom but independent module/fix. GenuineTab+Space countercontrol PASS."
+  },
+  "CardActions:CA-F01": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling",
+      "area: a11y"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/card-actions/images/contact-hidden-minimal.png",
+      "test-results/ui-review/2026-11-28/card-actions/raw/hidden-discrimination.json",
+      "test-results/ui-review/2026-11-28/card-actions/raw/boundary-v2.json",
+      "test-results/ui-review/2026-11-28/card-actions/hidden-repro-v1.tsx"
+    ],
+    "reviewNote": "Own minimal native div/flex class/bare control all3, actual keyboard and click plus Chromium mobile/AX. Card parent unnecessary; scoped native-hidden shared cascade, not wrapper behavior inferred from family. Inline curation retains only independently attested viewed captures; omitted source images are not claimed separately inspected."
+  },
+  "Popover:PO-P01": {
+    "group": "menu-late-callback-container",
+    "disposition": "create",
+    "labels": [
+      "type: enhancement",
+      "priority: P3",
+      "status: needs discussion",
+      "area: theming"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/popover/raw/controls-results.json",
+      "test-results/ui-review/2026-11-28/popover/images/chromium-late-stable-host.png",
+      "test-results/ui-review/2026-11-28/popover/images/chromium-late-refreshed-host.png",
+      "test-results/ui-review/2026-11-28/popover/harness-v2.tsx"
+    ],
+    "reviewNote": "Same documented helper open-refresh argument omitted in ownPopover caller, runtimeall3 stable-null/changed-identity controls. Preserve rawlowP3proposal/publictimingguarantee limitation within shared resolver issue, not upgrade ownpromise."
+  },
+  "Popover:PO-I01": {
+    "disposition": "create",
+    "labels": [
+      "type: maintenance",
+      "priority: P2",
+      "status: needs verification",
+      "area: performance"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/popover/raw/console.json",
+      "test-results/ui-review/2026-11-28/popover/raw/final-discrimination.json",
+      "test-results/ui-review/2026-11-28/popover/images/webkit-public-grow-repeat.png",
+      "test-results/ui-review/2026-11-28/popover/images/webkit-bare-native-grow-repeat.png",
+      "test-results/ui-review/2026-11-28/popover/final-discrimination.mts"
+    ],
+    "reviewNote": "WebKit1/6 public grow vs0/6 bare, controlsremainusable; emittingobserver/userimpactunknown. KeepdistinctfromTooltip warning untilcausaltriage, matchingmessagealone not commoncause."
+  },
+  "Popover:PO-I02": {
+    "group": "upstream-webkit-focus-guards",
+    "disposition": "create",
+    "labels": [
+      "type: maintenance",
+      "priority: P2",
+      "status: needs verification",
+      "area: a11y",
+      "upstream"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/popover/raw/webkit-axe-open.json",
+      "test-results/ui-review/2026-11-28/popover/raw/webkit-base-ui-control-axe.json",
+      "test-results/ui-review/2026-11-28/popover/raw/controls-results.json",
+      "test-results/ui-review/2026-11-28/popover/images/webkit-basic-focus.png"
+    ],
+    "reviewNote": "Exact intentional pinnedBaseUI1.9 FocusGuard branch +directprimitive/6guards control; sharedinvestigation, realVoiceOverharmnotproven."
+  },
+  "Popover:PO-I03": {
+    "disposition": "create",
+    "labels": [
+      "type: maintenance",
+      "priority: P3",
+      "status: needs verification",
+      "area: visual",
+      "area: motion"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/popover/images/firefox-standard-edge-native-contact.png",
+      "test-results/ui-review/2026-11-28/popover/native-frames/firefox-standard-edge-1.08-sequential.png",
+      "test-results/ui-review/2026-11-28/popover/images/firefox-popover-no-recorder-contact.png",
+      "test-results/ui-review/2026-11-28/popover/images/firefox-bare-no-recorder-contact.png",
+      "test-results/ui-review/2026-11-28/popover/raw/paint-control.json",
+      "test-results/ui-review/2026-11-28/popover/videos/firefox-popover-no-recorder.webm",
+      "test-results/ui-review/2026-11-28/popover/videos/firefox-bare-no-recorder.webm"
+    ],
+    "reviewNote": "Firefoxclean no-screenshot/no-recorder repeat+barestaticcontrol/sequentialdecode; attributionunknown. KeepdistinctfromMenu paintinvestigation pendingcausaltriage, no confirmedcomponentbug."
+  },
+  "CardMedia:CM-F01": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling",
+      "area: a11y"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/card-media/images/chromium-hidden-confirmation.png",
+      "test-results/ui-review/2026-11-28/card-media/images/firefox-hidden-confirmation.png",
+      "test-results/ui-review/2026-11-28/card-media/images/webkit-hidden-confirmation.png",
+      "test-results/ui-review/2026-11-28/card-media/raw/chromium-followup.json",
+      "test-results/ui-review/2026-11-28/card-media/raw/firefox-followup.json",
+      "test-results/ui-review/2026-11-28/card-media/raw/webkit-followup.json",
+      "test-results/ui-review/2026-11-28/card-media/raw/distribution-boundary.json"
+    ],
+    "reviewNote": "IMG-only publicnativehidden all3, classremoval+nativeauthordisplaycontrol,244x122 exposedimage vsbare0x0. Othernativecrop/hittest/lifecycleexceptions preserved; no unsupportedvideoAPIgap."
+  },
+  "CardActionArea:CAA001": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/card-action-area/chromium/results.json",
+      "test-results/ui-review/2026-11-28/card-action-area/firefox/results.json",
+      "test-results/ui-review/2026-11-28/card-action-area/webkit/results.json",
+      "test-results/ui-review/2026-11-28/card-action-area/chromium/hidden-native-control.png",
+      "test-results/ui-review/2026-11-28/card-action-area/firefox/followup/hidden-v3.png",
+      "test-results/ui-review/2026-11-28/card-action-area/webkit/followup/hidden-v3.png",
+      "test-results/ui-review/2026-11-28/card-action-area/chromium/followup/results.json"
+    ],
+    "reviewNote": "Independent three-engine button and href controls show default display:block preserving real boxes, focus and pointer/navigation while equivalent native controls and hidden ancestors suppress them. Same author-display/ordinary-hidden cascade mechanism; retain both native branches and passing normal/forms controls, with static-touch and immediate-disabled timing limits kept in owner report."
+  },
+  "PopoverClose:PC-001": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: a11y"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/popover-close/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/popover-close/isolated-results.json",
+      "test-results/ui-review/2026-11-28/popover-close/final-input-controls.json",
+      "test-results/ui-review/2026-11-28/popover-close/settled-results.json",
+      "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-cancel-before.png",
+      "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-cancel-after.png",
+      "test-results/ui-review/2026-11-28/popover-close/isolation-v2.tsx"
+    ],
+    "reviewNote": "Independent initial PC-S2 cites explicit public docs line106 before UI. Minimal uncontrolled all-three-engine mouse and Chromium touch controls log already-prevented native event, one close request/false callback and settled popup removal; parent callback veto and native form controls pass. Distinct actionable wrapper cancellation defect, not a universal assumption about preventDefault."
+  },
+  "PopoverClose:PC-002": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/popover-close/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/popover-close/isolated-results.json",
+      "test-results/ui-review/2026-11-28/popover-close/final-input-controls.json",
+      "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-hidden.png",
+      "test-results/ui-review/2026-11-28/popover-close/firefox-isolated-hidden.png",
+      "test-results/ui-review/2026-11-28/popover-close/webkit-isolated-hidden.png",
+      "test-results/ui-review/2026-11-28/popover-close/isolation-v2.tsx"
+    ],
+    "reviewNote": "Clean PopoverClose/ordinary Button/bare-button comparison isolates the same shared Button display:inline-flex cascade. Three-engine actual boxes, Tab/AX and click-close outcome; preserve accepted narrowed native-button API and no consumer display override."
+  },
+  "PopoverClose:PC-003": {
+    "group": "button-constrained-labels",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: a11y",
+      "area: visual"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/popover-close/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/popover-close/isolated-results.json",
+      "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-label-100.png",
+      "test-results/ui-review/2026-11-28/popover-close/chromium-isolated-label-200.png",
+      "test-results/ui-review/2026-11-28/popover-close/firefox-isolated-label-200.png",
+      "test-results/ui-review/2026-11-28/popover-close/webkit-isolated-label-200.png",
+      "test-results/ui-review/2026-11-28/popover-close/isolation-v2.tsx"
+    ],
+    "reviewNote": "Direct ordinary Button control reproduces exact centered nowrap/fullWidth cause at root font200%; 100% label fits, enlarged530.7px label in272px control remains partly unreachable even at both RTL popup scroll extremes. Same shared Button presentation issue; retain source-consistent single-line guidance and do not mandate unqualified wrapping."
+  },
+  "Search:search-fieldset-disabled-bypass": {
+    "group": "native-fieldset-disabled-control",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: a11y"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/search/images/chromium-v2-fieldset.png",
+      "test-results/ui-review/2026-11-28/search/images/firefox-v2-fieldset.png",
+      "test-results/ui-review/2026-11-28/search/raw/finding-evidence.json",
+      "test-results/ui-review/2026-11-28/search/raw/discriminate-v3.json"
+    ],
+    "reviewNote": "Three-engine real editing plus native disabled/FormData, first-legend, explicit disabled/readOnly controls establish the same effective-native-disabled versus visible proxy mismatch. Search surface activation adds a portaled enabled editing path; group preserves this distinct manifestation and raw mediumP2 rating, not an inference about standalone SearchBar. Inline curation retains only independently attested viewed captures; omitted source images are not claimed separately inspected."
+  },
+  "Search:search-late-callback-container": {
+    "group": "menu-late-callback-container",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/search/images/chromium-minimal-custom-stable.png",
+      "test-results/ui-review/2026-11-28/search/images/chromium-minimal-custom-stable-before.png",
+      "test-results/ui-review/2026-11-28/search/raw/finding-evidence.json",
+      "test-results/ui-review/2026-11-28/search/raw/controls-v2.json",
+      "test-results/ui-review/2026-11-28/search/raw/discriminate-v3.json",
+      "test-results/ui-review/2026-11-28/search/harness-minimal-v1.tsx"
+    ],
+    "reviewNote": "Three-engine stable resolver/later sibling, earlier sibling, reopen, unchanged resolver rerender and changed-identity controls isolate exact same usePortalContainer(container) call omitting optional open dependency. Public Search host contract supports confirmed scope; merge one lifecycle repair with Menu/FabMenu and qualified Popover observation."
+  },
+  "Search:search-webkit-exit-key-loss": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: a11y",
+      "area: motion"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/search/images/webkit-exit-type-after.png",
+      "test-results/ui-review/2026-11-28/search/images/chromium-exit-type-after.png",
+      "test-results/ui-review/2026-11-28/search/images/webkit-closing-visible.png",
+      "test-results/ui-review/2026-11-28/search/raw/closing-state-v1.json",
+      "test-results/ui-review/2026-11-28/search/raw/exit-reactivation-v1.json",
+      "test-results/ui-review/2026-11-28/search/raw/webkit-exit-type.json",
+      "test-results/ui-review/2026-11-28/search/raw/webkit-exit-Enter.json"
+    ],
+    "reviewNote": "Own pre-observation SRCH04/08 and explicit keyboard/forms docs promise typing/Enter exit reversal. Actual80ms closing state remains opaque, enabled, read/write, hittable and modal while BODY has focus, so real key is lost; eventual restoration is allowed and succeeds. Distinct WebKit-only contract violation; do not use Chromium difference alone as oracle or claim actual Safari/AT."
+  },
+  "Search:search-webkit-width-trajectory": {
+    "disposition": "create",
+    "labels": [
+      "type: maintenance",
+      "priority: P2",
+      "status: needs verification",
+      "area: motion",
+      "area: visual"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/search/raw/webkit-clean-storybook-open.json",
+      "test-results/ui-review/2026-11-28/search/raw/controls-v2.json",
+      "test-results/ui-review/2026-11-28/search/raw/curve-control-v1.json",
+      "test-results/ui-review/2026-11-28/search/images/native-sheet-webkit-docked-expressive-normal-1280.png",
+      "test-results/ui-review/2026-11-28/search/images/clean-native-sheet-webkit.png"
+    ],
+    "reviewNote": "Consumer and clean built Storybook actual geometry/native contacts show qualified early width jump; ordinary width/logical-width/same-easing controls interpolate, so this is not established intrinsic-size unsupported fallback. Recorder gaps/native-time alignment leave cause and trajectory UNVERIFIED; preserve standalone medium investigation."
+  },
+  "Search:search-rapid-tab-focus-investigation": {
+    "disposition": "create",
+    "labels": [
+      "type: maintenance",
+      "priority: P3",
+      "status: needs verification",
+      "area: a11y"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/search/raw/controls-v2.json",
+      "test-results/ui-review/2026-11-28/search/raw/discriminate-v3.json"
+    ],
+    "reviewNote": "Zero-delay Tab burst exposes transient BODY/background samples, but16/30/60ms controls and100ms recovery pass, no background activation/real AT harm proven. Distinct low investigation, not the unnamed-guard semantics question or confirmed modal-containment bug."
+  },
+  "Search:search-short-window-height-policy": {
+    "disposition": "create",
+    "labels": [
+      "type: enhancement",
+      "priority: P3",
+      "status: needs discussion",
+      "area: md3",
+      "area: visual"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/search/images/webkit-boundary-short-edge.png",
+      "test-results/ui-review/2026-11-28/search/raw/boundary-v2.json"
+    ],
+    "reviewNote": "Official240dp minimum and2/3 maximum cannot simultaneously hold at320px height; actual240px fitsviewport withscrolling/actions, Android reference clampsmin butnotmandatorywebalgorithm. Low explicit adaptation/documentation proposal, no invented normative defect."
+  },
+  "Search:search-divided-style-backlog": {
+    "disposition": "create",
+    "labels": [
+      "type: feature",
+      "priority: P3",
+      "status: needs discussion",
+      "area: md3"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/search/images/storybook-open.png",
+      "test-results/ui-review/2026-11-28/search/initial-inventory.md"
+    ],
+    "reviewNote": "Documented deliberate contained-only scope; official divided baseline presentation is optional and not recommended Expressive default. Low missing-feature proposal/product decision, not regression or demand to replace contained appearance."
+  },
+  "SearchBar:SB-001": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-hidden.png",
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/webkit-hidden-confirmed.png",
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/audit-v1.json",
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/followup-v1.json",
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/final-controls-v1.json"
+    ],
+    "reviewNote": "Independent accepted native-div root hidden comparison isolates default display:flex, with actual rendered/editable/Tab/AX source in all3; bare hidden div suppresses. Same authored display cascade. Keep passing inputProps.hidden, standalone fieldset/legend/external-owner/normal reset controls distinct."
+  },
+  "SearchBar:SB-002": {
+    "group": "search-trusted-cancelled-reset",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-cancelled-reset-react.png",
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/firefox-cancelled-reset-native.png",
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/reset-investigation-v1.json",
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/followup-v1.json",
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/search-reset-comparator-v1.json",
+      "test-results/ui-review/2026-11-28/search-bar/artifacts/chromium-search-shared-cancelled-reset.png"
+    ],
+    "reviewNote": "Trusted reset-button React/later-native cancellation fails in SearchBar all3 while bare and directBaseUI retain Edited; capture/programmatic cancellation, ordinary reset and controlled ownership pass. Shared useSearchValue already queues a microtask, measured trusted dispatch ordering is an explicit source/log inference, not a guaranteed fix via another microtask. One bounded Search Chromium comparator establishes additional actual scope. Distinct from uncancelled reset-staleness; keep original raw source/browser limitations."
+  },
+  "Collapsible:C-F01": {
+    "suggestedSolution": "Adapt accepted native and non-native trigger semantics internally and pass the correct button mode to the underlying primitive. Keep Base UI nativeButton details private, preserve native button/form behavior and align the documented/type-accepted composition with actual keyboard semantics.",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P1",
+      "status: confirmed",
+      "area: a11y"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/collapsible/images/finding-non-native-trigger-contact.png",
+      "test-results/ui-review/2026-11-28/collapsible/raw/supplemental-results.json",
+      "test-results/ui-review/2026-11-28/collapsible/raw/chromium-axe-trigger-controls.json",
+      "test-results/ui-review/2026-11-28/collapsible/raw/firefox-axe-trigger-controls.json",
+      "test-results/ui-review/2026-11-28/collapsible/raw/webkit-axe-trigger-controls.json",
+      "test-results/ui-review/2026-11-28/collapsible/investigation-v1.tsx"
+    ],
+    "reviewNote": "Accepted prop/ref-forwarding trigger contract and predeclared C-IN1; intrinsic span AND forwarding div fail role/Enter/Space in3engines while native forwarding button/direct BaseUI nativeButton=false controls work. Omitted primitive mode is a distinct cause from Button function-only inference; keep a separate actionable adapter fix, not symptom-based merge."
+  },
+  "Collapsible:C-F02": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: a11y"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/collapsible/images/finding-custom-id-name-contact.png",
+      "test-results/ui-review/2026-11-28/collapsible/raw/supplemental-results.json",
+      "test-results/ui-review/2026-11-28/collapsible/raw/audit-results.json",
+      "test-results/ui-review/2026-11-28/collapsible/investigation-v1.tsx"
+    ],
+    "reviewNote": "Consumer native id wins DOM merge but default panel IDREF remains generated and resolves no node; actual region name empty in3engines. Generated-ID and explicit panel naming overrides pass. Distinct accessible-name linkage defect; APG does not itself mandate every disclosure be a region, while this wrapper explicitly promises region naming."
+  },
+  "MenuGroup:MG-F01": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling",
+      "component: menu"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-hidden.png",
+      "test-results/ui-review/2026-11-28/menu-group/artifacts/chromium-hidden.png",
+      "test-results/ui-review/2026-11-28/menu-group/artifacts/audit.json",
+      "test-results/ui-review/2026-11-28/menu-group/artifacts/followups.json",
+      "test-results/ui-review/2026-11-28/menu-group/artifacts/validation.json"
+    ],
+    "reviewNote": "Accepted native-div hidden all3 standard/grouped defaults still has flex geometry/AX and real Home focus/pointer action, Chromium emulatedtouch; bare hidden div absent. Same authored display cascade, no consumer override; retain real child-command reachability and visible-toggle controls."
+  },
+  "MenuGroup:MG-F02": {
+    "group": "menu-caption-reflow",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: visual",
+      "area: a11y",
+      "component: menu"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-group/artifacts/contact-reflow-final.png",
+      "test-results/ui-review/2026-11-28/menu-group/artifacts/reflow.json",
+      "test-results/ui-review/2026-11-28/menu-group/artifacts/validation.json",
+      "test-results/ui-review/2026-11-28/menu-group/artifacts/chromium-followup-unbroken.png",
+      "test-results/ui-review/2026-11-28/menu-group/inventory-amendments.md"
+    ],
+    "reviewNote": "Three-engine320x240 native wheel + Range/client/scroll measurements prove caption-induced second scroll axis while same-word item wraps and inherited anywhere control removes horizontal range. Initial irreversible-clipping hypothesis corrected; dated A6 source-derived vertical reflow criterion before affected rerun. Confirmed narrow caption presentation defect, not a whole-app WCAG verdict or lost-text claim; current/pinned padding uncertainty separate."
+  },
+  "ButtonGroupButton:BGB-F001": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling",
+      "component: button"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-chromium.png",
+      "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-firefox.png",
+      "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-webkit.png",
+      "test-results/ui-review/2026-11-28/button-group-button/discrimination-results.json",
+      "test-results/ui-review/2026-11-28/button-group-button/audit-results.json",
+      "test-results/ui-review/2026-11-28/button-group-button/repro-v1.tsx"
+    ],
+    "reviewNote": "Three-engine actual Tab/pointer/AX and bare-hidden-native comparison prove same shared Button authored display:inline-flex cascade, blockified to flex in group context. Default action/fieldset/native prevention positives remain separate; no consumer display override."
+  },
+  "ButtonGroupButton:BGB-F002": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: button"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-chromium.png",
+      "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-firefox.png",
+      "test-results/ui-review/2026-11-28/button-group-button/artifacts/native-repro-webkit.png",
+      "test-results/ui-review/2026-11-28/button-group-button/discrimination-results.json",
+      "test-results/ui-review/2026-11-28/button-group-button/audit-results.json",
+      "test-results/ui-review/2026-11-28/button-group-button/repro-v1.tsx"
+    ],
+    "reviewNote": "Explicit native type/name accepted, required string value used internally but omitted from DOM in both none and toggle branches. Actual SubmitEvent.submitter.value/attribute and FormData(form,submitter) are empty versus bare save in3engines. Distinct from deliberately absent automatic hidden selection field; normal/default action, native prevention, once-only submits and selection identity controls pass."
+  },
+  "ButtonGroup:BG-QA-001": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling",
+      "component: button"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-native-hidden-form.png",
+      "test-results/ui-review/2026-11-28/button-group/browser-results.json",
+      "test-results/ui-review/2026-11-28/button-group/investigation-results.json"
+    ],
+    "reviewNote": "Native div hidden root display:inline-flex/flex still real Tab/selectable in3engines versus bare hidden div. Same authored display cascade; group root scope separate from independently measured ButtonGroupButton branch."
+  },
+  "ButtonGroup:BG-QA-002": {
+    "group": "button-constrained-labels",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: visual",
+      "component: button"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-label-selected-control.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-long-label-control.png",
+      "test-results/ui-review/2026-11-28/button-group/label-selected-control.json",
+      "test-results/ui-review/2026-11-28/button-group/label-allocation-control.json",
+      "test-results/ui-review/2026-11-28/button-group/label-flex-control.json",
+      "test-results/ui-review/2026-11-28/button-group/investigation-results.json"
+    ],
+    "reviewNote": "Final matched selected/pill/212px/flex-item ordinary Button reproduces text overhang/color-surface readability loss all3. Initial CSS-clipping/control-color interpretations corrected after vision review. Root equal zero-basis allocation exposes same shared constrained-label behavior; public fullWidth does not guarantee content-aware fit. Allocation policy is a proposed mitigation, not an additional standalone promised feature."
+  },
+  "ButtonGroup:BG-QA-003": {
+    "regressionRecommendations": [
+      "Extend the existing active-width checks with active, both-neighbor and nonadjacent paired geometry assertions, retaining original thresholds and native-frame/cadence evidence."
+    ],
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: motion",
+      "area: visual",
+      "component: button"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-standard-expressive-normal-native-contact.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-standard-expressive-normal-native-contact.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-standard-expressive-normal-native-contact.png",
+      "test-results/ui-review/2026-11-28/button-group/motion-summary.json",
+      "test-results/ui-review/2026-11-28/button-group/motion-results.json",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-standard-expressive-normal.json"
+    ],
+    "reviewNote": "Four-short-button640px actual paired native geometry, source direct-neighbor interaction and pinned conserving algorithm predeclare nonadjacent0.5px. Fourth151 grows160.5/161.47 despite unchanged root/gaps with adequate3engine normal/reduced controls. Exact grow-sum4→3.7 normalization cause, distinct from selected-corner painting."
+  },
+  "ButtonGroup:BG-QA-004": {
+    "group": "button-group-size-metrics",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: md3",
+      "area: styling",
+      "component: button"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-geometry-light.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-geometry.json",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-geometry.json",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-geometry.json",
+      "test-results/ui-review/2026-11-28/button-group/browser-results.json"
+    ],
+    "reviewNote": "Default uniform unzoomed endpoints: official innerXS4/S8/M8/L16/XL20 versus fixed8; S/M positive, mixed hero excluded. Common group-level small-metric defaults ignore publicsize, grouped with standard gap mapping as one size-aware geometry policy. Pressed specificity, outershape and selected animation are independent."
+  },
+  "ButtonGroup:BG-QA-005": {
+    "group": "button-group-size-metrics",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: md3",
+      "area: styling",
+      "component: button"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-geometry-light.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-geometry.json",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-geometry.json",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-geometry.json",
+      "test-results/ui-review/2026-11-28/button-group/browser-results.json"
+    ],
+    "reviewNote": "Official standard gapsXS18/S12/M8/L8/XL8 versus all12, actualpublic12contract passes. PinnedSmall12 supportsSmall only; no reasoned all-size adaptation. Same group-size-not-resolved presentation policy as connectedinnercorners, one map/config task with distinct mode tests; no WCAGtarget/fakeFigma claim."
+  },
+  "ButtonGroup:BG-QA-006": {
+    "labels": [
+      "type: documentation",
+      "area: a11y",
+      "component: button",
+      "priority: P3",
+      "status: confirmed"
+    ],
+    "disposition": "create",
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group/browser-results.json",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-none-mode-focus.png"
+    ],
+    "reviewNote": "Actual none-mode native role=group collection allTab and noarrows is legitimate; documented unqualified roving/arrows differs. Low docs/API consistency task, not blanket keyboard defect or mandatedtoolbarrole."
+  },
+  "ButtonGroup:BG-QA-007": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: motion",
+      "area: visual",
+      "component: button"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-radius-control-native-contact.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-radius-control-native-contact.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-radius-control-native-contact.png",
+      "test-results/ui-review/2026-11-28/button-group/completion-results.json",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-connected-radius-control.json",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/videos/chromium-connected-radius-control.webm"
+    ],
+    "reviewNote": "Timed after-observation source amendment plus fresh3engine bounded8→20 native same-spring controls31/67/33 actual poses versus only8/20 product used-radii; computed9999 interpolation notpaintproof. Nativecontacts reviewed, paired126/251/130frames max42.2/20/25 adequate. Distinct selected shape animation endpoint-scale problem, childcorroboration routedhere, no duplicate."
+  },
+  "ButtonGroup:BG-QA-008": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: styling",
+      "area: visual",
+      "component: button"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-square-connected.png",
+      "test-results/ui-review/2026-11-28/button-group/investigation-results.json"
+    ],
+    "reviewNote": "Accepted publicchildshape uniformSquare nativeattribute actual but unselected trailingend forced9999 in3engines; standardSquare positive. Different end-selector ignores shape versus per-size mapping and selected animation, retain separate lowAPI task."
+  },
+  "ButtonGroup:BG-QA-009": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: md3",
+      "area: motion",
+      "component: button"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-radius-control-native-contact.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-radius-control-native-contact.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-radius-control-native-contact.png",
+      "test-results/ui-review/2026-11-28/button-group/completion-results.json"
+    ],
+    "reviewNote": "Real heldsmallconnectedmiddle active true remains8/zeroanimations all3 against pinnedpressed4; timed amendment before rerun. Parent connectedselector specificity suppresses sharedButtonactive rule; independent pressed-state precedence fix, not size mapping or selection9999 interpolation."
+  },
+  "SegmentedButton:SB-F01": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling",
+      "component: button"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/segmented-button/finding-hidden-stable-contact.png",
+      "test-results/ui-review/2026-11-28/segmented-button/investigation.json",
+      "test-results/ui-review/2026-11-28/segmented-button/settled-controls.json",
+      "test-results/ui-review/2026-11-28/segmented-button/harness-v3.tsx"
+    ],
+    "reviewNote": "Three-engine actual rendered/accessibly selectable native-div root hidden vsbaredivnone; inline-grid/grid default authored cascade, no consumer override. Preserve ordinary hidden form/value retention and default/fullWidth scopes, positive native/trusted reset/fieldset controls unaffected."
+  },
+  "SegmentedButton:SB-I01": {
+    "disposition": "create",
+    "labels": [
+      "type: maintenance",
+      "priority: P3",
+      "status: needs verification",
+      "area: a11y",
+      "component: button",
+      "upstream"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/segmented-button/webkit-focus-controls.json",
+      "test-results/ui-review/2026-11-28/segmented-button/webkit-role-controls.json",
+      "test-results/ui-review/2026-11-28/segmented-button/investigation.json",
+      "test-results/ui-review/2026-11-28/segmented-button/final-controls.json"
+    ],
+    "reviewNote": "Fresh pointer-origin WKShiftTab retains actual focused segment, repeated inproduction and bare radio/checkbox-role nativebuttons; ordinarybutton/keyboardfirst/explicitfocus controls exit. Nativecounter excludes uniqueadaptercause butnotintendedness. Low compatibility/upstream investigation with actualSafari/OSprefs/AT impact unresolved, notconfirmedlibrarykeyboardbug; keep separate from readOnlyreentry or unnamedguard semantics."
+  },
+  "SegmentedButton:SB-P01": {
+    "disposition": "create",
+    "labels": [
+      "type: enhancement",
+      "priority: P3",
+      "status: needs discussion",
+      "area: visual",
+      "area: a11y",
+      "component: button"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/segmented-button/stress-320.png",
+      "test-results/ui-review/2026-11-28/segmented-button/stress-900.png",
+      "test-results/ui-review/2026-11-28/segmented-button/touch-320.png",
+      "test-results/ui-review/2026-11-28/segmented-button/settled-controls.json"
+    ],
+    "reviewNote": "Supported token enlargement28/40 at320 narrows meaningful short labels to initials/ellipsis; accessible fullnames/activation remain and900px fits. Source documents equalwidth/nowrap; distinct low overflow/reveal UXproposal, not nativeButton text escapingcoloredsurface, not formalWCAG/browserzoomfail. Actualzoom remainsuntested."
+  },
+  "ButtonSegment:BS-001": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling",
+      "component: button"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-segment/images/hidden-contact.png",
+      "test-results/ui-review/2026-11-28/button-segment/raw/chromium-hidden-minimal.json",
+      "test-results/ui-review/2026-11-28/button-segment/raw/firefox-hidden-minimal.json",
+      "test-results/ui-review/2026-11-28/button-segment/raw/webkit-hidden-minimal.json",
+      "test-results/ui-review/2026-11-28/button-segment/raw/hidden-keyboard.json",
+      "test-results/ui-review/2026-11-28/button-segment/controls-v2.tsx",
+      "test-results/ui-review/2026-11-28/button-segment/hidden-keyboard.mjs"
+    ],
+    "reviewNote": "Three-engine minimal no-consumer-CSS control exposes hidden native button grid child as display:flex, hit/selectable and ArrowRight/Enter reachable with accessible radio name; bare hiddenbutton none. Same default authored display cascade. Public type/form/value customizations intentionally exclude some native APIs, not hidden; preserve group-owned state/form behavior and hidden first/middle/last outline regression scenarios. Inline curation retains only independently attested viewed captures; omitted source images are not claimed separately inspected."
+  },
+  "BottomSheet:BS-F01": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: md3",
+      "area: visual"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/storybook-desktop.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/desktop-open.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/desktop-geometry.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/run.json"
+    ],
+    "reviewNote": "Default unoverridden modal is1088px at1200px in all3 versus accessible current MD3 max640, compact390 positive; real Storybook and isolated consumer independently agree. Width override remains intentional separate control."
+  },
+  "BottomSheet:BS-F02": {
+    "group": "sheet-autofocus-scroll-motion",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P1",
+      "status: confirmed",
+      "area: motion",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/raster-native-contact.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/raster-focus-control-contact.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/native/webkit-1p1.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/investigation.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/webkit-clean-entry.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/chromium-clean-entry.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/firefox-clean-entry.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/final-checks.json"
+    ],
+    "reviewNote": "Clean default/no-focus paired rectangles, ancestor offsets and actually viewed native controls establish viewport scroll compensation, not merely transform values. Bottom WebKit bottom261.68/700, all3 zero ordinary entry poses; no-focus zero scroll and12/16/13 poses. Exact upstream focus call not instrumented. Same shared Sheet viewport mechanism as independent SideSheet SS-F1."
+  },
+  "BottomSheet:BS-F03": {
+    "group": "sheet-edge-coverage",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: motion",
+      "area: visual"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/raster-focus-control-contact.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/native/chromium-0p9.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/final-checks.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/chromium-focus-false-entry.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/firefox-focus-false-entry.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/webkit-focus-false-entry.json"
+    ],
+    "reviewNote": "InitialFocus=false isolates zero ancestor scrolling yet actual bottom gap6.3–6.5px in3engines, native paint corroborates. Shared fixed panel translation exposes edge as SideSheet SS-F2; retain bottom low/P3 raw rating and side medium/P2 aggregate. Wholly offscreen outward travel is allowed; no universal spring ban."
+  },
+  "BottomSheet:BS-F04": {
+    "group": "dialog-oversized-chrome",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: a11y",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/short-large-text.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/short-after-wheel.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/short-after-keyboard.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/investigation.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/exit-checks.json"
+    ],
+    "reviewNote": "All3 actual action332–372 outside300 viewport, body wheel cannot recover footer, programmatic focus scroll96 instead clips header. Same bounded overflow-hidden/nonshrinking fixed chrome architecture as Dialog owners, although separate style modules; one explicit overflow-fallback task lists each implementation. Locator auto-scroll did not count as ordinary pointer reachability."
+  },
+  "BottomSheet:BS-F05": {
+    "group": "menu-late-callback-container",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/investigation.json",
+      "test-results/ui-review/2026-11-28/bottom-sheet/portal-v1.tsx",
+      "test-results/ui-review/2026-11-28/bottom-sheet/portal.html"
+    ],
+    "reviewNote": "Early host2opens positive; stable sibling/later host only mount-null callback, controlled/uncontrolled reopen fail. Exact shared Sheet usePortalContainer(container) omits open refresh, same existing portal lifecycle task. No stronger three-engine claim for this exact BottomSheet submatrix than retained raw evidence."
+  },
+  "BottomSheet:BS-F06": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: md3",
+      "area: visual"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/standard-inline-open.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/final-checks.json"
+    ],
+    "reviewNote": "Both standard top corners16 instead public/spec28 in all3. Documented inline-flow adaptation does not justify changed top shape. Variant-specific BottomSheet rule must preserve SideSheet own16 semantics, independent of size cap."
+  },
+  "BottomSheet:BS-F07": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: visual",
+      "area: a11y"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/handle-active.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/forced-colors.png",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/forced-handle.json"
+    ],
+    "reviewNote": "Actual Chromium native auto/none control proves substitution; shown handle fill equals Canvas panel and is visibly absent, close/text readable. Low derived affordance defect, explicitly not decorative-handle WCAG contrast violation or all-engine HCM certification."
+  },
+  "BottomSheet:BS-P01": {
+    "disposition": "create",
+    "labels": [
+      "type: feature",
+      "priority: P2",
+      "status: needs discussion",
+      "area: md3",
+      "area: a11y"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/bottom-sheet/images/compact-constrained.png"
+    ],
+    "reviewNote": "Intentional README partial scope, independently verified public API gap; preset-height ownership and non-dragging accessible handle alternative are one additive capability proposal, not regression."
+  },
+  "BottomSheet:BS-P02": {
+    "disposition": "create",
+    "labels": [
+      "type: feature",
+      "priority: P3",
+      "status: needs discussion",
+      "area: md3"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/bottom-sheet/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/bottom-sheet/raw/final-checks.json"
+    ],
+    "reviewNote": "Explicit known optional swipe-to-open omission; implemented swipe-dismiss passes. Separate opt-in opening-region capability with scrolling/browser-edge controls and ordinary button alternative; no current trigger failure."
+  },
+  "SideSheet:SS-F1": {
+    "group": "sheet-autofocus-scroll-motion",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: motion",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/side-sheet/focus-motion-controls.json",
+      "test-results/ui-review/2026-11-28/side-sheet/chromium-default-focus-entry-control.json",
+      "test-results/ui-review/2026-11-28/side-sheet/webkit-default-focus-entry-control.json",
+      "test-results/ui-review/2026-11-28/side-sheet/native-webkit-focus-115.png",
+      "test-results/ui-review/2026-11-28/side-sheet/native-motion-contact.png"
+    ],
+    "reviewNote": "Default ancestor scrollLeft360 all3 destroys actual entry, zero ordinary entering poses, no-focus0scroll/12-25-14 poses. WebKit transientx554.74/right914.74 settlescorrect920; retain corrected final result, not obsolete560 endpoint. Exact same Sheet viewport focus-scroll architecture as BottomSheet; raw medium/P2 retained under aggregate high/P1."
+  },
+  "SideSheet:SS-F2": {
+    "group": "sheet-edge-coverage",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: motion",
+      "area: visual"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/side-sheet/chromium-expressive-left-entry-motion.json",
+      "test-results/ui-review/2026-11-28/side-sheet/chromium-no-focus-entry-control.json",
+      "test-results/ui-review/2026-11-28/side-sheet/focus-motion-controls.json",
+      "test-results/ui-review/2026-11-28/side-sheet/motion-results.json",
+      "test-results/ui-review/2026-11-28/side-sheet/native-chromium-focus-075.png",
+      "test-results/ui-review/2026-11-28/side-sheet/native-motion-contact.png",
+      "test-results/ui-review/2026-11-28/side-sheet/touch-reverse-motion.json"
+    ],
+    "reviewNote": "No-focus actual expressive inward edge gaps5.2–5.42 all3 and reversed Chromium touch3.16; native normal frames corroborate common translation mechanism independent of focus-scroll. Original wholly-offscreen outward prohibition corrected by source-backedA3, borderline0.514 standard sample not basis. Same Sheet coverage task as BottomSheet, medium/P2 aggregate follows larger owner impact."
+  },
+  "SideSheet:SS-F3": {
+    "group": "menu-late-callback-container",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/side-sheet/sibling-container.json",
+      "test-results/ui-review/2026-11-28/side-sheet/amendment-controls.json",
+      "test-results/ui-review/2026-11-28/side-sheet/boundary-results.json",
+      "test-results/ui-review/2026-11-28/side-sheet/harness-v4.tsx"
+    ],
+    "reviewNote": "Actual later sibling ref stable callback fails both opens in controlled/uncontrolled all3, early/nonstable controls succeed. Shared Sheet calls exact resolver without open. Merge same existing portal lifecycle issue, no speculative arbitrary container requirement."
+  },
+  "SideSheet:SS-F4": {
+    "group": "inherited-direction-stale",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/side-sheet/amendment-controls.json",
+      "test-results/ui-review/2026-11-28/side-sheet/boundary-results.json",
+      "test-results/ui-review/2026-11-28/side-sheet/chromium-dynamic-rtl-control.png",
+      "test-results/ui-review/2026-11-28/side-sheet/harness-v4.tsx"
+    ],
+    "reviewNote": "Live inherited HTMLdir changes before first opening all3 staleLTR/right against actual nativeRTL control; static/explicitRTL pass. Source mount-only direction cache, actual affected SideSheet only at this frontier. No inferred catalog-wide failure or AT claim."
+  },
+  "Snackbar:SNACKBAR-001": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P1",
+      "status: confirmed",
+      "component: snackbar",
+      "area: visual",
+      "area: a11y"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/snackbar/boundary-long-action.png",
+      "test-results/ui-review/2026-11-28/snackbar/core-results.json",
+      "test-results/ui-review/2026-11-28/snackbar/investigation-results.json",
+      "test-results/ui-review/2026-11-28/snackbar/targeted-proofs.json"
+    ],
+    "reviewNote": "All3 actual320px long action leaves message0 and close397–445 outsideviewport, real emulated tap fails. Nonshrinking single-row actions cause own responsive layout failure; differs from shared Button label overpaint because action itself must reflow relative to message/close. Inline curation retains only independently attested viewed captures; omitted source images are not claimed separately inspected."
+  },
+  "Snackbar:SNACKBAR-002": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: snackbar",
+      "area: md3",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/snackbar/storybook-action.png",
+      "test-results/ui-review/2026-11-28/snackbar/typography-simple.png",
+      "test-results/ui-review/2026-11-28/snackbar/production-next.png",
+      "test-results/ui-review/2026-11-28/snackbar/investigation-results.json",
+      "test-results/ui-review/2026-11-28/snackbar/final-controls.json",
+      "test-results/ui-review/2026-11-28/snackbar/server-results.json"
+    ],
+    "reviewNote": "All3 actual message h2 UA21/700/margins17.43 versus inherited intended14/400BodyMedium, production corroborates. Reset/apply actual message typography task, not invented exact64/68 height conflict."
+  },
+  "Snackbar:SNACKBAR-003": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: snackbar",
+      "area: a11y"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/snackbar/timer-focused-before.png",
+      "test-results/ui-review/2026-11-28/snackbar/timer-focused-after.png",
+      "test-results/ui-review/2026-11-28/snackbar/targeted-proofs.json",
+      "test-results/ui-review/2026-11-28/snackbar/investigation-results.json",
+      "test-results/ui-review/2026-11-28/snackbar/timer-results.json"
+    ],
+    "reviewNote": "Stable mounted hover/focus remains, duration change1600→600 causes actualtimeout~600all3, fake+realclock agree, unchanged duration overlap controls pass. Timer reconfiguration empties pause set; separate from exit-motion rect retention and OSblur unexecuted limit."
+  },
+  "Snackbar:SNACKBAR-004": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: snackbar",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/snackbar/native-hidden.png",
+      "test-results/ui-review/2026-11-28/snackbar/core-results.json",
+      "test-results/ui-review/2026-11-28/snackbar/investigation-results.json"
+    ],
+    "reviewNote": "Accepted native div hidden displayflex remains actual visible/AX/actionable versus barehidden all3. Same authored-display shared contract task; explicit open ownership remains separate."
+  },
+  "Snackbar:SNACKBAR-005": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: snackbar",
+      "area: a11y",
+      "area: visual"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/snackbar/webkit-short-enlarged.png",
+      "test-results/ui-review/2026-11-28/snackbar/short-height-normalized-title-control.png",
+      "test-results/ui-review/2026-11-28/snackbar/targeted-proofs.json",
+      "test-results/ui-review/2026-11-28/snackbar/investigation-results.json"
+    ],
+    "reviewNote": "Short320×256 at200% message loses top217.7px; diagnostic-only normalized-title control still loses28px with no overflow route. Independent fixed natural-height notification gap, separate from UA typography and Dialog fixed chrome fallback. Theme text enlargement tested, not physical zoom or whole-app WCAG certification."
+  },
+  "Snackbar:SNACKBAR-006": {
+    "labels": [
+      "type: documentation",
+      "priority: P3",
+      "status: needs discussion",
+      "component: snackbar",
+      "area: a11y"
+    ],
+    "disposition": "create",
+    "evidence": [
+      "test-results/ui-review/2026-11-28/snackbar/investigation-results.json",
+      "test-results/ui-review/2026-11-28/snackbar/chromium-keyboard-focus.png"
+    ],
+    "reviewNote": "Functioning F6 entry/Tab/Escape/restoration all3 but consumer docs omit discovery, official web guidance supports documenting. Low documentation proposal, not invented missing keyboard functionality or physicalAT claim."
+  },
+  "LoadingIndicator:LI-F01": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling",
+      "component: progress"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/loading-indicator/chromium-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/firefox-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/webkit-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/isolation-results.json",
+      "test-results/ui-review/2026-11-28/loading-indicator/audit-results.json",
+      "test-results/ui-review/2026-11-28/loading-indicator/repro-v1.tsx"
+    ],
+    "reviewNote": "Bare hidden span none vs accepted indicator nativehidden visibly48square/AXprogressbar all3; unhide/rehide corroborates authored inline-grid overriding native rule. Same shared styling contract, not unrelated activity value semantics."
+  },
+  "LoadingIndicator:LI-F02": {
+    "group": "circular-indicator-percentage-size",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: visual",
+      "area: styling",
+      "component: progress"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/loading-indicator/chromium-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/firefox-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/webkit-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/isolation-results.json",
+      "test-results/ui-review/2026-11-28/loading-indicator/repro-v1.tsx",
+      "test-results/ui-review/2026-11-28/loading-indicator/amendments.md"
+    ],
+    "reviewNote": "OriginalLI11beforeisolatedrerun independentlyconfirmsdocumentedCSSwidth/proportionalsquareframe:200×120 parent50%renders100×60oval/protrusion vs100px/squareparent100×100all3. IndependentProgressPI13laterconfirmsidenticaldual-axispercentagecodepattern withownart60manifestation. Consolidateonecross-modulewidth-basedsquare-sizingpolicy; rawcategoriesremainvisual/APIrespectively."
+  },
+  "LoadingIndicator:LI-F03": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: theming",
+      "component: progress"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/loading-indicator/chromium-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/firefox-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/webkit-isolated-boundaries.png",
+      "test-results/ui-review/2026-11-28/loading-indicator/isolation-results.json",
+      "test-results/ui-review/2026-11-28/loading-indicator/repro-v1.tsx"
+    ],
+    "reviewNote": "Identical documented custom variables actual onlyprimary correct across contained/plain; secondarytertiary directsemanticrules bypass bothink/surface overrides all3. DatedLI12 criterion beforeisolated control; low own API precedence defect, no broad theming claim."
+  },
+  "MenuItem:MENUITEM-01": {
+    "group": "menu-item-accessory-allocation",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: visual",
+      "area: a11y",
+      "component: menu"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-item/images/chromium-320-text200-default.png",
+      "test-results/ui-review/2026-11-28/menu-item/images/firefox-320-text200-default.png",
+      "test-results/ui-review/2026-11-28/menu-item/images/webkit-320-text200-default.png",
+      "test-results/ui-review/2026-11-28/menu-item/images/chromium-normal-default.png",
+      "test-results/ui-review/2026-11-28/menu-item/images/chromium-320-text200-shortcut-short.png",
+      "test-results/ui-review/2026-11-28/menu-item/images/chromium-320-text200-no-shortcut.png",
+      "test-results/ui-review/2026-11-28/menu-item/investigation-results.json",
+      "test-results/ui-review/2026-11-28/menu-item/harness-v3.tsx"
+    ],
+    "reviewNote": "Default popup no caller width280 at320CSSpx +supported root200% label28/40, realistic command/support/leading/longshortcut actualprimary0,row1096 all3. Same ordinaryfont/short/noShortcut positives, lateritemsactivationreachable; mediumvisual readability degeneration not formalWCAG failure or impossible arbitrary accessory fit. Shared ListItemContent min0/nonshrinkingaccessories source, actualonlyMenuItem at this frontier."
+  },
+  "MenuItem:MENUITEM-02": {
+    "group": "menu-item-label-name-investigation",
+    "disposition": "create",
+    "labels": [
+      "type: maintenance",
+      "priority: P3",
+      "status: needs verification",
+      "area: a11y",
+      "component: menu"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-item/images/axe-slot-isolation.png",
+      "test-results/ui-review/2026-11-28/menu-item/name-triage.json",
+      "test-results/ui-review/2026-11-28/menu-item/axe-slot-isolation-unfiltered.json",
+      "test-results/ui-review/2026-11-28/menu-item/axe-unfiltered.json",
+      "test-results/ui-review/2026-11-28/menu-item/harness-v4.tsx"
+    ],
+    "reviewNote": "Unfiltered axe4.14 four slot configurations vsprimaryonly, actualAXprimaryname/supportdescription correct; officialanatomy andnormativeW3labeldefinition do not yet establish harm/falsepositive. Low rule-applicability/realAT investigation, notconfirmedWCAGvoicecontrolbug andno globalsuppressor. ParentMenuoriginaldeferred observation nowhasown actionabletriage."
+  },
+  "ProgressIndicator:PI-F01": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling",
+      "component: progress"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/progress-indicator/chromium-hidden-and-range.png",
+      "test-results/ui-review/2026-11-28/progress-indicator/complete-results.json",
+      "test-results/ui-review/2026-11-28/progress-indicator/cross-browser-results.json"
+    ],
+    "reviewNote": "Acceptedspanhidden actualdisplayinlineblock andnonzerolayout vsbareSpan none inall3; shareddefaultauthorcascade. Ownpaint/geometryscope only, no addedunperformedATinteractionclaim."
+  },
+  "ProgressIndicator:PI-F02": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: md3",
+      "area: visual",
+      "component: progress"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/progress-indicator/chromium-targeted.png",
+      "test-results/ui-review/2026-11-28/progress-indicator/targeted-results.json",
+      "test-results/ui-review/2026-11-28/progress-indicator/matrix-first.png"
+    ],
+    "reviewNote": "Exactloadedofficialstartupillustration plusactive-artwork/native4px comparator, tinypositive0.1% at40width raw0.04px sliver all3 versusroundedcircularcap; lowSpec deviation onpaintedactiveextent, nottrailingstop, notreportedvalueorzeroactivepromise. Bothflat/wavy relevantstartupwaveintentionallysuppressed."
+  },
+  "ProgressIndicator:PI-F03": {
+    "group": "circular-indicator-percentage-size",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: visual",
+      "area: styling",
+      "component: progress"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/progress-indicator/chromium-targeted.png",
+      "test-results/ui-review/2026-11-28/progress-indicator/targeted-results.json",
+      "test-results/ui-review/2026-11-28/progress-indicator/amendments.md"
+    ],
+    "reviewNote": "Post-lead disclosed PI13amendment BEFORE affected3engine controls. PublicCSSwidthdiameter50%in300×120 root150×60/art60 versuspixel150andsquareparent150×150. Sameparallelmoduledual-axispercentageassignment asLoadingLI02, differentpaintmanifestation retained; noall-componentorone-filefixclaim."
+  },
+  "ProgressIndicator:PI-F04": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: visual",
+      "component: progress",
+      "upstream"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/progress-indicator/webkit-matrix.png",
+      "test-results/ui-review/2026-11-28/progress-indicator/webkit-native-motion-sheet.png",
+      "test-results/ui-review/2026-11-28/progress-indicator/webkit-motion-reduced.png",
+      "test-results/ui-review/2026-11-28/progress-indicator/webkit-mask-controls-v2.png",
+      "test-results/ui-review/2026-11-28/progress-indicator/chromium-mask-controls-v2.png",
+      "test-results/ui-review/2026-11-28/progress-indicator/mask-controls-v2-results.json",
+      "test-results/ui-review/2026-11-28/progress-indicator/mask-control-correction.json"
+    ],
+    "reviewNote": "ActualpromisedwavyLINEAR allstatesnormal/reduced/boththicknesses WebKitpaints10/14solidbar, screenshot-free nativecorroboration. EquivalentbareSVGCSSmaskalsofails butHTMLCSSmask/SVG-nativeALPHAmaskwork; publicfeaturecompatibilitygap sourceconfirmed, notuniquelibraryrenderingcause. DocumentedcircularCSSdflatfallback explicitlyintended/separate. CorrectedSVGmaskalphaoriginaloracle retained."
+  },
+  "MenuCheckboxItem:MCI-F01": {
+    "group": "menu-item-accessory-allocation",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: visual",
+      "area: a11y",
+      "component: menu"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/layout-finding-contact-v2.png",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/final-controls-results.json",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/browser-results.json",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/harness-v3.tsx"
+    ],
+    "reviewNote": "OwnpredeclaredMCI07 andpostleadcontrols: default280/nocallerwidth at320 with200% tokens ShowSidebar/WorkspaceNavigation primary/support0,row1064; normal91.875/68, short151.844/160 positive. Three-engine longer-labelcorroborationrow3504. ExactsharedListItemContent min0/nonshrinkingtrailing asMenuItem, oneallocationfix; actualactivation/lateritemswork so visualnotlostcallback/WCAGcertification."
+  },
+  "MenuCheckboxItem:MCI-P01": {
+    "disposition": "create",
+    "labels": [
+      "type: enhancement",
+      "priority: P3",
+      "status: needs discussion",
+      "area: visual",
+      "area: motion",
+      "component: menu"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/vibrant-color-contact-v2.png",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/vibrant-color-no-preference.webm",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/color-investigation-results.json",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/color-investigation-analysis.json",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/color-investigation-contract.json",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/artifacts/paint-control-contact.png",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/paint-control-results.json",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/paint-control-analysis.json",
+      "test-results/ui-review/2026-11-28/menu-checkbox-item/paint-control-contract.json"
+    ],
+    "reviewNote": "Lowproposal onlyactualChromium lightvibrant check/unchecknativeframes pluskeyboarddisableRipple realstate-layercomposite ~1.44normalvs>=5.06reduced, endpointsreadable. Exactnormativetransientcriterionunresolved, notconfirmedWCAG/MD3failure. KeepseparatefromCalendarDayconfirmeddatelegibility: similarpaintpatternbutdistinctmodule/statecontract; noexactsharedcause/policyfixestablished. PhysicalAT/otherenginepaintunverified."
+  },
+  "MenuRadioGroup:MRG-F01": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling",
+      "component: menu"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-radio-group/images/hidden-three-engines-contact.png",
+      "test-results/ui-review/2026-11-28/menu-radio-group/images/chromium-touch-hidden.png",
+      "test-results/ui-review/2026-11-28/menu-radio-group/controls-v2.json",
+      "test-results/ui-review/2026-11-28/menu-radio-group/audit-v1.json",
+      "test-results/ui-review/2026-11-28/menu-radio-group/final-controls.json",
+      "test-results/ui-review/2026-11-28/menu-radio-group/harness-v1.tsx"
+    ],
+    "reviewNote": "Actual3engine nativeDIVgroup defaultflex≈209×90 versusbarehiddennone, AXnamedprivatechild/Endfocus/hittest andtrustedpointerTypetouch390positive. SameauthoredgroupstyleasMenuGroup; acceptednativeprop actualbehavior, noconsumerstyleoverride. Rootonly; MenuItem/Checkboxnativehiddenpositivecountercontrols retained."
+  },
+  "MenuRadioGroup:MRG-I02": {
+    "disposition": "create",
+    "labels": [
+      "type: maintenance",
+      "priority: P2",
+      "status: needs verification",
+      "area: motion",
+      "area: visual",
+      "component: menu"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-radio-group/images/paint-repeat-webkit-contact.png",
+      "test-results/ui-review/2026-11-28/menu-radio-group/images/native-webkit-normal-contact.png",
+      "test-results/ui-review/2026-11-28/menu-radio-group/native-frames/webkit-normal/frame-031.png",
+      "test-results/ui-review/2026-11-28/menu-radio-group/images/webkit-paint-screenshot-90ms.png",
+      "test-results/ui-review/2026-11-28/menu-radio-group/paint-controls.json",
+      "test-results/ui-review/2026-11-28/menu-radio-group/native-motion-webkit-normal.json",
+      "test-results/ui-review/2026-11-28/menu-radio-group/paint-controls/webkit/page@82007addd400a434245a6d2348447720.webm",
+      "test-results/ui-review/2026-11-28/menu-radio-group/paint-native-metadata.json"
+    ],
+    "reviewNote": "TwoScreenshot-freeWebKit640×600unscalednativecycles tallnarrowglyphs whileRange14.0625/linebox16stable; screenshotcontrolsnormalBUTalterpose, so cannotattributeproductvsrecorder. Mediuminvestigation sourcecontractstablecaptionduringallowed1.05overshoot; distinctengine/phenomenonfromFirefoxbands, noassumedsharedcause. Chromiumreducedsingleframewidthanomalynotreproduced retainedlimit. Allinlineimagesmustbeowner-viewed."
+  },
+  "MenuRadioItem:MRI-F01": {
+    "group": "firefox-menu-focus-modality",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: a11y",
+      "component: menu"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-radio-item/images/focus-comparison-v4.png",
+      "test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-focus-control-keyboard.png",
+      "test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-focus-control-pointer-then-Home.png",
+      "test-results/ui-review/2026-11-28/menu-radio-item/focus-contrast-v3.json",
+      "test-results/ui-review/2026-11-28/menu-radio-item/focus-control-v1.json",
+      "test-results/ui-review/2026-11-28/menu-radio-item/focus-invariant-amendment-v3.md",
+      "test-results/ui-review/2026-11-28/menu-radio-item/focus-contrast-v3.mjs"
+    ],
+    "reviewNote": "MeasuredactualfocusAlpha afterpointerBeta/Home/ArrowDown inFirefox nofocusvisible/datafallback/outline,borderonly8%state-layer CSScomposite1.150336 vsnativekeyboardfirst3px/otherengines5.7634. MRI11W3C3:1sourcecriterionbeforecontrastmeasurement. SameexactMenuItemControl/sharedrowclass andmixedinputsymptom aspriorSplitSB-I02; newquantitativeconfirmedprimaryreplacesaggregateinvestigation whileoldrawSplitlowINV/unmeasuredownscopepreserved. Upstreamheuristicnottraced."
+  },
+  "MenuRadioItem:MRI-F02": {
+    "labels": [
+      "type: documentation",
+      "priority: P3",
+      "status: needs discussion",
+      "component: menu"
+    ],
+    "sources": [
+      {
+        "url": "docs/components/menu.md#public-api",
+        "note": "Local docs: item onClick explicitly cancels activation/dismissal; group onChange cancellation wording does not state dismissal consequences."
+      },
+      {
+        "url": "packages/react-md3e/src/components/menu/menu.types.ts",
+        "note": "Tracked public types corresponding to the audited generated declarations: independent cancellation callbacks and closeOnClick API."
+      }
+    ],
+    "disposition": "create",
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-radio-item/core-results-v1.json",
+      "test-results/ui-review/2026-11-28/menu-radio-item/amendments-v1.md",
+      "test-results/ui-review/2026-11-28/menu-radio-item/audit-core-v1.mjs"
+    ],
+    "reviewNote": "Groupvalueveto all3preservesoldselectionwhiledefaultitemcloses, itemonClickveto preservesboth; independentlyinitialGroupcontractagreeslegitimate. Lowdocumentationproposal clarifyoperationboundaries/example, notselection/dismissalbug. Replace generateddistdeclarationsource permalink with trackedcorrespondingpublictypes soGitHubsourceexists; originalrawprovenancepreserved."
+  },
+  "MenuRadioItem:MRI-F03": {
+    "group": "menu-item-accessory-allocation",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: visual",
+      "area: a11y",
+      "component: menu"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-radio-item/images/layout-controls-contact-v5.png",
+      "test-results/ui-review/2026-11-28/menu-radio-item/images/layout-controls-contact-v4.png",
+      "test-results/ui-review/2026-11-28/menu-radio-item/layout-boundary-results-v5.json",
+      "test-results/ui-review/2026-11-28/menu-radio-item/layout-boundary-results-v4.json",
+      "test-results/ui-review/2026-11-28/menu-radio-item/layout-lead-amendment-v4.md",
+      "test-results/ui-review/2026-11-28/menu-radio-item/layout-boundary-v4.tsx",
+      "test-results/ui-review/2026-11-28/menu-radio-item/audit-layout-boundary-v5.mjs"
+    ],
+    "reviewNote": "Postinitial/initialreportleadexposure andMRI07L BEFORE newoneChromiumfour-controlscene, freshvoidcallbackv5reconfirms: default280,row272, primary/support0,row1176 at320×560 and28/40,24/32 supportedtokens longshortcut. Normal/short109.25,normal/long91.875,large/short149.656 positives; AX/keyboardremaincorrect. Exactsharedallocation; doNOTclaimall3fornewRadioscene althoughcore3enginesdone."
+  },
+  "MenuSubmenu:QA-MS-01": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: a11y",
+      "component: menu"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-submenu/followup-results-v2.json",
+      "test-results/ui-review/2026-11-28/menu-submenu/investigation-v1.json",
+      "test-results/ui-review/2026-11-28/menu-submenu/artifacts/anomalies-contact.png"
+    ],
+    "reviewNote": "BuiltStorybook+ownfreshkeyboard/pointer paths all3: oneShiftTabfirstchild closesonlychildfocusesShare/rootstillopen, secondfinallyexits. PublicMenuTab/APGwholecompositeexit violated; separateMenuMNUF03close-reasonmetadata mapping becausewrongreasondoesnotitselfcausetreepresence. No universalEscapecloseall rule—ArrowLeft/Escremainonelevel. Inline curation retains only independently attested viewed captures; omitted source images are not claimed separately inspected."
+  },
+  "MenuSubmenu:QA-MS-02": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: menu"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-submenu/followup-results-v2.json",
+      "test-results/ui-review/2026-11-28/menu-submenu/harness-v2.tsx",
+      "test-results/ui-review/2026-11-28/menu-submenu/artifacts/anomalies-contact.png"
+    ],
+    "reviewNote": "Same trustednativeMouseEventeventId1 receives2onOpen callbacks firstprevfalse→consumerpreventtrue, secondalreadytrue bypassesedgecancel thenopens all3; returnfalse andcontrolledfalse positivecontrols. SharedchangeMenuOpen snapshottransition sourceexact, ownhoverduplicatecase notpreviouslyprepreventedkeyboardexception or unrelatedoutside-vetofocusloss. Inline curation retains only independently attested viewed captures; omitted source images are not claimed separately inspected."
+  },
+  "MenuSubmenu:QA-MS-03": {
+    "group": "menu-late-callback-container",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling",
+      "component: menu"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-submenu/audit-results-v1.json",
+      "test-results/ui-review/2026-11-28/menu-submenu/followup-results-v2.json",
+      "test-results/ui-review/2026-11-28/menu-submenu/pre-test-amendment.md",
+      "test-results/ui-review/2026-11-28/menu-submenu/artifacts/anomalies-contact.png"
+    ],
+    "reviewNote": "Refcommittedbeforefirstopen/validnonzerohost, stablecallback latehostcontainsfalse/colorslight vsdarktarget first+reopenall3; earlyhosttrue/darkpositive. Initialemptyzero-sizehost diagnosticinvalidpreservedcorrected. ExactMenuPopupusePortalContainerwithoutopen sameexistinglifecycleIssue. Inline curation retains only independently attested viewed captures; omitted source images are not claimed separately inspected."
+  },
+  "MenuSubmenu:QA-MS-04": {
+    "labels": [
+      "type: documentation",
+      "priority: P3",
+      "status: needs discussion",
+      "component: menu"
+    ],
+    "disposition": "create",
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-submenu/last-control-results.json",
+      "test-results/ui-review/2026-11-28/menu-submenu/artifacts/holdOpen-orphan-child.png"
+    ],
+    "reviewNote": "Consumerholdschildopen=true andignoresdeliveredcloserequests; default/uncontrolled+acceptingcontrolledclosecorrectly. Lowownershipcoordination/doc/defensivepresenceproposal only, no confirmed controlledstatebug. ExplicitlydifferentfromShiftTabordinaryuncontrolledexitdefect."
+  },
+  "Tabs:TABS-001": {
+    "group": "inherited-direction-stale",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: tabs",
+      "area: a11y",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/tabs/raw/chromium-live-direction.json",
+      "test-results/ui-review/2026-11-28/tabs/raw/firefox-live-direction.json",
+      "test-results/ui-review/2026-11-28/tabs/raw/webkit-live-direction.json",
+      "test-results/ui-review/2026-11-28/tabs/raw/investigation-results.json",
+      "test-results/ui-review/2026-11-28/tabs/images/chromium-live-ltr-to-rtl-settled.png",
+      "test-results/ui-review/2026-11-28/tabs/images/webkit-live-rtl-to-ltr-settled.png"
+    ],
+    "reviewNote": "OwnpreUI13all3bothdirectionchanges mirrorCSSbutlogicalnextarrowselectsGamma vsBeta intruefreshstatic/liveexplicitpositivecontrols. ExactTabsDirectionProviderfedmount-onlysharedhookasSideSheetSS-F4. AggregateupgrademediumP2followskeyboardimpact, preserveSideLowraw, no untestedconsumerclaim."
+  },
+  "Tabs:TABS-002": {
+    "group": "tabs-secondary-indicator-coverage",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "component: tabs",
+      "area: visual",
+      "area: motion"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/tabs/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/tabs/raw/motion-control-summary.json",
+      "test-results/ui-review/2026-11-28/tabs/raw/secondary-violation-intervals.json",
+      "test-results/ui-review/2026-11-28/tabs/images/native-control-chromium-secondary-no-preference-contact.png",
+      "test-results/ui-review/2026-11-28/tabs/images/native-control-firefox-secondary-no-preference-contact.png",
+      "test-results/ui-review/2026-11-28/tabs/images/native-webkit-secondary-peak-contact.png",
+      "test-results/ui-review/2026-11-28/tabs/videos/control-chromium-secondary-no-preference.webm"
+    ],
+    "reviewNote": "PreUI09allowsendpointovershootinsideowningrow/behindmask, protectsadjacentcontent. All3 pairedactualouterspill37–38px andVIEWEDnativepeakChrome/FF/WK, fixedrow24..624underline200reaches661/return-13, overflowvisible, reduced0/primaryinside. LowderivedUIvisualdefectnotquotedMD3numericban; TabListindependentlyTL09andVIEWEDChromecorroborateswithoutduplicateownmatrix."
+  },
+  "Tabs:TABS-003": {
+    "disposition": "create",
+    "labels": [
+      "type: enhancement",
+      "priority: P3",
+      "status: needs discussion",
+      "component: tabs",
+      "area: md3"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/tabs/raw/final-checks.json",
+      "test-results/ui-review/2026-11-28/tabs/images/chromium-touch-swipe-unchanged.png"
+    ],
+    "reviewNote": "Explicitdocumentedpanel-swipe/carouselexclusion andactualChromeemulated375swipeunchanged, validoptionalMD3guidance. LowNICE-TO-HAVEproposal notmissingpromise/regression; optin/nestedgestureownership/accessiblenongesture/reduced/RTLbeforeanyimplementation."
+  },
+  "TabList:TABLIST-001": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling",
+      "component: tabs"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/tab-list/images/hidden-cross-browser-contact.png",
+      "test-results/ui-review/2026-11-28/tab-list/images/chromium-hidden-native-comparison.png",
+      "test-results/ui-review/2026-11-28/tab-list/raw/controls-v2-results.json",
+      "test-results/ui-review/2026-11-28/tab-list/raw/audit-results.json",
+      "test-results/ui-review/2026-11-28/tab-list/controls-v2.tsx"
+    ],
+    "reviewNote": "All3 actual600×48displayflex nativehiddenvsbarezero, realTabentry(arbitraryWKOptionTabnativepreference), ArrowRightselection/hitclickedthird/AX; hide-showstate preserved. Sameauthoreddisplaystylepolicy, nativeTabPanelhiddenexplicitlyomittedAPIunrelated. OwnprimarymotionORIGINAL100mscontract retained; no invented50failure."
+  },
+  "Tab:TAB-F01": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling",
+      "component: tabs"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/tab/chromium-interop-inherited-disabled-press.png",
+      "test-results/ui-review/2026-11-28/tab/chromium-interop-hidden-confirmation.png",
+      "test-results/ui-review/2026-11-28/tab/chromium-interop-investigation.json",
+      "test-results/ui-review/2026-11-28/tab/firefox-interop-investigation.json",
+      "test-results/ui-review/2026-11-28/tab/webkit-interop-investigation.json",
+      "test-results/ui-review/2026-11-28/tab/chromium-extra-geometry.json",
+      "test-results/ui-review/2026-11-28/tab/firefox-extra-geometry.json",
+      "test-results/ui-review/2026-11-28/tab/webkit-extra-geometry.json",
+      "test-results/ui-review/2026-11-28/tab/harness-v3.tsx"
+    ],
+    "reviewNote": "All3nativebuttonhidden authorflex actual340×48/AX/hit/click plusvisible→ArrowLeft→hiddenfocus/Spaceselection vsbarehiddennone. Attributeforwarded, child-specificscope notTabPanelvisibilityAPI(explicitlyomitted). Sameglobalcompiled-displaypolicy withactualnativepositivecontrols."
+  },
+  "Tab:TAB-F02": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: visual",
+      "area: styling",
+      "component: tabs"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/tab/chromium-interop-inherited-disabled-press.png",
+      "test-results/ui-review/2026-11-28/tab/chromium-interop-investigation.json",
+      "test-results/ui-review/2026-11-28/tab/firefox-interop-investigation.json",
+      "test-results/ui-review/2026-11-28/tab/webkit-interop-investigation.json",
+      "test-results/ui-review/2026-11-28/tab/harness-v3.tsx"
+    ],
+    "reviewNote": "All3cleanvalidfieldset/nativelegendcomparators: actual:disabled/AXdisabled/clickblocked butenabledcolor/cursor andhover8%/heldpress10%, explicitaria-disabledfaded38%/noLayerpositive. OwnTabCSSguardsonlyaria-disabled notnative:disabled; separateLOWvisualtask fromP1functionalproxyfieldsets(Tabvalueblocked) andFabJSrippleHookcause(noexactcommonimplementation). NotMCWCAGnativefieldsetprescription claim."
+  },
+  "TabPanel:TP-F01": {
+    "group": "tabs-custom-panel-id",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: a11y",
+      "component: tabs",
+      "upstream"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/tab-panel/artifacts/custom-panel-id-dom-evidence.png",
+      "test-results/ui-review/2026-11-28/tab-panel/id-finding-observed-dom.json",
+      "test-results/ui-review/2026-11-28/tab-panel/controls-v2-results.json",
+      "test-results/ui-review/2026-11-28/tab-panel/audit-v1-results.json",
+      "test-results/ui-review/2026-11-28/tab-panel/build-consumption.json",
+      "test-results/ui-review/2026-11-28/tab-panel/harness-v2.tsx"
+    ],
+    "reviewNote": "OwnTP03/09preUI thenrecordedlead, independentlyall3before/afterselection: genuineomitted/customTabonlyvalid; customPanel/both/explicitundefinedinvalidselectedariaControls. DirectinstalledBaseUI1.9repeats, wrapperforwardspropscorrectly=>upstreamIDregistration mechanism, distinctCollapsibleownrenderIDcause. ActualATspeechunverified; DOMIDREFviolationconfirmed. CorroborateTab/TabList withoutperpartduplicates."
+  },
+  "NavigationBar:NB-F1": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P1",
+      "status: confirmed",
+      "component: navigation-bar",
+      "area: visual",
+      "area: a11y",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/navigation-bar/artifacts/overflow-comparison-contact.png",
+      "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-clean-long-ltr.png",
+      "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-clean-long-rtl.png",
+      "test-results/ui-review/2026-11-28/navigation-bar/artifacts/chromium-clean-short-five-2x-auto600.png",
+      "test-results/ui-review/2026-11-28/navigation-bar/clean-overflow-results.json",
+      "test-results/ui-review/2026-11-28/navigation-bar/followup-results-v1.json",
+      "test-results/ui-review/2026-11-28/navigation-bar/artifacts/firefox-inline-long-rtl-home-unreachable.png",
+      "test-results/ui-review/2026-11-28/navigation-bar/artifacts/webkit-auto-five-scaled-home-unreachable.png"
+    ],
+    "reviewNote": "All3 cleanmarker/nooverlay/console0 actualoverflow origin: leadingtarget−218.58..15.66vsNav16..256 cannotrevealatnativeextrema/focus/scrollIntoView, realclickfailswhileEntercanselectinvisibleHome. MirrorsRTL andauto600/fiveSHORTlabels2xclippedHome; safe-centerdiagnosticrestoresall3. HIGHfunctionalpointer/visibleaccess despitevaliddeclaredoverflowfallback, notuniversalall-labels-fitpromise orNavItemlabelFill. OwnRootCSSjustifycenter exactcause; short3label2x grows80/legiblepositive."
+  },
+  "NavigationRail:RAIL-F01": {
+    "group": "expanded-rail-full-row-target",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: navigation-rail",
+      "area: md3",
+      "area: a11y"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/target-proof-v1/pointer.png",
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/target-proof-v1/touch.png",
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/target-proof-v1/results.json",
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/chromium-target-control.png",
+      "test-results/ui-review/2026-11-28/navigation-rail/deep-v1-results.json",
+      "test-results/ui-review/2026-11-28/navigation-rail/followup-v1-results.json"
+    ],
+    "reviewNote": "IndependentpreUIofficialSourcefull-widthTARGETseparatefromcontenthugINDICATOR, documentedlocaladaptationnotunreportedregression. All3centerlinepoints8/28/60from360endhitDIV/noselection; unambiguous28/60inside20gutter, fullWidthindicator/nativefullrowpositive, Chromeactualtouchdefault220modalpillvsrow. MediumMD3conformancegap, noWCAG48targetfailureclaim. FutureItemownsameleadwillmergeifactualsourceconfirmed."
+  },
+  "NavigationRail:RAIL-F02": {
+    "group": "intrinsic-size-motion-fallback",
+    "disposition": "create",
+    "labels": [
+      "type: enhancement",
+      "priority: P2",
+      "status: needs discussion",
+      "component: navigation-rail",
+      "area: motion",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-standard-normal-webkit.png",
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-modal-normal-webkit.png",
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/native-v1/sheet-intrinsic.png",
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/webkit-standard-expressive-ltr-no-preference-motion.json",
+      "test-results/ui-review/2026-11-28/navigation-rail/artifacts/deep-v1/webkit-modal-expressive-ltr-no-preference-motion.json",
+      "test-results/ui-review/2026-11-28/navigation-rail/bounds-control-v1-results.json",
+      "test-results/ui-review/2026-11-28/navigation-rail/followup-v1-results.json",
+      "test-results/ui-review/2026-11-28/navigation-rail/probe-v2-results.json"
+    ],
+    "reviewNote": "WKONLYnormalentry96→220 andmodal0→220noSTRICTinterior despitecomplete<=37ms/nativeframes; collapse/longcontentlatergrowthdoesnotcountasentry. Chr/FFrail genuine96→...→220, numericnative30poses vskeyword0; FFfeaturefalseyetrailworks. Documentedplatformintrinsic/min-boundrequirement=>mediumproposal, exactcoupledcauseunisolated. MergeexistingcompatibilitySTRATEGYresearchwithcase-specificscope, notclaimallsameoneFeatureFailureorallFFrailbroken."
+  },
+  "NavigationDrawer:NDQ-F01": {
+    "group": "menu-late-callback-container",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: navigation-drawer"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3/portal-host-comparison.png",
+      "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2.json",
+      "test-results/ui-review/2026-11-28/navigation-drawer/proof-v3.json",
+      "test-results/ui-review/2026-11-28/navigation-drawer/harness-v3.tsx"
+    ],
+    "reviewNote": "Reviewed valid earlier-ref host versus stable late host committed before opening, first/reopen ancestry and inherited green/default color controls in all3 engines. NavigationPanel omits open in exact same usePortalContainer resolver lifecycle; merge common mechanism, not separate drawer task. Earlier invalid later-sibling early control is retained and explicitly corrected."
+  },
+  "NavigationDrawer:NDQ-F02": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: navigation-drawer",
+      "area: md3"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2/chromium-long.png",
+      "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2/chromium-variant-standard-long.png",
+      "test-results/ui-review/2026-11-28/navigation-drawer/artifacts-v1/chromium-compact-long-large.png",
+      "test-results/ui-review/2026-11-28/navigation-drawer/investigation-v2.json",
+      "test-results/ui-review/2026-11-28/navigation-drawer/source-access-control.json"
+    ],
+    "reviewNote": "Confirmed low baseline MD3 conformance difference: ordinary plain string at default360px/14px occupies40px at20px line-height, both variants/all3 engines; complete accessible name and56px row remain. Exact official drawer guidance independently consulted before UI. Keep distinct from enlarged-text accessibility adaptation and Rail wrapping. Do not claim inaccessible destinations or prescribe losing full enlarged text."
+  },
+  "NavigationDrawer:NDQ-F03": {
+    "group": "upstream-webkit-focus-guards",
+    "disposition": "create",
+    "labels": [
+      "type: maintenance",
+      "priority: P2",
+      "status: needs verification",
+      "component: navigation-drawer",
+      "area: a11y",
+      "upstream"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/navigation-drawer/audit-v1.json"
+    ],
+    "reviewNote": "Unfiltered WebKit two unnamed guards/axe, same pinned BaseUI1.9 intentional VoiceOver compatibility branch, tested focus works. Merge existing AT investigation; no real VoiceOver/upstream-minimal run and no confirmed speech harm. Exact source mechanism, not merely similar axe output. Inline curation retains only independently attested viewed captures; omitted source images are not claimed separately inspected."
+  },
+  "NavigationItem:NAVITEM-F01": {
+    "group": "custom-component-button-semantics",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P1",
+      "status: confirmed",
+      "area: a11y",
+      "component: button"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-polymorphic.png",
+      "test-results/ui-review/2026-11-28/navigation-item/artifacts/chromium-poly-disabled-control.png",
+      "test-results/ui-review/2026-11-28/navigation-item/artifacts/visual-core-contact.png",
+      "test-results/ui-review/2026-11-28/navigation-item/run-v1-results.json",
+      "test-results/ui-review/2026-11-28/navigation-item/corrected-v1-results.json",
+      "test-results/ui-review/2026-11-28/navigation-item/harness-v1.tsx"
+    ],
+    "reviewNote": "All3 engines intrinsic-div role/Space control and native forwarding-button control pass; forwarding-div no role/EnterSpace0 plus explicitdisabled remainsTabstop/noariaDisabled/normalpaint although pointer callback correctly blocked. Root confirmed same INLINE nativeButton algorithm as Button at originalHEAD; no helper/module-sharing claim, no unsupported slot-control extrapolation."
+  },
+  "NavigationItem:NAVITEM-F02": {
+    "group": "expanded-rail-full-row-target",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: md3",
+      "area: a11y",
+      "component: navigation-rail"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/navigation-item/corrected-v1-results.json",
+      "test-results/ui-review/2026-11-28/navigation-item/supplement-v1-results.json",
+      "test-results/ui-review/2026-11-28/navigation-item/source-access-control.json"
+    ],
+    "reviewNote": "Independent preUI NI11 source conflict/target-vs-indicator distinction; actual short Account target outside-point verified within rail and beyond pill, LTRRTL pointer/touch all3, native/fullWidth controls via Rail owner. Exact same parent fit-content width policy, so merge Rail task. Documented local adaptation retained; no blanket minimum48/WCAG failure claim. Inline curation retains only independently attested viewed captures; omitted source images are not claimed separately inspected."
+  },
+  "Chip:CH-QA-001": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: chip"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/chip/images/firefox-hidden-proof-v2.png",
+      "test-results/ui-review/2026-11-28/chip/images/chromium-overview.png",
+      "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+      "test-results/ui-review/2026-11-28/chip/raw/final-support-v2-results.json",
+      "test-results/ui-review/2026-11-28/chip/raw/chromium-initial-ax.json"
+    ],
+    "reviewNote": "All3 active and passive hidden32px roots versus absent bare nativeDIV; actualAXTabmouseSpace exposure/callback. Same default author-display overrides nativehidden cascade mechanism, no consumer CSS. Merge common styling architecture, preserve leaf nativeform/fieldset/reset positive controls."
+  },
+  "Chip:CH-QA-002": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: chip",
+      "area: md3",
+      "area: a11y"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/chip/images/chromium-remove-hover-v2.png",
+      "test-results/ui-review/2026-11-28/chip/raw/investigation-v2-results.json",
+      "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+      "test-results/ui-review/2026-11-28/chip/source-access-control.json"
+    ],
+    "reviewNote": "Exactofficialspec/guideline/accessibility independent48x48 requirement distinguished from suggested88px overall width and WCAG24 minimum. Corrected same-owner0.5px grids exclude neighboring action contamination; actualmouse/touchboundary routing confirms33–34px delete region in short/long/removeonly and24pxshortprimary. Documented compactadaptation retained asMD3deviation, not unknownregression. Distinctfromcalendarweektrack andrailfullrow mechanisms."
+  },
+  "Chip:CH-QA-003": {
+    "evidence": [
+      "test-results/ui-review/2026-11-28/chip/raw/browser-results.json",
+      "test-results/ui-review/2026-11-28/chip/raw/chromium-initial-ax.json",
+      "test-results/ui-review/2026-11-28/chip/harness-v1.tsx"
+    ],
+    "nonvisualRationale": "This is a public slot-contract/documentation proposal. The native-button versus full primitive-replacement behavior is recorded in the linked event/AX consumer evidence; a screenshot of the ordinary remove face would not establish the replacement responsibility boundary.",
+    "disposition": "create",
+    "labels": [
+      "type: enhancement",
+      "priority: P3",
+      "status: needs discussion",
+      "component: chip",
+      "area: a11y"
+    ],
+    "reviewNote": "Intentional full interaction primitive replacement, unlike Button/NavigationItem polymorphic adapter. Nativebuttonslot works; simple span does not provide role/keys/disabled, but caller responsibility makes this a lowP3 contract/defensiveproposal, not confirmed supported-input defect. Do not merge with custom-component-nativeButton inference bug. Removed unrelated default-hover PNG from this nonvisual proposal; retain raw consumer/eventAX evidence. Inline curation retains only independently attested viewed captures; omitted source images are not claimed separately inspected."
+  },
+  "ChipSet:CS-F01": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/chip-set/artifacts/chromium-hidden.png",
+      "test-results/ui-review/2026-11-28/chip-set/results-v1.json",
+      "test-results/ui-review/2026-11-28/chip-set/results-v2.json",
+      "test-results/ui-review/2026-11-28/chip-set/harness-v2.tsx"
+    ],
+    "reviewNote": "All3 nativehidden forwarded toolbar displayflex48px/AX/clickfocus vsbarehiddenDIVnone. Exactdefaultdisplaycascade commonmechanism, no consumer override. Merge shared styling task; no own nativeform/reset API incorrectly imposed. Inline curation retains only independently attested viewed captures; omitted source images are not claimed separately inspected."
+  },
+  "ChipSet:CS-F02": {
+    "group": "inherited-direction-stale",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: a11y",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/chip-set/artifacts/chromium-live-inherited-rtl.png",
+      "test-results/ui-review/2026-11-28/chip-set/results-v2.json",
+      "test-results/ui-review/2026-11-28/chip-set/harness-v2.tsx",
+      "test-results/ui-review/2026-11-28/chip-set/report.md"
+    ],
+    "reviewNote": "Initialinventoryimmutable; parentlead/amendmentv1.1 before own live controls disclosed. All3 bothancestorchanges visual/nativeorderreactive butArrowwrongwrapAlpha→Delta versusexpectedGamma(skipdisabledBeta); freshstatic/liveexplicitcontrolsPASS. SourceexactsharedmountonlyuseInheritedDirection→DirectionProvider afterUI. Merge establishedhooklifecycle, notseparateChipSetkeyboardtask, no untestedothercallersadded. Inline curation retains only independently attested viewed captures; omitted source images are not claimed separately inspected."
+  },
+  "Toolbar:TB-F01": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P3",
+      "status: confirmed",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/toolbar/reserved-flow-measurements.png",
+      "test-results/ui-review/2026-11-28/toolbar/fab-expressive-native-contact.png",
+      "test-results/ui-review/2026-11-28/toolbar/reverify-chromium-native-poses.png",
+      "test-results/ui-review/2026-11-28/toolbar/reverify-firefox-native-poses.png",
+      "test-results/ui-review/2026-11-28/toolbar/reverify-webkit-native-poses.png",
+      "test-results/ui-review/2026-11-28/toolbar/fab-expressive-collapse.json",
+      "test-results/ui-review/2026-11-28/toolbar/motion-v2-analysis.json",
+      "test-results/ui-review/2026-11-28/toolbar/reverify-v1-results.json"
+    ],
+    "reviewNote": "All3 actual pairedFAB/root/sentinel normalexpressive peaks82.22vs80reserved andneighbor2.22px; sourceexplicitoutermaximumcrossaxisreservation. OWN100ms cadence max53/15/27 adequate/nativereviewed; standard~0.03/reduced0controls. Allowvisualfreeedgespringovershoot; defectpropagatingtoflowpromise, notglobalovershootban/formalCLS/performance. Keep distinct from sheetedgecoverage and ButtonGroup flexnormalization."
+  },
+  "Toolbar:TB-F02": {
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling",
+      "area: a11y"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/toolbar/vertical-boundary-chromium-160.png",
+      "test-results/ui-review/2026-11-28/toolbar/vertical-boundary-firefox-160.png",
+      "test-results/ui-review/2026-11-28/toolbar/vertical-boundary-webkit-160.png",
+      "test-results/ui-review/2026-11-28/toolbar/vertical-boundary-v1-results.json",
+      "test-results/ui-review/2026-11-28/toolbar/layout-6.png"
+    ],
+    "reviewNote": "OriginalpreUIverticalcontainedparent/local-scroll invariants. Supportedabsolute180x160pane fits48target+padding+externalmargins; outer112capped butsurface220client=scrollHeightno scroll, EndfocusThreeoutsideparent/centerhitfalseall3. Sourceexplicitconstrainedverticallocalscrollpromise; ordinary4IconButtonsexcludeButtonlabels/Overflowmechanism. Actualinnergeometryandinputreachability confirmed, notouterBCRonly."
+  },
+  "ToolbarOverflow:TO-F01": {
+    "group": "native-hidden-styling",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/toolbar-overflow/chromium-hidden.png",
+      "test-results/ui-review/2026-11-28/toolbar-overflow/cross-browser-results.json",
+      "test-results/ui-review/2026-11-28/toolbar-overflow/hidden-keyboard-results.json",
+      "test-results/ui-review/2026-11-28/toolbar-overflow/harness-v2.tsx"
+    ],
+    "reviewNote": "All3 hidden250x48defaultdisplayflex pointeractionpositive vsbarenativehiddenDIVzero; ChrFFactualTabenters, WKTabskipplatformdifferenceexplicitpointerstillactivates. Sameauthor-displaycascade, nofalseall-engineTabclaim. Mergearchitecture nativehidden actualroot, notallToolbar(parenthiddenPASS)."
+  },
+  "ToolbarOverflow:TO-F02": {
+    "group": "menu-ancestor-click-duplication",
+    "evidenceCaptions": {
+      "test-results/ui-review/2026-11-28/toolbar-overflow/event-count-summary.png": "Diagnostic summary of same-native-event callback logs in three engines; this is a data visualization, not a product screenshot."
+    },
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "component: menu"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/toolbar-overflow/event-count-summary.png",
+      "test-results/ui-review/2026-11-28/toolbar-overflow/event-controls-v2-results.json",
+      "test-results/ui-review/2026-11-28/toolbar-overflow/events-v2.tsx",
+      "test-results/ui-review/2026-11-28/toolbar-overflow/investigation-v2-results.json"
+    ],
+    "reviewNote": "Stableaction/nonrerender counts andsameNativeEventidentity/time all3: authoredactiononce whileOverflowroot/ancestor2, barepublicMenuancestor2, sameThemeHostbareReactportal1. CredibleordinaryReactpropagationcontract confirmed; exactsharedrouting/upstreamcauseUnknown. OneMenu+Overflow task, not2issues. Do not merge MSub repeatedhover cancellation policy absentprovencommoncause; actioncallbacksnotduplicated."
+  },
+  "DateField:DateField-F01": {
+    "group": "date-entry-cancelled-reset",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-field/reset-discrimination-before.png",
+      "test-results/ui-review/2026-11-28/date-field/reset-discrimination-after.png",
+      "test-results/ui-review/2026-11-28/date-field/reset-discrimination-chromium-capture.json",
+      "test-results/ui-review/2026-11-28/date-field/reset-discrimination-chromium-react.json",
+      "test-results/ui-review/2026-11-28/date-field/reset-discrimination-firefox-capture.json",
+      "test-results/ui-review/2026-11-28/date-field/reset-discrimination-firefox-react.json",
+      "test-results/ui-review/2026-11-28/date-field/reset-discrimination-webkit-capture.json",
+      "test-results/ui-review/2026-11-28/date-field/reset-discrimination-webkit-react.json",
+      "test-results/ui-review/2026-11-28/date-field/reset-native.json",
+      "test-results/ui-review/2026-11-28/date-field/followup.json"
+    ],
+    "reviewNote": "Trusted final-defaultPrevented true/capture andReact all3, nativecancelcontrol also retained, editedUI+ISO restoreddefault whilebareinputretainsedit; normalresetandcontrolledownershippositive. Rootsourceconfirmed DateEntry synchronousresetlistener takesNOevent/check andDateField onResetrestoresdefault. DistinctfromSearch trustedlate-microtaskrace whosecapturecasePASSES andfromnormalnative-reset modeldivergence. FutureRange/Picker ownproofwilljoin exactDateEntrytask."
+  },
+  "DateField:DateField-P01": {
+    "group": "date-entry-unmasked-input",
+    "disposition": "create",
+    "labels": [
+      "type: enhancement",
+      "priority: P3",
+      "status: needs discussion",
+      "area: a11y"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-field/storybook-entry.png",
+      "test-results/ui-review/2026-11-28/date-field/paste.json",
+      "test-results/ui-review/2026-11-28/date-field/execution.json",
+      "test-results/ui-review/2026-11-28/date-field/source-access-control.json",
+      "test-results/ui-review/2026-11-28/date-field/initial-inventory.md"
+    ],
+    "reviewNote": "ActualChromiumlocale nativepaste dash/dot/space invalid versusacceptedslash/digits andimmediatesectionmask; exactaccessibleMD3guidancepost-entryformat/no-mask/tolerantpunctuation versusexplicitdocumentedwebadaptation. LowP3 optionalAPIproposal, notsurpriseregression/nomeasuredAT-harm. Potentialdatefamilyintegrationonlyafterownactualproof."
+  },
+  "DateRangeField:DRF-001": {
+    "group": "date-entry-cancelled-reset",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-range-field/cancel-reset-comparison.png",
+      "test-results/ui-review/2026-11-28/date-range-field/final-controls-v3.json",
+      "test-results/ui-review/2026-11-28/date-range-field/functional-v1.json",
+      "test-results/ui-review/2026-11-28/date-range-field/harness-v3.tsx"
+    ],
+    "reviewNote": "Bothsingle/multi publicuncontrolleddefaults losevalid/invaliddraft/raw+ISOontrustedresetcancel; same-formnativecomparatorsretainedit, finalnativeeventtrueprevented+trusted. Capture/native/Reactcontrols and3engineconfirmation retained; originalmicrotasknotfinaloraclecorrectedv3, nohiddenfailure. ExactsameDateEntry noevent/check synchronousresetmechanism asDateField, onecommon task."
+  },
+  "DateRangeField:DRF-002": {
+    "group": "field-focused-error-palette",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-range-field/focused-invalid-range-v2.png",
+      "test-results/ui-review/2026-11-28/date-range-field/blurred-invalid-range-v2.png",
+      "test-results/ui-review/2026-11-28/date-range-field/focused-error-v2.json",
+      "test-results/ui-review/2026-11-28/date-range-field/amendments.md"
+    ],
+    "reviewNote": "TargetedCHROMIUMlightoutlinedreversedrange actualprimaryfocus/errorblur/helpererror withresolvedconsumerreference andpinnedAndroidXErrorFocus tokens. PostobsDRFV2beforefreshv2rerun. ExactTextFieldfocus-selectorprecedence alreadyindependentlyconfirmed; mergeprimarymedium/P2 preservingownrawlow/P2 andnewengine/variantlimits."
+  },
+  "DateRangeField:DRF-003": {
+    "group": "date-entry-unmasked-input",
+    "disposition": "create",
+    "labels": [
+      "type: enhancement",
+      "priority: P3",
+      "status: needs discussion",
+      "area: a11y"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-range-field/native-motion-contact.png",
+      "test-results/ui-review/2026-11-28/date-range-field/final-controls-v3.json",
+      "test-results/ui-review/2026-11-28/date-range-field/source-access-control.json"
+    ],
+    "reviewNote": "SameexplicitsectionmaskAPI/nooptout vsaccessibleMD3postentryformattingrecommendation sourceconflict, actualRangeFieldtyping/nativeframes. LowP3optionalcapability notregression/nomeasuredAT-harm. CombineoneDateEntry mode design task withDateField, preservebothrangeendpoints/formscope."
+  },
+  "DateRangeField:DRF-004": {
+    "group": "field-label-placeholder-focus-overlap",
+    "disposition": "create",
+    "labels": [
+      "type: maintenance",
+      "priority: P3",
+      "status: needs verification",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-range-field/focus-comparison-contact.png",
+      "test-results/ui-review/2026-11-28/date-range-field/focus-comparison-v1.json",
+      "test-results/ui-review/2026-11-28/date-range-field/focus-comparison-motion.json",
+      "test-results/ui-review/2026-11-28/date-range-field/native-motion-contact.png"
+    ],
+    "reviewNote": "CleanrealclockChromiumnativeframes repeatbriefglyphoverlap inRangeField ANDpublicTextFieldplaceholderconsumer. ComparatorisPUBLICTextField, NOTbareunadornedHTMLinput. Motionrectsadequatecannotdefineglyphreadabilitypermission/duration, soINVlowP3/notconfirmedbug. Keepseparatesettledwideprefixoverlap andmaskoptionalAPIproposal; needsindependenttemporaldesignoracle."
+  },
+  "DatePicker:DPK-F01": {
+    "group": "date-entry-cancelled-reset",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-picker/audit-v2.json",
+      "test-results/ui-review/2026-11-28/date-picker/cross-browser-v2.json",
+      "test-results/ui-review/2026-11-28/date-picker/cancelled-reset-after.png",
+      "test-results/ui-review/2026-11-28/date-picker/harness-v2.tsx"
+    ],
+    "reviewNote": "ActualaccepteduncontrolleddefaultValue/name form path UI+ISOresetdespitefinaltrustedprevented; barecomparatorretains. React/nativebubble/captureCHROMIUM; nativecancelFFWK actualconfirmed, nofullphaseengineCartesianclaim. SameDateEntry synchronousevent-ignorantlistener/pickerstate.reset, mergeonefamily task."
+  },
+  "DatePicker:DPK-F02": {
+    "group": "date-picker-calendar-fit",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: md3",
+      "area: a11y",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-picker/compact-320-targets.png",
+      "test-results/ui-review/2026-11-28/date-picker/cross-compact-contact.png",
+      "test-results/ui-review/2026-11-28/date-picker/followup-v2.json",
+      "test-results/ui-review/2026-11-28/date-picker/final-checks.json",
+      "test-results/ui-review/2026-11-28/date-picker/compact.png"
+    ],
+    "reviewNote": "OwnpreUIfull360calendar/48target/fallback expectation; all3actual320x700viewport272calendar/day35.42 uniquehit33–38.5 and40circlesoverlap. Chromiumwidth359/360/376andfullscreen320controls. Differentfromstandaloneweek-number42pxtrackcause: wrapperfitpolicyheightonlyletsunrequestedcompression. Footer40BCRallegationCLOSEDbyactual48.5hit/outsideBCRactivation, notbundledfalseissue. NoWCAG24minimumclaim."
+  },
+  "DatePicker:DPK-F03": {
+    "group": "menu-late-callback-container",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-picker/container-early.png",
+      "test-results/ui-review/2026-11-28/date-picker/container-late.png",
+      "test-results/ui-review/2026-11-28/date-picker/followup-v2.json",
+      "test-results/ui-review/2026-11-28/date-picker/final-checks.json",
+      "test-results/ui-review/2026-11-28/date-picker/harness-v3.tsx"
+    ],
+    "reviewNote": "TargetedCHROMIUMMODALearlyhostbeforePickerMount dark/insidePASS vsstablelatehostcommittedbeforefirst/reopen light/outsideFAIL; invalidoriginalsamecommitcontrolretainedandcorrected, originalimagepathreuseddisclosednotclaimedretained. RootSOURCEverifiedDialogdirectlyusePortalContainer(container)withoutopen; exactsame resolveromission, DatePickerforwardsacceptedcallback. OtherDatePickerengines/variantsnotnewlyhost-tested. Mergearchitecture portal task; no standaloneDialoghostmatrixclaim."
+  },
+  "DateRangePicker:DRP-F01": {
+    "group": "date-entry-cancelled-reset",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-range-picker/cancelled-reset.png",
+      "test-results/ui-review/2026-11-28/date-range-picker/audit-v1-results.json",
+      "test-results/ui-review/2026-11-28/date-range-picker/followup-v1-results.json"
+    ],
+    "reviewNote": "ValidISOeditcancelresetChromium/WebKit; Firefoxalsochangeseditedrawafterpreventedtrustedreset butunfocusedfillcreatesinvalidsuffix, sodonotclaimvalidISOeditFF. Sameformbareinput/finalflags/noonChangeAccept/normalandcontrolledpositive. ExactDateEntryevent-ignorantresetmechanism actualpublicRangePickerpath, mergeonefamilytaskwithqualifiedengine/edit scope."
+  },
+  "DateRangePicker:DRP-F02": {
+    "group": "date-picker-calendar-fit",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed",
+      "area: md3",
+      "area: a11y",
+      "area: styling"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-range-picker/narrow-320-effective-targets.png",
+      "test-results/ui-review/2026-11-28/date-range-picker/touch-320-narrow-target.png",
+      "test-results/ui-review/2026-11-28/date-range-picker/followup-v1-results.json",
+      "test-results/ui-review/2026-11-28/date-range-picker/evidence-v1.json",
+      "test-results/ui-review/2026-11-28/date-range-picker/responsive-320x480.png"
+    ],
+    "reviewNote": "ExactNEWRange320/360/390narrowBCR+0.5same-ownerhit/touchcontrols CHROMIUMONLY(readscripts); othercoreenginesnotnewlytargettested. Fullscreen320monthgrid296/day42.28 unique42–43 versus48positive360/390, noRangecircle-overlapclaim. SameactualsharedDatePickerPanel/usePickerMediaheight-onlymodalfit asDatePicker, accountingdifferentgutter/fullscreen sizes. Mergefitpolicy, preserveprimaryspecdeviationcategory/rawRangea11ycategory."
+  },
+  "DateRangePicker:DRP-F03": {
+    "group": "menu-late-callback-container",
+    "disposition": "create",
+    "labels": [
+      "type: bug",
+      "priority: P2",
+      "status: confirmed"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-range-picker/container-static-comparison.png",
+      "test-results/ui-review/2026-11-28/date-range-picker/container-late-comparison.png",
+      "test-results/ui-review/2026-11-28/date-range-picker/followup-v1-results.json",
+      "test-results/ui-review/2026-11-28/date-range-picker/discriminate-v1-results.json",
+      "test-results/ui-review/2026-11-28/date-range-picker/evidence-v1.json"
+    ],
+    "reviewNote": "Staticpre-existingcallbackdarkhostpositiveall3; exactdynamiccommittedlatefirst/reopencomparisonCHROMIUMONLY(readfollowup/evidence scripts). Later-siblinginitialrefisvalidlatecasebutnotearlycontrol. Actualmodalancestry/colorssourceDialogcallbackomitsopen, sharedportalresolverexact. Mergeexistingtaskwithoutall3lateclaim; defaultdockedadditionalregressionnotassumedexecuted."
+  },
+  "DateRangePicker:DRP-P01": {
+    "group": "date-entry-unmasked-input",
+    "disposition": "create",
+    "labels": [
+      "type: feature",
+      "priority: P3",
+      "status: needs discussion",
+      "area: a11y"
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/date-range-picker/incomplete-multi-input.png",
+      "test-results/ui-review/2026-11-28/date-range-picker/discriminate-v1-results.json",
+      "test-results/ui-review/2026-11-28/date-range-picker/initial-inventory.md",
+      "test-results/ui-review/2026-11-28/date-range-picker/source-access-control.json"
+    ],
+    "reviewNote": "Mandatorynative-sectionmask actualRangePickerentry/APIversusofficialpostentry/no-mask guidance; optionalunmasked/tolerant mode proposal, notregression/measuredAT-harm. Sameentry-mode design asDateField/DateRangeField; rawmissing-featurecategoryretained whileconsolidatedprimaryimprovementcategorychosen, noextraTaskforclassificationdifference."
+  }
+}

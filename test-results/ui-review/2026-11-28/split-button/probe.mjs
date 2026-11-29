@@ -1,0 +1,12 @@
+import {chromium} from '@playwright/test';
+import fs from 'node:fs/promises';
+const base=new URL('.',import.meta.url).pathname;
+const browser=await chromium.launch();const page=await browser.newPage({viewport:{width:1000,height:820}});
+const logs=[];page.on('console',m=>logs.push({type:m.type(),text:m.text()}));page.on('pageerror',e=>logs.push({type:'pageerror',text:e.message}));
+await page.goto('http://127.0.0.1:6106/iframe.html?id=components-splitbutton--playground&viewMode=story');await page.getByRole('button',{name:'More send options'}).waitFor();
+await page.screenshot({path:base+'storybook-default.png'});
+await page.getByRole('button',{name:'More send options'}).click();await page.waitForTimeout(600);await page.screenshot({path:base+'storybook-open.png'});
+const start=new Date().toISOString();await page.goto('http://127.0.0.1:6206/test-results/ui-review/2026-11-28/split-button/harness.html');await page.locator('[data-harness-version="split-v1"]').waitFor();
+await page.screenshot({path:base+'harness-default.png'});
+console.log(JSON.stringify({version:browser.version(),firstUiCheckAt:start,text:await page.locator('main').innerText(),buttons:await page.locator('[data-testid=target]').evaluate(e=>({html:e.outerHTML,box:e.getBoundingClientRect().toJSON()})),logs},null,2));
+await fs.writeFile(base+'probe.json',JSON.stringify({version:browser.version(),firstHarnessCheckAt:start,logs},null,2));await browser.close();

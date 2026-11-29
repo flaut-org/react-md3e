@@ -1,0 +1,50 @@
+{
+  "engines": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "os": "darwin",
+      "arch": "arm64"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "os": "darwin",
+      "arch": "arm64"
+    }
+  ],
+  "checks": 92,
+  "failures": [
+    {
+      "engine": "chromium",
+      "id": "CA-S01-hidden"
+    },
+    {
+      "engine": "chromium",
+      "id": "CA-S01-hidden-activation"
+    },
+    {
+      "engine": "firefox",
+      "id": "CA-S01-hidden"
+    },
+    {
+      "engine": "firefox",
+      "id": "CA-S01-hidden-activation"
+    },
+    {
+      "engine": "webkit",
+      "id": "CA-S01-hidden"
+    },
+    {
+      "engine": "webkit",
+      "id": "CA-S01-hidden-activation"
+    }
+  ],
+  "errors": []
+}

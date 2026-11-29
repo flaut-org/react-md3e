@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MenuDivider independent QA</title>
+    <style>
+      body { margin: 0; font-family: Roboto, sans-serif; }
+      button, input { font: inherit; }
+      button { padding: 8px 12px; }
+      main { padding: 20px; }
+      .native-surface { width: 160px; padding: 4px; background: #f7f2fa; color: #1d1b20; }
+      .controls { display: flex; gap: 12px; flex-wrap: wrap; margin-block: 12px; }
+      .forced-control { background: rgb(20, 180, 90); color: rgb(90, 10, 200); padding: 4px; }
+      .forced-none { forced-color-adjust: none; }
+    </style>
+  </head>
+  <body><div id="root"></div><script type="module" src="./harness-v1.tsx"></script></body>
+</html>

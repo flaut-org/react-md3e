@@ -1,0 +1,57 @@
+{
+  "savedAt": "2026-11-28T23:03:17.354Z",
+  "finding": {
+    "id": "TF-F06",
+    "component": "TextField",
+    "title": "TextField icon insets and text gaps differ from official MD3 measurements",
+    "category": "specification deviation",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "confirmed",
+    "description": "Fresh default filled/outlined fields with24px decorative leading/trailing icons measure16px from container edge to icon and12px from icon to input in all3 engines. Current official MD3 measurement tables specify12dp icon-side padding and16dp icon/text spacing. The net text offset happens to match, which can hide the4px icon-position mismatch. The repository states generic16px insets but supplies no icon-specific adaptation rationale; this finding preserves that source conflict rather than silently redefining the original web-contract oracle.",
+    "steps": [
+      "Render default filled and outlined TextField with24px decorative SVG startAdornment and endAdornment; no custom CSS.",
+      "Measure actual container, SVG and native input rectangles.",
+      "Compare icon-specific official TextField measurement table against source-delta-control.json and viewed source-delta screenshots."
+    ],
+    "expected": "For default MD3 icon anatomy, use12px icon-side insets and16px icon/text gaps under the existing dp→CSSpx web adaptation, or document an explicit justified platform deviation before claiming those measurements conform.",
+    "actual": "Both variants in Chromium/Firefox/WebKit use16px edge insets and12px gaps;24px icons and56px field height are correct in the measured fixture.",
+    "environment": "Original HEAD 7d51532e4ab8785c9ccca063079a47de7272f435; macOS27, Playwright1.64.1, Chromium156.0.8078.4/Firefox157.0/WebKit27.2, light default ThemeProvider, no caller input display/color overrides. Fresh immutable marker/hash-controlled fixtures. Native controls tested at1100×900; source geometry1000×800, error focus900×500; reduced motion used to isolate endpoint semantics. Not physical AT/iOS.",
+    "invariantIds": [
+      "TF-SOURCE-ICON-01"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/text-fields/specs",
+        "note": "Loaded actual official measurement sections for both variants, not just the JS shell."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/text-field.md",
+        "note": "Public appearance notes state generic16px insets; the conflict is retained, no explicit icon-spacing adaptation rationale found."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/text-field/chromium-source-delta.png",
+      "test-results/ui-review/2026-11-28/text-field/firefox-source-delta.png",
+      "test-results/ui-review/2026-11-28/text-field/webkit-source-delta.png",
+      "test-results/ui-review/2026-11-28/text-field/source-delta-control.json",
+      "test-results/ui-review/2026-11-28/text-field/source-access-control.json",
+      "test-results/ui-review/2026-11-28/text-field/source-delta-20261129.tsx"
+    ],
+    "rootCause": "textFieldContainer uses fixed paddingInline16 and gap12 for icon and icon-free fields alike. Actual measured icon position differs while total52px input offset remains unchanged.",
+    "suggestedSolution": "Apply icon-aware MD3 spacing or deliberately document and justify a web adaptation. Keep text-prefix intrinsic-width layout and label motion independent of a blanket icon offset.",
+    "acceptanceCriteria": [
+      "Default leading/trailing24px icon measurements match the chosen documented12/16 contract in both variants within1CSSpx rounding.",
+      "Icon-free16px insets and56px default field height remain correct.",
+      "Review prefix-label, narrow, RTL and enlarged typography behavior after spacing changes."
+    ],
+    "regressionRecommendations": [
+      "Assert icon edge and icon/text gaps separately; equal total input offset is insufficient.",
+      "Retain viewed fresh3-engine geometry evidence and link the exact official measurement section."
+    ],
+    "affectedComponents": [
+      "TextField"
+    ]
+  },
+  "reason": "Preserve original confirmed numerical source-deviation classification before explicitly separating measured difference from unresolved intentional web-layout adaptation decision."
+}

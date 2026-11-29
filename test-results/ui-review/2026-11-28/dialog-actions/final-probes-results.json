@@ -1,0 +1,262 @@
+{
+  "at": "2026-11-28T23:32:25.536Z",
+  "interrupted": [
+    {
+      "reducedMotion": "no-preference",
+      "runningBeforeClick": 2,
+      "popupRemaining": 0,
+      "events": [
+        {
+          "type": "overlay-cancel"
+        }
+      ],
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 2
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 2
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 2
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 20.19999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "reducedMotion": "reduce",
+      "runningBeforeClick": 0,
+      "popupRemaining": 0,
+      "events": [
+        {
+          "type": "overlay-cancel"
+        }
+      ],
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 1
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 1
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 1
+          }
+        ],
+        "insufficient": [
+          {
+            "rule": "actions-in-popup",
+            "samples": 1
+          },
+          {
+            "rule": "cancel-in-actions",
+            "samples": 1
+          },
+          {
+            "rule": "confirm-in-actions",
+            "samples": 1
+          }
+        ],
+        "maxFrameGapMs": 21,
+        "truncated": false,
+        "samplingAdequate": false
+      }
+    }
+  ],
+  "nativeVideos": [
+    {
+      "name": "chromium-no-preference",
+      "original": "videos/page@31a2921010ce54d022c4023bcf88188c.webm",
+      "duration": 7.2,
+      "decodedFrames": 16,
+      "times": [
+        0.001,
+        0.081,
+        0.161,
+        0.241,
+        0.321,
+        0.401,
+        0.48100000000000004,
+        0.561,
+        0.641,
+        0.721,
+        0.8009999999999999,
+        0.8809999999999999,
+        0.9609999999999999,
+        1.041,
+        1.121,
+        1.201
+      ],
+      "contactSheet": "chromium-no-preference-native-contact.png"
+    },
+    {
+      "name": "chromium-reduce",
+      "original": "videos/page@5d2b0bc2b9f73c1004cfaeb794c72e32.webm",
+      "duration": 5.16,
+      "decodedFrames": 16,
+      "times": [
+        0.001,
+        0.081,
+        0.161,
+        0.241,
+        0.321,
+        0.401,
+        0.48100000000000004,
+        0.561,
+        0.641,
+        0.721,
+        0.8009999999999999,
+        0.8809999999999999,
+        0.9609999999999999,
+        1.041,
+        1.121,
+        1.201
+      ],
+      "contactSheet": "chromium-reduce-native-contact.png"
+    },
+    {
+      "name": "firefox-no-preference",
+      "original": "videos/page@55766f95200e328847c0745169b7612d.webm",
+      "duration": 9.08,
+      "decodedFrames": 16,
+      "times": [
+        0.001,
+        0.081,
+        0.161,
+        0.241,
+        0.321,
+        0.401,
+        0.48100000000000004,
+        0.561,
+        0.641,
+        0.721,
+        0.8009999999999999,
+        0.8809999999999999,
+        0.9609999999999999,
+        1.041,
+        1.121,
+        1.201
+      ],
+      "contactSheet": "firefox-no-preference-native-contact.png"
+    },
+    {
+      "name": "firefox-reduce",
+      "original": "videos/page@1e0d2d0100c81c4cf21edbcb1e69fbb3.webm",
+      "duration": 5.88,
+      "decodedFrames": 16,
+      "times": [
+        0.001,
+        0.081,
+        0.161,
+        0.241,
+        0.321,
+        0.401,
+        0.48100000000000004,
+        0.561,
+        0.641,
+        0.721,
+        0.8009999999999999,
+        0.8809999999999999,
+        0.9609999999999999,
+        1.041,
+        1.121,
+        1.201
+      ],
+      "contactSheet": "firefox-reduce-native-contact.png"
+    },
+    {
+      "name": "webkit-no-preference",
+      "original": "videos/page@056c6305937900f199a3881449809556.webm",
+      "duration": 9,
+      "decodedFrames": 16,
+      "times": [
+        0.001,
+        0.081,
+        0.161,
+        0.241,
+        0.321,
+        0.401,
+        0.48100000000000004,
+        0.561,
+        0.641,
+        0.721,
+        0.8009999999999999,
+        0.8809999999999999,
+        0.9609999999999999,
+        1.041,
+        1.121,
+        1.201
+      ],
+      "contactSheet": "webkit-no-preference-native-contact.png"
+    },
+    {
+      "name": "webkit-reduce",
+      "original": "videos/page@2eabd5baccec2255020d099862fb4d89.webm",
+      "duration": 6,
+      "decodedFrames": 16,
+      "times": [
+        0.001,
+        0.081,
+        0.161,
+        0.241,
+        0.321,
+        0.401,
+        0.48100000000000004,
+        0.561,
+        0.641,
+        0.721,
+        0.8009999999999999,
+        0.8809999999999999,
+        0.9609999999999999,
+        1.041,
+        1.121,
+        1.201
+      ],
+      "contactSheet": "webkit-reduce-native-contact.png"
+    }
+  ],
+  "hidden": {
+    "activation": "Hidden action activations: 1",
+    "actionRect": {
+      "x": 33,
+      "y": 197.75,
+      "width": 934,
+      "height": 45,
+      "top": 197.75,
+      "right": 967,
+      "bottom": 242.75,
+      "left": 33
+    },
+    "bareRect": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "hiddenValue": true
+  },
+  "wrapperPaddingClick": [
+    {
+      "type": "bubble",
+      "target": "event-actions"
+    }
+  ]
+}

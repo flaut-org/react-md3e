@@ -1,0 +1,692 @@
+[
+  {
+    "id": "BG-QA-001",
+    "component": "ButtonGroup",
+    "environment": {
+      "os": "macOS 27.2.1 (26B131)",
+      "architecture": "arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "engine": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "engine": "firefox",
+          "version": "157.0"
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "viewport": "1280x1100, 1000x900, 800x600/650, 640x650, 320x700/720; DPR1",
+      "builtPackage": "@flaut-travel/react-md3e@1.0.0-alpha.3",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "input": "real browser keyboard/mouse and emulated touch; no physical device"
+    },
+    "confidence": "confirmed",
+    "affectedComponents": [
+      "ButtonGroup"
+    ],
+    "title": "ButtonGroup overrides the native hidden state and leaves hidden actions interactive",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "description": "The accepted native div hidden prop is forwarded but the group display rule makes the group visible. A fresh Tab path reaches its child and the child can change selection. Equivalent bare hidden div content remains unrendered. Reproduced independently in all three engines and both visibility and actual interaction were examined.",
+    "steps": [
+      "Render <ButtonGroup aria-label=\"Hidden group\" hidden> with a ButtonGroupButton.",
+      "Render an equivalent bare <div hidden><button>…</button></div>.",
+      "Tab from the preceding text input and activate the grouped action, or click it."
+    ],
+    "expected": "The hidden group and its actions are not rendered or sequentially focusable, matching the accepted native div attribute.",
+    "actual": "Group hidden=true, computed display=inline-flex, one client rectangle; bare hidden div display=none with zero rectangles. Focus becomes hidden-child and aria-pressed changes false→true.",
+    "invariantIds": [
+      "BG-N10",
+      "BG-I8"
+    ],
+    "sources": [
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "HTML hidden state; accessed2026-11-29."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/button-group.md",
+        "note": "Local checkout read at audited HEAD; remote permalink not separately fetched. Native div props/ref are supported."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-native-hidden-form.png",
+      "test-results/ui-review/2026-11-28/button-group/browser-results.json",
+      "test-results/ui-review/2026-11-28/button-group/investigation-results.json"
+    ],
+    "rootCause": "Group root class sets display:inline-flex (or flex for fullWidth) without a hidden-state override, taking precedence over the native UA display:none rule.",
+    "suggestedSolution": "Honor hidden in both selection and ordinary-action roots without requiring consumer CSS.",
+    "acceptanceCriteria": [
+      "hidden groups have no rendered boxes or reachable descendants in Chromium, Firefox and WebKit.",
+      "Native hidden=false and dynamically toggled visibility still render the ordinary group.",
+      "Compare actual focus and activation with equivalent bare div controls."
+    ],
+    "regressionRecommendations": [
+      "Add a group-level native hidden regression with Tab and actual activation; do not test attribute presence alone."
+    ]
+  },
+  {
+    "id": "BG-QA-002",
+    "component": "ButtonGroup",
+    "environment": {
+      "os": "macOS 27.2.1 (26B131)",
+      "architecture": "arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "engine": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "engine": "firefox",
+          "version": "157.0"
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "viewport": "1280x1100, 1000x900, 800x600/650, 640x650, 320x700/720; DPR1",
+      "builtPackage": "@flaut-travel/react-md3e@1.0.0-alpha.3",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "input": "real browser keyboard/mouse and emulated touch; no physical device"
+    },
+    "confidence": "confirmed",
+    "affectedComponents": [
+      "ButtonGroup",
+      "ButtonGroupButton",
+      "Button"
+    ],
+    "title": "Full-width ButtonGroup can make a label unreadable while the labels fit the available row",
+    "category": "visual defect",
+    "severity": "medium",
+    "priority": "P2",
+    "description": "A derived readability failure in a640px full-width connected group: equal zero-basis allocation gives every child212px, so the246.9 px first label extends~17.45 px outside each side of its surface. Selected light text becomes unreadable outside its dark surface and neighboring paint obscures the overhang. The aggregate intrinsic Button row needs only~506 px. Matching selected212px ordinary Button controls reproduce the constrained-label mechanism; group allocation exposes it without consumer width overrides. Public fullWidth does not explicitly promise content-aware allocation, and MD3 permits fixed/flexible widths, so content-aware distribution is a proposed mitigation rather than a claimed missing prop guarantee.",
+    "steps": [
+      "Open harness-v6.html?long=true&longControl=true&width=640.",
+      "Compare the selected first grouped label against the intrinsic-width row and matching selected212px ordinary Button controls.",
+      "Compare the same640px content-aware flexible row."
+    ],
+    "expected": "Labels remain visually understandable, with a usable fallback if a documented equal-width policy requires truncation. A flexible row with enough aggregate room should not silently lose meaningful label text.",
+    "actual": "The first grouped button is212px; its text range is246.90–246.98 px and overhang is17.45–17.50 px per side. CSS overflow is visible, so this is text escaping its colored/hit surface rather than a confirmed CSS overflow:hidden rule. The content-aware row allocates~326/153/158 px and preserves all labels.",
+    "invariantIds": [
+      "BG-L3",
+      "BG-V9"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/button-groups/guidelines",
+        "note": "Accessible current web guidance allows variable/fixed/flexible widths and consumer adaptation; no automatic text-fit API is inferred."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/button-group.md",
+        "note": "Local checkout read at audited HEAD; remote permalink not separately fetched. fullWidth and Button child props; no documented equal-width/clipping policy."
+      },
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+        "note": "A label must communicate the action; general readability rationale, not a literal content-allocation formula."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-label-selected-control.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-long-label-control.png",
+      "test-results/ui-review/2026-11-28/button-group/label-selected-control.json",
+      "test-results/ui-review/2026-11-28/button-group/label-allocation-control.json",
+      "test-results/ui-review/2026-11-28/button-group/label-flex-control.json",
+      "test-results/ui-review/2026-11-28/button-group/investigation-results.json"
+    ],
+    "rootCause": "Group children use flex:1 1 0 and min-inline-size48px, ignoring intrinsic label widths. The shared Button label can then overflow its surface without a visible full-label fallback. Early nonmatching-color control interpretations were corrected and retained.",
+    "suggestedSolution": "Preserve label readability through content-aware allocation, meaningful minimums or an explicit truncation/full-label affordance; document any equal-width policy. Consolidate shared constrained-Button behavior with the Button owner.",
+    "acceptanceCriteria": [
+      "The demonstrated640px group keeps every full label visible or provides an intentional discoverable fallback without text painting unreadably beyond the surface.",
+      "Preserve the intended connected alignment, keyboard names and selection.",
+      "Retain native/same-width/selected controls so root allocation and shared label presentation remain causally separated."
+    ],
+    "regressionRecommendations": [
+      "Add localized asymmetric-label group geometry and viewed image evidence; assert actual text ranges/paint context, not outer group width alone."
+    ]
+  },
+  {
+    "id": "BG-QA-003",
+    "component": "ButtonGroup",
+    "environment": {
+      "os": "macOS 27.2.1 (26B131)",
+      "architecture": "arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "engine": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "engine": "firefox",
+          "version": "157.0"
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "viewport": "1280x1100, 1000x900, 800x600/650, 640x650, 320x700/720; DPR1",
+      "builtPackage": "@flaut-travel/react-md3e@1.0.0-alpha.3",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "input": "real browser keyboard/mouse and emulated touch; no physical device"
+    },
+    "confidence": "confirmed",
+    "affectedComponents": [
+      "ButtonGroup"
+    ],
+    "title": "Pressing a middle standard button resizes a nonadjacent button",
+    "category": "visual defect",
+    "severity": "low",
+    "priority": "P3",
+    "description": "In a four-button standard group, pressing the second child changes the fourth child width despite the documented direct-neighbor interaction. All three engines show the redistribution in normal expressive, normal standard and reduced motion. The root, outside sentinel, gaps and text containment otherwise satisfy the retained contract.",
+    "steps": [
+      "Open harness.html?variant=standard&count=4&width=640.",
+      "Press and hold the second button.",
+      "Measure the fourth button while the press settles and during release."
+    ],
+    "expected": "The active and directly adjacent buttons redistribute width; a nonadjacent fourth button retains its width within0.5CSS px. Expressive overshoot remains allowed for affected surfaces inside the group.",
+    "actual": "Fourth child starts151px, peaks161.45–161.47 px in expressive motion, reaches160.5 px in standard motion and160.48 px with reduced motion. Shared paired-rectangle assertions fail only nonadjacent-d-width. Max observed excess10.47 px, with adequate sampling and no truncation.",
+    "invariantIds": [
+      "BG-M4"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/button-groups/specs",
+        "note": "Current official standard interaction affects the active button and directly adjacent buttons."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/androidx/androidx/160825094a81825468a95b115bfb1b541e549856/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/ButtonGroup.kt",
+        "note": "Pinned revision160825094a81825468a95b115bfb1b541e549856; middle-button growth is taken only from its two direct neighbors."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/button-group.md",
+        "note": "Local checkout read at audited HEAD; remote permalink not separately fetched. Standard presses resize active/adjacent buttons."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-standard-expressive-normal-native-contact.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-standard-expressive-normal-native-contact.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-standard-expressive-normal-native-contact.png",
+      "test-results/ui-review/2026-11-28/button-group/motion-summary.json",
+      "test-results/ui-review/2026-11-28/button-group/motion-results.json",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-standard-expressive-normal.json"
+    ],
+    "rootCause": "Pressed flex-grow1.3 plus two neighboring0.7 factors reduce the total grow sum from4 to3.7; flex normalization expands the untouched fourth child too.",
+    "suggestedSolution": "Conserve redistribution for interior and edge presses so only the intended direct neighbors change width, while preserving content compression limits and expressive springs.",
+    "acceptanceCriteria": [
+      "Run the retained paired rectangle contract on edge and interior presses with at least four buttons.",
+      "Nonadjacent dimensions stay within0.5 px in expressive/standard, reduced and interrupted interactions.",
+      "Keep actual normal intermediate poses, containment and no-overlap evidence."
+    ],
+    "regressionRecommendations": [
+      "Replace the existing active-width-only regression with active, both-neighbor and nonadjacent geometry assertions."
+    ]
+  },
+  {
+    "id": "BG-QA-004",
+    "component": "ButtonGroup",
+    "environment": {
+      "os": "macOS 27.2.1 (26B131)",
+      "architecture": "arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "engine": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "engine": "firefox",
+          "version": "157.0"
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "viewport": "1280x1100, 1000x900, 800x600/650, 640x650, 320x700/720; DPR1",
+      "builtPackage": "@flaut-travel/react-md3e@1.0.0-alpha.3",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "input": "real browser keyboard/mouse and emulated touch; no physical device"
+    },
+    "confidence": "confirmed",
+    "affectedComponents": [
+      "ButtonGroup"
+    ],
+    "title": "Connected ButtonGroup uses the small inner corner at every size",
+    "category": "specification deviation",
+    "severity": "low",
+    "priority": "P3",
+    "description": "Uniform-size connected groups retain8px unselected inner corners at all five sizes. Default small and medium match; XS, L and XL differ from the current official size mapping. This is a current Material conformance gap, not a failure of the documented2px spacing or a claim of Figma mismatch.",
+    "steps": [
+      "Open harness.html?scenario=geometry.",
+      "Inspect the middle unselected button for each connected size."
+    ],
+    "expected": "At the unmodified default theme and DPR1, official inner corners are XS4/S8/M8/L16/XL20CSS px, within0.5 px.",
+    "actual": "All five middle-child inner corners are8px in Chromium, Firefox and WebKit. The tested groups are uniform size; mixed-size hero exceptions do not apply.",
+    "invariantIds": [
+      "BG-G1"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/button-groups/specs",
+        "note": "Current official connected measurements; web source loaded200 with JavaScript2026-11-29. One dp mapped to one CSS px for this unzoomed comparison."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/button-group.md",
+        "note": "Local checkout read at audited HEAD; remote permalink not separately fetched. All five sizes are public; no per-size corner deviation is documented."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-geometry-light.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-geometry.json",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-geometry.json",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-geometry.json",
+      "test-results/ui-review/2026-11-28/button-group/browser-results.json"
+    ],
+    "rootCause": "Connected direct children use one --md-sys-shape-corner-small fallback8px rule independent of the supplied size.",
+    "suggestedSolution": "Apply the size-specific connected inner geometry or explicitly document and justify a deliberate web adaptation and adjust the support claim.",
+    "acceptanceCriteria": [
+      "Verify all five uniform sizes at rest, selected and unselected, including horizontal and vertical composition.",
+      "Keep2px spacing and valid outer/selected shapes."
+    ],
+    "regressionRecommendations": [
+      "Add a five-size connected endpoint geometry matrix; current tests only assert small8px."
+    ]
+  },
+  {
+    "id": "BG-QA-005",
+    "component": "ButtonGroup",
+    "environment": {
+      "os": "macOS 27.2.1 (26B131)",
+      "architecture": "arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "engine": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "engine": "firefox",
+          "version": "157.0"
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "viewport": "1280x1100, 1000x900, 800x600/650, 640x650, 320x700/720; DPR1",
+      "builtPackage": "@flaut-travel/react-md3e@1.0.0-alpha.3",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "input": "real browser keyboard/mouse and emulated touch; no physical device"
+    },
+    "confidence": "confirmed",
+    "affectedComponents": [
+      "ButtonGroup"
+    ],
+    "title": "Standard ButtonGroup applies small-size spacing to all five sizes",
+    "category": "specification deviation",
+    "severity": "low",
+    "priority": "P3",
+    "description": "All-size12px spacing matches the public library documentation but differs from the current official uniform-size measurements. The pinned AndroidX small-token12dp value supports small only. The web implementation has48px minimum button widths, which may motivate an accessibility-safe web adaptation, but no source-backed adaptation rationale is documented. No WCAG target-size failure is inferred from this spacing comparison.",
+    "steps": [
+      "Open harness.html?scenario=geometry.",
+      "Measure adjacent standard button rectangles at each uniform size.",
+      "Compare with the official Measurements section."
+    ],
+    "expected": "Current official spacing XS18/S12/M8/L8/XL8CSS px at default unzoomed theme, or an explicit justified web adaptation.",
+    "actual": "Every standard group has12px gaps in all three engines. Public12px contract passes; official XS/M/L/XL comparisons fail. Small remains a positive control.",
+    "invariantIds": [
+      "BG-G2"
+    ],
+    "sources": [
+      {
+        "url": "https://m3.material.io/components/button-groups/specs",
+        "note": "Official current size-dependent standard spacing; numerical section actually viewed."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/androidx/androidx/160825094a81825468a95b115bfb1b541e549856/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ButtonGroupSmallTokens.kt",
+        "note": "Pinned small-only token v0_11_0 confirms12dp for small; not an all-size exception."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/button-group.md",
+        "note": "Local checkout read at audited HEAD; remote permalink not separately fetched. Public standard12px behavior explicitly documented; this finding distinguishes source conformance from behavioral correctness."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-geometry-light.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-geometry.json",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-geometry.json",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-geometry.json",
+      "test-results/ui-review/2026-11-28/button-group/browser-results.json"
+    ],
+    "rootCause": "One standard root gap:12 rule is applied independently of size.",
+    "suggestedSolution": "Use size-dependent spacing, or document a reasoned platform adaptation with target/hit-area evidence and scope the Material support claim accordingly.",
+    "acceptanceCriteria": [
+      "Resolve the public/spec conflict explicitly.",
+      "Retain default-small12px and connected2px positive controls.",
+      "Do not silently change numeric test criteria to match current output."
+    ],
+    "regressionRecommendations": [
+      "Separate public-contract assertions from official-size conformance assertions."
+    ]
+  },
+  {
+    "id": "BG-QA-006",
+    "component": "ButtonGroup",
+    "environment": {
+      "os": "macOS 27.2.1 (26B131)",
+      "architecture": "arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "engine": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "engine": "firefox",
+          "version": "157.0"
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "viewport": "1280x1100, 1000x900, 800x600/650, 640x650, 320x700/720; DPR1",
+      "builtPackage": "@flaut-travel/react-md3e@1.0.0-alpha.3",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "input": "real browser keyboard/mouse and emulated touch; no physical device"
+    },
+    "confidence": "confirmed",
+    "affectedComponents": [
+      "ButtonGroup"
+    ],
+    "title": "Action-only ButtonGroup contradicts the documented roving keyboard model",
+    "category": "API inconsistency",
+    "severity": "low",
+    "priority": "P3",
+    "description": "The documentation says Base UI owns roving focus and arrow navigation without limiting that statement to selection modes. selectionMode=none instead exposes ordinary native buttons: all are Tab stops and arrows do not navigate. Such a native action collection can be legitimate for role=group; this is a documentation/API consistency issue, not a universal claim that every group must be a toolbar or that the actions are inaccessible.",
+    "steps": [
+      "Open harness.html?mode=none&variant=standard.",
+      "Tab from the preceding input and press ArrowRight.",
+      "Click the middle button and press Tab."
+    ],
+    "expected": "Either the documented composite model operates in none mode, or docs explicitly distinguish the ordinary-action Tab sequence and lack of arrow navigation.",
+    "actual": "ArrowRight leaves focus on subject-a; clicking subject-b then Tab focuses subject-c rather than leaving the group. All three ordinary buttons have tabIndex0 and no aria-pressed, and remain operable.",
+    "invariantIds": [
+      "BG-I8"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/button-group.md",
+        "note": "Local checkout read at audited HEAD; remote permalink not separately fetched. Roving/arrows/EnterSpace statement has no mode qualification."
+      },
+      {
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/",
+        "note": "Toolbar/composite recommendations do not make plain role=group universally roving."
+      },
+      {
+        "url": "https://m3.material.io/components/button-groups/accessibility",
+        "note": "Current MD3 group keyboard guidance supports arrows, while action-group web semantics need an explicit adaptation."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group/browser-results.json",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-none-mode-focus.png"
+    ],
+    "rootCause": "none mode renders a native div and Button children instead of the ToggleGroup interaction primitive; documentation describes the selection primitive generally.",
+    "suggestedSolution": "Document none-mode keyboard behavior explicitly, or implement the intended composite model while preserving native action semantics.",
+    "acceptanceCriteria": [
+      "Docs and behavior agree for fresh keyboard-first and pointer-first entry in all modes.",
+      "Actual Tab/ShiftTab exit and internal navigation are tested without earlier focus initialization masking the first-use path.",
+      "Ordinary actions retain no toggle pressed semantics."
+    ],
+    "regressionRecommendations": [
+      "Add fresh none-mode pointer/keyboard tests; current one-child action test cannot detect a keyboard-model mismatch."
+    ]
+  },
+  {
+    "id": "BG-QA-007",
+    "component": "ButtonGroup",
+    "environment": {
+      "os": "macOS 27.2.1 (26B131)",
+      "architecture": "arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "engine": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "engine": "firefox",
+          "version": "157.0"
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "viewport": "1280x1100, 1000x900, 800x600/650, 640x650, 320x700/720; DPR1",
+      "builtPackage": "@flaut-travel/react-md3e@1.0.0-alpha.3",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "input": "real browser keyboard/mouse and emulated touch; no physical device"
+    },
+    "confidence": "confirmed",
+    "affectedComponents": [
+      "ButtonGroup"
+    ],
+    "title": "Connected selection corners jump because the spring animates to9999px",
+    "category": "visual defect",
+    "severity": "low",
+    "priority": "P3",
+    "description": "Connected selection has many computed radius values but no usable visible interpolation for the newly selected middle button. All three engines render only8px and the20px pill endpoint. A fresh bounded8→20 px native CSS control using the same spring produces31/67/33 distinct effective poses, excluding recorder/clock inability as the explanation. The departing selected corner additionally clamps through0px during the enormous-value spring, visible in retained native frames.",
+    "steps": [
+      "Open harness-v3.html?motionControl=true&variant=connected.",
+      "Click the middle button under normal expressive motion.",
+      "Compare its effective painted corners and native frames with the bounded-radius control."
+    ],
+    "expected": "Normal selection visibly morphs through multiple actual intermediate corner poses. Expressive overshoot is allowed for the real surface geometry; many out-of-range computed values are not evidence of painted interpolation.",
+    "actual": "Middle corner computed values jump from8px to hundreds/thousands on the first animated frame and settle at9999px. Its40px-high painted surface clamps every such value to20px: exactly two effective endpoint poses. The retained real-clock controls have adequate126/251/130 paired frames and max42.2/20/25 ms gaps.",
+    "invariantIds": [
+      "BG-M5"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/button-group.md",
+        "note": "Local checkout read at audited HEAD; remote permalink not separately fetched. CSS spring shape motion honors reduced motion."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/motion.md",
+        "note": "Local checkout read at audited HEAD; remote permalink not separately fetched. Finite spatial shape changes use the shared springs; spring metadata alone does not prove motion."
+      },
+      {
+        "url": "https://m3.material.io/components/button-groups/guidelines",
+        "note": "Selection changes shape; this is a web motion-quality rationale, not a required Android duration or Figma playback claim."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-radius-control-native-contact.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-radius-control-native-contact.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-radius-control-native-contact.png",
+      "test-results/ui-review/2026-11-28/button-group/completion-results.json",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-connected-radius-control.json",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/videos/chromium-connected-radius-control.webm"
+    ],
+    "rootCause": "Group-selected border-radius:9999 px overrides Button's bounded pill radius. CSS interpolates the enormous computed length; the used radius clamps to the button geometry and loses the intended visible spring trajectory.",
+    "suggestedSolution": "Animate between geometry-bounded actual corner lengths while retaining the shared spring and its permitted real-shape overshoot.",
+    "acceptanceCriteria": [
+      "Fresh real-clock selection and deselection show at least three actual nonendpoint normal-motion poses in all engines.",
+      "Inspect native frames and effective geometry, not animation counts or computed9999px interpolation alone.",
+      "Connected rectangles/gaps remain stable; reduced motion reaches correct endpoints immediately."
+    ],
+    "regressionRecommendations": [
+      "Add effective painted corner/native-frame evidence; generic recordMotion currently records bbox/transform but cannot detect this shape-only failure."
+    ]
+  },
+  {
+    "id": "BG-QA-008",
+    "component": "ButtonGroup",
+    "environment": {
+      "os": "macOS 27.2.1 (26B131)",
+      "architecture": "arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "engine": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "engine": "firefox",
+          "version": "157.0"
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "viewport": "1280x1100, 1000x900, 800x600/650, 640x650, 320x700/720; DPR1",
+      "builtPackage": "@flaut-travel/react-md3e@1.0.0-alpha.3",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "input": "real browser keyboard/mouse and emulated touch; no physical device"
+    },
+    "confidence": "confirmed",
+    "affectedComponents": [
+      "ButtonGroup"
+    ],
+    "title": "Connected ButtonGroup ignores the accepted square outer shape",
+    "category": "API inconsistency",
+    "severity": "low",
+    "priority": "P3",
+    "description": "ButtonGroupButton publicly accepts Button shape, but a uniformly square connected group still forces unselected outer ends to pills. The square shape works in the standard comparison. This is separate from the per-size inner corner mapping and from motion interpolation.",
+    "steps": [
+      "Open harness.html?scenario=geometry&shape=square.",
+      "Inspect the unselected trailing child of the small connected group.",
+      "Compare standard-square children."
+    ],
+    "expected": "A uniformly square connected group retains the small8px outer corner on unselected ends; only selection/press changes the prescribed state geometry.",
+    "actual": "Every child has data-shape=square, but the unselected trailing child has outer top-right/bottom-right9999px in all three engines. The group end selectors ignore shape.",
+    "invariantIds": [
+      "BG-G1",
+      "BG-V9"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/packages/react-md3e/src/components/button-group/button-group.types.ts",
+        "note": "Local checkout read at audited HEAD; remote permalink not separately fetched. Child type excludes variant/size/selected but accepts Button shape."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/button-group.md",
+        "note": "Local checkout read at audited HEAD; remote permalink not separately fetched. Child accepts Button props except enumerated exclusions; no connected-only shape limitation."
+      },
+      {
+        "url": "https://m3.material.io/components/button-groups/specs",
+        "note": "Both round and square connected configurations and outer measurements are supported in official guidance."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-square-connected.png",
+      "test-results/ui-review/2026-11-28/button-group/investigation-results.json"
+    ],
+    "rootCause": "Connected first/last-child selectors unconditionally assign9999px outer corners.",
+    "suggestedSolution": "Support the accepted uniform square configuration, or make the public limitation explicit in types/docs and Material support status.",
+    "acceptanceCriteria": [
+      "Uniform round and square connected groups produce different correct outer geometries at rest.",
+      "Selected connected geometry and logical RTL/vertical end mapping remain correct."
+    ],
+    "regressionRecommendations": [
+      "Add unselected first/last endpoint geometry for both public shapes."
+    ]
+  },
+  {
+    "id": "BG-QA-009",
+    "component": "ButtonGroup",
+    "environment": {
+      "os": "macOS 27.2.1 (26B131)",
+      "architecture": "arm64",
+      "node": "26.13.1",
+      "playwright": "1.64.1",
+      "browsers": [
+        {
+          "engine": "chromium",
+          "version": "156.0.8078.4"
+        },
+        {
+          "engine": "firefox",
+          "version": "157.0"
+        },
+        {
+          "engine": "webkit",
+          "version": "27.2"
+        }
+      ],
+      "viewport": "1280x1100, 1000x900, 800x600/650, 640x650, 320x700/720; DPR1",
+      "builtPackage": "@flaut-travel/react-md3e@1.0.0-alpha.3",
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "input": "real browser keyboard/mouse and emulated touch; no physical device"
+    },
+    "confidence": "confirmed",
+    "affectedComponents": [
+      "ButtonGroup"
+    ],
+    "title": "Connected ButtonGroup suppresses the prescribed pressed corner shape",
+    "category": "specification deviation",
+    "severity": "low",
+    "priority": "P3",
+    "description": "A real pointer hold on an unselected small connected middle button keeps the8px unselected corner and creates no corner animation. The pinned small connected token prescribes a4px pressed inner corner. This numeric criterion was added as an explicitly dated post-observation source amendment before the fresh affected rerun; it was not retroactively described as an initial assertion.",
+    "steps": [
+      "Open harness-v3.html?motionControl=true&variant=connected.",
+      "Press and hold the unselected middle button for450ms.",
+      "Read actual active state/corner and inspect the retained hold frames."
+    ],
+    "expected": "The connected small middle button presents the prescribed4px pressed inner geometry, with normal spring motion and a static reduced-motion counterpart.",
+    "actual": "All engines report active=true, border-top-right-radius8px and zero running animations while held. It remains the unselected shape until release selects it.",
+    "invariantIds": [
+      "BG-M5a"
+    ],
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/androidx/androidx/160825094a81825468a95b115bfb1b541e549856/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ConnectedButtonGroupSmallTokens.kt",
+        "note": "Pinned revision160825094a81825468a95b115bfb1b541e549856; token version14_1_0, pressed inner corner4dp."
+      },
+      {
+        "url": "https://m3.material.io/components/button-groups/specs",
+        "note": "Connected pressed states affect only the pressed button shape; current official web page accessible."
+      },
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/button-group.md",
+        "note": "Local checkout read at audited HEAD; remote permalink not separately fetched. Group and Button interaction composition; no deliberate pressed-shape omission documented."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/button-group/artifacts/chromium-radius-control-native-contact.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/firefox-radius-control-native-contact.png",
+      "test-results/ui-review/2026-11-28/button-group/artifacts/webkit-radius-control-native-contact.png",
+      "test-results/ui-review/2026-11-28/button-group/completion-results.json"
+    ],
+    "rootCause": "The connected parent-child border-radius rule has higher specificity than the reused Button active rule and supplies no connected pressed-state override.",
+    "suggestedSolution": "Apply the connected pressed-state corner tokens without altering adjacent geometry or selection ownership.",
+    "acceptanceCriteria": [
+      "Fresh pointer and keyboard press holds show the connected pressed geometry.",
+      "Normal and reduced modes preserve2px gaps and stable coupled rectangles.",
+      "Selected/unselected, size and shape endpoint work should remain separate from the pressed-state rule."
+    ],
+    "regressionRecommendations": [
+      "Add held active-state corner geometry, not only post-click selected appearance."
+    ]
+  }
+]

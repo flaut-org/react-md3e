@@ -1,0 +1,86 @@
+[
+  {
+    "id": "md3-guidelines",
+    "url": "https://m3.material.io/components/toolbars/guidelines",
+    "accessedAt": "2026-11-29T21:50:06.866Z",
+    "status": 200,
+    "title": "Toolbars – Material Design 3",
+    "bodyLength": 12526,
+    "revision": "live page; no revision published",
+    "localOnlyRaw": "source-local/md3-guidelines.txt",
+    "notes": "Trailing overflow is an official adaptation for limited space; larger breakpoints can restore actions. Guidance also covers logical ordering and optional toolbar scrolling behavior."
+  },
+  {
+    "id": "md3-specs",
+    "url": "https://m3.material.io/components/toolbars/specs",
+    "accessedAt": "2026-11-29T21:50:12.679Z",
+    "status": 200,
+    "title": "Toolbars – Material Design 3",
+    "bodyLength": 5569,
+    "revision": "live page; no revision published",
+    "localOnlyRaw": "source-local/md3-specs.txt",
+    "notes": "Actual toolbar specifications loaded with variant/anatomy/measurement and color sections. Numerical values embedded in images were not all transcribed."
+  },
+  {
+    "id": "md3-accessibility",
+    "url": "https://m3.material.io/components/toolbars/accessibility",
+    "accessedAt": "2026-11-29T21:50:18.596Z",
+    "status": 200,
+    "title": "Toolbars – Material Design 3",
+    "bodyLength": 2506,
+    "revision": "live page; no revision published",
+    "localOnlyRaw": "source-local/md3-accessibility.txt",
+    "notes": "Toolbar controls must remain operable with assistive technology, including when scrolling or collapsed. Action activation and keyboard navigation guidance was accessible."
+  },
+  {
+    "id": "aria-toolbar",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/",
+    "accessedAt": "2026-11-29T21:50:19.550Z",
+    "status": 200,
+    "title": "Toolbar Pattern | APG | WAI | W3C",
+    "bodyLength": 4868,
+    "revision": "live page; no revision published",
+    "localOnlyRaw": "source-local/aria-toolbar.txt",
+    "notes": "A named toolbar normally groups controls into one Tab stop and uses directional navigation; disabling a control does not universally prohibit discoverable focus."
+  },
+  {
+    "id": "aria-menu-button",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/",
+    "accessedAt": "2026-11-29T21:50:20.360Z",
+    "status": 200,
+    "title": "Menu Button Pattern | APG | WAI | W3C",
+    "bodyLength": 2835,
+    "revision": "live page; no revision published",
+    "localOnlyRaw": "source-local/aria-menu-button.txt",
+    "notes": "Button/menu roles, expanded state, Enter/Space opening and menu focus management apply to the overflow trigger."
+  },
+  {
+    "id": "wcag-reflow",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
+    "accessedAt": "2026-11-29T21:50:21.267Z",
+    "status": 200,
+    "title": "Understanding Success Criterion 1.4.10: Reflow | WAI | W3C",
+    "bodyLength": 36719,
+    "revision": "live page; no revision published",
+    "localOnlyRaw": "source-local/wcag-reflow.txt",
+    "notes": "Functionality should remain available under narrow layout and enlarged text. Locally scrollable content is permitted where it serves a coherent control group."
+  },
+  {
+    "id": "html-hidden",
+    "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+    "accessedAt": "2026-11-29T22:00:41.251Z",
+    "status": 200,
+    "title": "HTML Standard",
+    "revision": "Living Standard; page last updated 27 November 2026 (web tool)",
+    "notes": "Hidden state suppresses rendering; authors must preserve that effect when their CSS specifies display.",
+    "localOnlyRaw": "source-local/html-hidden.txt"
+  },
+  {
+    "id": "react-createportal",
+    "url": "https://react.dev/reference/react-dom/createPortal",
+    "accessedAt": "2026-11-29T22:05:45.740Z",
+    "access": "web.open; actual official page",
+    "revision": "React19.3 page",
+    "notes": "Portal events bubble through the owning React tree. This supports comparison against a bare portal with the same host."
+  }
+]

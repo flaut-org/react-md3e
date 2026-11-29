@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "label": "long-200-percent-rtl-standard-dark",
+      "pre": {
+        "marker": "toolbar-overflow-v4",
+        "inner": 320,
+        "client": 320,
+        "overlay": false,
+        "motion": "0.9",
+        "buttonFont": "28px"
+      },
+      "menu": {
+        "x": 8,
+        "y": 8,
+        "width": 187.421875,
+        "height": 340.46875
+      },
+      "menuFont": "28px",
+      "ax": "- menu \"More commands\":\n  - menuitem \"Alpha\"\n  - menuitem \"Beta\"\n  - menuitem \"Gamma\"\n  - menuitem \"Delta\"\n  - menuitem \"Unavailable\" [disabled]\n  - menuitemcheckbox \"Marks\""
+    },
+    {
+      "label": "long-activation",
+      "events": "outer-click\nAlpha\nouter-click\nouter-click"
+    }
+  ],
+  "errors": [],
+  "officialScreenshot": {
+    "url": "https://m3.material.io/components/toolbars/guidelines",
+    "title": "Toolbars – Material Design 3",
+    "at": "2026-11-29T22:05:04.652Z",
+    "path": "source-local/official-overflow-guideline.png"
+  }
+}

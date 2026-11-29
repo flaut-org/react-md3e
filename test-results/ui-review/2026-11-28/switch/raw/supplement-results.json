@@ -1,0 +1,747 @@
+{
+  "startedAt": "2026-11-28T22:58:53.109Z",
+  "cases": [
+    {
+      "engine": "chromium",
+      "blur": false,
+      "dx": 4,
+      "during": {
+        "dragging": true,
+        "offset": "4px",
+        "checked": false
+      },
+      "beforeRelease": {
+        "dragging": true,
+        "active": "plain",
+        "checked": false
+      },
+      "after": {
+        "checked": false,
+        "logs": [],
+        "active": "plain"
+      },
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SW03-small-contained",
+            "samples": 56
+          },
+          {
+            "rule": "SW03-small-root-x",
+            "samples": 56
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 38,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "engine": "chromium",
+      "blur": true,
+      "dx": 4,
+      "during": {
+        "dragging": true,
+        "offset": "4px",
+        "checked": false
+      },
+      "beforeRelease": {
+        "dragging": false,
+        "active": "selected",
+        "checked": false
+      },
+      "after": {
+        "checked": true,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": true,
+            "time": 382
+          }
+        ],
+        "active": "selected"
+      },
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SW03-small-contained",
+            "samples": 55
+          },
+          {
+            "rule": "SW03-small-root-x",
+            "samples": 55
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.5,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "engine": "firefox",
+      "blur": false,
+      "dx": 4,
+      "during": {
+        "dragging": true,
+        "offset": "4px",
+        "checked": false
+      },
+      "beforeRelease": {
+        "dragging": true,
+        "active": "plain",
+        "checked": false
+      },
+      "after": {
+        "checked": false,
+        "logs": [],
+        "active": "plain"
+      },
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SW03-small-contained",
+            "samples": 106
+          },
+          {
+            "rule": "SW03-small-root-x",
+            "samples": 106
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 12,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "engine": "firefox",
+      "blur": true,
+      "dx": 4,
+      "during": {
+        "dragging": true,
+        "offset": "4px",
+        "checked": false
+      },
+      "beforeRelease": {
+        "dragging": false,
+        "active": "selected",
+        "checked": false
+      },
+      "after": {
+        "checked": true,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": true,
+            "time": 518
+          }
+        ],
+        "active": "selected"
+      },
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SW03-small-contained",
+            "samples": 106
+          },
+          {
+            "rule": "SW03-small-root-x",
+            "samples": 106
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 11,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "engine": "webkit",
+      "blur": false,
+      "dx": 4,
+      "during": {
+        "dragging": true,
+        "offset": "4px",
+        "checked": false
+      },
+      "beforeRelease": {
+        "dragging": true,
+        "active": "plain",
+        "checked": false
+      },
+      "after": {
+        "checked": false,
+        "logs": [],
+        "active": "plain"
+      },
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SW03-small-contained",
+            "samples": 52
+          },
+          {
+            "rule": "SW03-small-root-x",
+            "samples": 52
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 26,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    },
+    {
+      "engine": "webkit",
+      "blur": true,
+      "dx": 4,
+      "during": {
+        "dragging": true,
+        "offset": "4px",
+        "checked": false
+      },
+      "beforeRelease": {
+        "dragging": false,
+        "active": "selected",
+        "checked": false
+      },
+      "after": {
+        "checked": true,
+        "logs": [
+          {
+            "id": "plain",
+            "type": "click",
+            "native": true,
+            "next": true,
+            "time": 472
+          }
+        ],
+        "active": "selected"
+      },
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SW03-small-contained",
+            "samples": 53
+          },
+          {
+            "rule": "SW03-small-root-x",
+            "samples": 53
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 26,
+        "truncated": false,
+        "samplingAdequate": true
+      }
+    }
+  ],
+  "motion": [
+    {
+      "engine": "chromium",
+      "reduced": false,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SW03-cross-contained",
+            "samples": 42
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 42,
+      "intermediate": 5,
+      "centers": [
+        16,
+        16,
+        16,
+        17.8515625,
+        21.8828125,
+        26.5234375,
+        30.7421875,
+        34.0078125,
+        36.1953125,
+        37.421875,
+        37.8515625,
+        37.796875,
+        37.4453125,
+        37.03125,
+        36.6015625,
+        36.2734375,
+        36.0390625,
+        35.8828125,
+        35.84375,
+        35.8203125,
+        35.859375,
+        35.8828125,
+        35.921875,
+        35.9765625,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ]
+    },
+    {
+      "engine": "chromium",
+      "reduced": true,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SW03-cross-contained",
+            "samples": 41
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.30000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 41,
+      "intermediate": 0,
+      "centers": [
+        16,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ]
+    },
+    {
+      "engine": "firefox",
+      "reduced": false,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SW03-cross-contained",
+            "samples": 80
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 11,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 80,
+      "intermediate": 11,
+      "centers": [
+        16,
+        16,
+        16.51667022705078,
+        17.849998474121094,
+        19.691665649414062,
+        21.875,
+        24.224998474121094,
+        26.525001525878906,
+        28.75,
+        30.75,
+        32.51666259765625,
+        34.008331298828125,
+        35.25,
+        36.19166564941406,
+        36.91667175292969,
+        37.333335876464844,
+        37.708335876464844,
+        37.85833740234375,
+        37.875,
+        37.791664123535156,
+        37.666664123535156,
+        37.44166564941406,
+        37.25,
+        37.025001525878906,
+        36.833335876464844,
+        36.60833740234375,
+        36.441673278808594,
+        36.29167175292969,
+        36.150001525878906,
+        36.05833435058594,
+        35.95832824707031,
+        35.900001525878906,
+        35.85832977294922,
+        35.849998474121094,
+        35.833335876464844,
+        35.833335876464844,
+        35.849998474121094,
+        35.85832977294922,
+        35.875,
+        35.900001525878906,
+        35.916664123535156,
+        35.93333435058594,
+        35.94166564941406,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ]
+    },
+    {
+      "engine": "firefox",
+      "reduced": true,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SW03-cross-contained",
+            "samples": 81
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 11,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 81,
+      "intermediate": 0,
+      "centers": [
+        16,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ]
+    },
+    {
+      "engine": "webkit",
+      "reduced": false,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SW03-cross-contained",
+            "samples": 41
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 27,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 41,
+      "intermediate": 5,
+      "centers": [
+        16,
+        16,
+        17.9140625,
+        21.8046875,
+        26.5234375,
+        30.8203125,
+        33.7890625,
+        36,
+        37.421875,
+        37.8359375,
+        37.796875,
+        37.3828125,
+        37.046875,
+        36.6015625,
+        36.25,
+        36.0390625,
+        35.8828125,
+        35.8203125,
+        35.8203125,
+        35.859375,
+        35.8984375,
+        35.921875,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ]
+    },
+    {
+      "engine": "webkit",
+      "reduced": true,
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "SW03-cross-contained",
+            "samples": 42
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 31,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "frames": 42,
+      "intermediate": 0,
+      "centers": [
+        16,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "engine": "chromium",
+      "active": {
+        "tag": "SPAN",
+        "qa": "required",
+        "id": "base-ui-_r_1m_",
+        "role": "switch",
+        "checked": false,
+        "validity": true,
+        "rootFocused": true,
+        "rootFocusVisible": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "active": {
+        "tag": "SPAN",
+        "qa": "required",
+        "id": "base-ui-_r_1m_",
+        "role": "switch",
+        "checked": false,
+        "validity": true,
+        "rootFocused": true,
+        "rootFocusVisible": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "active": {
+        "tag": "SPAN",
+        "qa": "required",
+        "id": "base-ui-_r_1m_",
+        "role": "switch",
+        "checked": false,
+        "validity": true,
+        "rootFocused": true,
+        "rootFocusVisible": true
+      }
+    }
+  ]
+}

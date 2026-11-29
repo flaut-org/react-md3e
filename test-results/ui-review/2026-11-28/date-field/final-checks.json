@@ -1,0 +1,37 @@
+{
+  "startedAt": "2026-11-29T22:10:29.553Z",
+  "cases": [
+    {
+      "id": "narrow-settled-discrimination",
+      "status": "FAIL",
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#narrow').locator('..').getByRole('button', { name: 'Clear', exact: true })\u001b[22m\n\n    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/final-checks.mjs:20:355\n    at async check (/Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/final-checks.mjs:11:71)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/final-checks.mjs:17:2"
+    },
+    {
+      "id": "forced-colors-settled",
+      "status": "PASS",
+      "data": {
+        "forced": true
+      }
+    },
+    {
+      "id": "hidden-control-discrimination",
+      "status": "PASS",
+      "data": {
+        "active": "hidden-date",
+        "visible": true,
+        "nativeVisible": false
+      }
+    },
+    {
+      "id": "filled-motion-no-preference",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/final-checks.mjs:35:258\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/final-checks.mjs:11:71)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/final-checks.mjs:32:3"
+    },
+    {
+      "id": "filled-motion-reduce",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/final-checks.mjs:35:258\n    at async check (file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/final-checks.mjs:11:71)\n    at async file:///Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/date-field/final-checks.mjs:32:3"
+    }
+  ],
+  "finishedAt": "2026-11-29T22:11:09.238Z"
+}

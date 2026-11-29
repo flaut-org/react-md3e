@@ -1,0 +1,147 @@
+{
+  "startedAt": "2026-11-29T21:25:49.639Z",
+  "cases": [
+    {
+      "label": "chromium keyboard-first modal and unmounted child state",
+      "pass": true,
+      "path": [
+        "outside",
+        "show-host",
+        "final",
+        "opener"
+      ]
+    },
+    {
+      "label": "chromium forced-colors platform control",
+      "data": {
+        "matches": true,
+        "supports": true,
+        "native": {
+          "auto": {
+            "color": "rgb(0, 0, 0)",
+            "background": "rgb(255, 255, 255)",
+            "adjust": "auto"
+          },
+          "none": {
+            "color": "rgb(255, 0, 0)",
+            "background": "rgb(0, 0, 255)",
+            "adjust": "none"
+          }
+        }
+      }
+    },
+    {
+      "label": "chromium early host theme discrimination",
+      "pass": true,
+      "data": {
+        "inHost": true,
+        "background": "rgb(208, 255, 208)",
+        "hostPresent": true
+      }
+    },
+    {
+      "label": "chromium late host theme discrimination",
+      "pass": true,
+      "data": {
+        "inHost": false,
+        "background": "rgb(248, 241, 250)",
+        "hostPresent": true
+      }
+    },
+    {
+      "label": "firefox keyboard-first modal and unmounted child state",
+      "pass": true,
+      "path": [
+        "outside",
+        "show-host",
+        "final",
+        "opener"
+      ]
+    },
+    {
+      "label": "firefox forced-colors platform control",
+      "data": {
+        "matches": true,
+        "supports": true,
+        "native": {
+          "auto": {
+            "color": "rgb(0, 0, 0)",
+            "background": "rgb(233, 233, 237)",
+            "adjust": "auto"
+          },
+          "none": {
+            "color": "rgb(255, 0, 0)",
+            "background": "rgb(0, 0, 255)",
+            "adjust": "none"
+          }
+        }
+      }
+    },
+    {
+      "label": "firefox early host theme discrimination",
+      "pass": true,
+      "data": {
+        "inHost": true,
+        "background": "rgb(208, 255, 208)",
+        "hostPresent": true
+      }
+    },
+    {
+      "label": "firefox late host theme discrimination",
+      "pass": true,
+      "data": {
+        "inHost": false,
+        "background": "rgb(248, 241, 250)",
+        "hostPresent": true
+      }
+    },
+    {
+      "label": "webkit keyboard-first modal and unmounted child state",
+      "pass": true,
+      "path": [
+        "outside",
+        "show-host",
+        "final",
+        "opener"
+      ]
+    },
+    {
+      "label": "webkit forced-colors platform control",
+      "data": {
+        "matches": true,
+        "supports": false,
+        "native": {
+          "auto": {
+            "color": "rgb(255, 0, 0)",
+            "background": "rgb(0, 0, 255)",
+            "adjust": ""
+          },
+          "none": {
+            "color": "rgb(255, 0, 0)",
+            "background": "rgb(0, 0, 255)",
+            "adjust": ""
+          }
+        }
+      }
+    },
+    {
+      "label": "webkit early host theme discrimination",
+      "pass": true,
+      "data": {
+        "inHost": true,
+        "background": "rgb(208, 255, 208)",
+        "hostPresent": true
+      }
+    },
+    {
+      "label": "webkit late host theme discrimination",
+      "pass": true,
+      "data": {
+        "inHost": false,
+        "background": "rgb(248, 241, 250)",
+        "hostPresent": true
+      }
+    }
+  ],
+  "finishedAt": "2026-11-29T21:26:09.159Z"
+}

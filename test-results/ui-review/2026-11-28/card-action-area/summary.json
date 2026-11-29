@@ -1,0 +1,396 @@
+{
+  "component": "CardActionArea",
+  "slug": "card-action-area",
+  "discoverySavedAt": "2026-11-29T00:57:38.675Z",
+  "firstUiCheckAt": "2026-11-29T17:32:12.013Z",
+  "initialInventorySha256": "58a5f7d693d2841cebbf06036eda3b0f2d3fef2e0f2867fe567c33d457aa6a30",
+  "finalizedAt": "2026-11-29T17:50:51.109Z",
+  "overallResult": "FAIL",
+  "browsers": [
+    {
+      "name": "chromium",
+      "version": "156.0.8078.4",
+      "os": "macOS",
+      "architecture": "arm64",
+      "startedAt": "2026-11-29T17:32:12.013Z",
+      "completedAt": "2026-11-29T17:32:19.433Z"
+    },
+    {
+      "name": "firefox",
+      "version": "157.0",
+      "os": "macOS",
+      "architecture": "arm64",
+      "startedAt": "2026-11-29T17:32:37.962Z",
+      "completedAt": "2026-11-29T17:32:47.763Z"
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "os": "macOS",
+      "architecture": "arm64",
+      "startedAt": "2026-11-29T17:33:10.742Z",
+      "completedAt": "2026-11-29T17:33:21.155Z"
+    }
+  ],
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "CAA-01",
+        "CAA-02",
+        "CAA-03",
+        "CAA-04",
+        "CAA-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/results.json"
+      ],
+      "limits": "CAA001 hidden failure; A03 initial immediate disabled timing unverified. Normal actions/forms/links pass."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "CAA-01",
+        "CAA-03",
+        "CAA-08",
+        "CAA-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/followup/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/followup/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/followup/results.json"
+      ],
+      "limits": "Hidden controls remain operable; A03/A06 retained. Cancel/repeat/ref/unmount/inert/nested actions otherwise exercised."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "invariantIds": [
+        "CAA-06",
+        "CAA-07",
+        "CAA-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/followup/focus-light-standard.png",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/followup/pointer-held-normal.png",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/hidden-native-control.png",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/motion/expressive-no-preference/native-contact.png",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/motion/standard-no-preference/native-contact.png",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/motion/expressive-reduce/native-contact.png",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/motion/expressive-no-preference/native-contact.png",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/motion/expressive-reduce/native-contact.png",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/motion/expressive-no-preference/native-contact.png",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/motion/expressive-reduce/native-contact.png",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/followup/focus-dark-standard.png",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/followup/focus-dark-standard.png",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/layout-v5/dark-top.png",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/layout-v5/dark-last-lines-sibling.png",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/layout-v5/light-last-lines-sibling.png",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/layout-v5/dark-last-lines-sibling.png",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/followup/forced-colors-native-controls.png",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/followup/forced-colors-native-controls.png",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/storybook-primary.png",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/nested-overlay.png",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/motion/touch/held-no-preference.png",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/motion/touch/held-reduce.png",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/followup/forced-colors-native-controls.png",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/motion/standard-no-preference/native-early-contact.png",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/motion/expressive-no-preference/native-early-contact.png",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/motion/expressive-no-preference/native-early-contact.png",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/touch-feedback/reduce-primary.png",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/touch-feedback/reduce-native-button.png",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/motion/expressive-no-preference/growth-0.png",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/motion/expressive-no-preference/growth-1.png",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/followup/focus-dark-standard.png",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/followup/hidden-v3.png",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/followup/hidden-v3.png"
+      ],
+      "limits": "Hidden content visible. Listed images actually opened; no Figma/baseline parity claim."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "CAA-08"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/motion/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/motion/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/motion/results.json"
+      ],
+      "limits": "Pointer/key normal/reduced geometry/native intermediates pass; static emulated-touch feedback unresolved A06."
+    },
+    {
+      "category": "Layout stability",
+      "status": "PASS",
+      "invariantIds": [
+        "CAA-05",
+        "CAA-06",
+        "CAA-08"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/motion/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/layout-v5/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/motion/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/layout-v5/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/motion/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/layout-v5/results.json"
+      ],
+      "limits": "Tested visible press/release/cancel/rapid/resize/reflow bounds only; no subframe certainty. Hidden-state semantic failure tracked separately."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "invariantIds": [
+        "CAA-01",
+        "CAA-07",
+        "CAA-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/controls-v4/axe.json",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/controls-v4/axe.json",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/controls-v4/axe.json"
+      ],
+      "limits": "Hidden actions focus/render despite prop; corrected full axe scans0, manual roles/names/focus pass tested scopes. Physical AT untested."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "invariantIds": [
+        "CAA-01",
+        "CAA-02",
+        "CAA-03",
+        "CAA-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/controls-v4/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/controls-v4/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/controls-v4/results.json"
+      ],
+      "limits": "Hidden can receive focus. Normal real native keys and fresh forward/reverse routes pass with bare WebKit Option+Tab controls."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "CAA-01",
+        "CAA-03",
+        "CAA-08"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/motion/touch/analysis.json",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/touch-feedback/results.json"
+      ],
+      "limits": "Emulated taps/link/disabled/cancel/scroll pass. A06 native :active absent in both controls; physical feedback attribution unresolved."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "invariantIds": [
+        "CAA-05",
+        "CAA-06"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/layout-v5/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/layout-v5/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/layout-v5/results.json"
+      ],
+      "limits": "Actual32px typography,320px viewport/220px parents, light/dark RTL, scroll and resize. Mobile390 CSSpx verified."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "invariantIds": [
+        "CAA-04",
+        "CAA-09",
+        "CAA-10"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/results.json"
+      ],
+      "limits": "Hidden failure; forms/fieldset/legend/siblings/constrained scroll/transform/inert/Dialog+Popover/Next exercised without recursively auditing those owners."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "UNVERIFIED",
+      "invariantIds": [
+        "CAA-06",
+        "CAA-07",
+        "CAA-08"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/followup/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/followup/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/followup/results.json"
+      ],
+      "limits": "Light/dark default/forest and applicable standard/expressive motion exercised; actual forced-color substitution proved only Chromium/Firefox, WebKit supports=false A05."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "invariantIds": [
+        "CAA-06"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/layout-v5/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/layout-v5/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/layout-v5/results.json"
+      ],
+      "limits": "Arabic/Cyrillic/Latin long text and logical alignment at32px; no directional navigation composite API exists."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "invariantIds": [
+        "CAA-10"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/results.json"
+      ],
+      "limits": "Actual production /surfaces server markup and hydrated action counters with no page/hydration errors; fixture scope only."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "invariantIds": [
+        "CAA-10"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/card-action-area/boundary-evidence.json",
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/followup/rsc-response.txt",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/followup/rsc-response.txt",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/followup/rsc-response.txt"
+      ],
+      "limits": "Actual server-authored Next page/client consumer transport and retained action use-client directive. Interactive action is not server-only; direct standalone react-server purity/streaming not claimed."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "invariantIds": [
+        "CAA-01",
+        "CAA-09"
+      ],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/card-action-area/chromium/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/firefox/results.json",
+        "test-results/ui-review/2026-11-28/card-action-area/webkit/results.json"
+      ],
+      "limits": "Hidden failure all3actual macOS engines; other engines/platforms/real mobile not verified."
+    }
+  ],
+  "findingsCount": 1,
+  "confirmedFindingsCount": 1,
+  "proposedFindingsCount": 0,
+  "methodologyGaps": [
+    "Consumer ARIA fixture omitted visible label text and an explicit text-node separator; preserve original axe failures and correct consumer before attribution.",
+    "Cancellation fixture prevented Tab, so its own reverse keyboard route was blocked; narrowed only the consumer cancellation keys, no component criterion changes.",
+    "An ancestor font-size is not evidence of actual200% component typography; assert computed font and use public theme/real zoom.",
+    "Immediate dynamic-prop click needs actual committed prop/state evidence; original Firefox failure remains unconfirmed.",
+    "WebKit forced-colors media match without CSS support/native auto-none substitution does not prove real UA adjustment.",
+    "Chromium native CDP touch input did not produce :active on an equivalent bare control, limiting static-touch feedback attribution.",
+    "Native video origin differs from context wall clock; fixed early seeks and actual measured intermediate poses are required."
+  ],
+  "unverified": [
+    "A03 original Firefox immediate dynamic-disabled outcome: no original prop-commit evidence; five observed-state cycles passed, cause of initial failure unresolved.",
+    "A06 reduced/disableRipple static touch-feedback: both library and native control lack active pseudo-state under emulation; actual physical touch next check.",
+    "A05 WebKit actual forced-color adjustment unsupported in this host emulation.",
+    "Physical devices/keyboards, assistive technology, real mobile browser engines, untested OS/browser versions.",
+    "Figma/official bitmap playback parity, exact pixel/font-raster parity, visual baselines/human baseline signoff.",
+    "Direct action-only RSC import/streaming outside exercised server-parent/client-consumer Next route, global package/CI/build/performance/tree-shaking checks.",
+    "Native hidden-until-found behavior and intentional consumer display overrides were not exercised."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/card-action-area/chromium/followup/focus-light-standard.png",
+    "test-results/ui-review/2026-11-28/card-action-area/chromium/followup/pointer-held-normal.png",
+    "test-results/ui-review/2026-11-28/card-action-area/chromium/hidden-native-control.png",
+    "test-results/ui-review/2026-11-28/card-action-area/chromium/motion/expressive-no-preference/native-contact.png",
+    "test-results/ui-review/2026-11-28/card-action-area/chromium/motion/standard-no-preference/native-contact.png",
+    "test-results/ui-review/2026-11-28/card-action-area/chromium/motion/expressive-reduce/native-contact.png",
+    "test-results/ui-review/2026-11-28/card-action-area/firefox/motion/expressive-no-preference/native-contact.png",
+    "test-results/ui-review/2026-11-28/card-action-area/firefox/motion/expressive-reduce/native-contact.png",
+    "test-results/ui-review/2026-11-28/card-action-area/webkit/motion/expressive-no-preference/native-contact.png",
+    "test-results/ui-review/2026-11-28/card-action-area/webkit/motion/expressive-reduce/native-contact.png",
+    "test-results/ui-review/2026-11-28/card-action-area/firefox/followup/focus-dark-standard.png",
+    "test-results/ui-review/2026-11-28/card-action-area/webkit/followup/focus-dark-standard.png",
+    "test-results/ui-review/2026-11-28/card-action-area/chromium/layout-v5/dark-top.png",
+    "test-results/ui-review/2026-11-28/card-action-area/chromium/layout-v5/dark-last-lines-sibling.png",
+    "test-results/ui-review/2026-11-28/card-action-area/firefox/layout-v5/light-last-lines-sibling.png",
+    "test-results/ui-review/2026-11-28/card-action-area/webkit/layout-v5/dark-last-lines-sibling.png",
+    "test-results/ui-review/2026-11-28/card-action-area/chromium/followup/forced-colors-native-controls.png",
+    "test-results/ui-review/2026-11-28/card-action-area/webkit/followup/forced-colors-native-controls.png",
+    "test-results/ui-review/2026-11-28/card-action-area/chromium/storybook-primary.png",
+    "test-results/ui-review/2026-11-28/card-action-area/chromium/nested-overlay.png",
+    "test-results/ui-review/2026-11-28/card-action-area/chromium/motion/touch/held-no-preference.png",
+    "test-results/ui-review/2026-11-28/card-action-area/chromium/motion/touch/held-reduce.png",
+    "test-results/ui-review/2026-11-28/card-action-area/firefox/followup/forced-colors-native-controls.png",
+    "test-results/ui-review/2026-11-28/card-action-area/chromium/motion/standard-no-preference/native-early-contact.png",
+    "test-results/ui-review/2026-11-28/card-action-area/firefox/motion/expressive-no-preference/native-early-contact.png",
+    "test-results/ui-review/2026-11-28/card-action-area/webkit/motion/expressive-no-preference/native-early-contact.png",
+    "test-results/ui-review/2026-11-28/card-action-area/chromium/touch-feedback/reduce-primary.png",
+    "test-results/ui-review/2026-11-28/card-action-area/chromium/touch-feedback/reduce-native-button.png",
+    "test-results/ui-review/2026-11-28/card-action-area/webkit/motion/expressive-no-preference/growth-0.png",
+    "test-results/ui-review/2026-11-28/card-action-area/webkit/motion/expressive-no-preference/growth-1.png",
+    "test-results/ui-review/2026-11-28/card-action-area/chromium/followup/focus-dark-standard.png",
+    "test-results/ui-review/2026-11-28/card-action-area/firefox/followup/hidden-v3.png",
+    "test-results/ui-review/2026-11-28/card-action-area/webkit/followup/hidden-v3.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/card-action-area/source-local"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/card-action-area/source-access-control.json"
+  ],
+  "sourceAccess": "Exact official MD3 Card pages rendered200 before library UI; pinned AndroidX89d9aa... retrieved200, full source kept local.",
+  "narrowPassScopes": [
+    "Native button/link activation, form/reset/fieldset contracts and committed disabled controls in3engines.",
+    "Actual32px constrained RTL light/dark reflow and resizing focus in3engines.",
+    "Pointer/key normal/reduced paired spatial geometry, actual intermediate poses and native frames in3engines; standard scheme additionally Chromium.",
+    "Real Next SSR/hydration and server-parent/client-consumer RSC transport."
+  ],
+  "applicableNotApplicable": [
+    "No component/render polymorphic API, selection/uncontrolled value, drag/reorder gesture, continuous animation or intrinsic overlay API; these scenarios are not imposed.",
+    "Card-root shadow defect is separately owned and excluded from this component finding count."
+  ],
+  "anomalies": [
+    {
+      "id": "A01",
+      "disposition": "confirmed defect",
+      "finding": "CAA001"
+    },
+    {
+      "id": "A02",
+      "disposition": "diagnostic consumer errors corrected",
+      "affected": "v1/v3 name/axe; v4 identical full scan passes"
+    },
+    {
+      "id": "A03",
+      "disposition": "unconfirmed anomaly",
+      "affected": "immediate dynamic-disabled transition"
+    },
+    {
+      "id": "A04",
+      "disposition": "native platform preference and diagnostic cancellation errors controlled"
+    },
+    {
+      "id": "A05",
+      "disposition": "environment evidence limit",
+      "affected": "WebKit actual forced colors"
+    },
+    {
+      "id": "A06",
+      "disposition": "unconfirmed anomaly",
+      "affected": "touch static feedback"
+    }
+  ],
+  "publication": "No Issues/assets uploaded by this independent owner; parent consolidates CAA001 into shared native-hidden issue.",
+  "cleanup": "All owned browser contexts/processes closed; shared services unchanged.",
+  "resumeHistory": "User-requested40-report pause retained; explicit resume revoked checkpoint limit before first library UI."
+}

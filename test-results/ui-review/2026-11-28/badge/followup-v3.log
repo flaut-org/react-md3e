@@ -1,0 +1,18 @@
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+locator.getAttribute: Error: strict mode violation: getByRole('button', { name: 'Inbox, 999+ unread messages' }) resolved to 2 elements:
+    1) <button tabindex="0" type="button" class="ivw5oqd" data-size="small" data-shape="round" data-width="default" data-md3-icon-button="" data-variant="standard" aria-describedby="overflow-count" aria-label="Inbox, 999+ unread messages">…</button> aka getByRole('button', { name: 'Inbox, 999+ unread messages', description: '1250 unread messages in total' })
+    2) <button tabindex="0" type="button" class="ivw5oqd" data-size="small" data-shape="round" data-width="default" data-md3-icon-button="" data-variant="standard" aria-describedby="changing-badge-count" aria-label="Inbox, 999+ unread messages">…</button> aka getByRole('button', { name: 'Inbox, 999+ unread messages', description: '1005 unread messages in total' })
+
+Call log:
+[2m  - waiting for getByRole('button', { name: 'Inbox, 999+ unread messages' })[22m
+
+    at /Users/abriginets/react-md3e/test-results/ui-review/2026-11-28/badge/followup-v3.mjs:23:197 {
+  log: [
+    "  - waiting for getByRole('button', { name: 'Inbox, 999+ unread messages' })"
+  ]
+}
+
+Node.js v26.13.1

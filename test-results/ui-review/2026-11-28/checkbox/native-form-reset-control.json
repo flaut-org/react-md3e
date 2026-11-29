@@ -1,0 +1,2284 @@
+{
+  "component": "Checkbox",
+  "invariant": "CB-F01-R1",
+  "startedAt": "2026-11-29T00:02:51.200Z",
+  "discovery": {
+    "id": "A7",
+    "savedAt": "2026-11-29T00:02:47.083Z",
+    "scope": "Native uncontrolled form reset only",
+    "priorExposure": [
+      "Parent disclosed a Radio reset finding; it is not evidence of Checkbox impact.",
+      "Retained own audit-v3-results.json reset snapshots show aria=true/native checked=false in all3; immediate timing/form values were insufficient for settled default-reset proof."
+    ],
+    "api": {
+      "defaultChecked": "accepted:boolean",
+      "checked": "absent in new uncontrolled fixture",
+      "controlledPolicy": "consumer-owned; excluded"
+    },
+    "expected": "Native reset of uncontrolled defaultChecked false/true returns visible indicator, aria-checked, native checked and successful FormData to the initial default consistently with equivalent bare checkbox controls.",
+    "exceptions": [
+      "Controlled checked reset is consumer-owned.",
+      "No change callback is required for native reset; observe and compare callback logs without inventing an event obligation.",
+      "Controlled indeterminate appearance has independent ownership and is excluded from this bounded boolean reset closure."
+    ],
+    "methods": [
+      "Actual reset-button activation",
+      "HTMLFormElement.reset()"
+    ],
+    "adequacy": "Real user click to nondefault first; snapshot before, after toggle, immediate native reset, settled1s later; no remount, custom reset state handler or application-state reset substitution. Three real installed engines; actual state image viewed.",
+    "source": "Public defaultChecked/native-form contract at HEAD7d51532e4ab8785c9ccca063079a47de7272f435; WHATWG input reset algorithm."
+  },
+  "api": {
+    "defaultChecked": "accepted boolean",
+    "controlledChecked": "not supplied",
+    "indeterminate": "not supplied; independently controlled appearance excluded"
+  },
+  "method": "Actual mouse clicks invert explicit uncontrolled defaults; then real native reset button or HTMLFormElement.reset(); no remount or state mutation in reset handler.",
+  "cases": [
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "method": "button",
+      "resetInvokedAt": "2026-11-29T00:02:52.056Z",
+      "settledAt": "2026-11-29T00:02:53.198Z",
+      "initial": {
+        "time": 181.9000000357628,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": false,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": true,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": true,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ],
+        "events": [],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "toggled": {
+        "time": 549.8000000119209,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": true,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": false,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": true,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": false,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-false",
+            "yes"
+          ],
+          [
+            "bare-false",
+            "yes"
+          ]
+        ],
+        "events": [
+          {
+            "id": "custom-false",
+            "type": "click",
+            "checked": true,
+            "native": true,
+            "time": 227.4000000357628
+          },
+          {
+            "id": "bare-false",
+            "type": "change",
+            "checked": true,
+            "time": 280.30000001192093
+          },
+          {
+            "id": "custom-true",
+            "type": "click",
+            "checked": false,
+            "native": true,
+            "time": 313.5
+          },
+          {
+            "id": "bare-true",
+            "type": "change",
+            "checked": false,
+            "time": 346.4000000357628
+          }
+        ],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "immediate": {
+        "time": 583.9000000357628,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": false,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": true,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": true,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ],
+        "events": [
+          {
+            "id": "custom-false",
+            "type": "click",
+            "checked": true,
+            "native": true,
+            "time": 227.4000000357628
+          },
+          {
+            "id": "bare-false",
+            "type": "change",
+            "checked": true,
+            "time": 280.30000001192093
+          },
+          {
+            "id": "custom-true",
+            "type": "click",
+            "checked": false,
+            "native": true,
+            "time": 313.5
+          },
+          {
+            "id": "bare-true",
+            "type": "change",
+            "checked": false,
+            "time": 346.4000000357628
+          },
+          {
+            "id": "form-reset",
+            "type": "reset",
+            "time": 581.3000000119209
+          }
+        ],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "settled": {
+        "time": 1589.1000000238419,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": false,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": true,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": true,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ],
+        "events": [
+          {
+            "id": "custom-false",
+            "type": "click",
+            "checked": true,
+            "native": true,
+            "time": 227.4000000357628
+          },
+          {
+            "id": "bare-false",
+            "type": "change",
+            "checked": true,
+            "time": 280.30000001192093
+          },
+          {
+            "id": "custom-true",
+            "type": "click",
+            "checked": false,
+            "native": true,
+            "time": 313.5
+          },
+          {
+            "id": "bare-true",
+            "type": "change",
+            "checked": false,
+            "time": 346.4000000357628
+          },
+          {
+            "id": "form-reset",
+            "type": "reset",
+            "time": 581.3000000119209
+          }
+        ],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "status": "FAIL",
+      "expected": {
+        "customFalse": false,
+        "customTrue": true,
+        "bareFalse": false,
+        "bareTrue": true,
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ]
+      },
+      "callbackObservation": "Native reset has no invented change-callback obligation; raw logs retained for comparison.",
+      "errors": [],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/checkbox/native-reset-chromium-button.png"
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "156.0.8078.4",
+      "method": "form.reset",
+      "resetInvokedAt": "2026-11-29T00:02:53.721Z",
+      "settledAt": "2026-11-29T00:02:54.828Z",
+      "initial": {
+        "time": 136.60000002384186,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": false,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": true,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": true,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ],
+        "events": [],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "toggled": {
+        "time": 477.9000000357628,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": true,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": false,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": true,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": false,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-false",
+            "yes"
+          ],
+          [
+            "bare-false",
+            "yes"
+          ]
+        ],
+        "events": [
+          {
+            "id": "custom-false",
+            "type": "click",
+            "checked": true,
+            "native": true,
+            "time": 175.9000000357628
+          },
+          {
+            "id": "bare-false",
+            "type": "change",
+            "checked": true,
+            "time": 214.70000004768372
+          },
+          {
+            "id": "custom-true",
+            "type": "click",
+            "checked": false,
+            "native": true,
+            "time": 239.5
+          },
+          {
+            "id": "bare-true",
+            "type": "change",
+            "checked": false,
+            "time": 273.2000000476837
+          }
+        ],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "immediate": {
+        "time": 495,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": false,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": true,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": true,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ],
+        "events": [
+          {
+            "id": "custom-false",
+            "type": "click",
+            "checked": true,
+            "native": true,
+            "time": 175.9000000357628
+          },
+          {
+            "id": "bare-false",
+            "type": "change",
+            "checked": true,
+            "time": 214.70000004768372
+          },
+          {
+            "id": "custom-true",
+            "type": "click",
+            "checked": false,
+            "native": true,
+            "time": 239.5
+          },
+          {
+            "id": "bare-true",
+            "type": "change",
+            "checked": false,
+            "time": 273.2000000476837
+          },
+          {
+            "id": "form-reset",
+            "type": "reset",
+            "time": 494.2000000476837
+          }
+        ],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "settled": {
+        "time": 1501.2000000476837,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": false,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": true,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": true,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ],
+        "events": [
+          {
+            "id": "custom-false",
+            "type": "click",
+            "checked": true,
+            "native": true,
+            "time": 175.9000000357628
+          },
+          {
+            "id": "bare-false",
+            "type": "change",
+            "checked": true,
+            "time": 214.70000004768372
+          },
+          {
+            "id": "custom-true",
+            "type": "click",
+            "checked": false,
+            "native": true,
+            "time": 239.5
+          },
+          {
+            "id": "bare-true",
+            "type": "change",
+            "checked": false,
+            "time": 273.2000000476837
+          },
+          {
+            "id": "form-reset",
+            "type": "reset",
+            "time": 494.2000000476837
+          }
+        ],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "status": "FAIL",
+      "expected": {
+        "customFalse": false,
+        "customTrue": true,
+        "bareFalse": false,
+        "bareTrue": true,
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ]
+      },
+      "callbackObservation": "Native reset has no invented change-callback obligation; raw logs retained for comparison.",
+      "errors": [],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/checkbox/native-reset-chromium-form-reset.png"
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "method": "button",
+      "resetInvokedAt": "2026-11-29T00:02:56.476Z",
+      "settledAt": "2026-11-29T00:02:57.564Z",
+      "initial": {
+        "time": 386,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": false,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": true,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": true,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ],
+        "events": [],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "toggled": {
+        "time": 708,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": true,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": false,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": true,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": false,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-false",
+            "yes"
+          ],
+          [
+            "bare-false",
+            "yes"
+          ]
+        ],
+        "events": [
+          {
+            "id": "custom-false",
+            "type": "click",
+            "checked": true,
+            "native": true,
+            "time": 409
+          },
+          {
+            "id": "bare-false",
+            "type": "change",
+            "checked": true,
+            "time": 436
+          },
+          {
+            "id": "custom-true",
+            "type": "click",
+            "checked": false,
+            "native": true,
+            "time": 472
+          },
+          {
+            "id": "bare-true",
+            "type": "change",
+            "checked": false,
+            "time": 504
+          }
+        ],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "immediate": {
+        "time": 739,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": false,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": true,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": true,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ],
+        "events": [
+          {
+            "id": "custom-false",
+            "type": "click",
+            "checked": true,
+            "native": true,
+            "time": 409
+          },
+          {
+            "id": "bare-false",
+            "type": "change",
+            "checked": true,
+            "time": 436
+          },
+          {
+            "id": "custom-true",
+            "type": "click",
+            "checked": false,
+            "native": true,
+            "time": 472
+          },
+          {
+            "id": "bare-true",
+            "type": "change",
+            "checked": false,
+            "time": 504
+          },
+          {
+            "id": "form-reset",
+            "type": "reset",
+            "time": 738
+          }
+        ],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "settled": {
+        "time": 1747,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": false,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": true,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": true,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ],
+        "events": [
+          {
+            "id": "custom-false",
+            "type": "click",
+            "checked": true,
+            "native": true,
+            "time": 409
+          },
+          {
+            "id": "bare-false",
+            "type": "change",
+            "checked": true,
+            "time": 436
+          },
+          {
+            "id": "custom-true",
+            "type": "click",
+            "checked": false,
+            "native": true,
+            "time": 472
+          },
+          {
+            "id": "bare-true",
+            "type": "change",
+            "checked": false,
+            "time": 504
+          },
+          {
+            "id": "form-reset",
+            "type": "reset",
+            "time": 738
+          }
+        ],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "status": "FAIL",
+      "expected": {
+        "customFalse": false,
+        "customTrue": true,
+        "bareFalse": false,
+        "bareTrue": true,
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ]
+      },
+      "callbackObservation": "Native reset has no invented change-callback obligation; raw logs retained for comparison.",
+      "errors": [],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/checkbox/native-reset-firefox-button.png"
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "157.0",
+      "method": "form.reset",
+      "resetInvokedAt": "2026-11-29T00:02:58.263Z",
+      "settledAt": "2026-11-29T00:02:59.314Z",
+      "initial": {
+        "time": 250,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": false,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": true,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": true,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ],
+        "events": [],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "toggled": {
+        "time": 567,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": true,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": false,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": true,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": false,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-false",
+            "yes"
+          ],
+          [
+            "bare-false",
+            "yes"
+          ]
+        ],
+        "events": [
+          {
+            "id": "custom-false",
+            "type": "click",
+            "checked": true,
+            "native": true,
+            "time": 277
+          },
+          {
+            "id": "bare-false",
+            "type": "change",
+            "checked": true,
+            "time": 305
+          },
+          {
+            "id": "custom-true",
+            "type": "click",
+            "checked": false,
+            "native": true,
+            "time": 330
+          },
+          {
+            "id": "bare-true",
+            "type": "change",
+            "checked": false,
+            "time": 363
+          }
+        ],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "immediate": {
+        "time": 587,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": false,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": true,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": true,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ],
+        "events": [
+          {
+            "id": "custom-false",
+            "type": "click",
+            "checked": true,
+            "native": true,
+            "time": 277
+          },
+          {
+            "id": "bare-false",
+            "type": "change",
+            "checked": true,
+            "time": 305
+          },
+          {
+            "id": "custom-true",
+            "type": "click",
+            "checked": false,
+            "native": true,
+            "time": 330
+          },
+          {
+            "id": "bare-true",
+            "type": "change",
+            "checked": false,
+            "time": 363
+          },
+          {
+            "id": "form-reset",
+            "type": "reset",
+            "time": 586
+          }
+        ],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "settled": {
+        "time": 1591,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": false,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": true,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": true,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ],
+        "events": [
+          {
+            "id": "custom-false",
+            "type": "click",
+            "checked": true,
+            "native": true,
+            "time": 277
+          },
+          {
+            "id": "bare-false",
+            "type": "change",
+            "checked": true,
+            "time": 305
+          },
+          {
+            "id": "custom-true",
+            "type": "click",
+            "checked": false,
+            "native": true,
+            "time": 330
+          },
+          {
+            "id": "bare-true",
+            "type": "change",
+            "checked": false,
+            "time": 363
+          },
+          {
+            "id": "form-reset",
+            "type": "reset",
+            "time": 586
+          }
+        ],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "status": "FAIL",
+      "expected": {
+        "customFalse": false,
+        "customTrue": true,
+        "bareFalse": false,
+        "bareTrue": true,
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ]
+      },
+      "callbackObservation": "Native reset has no invented change-callback obligation; raw logs retained for comparison.",
+      "errors": [],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/checkbox/native-reset-firefox-form-reset.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "method": "button",
+      "resetInvokedAt": "2026-11-29T00:03:00.895Z",
+      "settledAt": "2026-11-29T00:03:02.000Z",
+      "initial": {
+        "time": 369,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": false,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": true,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": true,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ],
+        "events": [],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "toggled": {
+        "time": 705,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": true,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": false,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": true,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": false,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-false",
+            "yes"
+          ],
+          [
+            "bare-false",
+            "yes"
+          ]
+        ],
+        "events": [
+          {
+            "id": "custom-false",
+            "type": "click",
+            "checked": true,
+            "native": true,
+            "time": 401
+          },
+          {
+            "id": "bare-false",
+            "type": "change",
+            "checked": true,
+            "time": 435
+          },
+          {
+            "id": "custom-true",
+            "type": "click",
+            "checked": false,
+            "native": true,
+            "time": 469
+          },
+          {
+            "id": "bare-true",
+            "type": "change",
+            "checked": false,
+            "time": 498
+          }
+        ],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "immediate": {
+        "time": 731,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": false,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": true,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": true,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ],
+        "events": [
+          {
+            "id": "custom-false",
+            "type": "click",
+            "checked": true,
+            "native": true,
+            "time": 401
+          },
+          {
+            "id": "bare-false",
+            "type": "change",
+            "checked": true,
+            "time": 435
+          },
+          {
+            "id": "custom-true",
+            "type": "click",
+            "checked": false,
+            "native": true,
+            "time": 469
+          },
+          {
+            "id": "bare-true",
+            "type": "change",
+            "checked": false,
+            "time": 498
+          },
+          {
+            "id": "form-reset",
+            "type": "reset",
+            "time": 729
+          }
+        ],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "settled": {
+        "time": 1738,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": false,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": true,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": true,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ],
+        "events": [
+          {
+            "id": "custom-false",
+            "type": "click",
+            "checked": true,
+            "native": true,
+            "time": 401
+          },
+          {
+            "id": "bare-false",
+            "type": "change",
+            "checked": true,
+            "time": 435
+          },
+          {
+            "id": "custom-true",
+            "type": "click",
+            "checked": false,
+            "native": true,
+            "time": 469
+          },
+          {
+            "id": "bare-true",
+            "type": "change",
+            "checked": false,
+            "time": 498
+          },
+          {
+            "id": "form-reset",
+            "type": "reset",
+            "time": 729
+          }
+        ],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "status": "FAIL",
+      "expected": {
+        "customFalse": false,
+        "customTrue": true,
+        "bareFalse": false,
+        "bareTrue": true,
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ]
+      },
+      "callbackObservation": "Native reset has no invented change-callback obligation; raw logs retained for comparison.",
+      "errors": [],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/checkbox/native-reset-webkit-button.png"
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "method": "form.reset",
+      "resetInvokedAt": "2026-11-29T00:03:02.807Z",
+      "settledAt": "2026-11-29T00:03:03.898Z",
+      "initial": {
+        "time": 291,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": false,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": true,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": true,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ],
+        "events": [],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "toggled": {
+        "time": 641,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": true,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": false,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": true,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": false,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-false",
+            "yes"
+          ],
+          [
+            "bare-false",
+            "yes"
+          ]
+        ],
+        "events": [
+          {
+            "id": "custom-false",
+            "type": "click",
+            "checked": true,
+            "native": true,
+            "time": 331
+          },
+          {
+            "id": "bare-false",
+            "type": "change",
+            "checked": true,
+            "time": 362
+          },
+          {
+            "id": "custom-true",
+            "type": "click",
+            "checked": false,
+            "native": true,
+            "time": 395
+          },
+          {
+            "id": "bare-true",
+            "type": "change",
+            "checked": false,
+            "time": 433
+          }
+        ],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "immediate": {
+        "time": 664,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": false,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": true,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": true,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ],
+        "events": [
+          {
+            "id": "custom-false",
+            "type": "click",
+            "checked": true,
+            "native": true,
+            "time": 331
+          },
+          {
+            "id": "bare-false",
+            "type": "change",
+            "checked": true,
+            "time": 362
+          },
+          {
+            "id": "custom-true",
+            "type": "click",
+            "checked": false,
+            "native": true,
+            "time": 395
+          },
+          {
+            "id": "bare-true",
+            "type": "change",
+            "checked": false,
+            "time": 433
+          },
+          {
+            "id": "form-reset",
+            "type": "reset",
+            "time": 663
+          }
+        ],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "settled": {
+        "time": 1672,
+        "custom": [
+          {
+            "id": "custom-false",
+            "aria": "true",
+            "indicatorSelected": "true",
+            "glyphOpacity": "1",
+            "input": {
+              "checked": false,
+              "defaultChecked": false,
+              "name": "custom-false",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": true,
+              "unchecked": false
+            }
+          },
+          {
+            "id": "custom-true",
+            "aria": "false",
+            "indicatorSelected": "false",
+            "glyphOpacity": "0",
+            "input": {
+              "checked": true,
+              "defaultChecked": true,
+              "name": "custom-true",
+              "value": "yes",
+              "formId": "reset-form"
+            },
+            "rootAttrs": {
+              "checked": false,
+              "unchecked": true
+            }
+          }
+        ],
+        "bare": [
+          {
+            "id": "bare-false",
+            "checked": false,
+            "defaultChecked": false
+          },
+          {
+            "id": "bare-true",
+            "checked": true,
+            "defaultChecked": true
+          }
+        ],
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ],
+        "events": [
+          {
+            "id": "custom-false",
+            "type": "click",
+            "checked": true,
+            "native": true,
+            "time": 331
+          },
+          {
+            "id": "bare-false",
+            "type": "change",
+            "checked": true,
+            "time": 362
+          },
+          {
+            "id": "custom-true",
+            "type": "click",
+            "checked": false,
+            "native": true,
+            "time": 395
+          },
+          {
+            "id": "bare-true",
+            "type": "change",
+            "checked": false,
+            "time": 433
+          },
+          {
+            "id": "form-reset",
+            "type": "reset",
+            "time": 663
+          }
+        ],
+        "marker": "checkbox-native-reset-v1"
+      },
+      "status": "FAIL",
+      "expected": {
+        "customFalse": false,
+        "customTrue": true,
+        "bareFalse": false,
+        "bareTrue": true,
+        "formData": [
+          [
+            "custom-true",
+            "yes"
+          ],
+          [
+            "bare-true",
+            "yes"
+          ]
+        ]
+      },
+      "callbackObservation": "Native reset has no invented change-callback obligation; raw logs retained for comparison.",
+      "errors": [],
+      "evidence": [
+        "test-results/ui-review/2026-11-28/checkbox/native-reset-webkit-form-reset.png"
+      ]
+    }
+  ],
+  "completedAt": "2026-11-29T00:03:03.910Z",
+  "outcome": "FAIL",
+  "imagesActuallyViewed": [
+    "test-results/ui-review/2026-11-28/checkbox/native-reset-chromium-button.png",
+    "test-results/ui-review/2026-11-28/checkbox/native-reset-firefox-button.png",
+    "test-results/ui-review/2026-11-28/checkbox/native-reset-webkit-button.png"
+  ],
+  "disposition": "Confirmed Checkbox defect: settled visible/ARIA state diverges from native checked/defaultChecked and submitted FormData after native uncontrolled reset. Bare checkbox controls stay coherent. No change callback requirement is asserted.",
+  "limits": [
+    "Only explicit uncontrolled defaultChecked=false/true boolean states and native reset button/form.reset() were in this closure.",
+    "Controlled checked/indeterminate reset policy remains consumer-owned and was not reclassified.",
+    "No product changes or independent post-fix verification."
+  ]
+}

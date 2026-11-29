@@ -1,0 +1,284 @@
+{
+  "component": "ExtendedFab",
+  "slug": "extended-fab",
+  "overall": "FAIL",
+  "discoverySavedAt": "2026-11-28T19:38:15.749Z",
+  "declaredDiscoveryClockRead": "2026-11-28T19:37:01Z",
+  "firstUiCheckAt": "2026-11-28T19:39:53.059Z",
+  "firstUiCheckTimestampScope": "First consumer observation completion; navigation start was not separately timestamped. Inventory filesystem creation preceded that later command.",
+  "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2",
+    "os": "macOS arm64",
+    "playwright": "1.64.1"
+  },
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "note": "EF-05/06/07/08; exact native events/forms/ref/disabled/link/name observations, all3. Bounded followup EF-15 / EF-F03 confirms ordinary hidden=true remains visible/operable in the three engines.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/extended-fab/audit-results.json",
+        "test-results/ui-review/2026-11-28/extended-fab/verification-results.json",
+        "test-results/ui-review/2026-11-28/extended-fab/native-contract-control.json"
+      ],
+      "limits": "Covered native/controlled scenarios; no exhaustive custom routing component matrix. Hidden followup uses ordinary boolean state only; other previously recorded limits remain."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "note": "Seven rapid interruptions and focus-preserving prop control; Escape restoration. Bounded followup EF-15 / EF-F03 confirms ordinary hidden=true remains visible/operable in the three engines.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/extended-fab/audit-results.json",
+        "test-results/ui-review/2026-11-28/extended-fab/control-results.json",
+        "test-results/ui-review/2026-11-28/extended-fab/native-contract-control.json"
+      ],
+      "limits": "Velocity preservation not promised or measured. Hidden followup uses ordinary boolean state only; other previously recorded limits remain."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "note": "EF-04 / EF-F01: held press keeps hover elevation. Bounded followup EF-15 / EF-F03 confirms ordinary hidden=true remains visible/operable in the three engines.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/extended-fab/elevation-state-control.json",
+        "test-results/ui-review/2026-11-28/extended-fab/shadow-color-primaryContainer-pressed.png",
+        "test-results/ui-review/2026-11-28/extended-fab/shadow-lowered-pressed.png",
+        "test-results/ui-review/2026-11-28/extended-fab/native-contract-control.json"
+      ],
+      "limits": "Other viewed size/role/shape states have narrow passes; Figma parity not claimed. Hidden followup uses ordinary boolean state only; other previously recorded limits remain."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "UNVERIFIED",
+      "note": "Chromium actual interpolation; FF/WebKit documented collapse snap (EF-F02).",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/extended-fab/chromium-normal-expand-analysis.json",
+        "test-results/ui-review/2026-11-28/extended-fab/firefox-normal-collapse-analysis.json",
+        "test-results/ui-review/2026-11-28/extended-fab/webkit-normal-collapse-analysis.json"
+      ],
+      "limits": "Smooth cross-engine motion unsupported; native video25fps and rAF cannot prove subframe behavior."
+    },
+    {
+      "category": "Layout stability",
+      "status": "FAIL",
+      "note": "All3 sizes/engines paired parent/icon/anchor/protected-row relationships pass. Bounded followup EF-15 / EF-F03 confirms ordinary hidden=true remains visible/operable in the three engines.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/extended-fab/verification-results.json",
+        "test-results/ui-review/2026-11-28/extended-fab/chromium-normal-expand-analysis.json",
+        "test-results/ui-review/2026-11-28/extended-fab/native-contract-control.json"
+      ],
+      "limits": "Roomy declared parent only; full application reflow not inferred. Hidden followup uses ordinary boolean state only; other previously recorded limits remain."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "note": "Fresh v2 base light/dark/collapsed axe passes; explicit names/manual focus/forced colors verified. Bounded followup EF-15 / EF-F03 confirms ordinary hidden=true remains visible/operable in the three engines.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/extended-fab/control-results.json",
+        "test-results/ui-review/2026-11-28/extended-fab/evidence-investigation.json",
+        "test-results/ui-review/2026-11-28/extended-fab/native-contract-control.json"
+      ],
+      "limits": "WebKit shared Base UI focusguard investigation and physical VoiceOver untested. Hidden followup uses ordinary boolean state only; other previously recorded limits remain."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "note": "Enter/Space/Tab native all3, Escape restoration all3; settled nested containment controls Chromium/WebKit. Bounded followup EF-15 / EF-F03 confirms ordinary hidden=true remains visible/operable in the three engines.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/extended-fab/audit-results.json",
+        "test-results/ui-review/2026-11-28/extended-fab/final-controls.json",
+        "test-results/ui-review/2026-11-28/extended-fab/native-contract-control.json"
+      ],
+      "limits": "No physical keyboard/AT test. Hidden followup uses ordinary boolean state only; other previously recorded limits remain."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "note": "All3 emulated coarse-pointer taps activate once before/after collapse.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/extended-fab/audit-results.json"
+      ],
+      "limits": "Emulation, not real iOS/Android hardware or touch-scroll cancellation certification."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "UNVERIFIED",
+      "note": "320/390/568 resize, 200% text, narrow/long consumer collapse exercised.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/extended-fab/audit-results.json",
+        "test-results/ui-review/2026-11-28/extended-fab/chromium-320-large-text.png",
+        "test-results/ui-review/2026-11-28/extended-fab/webkit-320-collapsed.png"
+      ],
+      "limits": "Full app reflow/real400% zoom not established; caller must adapt incompatible label/parent size."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "note": "Nested action/resize/hit/Escape and provider-free root/subpath work. Bounded followup EF-15 / EF-F03 confirms ordinary hidden=true remains visible/operable in the three engines.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/extended-fab/audit-results.json",
+        "test-results/ui-review/2026-11-28/extended-fab/evidence-investigation.json",
+        "test-results/ui-review/2026-11-28/extended-fab/no-provider-result.json",
+        "test-results/ui-review/2026-11-28/extended-fab/native-contract-control.json"
+      ],
+      "limits": "Shared assistive-technology guard question unresolved; no unrelated owner audit claimed. Hidden followup uses ordinary boolean state only; other previously recorded limits remain."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "PASS",
+      "note": "Material light/dark all7 roles, lowered/normal, forced colors, standard/expressive.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/extended-fab/control-results.json",
+        "test-results/ui-review/2026-11-28/extended-fab/verification-results.json"
+      ],
+      "limits": "Other brand themes not claimed."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "note": "Mirrored icon order and actual paired geometry for all3 sizes/engines.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/extended-fab/audit-results.json",
+        "test-results/ui-review/2026-11-28/extended-fab/verification-results.json"
+      ],
+      "limits": "No full translated consumer app audit."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "note": "Production Next /fabs server no-JS named/styled HTML plus hydration/collapse without errors.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/extended-fab/next-server.html",
+        "test-results/ui-review/2026-11-28/extended-fab/next-server-button.png",
+        "test-results/ui-review/2026-11-28/extended-fab/audit-results.json"
+      ],
+      "limits": "Chromium production route scope."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "UNVERIFIED",
+      "note": "Existing server composition and passive emitted wrapper verified.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/extended-fab/next-server.html",
+        "test-results/ui-review/2026-11-28/extended-fab/report.md"
+      ],
+      "limits": "ExtendedFab-specific streaming and complete native react-server/package graph checks not run."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "note": "Actual Chromium156/Firefox157/WebKit27.2 core behavior verified. Bounded followup EF-15 / EF-F03 confirms ordinary hidden=true remains visible/operable in the three engines.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/extended-fab/audit-results.json",
+        "test-results/ui-review/2026-11-28/extended-fab/control-results.json",
+        "test-results/ui-review/2026-11-28/extended-fab/native-contract-control.json"
+      ],
+      "limits": "Intrinsic motion gap and shared AT question; physical mobile platforms not tested. Hidden followup uses ordinary boolean state only; other previously recorded limits remain."
+    }
+  ],
+  "findingsCount": 3,
+  "findingsByConfidence": {
+    "confirmed": 2,
+    "proposal": 1,
+    "investigation": 0
+  },
+  "sharedInvestigations": [
+    {
+      "id": "EF-A04",
+      "owner": "Dialog DLG-F03 (parent consolidation)",
+      "status": "UNVERIFIED",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/extended-fab/evidence-investigation.json",
+        "test-results/ui-review/2026-11-28/extended-fab/webkit-settled-extended-axe.json",
+        "test-results/ui-review/2026-11-28/extended-fab/webkit-settled-native-axe.json"
+      ],
+      "note": "Actual unnamed WebKit Base UI focus guards reproduce with native controls; source documents intended VoiceOver capture rationale; actual AT consequence not verified."
+    }
+  ],
+  "methodologyGaps": [
+    "Existing ExtendedFab tests protect endpoints/token values but miss held elevation and native intermediate cross-engine trajectories.",
+    "Unfiltered axe produces animation/pseudo-element incompletes and shared focusguard output; settled/manual/AT attribution controls are necessary; all original failures retained.",
+    "Diagnostic Vite ignores test-results watcher; fresh v2 module/version verified correction was actually loaded.",
+    "Initial small-font example and medium contrast-unit assumption were corrected explicitly without changing the immutable initial inventory; medium threshold strengthened and rerun.",
+    "Initial discovery header clock time differed from actual file-write timestamp; filesystem creation now recorded.",
+    "No ExtendedFab seed requirement IDs found; local EF IDs protect discovered relationships pending implementer regression work.",
+    "Early native-prop coverage omitted ordinary hidden. The exposed shared lead was independently scoped/derived as EF-15 before a bounded native-versus-library comparison; metadata now records accepted/rejected APIs and mechanical timestamps."
+  ],
+  "unverified": [
+    "Actual VoiceOver/NVDA/JAWS and physical iOS/Android devices.",
+    "Smooth intrinsic-width interpolation in Firefox/WebKit; documented support gap represented as proposal.",
+    "Complete application reflow, real400% browser zoom and physical touch cancellation.",
+    "ExtendedFab-specific streaming, full react-server/native package graph validation and performance profiling.",
+    "Other brand themes, exact Figma/video parity and subframe spatial guarantees.",
+    "No baseline candidates approved; no product fixes or post-fix independent re-verification performed.",
+    "Parent relayed a separate Fab 200%-text icon-clipping defect at handoff; its applicability to ExtendedFab was not independently isolated. Own leading-icon line-height1 and viewed text-icon matrix are narrower evidence; no association asserted.",
+    "Hidden-until-found, intentional caller display overrides, physical AT/touch consequence and non-native root APIs (rejected, NOT APPLICABLE) are outside the bounded followup."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/extended-fab/first-consumer.png",
+    "test-results/ui-review/2026-11-28/extended-fab/chromium-storybook-sizes.png",
+    "test-results/ui-review/2026-11-28/extended-fab/firefox-expanded.png",
+    "test-results/ui-review/2026-11-28/extended-fab/chromium-collapsed.png",
+    "test-results/ui-review/2026-11-28/extended-fab/chromium-dark-rtl.png",
+    "test-results/ui-review/2026-11-28/extended-fab/webkit-dark-rtl.png",
+    "test-results/ui-review/2026-11-28/extended-fab/chromium-nested-overlay.png",
+    "test-results/ui-review/2026-11-28/extended-fab/webkit-settled-extended-overlay.png",
+    "test-results/ui-review/2026-11-28/extended-fab/chromium-focus.png",
+    "test-results/ui-review/2026-11-28/extended-fab/chromium-forced-focus.png",
+    "test-results/ui-review/2026-11-28/extended-fab/chromium-320-large-text.png",
+    "test-results/ui-review/2026-11-28/extended-fab/webkit-320-collapsed.png",
+    "test-results/ui-review/2026-11-28/extended-fab/next-server-button.png",
+    "test-results/ui-review/2026-11-28/extended-fab/no-provider.png",
+    "test-results/ui-review/2026-11-28/extended-fab/chromium-native-video-sheet.png",
+    "test-results/ui-review/2026-11-28/extended-fab/firefox-native-video-sheet.png",
+    "test-results/ui-review/2026-11-28/extended-fab/webkit-native-video-sheet.png",
+    "test-results/ui-review/2026-11-28/extended-fab/chromium-dense-native-frames.png",
+    "test-results/ui-review/2026-11-28/extended-fab/firefox-dense-native-frames.png",
+    "test-results/ui-review/2026-11-28/extended-fab/webkit-dense-native-frames.png",
+    "test-results/ui-review/2026-11-28/extended-fab/official-measurement-reference.png",
+    "test-results/ui-review/2026-11-28/extended-fab/chromium-color-primaryContainer-rest.png",
+    "test-results/ui-review/2026-11-28/extended-fab/chromium-color-primaryContainer-hover.png",
+    "test-results/ui-review/2026-11-28/extended-fab/chromium-color-primaryContainer-pressed.png",
+    "test-results/ui-review/2026-11-28/extended-fab/chromium-lowered-rest.png",
+    "test-results/ui-review/2026-11-28/extended-fab/chromium-lowered-pressed.png",
+    "test-results/ui-review/2026-11-28/extended-fab/shadow-color-primaryContainer-rest.png",
+    "test-results/ui-review/2026-11-28/extended-fab/shadow-color-primaryContainer-hover.png",
+    "test-results/ui-review/2026-11-28/extended-fab/shadow-color-primaryContainer-pressed.png",
+    "test-results/ui-review/2026-11-28/extended-fab/shadow-lowered-rest.png",
+    "test-results/ui-review/2026-11-28/extended-fab/shadow-lowered-pressed.png",
+    "test-results/ui-review/2026-11-28/extended-fab/official-accessibility-crop.png",
+    "test-results/ui-review/2026-11-28/extended-fab/chromium-native-hidden-true.png",
+    "test-results/ui-review/2026-11-28/extended-fab/firefox-native-hidden-true.png",
+    "test-results/ui-review/2026-11-28/extended-fab/webkit-native-hidden-true.png",
+    "test-results/ui-review/2026-11-28/extended-fab/chromium-native-hidden-false.png"
+  ],
+  "artifacts": {
+    "initialInventory": "test-results/ui-review/2026-11-28/extended-fab/initial-inventory.md",
+    "report": "test-results/ui-review/2026-11-28/extended-fab/report.md",
+    "findings": "test-results/ui-review/2026-11-28/extended-fab/findings.json",
+    "observations": "test-results/ui-review/2026-11-28/extended-fab/audit-results.json",
+    "verification": "test-results/ui-review/2026-11-28/extended-fab/verification-results.json"
+  },
+  "commands": [
+    "asdf exec node test-results/ui-review/2026-11-28/extended-fab/run-audit.ts",
+    "asdf exec node test-results/ui-review/2026-11-28/extended-fab/run-controls.ts",
+    "asdf exec node test-results/ui-review/2026-11-28/extended-fab/inspect-evidence.ts",
+    "asdf exec node test-results/ui-review/2026-11-28/extended-fab/elevation-control.ts",
+    "asdf exec node test-results/ui-review/2026-11-28/extended-fab/final-controls.ts",
+    "asdf exec node test-results/ui-review/2026-11-28/extended-fab/verify-observations.mjs"
+  ],
+  "scopeNote": "Independent audit only; no component source/tests/baselines/implementation docs changed. Shared FabButton elevation finding should merge with Fab reviewer; overlay investigation already owned by Dialog reviewer.",
+  "sourceAccessControl": "test-results/ui-review/2026-11-28/extended-fab/source-access-control.json",
+  "nativeContractControl": "test-results/ui-review/2026-11-28/extended-fab/native-contract-control.json",
+  "followupRecordedAt": "2026-11-28T21:58:26.777Z",
+  "sourceReconciliationStatus": "COMPLETE: actual original rendered Specs/Guidelines reused; exact Accessibility followed/read; no MD3 finding delta.",
+  "followupFindingDelta": {
+    "added": [
+      "EF-F03"
+    ],
+    "sourceReconciliationAdded": [],
+    "nonNativeRootComposition": "NOT APPLICABLE"
+  }
+}

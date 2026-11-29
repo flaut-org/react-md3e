@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+import { writeFile } from 'node:fs/promises';
+const b=await chromium.launch(); const p=await b.newPage();
+const url='https://m3.material.io/components/loading-indicator/accessibility';
+const response=await p.goto(url,{waitUntil:'domcontentloaded'});await p.waitForTimeout(5000);
+const body=await p.locator('body').innerText();
+const assets=await p.locator('video, img').evaluateAll(xs=>xs.map(x=>({tag:x.tagName,src:x.currentSrc||x.src,alt:x.alt})).filter(x=>x.src));
+await writeFile(new URL('./source-local/accessibility.txt',import.meta.url),body);
+await writeFile(new URL('./source-local/accessibility-assets.json',import.meta.url),JSON.stringify(assets,null,2));
+console.log(JSON.stringify({url,status:response.status(),title:await p.title(),accessedAt:new Date().toISOString(),characters:body.length,body}));
+await b.close();

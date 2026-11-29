@@ -1,0 +1,97 @@
+{
+  "startedAt": "2026-11-29T19:18:57.915Z",
+  "runs": [
+    {
+      "engine": "chromium",
+      "dynamic": {
+        "htmlDir": "rtl",
+        "nativeDirection": "rtl",
+        "panelDirection": "ltr",
+        "edge": "right",
+        "rect": {
+          "x": 920,
+          "y": 0,
+          "width": 360,
+          "height": 800,
+          "top": 0,
+          "right": 1280,
+          "bottom": 800,
+          "left": 920
+        }
+      },
+      "sibling": {
+        "exists": true,
+        "inside": false
+      }
+    },
+    {
+      "engine": "firefox",
+      "dynamic": {
+        "htmlDir": "rtl",
+        "nativeDirection": "rtl",
+        "panelDirection": "ltr",
+        "edge": "right",
+        "rect": {
+          "x": 920,
+          "y": 0,
+          "width": 360,
+          "height": 800,
+          "top": 0,
+          "right": 1280,
+          "bottom": 800,
+          "left": 920
+        }
+      },
+      "sibling": {
+        "exists": true,
+        "inside": false
+      }
+    },
+    {
+      "engine": "webkit",
+      "dynamic": {
+        "htmlDir": "rtl",
+        "nativeDirection": "rtl",
+        "panelDirection": "ltr",
+        "edge": "right",
+        "rect": {
+          "x": 920,
+          "y": 0,
+          "width": 360,
+          "height": 800,
+          "top": 0,
+          "right": 1280,
+          "bottom": 800,
+          "left": 920
+        }
+      },
+      "sibling": {
+        "exists": true,
+        "inside": false
+      }
+    }
+  ],
+  "touch": {
+    "analysis": {
+      "violations": [],
+      "coverage": [
+        {
+          "rule": "SS-M1-visible-envelope",
+          "samples": 31
+        },
+        {
+          "rule": "SS-M1-right",
+          "samples": 31
+        }
+      ],
+      "insufficient": [],
+      "maxFrameGapMs": 24.399999976158142,
+      "truncated": false,
+      "samplingAdequate": true
+    },
+    "closed": true,
+    "raw": "test-results/ui-review/2026-11-28/side-sheet/touch-dismiss-amended-motion.json",
+    "hiddenOutwardSamples": 7
+  },
+  "completedAt": "2026-11-29T19:19:08.139Z"
+}

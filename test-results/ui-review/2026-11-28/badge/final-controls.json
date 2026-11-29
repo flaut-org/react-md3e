@@ -1,0 +1,997 @@
+{
+  "startedAt": "2026-11-28T21:55:12.193Z",
+  "observer": [
+    {
+      "mode": "bare",
+      "errors": []
+    },
+    {
+      "mode": "badge-only",
+      "errors": []
+    },
+    {
+      "mode": "integrated-overlay",
+      "errors": [
+        {
+          "phase": "overlay2-open",
+          "time": "2026-11-28T21:55:20.425Z",
+          "message": "ResizeObserver loop completed with undelivered notifications.",
+          "stack": ""
+        }
+      ]
+    },
+    {
+      "mode": "integrated-recorder",
+      "errors": []
+    }
+  ],
+  "brands": [
+    {
+      "brand": "material",
+      "colors": [
+        {
+          "background": "rgb(168, 54, 75)",
+          "color": "rgb(255, 247, 247)",
+          "roles": {
+            "background": "rgb(168, 54, 75)",
+            "color": "rgb(255, 247, 247)"
+          }
+        },
+        {
+          "background": "rgb(249, 115, 134)",
+          "color": "rgb(73, 0, 19)",
+          "roles": {
+            "background": "rgb(249, 115, 134)",
+            "color": "rgb(73, 0, 19)"
+          }
+        }
+      ]
+    },
+    {
+      "brand": "forest",
+      "colors": [
+        {
+          "background": "rgb(167, 59, 33)",
+          "color": "rgb(255, 247, 246)",
+          "roles": {
+            "background": "rgb(167, 59, 33)",
+            "color": "rgb(255, 247, 246)"
+          }
+        },
+        {
+          "background": "rgb(249, 119, 88)",
+          "color": "rgb(69, 9, 0)",
+          "roles": {
+            "background": "rgb(249, 119, 88)",
+            "color": "rgb(69, 9, 0)"
+          }
+        }
+      ]
+    },
+    {
+      "brand": "expressive",
+      "colors": [
+        {
+          "background": "rgb(172, 49, 73)",
+          "color": "rgb(255, 247, 247)",
+          "roles": {
+            "background": "rgb(172, 49, 73)",
+            "color": "rgb(255, 247, 247)"
+          }
+        },
+        {
+          "background": "rgb(253, 111, 133)",
+          "color": "rgb(73, 0, 19)",
+          "roles": {
+            "background": "rgb(253, 111, 133)",
+            "color": "rgb(73, 0, 19)"
+          }
+        }
+      ]
+    }
+  ],
+  "contrast": [
+    {
+      "brand": "material",
+      "background": "rgb(168, 54, 75)",
+      "color": "rgb(255, 247, 247)",
+      "roles": {
+        "background": "rgb(168, 54, 75)",
+        "color": "rgb(255, 247, 247)"
+      },
+      "contrast": 6.040673714039336
+    },
+    {
+      "brand": "material",
+      "background": "rgb(249, 115, 134)",
+      "color": "rgb(73, 0, 19)",
+      "roles": {
+        "background": "rgb(249, 115, 134)",
+        "color": "rgb(73, 0, 19)"
+      },
+      "contrast": 6.052839371469313
+    },
+    {
+      "brand": "forest",
+      "background": "rgb(167, 59, 33)",
+      "color": "rgb(255, 247, 246)",
+      "roles": {
+        "background": "rgb(167, 59, 33)",
+        "color": "rgb(255, 247, 246)"
+      },
+      "contrast": 6.043517452682026
+    },
+    {
+      "brand": "forest",
+      "background": "rgb(249, 119, 88)",
+      "color": "rgb(69, 9, 0)",
+      "roles": {
+        "background": "rgb(249, 119, 88)",
+        "color": "rgb(69, 9, 0)"
+      },
+      "contrast": 6.042483810513278
+    },
+    {
+      "brand": "expressive",
+      "background": "rgb(172, 49, 73)",
+      "color": "rgb(255, 247, 247)",
+      "roles": {
+        "background": "rgb(172, 49, 73)",
+        "color": "rgb(255, 247, 247)"
+      },
+      "contrast": 6.049063037419004
+    },
+    {
+      "brand": "expressive",
+      "background": "rgb(253, 111, 133)",
+      "color": "rgb(73, 0, 19)",
+      "roles": {
+        "background": "rgb(253, 111, 133)",
+        "color": "rgb(73, 0, 19)"
+      },
+      "contrast": 6.025384498706551
+    }
+  ],
+  "association": [
+    {
+      "file": "chromium-expressive-no-preference-enter-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 56
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 56
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 19.19999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "chromium-expressive-no-preference-exit-motion.json",
+      "analysis": {
+        "violations": [
+          {
+            "rule": "ltr-association",
+            "time": 714.3999999761581,
+            "value": -0.5693817138671875,
+            "excess": 0.5693817138671875
+          },
+          {
+            "rule": "rtl-association",
+            "time": 714.3999999761581,
+            "value": -0.5693817138671875,
+            "excess": 0.5693817138671875
+          },
+          {
+            "rule": "ltr-association",
+            "time": 731.0999999642372,
+            "value": -0.7436485290527344,
+            "excess": 0.7436485290527344
+          },
+          {
+            "rule": "rtl-association",
+            "time": 731.0999999642372,
+            "value": -0.74365234375,
+            "excess": 0.74365234375
+          },
+          {
+            "rule": "ltr-association",
+            "time": 746.3999999761581,
+            "value": -0.7226791381835938,
+            "excess": 0.7226791381835938
+          },
+          {
+            "rule": "rtl-association",
+            "time": 746.3999999761581,
+            "value": -0.722686767578125,
+            "excess": 0.722686767578125
+          },
+          {
+            "rule": "ltr-association",
+            "time": 762.6999999880791,
+            "value": -0.5832328796386719,
+            "excess": 0.5832328796386719
+          },
+          {
+            "rule": "rtl-association",
+            "time": 762.6999999880791,
+            "value": -0.5832366943359375,
+            "excess": 0.5832366943359375
+          }
+        ],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 54
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 54
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.600000023841858,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": [
+        {
+          "time": 714.3999999761581,
+          "value": -0.5693817138671875,
+          "opacity": 0.00661287
+        },
+        {
+          "time": 714.3999999761581,
+          "value": -0.5693817138671875,
+          "opacity": 0.00661287
+        },
+        {
+          "time": 731.0999999642372,
+          "value": -0.7436485290527344,
+          "opacity": 0.00264442
+        },
+        {
+          "time": 731.0999999642372,
+          "value": -0.74365234375,
+          "opacity": 0.00264442
+        },
+        {
+          "time": 746.3999999761581,
+          "value": -0.7226791381835938,
+          "opacity": 0.00000930966
+        },
+        {
+          "time": 746.3999999761581,
+          "value": -0.722686767578125,
+          "opacity": 0.00000930966
+        },
+        {
+          "time": 762.6999999880791,
+          "value": -0.5832328796386719,
+          "opacity": 0
+        },
+        {
+          "time": 762.6999999880791,
+          "value": -0.5832366943359375,
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "file": "chromium-expressive-reduce-enter-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 38
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 38
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 18.400000035762787,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "chromium-expressive-reduce-exit-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 39
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 39
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 19.80000001192093,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "chromium-standard-no-preference-enter-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 38
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 38
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.700000047683716,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "chromium-standard-no-preference-exit-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 39
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 39
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.69999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "chromium-standard-reduce-enter-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 38
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 38
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.599999964237213,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "chromium-standard-reduce-exit-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 39
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 39
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17.69999998807907,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "firefox-expressive-no-preference-enter-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 72
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 72
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 13,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "firefox-expressive-no-preference-exit-motion.json",
+      "analysis": {
+        "violations": [
+          {
+            "rule": "ltr-association",
+            "time": 841,
+            "value": -0.5666656494140625,
+            "excess": 0.5666656494140625
+          },
+          {
+            "rule": "rtl-association",
+            "time": 841,
+            "value": -0.5666656494140625,
+            "excess": 0.5666656494140625
+          },
+          {
+            "rule": "ltr-association",
+            "time": 849,
+            "value": -0.6833343505859375,
+            "excess": 0.6833343505859375
+          },
+          {
+            "rule": "rtl-association",
+            "time": 849,
+            "value": -0.6833343505859375,
+            "excess": 0.6833343505859375
+          },
+          {
+            "rule": "ltr-association",
+            "time": 858,
+            "value": -0.741668701171875,
+            "excess": 0.741668701171875
+          },
+          {
+            "rule": "rtl-association",
+            "time": 858,
+            "value": -0.741668701171875,
+            "excess": 0.741668701171875
+          },
+          {
+            "rule": "ltr-association",
+            "time": 867,
+            "value": -0.75,
+            "excess": 0.75
+          },
+          {
+            "rule": "rtl-association",
+            "time": 867,
+            "value": -0.75,
+            "excess": 0.75
+          },
+          {
+            "rule": "ltr-association",
+            "time": 875,
+            "value": -0.7249984741210938,
+            "excess": 0.7249984741210938
+          },
+          {
+            "rule": "rtl-association",
+            "time": 875,
+            "value": -0.7249984741210938,
+            "excess": 0.7249984741210938
+          },
+          {
+            "rule": "ltr-association",
+            "time": 883,
+            "value": -0.6666641235351562,
+            "excess": 0.6666641235351562
+          },
+          {
+            "rule": "rtl-association",
+            "time": 883,
+            "value": -0.6666641235351562,
+            "excess": 0.6666641235351562
+          },
+          {
+            "rule": "ltr-association",
+            "time": 891,
+            "value": -0.5833358764648438,
+            "excess": 0.5833358764648438
+          },
+          {
+            "rule": "rtl-association",
+            "time": 891,
+            "value": -0.5833358764648438,
+            "excess": 0.5833358764648438
+          }
+        ],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 74
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 74
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 11,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": [
+        {
+          "time": 841,
+          "value": -0.5666656494140625,
+          "opacity": 0.00660402
+        },
+        {
+          "time": 841,
+          "value": -0.5666656494140625,
+          "opacity": 0.00660402
+        },
+        {
+          "time": 849,
+          "value": -0.6833343505859375,
+          "opacity": 0.00394362
+        },
+        {
+          "time": 849,
+          "value": -0.6833343505859375,
+          "opacity": 0.00394362
+        },
+        {
+          "time": 858,
+          "value": -0.741668701171875,
+          "opacity": 0.00263137
+        },
+        {
+          "time": 858,
+          "value": -0.741668701171875,
+          "opacity": 0.00263137
+        },
+        {
+          "time": 867,
+          "value": -0.75,
+          "opacity": 0.00131482
+        },
+        {
+          "time": 867,
+          "value": -0.75,
+          "opacity": 0.00131482
+        },
+        {
+          "time": 875,
+          "value": -0.7249984741210938,
+          "opacity": 0
+        },
+        {
+          "time": 875,
+          "value": -0.7249984741210938,
+          "opacity": 0
+        },
+        {
+          "time": 883,
+          "value": -0.6666641235351562,
+          "opacity": 0
+        },
+        {
+          "time": 883,
+          "value": -0.6666641235351562,
+          "opacity": 0
+        },
+        {
+          "time": 891,
+          "value": -0.5833358764648438,
+          "opacity": 0
+        },
+        {
+          "time": 891,
+          "value": -0.5833358764648438,
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "file": "firefox-expressive-reduce-enter-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 73
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 73
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 11,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "firefox-expressive-reduce-exit-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 73
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 73
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 11,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "firefox-standard-no-preference-enter-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 73
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 73
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 13,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "firefox-standard-no-preference-exit-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 74
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 74
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 11,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "firefox-standard-reduce-enter-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 73
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 73
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 11,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "firefox-standard-reduce-exit-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 73
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 73
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 17,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "webkit-expressive-no-preference-enter-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 39
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 39
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 30,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "webkit-expressive-no-preference-exit-motion.json",
+      "analysis": {
+        "violations": [
+          {
+            "rule": "ltr-association",
+            "time": 825,
+            "value": -0.5554962158203125,
+            "excess": 0.5554962158203125
+          },
+          {
+            "rule": "rtl-association",
+            "time": 825,
+            "value": -0.5554962158203125,
+            "excess": 0.5554962158203125
+          },
+          {
+            "rule": "ltr-association",
+            "time": 836,
+            "value": -0.7040634155273438,
+            "excess": 0.7040634155273438
+          },
+          {
+            "rule": "rtl-association",
+            "time": 836,
+            "value": -0.704071044921875,
+            "excess": 0.704071044921875
+          },
+          {
+            "rule": "ltr-association",
+            "time": 853,
+            "value": -0.7455253601074219,
+            "excess": 0.7455253601074219
+          },
+          {
+            "rule": "rtl-association",
+            "time": 853,
+            "value": -0.7455291748046875,
+            "excess": 0.7455291748046875
+          },
+          {
+            "rule": "ltr-association",
+            "time": 874,
+            "value": -0.5997123718261719,
+            "excess": 0.5997123718261719
+          },
+          {
+            "rule": "rtl-association",
+            "time": 874,
+            "value": -0.5997161865234375,
+            "excess": 0.5997161865234375
+          }
+        ],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 39
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 39
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 24,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": [
+        {
+          "time": 825,
+          "value": -0.5554962158203125,
+          "opacity": 0.006822
+        },
+        {
+          "time": 825,
+          "value": -0.5554962158203125,
+          "opacity": 0.006822
+        },
+        {
+          "time": 836,
+          "value": -0.7040634155273438,
+          "opacity": 0.003629
+        },
+        {
+          "time": 836,
+          "value": -0.704071044921875,
+          "opacity": 0.003629
+        },
+        {
+          "time": 853,
+          "value": -0.7455253601074219,
+          "opacity": 0.000947
+        },
+        {
+          "time": 853,
+          "value": -0.7455291748046875,
+          "opacity": 0.000947
+        },
+        {
+          "time": 874,
+          "value": -0.5997123718261719,
+          "opacity": 0
+        },
+        {
+          "time": 874,
+          "value": -0.5997161865234375,
+          "opacity": 0
+        }
+      ]
+    },
+    {
+      "file": "webkit-expressive-reduce-enter-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 39
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 39
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 27,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "webkit-expressive-reduce-exit-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 41
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 41
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 24,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "webkit-standard-no-preference-enter-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 39
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 39
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 23,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "webkit-standard-no-preference-exit-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 41
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 41
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 25,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "webkit-standard-reduce-enter-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 39
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 39
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 32,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    },
+    {
+      "file": "webkit-standard-reduce-exit-motion.json",
+      "analysis": {
+        "violations": [],
+        "coverage": [
+          {
+            "rule": "ltr-association",
+            "samples": 39
+          },
+          {
+            "rule": "rtl-association",
+            "samples": 39
+          }
+        ],
+        "insufficient": [],
+        "maxFrameGapMs": 20,
+        "truncated": false,
+        "samplingAdequate": true
+      },
+      "violatingPoses": []
+    }
+  ]
+}

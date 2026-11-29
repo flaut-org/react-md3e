@@ -1,0 +1,141 @@
+[
+  {
+    "id": "MRI-F01",
+    "component": "MenuRadioItem",
+    "title": "Firefox leaves menu radio keyboard focus with insufficient contrast after pointer use",
+    "category": "accessibility",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "After selecting a radio item with the mouse in a menu that stays open, moving focus with Home or ArrowDown in Firefox leaves the actual focused item without the authored focus outline. Its remaining 8% row state layer has only 1.150336:1 contrast against the adjacent menu surface. Keyboard-first Firefox and the same mixed-input journey in Chromium/WebKit retain the solid focus ring. This makes the active keyboard target difficult to identify for users with low vision; selection and focus mechanics themselves still work.",
+    "steps": [
+      "Open the built-package diagnostic harness-v2.html?control=live&stay=1 in Firefox157 on macOS.",
+      "Click Choose sorting, then click Beta. Both items use supported closeOnClick=false.",
+      "Press Home to focus the now-unchecked Alpha row. Wait for focus and rendering to settle.",
+      "Press ArrowDown and observe that the explicit outline remains absent on the newly focused radio. Compare a fresh keyboard-first opening and Chromium/WebKit."
+    ],
+    "expected": "Actual keyboard focus has an authored indicator with at least 3:1 contrast against adjacent colors, or an unmodified UA focus indicator. The exact indicator shape is not prescribed.",
+    "actual": "Alpha is document.activeElement, aria-checked=false and data-highlighted present. Firefox matches :focus-visible=false, has no data-focus-visible fallback, outline-style:none and border-style:none. The sole 8% foreground layer composites to rgb(232.32,225.64,234.64) on rgb(248,241,250), contrast1.150336:1. Chromium/WebKit use a solid3px ring with contrast5.7634:1. Fresh keyboard-firstFirefox has a solid3px ring.",
+    "environment": {
+      "os": "macOS / Darwin arm64",
+      "browser": "Firefox157.0",
+      "controls": [
+        "Chromium156.0.8078.4",
+        "WebKit27.2",
+        "fresh keyboard-firstFirefox157.0"
+      ],
+      "viewport": "1000x800 CSS px",
+      "theme": "material/light, standard Menu appearance",
+      "packageHead": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "harness": "MRI-v2",
+      "firefoxEnvironment": "Isolated CFFIXED_USER_HOME=/private/tmp/react-md3e-qa-firefox-menu-radio-item"
+    },
+    "invariantIds": [
+      "MRI-06",
+      "MRI-11"
+    ],
+    "sources": [
+      {
+        "url": "https://www.w3.org/TR/WCAG22/#non-text-contrast",
+        "note": "WCAG2.2 Recommendation2024-12-12, SC1.4.11 state cues at least3:1; accessed2026-11-29."
+      },
+      {
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-visible.html",
+        "note": "Focus indicators identify the focused state and are subject to non-text contrast; does not require one specific outline shape."
+      },
+      {
+        "url": "https://m3.material.io/components/menus/accessibility",
+        "note": "Exact official Menu page rendered HTTP200 in Chromium; keyboard navigation and focus expectations consulted."
+      },
+      {
+        "url": "docs/components/menu.md#interaction-and-accessibility",
+        "note": "Local public keyboard/focus contract read at audited HEAD."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-radio-item/images/focus-comparison-v4.png",
+      "test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-focus-control-keyboard.png",
+      "test-results/ui-review/2026-11-28/menu-radio-item/images/firefox-focus-control-pointer-then-Home.png",
+      "test-results/ui-review/2026-11-28/menu-radio-item/focus-contrast-v3.json",
+      "test-results/ui-review/2026-11-28/menu-radio-item/focus-control-v1.json",
+      "test-results/ui-review/2026-11-28/menu-radio-item/focus-invariant-amendment-v3.md",
+      "test-results/ui-review/2026-11-28/menu-radio-item/focus-contrast-v3.mjs"
+    ],
+    "rootCause": "The shared menu-row style suppresses the generic outline and supplies its3px ring only through :focus-visible or [data-focus-visible]. In the reproduced Firefox mixed-input path the native heuristic remains false and no fallback attribute is applied, leaving the8% highlight as the only cue. Exact upstream heuristic cause is not established. Only MenuRadioItem was independently evidenced here.",
+    "suggestedSolution": "Ensure keyboard navigation presents a sufficiently contrasting focus cue after pointer use in Firefox, using a reliable keyboard-modality/focus-visible path or an equivalent accessible indicator. Preserve pointer appearance, selection, disabled behavior and supported theme states.",
+    "acceptanceCriteria": [
+      "In Firefox, pointer-select Beta(closeOnClick=false), then Home/ArrowDown: the actual focused radio has a visible authored cue with contrast>=3:1 or an unmodified UA cue.",
+      "Fresh keyboard-first, Chromium and WebKit controls continue to work.",
+      "Checked checkmark/ARIA and selection callback/dismissal behavior remain coherent.",
+      "Verify representative light/dark/vibrant and supported forced-color states without changing screenshot baselines automatically."
+    ],
+    "regressionRecommendations": [
+      "Add a requirement ID for the mixed pointer-to-keyboard radio focus journey.",
+      "Use actual mouse selection and keyboard Home/ArrowDown in Firefox; assert activeElement plus painted indicator style/contrast, not outline-width alone.",
+      "Retain viewed paired keyboard-first/mixed-input images and independent re-verification after the fix."
+    ],
+    "affectedComponents": [
+      "MenuRadioItem"
+    ]
+  },
+  {
+    "id": "MRI-F02",
+    "component": "MenuRadioItem",
+    "title": "Clarify value-change veto versus default menu radio dismissal",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "The public docs say radio-group change callbacks support cancellation, while the item onClick contract explicitly cancels activation and dismissal. In all tested engines, group onChange returning false or preventing default preserves the old selected value but the default MenuRadioItem still closes the menu. That behavior is not proven incorrect, but its interplay with closeOnClick is not explicit and can surprise consumers implementing a denied setting change. This proposal is documentation/API-contract clarification, not a confirmed selection bug.",
+    "steps": [
+      "Open harness-v2.html?cancel=groupFalse, open Choose sorting, then choose Beta.",
+      "Observe that Alpha remains checked but the menu closes. Repeat with cancel=groupPrevent.",
+      "Compare cancel=itemFalse or cancel=itemPrevent, which preserve both value and open state."
+    ],
+    "expected": "The public contract explicitly describes whether group value cancellation affects default radio-item dismissal, and how consumers should veto both operations.",
+    "actual": "Group cancellation preserves value but closes by default; item onClick cancellation preserves both. Current docs distinguish callbacks but leave this combined case unstated.",
+    "environment": {
+      "browsers": [
+        "Chromium156.0.8078.4",
+        "Firefox157.0",
+        "WebKit27.2"
+      ],
+      "os": "macOS arm64",
+      "packageHead": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "consumer": "built public package"
+    },
+    "invariantIds": [
+      "MRI-03"
+    ],
+    "sources": [
+      {
+        "url": "docs/components/menu.md#public-api",
+        "note": "Local docs: item onClick explicitly cancels activation/dismissal; group onChange cancellation wording does not state dismissal consequences."
+      },
+      {
+        "url": "packages/react-md3e/dist/components/menu/menu.types.d.ts",
+        "note": "Audited built public cancellation callbacks and closeOnClick API; not an implementation-correctness oracle."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/menu-radio-item/core-results-v1.json",
+      "test-results/ui-review/2026-11-28/menu-radio-item/amendments-v1.md",
+      "test-results/ui-review/2026-11-28/menu-radio-item/audit-core-v1.mjs"
+    ],
+    "rootCause": "Contract wording leaves the interaction between value cancellation and independent item dismissal unspecified; no incorrect value transition was observed.",
+    "suggestedSolution": "Document the intended group-veto/closeOnClick behavior and the supported way to cancel both operations. Change behavior only if that is the deliberate API decision, with a documented regression contract.",
+    "acceptanceCriteria": [
+      "Public docs explicitly distinguish value-change cancellation from item activation/dismissal veto.",
+      "A consumer example shows how to retain the menu when denying a radio change.",
+      "Regression coverage records value and popup state for item veto and group veto with default and closeOnClick=false behavior."
+    ],
+    "regressionRecommendations": [
+      "Consolidate with the independent MenuRadioGroup audit before creating a duplicate Issue.",
+      "Preserve the observed distinction unless a deliberate API change is chosen."
+    ],
+    "affectedComponents": [
+      "MenuRadioItem",
+      "MenuRadioGroup"
+    ]
+  }
+]

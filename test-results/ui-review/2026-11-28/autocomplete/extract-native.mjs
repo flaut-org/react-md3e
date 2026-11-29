@@ -1,0 +1,4 @@
+import fs from 'node:fs/promises';import {spawnSync} from 'node:child_process';
+const dir='test-results/ui-review/2026-11-28/autocomplete';const a=JSON.parse(await fs.readFile(`${dir}/raw/motion-v2-summary.json`));const manifest=[];
+for(const r of a){const times=r.reducedMotion==='reduce'?[0.36,0.40,0.44,0.48,1.28,1.32,1.36,1.40]:[0.44,0.48,0.52,0.56,0.60,0.64,0.68,0.80,1.28,1.32,1.36,1.40,1.44,1.48,2.12,2.24];for(const t of times){const target=`${dir}/images/native-${r.reducedMotion}-${t.toFixed(2)}.png`;const exec=spawnSync('/Users/abriginets/Library/Caches/ms-playwright/ffmpeg-1013/ffmpeg-mac',['-hide_banner','-loglevel','error','-ss',String(t),'-i',r.video,'-frames:v','1','-y',target],{encoding:'utf8'});manifest.push({mode:r.reducedMotion,time:t,path:target,status:exec.status,stderr:exec.stderr});}}
+await fs.writeFile(`${dir}/raw/native-frame-manifest.json`,JSON.stringify(manifest,null,2));console.log(manifest.map(x=>({path:x.path,status:x.status})))

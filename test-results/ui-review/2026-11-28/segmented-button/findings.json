@@ -1,0 +1,226 @@
+[
+  {
+    "id": "SB-F01",
+    "component": "SegmentedButton",
+    "title": "SegmentedButton remains visible and interactive when native hidden is set",
+    "category": "bug",
+    "severity": "medium",
+    "priority": "P2",
+    "confidence": "confirmed",
+    "description": "The root accepts native div attributes, but compiled display:inline-grid overrides ordinary hidden presentation. An unstyled native hidden div disappears; the group still renders all choices, exposes its named radio tree and allows real selection. Reproduced in all three actual engines without consumer display overrides.",
+    "steps": [
+      "Render ThemeProvider and a named SegmentedButton with hidden={true}, defaultValue=\"day\", and Day/Week/Month ButtonSegment children, importing the built public package.",
+      "Render an equivalent bare div hidden={true} with a native button next to it.",
+      "Observe that the SegmentedButton row is visible while the native div is absent. Click Week in the hidden group and inspect aria-checked and its onChange callback.",
+      "Diagnostic reproduction: harness-v3.html?case=hidden served by the supplied diagnostic Vite; raw states in investigation.json and settled-controls.json."
+    ],
+    "expected": "The default component presentation should honor the accepted native hidden attribute: no rendered/focusable/selectable descendant row, like the equivalent native div. Retaining hidden state/form values follows ordinary HTML semantics and is not part of this defect.",
+    "actual": "hidden is present but root display is inline-grid with approximately276×48px geometry and three visible controls; real Week activation changes aria-checked and fires onChange. Bare hidden div display=none, rect0×0 and no rendered button.",
+    "environment": {
+      "os": "macOS27.2.1 (26B131)",
+      "architecture": "arm64",
+      "node": "26.13.1",
+      "npm": "11.20.0",
+      "playwright": "1.64.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "services": {
+        "storybook": 6106,
+        "vite": 6206,
+        "nextProduction": 3100
+      },
+      "firefoxControl": "Isolated CFFIXED_USER_HOME, no real browser profile changes"
+    },
+    "invariantIds": [
+      "SB-04",
+      "SB-10"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/segmented-button.md",
+        "note": "Native div attributes/ref are public. Read at the exact local audited revision; separate remote availability was not used as an oracle."
+      },
+      {
+        "url": "https://html.spec.whatwg.org/multipage/interaction.html#the-hidden-attribute",
+        "note": "Ordinary hidden intent and native comparator. HTML permits author CSS to override the UA implementation; this is the library native-attribute contract issue, not a UA standards violation."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/segmented-button/finding-hidden-stable-contact.png",
+      "test-results/ui-review/2026-11-28/segmented-button/investigation.json",
+      "test-results/ui-review/2026-11-28/segmented-button/settled-controls.json",
+      "test-results/ui-review/2026-11-28/segmented-button/harness-v3.tsx"
+    ],
+    "rootCause": "SegmentedButton compiled root styles set display:inline-grid (and grid for fullWidth) without a hidden-state presentation guard; that author rule overrides the UA hidden display rule.",
+    "suggestedSolution": "Preserve native hidden presentation in compiled root styles for ordinary and fullWidth groups while retaining the current build-time CSS architecture.",
+    "acceptanceCriteria": [
+      "A hidden root has no rendered descendants and is absent from ordinary hit testing/sequential focus and accessible exposure.",
+      "Removing hidden restores the same component selection according to its controlled/uncontrolled contract.",
+      "Both ordinary and fullWidth roots behave like equivalent native hidden divs in Chromium, Firefox and WebKit.",
+      "No caller CSS workaround, runtime style engine, baseline weakening or form-data behavior change is required."
+    ],
+    "regressionRecommendations": [
+      "Add requirement IDs for accepted native root visibility semantics.",
+      "Compare geometry, accessible exposure, trusted input/callback outcomes and actual Tab traversal against a bare hidden div.",
+      "Independently rerun the original SB-04 contract after the fix; retain failing evidence."
+    ],
+    "affectedComponents": [
+      "SegmentedButton"
+    ]
+  },
+  {
+    "id": "SB-I01",
+    "component": "SegmentedButton",
+    "title": "Investigate WebKit pointer-origin reverse Tab exit with native radio and checkbox roles",
+    "category": "investigation",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "investigation",
+    "description": "On this WebKit/macOS host, freshly pointer-focusing a segment then pressing Shift+Tab repeatedly retains focus on the segment instead of exiting the composite. Keyboard-first and explicit-focus paths exit. Bare native buttons carrying the same radio/checkbox roles reproduce the failure, so evidence does not isolate a library-specific cause and does not establish intended behavior. User impact and the original exit expectation remain unresolved.",
+    "steps": [
+      "Use a fresh WebKit page/context without prior keyboard initialization. Place text-input sentinels immediately before and after a normal named SegmentedButton.",
+      "Click Day or Week and confirm document.activeElement is that button. Press Shift+Tab, then repeat.",
+      "Compare a plain native button, a native button with role=\"radio\"/aria-checked/tabindex=0 and click-focus handler, a checkbox-role button, keyboard-first entry and explicit .focus().",
+      "Reproduce the same first-use pointer sequence in production /segmented-buttons."
+    ],
+    "expected": "A focused segmented composite should permit reverse traversal to the preceding external focus target using Shift+Tab. Any browser-native exception needs an explicit, evidenced compatibility decision rather than an inferred PASS.",
+    "actual": "Chromium/Firefox exit; WebKit keeps the clicked segment focused on repeated Shift+Tab with no key default prevention. WebKit bare radio/checkbox-role controls reproduce it, while ordinary-button and explicit-focus controls exit. Physical Safari/keyboard preferences/AT remain untested.",
+    "environment": {
+      "os": "macOS27.2.1 (26B131)",
+      "architecture": "arm64",
+      "node": "26.13.1",
+      "npm": "11.20.0",
+      "playwright": "1.64.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "services": {
+        "storybook": 6106,
+        "vite": 6206,
+        "nextProduction": 3100
+      },
+      "firefoxControl": "Isolated CFFIXED_USER_HOME, no real browser profile changes"
+    },
+    "invariantIds": [
+      "SB-02",
+      "SB-10"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/segmented-button.md",
+        "note": "Public roving-focus/keyboard contract and initial Tab guidance; native-role integration is root-owned."
+      },
+      {
+        "url": "https://m3.material.io/components/segmented-buttons/accessibility",
+        "note": "Accessible official keyboard navigation guidance, rendered HTTPS200 in actual Chromium; no prescription for this WebKit exception."
+      },
+      {
+        "url": "https://www.w3.org/TR/wai-aria-1.2/#radiogroup",
+        "note": "Native ARIA radio/checkbox role controls are meaningful comparator semantics, not role=button substitutes."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/segmented-button/webkit-focus-controls.json",
+      "test-results/ui-review/2026-11-28/segmented-button/webkit-role-controls.json",
+      "test-results/ui-review/2026-11-28/segmented-button/investigation.json",
+      "test-results/ui-review/2026-11-28/segmented-button/final-controls.json"
+    ],
+    "rootCause": "Unknown. Strong native WebKit/ARIA-role focus interaction evidence; no unique adapter/Base UI cause established.",
+    "suggestedSolution": "Triage in physical Safari with recorded Full Keyboard Access and keyboard-navigation preferences and equivalent native ARIA controls, then determine whether an upstream report, documented compatibility limit or a scoped adapter workaround is appropriate.",
+    "acceptanceCriteria": [
+      "Record physical Safari version, keyboard settings, actual pointer focus and trusted key events.",
+      "Compare library, equivalent bare radio/checkbox-role controls and keyboard-first controls under the same settings.",
+      "Keep affected keyboard/browser claims UNVERIFIED until user impact and supported behavior are resolved.",
+      "If a scoped workaround is chosen, verify ordinary/RTL, pointer-first and keyboard-first forward/reverse traversal without adding tab stops or selection changes."
+    ],
+    "regressionRecommendations": [
+      "Preserve this fresh pointer-first sequence separately from tests that initialize roving focus through Tab/arrows.",
+      "Include actual external sentinel focus and event/focus traces rather than only tabindex attributes."
+    ],
+    "affectedComponents": [
+      "SegmentedButton",
+      "ButtonSegment"
+    ]
+  },
+  {
+    "id": "SB-P01",
+    "component": "SegmentedButton",
+    "title": "Provide a readable overflow strategy for enlarged labels in constrained segmented groups",
+    "category": "improvement",
+    "severity": "low",
+    "priority": "P3",
+    "confidence": "proposal",
+    "description": "With supported typography tokens doubled to28px/40px in a320px CSS viewport, even short Day/Week/Month labels ellipsize to initials. Full accessible names and activation still work. A documented or implemented reveal/overflow pattern would make enlarged text useful to sighted users. This is an improvement proposal, not a confirmed WCAG/browser-zoom defect.",
+    "steps": [
+      "Render three text segments Day, Week and Month in an ordinary SegmentedButton.",
+      "Set the labelLarge size/line-height theme tokens to28px/40px (twice the default14px/20px) and use a320px viewport with16px page insets.",
+      "Inspect the complete visible names and compare the same consumer at900px. Diagnostic case: harness-v3.html?case=stress."
+    ],
+    "expected": "Provide or document an accessible supported strategy for understanding complete option names when enlarged text exceeds the finite nonwrapping row, including pointer, keyboard and touch users.",
+    "actual": "At320px root width288px, label full widths47/69/81px are allocated only44/45/45px; viewed labels show initials plus ellipses with no title/reveal fallback. At900px the same full labels fit. Accessible names and hit targets remain usable.",
+    "environment": {
+      "os": "macOS27.2.1 (26B131)",
+      "architecture": "arm64",
+      "node": "26.13.1",
+      "npm": "11.20.0",
+      "playwright": "1.64.1",
+      "browsers": {
+        "chromium": "156.0.8078.4",
+        "firefox": "157.0",
+        "webkit": "27.2"
+      },
+      "head": "7d51532e4ab8785c9ccca063079a47de7272f435",
+      "services": {
+        "storybook": 6106,
+        "vite": 6206,
+        "nextProduction": 3100
+      },
+      "firefoxControl": "Isolated CFFIXED_USER_HOME, no real browser profile changes"
+    },
+    "invariantIds": [
+      "SB-07"
+    ],
+    "sources": [
+      {
+        "url": "https://github.com/flaut-org/react-md3e/blob/7d51532e4ab8785c9ccca063079a47de7272f435/docs/components/segmented-button.md",
+        "note": "Short labels and no-wrap/equal-width contract; a constrained/enlarged readable fallback is not defined."
+      },
+      {
+        "url": "https://www.w3.org/TR/WCAG22/#resize-text",
+        "note": "Motivates examining readable text growth. Diagnostic token enlargement is not an actual browser zoom test, so this is not used to assert conformance failure."
+      },
+      {
+        "url": "https://m3.material.io/components/segmented-buttons/guidelines",
+        "note": "Baseline segmented button purpose and short simple choices; exact finite-width web overflow policy is not prescribed."
+      }
+    ],
+    "evidence": [
+      "test-results/ui-review/2026-11-28/segmented-button/stress-320.png",
+      "test-results/ui-review/2026-11-28/segmented-button/stress-900.png",
+      "test-results/ui-review/2026-11-28/segmented-button/touch-320.png",
+      "test-results/ui-review/2026-11-28/segmented-button/settled-controls.json"
+    ],
+    "rootCause": "Equal-width/max-parent-width nonwrapping row reserves indicator space while labels use hidden overflow/ellipsis. Whether truncation is an accepted adaptation needs an explicit UX decision.",
+    "suggestedSolution": "Choose and document a readable constrained/enlarged-text pattern, such as an operable overflow/reveal strategy, while preserving segment grouping and selection cues.",
+    "acceptanceCriteria": [
+      "Define expected behavior for short enlarged labels in a compact parent.",
+      "Demonstrate that full option meaning is available to pointer, keyboard and touch users without requiring AT.",
+      "Retain equal connected geometry and non-color selection cue, or explicitly document the adaptation.",
+      "Verify the selected pattern against actual browser zoom as well as token-enlarged typography before claiming WCAG conformance."
+    ],
+    "regressionRecommendations": [
+      "Add enlarged short-label scenarios separate from long out-of-guideline content.",
+      "Test full visible/revealed text and input operability; unchanged textContent/accessibility name alone is insufficient visual evidence."
+    ],
+    "affectedComponents": [
+      "SegmentedButton"
+    ]
+  }
+]

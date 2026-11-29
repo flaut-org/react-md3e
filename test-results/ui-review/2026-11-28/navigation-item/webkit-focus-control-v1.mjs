@@ -1,0 +1,14 @@
+import{webkit,chromium}from'playwright';
+import{readFile,writeFile}from'node:fs/promises';
+import{execFileSync}from'node:child_process';
+const root='test-results/ui-review/2026-11-28/navigation-item';
+const browser=await webkit.launch({headless:true});const context=await browser.newContext({viewport:{width:960,height:720}});const page=await context.newPage();
+await page.goto('http://127.0.0.1:6206/test-results/ui-review/2026-11-28/navigation-item/harness-v1.html?family=rail',{waitUntil:'networkidle'});await page.getByTestId('ready').waitFor();
+const focus=()=>page.evaluate(()=>document.activeElement.getAttribute('data-testid')??document.activeElement.tagName);
+await page.getByTestId('before').click();const sequence=[];for(let i=0;i<4;i++){await page.keyboard.press('Alt+Tab');sequence.push(await focus());}await page.keyboard.press('Space');await page.keyboard.press('Alt+Shift+Tab');const start=await focus();await page.waitForTimeout(650);const end=await focus();
+await page.getByTestId('before').click();await page.getByTestId('expand').click();const componentPointer=await focus();
+await page.evaluate(()=>{const b=document.createElement('button');b.dataset.testid='nativeControl';b.textContent='Bare native button';document.querySelector('main').append(b);});await page.getByTestId('before').click();await page.getByTestId('nativeControl').click();const barePointer=await focus();
+const result={recordedAt:new Date().toISOString(),engine:'webkit',version:browser.version(),sequence,start,end,keyboardFocusRetained:start==='account'&&end==='account',componentPointer,barePointer};await writeFile(`${root}/webkit-focus-control-v1-results.json`,JSON.stringify(result,null,2));await context.close();await browser.close();
+const visual=await chromium.launch({headless:true});const vp=await visual.newPage({viewport:{width:1200,height:900}});
+const images=[];for(const suffix of['held-disableRipple','settled-bar','boundary-scrolled','settled-dark-drawer-focus']){for(const engine of['chromium','firefox','webkit']){const file=`${root}/artifacts/${engine}-${suffix}.png`;images.push({file,label:`${engine}: ${suffix}`});}}
+const html=`<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#ddd;font:15px system-ui}h1{font-size:18px;margin:8px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}figure{margin:0;background:white}figcaption{padding:4px}img{display:block;width:100%}</style></head><body><h1>NavigationItem settled / pressed / scroll evidence</h1><section>${images.map(i=>`<figure><figcaption>${i.label}</figcaption><img src="data:image/png;base64,${execFileSync('/bin/cat',[i.file]).toString('base64')}"/></figure>`).join('')}</section></body></html>`;await writeFile(`${root}/artifacts/visual-supplement-contact.html`,html);await vp.setContent(html);await vp.screenshot({path:`${root}/artifacts/visual-supplement-contact.png`,fullPage:true});await visual.close();console.log(JSON.stringify(result));

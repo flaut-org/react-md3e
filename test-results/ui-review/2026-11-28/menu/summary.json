@@ -1,0 +1,235 @@
+{
+  "component": "Menu",
+  "slug": "menu",
+  "result": "FAIL",
+  "discoverySavedAt": "2026-11-28T20:20:46Z",
+  "firstUiCheckAt": "2026-11-28T20:24:28.727Z",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "environment": "macOS arm64; Node26.13.1/Playwright1.64.1; Chromium156.0.8078.4, Firefox157.0 (isolated CFFIXED_USER_HOME), WebKit27.2; built public package at7d51532e4ab8785c9ccca063079a47de7272f435; diagnostic Vite6206, Storybook6106, production Next3100.",
+  "checklist": {
+    "Functional correctness": {
+      "status": "FAIL",
+      "evidence": [
+        "audit-results.json",
+        "final-controls.json"
+      ],
+      "limits": "MNU-F03 close reasons; controlled/retained/disabled/name/ref positive scopes executed."
+    },
+    "Behavioral correctness": {
+      "status": "FAIL",
+      "evidence": [
+        "final-controls.json",
+        "investigation-results.json"
+      ],
+      "limits": "MNU-F02 outside veto loses navigation focus; nested/rapid lifecycle positive controls pass."
+    },
+    "Visual correctness": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "engine-visuals-contact.png",
+        "firefox-native-contact.png",
+        "firefox-paint-control.json"
+      ],
+      "limits": "Viewed original library states/native frames; exact official Menu articles and pinned sources are now accessed. Firefox paint/capture anomaly and current group-padding source mapping remain unresolved; full pixel/Figma parity UNVERIFIED."
+    },
+    "Motion correctness": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "motion-controls.json",
+        "chromium-native-contact.png",
+        "firefox-native-contact.png",
+        "webkit-native-contact.png"
+      ],
+      "limits": "A1 real rectangles/interpolation pass all3; native Chromium/WebKit reviewed; Firefox paint attribution unresolved."
+    },
+    "Layout stability": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "audit-results.json",
+        "motion-controls.json",
+        "edge-checks.json"
+      ],
+      "limits": "Widths/neighbor/viewport/scroll geometry pass tested cases, but Firefox intermediate paint clipping is unresolved."
+    },
+    "Accessibility": {
+      "status": "FAIL",
+      "evidence": [
+        "audit-results.json",
+        "final-controls.json"
+      ],
+      "limits": "MNU-F02 keyboard focus usability; open axe unfiltered label-content-name-mismatch and region findings retained, primary-label/description attribution discussed in report; no AT certification."
+    },
+    "Keyboard interaction": {
+      "status": "FAIL",
+      "evidence": [
+        "final-controls.json",
+        "motion-controls.json",
+        "edge-checks.json"
+      ],
+      "limits": "MNU-F02/F03. Normal30/60/150ms navigation, RTL submenu and Escape tree work.0ms rapid key scheduling unresolved. Bounded DOM/AX discriminator leaves pointer initial-focus Material conformance UNVERIFIED (MNU-SC01)."
+    },
+    "Touch interaction": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "audit-results.json",
+        "chromium-touch.png"
+      ],
+      "limits": "PASS narrow Chromium emulated coarse tap/density48px/select/outside scope; physical touch and other engine touch not exercised."
+    },
+    "Responsive behavior": {
+      "status": "PASS",
+      "evidence": [
+        "audit-results.json",
+        "edge-checks.json",
+        "chromium-arabic-large.png"
+      ],
+      "limits": "All3 tested320x240 long40rows, live280x200 resize,1000x850,4corners/all12 placements,320px Arabic2x text; no full zoom/OS font claim."
+    },
+    "Integration": {
+      "status": "FAIL",
+      "evidence": [
+        "investigation-results.json",
+        "motion-controls.json",
+        "final-controls.json"
+      ],
+      "limits": "MNU-F01 custom host; default clipped-parent escape, nested Dialog/Popover and root-tree dismissal executed."
+    },
+    "Theme compatibility": {
+      "status": "FAIL",
+      "evidence": [
+        "container-controls-contact.png",
+        "audit-results.json"
+      ],
+      "limits": "MNU-F01 custom-container theme inheritance fails; default light/dark/vibrant/forced-color samples viewed."
+    },
+    "RTL": {
+      "status": "PASS",
+      "evidence": [
+        "edge-checks.json",
+        "final-controls.json",
+        "chromium-rtl-grouped.png",
+        "chromium-arabic-large.png"
+      ],
+      "limits": "Logical start geometry, Arabic2x wrapping and reverse submenu keyboard navigation executed all3."
+    },
+    "SSR and hydration": {
+      "status": "PASS",
+      "evidence": [
+        "next-ssr-summary.json",
+        "audit-results.json",
+        "final-controls.json",
+        "next-ssr-targeted.json"
+      ],
+      "limits": "Narrow production Chromium /menus trigger/server composition and /streaming menu actual open/select/close, no relevant hydration error."
+    },
+    "RSC compatibility": {
+      "status": "UNVERIFIED",
+      "evidence": [
+        "final-controls.json"
+      ],
+      "limits": "Server-authored and streamed composition works; independent full emitted react-server module graph/package validation not rerun."
+    },
+    "Browser compatibility": {
+      "status": "FAIL",
+      "evidence": [
+        "audit-results.json",
+        "investigation-results.json",
+        "final-controls.json"
+      ],
+      "limits": "Actual Chromium156.0.8078.4/Firefox157.0/WebKit27.2;3confirmed defects across engines; Firefox motion paint/capture remains unverified."
+    }
+  },
+  "findingsCount": 8,
+  "counts": {
+    "confirmed": 3,
+    "investigation": 2,
+    "proposal": 3
+  },
+  "methodologyGaps": [
+    "Initial derived fixed-top motion oracle was too restrictive; preserved failures and appended A1 before rerun.",
+    "Existing root motion test slows5s, pauses and seeks native transition; it cannot establish default real-clock paint/interpolation.",
+    "Existing tests lack later-sibling stable container ancestry, outside false-veto focus/default behavior, and Tab close-reason assertions.",
+    "Geometry/rAF success did not reveal Firefox missing-paint native frames; native image inspection was necessary.",
+    "Vite test-results watcher cache control honored via immutable module names and explicit DOM version markers.",
+    "Official-source access correction: text-tool JS shells/cache misses were not adequate unavailability controls; exact Chromium articles and direct pinned HTTPS now verified. Initial inventory unchanged."
+  ],
+  "unverified": [
+    "Firefox native-video missing-paint attribution (MNU-I01).",
+    "Zero-delay1–5ms key scheduling can omit intermediate focus targets after initial readiness; normal30/60/150ms controls pass but this extreme scope is unresolved.",
+    "Physical touch/assistive technology/other engine touch; full Google pixel/Figma parity; pointer initial-focus modality and current group-padding2dp→public4px mapping.",
+    "Complete public emitted react-server package graph validation and consumer tree-shaking/performance were not rerun.",
+    "No fixes authorized; post-fix independent re-verification and human baseline signoff remain unexecuted."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/menu/chromium-storybook.png",
+    "test-results/ui-review/2026-11-28/menu/chromium-short-long.png",
+    "test-results/ui-review/2026-11-28/menu/chromium-dark-grouped.png",
+    "test-results/ui-review/2026-11-28/menu/chromium-large-text.png",
+    "test-results/ui-review/2026-11-28/menu/chromium-rtl-grouped.png",
+    "test-results/ui-review/2026-11-28/menu/chromium-motion-0.png",
+    "test-results/ui-review/2026-11-28/menu/chromium-forced-colors.png",
+    "test-results/ui-review/2026-11-28/menu/webkit-short-long.png",
+    "test-results/ui-review/2026-11-28/menu/chromium-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu/firefox-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu/webkit-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu/native-frames-firefox/frame-023.png",
+    "test-results/ui-review/2026-11-28/menu/native-frames-firefox/frame-025.png",
+    "test-results/ui-review/2026-11-28/menu/native-frames-firefox/frame-028.png",
+    "test-results/ui-review/2026-11-28/menu/native-frames-webkit/frame-021.png",
+    "test-results/ui-review/2026-11-28/menu/firefox-paint-normal-contact.png",
+    "test-results/ui-review/2026-11-28/menu/firefox-paint-reduced-contact.png",
+    "test-results/ui-review/2026-11-28/menu/firefox-video-browser-0.92.png",
+    "test-results/ui-review/2026-11-28/menu/container-controls-contact.png",
+    "test-results/ui-review/2026-11-28/menu/engine-visuals-contact.png",
+    "test-results/ui-review/2026-11-28/menu/chromium-arabic-large.png",
+    "test-results/ui-review/2026-11-28/menu/firefox-cancel-close-return.png",
+    "test-results/ui-review/2026-11-28/menu/firefox-cancel-close-prevent.png"
+  ],
+  "initialInventory": "initial-inventory.md",
+  "report": "report.md",
+  "findings": "findings.json",
+  "capabilityReview": "Post-test README scope review reconciles all3 documented missing capabilities as low-priority proposals; no new runtime defect claims.",
+  "sourceAccessClosure": {
+    "at": "2026-11-28T23:58:42.862Z",
+    "evidence": "test-results/ui-review/2026-11-28/menu/source-access-control.json",
+    "articles": "4 exact MD3 articles HTTPS200 and substantive browser-rendered content",
+    "pinnedReferences": "4 direct HTTPS200",
+    "initialInventoryUnchanged": true,
+    "findingsDelta": "One new low/P3 investigation MNU-I02 for the concrete pointer-focus source/modality decision; original finding confidence/severity unchanged.",
+    "newRuntimeChecks": 2,
+    "sourceConformance": "UNVERIFIED for pointer initial-focus modality and current2dp group-padding mapping; full pixel/Figma parity not established",
+    "deferredOtherOwnerLead": "MenuGroup: current Common group-padding2dp vs documented/retained4px; pending independent discovery before exposure, no duplicate numeric defect."
+  },
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/menu/source-local-only/accessibility.rendered.txt",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/androidx-Menu.kt",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/androidx-Menu.kt.headers",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/androidx-MenuTokens.kt",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/androidx-MenuTokens.kt.headers",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/details-access.json",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/guidelines.gap-web-reference.png",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/guidelines.reference.png",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/guidelines.rendered.txt",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/m3e-MenuElement.ts",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/m3e-MenuElement.ts.headers",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/m3e-MenuItemElementBase.ts",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/m3e-MenuItemElementBase.ts.headers",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/overview.rendered.txt",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/raw-access.json",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/specs.common-expanded.png",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/specs.common-expanded.txt",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/specs.reference.png",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/specs.rendered.txt",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/token-row-markup.json"
+  ],
+  "sourceReferenceImagesViewedLocalOnly": [
+    "test-results/ui-review/2026-11-28/menu/source-local-only/specs.reference.png",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/guidelines.reference.png",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/specs.common-expanded.png",
+    "test-results/ui-review/2026-11-28/menu/source-local-only/guidelines.gap-web-reference.png"
+  ]
+}

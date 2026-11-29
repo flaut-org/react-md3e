@@ -1,0 +1,577 @@
+{
+  "component": "Tooltip",
+  "purpose": "Bounded official-source-access correction only; no library UI rerun unless newly accessible guidance changes a criterion.",
+  "startedAt": "2026-11-28T23:42:19.016Z",
+  "worktreeHead": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "initialInventorySha256Before": "b4be74b17322846303800e93c414a008a296b3d836e61f144c4b83886036d023",
+  "exposure": "Original Tooltip results are already known. This is post-observation reference consultation, not blind discovery.",
+  "browser": {
+    "name": "Chromium",
+    "version": "156.0.8078.4"
+  },
+  "sources": [
+    {
+      "kind": "official rendered MD3 article",
+      "requestedUrl": "https://m3.material.io/components/tooltips/specs",
+      "requestedAt": "2026-11-28T23:42:19.141Z",
+      "revision": null,
+      "revisionMeaning": "No versioned article revision was captured; null means unknown.",
+      "articleReady": true,
+      "finalUrl": "https://m3.material.io/components/tooltips/specs",
+      "httpStatus": 200,
+      "responseAt": "2026-11-28T23:42:20.465Z",
+      "articleReadyAt": "2026-11-28T23:42:23.207Z",
+      "title": "Tooltips – Material Design 3",
+      "bodyCharacterCount": 2852,
+      "articleCandidates": [
+        {
+          "tag": "MAIN",
+          "role": "main",
+          "length": 2049
+        },
+        {
+          "tag": "ARTICLE",
+          "role": "tabpanel",
+          "length": 1831
+        }
+      ],
+      "headings": [
+        "Tooltips",
+        "Tooltips",
+        "Tokens & specs",
+        "Plain tooltip",
+        "Plain tooltip colors",
+        "Plain tooltip measurements",
+        "Rich tooltip",
+        "Rich tooltip colors",
+        "Rich tooltip measurements",
+        "Rich tooltip configurations"
+      ],
+      "facts": [
+        "The loaded article distinguishes plain and rich content, and rich configurations permit an optional headline and up to two actions.",
+        "The visible measurements table states24dp plain height and8dp horizontal padding; rich outside padding is12dp top,8dp bottom and16dp sides.",
+        "Plain uses inverse surface roles; rich uses surface-container/on-surface-variant with primary actions."
+      ],
+      "localOnlyDoNotPublish": [
+        "test-results/ui-review/2026-11-28/tooltip/source-access-local/specs-rendered-whole.txt",
+        "test-results/ui-review/2026-11-28/tooltip/source-access-local/specs-reference-data-whole.json",
+        "test-results/ui-review/2026-11-28/tooltip/source-access-local/specs-reference-page.png"
+      ],
+      "articleReadyCriterion": "Exact route HTTP200, substantive tooltips/plain/rich text, actual ARTICLE role=tabpanel, then three stable text observations; main/article lengths recorded.",
+      "url": "https://m3.material.io/components/tooltips/specs",
+      "finalURL": "https://m3.material.io/components/tooltips/specs",
+      "status": 200,
+      "times": {
+        "requestedAt": "2026-11-28T23:42:19.141Z",
+        "responseAt": "2026-11-28T23:42:20.465Z",
+        "articleReadyAt": "2026-11-28T23:42:23.207Z"
+      }
+    },
+    {
+      "kind": "official rendered MD3 article",
+      "requestedUrl": "https://m3.material.io/components/tooltips/guidelines",
+      "requestedAt": "2026-11-28T23:42:23.343Z",
+      "revision": null,
+      "revisionMeaning": "No versioned article revision was captured; null means unknown.",
+      "articleReady": true,
+      "finalUrl": "https://m3.material.io/components/tooltips/guidelines",
+      "httpStatus": 200,
+      "responseAt": "2026-11-28T23:42:24.499Z",
+      "articleReadyAt": "2026-11-28T23:42:27.389Z",
+      "title": "Tooltips – Material Design 3",
+      "bodyCharacterCount": 5109,
+      "articleCandidates": [
+        {
+          "tag": "MAIN",
+          "role": "main",
+          "length": 4305
+        },
+        {
+          "tag": "ARTICLE",
+          "role": "tabpanel",
+          "length": 4096
+        }
+      ],
+      "headings": [
+        "Tooltips",
+        "Tooltips",
+        "Usage",
+        "Anatomy",
+        "Plain tooltip",
+        "Supporting text",
+        "Rich tooltip",
+        "Subhead (optional)",
+        "Text buttons (optional)",
+        "Placement",
+        "Plain tooltips",
+        "Rich tooltips",
+        "Behavior",
+        "Transient by default",
+        "Persistent rich tooltips"
+      ],
+      "facts": [
+        "Plain supplies short labels; rich supplies contextual explanation and optional actions.",
+        "Bounded/text anchors use4dp/8dp gaps; tooltips avoid covering the parent and adjust to available screen space.",
+        "Only one tooltip is active when another is triggered. Uncontrolled pointer switching is independently checked by TT-23.",
+        "Hover/hold and persistent click/tap differ. Native1.5s departure,8dp placement increments and content recommendations are compared with the repository documented web adaptations, not silently imposed as new defaults."
+      ],
+      "localOnlyDoNotPublish": [
+        "test-results/ui-review/2026-11-28/tooltip/source-access-local/guidelines-rendered-whole.txt",
+        "test-results/ui-review/2026-11-28/tooltip/source-access-local/guidelines-reference-data-whole.json",
+        "test-results/ui-review/2026-11-28/tooltip/source-access-local/guidelines-reference-page.png"
+      ],
+      "articleReadyCriterion": "Exact route HTTP200, substantive tooltips/plain/rich text, actual ARTICLE role=tabpanel, then three stable text observations; main/article lengths recorded.",
+      "url": "https://m3.material.io/components/tooltips/guidelines",
+      "finalURL": "https://m3.material.io/components/tooltips/guidelines",
+      "status": 200,
+      "times": {
+        "requestedAt": "2026-11-28T23:42:23.343Z",
+        "responseAt": "2026-11-28T23:42:24.499Z",
+        "articleReadyAt": "2026-11-28T23:42:27.389Z"
+      }
+    },
+    {
+      "kind": "official rendered MD3 article",
+      "requestedUrl": "https://m3.material.io/components/tooltips/accessibility",
+      "requestedAt": "2026-11-28T23:42:27.546Z",
+      "revision": null,
+      "revisionMeaning": "No versioned article revision was captured; null means unknown.",
+      "articleReady": true,
+      "finalUrl": "https://m3.material.io/components/tooltips/accessibility",
+      "httpStatus": 200,
+      "responseAt": "2026-11-28T23:42:28.209Z",
+      "articleReadyAt": "2026-11-28T23:42:30.880Z",
+      "title": "Tooltips – Material Design 3",
+      "bodyCharacterCount": 2748,
+      "articleCandidates": [
+        {
+          "tag": "MAIN",
+          "role": "main",
+          "length": 1987
+        },
+        {
+          "tag": "ARTICLE",
+          "role": "tabpanel",
+          "length": 1731
+        }
+      ],
+      "headings": [
+        "Tooltips",
+        "Tooltips",
+        "Use cases",
+        "Interaction & style",
+        "Focus order",
+        "Keyboard navigation",
+        "Labeling elements"
+      ],
+      "facts": [
+        "The message must remain receivable and an actionable task must remain possible.",
+        "Rich interactive focus follows a linear order and must permit leaving to the rest of the page.",
+        "Tab and Space/Enter operate available actions; tooltip or similar semantics are allowed, consistent with the documented web nonmodal-dialog adaptation."
+      ],
+      "localOnlyDoNotPublish": [
+        "test-results/ui-review/2026-11-28/tooltip/source-access-local/accessibility-rendered-whole.txt",
+        "test-results/ui-review/2026-11-28/tooltip/source-access-local/accessibility-reference-data-whole.json",
+        "test-results/ui-review/2026-11-28/tooltip/source-access-local/accessibility-reference-page.png"
+      ],
+      "articleReadyCriterion": "Exact route HTTP200, substantive tooltips/plain/rich text, actual ARTICLE role=tabpanel, then three stable text observations; main/article lengths recorded.",
+      "url": "https://m3.material.io/components/tooltips/accessibility",
+      "finalURL": "https://m3.material.io/components/tooltips/accessibility",
+      "status": 200,
+      "times": {
+        "requestedAt": "2026-11-28T23:42:27.546Z",
+        "responseAt": "2026-11-28T23:42:28.209Z",
+        "articleReadyAt": "2026-11-28T23:42:30.880Z"
+      }
+    },
+    {
+      "kind": "pinned AndroidX direct HTTPS",
+      "requestedUrl": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/PlainTooltipTokens.kt",
+      "requestedAt": "2026-11-28T23:42:30.954Z",
+      "revision": "009564af4f3f92df06e213711cb5327ceabc4e47",
+      "finalUrl": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/PlainTooltipTokens.kt",
+      "httpStatus": 200,
+      "responseAt": "2026-11-28T23:42:31.262Z",
+      "characterCount": 1084,
+      "sha256": "e8bd62f82c4be1a560aa6508877b66b74629b0d1ab57a6eb6bbd82fd16600754",
+      "localOnlyDoNotPublish": [
+        "test-results/ui-review/2026-11-28/tooltip/source-access-local/PlainTooltipTokens.kt"
+      ],
+      "facts": [
+        "Plain: inverse-surface container, inverse-on-surface text, extra-small corner token, body-small type token."
+      ],
+      "url": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/PlainTooltipTokens.kt",
+      "finalURL": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/PlainTooltipTokens.kt",
+      "status": 200,
+      "times": {
+        "requestedAt": "2026-11-28T23:42:30.954Z",
+        "responseAt": "2026-11-28T23:42:31.262Z",
+        "articleReadyAt": null
+      }
+    },
+    {
+      "kind": "pinned AndroidX direct HTTPS",
+      "requestedUrl": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/RichTooltipTokens.kt",
+      "requestedAt": "2026-11-28T23:42:31.263Z",
+      "revision": "009564af4f3f92df06e213711cb5327ceabc4e47",
+      "finalUrl": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/RichTooltipTokens.kt",
+      "httpStatus": 200,
+      "responseAt": "2026-11-28T23:42:31.511Z",
+      "characterCount": 1926,
+      "sha256": "1684bc6056f48ca294dde6234ae4b9d4dbbf83cef3d2d0208e71fc48b3052dfe",
+      "localOnlyDoNotPublish": [
+        "test-results/ui-review/2026-11-28/tooltip/source-access-local/RichTooltipTokens.kt"
+      ],
+      "facts": [
+        "Generated token versionv0_210: surface-container, on-surface-variant supporting/subhead text, primary actions, medium corner, elevation2, title-small/body-medium/label-large type tokens."
+      ],
+      "url": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/RichTooltipTokens.kt",
+      "finalURL": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/RichTooltipTokens.kt",
+      "status": 200,
+      "times": {
+        "requestedAt": "2026-11-28T23:42:31.263Z",
+        "responseAt": "2026-11-28T23:42:31.511Z",
+        "articleReadyAt": null
+      }
+    },
+    {
+      "kind": "pinned AndroidX direct HTTPS",
+      "requestedUrl": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Tooltip.kt",
+      "requestedAt": "2026-11-28T23:42:31.513Z",
+      "revision": "009564af4f3f92df06e213711cb5327ceabc4e47",
+      "finalUrl": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Tooltip.kt",
+      "httpStatus": 200,
+      "responseAt": "2026-11-28T23:42:31.786Z",
+      "characterCount": 61856,
+      "sha256": "8a15547af79c3bd5e0bd2d4da941c0ee42862abd180a810a4445b8707509c506",
+      "localOnlyDoNotPublish": [
+        "test-results/ui-review/2026-11-28/tooltip/source-access-local/Tooltip.kt"
+      ],
+      "facts": [
+        "Shared minimum40×24dp; plain/rich maximum widths200/320dp; optional caret16×8dp; bounded anchor gap4dp.",
+        "Plain content padding4dp vertical/8dp horizontal; rich horizontal16dp, action minimum36dp and bottom8dp; TextBottomPadding16dp is baseline-aware Android layout.",
+        "Entry scale0.8 to1 uses FastSpatial; alpha uses FastEffects. These support the original token/dimension/motion oracles without proving exact browser/Figma pixel parity."
+      ],
+      "url": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Tooltip.kt",
+      "finalURL": "https://raw.githubusercontent.com/androidx/androidx/009564af4f3f92df06e213711cb5327ceabc4e47/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Tooltip.kt",
+      "status": 200,
+      "times": {
+        "requestedAt": "2026-11-28T23:42:31.513Z",
+        "responseAt": "2026-11-28T23:42:31.786Z",
+        "articleReadyAt": null
+      }
+    },
+    {
+      "kind": "official article reference image",
+      "requestedAt": "2026-11-28T23:45:11.377Z",
+      "sourceArticle": "https://m3.material.io/components/tooltips/specs",
+      "revision": null,
+      "alt": "Measurements of a plain tooltip.",
+      "error": "Diagnostic strict-selector ambiguity (blurred placeholder/full image); corrected by selecting the full-resolution candidate.",
+      "requestedUrl": "https://m3.material.io/components/tooltips/specs",
+      "finalUrl": "https://m3.material.io/components/tooltips/specs",
+      "httpStatus": null,
+      "responseAt": null,
+      "facts": [
+        "The locator matched both a blurred lazy placeholder and a full-resolution image. No failed image HTTP request occurred. A bounded full-resolution selector control succeeded."
+      ],
+      "rawDiagnosticLocalOnlyDoNotPublish": "test-results/ui-review/2026-11-28/tooltip/source-access-local/reference-image-selector-errors.json",
+      "url": "https://m3.material.io/components/tooltips/specs",
+      "finalURL": "https://m3.material.io/components/tooltips/specs",
+      "status": null,
+      "times": {
+        "requestedAt": "2026-11-28T23:45:11.377Z",
+        "responseAt": null,
+        "articleReadyAt": null
+      }
+    },
+    {
+      "kind": "official article reference image",
+      "requestedAt": "2026-11-28T23:45:11.826Z",
+      "sourceArticle": "https://m3.material.io/components/tooltips/specs",
+      "revision": null,
+      "alt": "Measurements of a rich tooltip.",
+      "error": "Diagnostic strict-selector ambiguity (blurred placeholder/full image); corrected by selecting the full-resolution candidate.",
+      "requestedUrl": "https://m3.material.io/components/tooltips/specs",
+      "finalUrl": "https://m3.material.io/components/tooltips/specs",
+      "httpStatus": null,
+      "responseAt": null,
+      "facts": [
+        "The locator matched both a blurred lazy placeholder and a full-resolution image. No failed image HTTP request occurred. A bounded full-resolution selector control succeeded."
+      ],
+      "rawDiagnosticLocalOnlyDoNotPublish": "test-results/ui-review/2026-11-28/tooltip/source-access-local/reference-image-selector-errors.json",
+      "url": "https://m3.material.io/components/tooltips/specs",
+      "finalURL": "https://m3.material.io/components/tooltips/specs",
+      "status": null,
+      "times": {
+        "requestedAt": "2026-11-28T23:45:11.826Z",
+        "responseAt": null,
+        "articleReadyAt": null
+      }
+    },
+    {
+      "kind": "official article reference image",
+      "requestedAt": "2026-11-28T23:45:12.270Z",
+      "sourceArticle": "https://m3.material.io/components/tooltips/specs",
+      "revision": null,
+      "alt": "4 color roles of a rich tooltip.",
+      "error": "Diagnostic strict-selector ambiguity (blurred placeholder/full image); corrected by selecting the full-resolution candidate.",
+      "requestedUrl": "https://m3.material.io/components/tooltips/specs",
+      "finalUrl": "https://m3.material.io/components/tooltips/specs",
+      "httpStatus": null,
+      "responseAt": null,
+      "facts": [
+        "The locator matched both a blurred lazy placeholder and a full-resolution image. No failed image HTTP request occurred. A bounded full-resolution selector control succeeded."
+      ],
+      "rawDiagnosticLocalOnlyDoNotPublish": "test-results/ui-review/2026-11-28/tooltip/source-access-local/reference-image-selector-errors.json",
+      "url": "https://m3.material.io/components/tooltips/specs",
+      "finalURL": "https://m3.material.io/components/tooltips/specs",
+      "status": null,
+      "times": {
+        "requestedAt": "2026-11-28T23:45:12.270Z",
+        "responseAt": null,
+        "articleReadyAt": null
+      }
+    },
+    {
+      "kind": "official article reference image",
+      "requestedAt": "2026-11-28T23:45:48.899Z",
+      "sourceArticle": "https://m3.material.io/components/tooltips/specs",
+      "revision": null,
+      "alt": "Measurements of a plain tooltip.",
+      "requestedUrl": "https://lh3.googleusercontent.com/abK2uBeEApgbWbQQrMibCEslnADu90AFpFRPbT9RVSeKZfO8baP5s6myVNJKPIUtmc_S-X99Pt046jQuk_MyMPv4IvvtWrRWieaqNLxR0SQ=s0",
+      "finalUrl": "https://lh3.googleusercontent.com/abK2uBeEApgbWbQQrMibCEslnADu90AFpFRPbT9RVSeKZfO8baP5s6myVNJKPIUtmc_S-X99Pt046jQuk_MyMPv4IvvtWrRWieaqNLxR0SQ=s0",
+      "httpStatus": 200,
+      "responseAt": "2026-11-28T23:45:50.316Z",
+      "localOnlyDoNotPublish": [
+        "test-results/ui-review/2026-11-28/tooltip/source-access-local/plain-measurements-official-reference.png"
+      ],
+      "dimensions": {
+        "width": 2048,
+        "height": 600
+      },
+      "facts": [
+        "Viewed full-resolution official figure:24dp plain height and8dp horizontal padding."
+      ],
+      "url": "https://lh3.googleusercontent.com/abK2uBeEApgbWbQQrMibCEslnADu90AFpFRPbT9RVSeKZfO8baP5s6myVNJKPIUtmc_S-X99Pt046jQuk_MyMPv4IvvtWrRWieaqNLxR0SQ=s0",
+      "finalURL": "https://lh3.googleusercontent.com/abK2uBeEApgbWbQQrMibCEslnADu90AFpFRPbT9RVSeKZfO8baP5s6myVNJKPIUtmc_S-X99Pt046jQuk_MyMPv4IvvtWrRWieaqNLxR0SQ=s0",
+      "status": 200,
+      "times": {
+        "requestedAt": "2026-11-28T23:45:48.899Z",
+        "responseAt": "2026-11-28T23:45:50.316Z",
+        "articleReadyAt": null
+      }
+    },
+    {
+      "kind": "official article reference image",
+      "requestedAt": "2026-11-28T23:45:50.350Z",
+      "sourceArticle": "https://m3.material.io/components/tooltips/specs",
+      "revision": null,
+      "alt": "Measurements of a rich tooltip.",
+      "requestedUrl": "https://lh3.googleusercontent.com/pWZE_wQc3sD5MfnKWOQ1zSkmWFK-kLD9AHIu7iUz7DPUnF9xsNdzNhcOLz6f3jTBP-8BSkD-sKs32u3KB-9ButLnL3l_p4DJw-je_waZCy2cZw=s0",
+      "finalUrl": "https://lh3.googleusercontent.com/pWZE_wQc3sD5MfnKWOQ1zSkmWFK-kLD9AHIu7iUz7DPUnF9xsNdzNhcOLz6f3jTBP-8BSkD-sKs32u3KB-9ButLnL3l_p4DJw-je_waZCy2cZw=s0",
+      "httpStatus": 200,
+      "responseAt": "2026-11-28T23:45:50.857Z",
+      "localOnlyDoNotPublish": [
+        "test-results/ui-review/2026-11-28/tooltip/source-access-local/rich-measurements-official-reference.png"
+      ],
+      "dimensions": {
+        "width": 2048,
+        "height": 600
+      },
+      "facts": [
+        "Viewed full-resolution official figure:12dp top,4dp headline/body region,12dp labeled supporting-text/action spacing region,8dp bottom,16dp horizontal.",
+        "The12dp figure label and documented16px browser gap do not establish one-to-one line-box parity; retain the explicit web adaptation and the numerical comparison limit."
+      ],
+      "url": "https://lh3.googleusercontent.com/pWZE_wQc3sD5MfnKWOQ1zSkmWFK-kLD9AHIu7iUz7DPUnF9xsNdzNhcOLz6f3jTBP-8BSkD-sKs32u3KB-9ButLnL3l_p4DJw-je_waZCy2cZw=s0",
+      "finalURL": "https://lh3.googleusercontent.com/pWZE_wQc3sD5MfnKWOQ1zSkmWFK-kLD9AHIu7iUz7DPUnF9xsNdzNhcOLz6f3jTBP-8BSkD-sKs32u3KB-9ButLnL3l_p4DJw-je_waZCy2cZw=s0",
+      "status": 200,
+      "times": {
+        "requestedAt": "2026-11-28T23:45:50.350Z",
+        "responseAt": "2026-11-28T23:45:50.857Z",
+        "articleReadyAt": null
+      }
+    },
+    {
+      "kind": "official article reference image",
+      "requestedAt": "2026-11-28T23:45:50.868Z",
+      "sourceArticle": "https://m3.material.io/components/tooltips/specs",
+      "revision": null,
+      "alt": "4 color roles of a rich tooltip.",
+      "requestedUrl": "https://lh3.googleusercontent.com/WodvJBwtv0NFdfsgMkOfxWI698jM_8D6CP7cqU4CmxliBFAtsYOv1CqBQTgkHIP1gkYYLWMaTB9kISoEVnKcS3BCWCtOkm9pIkmmK91Z9yA=s0",
+      "finalUrl": "https://lh3.googleusercontent.com/WodvJBwtv0NFdfsgMkOfxWI698jM_8D6CP7cqU4CmxliBFAtsYOv1CqBQTgkHIP1gkYYLWMaTB9kISoEVnKcS3BCWCtOkm9pIkmmK91Z9yA=s0",
+      "httpStatus": 200,
+      "responseAt": "2026-11-28T23:45:51.398Z",
+      "localOnlyDoNotPublish": [
+        "test-results/ui-review/2026-11-28/tooltip/source-access-local/rich-colors-official-reference.png"
+      ],
+      "dimensions": {
+        "width": 2048,
+        "height": 676
+      },
+      "facts": [
+        "Viewed official light/dark rich color-role figures; container/body/subhead/action roles correspond with the documented token family."
+      ],
+      "url": "https://lh3.googleusercontent.com/WodvJBwtv0NFdfsgMkOfxWI698jM_8D6CP7cqU4CmxliBFAtsYOv1CqBQTgkHIP1gkYYLWMaTB9kISoEVnKcS3BCWCtOkm9pIkmmK91Z9yA=s0",
+      "finalURL": "https://lh3.googleusercontent.com/WodvJBwtv0NFdfsgMkOfxWI698jM_8D6CP7cqU4CmxliBFAtsYOv1CqBQTgkHIP1gkYYLWMaTB9kISoEVnKcS3BCWCtOkm9pIkmmK91Z9yA=s0",
+      "status": 200,
+      "times": {
+        "requestedAt": "2026-11-28T23:45:50.868Z",
+        "responseAt": "2026-11-28T23:45:51.398Z",
+        "articleReadyAt": null
+      }
+    }
+  ],
+  "findingDelta": {
+    "added": [],
+    "removed": [],
+    "classificationOrSeverityChanges": [],
+    "sourceSupportChanges": [
+      {
+        "id": "TT-F01",
+        "change": "Added directly consulted exact official guidelines/accessibility URLs; original confirmed status unchanged."
+      }
+    ],
+    "scopeClarifications": [
+      {
+        "id": "TT-F02",
+        "change": "No cross-owner common-cause or real-AT inference; remains an investigation."
+      }
+    ],
+    "currentStates": [
+      {
+        "id": "TT-F01",
+        "category": "bug",
+        "severity": "medium",
+        "priority": "P2",
+        "confidence": "confirmed"
+      },
+      {
+        "id": "TT-F02",
+        "category": "investigation",
+        "severity": "medium",
+        "priority": "P2",
+        "confidence": "investigation"
+      },
+      {
+        "id": "TT-F03",
+        "category": "improvement",
+        "severity": "low",
+        "priority": "P3",
+        "confidence": "proposal"
+      },
+      {
+        "id": "TT-F04",
+        "category": "investigation",
+        "severity": "low",
+        "priority": "P3",
+        "confidence": "investigation"
+      }
+    ],
+    "newCriterionResult": {
+      "id": "TT-23",
+      "status": "PASS"
+    },
+    "overallResultBefore": "FAIL",
+    "overallResultAfter": "FAIL"
+  },
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/tooltip/source-access-local/specs-rendered-whole.txt",
+    "test-results/ui-review/2026-11-28/tooltip/source-access-local/specs-reference-data-whole.json",
+    "test-results/ui-review/2026-11-28/tooltip/source-access-local/specs-reference-page.png",
+    "test-results/ui-review/2026-11-28/tooltip/source-access-local/guidelines-rendered-whole.txt",
+    "test-results/ui-review/2026-11-28/tooltip/source-access-local/guidelines-reference-data-whole.json",
+    "test-results/ui-review/2026-11-28/tooltip/source-access-local/guidelines-reference-page.png",
+    "test-results/ui-review/2026-11-28/tooltip/source-access-local/accessibility-rendered-whole.txt",
+    "test-results/ui-review/2026-11-28/tooltip/source-access-local/accessibility-reference-data-whole.json",
+    "test-results/ui-review/2026-11-28/tooltip/source-access-local/accessibility-reference-page.png",
+    "test-results/ui-review/2026-11-28/tooltip/source-access-local/PlainTooltipTokens.kt",
+    "test-results/ui-review/2026-11-28/tooltip/source-access-local/RichTooltipTokens.kt",
+    "test-results/ui-review/2026-11-28/tooltip/source-access-local/Tooltip.kt",
+    "test-results/ui-review/2026-11-28/tooltip/source-access-local/plain-measurements-official-reference.png",
+    "test-results/ui-review/2026-11-28/tooltip/source-access-local/rich-measurements-official-reference.png",
+    "test-results/ui-review/2026-11-28/tooltip/source-access-local/rich-colors-official-reference.png",
+    "test-results/ui-review/2026-11-28/tooltip/source-access-local/reference-image-selector-errors.json"
+  ],
+  "consultationFinishedAt": "2026-11-28T23:42:31.817Z",
+  "initialInventorySha256After": "b4be74b17322846303800e93c414a008a296b3d836e61f144c4b83886036d023",
+  "imagesActuallyViewed": {
+    "ownPublishableEvidence": [
+      "test-results/ui-review/2026-11-28/tooltip/source-access-coordination-100ms.png",
+      "test-results/ui-review/2026-11-28/tooltip/source-access-coordination-650ms.png"
+    ],
+    "localReferenceImagesDoNotPublish": [
+      "test-results/ui-review/2026-11-28/tooltip/source-access-local/specs-reference-page.png",
+      "test-results/ui-review/2026-11-28/tooltip/source-access-local/guidelines-reference-page.png",
+      "test-results/ui-review/2026-11-28/tooltip/source-access-local/accessibility-reference-page.png",
+      "test-results/ui-review/2026-11-28/tooltip/source-access-local/plain-measurements-official-reference.png",
+      "test-results/ui-review/2026-11-28/tooltip/source-access-local/rich-measurements-official-reference.png",
+      "test-results/ui-review/2026-11-28/tooltip/source-access-local/rich-colors-official-reference.png"
+    ]
+  },
+  "criteriaAmendments": [
+    {
+      "id": "TT-23",
+      "declarationPath": "test-results/ui-review/2026-11-28/tooltip/source-access-criteria-amendment.json",
+      "declaredAt": "2026-11-28T23:44:06.621Z",
+      "result": "PASS",
+      "evidence": "test-results/ui-review/2026-11-28/tooltip/source-access-coordination-result.json",
+      "firstLibraryUiCheckAt": "2026-11-28T23:44:06.751Z",
+      "scope": "Only Chromium pointer switching of two uncontrolled plain Tooltips; no broad matrix rerun and no inference for controlled/persistent/focused-rich combinations."
+    }
+  ],
+  "comparisons": [
+    {
+      "ids": [
+        "TT-08",
+        "TT-10",
+        "TT-11",
+        "TT-13",
+        "TT-14"
+      ],
+      "result": "Existing oracles retained",
+      "note": "Pinned source dimensions, roles and finite-motion tokens corroborate the public web contract. Original measured evidence is reused; no threshold or exception fitted to output."
+    },
+    {
+      "ids": [
+        "TT-09",
+        "TT-F01"
+      ],
+      "result": "Existing confirmed defect gains direct official source support",
+      "note": "The guidelines prohibit parent coverage; accessibility guidance protects task completion. Retained native point-click/body-loss evidence already demonstrates this violation. No affected criterion weakened."
+    },
+    {
+      "ids": [
+        "TT-11"
+      ],
+      "result": "Exact figure-to-browser spacing parity UNVERIFIED",
+      "note": "Official rich figure labels12dp supporting-text/action region; pinned AndroidX baseline-aware TextBottomPadding16dp and documented browser gap16px are not identical coordinate systems. No wholesale pixel/Figma parity and no new numerical deviation finding are claimed."
+    },
+    {
+      "ids": [
+        "TT-F02",
+        "TT-F04"
+      ],
+      "result": "Unchanged scoped investigations",
+      "note": "Reading official guidance does not establish VoiceOver harm, ResizeObserver attribution, shared cross-owner cause or performance impact."
+    }
+  ],
+  "closedAt": "2026-11-28T23:48:07.983Z",
+  "initialInventoryPreserved": true,
+  "publicationNote": "Never attach source-access-local/** wholesale source text, raw reference data, official reference figures or article screenshots. Only sanitized metadata/source URLs and own consumer evidence may be published.",
+  "originalInventoryFileMetadata": {
+    "birthtime": "2026-11-28T20:07:46.740Z",
+    "mtime": "2026-11-28T20:07:46.743Z",
+    "accessedForClosureAt": "2026-11-28T23:48:40.484Z",
+    "note": "Mechanically observed filesystem timestamps supplement, not rewrite, the preserved original inventory header."
+  },
+  "discoveryTimingCorrection": {
+    "recordedAt": "2026-11-28T23:49:05.515Z",
+    "originalHeaderAndSummaryClaim": "2026-11-28T20:06:29Z",
+    "mechanicalFileWriteTimestamp": "2026-11-28T20:07:46.743Z",
+    "firstOriginalLibraryUiCheckAt": "2026-11-28T20:11:02.822Z",
+    "orderingVerified": true,
+    "note": "The original header used a sampled clock value before file creation. Preserve it verbatim as history; current summary uses actual filesystem mtime as save time."
+  },
+  "finalizedAt": "2026-11-28T23:49:05.515Z"
+}

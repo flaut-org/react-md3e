@@ -1,0 +1,19 @@
+[
+  {
+    "name": "final-controls-v1 first Tab expansion assertion",
+    "command": "asdf exec node test-results/ui-review/2026-11-28/toolbar/final-controls-v1.mjs",
+    "exitCode": 1,
+    "error": "AssertionError [ERR_ASSERTION]: 'false' !== 'true' at final-controls-v1.mjs:7:592",
+    "retainedAt": "2026-11-29T22:03:53.314Z",
+    "classification": "Invalid fixture oracle: the first Tab enters the native auto-focusable overflow scroller, before Toolbar.",
+    "rerun": "final-controls-v2-results.json records firstTab=scroller, secondTab=Create/expandedtrue and reverse-entry=Create/expandedtrue."
+  },
+  {
+    "name": "PIL native contact assembly",
+    "command": "python3 diagnostic heredoc importing PIL.Image/ImageDraw",
+    "exitCode": 1,
+    "error": "ModuleNotFoundError: No module named 'PIL'",
+    "classification": "Diagnostic capability limitation; no product attribution.",
+    "rerun": "extract-native-v1.mjs and extract-reverify-poses-v2.mjs use installed sharp and cached Playwright ffmpeg; native frames retained."
+  }
+]

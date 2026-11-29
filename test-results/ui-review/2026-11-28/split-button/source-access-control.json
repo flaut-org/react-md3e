@@ -1,0 +1,126 @@
+{
+  "component": "SplitButton",
+  "closureSavedAt": "2026-11-28T22:05:25.732132+00:00",
+  "scope": "Reuse already adequate exact-page Material rendered source evidence; preserve completed audit and initial inventory. No broad rerun.",
+  "priorExposure": "Completed SplitButton audit and parent source-closure request; initial document claims and later shared Button exposure were already recorded in inventory/amendments.",
+  "sources": [
+    {
+      "url": "https://m3.material.io/components/split-button/overview",
+      "status": "SUCCESS_RENDERED_ACCESS_REUSED",
+      "httpStatus": null,
+      "httpStatusLimit": "Original browser collector did not persist HTTP response status; no successful response code is invented.",
+      "finalURL": null,
+      "finalURLLimit": "Original successful exact-page navigation did not persist page.url(); no redirect destination is invented.",
+      "accessDate": "2026-11-28T20:04:33.352435+00:00",
+      "accessMethod": "Actual Chromium156 rendered page from original sources.mjs; source text read and relevant screenshot viewed during completed audit.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/official-overview.png",
+        "test-results/ui-review/2026-11-28/split-button/source-access.json",
+        "test-results/ui-review/2026-11-28/split-button/sources.mjs"
+      ],
+      "briefFacts": [
+        "A split button combines a primary action with related options."
+      ]
+    },
+    {
+      "url": "https://m3.material.io/components/split-button/specs",
+      "status": "SUCCESS_RENDERED_ACCESS_REUSED",
+      "httpStatus": null,
+      "httpStatusLimit": "Original browser collector did not persist HTTP response status; no successful response code is invented.",
+      "finalURL": null,
+      "finalURLLimit": "Original successful exact-page navigation did not persist page.url(); no redirect destination is invented.",
+      "accessDate": "2026-11-28T20:04:36.612859+00:00",
+      "accessMethod": "Actual Chromium156 rendered page from original sources.mjs; source text read and relevant screenshot viewed during completed audit.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/official-specs.png",
+        "test-results/ui-review/2026-11-28/split-button/source-access.json",
+        "test-results/ui-review/2026-11-28/split-button/sources.mjs"
+      ],
+      "briefFacts": [
+        "Four colors and five sizes are specified.",
+        "The leading action may use a label, icon or both; trailing icon is prescribed.",
+        "RTL mirrors arrangement;2dp gap and optical closed-icon offsets are prescribed."
+      ]
+    },
+    {
+      "url": "https://m3.material.io/components/split-button/guidelines",
+      "status": "SUCCESS_RENDERED_ACCESS_REUSED",
+      "httpStatus": null,
+      "httpStatusLimit": "Original browser collector did not persist HTTP response status; no successful response code is invented.",
+      "finalURL": null,
+      "finalURLLimit": "Original successful exact-page navigation did not persist page.url(); no redirect destination is invented.",
+      "accessDate": "2026-11-28T20:04:39.668069+00:00",
+      "accessMethod": "Actual Chromium156 rendered page from original sources.mjs; source text read and relevant screenshot viewed during completed audit.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/official-guidelines.png",
+        "test-results/ui-review/2026-11-28/split-button/source-access.json",
+        "test-results/ui-review/2026-11-28/split-button/sources.mjs"
+      ],
+      "briefFacts": [
+        "Brief one/two-word leading labels are recommended.",
+        "Trailing chevron rotation uses standard motion and turns inward180degrees.",
+        "Menus align to a button edge where possible, with collision fallback and4dp final separation."
+      ]
+    },
+    {
+      "url": "https://m3.material.io/components/split-button/accessibility",
+      "status": "SUCCESS_RENDERED_ACCESS_REUSED",
+      "httpStatus": null,
+      "httpStatusLimit": "Original browser collector did not persist HTTP response status; no successful response code is invented.",
+      "finalURL": null,
+      "finalURLLimit": "Original successful exact-page navigation did not persist page.url(); no redirect destination is invented.",
+      "accessDate": "2026-11-28T20:04:42.735467+00:00",
+      "accessMethod": "Actual Chromium156 rendered page from original sources.mjs; source text read and relevant screenshot viewed during completed audit.",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/split-button/official-accessibility.png",
+        "test-results/ui-review/2026-11-28/split-button/source-access.json",
+        "test-results/ui-review/2026-11-28/split-button/sources.mjs"
+      ],
+      "briefFacts": [
+        "Both targets require48dp hit regions, including short visual sizes.",
+        "Logical focus sequence is leading then trailing; Space/Enter activate.",
+        "Trailing naming describes related options and exposes expanded/collapsed state."
+      ]
+    }
+  ],
+  "outcome": "Official source consulted successfully in actual browser during original audit; initial JS-shell access limit was already resolved then. No new normative constraints requiring affected UI reruns were discovered by this reuse.",
+  "reconciliation": [
+    {
+      "ids": [
+        "SB-G1",
+        "SB-G2",
+        "SB-I1",
+        "SB-M2"
+      ],
+      "outcome": "Existing measured target/geometry/logical keyboard/chevron results remain supported for their recorded scope."
+    },
+    {
+      "ids": [
+        "SB-L1",
+        "SB-V1"
+      ],
+      "outcome": "Existing confirmed overflow finding uses recommended two-word label, so it is not excused by guidance against unusually long labels."
+    },
+    {
+      "ids": [
+        "SB-M1"
+      ],
+      "outcome": "Edge fallback is supported; final4dp spacing is specified, constant4px gap during every entry frame is not established. Preserve existing corrected-envelope limits."
+    }
+  ],
+  "findingDelta": {
+    "newFromSource": 0,
+    "removed": 0,
+    "reclassified": 0,
+    "existingFindings": [
+      "SB-F01",
+      "SB-I02"
+    ]
+  },
+  "limits": [
+    "HTTP status and final redirected URLs were not retained by original successful source capture; fields are explicitly null.",
+    "Dynamic full numeric token table, pinned AndroidX source and Figma/video parity remain unverified.",
+    "No new image/motion matrix was repeated; no wholesale source text is published in this sanitized control."
+  ],
+  "nativeScope": "Native hidden/public action-root leads have separate pre-control inventory native-contract-inventory.md and native-contract-control.json."
+}

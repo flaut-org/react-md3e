@@ -1,0 +1,143 @@
+{
+  "component": "MenuSubmenu",
+  "slug": "menu-submenu",
+  "discoverySavedAt": "2026-11-29T20:18:52.637Z",
+  "firstUiCheckAt": "2026-11-29T20:20:33.468Z",
+  "completedAt": "2026-11-29T20:34:48.193Z",
+  "overallResult": "FAIL",
+  "worktree": "7d51532e4ab8785c9ccca063079a47de7272f435",
+  "browsers": {
+    "chromium": "156.0.8078.4",
+    "firefox": "157.0",
+    "webkit": "27.2"
+  },
+  "environment": "macOS 27.2.1 (26B131), arm64; Node 26.13.1 / npm 11.20.0; Playwright 1.64.1; Chromium 156.0.8078.4, Firefox 157.0, WebKit 27.2; built package HEAD 7d51532e4ab8785c9ccca063079a47de7272f435",
+  "checklist": [
+    {
+      "category": "Functional correctness",
+      "status": "FAIL",
+      "evidence": "MS-04 / QA-MS-02: hover cancellation fails. Controlled/default state, native popup props/ref and persistence were exercised. MS-09 contradictory controlled ownership remains unresolved."
+    },
+    {
+      "category": "Behavioral correctness",
+      "status": "FAIL",
+      "evidence": "MS-02 / QA-MS-01 and MS-04 / QA-MS-02 fail. Pointer safe transit, one-action activation, nested Escape and targeted rapid reopen work in the tested cases."
+    },
+    {
+      "category": "Visual correctness",
+      "status": "FAIL",
+      "evidence": "MS-07/MS-11 / QA-MS-03: late custom host uses the wrong theme. Ten images/contact sheets actually viewed. Ordinary typography, shapes and themes are readable; no Figma parity claim."
+    },
+    {
+      "category": "Motion correctness",
+      "status": "PASS",
+      "evidence": "MS-06: actual expressive/standard entry, exit and targeted rapid reopen, plus reduced motion; paired spatial analysis and native frames viewed. Chromium ordinary LTR motion only."
+    },
+    {
+      "category": "Layout stability",
+      "status": "PASS",
+      "evidence": "MS-05/MS-06: paired surface/parent/glyph geometry, hidden transformed ancestor, live resize and long/short scrolling. Subframe and other-engine motion are not claimed."
+    },
+    {
+      "category": "Accessibility",
+      "status": "FAIL",
+      "evidence": "MS-02 backward Tab violates composite exit. Chromium/Firefox axe had no violations. WebKit submenu focus guards expose unnamed buttons; shared finding routed to parent. Actual VoiceOver remains unverified."
+    },
+    {
+      "category": "Keyboard interaction",
+      "status": "FAIL",
+      "evidence": "MS-02 / QA-MS-01: one Shift+Tab fails to exit in all three engines. Fresh entry, arrows, Home/End, typeahead, Space, nested Escape and Enter selection otherwise verified."
+    },
+    {
+      "category": "Touch interaction",
+      "status": "PASS",
+      "evidence": "MS-01/MS-03: actual emulated touchscreen tap/open/select and disabled coordinate control at 320×640; coarse targets retain 48px. Physical devices unverified."
+    },
+    {
+      "category": "Responsive behavior",
+      "status": "PASS",
+      "evidence": "MS-05: 1000×800, 600×500 open resize, 320×300 long labels/150% typography and 320×640 touch. Final command remained reachable, without page horizontal overflow."
+    },
+    {
+      "category": "Integration",
+      "status": "FAIL",
+      "evidence": "MS-08/MS-11 / QA-MS-03: stable callback ignores late host. Default constrained ancestor and nested Dialog Escape order passed."
+    },
+    {
+      "category": "Theme compatibility",
+      "status": "FAIL",
+      "evidence": "MS-07/MS-08/MS-11 / QA-MS-03: requested dark host ignored. Ordinary light/dark, forest, vibrant, inheritance/override, both motion schemes and Chromium forced colors exercised."
+    },
+    {
+      "category": "RTL",
+      "status": "PASS",
+      "evidence": "MS-02/MS-05/MS-07/MS-08: all three engines verify mirrored arrow, 4px logical trigger gap, directional placement and reversed open/close keys. RTL motion was not separately recorded."
+    },
+    {
+      "category": "SSR and hydration",
+      "status": "PASS",
+      "evidence": "MS-10: production Next /menus HTTP 200, server-authored submenu, real hydrated keyboard action and no relevant console errors. No no-JS popup claim."
+    },
+    {
+      "category": "RSC compatibility",
+      "status": "PASS",
+      "evidence": "MS-10: real server-authored Next composition and emitted use-client boundary checked. Interactive leaf server purity is not promised. Package-wide export/RSC suite was not rerun."
+    },
+    {
+      "category": "Browser compatibility",
+      "status": "FAIL",
+      "evidence": "All three engines exercised keyboard, pointer, RTL, cancellation and late host. QA-MS-01/02/03 reproduce. Firefox used isolated app data. Intermediate motion depth was Chromium only."
+    }
+  ],
+  "findingsCount": 4,
+  "confirmedFindingsCount": 3,
+  "proposedFindingsCount": 1,
+  "methodologyGaps": [
+    "No Menu seed requirement IDs currently match these regressions; local IDs retained for promotion.",
+    "Existing menu tests omit one-Shift+Tab submenu exit, repeated native hover-event cancellation and initially null stable container callbacks.",
+    "Existing motion tests slow/seek transitions; complete real-clock paired trajectories, cadence and native frames require separate evidence.",
+    "Diagnostic PASS rows indicate capture completion; successful captures can contain confirmed component failures."
+  ],
+  "unverified": [
+    "Actual VoiceOver announcement effect of the macOS expanded-state omission.",
+    "WebKit focus-guard semantic tradeoff routed to the parent Menu owner; raw axe/AX evidence retained.",
+    "Controlled-child ancestor visibility contract when the consumer ignores close requests.",
+    "Physical touch/assistive devices, other operating systems and CI/Linux pixel parity.",
+    "Full Figma/video pixel parity, baseline approval and package-wide export/performance checks.",
+    "Intermediate motion in Firefox/WebKit, RTL and constrained collision transitions; endpoint/input coverage only."
+  ],
+  "imagesViewed": [
+    "test-results/ui-review/2026-11-28/menu-submenu/artifacts/first-open.png",
+    "test-results/ui-review/2026-11-28/menu-submenu/artifacts/normal-targeted-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-submenu/artifacts/standard-targeted-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-submenu/artifacts/reduced-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-submenu/artifacts/states-contact.png",
+    "test-results/ui-review/2026-11-28/menu-submenu/artifacts/anomalies-contact.png",
+    "test-results/ui-review/2026-11-28/menu-submenu/artifacts/chromium-long-short.png",
+    "test-results/ui-review/2026-11-28/menu-submenu/artifacts/exit-rapid-native-contact.png",
+    "test-results/ui-review/2026-11-28/menu-submenu/artifacts/next-server-authored-submenu.png",
+    "test-results/ui-review/2026-11-28/menu-submenu/artifacts/holdOpen-orphan-child.png"
+  ],
+  "localOnlyDoNotPublish": [
+    "test-results/ui-review/2026-11-28/menu-submenu/source-local/"
+  ],
+  "publicSafeSourceMetadata": [
+    "test-results/ui-review/2026-11-28/menu-submenu/source-access-control.json"
+  ],
+  "crossOwnerObservations": [
+    {
+      "id": "QA-MS-A05",
+      "component": "Menu integration / WebKit focus guards",
+      "evidence": [
+        "test-results/ui-review/2026-11-28/menu-submenu/final-ax-control.json",
+        "test-results/ui-review/2026-11-28/menu-submenu/followup-results-v2.json"
+      ],
+      "disposition": "Child-closed control: zero guards and no axe violations. Child-open control: AX exposes four unnamed buttons; two guards inside the parent cause aria-command-name and aria-required-children violations. Routed to parent for shared-owner consolidation; actual AT intent remains unresolved."
+    }
+  ],
+  "artifacts": {
+    "initialInventory": "test-results/ui-review/2026-11-28/menu-submenu/initial-inventory.md",
+    "report": "test-results/ui-review/2026-11-28/menu-submenu/report.md",
+    "findings": "test-results/ui-review/2026-11-28/menu-submenu/findings.json"
+  }
+}

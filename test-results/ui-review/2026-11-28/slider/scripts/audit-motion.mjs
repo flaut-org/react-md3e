@@ -1,0 +1,41 @@
+import { chromium } from '@playwright/test';
+import { mkdir,writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { recordMotion } from '../../../../../packages/react-md3e/tests/browser/ui-quality/motion.ts';
+import { analyzeSpatialConstraints } from '../../../../../packages/react-md3e/tests/browser/ui-quality/spatial.ts';
+const dir = 'test-results/ui-review/2026-11-28/slider';
+const out=path.resolve(`${dir}/raw`);
+const adapter={outputDir:out,outputPath:name=>path.join(out,name),attach:async()=>{}};
+const url='http://127.0.0.1:6206/test-results/ui-review/2026-11-28/slider/harness-v2.html?suite=motion';
+const browser=await chromium.launch({headless:true});
+const summary=[];
+for(const scheme of ['expressive','standard'])for(const mode of ['no-preference','reduce']) {
+  const tag=`${scheme}-${mode}`;
+  const context=await browser.newContext({viewport:{width:1000,height:900},reducedMotion:mode,recordVideo:{dir:path.resolve(`${dir}/raw/videos`),size:{width:1000,height:900}}});
+  const page=await context.newPage();const epoch=Date.now();
+  await page.goto(url);await page.locator('[data-harness-version="slider-v2"]').waitFor();await page.evaluate(()=>document.fonts.ready);
+  if(scheme==='standard')await page.locator('#standard-motion').click();
+  const selectors={root:'#motion-slider',track:'#motion-slider [data-md3-slider-track]',handle:'#motion-slider [data-md3-slider-handle]',target:'#motion-slider [data-md3-slider-thumb]',label:'#motion-slider [data-md3-slider-value-label]',after:'#motion-after',active:'#motion-slider [data-part=active]',inactive:'#motion-slider [data-part=after]'};
+  const before=await page.locator('#motion-after').boundingBox();
+  const recording=await recordMotion(page,selectors,350);const markers=[];
+  const handle=await page.locator(selectors.handle).boundingBox();
+  await page.mouse.move(handle.x+handle.width/2,handle.y+handle.height/2);
+  markers.push({event:'open',videoApproxMs:Date.now()-epoch,performance:await page.evaluate(()=>performance.now())});
+  await page.mouse.down();await page.waitForTimeout(60);await page.screenshot({path:`${dir}/images/motion-${tag}-opening.png`,animations:'allow'});await page.waitForTimeout(400);
+  markers.push({event:'close',videoApproxMs:Date.now()-epoch,performance:await page.evaluate(()=>performance.now())});await page.mouse.up();await page.waitForTimeout(60);await page.screenshot({path:`${dir}/images/motion-${tag}-closing.png`,animations:'allow'});await page.waitForTimeout(400);
+  await page.mouse.down();await page.waitForTimeout(50);await page.mouse.up();await page.waitForTimeout(50);markers.push({event:'interrupt-reopen',videoApproxMs:Date.now()-epoch});await page.mouse.down();await page.waitForTimeout(400);await page.mouse.up();await page.waitForTimeout(400);
+  const data=await recording.stop(adapter,`motion-${tag}`);
+  for(const frame of data.frames){for(const name of ['label','handle']){const r=frame.elements[name];if(r)frame.elements[`${name}Center`]={...r,x:r.x+r.width/2,y:r.y+r.height/2,width:0,height:0};}}
+  const rules=[{id:'SL-13-target-inside-root',kind:'containment',target:'target',boundary:'root'},{id:'SL-12-sibling-stable',kind:'range',target:'after',metric:'y',min:before.y,max:before.y},{id:'SL-13-label-center',kind:'relative',target:'labelCenter',other:'handleCenter',metric:'x',min:0,max:0},{id:'SL-13-label-gap',kind:'gap',target:'label',other:'handle',axis:'y',min:6,max:12},{id:'SL-13-label-width',kind:'range',target:'label',metric:'width',min:0,max:48},{id:'SL-13-label-height',kind:'range',target:'label',metric:'height',min:0,max:44},{id:'SL-08-left-gap',kind:'gap',target:'active',other:'handle',axis:'x',min:6,max:1000},{id:'SL-08-right-gap',kind:'gap',target:'handle',other:'inactive',axis:'x',min:6,max:1000}];
+  const spatial=analyzeSpatialConstraints(data,rules,{tolerancePx:0.5,minSamples:8,maxFrameGapMs:50});
+  const intermediate=data.frames.filter(f=>f.elements.label?.visibility!=='hidden'&&f.elements.label?.height>0.5&&f.elements.label.height<43.5);
+  const poses=new Set(intermediate.map(f=>f.elements.label.height.toFixed(2)));
+  summary.push({tag,spatial,frames:data.frames.length,intermediateSamples:intermediate.length,distinctIntermediatePoses:poses.size,markers,finalLabel:await page.locator(selectors.label).evaluate(e=>({visibility:getComputedStyle(e).visibility,rect:e.getBoundingClientRect().toJSON(),animations:e.getAnimations().map(a=>({state:a.playState,time:a.currentTime}))})),video:await page.video().path()});
+  await context.close();
+}
+const context=await browser.newContext({viewport:{width:1000,height:900}});const page=await context.newPage();await page.goto(url);await page.locator('#motion-slider').waitFor();
+const h=await page.locator('#motion-slider [data-md3-slider-handle]').boundingBox();await page.mouse.move(h.x+h.width/2,h.y+h.height/2);await page.mouse.down();await page.waitForTimeout(40);await page.emulateMedia({reducedMotion:'reduce'});const preference=await page.locator('#motion-slider [data-md3-slider-value-label]').evaluate(e=>({rect:e.getBoundingClientRect().toJSON(),transform:getComputedStyle(e).transform,visibility:getComputedStyle(e).visibility,animations:e.getAnimations().length}));await page.mouse.up();const afterPreference=await page.locator('#motion-slider [data-md3-slider-value-label]').evaluate(e=>getComputedStyle(e).visibility);
+await page.emulateMedia({reducedMotion:'no-preference'});await page.locator('#motion-before').click();await page.keyboard.press('Tab');await page.waitForTimeout(400);const focused=await page.locator('#motion-slider [data-md3-slider-value-label]').evaluate(e=>({visibility:getComputedStyle(e).visibility,text:e.textContent}));await page.keyboard.press('Tab');await page.waitForTimeout(400);
+await page.locator('#motion-range input').first().focus();await page.waitForTimeout(450);await page.keyboard.press('Tab');await page.waitForTimeout(30);const rangeLabels=await page.locator('#motion-range [data-md3-slider-value-label]').evaluateAll(es=>es.map(e=>({text:e.textContent,open:e.dataset.open,visibility:getComputedStyle(e).visibility,rect:e.getBoundingClientRect().toJSON()})));await page.screenshot({path:`${dir}/images/range-focus-switch-30ms.png`,animations:'allow'});await page.waitForTimeout(450);const rangeSettled=await page.locator('#motion-range [data-md3-slider-value-label]').evaluateAll(es=>es.map(e=>({text:e.textContent,open:e.dataset.open,visibility:getComputedStyle(e).visibility})));
+await writeFile(`${dir}/raw/motion-summary.json`,JSON.stringify({runs:summary,preference,afterPreference,focused,rangeLabels,rangeSettled},null,2));
+await context.close();await browser.close();console.log(JSON.stringify({runs:summary.map(r=>({tag:r.tag,frames:r.frames,poses:r.distinctIntermediatePoses,spatial:r.spatial})),preference,afterPreference,rangeLabels,rangeSettled},null,2));
